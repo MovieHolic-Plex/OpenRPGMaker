@@ -1,0 +1,1321 @@
+{
+  "region": "us",
+  "palette": "fable-city.json",
+  "count": 126,
+  "families": {
+    "decks": [
+      "us_deck_tar",
+      "us_deck_conc",
+      "us_deck_metal"
+    ],
+    "roofs": [
+      "us_roof_shingle",
+      "us_roof_red",
+      "us_roof_slate"
+    ],
+    "walls": [
+      "us_wall_brownstone",
+      "us_wall_clapboard",
+      "us_wall_suburb_blue",
+      "us_wall_artdeco",
+      "us_wall_glass",
+      "us_wall_diner"
+    ],
+    "windows": [
+      "us_win_sash",
+      "us_win_sash_lit",
+      "us_win_arched",
+      "us_win_ribbon",
+      "us_win_shop_2x1",
+      "us_win_bay_2x1",
+      "us_win_garage_2x1"
+    ],
+    "doors": [
+      "us_door_stoop_2x1",
+      "us_door_lobby_2x1",
+      "us_door_porch_1x1",
+      "us_door_diner_2x1",
+      "us_door_warehouse_2x1"
+    ],
+    "awnings": [
+      "us_awning_red_2x1",
+      "us_awning_green_2x1",
+      "us_awning_blue_2x1"
+    ],
+    "signs": [
+      "us_sign_diner_2x1",
+      "us_sign_motel_1x2"
+    ],
+    "props": [
+      "us_prop_water_tower_2x2",
+      "us_prop_fire_escape_1x2",
+      "us_prop_hvac",
+      "us_prop_chimney",
+      "us_prop_skylight_2x1",
+      "us_prop_penthouse_2x2",
+      "us_prop_antenna"
+    ]
+  },
+  "parts": [
+    {
+      "id": "us_deck_tar_cA",
+      "file": "us_deck_tar_cA.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_cB",
+      "file": "us_deck_tar_cB.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_nw",
+      "file": "us_deck_tar_nw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_n",
+      "file": "us_deck_tar_n.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_ne",
+      "file": "us_deck_tar_ne.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_w",
+      "file": "us_deck_tar_w.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_e",
+      "file": "us_deck_tar_e.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_sw",
+      "file": "us_deck_tar_sw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_s",
+      "file": "us_deck_tar_s.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_tar_se",
+      "file": "us_deck_tar_se.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_cA",
+      "file": "us_deck_conc_cA.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_cB",
+      "file": "us_deck_conc_cB.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_nw",
+      "file": "us_deck_conc_nw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_n",
+      "file": "us_deck_conc_n.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_ne",
+      "file": "us_deck_conc_ne.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_w",
+      "file": "us_deck_conc_w.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_e",
+      "file": "us_deck_conc_e.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_sw",
+      "file": "us_deck_conc_sw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_s",
+      "file": "us_deck_conc_s.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_conc_se",
+      "file": "us_deck_conc_se.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_cA",
+      "file": "us_deck_metal_cA.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_cB",
+      "file": "us_deck_metal_cB.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_nw",
+      "file": "us_deck_metal_nw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_n",
+      "file": "us_deck_metal_n.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_ne",
+      "file": "us_deck_metal_ne.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_w",
+      "file": "us_deck_metal_w.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_e",
+      "file": "us_deck_metal_e.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_sw",
+      "file": "us_deck_metal_sw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_s",
+      "file": "us_deck_metal_s.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_deck_metal_se",
+      "file": "us_deck_metal_se.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_ridge_l",
+      "file": "us_roof_shingle_ridge_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_ridge_m",
+      "file": "us_roof_shingle_ridge_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_ridge_r",
+      "file": "us_roof_shingle_ridge_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_slope_l",
+      "file": "us_roof_shingle_slope_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_slope_mA",
+      "file": "us_roof_shingle_slope_mA.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_slope_mB",
+      "file": "us_roof_shingle_slope_mB.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_slope_r",
+      "file": "us_roof_shingle_slope_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_eave_l",
+      "file": "us_roof_shingle_eave_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_eave_m",
+      "file": "us_roof_shingle_eave_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_shingle_eave_r",
+      "file": "us_roof_shingle_eave_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_ridge_l",
+      "file": "us_roof_red_ridge_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_ridge_m",
+      "file": "us_roof_red_ridge_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_ridge_r",
+      "file": "us_roof_red_ridge_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_slope_l",
+      "file": "us_roof_red_slope_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_slope_mA",
+      "file": "us_roof_red_slope_mA.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_slope_mB",
+      "file": "us_roof_red_slope_mB.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_slope_r",
+      "file": "us_roof_red_slope_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_eave_l",
+      "file": "us_roof_red_eave_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_eave_m",
+      "file": "us_roof_red_eave_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_red_eave_r",
+      "file": "us_roof_red_eave_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_ridge_l",
+      "file": "us_roof_slate_ridge_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_ridge_m",
+      "file": "us_roof_slate_ridge_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_ridge_r",
+      "file": "us_roof_slate_ridge_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_slope_l",
+      "file": "us_roof_slate_slope_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_slope_mA",
+      "file": "us_roof_slate_slope_mA.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_slope_mB",
+      "file": "us_roof_slate_slope_mB.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_slope_r",
+      "file": "us_roof_slate_slope_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_eave_l",
+      "file": "us_roof_slate_eave_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_eave_m",
+      "file": "us_roof_slate_eave_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_roof_slate_eave_r",
+      "file": "us_roof_slate_eave_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_l",
+      "file": "us_wall_brownstone_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_mA",
+      "file": "us_wall_brownstone_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_mB",
+      "file": "us_wall_brownstone_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_r",
+      "file": "us_wall_brownstone_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_gf_l",
+      "file": "us_wall_brownstone_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_gf_m",
+      "file": "us_wall_brownstone_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_brownstone_gf_r",
+      "file": "us_wall_brownstone_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_l",
+      "file": "us_wall_clapboard_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_mA",
+      "file": "us_wall_clapboard_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_mB",
+      "file": "us_wall_clapboard_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_r",
+      "file": "us_wall_clapboard_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_gf_l",
+      "file": "us_wall_clapboard_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_gf_m",
+      "file": "us_wall_clapboard_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_clapboard_gf_r",
+      "file": "us_wall_clapboard_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_l",
+      "file": "us_wall_suburb_blue_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_mA",
+      "file": "us_wall_suburb_blue_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_mB",
+      "file": "us_wall_suburb_blue_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_r",
+      "file": "us_wall_suburb_blue_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_gf_l",
+      "file": "us_wall_suburb_blue_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_gf_m",
+      "file": "us_wall_suburb_blue_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_suburb_blue_gf_r",
+      "file": "us_wall_suburb_blue_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_l",
+      "file": "us_wall_artdeco_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_mA",
+      "file": "us_wall_artdeco_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_mB",
+      "file": "us_wall_artdeco_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_r",
+      "file": "us_wall_artdeco_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_gf_l",
+      "file": "us_wall_artdeco_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_gf_m",
+      "file": "us_wall_artdeco_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_artdeco_gf_r",
+      "file": "us_wall_artdeco_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_l",
+      "file": "us_wall_glass_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_mA",
+      "file": "us_wall_glass_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_mB",
+      "file": "us_wall_glass_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_r",
+      "file": "us_wall_glass_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_gf_l",
+      "file": "us_wall_glass_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_gf_m",
+      "file": "us_wall_glass_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_glass_gf_r",
+      "file": "us_wall_glass_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_l",
+      "file": "us_wall_diner_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_mA",
+      "file": "us_wall_diner_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_mB",
+      "file": "us_wall_diner_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_r",
+      "file": "us_wall_diner_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_gf_l",
+      "file": "us_wall_diner_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_gf_m",
+      "file": "us_wall_diner_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_wall_diner_gf_r",
+      "file": "us_wall_diner_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_sash",
+      "file": "us_win_sash.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 148,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_sash_lit",
+      "file": "us_win_sash_lit.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 148,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_arched",
+      "file": "us_win_arched.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 150,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_ribbon",
+      "file": "us_win_ribbon.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 192,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_shop_2x1",
+      "file": "us_win_shop_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 420,
+      "dark0Ratio": 0.2
+    },
+    {
+      "id": "us_win_bay_2x1",
+      "file": "us_win_bay_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 422,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_win_garage_2x1",
+      "file": "us_win_garage_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 450,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_door_stoop_2x1",
+      "file": "us_door_stoop_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 374,
+      "dark0Ratio": 0.1337
+    },
+    {
+      "id": "us_door_lobby_2x1",
+      "file": "us_door_lobby_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 448,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_door_porch_1x1",
+      "file": "us_door_porch_1x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 170,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_door_diner_2x1",
+      "file": "us_door_diner_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 432,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_door_warehouse_2x1",
+      "file": "us_door_warehouse_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 456,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_awning_red_2x1",
+      "file": "us_awning_red_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_awning_green_2x1",
+      "file": "us_awning_green_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_awning_blue_2x1",
+      "file": "us_awning_blue_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_sign_diner_2x1",
+      "file": "us_sign_diner_2x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 336,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_sign_motel_1x2",
+      "file": "us_sign_motel_1x2.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "opaquePx": 294,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_water_tower_2x2",
+      "file": "us_prop_water_tower_2x2.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "opaquePx": 444,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_fire_escape_1x2",
+      "file": "us_prop_fire_escape_1x2.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "opaquePx": 226,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_hvac",
+      "file": "us_prop_hvac.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 120,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_chimney",
+      "file": "us_prop_chimney.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 108,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_skylight_2x1",
+      "file": "us_prop_skylight_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 308,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_penthouse_2x2",
+      "file": "us_prop_penthouse_2x2.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "opaquePx": 756,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "us_prop_antenna",
+      "file": "us_prop_antenna.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 70,
+      "dark0Ratio": 0.0
+    }
+  ]
+}

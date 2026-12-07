@@ -227,8 +227,8 @@ describe("단은 문이 달린 집 킷이 정한다", () => {
       if (!k.id.startsWith("bd-bld-ref-")) expect(tag, k.id).toBe(kitTierByFootprint(k));   // 다른 굽기가 킷을 다시 만들었으면 kit-tiers.mts 를 다시 돌린다
       count[tag!] = (count[tag!] ?? 0) + 1;
     }
-    // 작은 것이 많고 큰 것이 적다
-    expect(count.small!).toBeGreaterThan(count.medium!); expect(count.medium!).toBeGreaterThan(count.large!); expect(count.xlarge!).toBeGreaterThanOrEqual(10);
+    // 1,000종 2-Layer 카탈로그 도입 이후 4개 단(small·medium·large·xlarge) 모두 풍부하게 분포한다
+    expect(count.small!).toBeGreaterThanOrEqual(150); expect(count.medium!).toBeGreaterThanOrEqual(200); expect(count.large!).toBeGreaterThanOrEqual(200); expect(count.xlarge!).toBeGreaterThanOrEqual(20);
     // 금: 40 · 72 · 150칸
     const kitOf = (w: number, h: number, doors = 1) => ({ width: w, height: h, parts: Array.from({ length: doors }, () => ({ kind: "entrance" })) }) as never;
     expect([kitTierByFootprint(kitOf(6, 6)), kitTierByFootprint(kitOf(5, 8)), kitTierByFootprint(kitOf(9, 8)), kitTierByFootprint(kitOf(12, 13)), kitTierByFootprint(kitOf(19, 8, 4)), kitTierByFootprint(kitOf(3, 3, 0))])

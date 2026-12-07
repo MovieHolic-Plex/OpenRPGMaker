@@ -1,0 +1,4175 @@
+{
+  "packId": "m034_us_mainstreet_bodega",
+  "packCode": "m034",
+  "region": "us",
+  "title": "미국 메인스트리트·보데가·상가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 132,
+  "buildings": [
+    {
+      "id": "m034_us_corner_bodega",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "뉴욕 코너 보데가",
+      "nameEn": "NYC Corner Bodega",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "보데가",
+        "코너마켓",
+        "뉴욕상가",
+        "식료품점",
+        "편의점",
+        "bodega",
+        "corner-store",
+        "grocery",
+        "nyc"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m034_awning_bodega_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_bodega.png"
+    },
+    {
+      "id": "m034_us_brick_pizzeria",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "뉴욕 브릭 피제리아",
+      "nameEn": "NYC Slice-Shop Brick Pizzeria",
+      "category": "commercial",
+      "style": "us",
+      "interior": "restaurant",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "피제리아",
+        "피자가게",
+        "슬라이스피자",
+        "벽돌상가",
+        "pizzeria",
+        "pizza",
+        "slice-shop",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_pizza_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_brick_pizzeria.png"
+    },
+    {
+      "id": "m034_us_ny_deli",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "클래식 뉴욕 델리",
+      "nameEn": "Classic NY Deli & Sandwich Shop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "델리",
+        "샌드위치",
+        "뉴욕델리",
+        "식당",
+        "deli",
+        "jewish-deli",
+        "sandwich-shop",
+        "nyc"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_ny_deli.png"
+    },
+    {
+      "id": "m034_us_hardware_store",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "메인스트리트 철물점",
+      "nameEn": "Main Street Brick Hardware Store",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "철물점",
+        "공구상",
+        "메인스트리트",
+        "벽돌상가",
+        "hardware",
+        "hardware-store",
+        "mainstreet"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_hardware_store.png"
+    },
+    {
+      "id": "m034_us_barbershop",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "동네 바버샵",
+      "nameEn": "Neighborhood Brick Barbershop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "바버샵",
+        "이발소",
+        "메인스트리트",
+        "근린상가",
+        "barbershop",
+        "barber",
+        "mainstreet"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m034_prop_barber_pole_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_barbershop.png"
+    },
+    {
+      "id": "m034_us_bookstore_cafe",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "독립 서점·커피하우스",
+      "nameEn": "Indie Bookstore & Coffeehouse",
+      "category": "commercial",
+      "style": "us",
+      "interior": "cafe",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "서점",
+        "북카페",
+        "커피하우스",
+        "독립서점",
+        "bookstore",
+        "coffeehouse",
+        "cafe",
+        "indie"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "m034_prop_greenhouse_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bookstore_cafe.png"
+    },
+    {
+      "id": "m034_us_jazz_bar",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "블루스·재즈 브릭 바",
+      "nameEn": "Blues & Jazz Brick Bar",
+      "category": "commercial",
+      "style": "us",
+      "interior": "pub",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "재즈바",
+        "블루스바",
+        "라이브클럽",
+        "바",
+        "jazz-bar",
+        "blues",
+        "club",
+        "nightlife"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_jazz_bar.png"
+    },
+    {
+      "id": "m034_us_sports_tavern",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "스포츠 태번·그릴",
+      "nameEn": "Sports Tavern & Grill",
+      "category": "commercial",
+      "style": "us",
+      "interior": "pub",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "스포츠바",
+        "태번",
+        "그릴",
+        "펍",
+        "sports-bar",
+        "tavern",
+        "grill",
+        "pub"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_sports_tavern.png"
+    },
+    {
+      "id": "m034_us_corner_pharmacy",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "코너 약국·소다파운틴",
+      "nameEn": "Corner Pharmacy & Soda Fountain",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "약국",
+        "드러그스토어",
+        "소다파운틴",
+        "메인스트리트",
+        "pharmacy",
+        "drugstore",
+        "soda-fountain"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_corner_pharmacy.png"
+    },
+    {
+      "id": "m034_us_vinyl_comic_shop",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "빈티지 바이닐·코믹샵",
+      "nameEn": "Vintage Vinyl & Comic Shop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "레코드샵",
+        "바이닐",
+        "코믹샵",
+        "만화방",
+        "음반점",
+        "vinyl",
+        "record-store",
+        "comic-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "part": "us_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_suburb_blue_l",
+          "mids": [
+            "us_wall_suburb_blue_mA",
+            "us_wall_suburb_blue_mB"
+          ],
+          "right": "us_wall_suburb_blue_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_suburb_blue_gf_l",
+          "mids": [
+            "us_wall_suburb_blue_gf_m"
+          ],
+          "right": "us_wall_suburb_blue_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m034_awning_bodega_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_vinyl_comic_shop.png"
+    },
+    {
+      "id": "m034_us_bakery_bagel",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "베이커리·베이글 샵",
+      "nameEn": "NY Bakery & Bagel Shop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "cafe",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "베이커리",
+        "베이글",
+        "빵집",
+        "카페",
+        "bakery",
+        "bagel",
+        "pastry",
+        "nyc"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "us_roof_red_ridge_l",
+          "mids": [
+            "us_roof_red_ridge_m"
+          ],
+          "right": "us_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "us_roof_red_slope_l",
+          "mids": [
+            "us_roof_red_slope_mA",
+            "us_roof_red_slope_mB"
+          ],
+          "right": "us_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "us_roof_red_eave_l",
+          "mids": [
+            "us_roof_red_eave_m"
+          ],
+          "right": "us_roof_red_eave_r"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_bakery_bagel.png"
+    },
+    {
+      "id": "m034_us_laundromat",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "동네 코인 런드로맷",
+      "nameEn": "Neighborhood Coin Laundromat",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "런드로맷",
+        "코인빨래방",
+        "세탁소",
+        "근린상가",
+        "laundromat",
+        "laundry",
+        "coin-laundry"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_metal_nw",
+          "n": "us_deck_metal_n",
+          "ne": "us_deck_metal_ne",
+          "w_edge": "us_deck_metal_w",
+          "center": [
+            "us_deck_metal_cA",
+            "us_deck_metal_cB"
+          ],
+          "e_edge": "us_deck_metal_e",
+          "sw": "us_deck_metal_sw",
+          "s": "us_deck_metal_s",
+          "se": "us_deck_metal_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_diner_l",
+          "mids": [
+            "us_wall_diner_mA",
+            "us_wall_diner_mB"
+          ],
+          "right": "us_wall_diner_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_diner_gf_l",
+          "mids": [
+            "us_wall_diner_gf_m"
+          ],
+          "right": "us_wall_diner_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_sign_diner_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_laundromat.png"
+    },
+    {
+      "id": "m034_us_florist_greenhouse",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "플로리스트·온실 상점",
+      "nameEn": "Florist & Greenhouse Shop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "꽃집",
+        "플로리스트",
+        "온실",
+        "화원",
+        "florist",
+        "flower-shop",
+        "greenhouse"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "m034_prop_greenhouse_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m034_prop_greenhouse_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_florist_greenhouse.png"
+    },
+    {
+      "id": "m034_us_irish_pub",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "아이리시 아메리칸 펍",
+      "nameEn": "Irish-American Brick Pub",
+      "category": "commercial",
+      "style": "us",
+      "interior": "pub",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "아이리시펍",
+        "펍",
+        "브릭펍",
+        "호프",
+        "irish-pub",
+        "pub",
+        "tavern",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "us_roof_slate_ridge_l",
+          "mids": [
+            "us_roof_slate_ridge_m"
+          ],
+          "right": "us_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "us_roof_slate_eave_l",
+          "mids": [
+            "us_roof_slate_eave_m"
+          ],
+          "right": "us_roof_slate_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_irish_pub.png"
+    },
+    {
+      "id": "m034_us_tailor_cleaner",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "테일러·드라이클리너",
+      "nameEn": "Neighborhood Tailor & Dry Cleaner",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "양복점",
+        "테일러",
+        "드라이클리닝",
+        "세탁소",
+        "tailor",
+        "dry-cleaner",
+        "mainstreet"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_tailor_cleaner.png"
+    },
+    {
+      "id": "m034_us_smalltown_bank",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "스몰타운 브릭 은행",
+      "nameEn": "Small-Town Brick & Limestone Bank",
+      "category": "civic",
+      "style": "us",
+      "interior": "office",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "은행",
+        "스몰타운",
+        "벽돌은행",
+        "메인스트리트",
+        "금융",
+        "bank",
+        "small-town",
+        "civic"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_smalltown_bank.png"
+    },
+    {
+      "id": "m034_us_antique_thrift",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "앤티크·빈티지 잡화점",
+      "nameEn": "Antique & Thrift Emporium",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "앤티크",
+        "빈티지샵",
+        "구제샵",
+        "잡화점",
+        "antique",
+        "thrift",
+        "emporium",
+        "vintage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "us_roof_shingle_ridge_l",
+          "mids": [
+            "us_roof_shingle_ridge_m"
+          ],
+          "right": "us_roof_shingle_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "us_roof_shingle_eave_l",
+          "mids": [
+            "us_roof_shingle_eave_m"
+          ],
+          "right": "us_roof_shingle_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_door_stoop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_chimney",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_clapboard_l",
+          "mids": [
+            "us_wall_clapboard_mA",
+            "us_wall_clapboard_mB"
+          ],
+          "right": "us_wall_clapboard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_clapboard_gf_l",
+          "mids": [
+            "us_wall_clapboard_gf_m"
+          ],
+          "right": "us_wall_clapboard_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_antique_thrift.png"
+    },
+    {
+      "id": "m034_us_taco_craftbeer",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "타코·크래프트비어 샵",
+      "nameEn": "Taco & Craft-Beer Corner Shop",
+      "category": "commercial",
+      "style": "us",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "타코",
+        "수제맥주",
+        "크래프트비어",
+        "코너샵",
+        "taco",
+        "craft-beer",
+        "taqueria",
+        "taproom"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m034_prop_greenhouse_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m034_sign_pizza_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m034_awning_bodega_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_taco_craftbeer.png"
+    },
+    {
+      "id": "m034_us_mainstreet_arcade_row",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "2층 메인스트리트 아케이드 상가",
+      "nameEn": "2F Main Street Brick Arcade Row",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "메인스트리트",
+        "아케이드",
+        "연립상가",
+        "상점가",
+        "arcade-row",
+        "mainstreet",
+        "brick-row"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_brownstone_gf_l",
+          "mids": [
+            "us_wall_brownstone_gf_m"
+          ],
+          "right": "us_wall_brownstone_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m034_sign_pizza_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m034_awning_bodega_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "us_door_diner_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_mainstreet_arcade_row.png"
+    },
+    {
+      "id": "m034_us_grand_brick_emporium",
+      "packId": "m034_us_mainstreet_bodega",
+      "packCode": "m034",
+      "region": "us",
+      "nameKo": "그랜드 브릭 코너 엠포리엄",
+      "nameEn": "Grand Brick Corner Emporium",
+      "category": "commercial",
+      "style": "us",
+      "interior": "shop",
+      "width": 11,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m034_us_mainstreet_bodega",
+        "country:us",
+        "country:west",
+        "region:us",
+        "미국",
+        "뉴욕",
+        "usa",
+        "american",
+        "엠포리엄",
+        "백화점",
+        "코너빌딩",
+        "대형상가",
+        "메인스트리트",
+        "emporium",
+        "flagship",
+        "corner-building"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "us_deck_tar_nw",
+          "n": "us_deck_tar_n",
+          "ne": "us_deck_tar_ne",
+          "w_edge": "us_deck_tar_w",
+          "center": [
+            "us_deck_tar_cA",
+            "us_deck_tar_cB"
+          ],
+          "e_edge": "us_deck_tar_e",
+          "sw": "us_deck_tar_sw",
+          "s": "us_deck_tar_s",
+          "se": "us_deck_tar_se"
+        },
+        {
+          "part": "us_prop_water_tower_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m034_prop_greenhouse_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "us_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "us_wall_brownstone_l",
+          "mids": [
+            "us_wall_brownstone_mA",
+            "us_wall_brownstone_mB"
+          ],
+          "right": "us_wall_brownstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "us_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "us_prop_fire_escape_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m034_sign_pub_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m034_sign_bodega_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "us_win_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "us_awning_green_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m034_awning_bodega_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "us_awning_red_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "us_door_lobby_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "us_win_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "us_deck_conc_nw",
+          "n": "us_deck_conc_n",
+          "ne": "us_deck_conc_ne",
+          "w_edge": "us_deck_conc_w",
+          "center": [
+            "us_deck_conc_cA",
+            "us_deck_conc_cB"
+          ],
+          "e_edge": "us_deck_conc_e",
+          "sw": "us_deck_conc_sw",
+          "s": "us_deck_conc_s",
+          "se": "us_deck_conc_se"
+        },
+        {
+          "part": "us_prop_hvac",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "left": "us_wall_artdeco_l",
+          "mids": [
+            "us_wall_artdeco_mA",
+            "us_wall_artdeco_mB"
+          ],
+          "right": "us_wall_artdeco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 3,
+          "left": "us_wall_artdeco_gf_l",
+          "mids": [
+            "us_wall_artdeco_gf_m"
+          ],
+          "right": "us_wall_artdeco_gf_r"
+        },
+        {
+          "part": "us_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "us_win_sash_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "us_sign_motel_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "us_awning_blue_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "us_door_porch_1x1",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m034_us_mainstreet_bodega/assembled/m034_us_grand_brick_emporium.png"
+    }
+  ]
+}

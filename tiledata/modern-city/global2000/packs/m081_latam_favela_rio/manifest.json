@@ -1,0 +1,5442 @@
+{
+  "packId": "m081_latam_favela_rio",
+  "packCode": "m081",
+  "region": "latam",
+  "title": "브라질 리우·상파울루 계단식 파벨라 주택·코너 바·삼바 카페 20종",
+  "count": 20,
+  "uniqueTilesInPack": 123,
+  "buildings": [
+    {
+      "id": "m081_rocinha_stepped_brick_house",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "호시냐 계단식 적벽돌 파벨라 주택",
+      "nameEn": "Rocinha Stepped Brick Favela House",
+      "category": "residential",
+      "style": "br-favela-brick",
+      "interior": "house",
+      "width": 7,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "호시냐",
+        "적벽돌",
+        "계단식주택",
+        "라제",
+        "rocinha",
+        "brick-house",
+        "stepped",
+        "laje"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_rocinha_stepped_brick_house.png"
+    },
+    {
+      "id": "m081_boteco_esquina_samba",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "코너 삼바 보테코 바",
+      "nameEn": "Corner Samba Boteco Bar",
+      "category": "restaurant",
+      "style": "br-boteco-bar",
+      "interior": "bar",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:restaurant",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "보테코",
+        "코너바",
+        "삼바바",
+        "선술집",
+        "boteco",
+        "corner-bar",
+        "samba",
+        "pub"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_sign_cantina_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_boteco_esquina_samba.png"
+    },
+    {
+      "id": "m081_santa_teresa_samba_cafe",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "산타테레자 테라스 삼바 카페",
+      "nameEn": "Santa Teresa Terrace Samba Cafe",
+      "category": "cafe",
+      "style": "br-santa-teresa",
+      "interior": "cafe",
+      "width": 8,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cafe",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "산타테레자",
+        "삼바카페",
+        "테라스카페",
+        "보헤미안",
+        "santa-teresa",
+        "samba-cafe",
+        "terrace",
+        "cafe"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_door_colonial_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_santa_teresa_samba_cafe.png"
+    },
+    {
+      "id": "m081_vidigal_duplex_laje",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "비지갈 옥상 라제 복층 주택",
+      "nameEn": "Vidigal Rooftop Laje Duplex",
+      "category": "residential",
+      "style": "br-favela-duplex",
+      "interior": "house",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "비지갈",
+        "복층주택",
+        "라제",
+        "옥상테라스",
+        "vidigal",
+        "duplex",
+        "laje",
+        "hillside"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 7
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vidigal_duplex_laje.png"
+    },
+    {
+      "id": "m081_padaria_morro_bakery",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "언덕길 파다리아 동네 빵집",
+      "nameEn": "Hillside Padaria Neighborhood Bakery",
+      "category": "cafe",
+      "style": "br-padaria-shop",
+      "interior": "bakery",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cafe",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "파다리아",
+        "빵집",
+        "베이커리",
+        "동네상점",
+        "padaria",
+        "bakery",
+        "cafe",
+        "storefront"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_sign_cantina_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_padaria_morro_bakery.png"
+    },
+    {
+      "id": "m081_barbearia_lapa_shop",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "라파 모자이크 바버숍·이발소",
+      "nameEn": "Lapa Mosaic Barbershop",
+      "category": "service",
+      "style": "br-lapa-shop",
+      "interior": "barbershop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:service",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "라파",
+        "바버숍",
+        "이발소",
+        "모자이크",
+        "lapa",
+        "barbershop",
+        "barbearia",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_barbearia_lapa_shop.png"
+    },
+    {
+      "id": "m081_selaron_mosaic_townhouse",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "셀라론 계단 모자이크 연립주택",
+      "nameEn": "Selaron Mosaic Stepped Townhouse",
+      "category": "residential",
+      "style": "br-selaron-hillside",
+      "interior": "house",
+      "width": 7,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "셀라론",
+        "모자이크",
+        "계단주택",
+        "연립주택",
+        "selaron",
+        "mosaic",
+        "townhouse",
+        "hillside"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_selaron_mosaic_townhouse.png"
+    },
+    {
+      "id": "m081_heliopolis_sp_corner_bar",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "상파울루 엘리오폴리스 코너 바·상가",
+      "nameEn": "Sao Paulo Heliopolis Corner Bar and Market",
+      "category": "commercial",
+      "style": "br-sp-favela",
+      "interior": "bar",
+      "width": 9,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "엘리오폴리스",
+        "코너바",
+        "상가주택",
+        "상파울루파벨라",
+        "heliopolis",
+        "corner-bar",
+        "market",
+        "mixed-use"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_sign_cantina_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_heliopolis_sp_corner_bar.png"
+    },
+    {
+      "id": "m081_favela_acai_juice_kiosk",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "아사이·열대주스 골목 키오스크",
+      "nameEn": "Acai and Tropical Juice Alley Kiosk",
+      "category": "cafe",
+      "style": "br-juice-kiosk",
+      "interior": "cafe",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cafe",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "아사이",
+        "주스바",
+        "키오스크",
+        "골목카페",
+        "acai",
+        "juice-bar",
+        "kiosk",
+        "tropical"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_acai_juice_kiosk.png"
+    },
+    {
+      "id": "m081_morro_azul_terrace_duplex",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "청색 함석지붕 언덕 복층 주택",
+      "nameEn": "Blue Tin-Roof Hillside Duplex",
+      "category": "residential",
+      "style": "br-favela-tin",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "함석지붕",
+        "청색지붕",
+        "복층주택",
+        "언덕주택",
+        "tin-roof",
+        "hillside",
+        "duplex",
+        "terrace"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_morro_azul_terrace_duplex.png"
+    },
+    {
+      "id": "m081_churrasquinho_laje_grill",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "옥상 라제 슈하스쿠 바비큐 펍",
+      "nameEn": "Rooftop Laje Churrasco Grill Pub",
+      "category": "restaurant",
+      "style": "br-laje-pub",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:restaurant",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "슈하스쿠",
+        "바비큐",
+        "라제펍",
+        "그릴바",
+        "churrasco",
+        "bbq",
+        "laje",
+        "grill-pub"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_churrasquinho_laje_grill.png"
+    },
+    {
+      "id": "m081_vila_madalena_art_cafe",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "빌라 마달레나 벽화 아트 카페",
+      "nameEn": "Vila Madalena Mural Art Cafe",
+      "category": "cafe",
+      "style": "br-sp-art-cafe",
+      "interior": "cafe",
+      "width": 8,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:cafe",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "빌라마달레나",
+        "벽화카페",
+        "아트카페",
+        "모던파벨라",
+        "vila-madalena",
+        "mural",
+        "art-cafe",
+        "brise-soleil"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_modern_nw",
+          "n": "la_deck_modern_n",
+          "ne": "la_deck_modern_ne",
+          "w_edge": "la_deck_modern_w",
+          "e_edge": "la_deck_modern_e",
+          "sw": "la_deck_modern_sw",
+          "s": "la_deck_modern_s",
+          "se": "la_deck_modern_se",
+          "center": [
+            "la_deck_modern_cA",
+            "la_deck_modern_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_modern_l",
+          "mids": [
+            "la_wall_modern_mA",
+            "la_wall_modern_mB"
+          ],
+          "right": "la_wall_modern_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "la_win_brise",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_brise",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_glass_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_vila_madalena_art_cafe.png"
+    },
+    {
+      "id": "m081_compact_tijolo_starter_home",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "소형 적벽돌 라제 파벨라 주택",
+      "nameEn": "Compact Exposed-Brick Laje Home",
+      "category": "residential",
+      "style": "br-favela-compact",
+      "interior": "house",
+      "width": 4,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "소형주택",
+        "적벽돌",
+        "라제",
+        "단독주택",
+        "compact",
+        "brick-home",
+        "laje",
+        "starter"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_compact_tijolo_starter_home.png"
+    },
+    {
+      "id": "m081_mini_pastelaria_corner",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "골목 파스텔 튀김·간식 코너점",
+      "nameEn": "Alleyway Pastelaria Snack Corner",
+      "category": "restaurant",
+      "style": "br-pastelaria",
+      "interior": "snack_shop",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:restaurant",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "파스텔라리아",
+        "간식점",
+        "분식",
+        "코너상점",
+        "pastelaria",
+        "snack-shop",
+        "street-food"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mini_pastelaria_corner.png"
+    },
+    {
+      "id": "m081_favela_samba_school_hall",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "파벨라 삼바 스쿨·타악 연습실",
+      "nameEn": "Favela Samba School and Percussion Hall",
+      "category": "cultural",
+      "style": "br-samba-quadra",
+      "interior": "community_hall",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "삼바스쿨",
+        "콰드라",
+        "연습실",
+        "문화회관",
+        "카니발",
+        "samba-school",
+        "quadra",
+        "carnival",
+        "music-hall"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "la_prop_sat_dish",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_favela_samba_school_hall.png"
+    },
+    {
+      "id": "m081_bixiga_sp_cantina_duplex",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "상파울루 비시가 계단식 칸티나 주택",
+      "nameEn": "Sao Paulo Bixiga Stepped Cantina Duplex",
+      "category": "restaurant",
+      "style": "br-bixiga-cantina",
+      "interior": "restaurant",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:restaurant",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "비시가",
+        "칸티나",
+        "식당주택",
+        "이탈리아브라질",
+        "bixiga",
+        "cantina",
+        "trattoria",
+        "duplex"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "la_roof_terra_ridge_l",
+          "mids": [
+            "la_roof_terra_ridge_m"
+          ],
+          "right": "la_roof_terra_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "la_roof_terra_eave_l",
+          "mids": [
+            "la_roof_terra_eave_m"
+          ],
+          "right": "la_roof_terra_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "la_sign_cantina_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_awning_red_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_awning_orange_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "la_win_arched",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_bixiga_sp_cantina_duplex.png"
+    },
+    {
+      "id": "m081_mercadinho_terrace_house",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "언덕 메르카지뉴 식료품점·주택",
+      "nameEn": "Hillside Mercadinho Grocery and Flat",
+      "category": "commercial",
+      "style": "br-mercadinho",
+      "interior": "grocery",
+      "width": 8,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "메르카지뉴",
+        "식료품점",
+        "동네마트",
+        "상가주택",
+        "mercadinho",
+        "grocery",
+        "mini-market",
+        "storefront"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_yellow_gf_l",
+          "mids": [
+            "la_wall_yellow_gf_m"
+          ],
+          "right": "la_wall_yellow_gf_r"
+        },
+        {
+          "part": "la_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "la_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_awning_teal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_mercadinho_terrace_house.png"
+    },
+    {
+      "id": "m081_laje_music_bar_terrace",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "리우 야경 라제 루프탑 삼바 바",
+      "nameEn": "Rio Rooftop Laje Samba Bar and Terrace",
+      "category": "restaurant",
+      "style": "br-laje-rooftop-bar",
+      "interior": "bar",
+      "width": 10,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:restaurant",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "루프탑바",
+        "라제바",
+        "야경바",
+        "삼바클럽",
+        "rooftop-bar",
+        "laje",
+        "samba-bar",
+        "nightlife"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_terra_nw",
+          "n": "la_deck_terra_n",
+          "ne": "la_deck_terra_ne",
+          "w_edge": "la_deck_terra_w",
+          "e_edge": "la_deck_terra_e",
+          "sw": "la_deck_terra_sw",
+          "s": "la_deck_terra_s",
+          "se": "la_deck_terra_se",
+          "center": [
+            "la_deck_terra_cA",
+            "la_deck_terra_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 2,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "la_prop_bougainvillea_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "la_win_arched",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "la_win_arched",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_sign_cantina_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "la_sign_vert_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "la_door_cantina_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_laje_music_bar_terrace.png"
+    },
+    {
+      "id": "m081_oficina_moto_brick_house",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "파벨라 오토바이 수리점·적벽돌 주택",
+      "nameEn": "Favela Moto Repair Shop and Brick Flat",
+      "category": "service",
+      "style": "br-favela-workshop",
+      "interior": "workshop",
+      "width": 6,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "수리점",
+        "오토바이정비",
+        "적벽돌",
+        "작업실",
+        "oficina",
+        "workshop",
+        "moto-repair",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "la_prop_tinaco_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_door_shutter_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_oficina_moto_brick_house.png"
+    },
+    {
+      "id": "m081_escadaria_triple_favela_row",
+      "packId": "m081_latam_favela_rio",
+      "packCode": "m081",
+      "region": "latam",
+      "nameKo": "리우 삼단 계단식 컬러 파벨라 연립",
+      "nameEn": "Rio Three-Tier Stepped Colorful Favela Row",
+      "category": "residential",
+      "style": "br-favela-cluster",
+      "interior": "apartment",
+      "width": 10,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m081_latam_favela_rio",
+        "country:latam",
+        "region:latam",
+        "남미",
+        "중남미",
+        "latin-america",
+        "country:br",
+        "브라질",
+        "리우",
+        "리우데자네이루",
+        "상파울루",
+        "파벨라",
+        "brazil",
+        "rio",
+        "sao-paulo",
+        "favela",
+        "계단식연립",
+        "컬러파벨라",
+        "언덕마을",
+        "다세대주택",
+        "stepped-row",
+        "colorful",
+        "hillside-cluster",
+        "escadaria"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "left": "la_roof_tin_blue_ridge_l",
+          "mids": [
+            "la_roof_tin_blue_ridge_m"
+          ],
+          "right": "la_roof_tin_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "la_roof_tin_blue_eave_l",
+          "mids": [
+            "la_roof_tin_blue_eave_m"
+          ],
+          "right": "la_roof_tin_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_pink_l",
+          "mids": [
+            "la_wall_pink_mA",
+            "la_wall_pink_mB"
+          ],
+          "right": "la_wall_pink_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "la_wall_pink_gf_l",
+          "mids": [
+            "la_wall_pink_gf_m"
+          ],
+          "right": "la_wall_pink_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "la_deck_conc_nw",
+          "n": "la_deck_conc_n",
+          "ne": "la_deck_conc_ne",
+          "w_edge": "la_deck_conc_w",
+          "e_edge": "la_deck_conc_e",
+          "sw": "la_deck_conc_sw",
+          "s": "la_deck_conc_s",
+          "se": "la_deck_conc_se",
+          "center": [
+            "la_deck_conc_cA",
+            "la_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "la_wall_yellow_l",
+          "mids": [
+            "la_wall_yellow_mA",
+            "la_wall_yellow_mB"
+          ],
+          "right": "la_wall_yellow_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "left": "la_wall_brick_l",
+          "mids": [
+            "la_wall_brick_mA",
+            "la_wall_brick_mB"
+          ],
+          "right": "la_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
+          "left": "la_wall_brick_gf_l",
+          "mids": [
+            "la_wall_brick_gf_m"
+          ],
+          "right": "la_wall_brick_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "la_roof_tin_red_ridge_l",
+          "mids": [
+            "la_roof_tin_red_ridge_m"
+          ],
+          "right": "la_roof_tin_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "la_roof_tin_red_eave_l",
+          "mids": [
+            "la_roof_tin_red_eave_m"
+          ],
+          "right": "la_roof_tin_red_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "la_wall_teal_l",
+          "mids": [
+            "la_wall_teal_mA",
+            "la_wall_teal_mB"
+          ],
+          "right": "la_wall_teal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "left": "la_wall_teal_gf_l",
+          "mids": [
+            "la_wall_teal_gf_m"
+          ],
+          "right": "la_wall_teal_gf_r"
+        },
+        {
+          "part": "m081_prop_laje_tank_wash_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "la_win_colonial_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "la_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m081_prop_mosaic_mural_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m081_win_cobogo_louver_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m081_awning_tin_leanto_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m081_awning_samba_bar_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m081_door_hillside_stair_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "la_door_house_1x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m081_latam_favela_rio/assembled/m081_escadaria_triple_favela_row.png"
+    }
+  ]
+}

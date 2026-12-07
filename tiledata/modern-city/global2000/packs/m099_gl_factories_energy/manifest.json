@@ -1,0 +1,5752 @@
+{
+  "packId": "m099_gl_factories_energy",
+  "packCode": "m099",
+  "region": "global",
+  "title": "글로벌 스마트 공장·물류센터·발전소·데이터센터·정수장·항만 크레인 창고 20종",
+  "count": 20,
+  "uniqueTilesInPack": 134,
+  "buildings": [
+    {
+      "id": "m099_ev_smart_gigafactory",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "글로벌 스마트 전기차 기가팩토리",
+      "nameEn": "Global EV Smart Gigafactory",
+      "category": "industrial",
+      "style": "global-smart-factory",
+      "interior": "smart_factory",
+      "width": 15,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "smart-factory",
+        "gigafactory",
+        "ev-factory",
+        "factory",
+        "스마트공장",
+        "기가팩토리",
+        "전기차공장",
+        "자동화공장",
+        "산업단지",
+        "공장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 7,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 12,
+          "y": 9
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_ev_smart_gigafactory.png"
+    },
+    {
+      "id": "m099_semiconductor_euv_fab",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "반도체 EUV 클린룸 메가팹",
+      "nameEn": "Semiconductor EUV Cleanroom Megafab",
+      "category": "industrial",
+      "style": "global-semiconductor-fab",
+      "interior": "cleanroom_fab",
+      "width": 14,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "semiconductor",
+        "fab",
+        "cleanroom",
+        "foundry",
+        "factory",
+        "반도체공장",
+        "반도체팹",
+        "클린룸",
+        "파운드리",
+        "첨단공장",
+        "스마트공장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_semiconductor_euv_fab.png"
+    },
+    {
+      "id": "m099_hyperscale_ai_datacenter",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "하이퍼스케일 AI 클라우드 데이터센터",
+      "nameEn": "Hyperscale AI Cloud Data Center",
+      "category": "infra",
+      "style": "global-datacenter",
+      "interior": "data_center",
+      "width": 14,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "data-center",
+        "datacenter",
+        "cloud",
+        "ai-server",
+        "server-farm",
+        "데이터센터",
+        "클라우드",
+        "서버센터",
+        "AI데이터센터",
+        "전산센터",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_hyperscale_ai_datacenter.png"
+    },
+    {
+      "id": "m099_thermal_cooling_power_plant",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "복합화력·냉각탑 대형 발전소",
+      "nameEn": "Combined-Cycle Thermal & Cooling Tower Power Plant",
+      "category": "infra",
+      "style": "global-power-plant",
+      "interior": "power_plant",
+      "width": 15,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "power-plant",
+        "thermal-power",
+        "cooling-tower",
+        "energy",
+        "utility",
+        "발전소",
+        "화력발전소",
+        "복합화력",
+        "냉각탑",
+        "에너지",
+        "전력시설",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 10,
+          "w": 6,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m099_prop_cooling_stacks_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_cooling_stacks_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 11,
+          "y": 10
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_thermal_cooling_power_plant.png"
+    },
+    {
+      "id": "m099_automated_logistics_megahub",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "스마트 자동화 풀필먼트 물류센터",
+      "nameEn": "Automated Fulfillment Logistics Megahub",
+      "category": "industrial",
+      "style": "global-logistics-hub",
+      "interior": "logistics_warehouse",
+      "width": 15,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "logistics",
+        "warehouse",
+        "fulfillment",
+        "distribution-center",
+        "freight",
+        "물류센터",
+        "풀필먼트",
+        "자동화물류",
+        "택배터미널",
+        "대형창고",
+        "물류허브"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 12,
+          "y": 7
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_automated_logistics_megahub.png"
+    },
+    {
+      "id": "m099_port_gantry_container_warehouse",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "항만 크레인 컨테이너 보세창고",
+      "nameEn": "Port Gantry Container Warehouse",
+      "category": "industrial",
+      "style": "global-port-warehouse",
+      "interior": "port_warehouse",
+      "width": 14,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "port",
+        "harbor",
+        "container-warehouse",
+        "crane",
+        "maritime",
+        "cargo",
+        "항만창고",
+        "항만크레인",
+        "컨테이너창고",
+        "보세창고",
+        "부두창고",
+        "항만물류"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "gl_roof_steel_slope_l",
+          "mids": [
+            "gl_roof_steel_slope_mA",
+            "gl_roof_steel_slope_mB"
+          ],
+          "right": "gl_roof_steel_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_port_gantry_container_warehouse.png"
+    },
+    {
+      "id": "m099_municipal_water_treatment_plant",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "광역 상수도 정수장·침전 돔 시설",
+      "nameEn": "Municipal Water Treatment & Clarification Plant",
+      "category": "infra",
+      "style": "global-water-plant",
+      "interior": "water_plant",
+      "width": 13,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "water-treatment",
+        "clarifier",
+        "waterworks",
+        "utility",
+        "municipal",
+        "정수장",
+        "상수도",
+        "취수장",
+        "침전지",
+        "수처리시설",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 1,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 6,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_municipal_water_treatment_plant.png"
+    },
+    {
+      "id": "m099_solar_bess_energy_station",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "태양광 인버터·ESS 에너지 저장 발전소",
+      "nameEn": "Solar Inverter & BESS Energy Storage Station",
+      "category": "infra",
+      "style": "global-solar-energy",
+      "interior": "power_station",
+      "width": 11,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "solar-power",
+        "bess",
+        "energy-storage",
+        "renewable",
+        "power-plant",
+        "태양광발전소",
+        "에너지저장장치",
+        "ESS",
+        "신재생에너지",
+        "친환경발전소",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_solar_bess_energy_station.png"
+    },
+    {
+      "id": "m099_geothermal_steam_powerhouse",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "지열 증기 터빈 발전소",
+      "nameEn": "Geothermal Steam Turbine Power Plant",
+      "category": "infra",
+      "style": "global-geothermal",
+      "interior": "power_plant",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "geothermal",
+        "steam-turbine",
+        "power-plant",
+        "renewable",
+        "energy",
+        "지열발전소",
+        "증기발전소",
+        "터빈동",
+        "친환경발전소",
+        "발전소",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m099_prop_cooling_stacks_3x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_geothermal_steam_powerhouse.png"
+    },
+    {
+      "id": "m099_edge_cloud_colocation_hub",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "도심 엣지 클라우드 데이터센터",
+      "nameEn": "Urban Edge Cloud Colocation Data Center",
+      "category": "infra",
+      "style": "global-datacenter",
+      "interior": "data_center",
+      "width": 9,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "edge-datacenter",
+        "colocation",
+        "data-center",
+        "cloud",
+        "telecom",
+        "엣지데이터센터",
+        "데이터센터",
+        "통신국사",
+        "클라우드센터",
+        "서버빌딩",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_edge_cloud_colocation_hub.png"
+    },
+    {
+      "id": "m099_cold_chain_refrigeration_hub",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "스마트 콜드체인 저온 물류창고",
+      "nameEn": "Smart Cold-Chain Refrigeration Warehouse",
+      "category": "industrial",
+      "style": "global-cold-chain",
+      "interior": "cold_warehouse",
+      "width": 12,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "cold-chain",
+        "refrigeration",
+        "logistics",
+        "warehouse",
+        "food-hub",
+        "콜드체인",
+        "저온물류창고",
+        "냉동창고",
+        "신선물류",
+        "물류센터",
+        "창고"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_cold_chain_refrigeration_hub.png"
+    },
+    {
+      "id": "m099_coastal_desalination_plant",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "해수담수화 역삼투 플랜트",
+      "nameEn": "Coastal Reverse-Osmosis Desalination Plant",
+      "category": "infra",
+      "style": "global-desalination",
+      "interior": "water_plant",
+      "width": 13,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "desalination",
+        "water-treatment",
+        "coastal",
+        "reverse-osmosis",
+        "utility",
+        "해수담수화",
+        "담수화플랜트",
+        "정수장",
+        "수처리",
+        "플랜트",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_coastal_desalination_plant.png"
+    },
+    {
+      "id": "m099_urban_hv_substation",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "도심 고압 변전소·전력제어동",
+      "nameEn": "Urban High-Voltage Power Substation",
+      "category": "infra",
+      "style": "global-substation",
+      "interior": "substation",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "substation",
+        "power-grid",
+        "transformer",
+        "utility",
+        "energy",
+        "변전소",
+        "고압변전소",
+        "전력제어동",
+        "배전소",
+        "전력인프라",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_urban_hv_substation.png"
+    },
+    {
+      "id": "m099_robotics_cnc_factory",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "정밀 로보틱스·CNC 스마트 공장",
+      "nameEn": "Precision Robotics & CNC Smart Factory",
+      "category": "industrial",
+      "style": "global-smart-factory",
+      "interior": "smart_factory",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "robotics",
+        "cnc",
+        "smart-factory",
+        "manufacturing",
+        "factory",
+        "로봇공장",
+        "스마트공장",
+        "정밀기계공장",
+        "CNC공장",
+        "제조공장",
+        "공장"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_robotics_cnc_factory.png"
+    },
+    {
+      "id": "m099_lithium_battery_gigaplant",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "이차전지 배터리 셀 제조 기가플랜트",
+      "nameEn": "EV Battery Cell Manufacturing Gigaplant",
+      "category": "industrial",
+      "style": "global-battery-plant",
+      "interior": "smart_factory",
+      "width": 14,
+      "height": 9,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "battery-plant",
+        "gigafactory",
+        "ev-battery",
+        "smart-factory",
+        "energy",
+        "배터리공장",
+        "이차전지공장",
+        "기가플랜트",
+        "스마트공장",
+        "에너지공장",
+        "공장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 11,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 5,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 8,
+          "w": 3,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_lithium_battery_gigaplant.png"
+    },
+    {
+      "id": "m099_air_cargo_crossdock",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "공항 항공화물 크로스독 물류터미널",
+      "nameEn": "Air-Cargo Cross-Dock Freight Terminal",
+      "category": "industrial",
+      "style": "global-air-cargo",
+      "interior": "logistics_warehouse",
+      "width": 13,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "air-cargo",
+        "cross-dock",
+        "logistics",
+        "freight-terminal",
+        "warehouse",
+        "항공화물터미널",
+        "크로스독",
+        "화물청사",
+        "물류터미널",
+        "물류센터",
+        "공항물류"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 10,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_air_cargo_crossdock.png"
+    },
+    {
+      "id": "m099_wastewater_reclamation_center",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "친환경 하수처리·물재생센터",
+      "nameEn": "Eco Wastewater Reclamation Center",
+      "category": "infra",
+      "style": "global-water-plant",
+      "interior": "water_plant",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "wastewater",
+        "water-reclamation",
+        "water-treatment",
+        "eco-infra",
+        "물재생센터",
+        "하수처리장",
+        "정수장",
+        "친환경인프라",
+        "수처리시설",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 3,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_panelka_l",
+          "mids": [
+            "gl_wall_panelka_mA",
+            "gl_wall_panelka_mB"
+          ],
+          "right": "gl_wall_panelka_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_panelka_gf_l",
+          "mids": [
+            "gl_wall_panelka_gf_m"
+          ],
+          "right": "gl_wall_panelka_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "gl_deck_sand_nw",
+          "n": "gl_deck_sand_n",
+          "ne": "gl_deck_sand_ne",
+          "w_edge": "gl_deck_sand_w",
+          "e_edge": "gl_deck_sand_e",
+          "sw": "gl_deck_sand_sw",
+          "s": "gl_deck_sand_s",
+          "se": "gl_deck_sand_se",
+          "center": [
+            "gl_deck_sand_cA",
+            "gl_deck_sand_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_clarifier_tank_2x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m099_prop_solar_array_3x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_wastewater_reclamation_center.png"
+    },
+    {
+      "id": "m099_port_bonded_freight_depot",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "항만 보세 컨테이너 집하 창고",
+      "nameEn": "Port Bonded Container Freight Depot",
+      "category": "industrial",
+      "style": "global-port-warehouse",
+      "interior": "port_warehouse",
+      "width": 10,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "port",
+        "bonded-warehouse",
+        "freight-depot",
+        "container",
+        "logistics",
+        "보세창고",
+        "항만창고",
+        "컨테이너집하장",
+        "화물창고",
+        "항만물류",
+        "창고"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "gl_roof_steel_ridge_l",
+          "mids": [
+            "gl_roof_steel_ridge_m"
+          ],
+          "right": "gl_roof_steel_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "gl_roof_steel_eave_l",
+          "mids": [
+            "gl_roof_steel_eave_m"
+          ],
+          "right": "gl_roof_steel_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m099_door_freight_dock_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_port_bonded_freight_depot.png"
+    },
+    {
+      "id": "m099_modular_liquid_datacenter",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "모듈러 액침냉각 엣지 데이터센터",
+      "nameEn": "Modular Liquid-Cooled Edge Data Center",
+      "category": "infra",
+      "style": "global-datacenter",
+      "interior": "data_center",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:infra",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "modular-datacenter",
+        "liquid-cooling",
+        "data-center",
+        "edge-cloud",
+        "모듈러데이터센터",
+        "액침냉각",
+        "데이터센터",
+        "서버컨테이너",
+        "클라우드인프라",
+        "인프라"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "m099_prop_dc_chiller_3x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_apt_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_modular_liquid_datacenter.png"
+    },
+    {
+      "id": "m099_wafer_packaging_rnd_foundry",
+      "packId": "m099_gl_factories_energy",
+      "packCode": "m099",
+      "region": "global",
+      "nameKo": "반도체 웨이퍼 패키징·R&D 파운드리",
+      "nameEn": "Semiconductor Wafer Packaging & R&D Foundry",
+      "category": "industrial",
+      "style": "global-semiconductor-fab",
+      "interior": "cleanroom_fab",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "pack:m099_gl_factories_energy",
+        "country:global",
+        "region:global",
+        "중동",
+        "글로벌",
+        "현대",
+        "mena",
+        "global",
+        "modern",
+        "industrial",
+        "infra",
+        "semiconductor",
+        "wafer-packaging",
+        "foundry",
+        "rnd",
+        "smart-factory",
+        "반도체패키징",
+        "웨이퍼공장",
+        "파운드리",
+        "반도체연구소",
+        "클린룸",
+        "첨단공장"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "gl_deck_conc_nw",
+          "n": "gl_deck_conc_n",
+          "ne": "gl_deck_conc_ne",
+          "w_edge": "gl_deck_conc_w",
+          "e_edge": "gl_deck_conc_e",
+          "sw": "gl_deck_conc_sw",
+          "s": "gl_deck_conc_s",
+          "se": "gl_deck_conc_se",
+          "center": [
+            "gl_deck_conc_cA",
+            "gl_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "gl_deck_steel_nw",
+          "n": "gl_deck_steel_n",
+          "ne": "gl_deck_steel_ne",
+          "w_edge": "gl_deck_steel_w",
+          "e_edge": "gl_deck_steel_e",
+          "sw": "gl_deck_steel_sw",
+          "s": "gl_deck_steel_s",
+          "se": "gl_deck_steel_se",
+          "center": [
+            "gl_deck_steel_cA",
+            "gl_deck_steel_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_l",
+          "mids": [
+            "gl_wall_glass_dubai_mA",
+            "gl_wall_glass_dubai_mB"
+          ],
+          "right": "gl_wall_glass_dubai_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "gl_wall_glass_dubai_gf_l",
+          "mids": [
+            "gl_wall_glass_dubai_gf_m"
+          ],
+          "right": "gl_wall_glass_dubai_gf_r"
+        },
+        {
+          "part": "m099_prop_cleanroom_manifold_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_cooling_tower_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_solar_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "gl_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m099_gl_factories_energy/assembled/m099_wafer_packaging_rnd_foundry.png"
+    }
+  ]
+}

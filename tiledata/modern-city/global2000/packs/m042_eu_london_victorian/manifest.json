@@ -1,0 +1,4917 @@
+{
+  "packId": "m042_eu_london_victorian",
+  "packCode": "m042",
+  "region": "eu",
+  "title": "유럽 런던 빅토리안·펍·테라스 20종",
+  "count": 20,
+  "uniqueTilesInPack": 128,
+  "buildings": [
+    {
+      "id": "m042_eu_london_corner_pub",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 코너 브릭 펍",
+      "nameEn": "Classic London Corner Brick Pub",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "pub",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "런던펍",
+        "펍",
+        "브릭펍",
+        "빅토리안",
+        "영국",
+        "런던",
+        "london",
+        "pub",
+        "victorian",
+        "corner-pub",
+        "british"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_slate_slope_l",
+          "mids": [
+            "eu_roof_slate_slope_mA",
+            "eu_roof_slate_slope_mB"
+          ],
+          "right": "eu_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_london_corner_pub.png"
+    },
+    {
+      "id": "m042_eu_victorian_terrace_house",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "빅토리안 적벽돌 테라스 하우스",
+      "nameEn": "Victorian Red-Brick Terraced House",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "테라스하우스",
+        "적벽돌",
+        "빅토리안",
+        "런던주택",
+        "영국",
+        "런던",
+        "london",
+        "victorian",
+        "terraced-house",
+        "brick"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_slate_slope_l",
+          "mids": [
+            "eu_roof_slate_slope_mA",
+            "eu_roof_slate_slope_mB"
+          ],
+          "right": "eu_roof_slate_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_victorian_terrace_house.png"
+    },
+    {
+      "id": "m042_eu_notting_hill_townhouse",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "노팅힐 파스텔 스터코 타운하우스",
+      "nameEn": "Notting Hill Pastel-Stucco Townhouse",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 6,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "노팅힐",
+        "타운하우스",
+        "파스텔",
+        "스터코",
+        "런던주택",
+        "notting-hill",
+        "townhouse",
+        "stucco",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "eu_wall_med_gf_l",
+          "mids": [
+            "eu_wall_med_gf_m"
+          ],
+          "right": "eu_wall_med_gf_r"
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_notting_hill_townhouse.png"
+    },
+    {
+      "id": "m042_eu_kensington_portico_res",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "켄싱턴 화이트 포르티코 저택",
+      "nameEn": "Kensington White-Portico Residence",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 8,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "켄싱턴",
+        "포르티코",
+        "화이트스터코",
+        "고급저택",
+        "런던",
+        "kensington",
+        "portico",
+        "residence",
+        "townhouse",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 8
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_kensington_portico_res.png"
+    },
+    {
+      "id": "m042_eu_fish_and_chips_shop",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 피시앤칩스 코너샵",
+      "nameEn": "London Fish-and-Chips Corner Shop",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "피시앤칩스",
+        "영국음식",
+        "코너샵",
+        "런던상가",
+        "식당",
+        "fish-and-chips",
+        "chippy",
+        "shop",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_fish_and_chips_shop.png"
+    },
+    {
+      "id": "m042_eu_savile_row_tailor",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "새빌 로 맞춤 양복점",
+      "nameEn": "Savile Row Bespoke Tailor Shop",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 6,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "새빌로",
+        "양복점",
+        "테일러",
+        "맞춤정장",
+        "메이페어",
+        "런던",
+        "savile-row",
+        "tailor",
+        "bespoke",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_savile_row_tailor.png"
+    },
+    {
+      "id": "m042_eu_soho_vinyl_bookshop",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "소호 바이닐·서점",
+      "nameEn": "Soho Vinyl & Independent Bookstore",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "소호",
+        "바이닐",
+        "레코드샵",
+        "서점",
+        "독립서점",
+        "런던",
+        "soho",
+        "vinyl",
+        "bookstore",
+        "record-shop",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "gl_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m042_sign_marquee_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_soho_vinyl_bookshop.png"
+    },
+    {
+      "id": "m042_eu_british_tearoom_bakery",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "브리티시 티룸·베이커리",
+      "nameEn": "British Tea-Room & Bakery",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "cafe",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "티룸",
+        "애프터눈티",
+        "베이커리",
+        "영국카페",
+        "빵집",
+        "런던",
+        "tea-room",
+        "bakery",
+        "british",
+        "cafe",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_british_tearoom_bakery.png"
+    },
+    {
+      "id": "m042_eu_covent_garden_market",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "코벤트가든 마켓 숍",
+      "nameEn": "Covent Garden Market Shop",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "코벤트가든",
+        "마켓",
+        "아케이드",
+        "런던시장",
+        "상가",
+        "covent-garden",
+        "market",
+        "arcade",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_covent_garden_market.png"
+    },
+    {
+      "id": "m042_eu_brick_mansion_flats",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 브릭 맨션 플랫",
+      "nameEn": "Victorian Brick Mansion Flat Block",
+      "category": "residential",
+      "style": "eu",
+      "interior": "apartment",
+      "width": 10,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "맨션플랫",
+        "빅토리안아파트",
+        "벽돌아파트",
+        "런던주거",
+        "mansion-block",
+        "flats",
+        "victorian",
+        "apartment",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "eu_roof_red_slope_l",
+          "mids": [
+            "eu_roof_red_slope_mA",
+            "eu_roof_red_slope_mB"
+          ],
+          "right": "eu_roof_red_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 10,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_brick_mansion_flats.png"
+    },
+    {
+      "id": "m042_eu_london_mews_house",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 뮤즈 코치하우스",
+      "nameEn": "London Mews Coach-House",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "뮤즈하우스",
+        "코치하우스",
+        "골목주택",
+        "런던",
+        "mews",
+        "coach-house",
+        "cottage",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_london_mews_house.png"
+    },
+    {
+      "id": "m042_eu_georgian_brick_townhouse",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "조지안 브릭 타운하우스",
+      "nameEn": "Georgian Brick Townhouse",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 5,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "조지안",
+        "타운하우스",
+        "적벽돌",
+        "블룸즈버리",
+        "런던주택",
+        "georgian",
+        "townhouse",
+        "brick",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_georgian_brick_townhouse.png"
+    },
+    {
+      "id": "m042_eu_corner_chemist_pharmacy",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 코너 약국·케미스트",
+      "nameEn": "Victorian Corner Pharmacy & Chemist",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "약국",
+        "케미스트",
+        "드러그스토어",
+        "코너상가",
+        "런던",
+        "chemist",
+        "pharmacy",
+        "apothecary",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_med_l",
+          "mids": [
+            "eu_wall_med_mA",
+            "eu_wall_med_mB"
+          ],
+          "right": "eu_wall_med_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_med_gf_l",
+          "mids": [
+            "eu_wall_med_gf_m"
+          ],
+          "right": "eu_wall_med_gf_r"
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_awning_gelato_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_corner_chemist_pharmacy.png"
+    },
+    {
+      "id": "m042_eu_thames_warehouse_loft",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "템즈강 벽돌 창고 로프트",
+      "nameEn": "Thames Riverside Brick Warehouse Loft",
+      "category": "industrial",
+      "style": "eu",
+      "interior": "loft",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "창고로프트",
+        "템즈강",
+        "도클랜드",
+        "적벽돌창고",
+        "리버사이드",
+        "warehouse",
+        "loft",
+        "thames",
+        "docklands",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "gl_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_skylight_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_thames_warehouse_loft.png"
+    },
+    {
+      "id": "m042_eu_west_end_theater",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "웨스트엔드 부티크 극장",
+      "nameEn": "West End Boutique Theater",
+      "category": "cultural",
+      "style": "eu",
+      "interior": "theater",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:cultural",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "웨스트엔드",
+        "극장",
+        "뮤지컬극장",
+        "공연장",
+        "런던",
+        "west-end",
+        "theater",
+        "theatre",
+        "marquee",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m042_sign_marquee_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m042_sign_marquee_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_door_glass_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_west_end_theater.png"
+    },
+    {
+      "id": "m042_eu_historic_brick_bank",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "역사적 런던 브릭 은행",
+      "nameEn": "Historic London Brick Bank Branch",
+      "category": "civic",
+      "style": "eu",
+      "interior": "office",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "은행",
+        "금융가",
+        "시티오브런던",
+        "역사건물",
+        "브릭은행",
+        "bank",
+        "historic",
+        "civic",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_clock_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_historic_brick_bank.png"
+    },
+    {
+      "id": "m042_eu_barber_tobacconist",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "런던 바버·토바코니스트",
+      "nameEn": "Victorian Barber & Tobacconist Shop",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "바버샵",
+        "이발소",
+        "담배가게",
+        "토바코니스트",
+        "런던상가",
+        "barber",
+        "tobacconist",
+        "victorian",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_awning_bistro_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_barber_tobacconist.png"
+    },
+    {
+      "id": "m042_eu_victorian_corner_hotel",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "빅토리안 코너 호텔",
+      "nameEn": "Victorian Brick Corner Hotel",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "hotel",
+      "width": 10,
+      "height": 10,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "빅토리안호텔",
+        "코너호텔",
+        "부티크호텔",
+        "런던숙소",
+        "hotel",
+        "victorian",
+        "corner-hotel",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m042_sign_marquee_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m042_prop_pub_lantern_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_door_med_1x1",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_victorian_corner_hotel.png"
+    },
+    {
+      "id": "m042_eu_twin_chimney_terrace",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "쌍둥이 굴뚝 빅토리안 테라스",
+      "nameEn": "Twin-Chimney Victorian Terraced Pair",
+      "category": "residential",
+      "style": "eu",
+      "interior": "house",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "테라스연립",
+        "쌍둥이굴뚝",
+        "빅토리안",
+        "런던주거",
+        "terraced-pair",
+        "twin-chimney",
+        "victorian",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_slate_ridge_l",
+          "mids": [
+            "eu_roof_slate_ridge_m"
+          ],
+          "right": "eu_roof_slate_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_slate_eave_l",
+          "mids": [
+            "eu_roof_slate_eave_m"
+          ],
+          "right": "eu_roof_slate_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_victorian_gf_l",
+          "mids": [
+            "eu_wall_victorian_gf_m"
+          ],
+          "right": "eu_wall_victorian_gf_r"
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "left": "eu_roof_red_ridge_l",
+          "mids": [
+            "eu_roof_red_ridge_m"
+          ],
+          "right": "eu_roof_red_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "eu_roof_red_eave_l",
+          "mids": [
+            "eu_roof_red_eave_m"
+          ],
+          "right": "eu_roof_red_eave_r"
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "eu_prop_chimney_pots",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "eu_wall_ochre_l",
+          "mids": [
+            "eu_wall_ochre_mA",
+            "eu_wall_ochre_mB"
+          ],
+          "right": "eu_wall_ochre_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "eu_wall_ochre_gf_l",
+          "mids": [
+            "eu_wall_ochre_gf_m"
+          ],
+          "right": "eu_wall_ochre_gf_r"
+        },
+        {
+          "part": "eu_win_casement",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "eu_prop_flowerbox_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m042_door_portico_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_twin_chimney_terrace.png"
+    },
+    {
+      "id": "m042_eu_grand_london_emporium",
+      "packId": "m042_eu_london_victorian",
+      "packCode": "m042",
+      "region": "eu",
+      "nameKo": "그랜드 런던 브릭 엠포리엄",
+      "nameEn": "Grand London Victorian Brick Emporium",
+      "category": "commercial",
+      "style": "eu",
+      "interior": "shop",
+      "width": 12,
+      "height": 11,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m042_eu_london_victorian",
+        "country:eu",
+        "country:west",
+        "region:eu",
+        "유럽",
+        "europe",
+        "european",
+        "엠포리엄",
+        "런던백화점",
+        "빅토리안백화점",
+        "대형상가",
+        "랜드마크",
+        "emporium",
+        "department-store",
+        "victorian",
+        "london"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "eu_roof_mansard_ridge_l",
+          "mids": [
+            "eu_roof_mansard_ridge_m"
+          ],
+          "right": "eu_roof_mansard_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "eu_roof_mansard_slope_l",
+          "mids": [
+            "eu_roof_mansard_slope_mA",
+            "eu_roof_mansard_slope_mB"
+          ],
+          "right": "eu_roof_mansard_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "eu_roof_mansard_eave_l",
+          "mids": [
+            "eu_roof_mansard_eave_m"
+          ],
+          "right": "eu_roof_mansard_eave_r"
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "eu_prop_clock_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_win_dormer",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "eu_win_french_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "eu_win_casement_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m042_sign_pub_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "eu_awning_cafe_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "eu_door_haussmann_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "eu_win_shop_2x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "eu_deck_zinc_nw",
+          "n": "eu_deck_zinc_n",
+          "ne": "eu_deck_zinc_ne",
+          "w_edge": "eu_deck_zinc_w",
+          "center": [
+            "eu_deck_zinc_cA",
+            "eu_deck_zinc_cB"
+          ],
+          "e_edge": "eu_deck_zinc_e",
+          "sw": "eu_deck_zinc_sw",
+          "s": "eu_deck_zinc_s",
+          "se": "eu_deck_zinc_se"
+        },
+        {
+          "part": "eu_prop_cupola_2x2",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "eu_wall_victorian_l",
+          "mids": [
+            "eu_wall_victorian_mA",
+            "eu_wall_victorian_mB"
+          ],
+          "right": "eu_wall_victorian_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
+          "left": "eu_wall_haussmann_l",
+          "mids": [
+            "eu_wall_haussmann_mA",
+            "eu_wall_haussmann_mB"
+          ],
+          "right": "eu_wall_haussmann_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 10,
+          "w": 4,
+          "left": "eu_wall_haussmann_gf_l",
+          "mids": [
+            "eu_wall_haussmann_gf_m"
+          ],
+          "right": "eu_wall_haussmann_gf_r"
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "eu_win_arched",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m042_win_bay_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_sign_bistro_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m042_awning_british_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "eu_door_pub_2x1",
+          "x": 9,
+          "y": 10
+        }
+      ],
+      "dualCells": 48,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m042_eu_london_victorian/assembled/m042_eu_grand_london_emporium.png"
+    }
+  ]
+}

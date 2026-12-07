@@ -1,0 +1,275 @@
+{
+  "id": "10_dormer_stepped_wings",
+  "name": "쌍둥이 벽체 도머 · T자 단차 날개",
+  "partsDir": "parts",
+  "parts": [
+    {
+      "id": "dw_roof_verge_l",
+      "name": "직선 박공마구리 테라코타 지붕 좌측",
+      "role": "roof_left",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_verge_l.png"
+    },
+    {
+      "id": "dw_roof_mid_a",
+      "name": "테라코타 수평 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_mid_a.png"
+    },
+    {
+      "id": "dw_roof_mid_b",
+      "name": "테라코타 수평 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_mid_b.png"
+    },
+    {
+      "id": "dw_roof_verge_r",
+      "name": "직선 박공마구리 테라코타 지붕 우측",
+      "role": "roof_right",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_verge_r.png"
+    },
+    {
+      "id": "dw_roof_wing_join_r",
+      "name": "좌측 단차 날개 지붕 벽체 접합부",
+      "role": "roof_right",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_wing_join_r.png"
+    },
+    {
+      "id": "dw_roof_wing_join_l",
+      "name": "우측 단차 날개 지붕 음영 접합부",
+      "role": "roof_left",
+      "w": 1,
+      "h": 3,
+      "file": "dw_roof_wing_join_l.png"
+    },
+    {
+      "id": "dw_wall_dormer_3w",
+      "name": "버들 3칸 처마관통 일체형 벽체 도머 박공",
+      "role": "dormer_34",
+      "w": 3,
+      "h": 2,
+      "file": "dw_wall_dormer_3w.png"
+    },
+    {
+      "id": "dw_tall_gable_7w",
+      "name": "버들 7칸 급경사 대형 정면 박공 지붕·페디먼트",
+      "role": "gable_front",
+      "w": 7,
+      "h": 5,
+      "file": "dw_tall_gable_7w.png"
+    },
+    {
+      "id": "dw_vestibule_gable_4w",
+      "name": "버들 4칸 비대칭 돌출 현관 박공 지붕",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "dw_vestibule_gable_4w.png"
+    },
+    {
+      "id": "dw_wall_plaster_eave_l",
+      "name": "처마음영 회반죽 상부벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "file": "dw_wall_plaster_eave_l.png"
+    },
+    {
+      "id": "dw_wall_plaster_eave_mA",
+      "name": "처마음영 회반죽 상부벽 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "file": "dw_wall_plaster_eave_mA.png"
+    },
+    {
+      "id": "dw_wall_plaster_flush_mB",
+      "name": "무단차 일체형 회반죽 벽체 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "file": "dw_wall_plaster_flush_mB.png"
+    },
+    {
+      "id": "dw_wall_plaster_eave_r",
+      "name": "처마음영 회반죽 상부벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "file": "dw_wall_plaster_eave_r.png"
+    },
+    {
+      "id": "dw_wall_plaster1f_l",
+      "name": "1층 회반죽·화강석 기단 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_plaster1f_l.png"
+    },
+    {
+      "id": "dw_wall_plaster1f_mA",
+      "name": "1층 회반죽·화강석 기단 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_plaster1f_mA.png"
+    },
+    {
+      "id": "dw_wall_plaster1f_mB",
+      "name": "1층 회반죽·화강석 기단 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_plaster1f_mB.png"
+    },
+    {
+      "id": "dw_wall_plaster1f_r",
+      "name": "1층 회반죽·화강석 기단 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_plaster1f_r.png"
+    },
+    {
+      "id": "dw_wall_wing1f_l",
+      "name": "1층 단차 날개 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_wing1f_l.png"
+    },
+    {
+      "id": "dw_wall_wing1f_m",
+      "name": "1층 단차 날개 외벽 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_wing1f_m.png"
+    },
+    {
+      "id": "dw_wall_wing1f_r",
+      "name": "1층 단차 날개 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_wing1f_r.png"
+    },
+    {
+      "id": "dw_wall_wing_shadow_eave_l",
+      "name": "우측 단차 날개 수직투영음영 외벽",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_wing_shadow_eave_l.png"
+    },
+    {
+      "id": "dw_wall_vestibule_shadow_l",
+      "name": "돌출 현관 우측 수직음영 본채벽",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "dw_wall_vestibule_shadow_l.png"
+    },
+    {
+      "id": "dw_wall_vestibule_top_shd_m",
+      "name": "돌출 현관 처마 우측 사선음영 시작벽",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "file": "dw_wall_vestibule_top_shd_m.png"
+    },
+    {
+      "id": "dw_band_stone_m",
+      "name": "석조 몰딩 층간 코니스 중앙",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "dw_band_stone_m.png"
+    },
+    {
+      "id": "dw_wall_step_center_l",
+      "name": "T자 중앙동 단차 모서리벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 4,
+      "file": "dw_wall_step_center_l.png"
+    },
+    {
+      "id": "dw_wall_step_center_r",
+      "name": "T자 중앙동 단차 모서리벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 4,
+      "file": "dw_wall_step_center_r.png"
+    },
+    {
+      "id": "dw_wall_plaster_foot_l",
+      "name": "돌출 중앙동 1층 하단 기단 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "grounded": true,
+      "file": "dw_wall_plaster_foot_l.png"
+    },
+    {
+      "id": "dw_wall_plaster_foot_r",
+      "name": "돌출 중앙동 1층 하단 기단 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "grounded": true,
+      "file": "dw_wall_plaster_foot_r.png"
+    },
+    {
+      "id": "dw_wall_annex_junction_r",
+      "name": "우측 별채 접합 단차 본채 모서리벽",
+      "role": "wall_right",
+      "w": 1,
+      "h": 3,
+      "grounded": true,
+      "file": "dw_wall_annex_junction_r.png"
+    },
+    {
+      "id": "dw_chimney_limestone_1x2",
+      "name": "석회암 3/4 연통 굴뚝 (1칸)",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2,
+      "file": "dw_chimney_limestone_1x2.png"
+    },
+    {
+      "id": "dw_win_dormer_arch_lit_1w",
+      "name": "벽체 도머 아치 점등 다락창 (1칸)",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "dw_win_dormer_arch_lit_1w.png"
+    },
+    {
+      "id": "dw_win_gable_lancet_lit_1w",
+      "name": "대형 박공 페디먼트 랜싯 점등창 (1칸)",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "dw_win_gable_lancet_lit_1w.png"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "09_country_inn_ladder",
+  "title": "대형 앞박공 전원 여관 · 외벽 사다리",
+  "partsCount": 24,
+  "unique2LayerTiles": 112,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "maxInteriorDark0Ratio": 0.0885,
+  "houses": [
+    {
+      "id": "house_01_storybook_inn",
+      "name": "대형 앞박공 동화풍 전원 여관 · 외벽 사다리 (16w)",
+      "archetype": "storybook_country_inn",
+      "file": "house_01_storybook_inn.png",
+      "widthTiles": 16,
+      "heightTiles": 9,
+      "buildingPixelSize": [
+        256,
+        144
+      ],
+      "scenePixelSize": [
+        288,
+        184
+      ],
+      "lowerOnlyCells": 31,
+      "upperOnlyCells": 32,
+      "dualLayerCells": 59,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorStrip": "door_oak_single_strip",
+          "doorClosedPart": "door_oak_single_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_02_bakery_ladder_annex",
+      "name": "넓은 앞박공 마을 빵집 · 우측 사다리 별채 (10w)",
+      "archetype": "bakery_ladder_annex",
+      "file": "house_02_bakery_ladder_annex.png",
+      "widthTiles": 10,
+      "heightTiles": 10,
+      "buildingPixelSize": [
+        160,
+        160
+      ],
+      "scenePixelSize": [
+        192,
+        200
+      ],
+      "lowerOnlyCells": 18,
+      "upperOnlyCells": 28,
+      "dualLayerCells": 35,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 2,
+          "cavityPart": "cavity_single_1x2",
+          "doorStrip": "door_oak_single_strip",
+          "doorClosedPart": "door_oak_single_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

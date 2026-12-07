@@ -17,10 +17,11 @@ const isRetired = (kit: StructureKitDef): boolean => Boolean((kit as { ai?: { su
 export function isSeatableBuilding(kit: StructureKitDef): boolean {
   if (isRetired(kit)) return false;
   const doors = (kit.parts ?? []).filter((p) => p.kind === "entrance");
-  if (doors.length !== 1) return false;
+  if (!doors.length) return false;
   const d = doors[0]!;
-  if ((TALL_DOOR.test(kit.id) ? d.dy + Math.max(1, d.h ?? 1) - 1 : d.dy) === kit.height - 1) return true;
-  return kit.id.includes("-bgen-") && d.dy >= 0 && d.dy < kit.height;
+  if (kit.id.includes("-bgen-") && d.dy >= 0 && d.dy < kit.height) return true;
+  if (doors.length !== 1) return false;
+  return (TALL_DOOR.test(kit.id) ? d.dy + Math.max(1, d.h ?? 1) - 1 : d.dy) === kit.height - 1;
 }
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/^kit:[^/]*\//u, "");
@@ -57,6 +58,7 @@ export function askedBuildingKits(kits: readonly StructureKitDef[], asked: strin
   if (!whole) return [];
   const stripTopo = maxStrength > FEATURE_WORD_STRENGTH;
   const words = [...new Set([whole, ...whole.split(/[\s,·]+/u)].filter(Boolean))];
+  const scored: { kit: StructureKitDef; hits: number; key: number }[] = [];
   let best: StructureKitDef[] = [], bestHits = 0, bestSum = Infinity;
   for (const kit of kits) {
     if (isRetired(kit)) continue;
@@ -66,10 +68,22 @@ export function askedBuildingKits(kits: readonly StructureKitDef[], asked: strin
     if (!hits) continue;
     // 통째로 걸린 것(낱말 전체가 id·이름)은 토막 몇 개가 걸린 것보다 앞선다
     const s0 = strength(kit, whole, stripTopo); const key = s0 && s0 <= maxStrength ? s0 - 10 : sum / hits;
+    scored.push({ kit, hits, key });
     if (hits > bestHits || (hits === bestHits && key < bestSum)) { best = [kit]; bestHits = hits; bestSum = key; }
     else if (hits === bestHits && key === bestSum) best.push(kit);
   }
-  return best.sort((a, b) => Number(b.id.includes("-bgen-")) - Number(a.id.includes("-bgen-")));
+  const sorted = best.sort((a, b) => Number(b.id.includes("-bgen-")) - Number(a.id.includes("-bgen-")));
+  // 최상위 후보가 전부 초대형(폭 14 이상)이면 좁은 마을 터에서도 앉힐 수 있도록 중소형(폭 11 이하) 일치 후보를 뒤에 폴백으로 붙인다.
+  if (sorted.length && sorted.every((k) => k.width >= 14)) {
+    const seen = new Set(sorted.map((k) => k.id));
+    const compactFallback = scored
+      .filter((e) => !seen.has(e.kit.id) && e.kit.width <= 11 && e.hits === bestHits)
+      .sort((a, b) => a.key - b.key || Number(b.kit.id.includes("-bgen-")) - Number(a.kit.id.includes("-bgen-")) || a.kit.width * a.kit.height - b.kit.width * b.kit.height)
+      .slice(0, 4)
+      .map((e) => e.kit);
+    return [...sorted, ...compactFallback];
+  }
+  return sorted;
 }
 
 const nameWords = (kit: StructureKitDef): string[] => (kit.name ?? "").toLowerCase().split(/[\s·,()]+/u).filter((t) => t.length >= 2 && !/[0-9×]/u.test(t));

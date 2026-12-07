@@ -1,0 +1,88 @@
+{
+  "slug": "06_rooftop_deck_stepped",
+  "title": "석조 옥상 테라스 · 2단 지붕 · 중앙탑동",
+  "partsCount": 40,
+  "unique2LayerTiles": 187,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "houses": [
+    {
+      "id": "rd-house-01-cobble-roofdeck",
+      "file": "house_01_cobble_roofdeck.png",
+      "name": "석조 난간 조약돌 옥상 테라스 L자 박공 저택 (10×9)",
+      "archetype": "l_gable_cobble_roofdeck",
+      "mood": "warm_terrace_evening",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "lowerOnlyCells": 32,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 24,
+      "fallbackCompositeCells": 0,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "rd-house-02-tiered-hip-hall",
+      "file": "house_02_tiered_hip_hall.png",
+      "name": "2단 계단식 모임지붕 채광창 회관 (10×9)",
+      "archetype": "tiered_hip_clerestory_pavilion",
+      "mood": "civic_lantern_glow",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "lowerOnlyCells": 36,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 24,
+      "fallbackCompositeCells": 0,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "rd-house-03-central-tower-wings",
+      "file": "house_03_central_tower_wings.png",
+      "name": "양익 단층동 위 중앙 사각 망루 본관 (12×10)",
+      "archetype": "central_square_watchtower_wings",
+      "mood": "watchtower_beacon_lit",
+      "widthTiles": 12,
+      "heightTiles": 10,
+      "lowerOnlyCells": 32,
+      "upperOnlyCells": 28,
+      "dualLayerCells": 20,
+      "fallbackCompositeCells": 0,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

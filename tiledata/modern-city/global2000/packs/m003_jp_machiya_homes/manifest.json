@@ -1,0 +1,7606 @@
+{
+  "packId": "m003_jp_machiya_homes",
+  "packCode": "m003",
+  "region": "jp",
+  "title": "일본 마치야·기왓집 민가 20종",
+  "count": 20,
+  "uniqueTilesInPack": 95,
+  "buildings": [
+    {
+      "id": "m003_kyoto_narrow_machiya",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "교토 협소 마치야",
+      "nameEn": "Kyoto Narrow Machiya",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "machiya",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "마치야",
+        "교토",
+        "협소주택",
+        "전통주택",
+        "기와집",
+        "machiya",
+        "kyoto",
+        "townhouse",
+        "narrow-house"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_kyoto_narrow_machiya.png"
+    },
+    {
+      "id": "m003_koushi_townhouse_2f",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "2층 격자 마치야 주택",
+      "nameEn": "2F Koushi Townhouse",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "machiya",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "마치야",
+        "격자창",
+        "2층주택",
+        "기와집",
+        "koushi",
+        "machiya",
+        "townhouse",
+        "wooden-house"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_slope_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_r",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_door_kura_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_koushi_townhouse_2f.png"
+    },
+    {
+      "id": "m003_machiya_cafe",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "개조 마치야 카페",
+      "nameEn": "Renovated Machiya Cafe",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "cafe",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "마치야카페",
+        "카페",
+        "개조주택",
+        "찻집",
+        "machiya-cafe",
+        "cafe",
+        "coffee",
+        "renovated"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_machiya_cafe.png"
+    },
+    {
+      "id": "m003_merchant_kura_home",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "상인 구라 창고주택",
+      "nameEn": "Merchant Kura Storehouse-Home",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "machiya",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "구라",
+        "창고주택",
+        "상인주택",
+        "마치야",
+        "kura",
+        "storehouse",
+        "merchant-home",
+        "plaster"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_stucco_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_stucco_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_stucco_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_stucco_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m003_door_kura_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_merchant_kura_home.png"
+    },
+    {
+      "id": "m003_kawara_courtyard_res",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "기와 중정 주택",
+      "nameEn": "Kawara Courtyard Residence",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "house",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "중정주택",
+        "기와저택",
+        "마치야",
+        "저택",
+        "courtyard",
+        "kawara",
+        "residence",
+        "estate"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_slope_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_r",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_slope_l",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_r",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_kawara_courtyard_res.png"
+    },
+    {
+      "id": "m003_corner_machiya_tea",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "모퉁이 마치야 찻집",
+      "nameEn": "Corner Machiya Tea Shop",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "cafe",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "찻집",
+        "말차",
+        "모퉁이마치야",
+        "전통상가",
+        "tea-shop",
+        "matcha",
+        "corner-machiya",
+        "noren"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_ridge_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_copper_eave_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_corner_machiya_tea.png"
+    },
+    {
+      "id": "m003_kimono_workshop_home",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "기모노 공방 마치야",
+      "nameEn": "Traditional Kimono Workshop-Home",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "workshop",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "기모노",
+        "공방",
+        "직물점",
+        "마치야",
+        "kimono",
+        "workshop",
+        "textile",
+        "artisan"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_slope_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_mB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_slope_r",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_kimono_workshop_home.png"
+    },
+    {
+      "id": "m003_wooden_corner_inn",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "목조 모퉁이 료칸 민박",
+      "nameEn": "Wooden Corner Inn",
+      "category": "hospitality",
+      "style": "jp_machiya",
+      "interior": "inn",
+      "width": 8,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hospitality",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "료칸",
+        "민박",
+        "목조여관",
+        "여관",
+        "ryokan",
+        "inn",
+        "wooden-inn",
+        "corner"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_wooden_corner_inn.png"
+    },
+    {
+      "id": "m003_blue_tile_gable_home",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "청기와 박공 목조주택",
+      "nameEn": "Blue-Tile Gable Home",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "house",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "청기와",
+        "아오가와라",
+        "단독주택",
+        "목조주택",
+        "blue-tile",
+        "ao-gawara",
+        "gable-home",
+        "residential"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_blue_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_r",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_slope_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_slope_mA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_slope_mB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_slope_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_slope_mB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_slope_r",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_blue_tile_gable_home.png"
+    },
+    {
+      "id": "m003_l_shaped_garden_villa",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "ㄱ자 정원 별채 주택",
+      "nameEn": "L-Shaped Garden Villa",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "정원주택",
+        "별채",
+        "ㄱ자주택",
+        "옥상정원",
+        "garden-villa",
+        "l-shaped",
+        "villa",
+        "machiya"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m003_door_kura_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_l_shaped_garden_villa.png"
+    },
+    {
+      "id": "m003_tatami_guesthouse",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "다다미 게스트하우스",
+      "nameEn": "Tatami Guesthouse",
+      "category": "hospitality",
+      "style": "jp_machiya",
+      "interior": "inn",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:hospitality",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "게스트하우스",
+        "다다미",
+        "민박",
+        "마치야숙소",
+        "tatami",
+        "guesthouse",
+        "hostel",
+        "machiya"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_tatami_guesthouse.png"
+    },
+    {
+      "id": "m003_riverfront_machiya",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "강변 마치야 주택",
+      "nameEn": "Riverfront Machiya",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "machiya",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "강변주택",
+        "가모가와",
+        "마치야",
+        "수변주택",
+        "riverfront",
+        "kamogawa",
+        "machiya",
+        "veranda"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_blue_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_r",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_r",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_brick_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m003_door_kura_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_riverfront_machiya.png"
+    },
+    {
+      "id": "m003_pottery_studio_home",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "도예 공방 주택",
+      "nameEn": "Pottery Studio Home",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "workshop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "도예공방",
+        "도자기",
+        "공방주택",
+        "벽돌마치야",
+        "pottery",
+        "ceramics",
+        "studio",
+        "craft"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_brick_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_brick_gf_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_pottery_studio_home.png"
+    },
+    {
+      "id": "m003_calligraphy_school",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "서예 학원 마치야",
+      "nameEn": "Calligraphy School Home",
+      "category": "civic",
+      "style": "jp_machiya",
+      "interior": "school",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "서예학원",
+        "서도",
+        "공부방",
+        "마치야",
+        "calligraphy",
+        "shodo",
+        "school",
+        "dojo"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m003_door_kura_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_calligraphy_school.png"
+    },
+    {
+      "id": "m003_copper_eave_res",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "동판 처마 주택",
+      "nameEn": "Copper-Eave Residence",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "동판지붕",
+        "청동처마",
+        "전통저택",
+        "고급주택",
+        "copper-roof",
+        "copper-eave",
+        "verdigris",
+        "residence"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_copper_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_ridge_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_copper_slope_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_mA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_mB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_mB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_slope_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_copper_eave_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_tile_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_tile_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_copper_eave_res.png"
+    },
+    {
+      "id": "m003_twin_machiya_rowhouse",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "쌍둥이 마치야 연립",
+      "nameEn": "Twin Machiya Rowhouse",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "machiya",
+      "width": 10,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "나가야",
+        "연립마치야",
+        "쌍둥이주택",
+        "골목주택",
+        "nagaya",
+        "rowhouse",
+        "twin-machiya",
+        "terraced"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_twin_machiya_rowhouse.png"
+    },
+    {
+      "id": "m003_modern_wood_slat_house",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "현대 목재 루버 타운하우스",
+      "nameEn": "Modern Wood-Slat Townhouse",
+      "category": "residential",
+      "style": "jp_modern_timber",
+      "interior": "house",
+      "width": 5,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "모던주택",
+        "목재루버",
+        "협소주택",
+        "타운하우스",
+        "modern-timber",
+        "wood-slat",
+        "townhouse",
+        "architectural"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_door_apt_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_modern_wood_slat_house.png"
+    },
+    {
+      "id": "m003_antique_gallery_machiya",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "골동품 갤러리 마치야",
+      "nameEn": "Antique Gallery Machiya",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "gallery",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "골동품",
+        "갤러리",
+        "화랑",
+        "마치야상가",
+        "antique",
+        "gallery",
+        "curio",
+        "machiya"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_blue_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_ridge_r",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_blue_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_blue_eave_r",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_antique_gallery_machiya.png"
+    },
+    {
+      "id": "m003_cedar_gable_family",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "삼나무 박공 가족주택",
+      "nameEn": "Cedar-Gable Family House",
+      "category": "residential",
+      "style": "jp_machiya",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "삼나무주택",
+        "가족주택",
+        "박공지붕",
+        "목조주택",
+        "cedar-house",
+        "family-home",
+        "gable",
+        "timber"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_roof_copper_ridge_m",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_ridge_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_copper_eave_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_copper_eave_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_cedar_gable_family.png"
+    },
+    {
+      "id": "m003_townhouse_block",
+      "packId": "m003_jp_machiya_homes",
+      "packCode": "m003",
+      "region": "jp",
+      "nameKo": "전통 마치야 상가 연립",
+      "nameEn": "Traditional Townhouse Block",
+      "category": "commercial",
+      "style": "jp_machiya",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m003_jp_machiya_homes",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "마치야거리",
+        "전통상가",
+        "연립타운하우스",
+        "교토거리",
+        "townhouse-block",
+        "machiya-street",
+        "shophouse",
+        "historic"
+      ],
+      "stamps": [
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_ridge_r",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jp_roof_kawara_eave_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_roof_kawara_ridge_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_ridge_m",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_kawara_eave_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_kawara_eave_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_ridge_m",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_ridge_r",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_blue_eave_m",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jp_roof_blue_eave_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jp_wall_stucco_l",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_stucco_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jp_wall_machiya_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jp_wall_machiya_gf_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jp_wall_machiya_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "m003_win_mushiko",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_copper_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m003_prop_hisashi_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "m003_sign_kanban_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m003_prop_planter_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m003_jp_machiya_homes/assembled/m003_townhouse_block.png"
+    }
+  ]
+}

@@ -1,0 +1,4082 @@
+{
+  "packId": "m021_cn_hutong_siheyuan",
+  "packCode": "m021",
+  "region": "cn",
+  "title": "중국 베이징 후퉁·사합원 20종",
+  "count": 20,
+  "uniqueTilesInPack": 124,
+  "buildings": [
+    {
+      "id": "m021_siheyuan_gatehouse",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "베이징 청벽돌 사합원 대문채",
+      "nameEn": "Classic Grey-Brick Siheyuan Gatehouse",
+      "category": "residential",
+      "style": "cn-hutong-siheyuan",
+      "interior": "house",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "siheyuan",
+        "gatehouse",
+        "beijing",
+        "grey-brick",
+        "후퉁",
+        "사합원",
+        "대문채",
+        "청벽돌"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_siheyuan_gatehouse.png"
+    },
+    {
+      "id": "m021_hutong_coffee_bar",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "리모델링 후퉁 커피 바",
+      "nameEn": "Renovated Hutong Coffee Bar",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "coffee",
+        "cafe",
+        "renovated",
+        "beijing",
+        "후퉁카페",
+        "커피바",
+        "리모델링"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_coffee_bar.png"
+    },
+    {
+      "id": "m021_courtyard_boutique_hotel",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "베이징 사합원 부티크 호텔",
+      "nameEn": "Siheyuan Courtyard Boutique Hotel",
+      "category": "hospitality",
+      "style": "cn-hutong-siheyuan",
+      "interior": "inn",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:hospitality",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "hotel",
+        "boutique",
+        "courtyard",
+        "beijing",
+        "사합원호텔",
+        "부티크호텔",
+        "중정"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 1,
+          "w": 9,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 9,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_courtyard_boutique_hotel.png"
+    },
+    {
+      "id": "m021_hutong_2f_residence",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "2층 베이징 후퉁 주택",
+      "nameEn": "2F Beijing Hutong Residence",
+      "category": "residential",
+      "style": "cn-hutong-siheyuan",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "2f",
+        "residence",
+        "house",
+        "beijing",
+        "2층후퉁",
+        "후퉁주택",
+        "민가"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_2f_residence.png"
+    },
+    {
+      "id": "m021_crimson_merchant_house",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "주칠대문 베이징 상인 저택",
+      "nameEn": "Crimson-Door Merchant House",
+      "category": "residential",
+      "style": "cn-hutong-siheyuan",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "merchant",
+        "crimson-door",
+        "beijing",
+        "주칠대문",
+        "상인저택",
+        "사합원"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_crimson_merchant_house.png"
+    },
+    {
+      "id": "m021_calligraphy_gallery",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "후퉁 서예·화랑 갤러리",
+      "nameEn": "Hutong Calligraphy Gallery",
+      "category": "cultural",
+      "style": "cn-hutong-siheyuan",
+      "interior": "museum",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "calligraphy",
+        "gallery",
+        "art",
+        "beijing",
+        "서예",
+        "화랑",
+        "갤러리"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_calligraphy_gallery.png"
+    },
+    {
+      "id": "m021_hutong_dumpling_shop",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "골목 만두·자오쯔 가게",
+      "nameEn": "Neighborhood Hutong Dumpling Shop",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "restaurant",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "dumpling",
+        "jiaozi",
+        "restaurant",
+        "beijing",
+        "만두집",
+        "자오쯔",
+        "골목식당"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 4
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_hutong_dumpling_shop.png"
+    },
+    {
+      "id": "m021_alley_teahouse",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "후퉁 골목 전통 찻집",
+      "nameEn": "Hutong Alley Traditional Teahouse",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "teahouse",
+        "tea",
+        "alley",
+        "beijing",
+        "찻집",
+        "다관",
+        "후퉁찻집"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_teahouse.png"
+    },
+    {
+      "id": "m021_solar_hutong_home",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "태양열 온수기 후퉁 민가",
+      "nameEn": "Solar-Water-Heater Hutong Home",
+      "category": "residential",
+      "style": "cn-hutong-siheyuan",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "solar",
+        "home",
+        "residential",
+        "beijing",
+        "태양열온수기",
+        "후퉁민가",
+        "서민주택"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cn_prop_sat_dish",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cn_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_solar_hutong_home.png"
+    },
+    {
+      "id": "m021_glass_annex_siheyuan",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "현대 유리 별채 사합원",
+      "nameEn": "Modern Glass-Annex Siheyuan",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "office",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "modern",
+        "glass-annex",
+        "renovated",
+        "beijing",
+        "유리별채",
+        "현대사합원",
+        "리노베이션"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cn_deck_conc_nw",
+          "n": "cn_deck_conc_n",
+          "ne": "cn_deck_conc_ne",
+          "w_edge": "cn_deck_conc_w",
+          "center": [
+            "cn_deck_conc_cA",
+            "cn_deck_conc_cB"
+          ],
+          "e_edge": "cn_deck_conc_e",
+          "sw": "cn_deck_conc_sw",
+          "s": "cn_deck_conc_s",
+          "se": "cn_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_glass_gf_l",
+          "mids": [
+            "cn_wall_glass_gf_m"
+          ],
+          "right": "cn_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_glass_annex_siheyuan.png"
+    },
+    {
+      "id": "m021_corner_noodle_shop",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "벽돌 코너 국수·자장면 가게",
+      "nameEn": "Brick Corner Hutong Noodle Shop",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "restaurant",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "noodle",
+        "zhajiangmian",
+        "brick",
+        "corner",
+        "국수집",
+        "자장면",
+        "벽돌상가"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_corner_noodle_shop.png"
+    },
+    {
+      "id": "m021_alley_bookstore",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "후퉁 골목 독립 서점",
+      "nameEn": "Hutong Alley Independent Bookstore",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "shop",
+      "width": 7,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "bookstore",
+        "bookshop",
+        "alley",
+        "beijing",
+        "서점",
+        "독립서점",
+        "후퉁서점"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_alley_bookstore.png"
+    },
+    {
+      "id": "m021_jade_antique_shop",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "류리창 옥·골동품 상점",
+      "nameEn": "Jade & Antique Curio Shop",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "jade",
+        "antique",
+        "curio",
+        "liulichang",
+        "옥상점",
+        "골동품",
+        "류리창"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_jade_antique_shop.png"
+    },
+    {
+      "id": "m021_rooftop_hutong_pub",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "루프탑 테라스 후퉁 펍",
+      "nameEn": "Rooftop-Terrace Hutong Pub",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "tavern",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "pub",
+        "bar",
+        "rooftop",
+        "terrace",
+        "루프탑펍",
+        "후퉁바",
+        "테라스"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ],
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_rooftop_hutong_pub.png"
+    },
+    {
+      "id": "m021_twin_courtyard_compound",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "쌍중정 베이징 사합원 대저택",
+      "nameEn": "Twin-Courtyard Siheyuan Compound",
+      "category": "residential",
+      "style": "cn-hutong-siheyuan",
+      "interior": "house",
+      "width": 12,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "twin-courtyard",
+        "compound",
+        "beijing",
+        "쌍중정",
+        "대사합원",
+        "복합주택"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_solar_2x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_twin_courtyard_compound.png"
+    },
+    {
+      "id": "m021_narrow_lane_barber",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "좁은 골목 후퉁 이발소",
+      "nameEn": "Narrow Lane Hutong Barber",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "shop",
+      "width": 5,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "barber",
+        "narrow",
+        "lane",
+        "beijing",
+        "이발소",
+        "좁은골목",
+        "후퉁이발소"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_door_apt_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_narrow_lane_barber.png"
+    },
+    {
+      "id": "m021_tcm_apothecary",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "베이징 전통 한약방·중의원",
+      "nameEn": "Traditional Chinese Medicine Apothecary",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "hutong",
+        "apothecary",
+        "tcm",
+        "medicine",
+        "pharmacy",
+        "한약방",
+        "중의원",
+        "약재상"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_tcm_apothecary.png"
+    },
+    {
+      "id": "m021_music_bar_siheyuan",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "허우하이 사합원 뮤직 바",
+      "nameEn": "Houhai Music Bar Siheyuan",
+      "category": "commercial",
+      "style": "cn-hutong-siheyuan",
+      "interior": "tavern",
+      "width": 9,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "music-bar",
+        "livehouse",
+        "houhai",
+        "beijing",
+        "뮤직바",
+        "라이브바",
+        "허우하이"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_glass_gf_l",
+          "mids": [
+            "cn_wall_glass_gf_m"
+          ],
+          "right": "cn_wall_glass_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_prop_hvac",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_hk_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_neon_teal_1x2",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_music_bar_siheyuan.png"
+    },
+    {
+      "id": "m021_artist_studio_courtyard",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "베이징 아티스트 스튜디오 사합원",
+      "nameEn": "Beijing Artist Studio Courtyard",
+      "category": "cultural",
+      "style": "cn-hutong-siheyuan",
+      "interior": "office",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:cultural",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "artist",
+        "studio",
+        "courtyard",
+        "beijing",
+        "아티스트스튜디오",
+        "작업실",
+        "창작공간"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ],
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_xiaoqu_gf_l",
+          "mids": [
+            "cn_wall_xiaoqu_gf_m"
+          ],
+          "right": "cn_wall_xiaoqu_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "m021_sign_hutong_plaque_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m021_win_hutong_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m021_door_hutong_glass_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_artist_studio_courtyard.png"
+    },
+    {
+      "id": "m021_grand_beijing_manor",
+      "packId": "m021_cn_hutong_siheyuan",
+      "packCode": "m021",
+      "region": "cn",
+      "nameKo": "베이징 왕부 대사합원 저택",
+      "nameEn": "Grand Beijing Courtyard Manor",
+      "category": "landmark",
+      "style": "cn-hutong-siheyuan",
+      "interior": "museum",
+      "width": 12,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:landmark",
+        "pack:m021_cn_hutong_siheyuan",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "siheyuan",
+        "manor",
+        "wangfu",
+        "grand",
+        "landmark",
+        "beijing",
+        "왕부",
+        "대사합원",
+        "랜드마크"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "m021_win_moon_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_stone_drum_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "m021_prop_pomegranate_pot_1x1",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m021_cn_hutong_siheyuan/assembled/m021_grand_beijing_manor.png"
+    }
+  ]
+}

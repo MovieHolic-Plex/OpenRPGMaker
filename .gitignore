@@ -305,3 +305,7 @@ harness-data/object-gate/calibration/answers/eye-*/
 
 # 지형 오토타일 개편 중간 16×16 조각 캐시(정본은 masters/ · qa/ · manifest.json · vqa-report.json · 생성 스크립트).
 /tiledata/beodeul-terrain-overhaul/*/cells/
+
+# modern_city global2000 재조립 미리보기·검수 시트(정본은 shared_parts/ · packs/*/parts/ · packs/*/manifest.json · 생성 스크립트).
+/tiledata/modern-city/global2000/packs/*/assembled/
+/tiledata/modern-city/global2000/packs/*/contact_sheet.png

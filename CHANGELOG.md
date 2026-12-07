@@ -6,6 +6,56 @@
 
 <!-- releases -->
 
+## 0.538.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r003 42종 (적대적 VQA 통과) (#5773) (`80f69d8`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r003 42종 (적대적 VQA 통과) (#5773) (`80f69d8`)
+
+## 0.537.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r002 45종 (적대적 VQA 통과) (#5772) (`900dc38`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r002 45종 (적대적 VQA 통과) (#5772) (`900dc38`)
+
+## 0.536.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
+### 기능
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
+## 0.535.0 — 2026-12-06
+
+### 주요 변경
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
+### 기능
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
+## 0.534.0 — 2026-12-06
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r001 47종 (적대적 VQA 통과) (#5769) (`dade35c`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r001 47종 (적대적 VQA 통과) (#5769) (`dade35c`)
+
 ## 0.533.0 — 2026-12-06
 
 ### 주요 변경

@@ -1,0 +1,110 @@
+{
+  "slug": "03_lean_to_farmstead",
+  "title": "L자 앞박공 농가 · 개방형 처마 창고",
+  "partsCount": 37,
+  "unique2LayerTiles": 153,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "maxInteriorDark0Ratio": 0.0617,
+  "houses": [
+    {
+      "id": "house_01_l_gable_cottage",
+      "name": "세로 앞박공 원형다락창 회반죽 농가 + 우측 단층 L자 별채 (10×9)",
+      "archetype": "l_gable_cottage",
+      "file": "house_01_l_gable_cottage.png",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "buildingPixelSize": [
+        160,
+        144
+      ],
+      "scenePixelSize": [
+        192,
+        180
+      ],
+      "lowerOnlyCells": 33,
+      "upperOnlyCells": 23,
+      "dualLayerCells": 20,
+      "fallbackCompositeCells": 6,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_02_leanto_shed_house",
+      "name": "쌍도머 농가 + 좌측 개방형 오크통 처마창고 & 우측 장작 베란다 (12×8)",
+      "archetype": "leanto_shed_house",
+      "file": "house_02_leanto_shed_house.png",
+      "widthTiles": 12,
+      "heightTiles": 8,
+      "buildingPixelSize": [
+        192,
+        128
+      ],
+      "scenePixelSize": [
+        224,
+        164
+      ],
+      "lowerOnlyCells": 24,
+      "upperOnlyCells": 27,
+      "dualLayerCells": 23,
+      "fallbackCompositeCells": 13,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_03_veranda_gable",
+      "name": "세로 앞박공 전폭 기둥 베란다 농가 + 우측 측익 별채 (8×10, Image 6 #10)",
+      "archetype": "veranda_gable",
+      "file": "house_03_veranda_gable.png",
+      "widthTiles": 8,
+      "heightTiles": 10,
+      "buildingPixelSize": [
+        128,
+        160
+      ],
+      "scenePixelSize": [
+        160,
+        196
+      ],
+      "lowerOnlyCells": 23,
+      "upperOnlyCells": 22,
+      "dualLayerCells": 21,
+      "fallbackCompositeCells": 16,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

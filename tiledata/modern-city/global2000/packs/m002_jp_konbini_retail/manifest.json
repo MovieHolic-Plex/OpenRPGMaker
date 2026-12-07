@@ -1,0 +1,3900 @@
+{
+  "packId": "m002_jp_konbini_retail",
+  "packCode": "m002",
+  "region": "jp",
+  "title": "일본 편의점·상점가 리테일 20종",
+  "count": 20,
+  "uniqueTilesInPack": 165,
+  "buildings": [
+    {
+      "id": "m002_jp_corner_konbini",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "코너 편의점",
+      "nameEn": "Japanese Corner Konbini",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "konbini",
+      "width": 8,
+      "height": 5,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "konbini",
+        "convenience-store",
+        "편의점",
+        "24시",
+        "retail",
+        "store"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m002_sign_konbini_3x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m002_prop_bikerack_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_corner_konbini.png"
+    },
+    {
+      "id": "m002_jp_konbini_flats",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "2층 원룸 편의점",
+      "nameEn": "2F Konbini Over Flats",
+      "category": "mixed",
+      "style": "jp_modern",
+      "interior": "konbini",
+      "width": 9,
+      "height": 8,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 1,
+          "kind": "residential"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:mixed",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "konbini",
+        "apartments",
+        "mixed-use",
+        "원룸",
+        "편의점",
+        "주상복합",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m002_sign_konbini_3x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jp_door_apt_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_konbini_flats.png"
+    },
+    {
+      "id": "m002_jp_drugstore",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "일본 드럭스토어",
+      "nameEn": "Japanese Drugstore",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "drugstore",
+        "pharmacy",
+        "드럭스토어",
+        "약국",
+        "쇼핑",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "gl_sign_hospital_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_drugstore.png"
+    },
+    {
+      "id": "m002_jp_bookshop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "고서점",
+      "nameEn": "Secondhand Bookshop",
+      "category": "commercial",
+      "style": "jp_traditional",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "bookshop",
+        "bookstore",
+        "jinbocho",
+        "고서점",
+        "책방",
+        "서점",
+        "machiya"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "jp_roof_kawara_slope_l",
+          "mids": [
+            "jp_roof_kawara_slope_mA",
+            "jp_roof_kawara_slope_mB"
+          ],
+          "right": "jp_roof_kawara_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_bookshop.png"
+    },
+    {
+      "id": "m002_jp_vinyl_shop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "바이닐 레코드숍",
+      "nameEn": "Vinyl Record Shop",
+      "category": "commercial",
+      "style": "jp_retro",
+      "interior": "shop",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "vinyl",
+        "record-shop",
+        "music",
+        "레코드숍",
+        "음반가게",
+        "시모키타자와",
+        "retro"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_win_arched",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_vinyl_shop.png"
+    },
+    {
+      "id": "m002_jp_stationery",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "문구점",
+      "nameEn": "Japanese Stationery Store",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "stationery",
+        "bunguya",
+        "문구점",
+        "팬시",
+        "상점가",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_stationery.png"
+    },
+    {
+      "id": "m002_jp_florist",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "동네 꽃집",
+      "nameEn": "Neighborhood Florist",
+      "category": "commercial",
+      "style": "jp_retro",
+      "interior": "shop",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "florist",
+        "flower-shop",
+        "꽃집",
+        "화원",
+        "상점가",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "jp_roof_copper_ridge_l",
+          "mids": [
+            "jp_roof_copper_ridge_m"
+          ],
+          "right": "jp_roof_copper_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "jp_roof_copper_eave_l",
+          "mids": [
+            "jp_roof_copper_eave_m"
+          ],
+          "right": "jp_roof_copper_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m002_prop_florist_stand_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_florist.png"
+    },
+    {
+      "id": "m002_jp_coin_laundry",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "코인 세탁소",
+      "nameEn": "Japanese Coin Laundry",
+      "category": "service",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 6,
+      "height": 5,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "coin-laundry",
+        "laundromat",
+        "코인세탁소",
+        "빨래방",
+        "24시",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m002_win_laundry_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_coin_laundry.png"
+    },
+    {
+      "id": "m002_jp_barber_shop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "레트로 이발소",
+      "nameEn": "Retro Barber Shop",
+      "category": "service",
+      "style": "jp_retro",
+      "interior": "shop",
+      "width": 5,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:service",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "barber",
+        "tokoya",
+        "barbershop",
+        "이발소",
+        "이용원",
+        "레트로",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "jp_roof_blue_ridge_l",
+          "mids": [
+            "jp_roof_blue_ridge_m"
+          ],
+          "right": "jp_roof_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "jp_roof_blue_eave_l",
+          "mids": [
+            "jp_roof_blue_eave_m"
+          ],
+          "right": "jp_roof_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_brick_gf_l",
+          "mids": [
+            "jp_wall_brick_gf_m"
+          ],
+          "right": "jp_wall_brick_gf_r"
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m002_prop_barber_pole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_barber_shop.png"
+    },
+    {
+      "id": "m002_jp_manga_kissa",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "만화카페",
+      "nameEn": "Manga Kissa Cafe",
+      "category": "entertainment",
+      "style": "jp_modern",
+      "interior": "cafe",
+      "width": 6,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:entertainment",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "manga-kissa",
+        "internet-cafe",
+        "만화카페",
+        "만화방",
+        "아키하바라",
+        "neon"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m002_sign_pachinko_3x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_manga_kissa.png"
+    },
+    {
+      "id": "m002_jp_pachinko",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "파칭코 홀",
+      "nameEn": "Japanese Pachinko Parlor",
+      "category": "entertainment",
+      "style": "jp_modern",
+      "interior": "arcade",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:entertainment",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "pachinko",
+        "parlor",
+        "arcade",
+        "파칭코",
+        "오락실",
+        "네온",
+        "entertainment"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "m002_sign_pachinko_3x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m002_sign_pachinko_3x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_pachinko.png"
+    },
+    {
+      "id": "m002_jp_bicycle_shop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "자전거 수리점",
+      "nameEn": "Neighborhood Bicycle Shop",
+      "category": "service",
+      "style": "jp_suburban",
+      "interior": "workshop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:service",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "bicycle-shop",
+        "bike-repair",
+        "자전거포",
+        "자전거수리점",
+        "상점가",
+        "service"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "jp_roof_blue_ridge_l",
+          "mids": [
+            "jp_roof_blue_ridge_m"
+          ],
+          "right": "jp_roof_blue_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "jp_roof_blue_eave_l",
+          "mids": [
+            "jp_roof_blue_eave_m"
+          ],
+          "right": "jp_roof_blue_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m002_prop_bikerack_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_bicycle_shop.png"
+    },
+    {
+      "id": "m002_jp_kimono_boutique",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "기모노 부티크",
+      "nameEn": "Kimono Boutique",
+      "category": "commercial",
+      "style": "jp_traditional",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "kimono",
+        "boutique",
+        "gofukuya",
+        "machiya",
+        "기모노",
+        "의상실",
+        "전통상점"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "jp_roof_kawara_slope_l",
+          "mids": [
+            "jp_roof_kawara_slope_mA",
+            "jp_roof_kawara_slope_mB"
+          ],
+          "right": "jp_roof_kawara_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jp_win_lattice",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_kimono_boutique.png"
+    },
+    {
+      "id": "m002_jp_camera_shop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "카메라·전자상가",
+      "nameEn": "Camera & Optics Shop",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "camera-shop",
+        "electronics",
+        "akihabara",
+        "카메라",
+        "전자상가",
+        "광학",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_sat_dish",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_camera_shop.png"
+    },
+    {
+      "id": "m002_jp_hardware_store",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "철물점",
+      "nameEn": "Neighborhood Hardware Store",
+      "category": "commercial",
+      "style": "jp_industrial",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "loading"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "hardware-store",
+        "tools",
+        "kanamonoya",
+        "철물점",
+        "공구상",
+        "상점가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_metal_nw",
+          "n": "jp_deck_metal_n",
+          "ne": "jp_deck_metal_ne",
+          "w_edge": "jp_deck_metal_w",
+          "center": [
+            "jp_deck_metal_cA",
+            "jp_deck_metal_cB"
+          ],
+          "e_edge": "jp_deck_metal_e",
+          "sw": "jp_deck_metal_sw",
+          "s": "jp_deck_metal_s",
+          "se": "jp_deck_metal_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "gl_wall_industrial_l",
+          "mids": [
+            "gl_wall_industrial_mA",
+            "gl_wall_industrial_mB"
+          ],
+          "right": "gl_wall_industrial_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_industrial_gf_l",
+          "mids": [
+            "gl_wall_industrial_gf_m"
+          ],
+          "right": "gl_wall_industrial_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "gl_win_factory_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "gl_door_loading_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_hardware_store.png"
+    },
+    {
+      "id": "m002_jp_liquor_store",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "사케·주류 상점",
+      "nameEn": "Sake & Liquor Store",
+      "category": "commercial",
+      "style": "jp_traditional",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "liquor-store",
+        "sake",
+        "sakaya",
+        "주류상점",
+        "사케",
+        "술가게",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "jp_roof_kawara_ridge_l",
+          "mids": [
+            "jp_roof_kawara_ridge_m"
+          ],
+          "right": "jp_roof_kawara_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "jp_roof_kawara_eave_l",
+          "mids": [
+            "jp_roof_kawara_eave_m"
+          ],
+          "right": "jp_roof_kawara_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "jp_wall_brick_l",
+          "mids": [
+            "jp_wall_brick_mA",
+            "jp_wall_brick_mB"
+          ],
+          "right": "jp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "jp_wall_machiya_l",
+          "mids": [
+            "jp_wall_machiya_mA",
+            "jp_wall_machiya_mB"
+          ],
+          "right": "jp_wall_machiya_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "jp_wall_machiya_gf_l",
+          "mids": [
+            "jp_wall_machiya_gf_m"
+          ],
+          "right": "jp_wall_machiya_gf_r"
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_shoji",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jp_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_door_noren_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_liquor_store.png"
+    },
+    {
+      "id": "m002_jp_pet_shop",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "펫숍",
+      "nameEn": "Japanese Pet Shop",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 7,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "pet-shop",
+        "grooming",
+        "펫숍",
+        "애견숍",
+        "반려동물",
+        "상점가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "jp_wall_stucco_l",
+          "mids": [
+            "jp_wall_stucco_mA",
+            "jp_wall_stucco_mB"
+          ],
+          "right": "jp_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "jp_wall_stucco_gf_l",
+          "mids": [
+            "jp_wall_stucco_gf_m"
+          ],
+          "right": "jp_wall_stucco_gf_r"
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "gl_awning_teal_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_pet_shop.png"
+    },
+    {
+      "id": "m002_jp_optician",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "안경점",
+      "nameEn": "Boutique Optician",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "shop",
+      "width": 5,
+      "height": 7,
+      "tier": "small",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "optician",
+        "eyewear",
+        "안경점",
+        "안경원",
+        "부티크",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "jp_wall_glass_gf_l",
+          "mids": [
+            "jp_wall_glass_gf_m"
+          ],
+          "right": "jp_wall_glass_gf_r"
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_antenna",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "gl_awning_blue_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jp_door_sliding_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_optician.png"
+    },
+    {
+      "id": "m002_jp_mini_super",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "동네 미니 마트",
+      "nameEn": "Neighborhood Mini Supermarket",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "supermarket",
+      "width": 10,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "supermarket",
+        "grocery",
+        "mini-mart",
+        "슈퍼마켓",
+        "마트",
+        "식료품",
+        "retail"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_solar_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jp_prop_tank",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "m002_sign_konbini_3x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m002_prop_florist_stand_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_mini_super.png"
+    },
+    {
+      "id": "m002_jp_arcade_block",
+      "packId": "m002_jp_konbini_retail",
+      "packCode": "m002",
+      "region": "jp",
+      "nameKo": "상점가 아케이드 빌딩",
+      "nameEn": "Shotengai Arcade Retail Block",
+      "category": "commercial",
+      "style": "jp_modern",
+      "interior": "mall",
+      "width": 11,
+      "height": 9,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "kind": "main"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "kind": "east"
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m002_jp_konbini_retail",
+        "country:jp",
+        "region:jp",
+        "일본",
+        "도쿄",
+        "japan",
+        "tokyo",
+        "japanese",
+        "arcade",
+        "shotengai",
+        "retail-block",
+        "shopping",
+        "상점가",
+        "아케이드",
+        "복합상가"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "jp_deck_garden_nw",
+          "n": "jp_deck_garden_n",
+          "ne": "jp_deck_garden_ne",
+          "w_edge": "jp_deck_garden_w",
+          "center": [
+            "jp_deck_garden_cA",
+            "jp_deck_garden_cB"
+          ],
+          "e_edge": "jp_deck_garden_e",
+          "sw": "jp_deck_garden_sw",
+          "s": "jp_deck_garden_s",
+          "se": "jp_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "jp_deck_conc_nw",
+          "n": "jp_deck_conc_n",
+          "ne": "jp_deck_conc_ne",
+          "w_edge": "jp_deck_conc_w",
+          "center": [
+            "jp_deck_conc_cA",
+            "jp_deck_conc_cB"
+          ],
+          "e_edge": "jp_deck_conc_e",
+          "sw": "jp_deck_conc_sw",
+          "s": "jp_deck_conc_s",
+          "se": "jp_deck_conc_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "jp_wall_glass_l",
+          "mids": [
+            "jp_wall_glass_mA",
+            "jp_wall_glass_mB"
+          ],
+          "right": "jp_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "jp_wall_tile_l",
+          "mids": [
+            "jp_wall_tile_mA",
+            "jp_wall_tile_mB"
+          ],
+          "right": "jp_wall_tile_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "jp_wall_tile_gf_l",
+          "mids": [
+            "jp_wall_tile_gf_m"
+          ],
+          "right": "jp_wall_tile_gf_r"
+        },
+        {
+          "part": "jp_prop_penthouse_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_billboard_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jp_prop_hvac",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jp_win_balc",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "jp_sign_neon_v_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jp_win_casement_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jp_win_ribbon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jp_sign_neon_v2_1x2",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "m002_sign_pachinko_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jp_sign_horiz_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m002_sign_konbini_3x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jp_awning_red_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jp_awning_navy_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jp_awning_green_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "gl_door_terminal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jp_prop_vending_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jp_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m002_prop_bikerack_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jp_door_konbini_2x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m002_jp_konbini_retail/assembled/m002_jp_arcade_block.png"
+    }
+  ]
+}

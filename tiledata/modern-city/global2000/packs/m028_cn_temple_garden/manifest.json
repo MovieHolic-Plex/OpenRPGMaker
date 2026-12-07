@@ -1,0 +1,4501 @@
+{
+  "packId": "m028_cn_temple_garden",
+  "packCode": "m028",
+  "region": "cn",
+  "title": "중국 사찰·정원·전통 문화관 20종",
+  "count": 20,
+  "uniqueTilesInPack": 147,
+  "buildings": [
+    {
+      "id": "m028_urban_buddhist_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "도심 황금기와 대웅전",
+      "nameEn": "Urban Buddhist Hall with Gold-Glazed Roof",
+      "category": "culture",
+      "style": "cn",
+      "interior": "temple",
+      "width": 12,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "사찰",
+        "불교",
+        "대웅전",
+        "황금기와",
+        "중국사찰",
+        "buddhist-temple",
+        "mahavira",
+        "gold-roof",
+        "heritage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_urban_buddhist_hall.png"
+    },
+    {
+      "id": "m028_taoist_temple_pavilion",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "도교 청기와 도관 누각",
+      "nameEn": "Taoist Temple Pavilion",
+      "category": "culture",
+      "style": "cn",
+      "interior": "temple",
+      "width": 10,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "도교",
+        "도관",
+        "청기와",
+        "사찰",
+        "누각",
+        "taoist-temple",
+        "daoism",
+        "teal-roof",
+        "pavilion"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_taoist_temple_pavilion.png"
+    },
+    {
+      "id": "m028_confucius_academy_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "공자 묘·서원 대성전",
+      "nameEn": "Confucius Academy Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "academy",
+      "width": 12,
+      "height": 9,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "공자묘",
+        "서원",
+        "대성전",
+        "유교",
+        "문화유산",
+        "confucius",
+        "academy",
+        "wenmiao",
+        "heritage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_confucius_academy_hall.png"
+    },
+    {
+      "id": "m028_suzhou_garden_teahouse",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "쑤저우 고전 정원 찻집",
+      "nameEn": "Classical Suzhou Garden Teahouse",
+      "category": "food",
+      "style": "cn",
+      "interior": "teahouse",
+      "width": 9,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:food",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "쑤저우",
+        "정원",
+        "찻집",
+        "다실",
+        "강남",
+        "suzhou",
+        "garden-teahouse",
+        "jiangnan",
+        "moon-gate"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "m028_door_moon_gate_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_suzhou_garden_teahouse.png"
+    },
+    {
+      "id": "m028_octagonal_tiered_pavilion",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "팔각 중층 정자 누각",
+      "nameEn": "Tiered Octagonal-Inspired Roof Pavilion",
+      "category": "culture",
+      "style": "cn",
+      "interior": "pavilion",
+      "width": 8,
+      "height": 10,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "정자",
+        "팔각정",
+        "육각정",
+        "누각",
+        "정원",
+        "octagonal",
+        "hexagonal",
+        "tiered-pavilion",
+        "garden"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 6,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 6,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_octa_cap_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 9
+        }
+      ],
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_octagonal_tiered_pavilion.png"
+    },
+    {
+      "id": "m028_crimson_incense_gatehouse",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "주홍 향로 사찰 산문",
+      "nameEn": "Crimson Incense Courtyard Gatehouse",
+      "category": "culture",
+      "style": "cn",
+      "interior": "gatehouse",
+      "width": 10,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "산문",
+        "사찰문",
+        "향로",
+        "주홍",
+        "전통문",
+        "gatehouse",
+        "incense",
+        "courtyard-gate",
+        "temple"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_crimson_incense_gatehouse.png"
+    },
+    {
+      "id": "m028_opera_stage_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "경극·전통 희대 공연관",
+      "nameEn": "Opera Stage Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "theater",
+      "width": 11,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "경극",
+        "희대",
+        "공연관",
+        "전통극장",
+        "오페라",
+        "opera-stage",
+        "theater",
+        "xilou",
+        "cultural"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_opera_stage_hall.png"
+    },
+    {
+      "id": "m028_calligraphy_painting_museum",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "서화·수묵 미술관",
+      "nameEn": "Calligraphy & Painting Museum",
+      "category": "culture",
+      "style": "cn",
+      "interior": "museum",
+      "width": 11,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "서화",
+        "수묵화",
+        "미술관",
+        "박물관",
+        "현대중국",
+        "calligraphy",
+        "painting",
+        "museum",
+        "gallery"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "cn_wall_glass_l",
+          "mids": [
+            "cn_wall_glass_mA",
+            "cn_wall_glass_mB"
+          ],
+          "right": "cn_wall_glass_r"
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_calligraphy_painting_museum.png"
+    },
+    {
+      "id": "m028_traditional_pharmacy_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "전통 한약방·당약국",
+      "nameEn": "Traditional Pharmacy Hall",
+      "category": "commercial",
+      "style": "cn",
+      "interior": "pharmacy",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "한약방",
+        "당약국",
+        "전통약국",
+        "노포",
+        "상점",
+        "pharmacy",
+        "tcm",
+        "herbal",
+        "heritage-shop"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_traditional_pharmacy_hall.png"
+    },
+    {
+      "id": "m028_lantern_street_heritage_shop",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "홍등가 전통 공예·기념품점",
+      "nameEn": "Lantern-Street Heritage Shop",
+      "category": "commercial",
+      "style": "cn",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "홍등가",
+        "전통상점",
+        "기념품점",
+        "고거리",
+        "lantern-street",
+        "heritage-shop",
+        "souvenir"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lantern_street_heritage_shop.png"
+    },
+    {
+      "id": "m028_riverside_scenic_tower",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "강변 고루 전망 누각",
+      "nameEn": "Riverside Scenic Tower",
+      "category": "culture",
+      "style": "cn",
+      "interior": "tower",
+      "width": 8,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "강변",
+        "전망대",
+        "고루",
+        "누각",
+        "랜드마크",
+        "riverside-tower",
+        "scenic-tower",
+        "pagoda",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 8,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 6,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 6,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 11
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_riverside_scenic_tower.png"
+    },
+    {
+      "id": "m028_lotus_garden_veranda_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "연못 정원 수榭 회랑관",
+      "nameEn": "Lotus-Garden Veranda Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "pavilion",
+      "width": 11,
+      "height": 7,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "연못",
+        "연꽃",
+        "정원",
+        "회랑",
+        "수사",
+        "lotus-garden",
+        "veranda",
+        "shuixie",
+        "pavilion"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "cn_wall_tonglau_gf_l",
+          "mids": [
+            "cn_wall_tonglau_gf_m"
+          ],
+          "right": "cn_wall_tonglau_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "m028_door_moon_gate_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_lotus_garden_veranda_hall.png"
+    },
+    {
+      "id": "m028_bamboo_court_cultural_center",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "죽림 중정 문화센터",
+      "nameEn": "Bamboo-Court Cultural Center",
+      "category": "civic",
+      "style": "cn",
+      "interior": "civic",
+      "width": 10,
+      "height": 8,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "죽림",
+        "대나무",
+        "문화센터",
+        "중정",
+        "옥상정원",
+        "bamboo-court",
+        "cultural-center",
+        "rooftop-garden"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ],
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se"
+        },
+        {
+          "part": "cn_prop_pavilion_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "gl_prop_skylight_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cn_win_ribbon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "gl_sign_civic_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "m028_door_moon_gate_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "gl_door_civic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bamboo_court_cultural_center.png"
+    },
+    {
+      "id": "m028_bell_drum_heritage_tower",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "종루·고루 전통 누각",
+      "nameEn": "Bell & Drum Heritage Tower",
+      "category": "culture",
+      "style": "cn",
+      "interior": "tower",
+      "width": 9,
+      "height": 11,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 10,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "종루",
+        "고루",
+        "누각",
+        "전통탑",
+        "랜드마크",
+        "bell-tower",
+        "drum-tower",
+        "zhonggulou",
+        "heritage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 9,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "left": "cn_roof_crimson_slope_l",
+          "mids": [
+            "cn_roof_crimson_slope_mA",
+            "cn_roof_crimson_slope_mB"
+          ],
+          "right": "cn_roof_crimson_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 7,
+          "y": 10
+        }
+      ],
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_bell_drum_heritage_tower.png"
+    },
+    {
+      "id": "m028_tea_ceremony_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "다도 예절·차문화관",
+      "nameEn": "Tea Ceremony Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "teahouse",
+      "width": 8,
+      "height": 7,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "다도",
+        "차문화관",
+        "찻집",
+        "전통문화",
+        "tea-ceremony",
+        "tea-hall",
+        "chadao",
+        "cultural"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "gl_wall_civic_white_gf_l",
+          "mids": [
+            "gl_wall_civic_white_gf_m"
+          ],
+          "right": "gl_wall_civic_white_gf_r"
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "m028_door_moon_gate_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_tea_ceremony_hall.png"
+    },
+    {
+      "id": "m028_ancestral_clan_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "종친 사당·조상 전각",
+      "nameEn": "Ancestral Clan Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "temple",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "사당",
+        "종친회관",
+        "조상전각",
+        "전통건축",
+        "ancestral-hall",
+        "clan-hall",
+        "zongci",
+        "heritage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_grey_ridge_l",
+          "mids": [
+            "cn_roof_grey_ridge_m"
+          ],
+          "right": "cn_roof_grey_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_grey_slope_l",
+          "mids": [
+            "cn_roof_grey_slope_mA",
+            "cn_roof_grey_slope_mB"
+          ],
+          "right": "cn_roof_grey_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "cn_roof_grey_eave_l",
+          "mids": [
+            "cn_roof_grey_eave_m"
+          ],
+          "right": "cn_roof_grey_eave_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_door_crimson_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_ancestral_clan_hall.png"
+    },
+    {
+      "id": "m028_jade_lacquerware_gallery",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "옥기·칠기 전통 갤러리",
+      "nameEn": "Jade & Lacquerware Gallery",
+      "category": "culture",
+      "style": "cn",
+      "interior": "gallery",
+      "width": 9,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "옥기",
+        "칠기",
+        "갤러리",
+        "공예관",
+        "전통예술",
+        "jade",
+        "lacquerware",
+        "gallery",
+        "craft"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "gl_roof_teal_ridge_l",
+          "mids": [
+            "gl_roof_teal_ridge_m"
+          ],
+          "right": "gl_roof_teal_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "gl_roof_teal_eave_l",
+          "mids": [
+            "gl_roof_teal_eave_m"
+          ],
+          "right": "gl_roof_teal_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "cn_wall_xiaoqu_l",
+          "mids": [
+            "cn_wall_xiaoqu_mA",
+            "cn_wall_xiaoqu_mB"
+          ],
+          "right": "cn_wall_xiaoqu_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cn_awning_teal_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cn_door_shop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_jade_lacquerware_gallery.png"
+    },
+    {
+      "id": "m028_folk_art_workshop_hall",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "민속 공예·전통 공방관",
+      "nameEn": "Folk-Art Workshop Hall",
+      "category": "culture",
+      "style": "cn",
+      "interior": "workshop",
+      "width": 8,
+      "height": 6,
+      "tier": "medium",
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "민속공예",
+        "공방",
+        "전통공예",
+        "체험관",
+        "folk-art",
+        "workshop",
+        "artisan",
+        "heritage"
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "cn_roof_crimson_ridge_l",
+          "mids": [
+            "cn_roof_crimson_ridge_m"
+          ],
+          "right": "cn_roof_crimson_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "cn_roof_crimson_eave_l",
+          "mids": [
+            "cn_roof_crimson_eave_m"
+          ],
+          "right": "cn_roof_crimson_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cn_wall_tonglau_l",
+          "mids": [
+            "cn_wall_tonglau_mA",
+            "cn_wall_tonglau_mB"
+          ],
+          "right": "cn_wall_tonglau_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_shikumen_gf_l",
+          "mids": [
+            "cn_wall_shikumen_gf_m"
+          ],
+          "right": "cn_wall_shikumen_gf_r"
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cn_win_casement_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cn_awning_red_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cn_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_folk_art_workshop_hall.png"
+    },
+    {
+      "id": "m028_stone_plinth_heritage_gate",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "석조 기단 패루·유적 문루",
+      "nameEn": "Stone-Plinth Heritage Gate",
+      "category": "culture",
+      "style": "cn",
+      "interior": "gatehouse",
+      "width": 10,
+      "height": 8,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "성문",
+        "문루",
+        "패루",
+        "석조기단",
+        "유적",
+        "heritage-gate",
+        "city-gate",
+        "stone-plinth",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "h": 2,
+          "nw": "cn_deck_tile_nw",
+          "n": "cn_deck_tile_n",
+          "ne": "cn_deck_tile_ne",
+          "w_edge": "cn_deck_tile_w",
+          "center": [
+            "cn_deck_tile_cA",
+            "cn_deck_tile_cB"
+          ],
+          "e_edge": "cn_deck_tile_e",
+          "sw": "cn_deck_tile_sw",
+          "s": "cn_deck_tile_s",
+          "se": "cn_deck_tile_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "gl_wall_sandstone_l",
+          "mids": [
+            "gl_wall_sandstone_mA",
+            "gl_wall_sandstone_mB"
+          ],
+          "right": "gl_wall_sandstone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "gl_wall_sandstone_gf_l",
+          "mids": [
+            "gl_wall_sandstone_gf_m"
+          ],
+          "right": "gl_wall_sandstone_gf_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cn_door_shikumen_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cn_win_arched",
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_stone_plinth_heritage_gate.png"
+    },
+    {
+      "id": "m028_grand_chinese_garden_complex",
+      "packId": "m028_cn_temple_garden",
+      "packCode": "m028",
+      "region": "cn",
+      "nameKo": "대형 중국 고전 정원 복합관",
+      "nameEn": "Grand Chinese Garden Complex",
+      "category": "culture",
+      "style": "cn",
+      "interior": "garden_complex",
+      "width": 14,
+      "height": 12,
+      "tier": "large",
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "mc",
+        "building-gen",
+        "global-modern-2000",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:culture",
+        "pack:m028_cn_temple_garden",
+        "country:cn",
+        "region:cn",
+        "중국",
+        "상하이",
+        "베이징",
+        "china",
+        "chinese",
+        "고전정원",
+        "예원",
+        "정원복합관",
+        "대형누각",
+        "랜드마크",
+        "grand-garden",
+        "yu-garden",
+        "palace-garden",
+        "landmark"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "nw": "cn_deck_garden_nw",
+          "n": "cn_deck_garden_n",
+          "ne": "cn_deck_garden_ne",
+          "w_edge": "cn_deck_garden_w",
+          "center": [
+            "cn_deck_garden_cA",
+            "cn_deck_garden_cB"
+          ],
+          "e_edge": "cn_deck_garden_e",
+          "sw": "cn_deck_garden_sw",
+          "s": "cn_deck_garden_s",
+          "se": "cn_deck_garden_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 14,
+          "left": "gl_wall_civic_white_l",
+          "mids": [
+            "gl_wall_civic_white_mA",
+            "gl_wall_civic_white_mB"
+          ],
+          "right": "gl_wall_civic_white_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 14,
+          "left": "cn_wall_hutong_l",
+          "mids": [
+            "cn_wall_hutong_mA",
+            "cn_wall_hutong_mB"
+          ],
+          "right": "cn_wall_hutong_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 11,
+          "w": 14,
+          "left": "cn_wall_hutong_gf_l",
+          "mids": [
+            "cn_wall_hutong_gf_m"
+          ],
+          "right": "cn_wall_hutong_gf_r"
+        },
+        {
+          "part": "cn_prop_pavilion_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "m028_prop_octa_cap_2x2",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "left": "cn_roof_gold_ridge_l",
+          "mids": [
+            "cn_roof_gold_ridge_m"
+          ],
+          "right": "cn_roof_gold_ridge_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "left": "cn_roof_gold_slope_l",
+          "mids": [
+            "cn_roof_gold_slope_mA",
+            "cn_roof_gold_slope_mB"
+          ],
+          "right": "cn_roof_gold_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "left": "cn_roof_gold_eave_l",
+          "mids": [
+            "cn_roof_gold_eave_m"
+          ],
+          "right": "cn_roof_gold_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "cn_wall_shikumen_l",
+          "mids": [
+            "cn_wall_shikumen_mA",
+            "cn_wall_shikumen_mB"
+          ],
+          "right": "cn_wall_shikumen_r"
+        },
+        {
+          "part": "m028_prop_chiwen_ridge_2x1",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cn_win_lattice",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "cn_sign_gold_red_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "m028_prop_veranda_rail_2x1",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "cn_prop_lanterns_2x1",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "m028_door_temple_gate_2x1",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "m028_door_moon_gate_2x1",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "cn_prop_arcade_col_1x1",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "m028_win_moon_lattice_1x1",
+          "x": 12,
+          "y": 11
+        }
+      ],
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/modern-city/global2000/packs/m028_cn_temple_garden/assembled/m028_grand_chinese_garden_complex.png"
+    }
+  ]
+}
