@@ -6,7 +6,7 @@ import { isAssistantEndpointReady } from '@/ai/assistantEndpoint';
 import { interviewBrief } from './helpers/gameDesignBrief';
 import { configureProjectInterviewBootPreparation } from '@/editor/projectInterviewBootPreparation';
 import type { Project } from '@/project/types';
-vi.mock('@/project/store', () => ({store:{getCurrent:vi.fn(),getProjectIdentity:vi.fn(),update:vi.fn(),replace:vi.fn(),flush:vi.fn()},hasChangedWorkingEventDraft:vi.fn(()=>false)}));
+vi.mock('@/project/store', () => ({store:{getCurrent:vi.fn(),getProjectIdentity:vi.fn(),update:vi.fn(),replace:vi.fn(),flush:vi.fn(),subscribe:vi.fn(()=>()=>{}),subscribeAutoSave:vi.fn(()=>{})},hasChangedWorkingEventDraft:vi.fn(()=>false)}));
 vi.mock('@/editor/aiBootIntent', () => ({setPendingAiBootIntent:vi.fn(),applyPendingAiBootIntent:vi.fn(),peekAiAssistantDraft:vi.fn()}));
 vi.mock('@/ai/assistantEndpoint', () => ({resolveSurfaceAiConfig:vi.fn(()=>({})),isAssistantEndpointReady:vi.fn(()=>true)}));
 vi.mock('@/editor/panels/aiConnectionStatus', () => ({getAiConnectionStatus:vi.fn(()=>({})),refreshAiConnectionStatus:vi.fn(async()=>{}),AI_CONNECTION_STATUS_CHANGED_EVENT:'oprn:ai-connection-status-changed'}));
