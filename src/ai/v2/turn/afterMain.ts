@@ -65,7 +65,16 @@ function refreshBaselineKeys(env: PiAssistantV2Env, state: { baselineKeys?: Set<
 }
 
 export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp"> & Pick<ReturnType<typeof turnReinject>, "reinject" | "newBatch"> & Pick<ReturnType<typeof turnAutoBuild>, "autoBuild" | "lateBuildPending"> & Pick<ReturnType<typeof turnVqa>, "vqaStep" | "mapVqaStep"> & Pick<ReturnType<typeof turnLateTools>, "lateTool">) {
-  const { session, store, state, preexisting, calls, vqaRounds, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool } = turn;
+  const { session, store, state, started, preexisting, calls, vqaRounds, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool } = turn;
+  // 턴 시간 예산(기본 10.5분 = 630s, OPRN_V2_TURN_BUDGET_MS 로 조절 가능): 자동 짓기(③ autoBuild) 완료 뒤
+  // 남은 시간이 부족하면 추가 재주입·검토자·VQA 고리를 건너뛰고 정상 마감한다(15분 타임아웃 방지).
+  const turnSoftBudgetMs = (() => {
+    const raw = typeof process !== "undefined" ? Number(process.env?.OPRN_V2_TURN_BUDGET_MS ?? 630_000) : 630_000;
+    return Number.isFinite(raw) && raw > 0 ? raw : 630_000;
+  })();
+  const elapsedMs = () => Date.now() - started;
+  const overSoftBudget = () => elapsedMs() >= turnSoftBudgetMs;
+  const nearSoftBudget = () => elapsedMs() >= Math.max(120_000, turnSoftBudgetMs - 120_000);
   // 끝맺음 관문이 고치는 법으로 이른 도구를 모델의 도구 목록에 올린다 — 묶음 밖 도구는 만들어 넣고(lateTools.ts), 묶음에 있지만 아직 안 실은 도구는 선언한다(모델은 목록에 없는 도구를 «없다» 고 읽었다).
   const shown = new Set<string>();
   const addRepairTool = (env: PiAssistantV2Env, name: string): "loaded" | "ready" | undefined => {
@@ -211,13 +220,20 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         if (note) autoNotes.push(note);
         flowBranch("auto_build_ran", note ? `자동 짓기 실행 · ${note.slice(0, 140)}` : "자동 짓기 실행(추가 변경 없음)", { effect: { note: note ?? null } });
         refreshChecks(env);
-        if (!state.loopStop && store.openCount()) {
+        if (!state.loopStop && !overSoftBudget() && store.openCount()) {
           const prompt = reinject(env, "[Items reopened by the machine check after the function finish]");
           if (prompt) {
             flowBranch("reinject_after_autobuild", `자동 짓기 후 재검사로 열린 할 일 ${store.openCount()}건 재주입`);
             return prompt;
           }
         }
+      }
+      if (state.autoBuilt && overSoftBudget()) {
+        const sec = Math.round(elapsedMs() / 1000);
+        env.emit({ type: "execution_status", name: "v2.budget.finish", ok: true, summary: `턴 시간 예산 도달(${sec}초) — 자동 마감 완료 후 추가 재주입·검수 생략` });
+        autoNotes.push(`턴 시간 예산(${sec}초) 도달로 추가 재주입·후속 검수를 생략하고 현재 완성본으로 마감함`);
+        flowBranch("budget_clean_exit", `시간 예산(${sec}초) 도달 → 자동 마감 후 정상 종료`, { inputs: { elapsedSec: sec, budgetSec: Math.round(turnSoftBudgetMs / 1000), todoCounts: store.counts() } });
+        return undefined;
       }
       if (state.loopStop) {
         // 고리가 멈추면 관문·검토자·화면 검수를 돌리지 않는다(모델을 더 부르지 않는다). 그래도 관문이 본 문제는 최종 보고에 싣는다 —
@@ -472,7 +488,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // ⑤ 독립 검토자 — 보고 초안을 «실제로 바뀐 것»에 대어 본다. 막음만 항목으로(우려·참고는 기록만). 처음 한 번 + 그 항목을 닫은 뒤 한 번.
       // 출하 차단은 ④ 관문만 본다(기존 결함 면제도 거기 하나) — 검토자가 같은 차단을 다시 항목으로 만들지 않는다.
       const advisorOpen = [...advisorItems].some((id) => { const i = store.get(id); return i && isOpen(i.status); });
-      if (advisorEnabled(env.request) && !(env.leadChat && state.leadPlan) && state.advisorRuns < (draft ? 1 : 2) && !advisorOpen && (state.advisorRuns === 0 || advisorItems.size > 0)) {
+      if (!nearSoftBudget() && advisorEnabled(env.request) && !(env.leadChat && state.leadPlan) && state.advisorRuns < (draft ? 1 : 2) && !advisorOpen && (state.advisorRuns === 0 || advisorItems.size > 0)) {
         state.advisorRuns += 1;
         const verdict = scopeAdviceToRequest(await adviseTurn({ task: env.request.task, toolLog: compactToolLog(calls), diff: safeDiff(env), report: state.draft }, advisorChatOf(env), env.signal), env.request.task);
         state.advice = state.advice ? { ...verdict, ms: state.advice.ms + verdict.ms, inputChars: state.advice.inputChars + verdict.inputChars } : verdict;
@@ -489,6 +505,10 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // ⑥ 화면 검수 — 게임 전체 요청은 전체 화면 검수(vqaStep), 그 밖의 할 일 턴도 맵 화면이 바뀌었으면 사진 촬영 맵 VQA(mapVqaStep).
       // 초안: 화면 검수는 한 판 — 그 판이 건넨 결함을 한 차례 고친 뒤 다시 찍어 검수하지 않는다(남은 것은 보고의 장부로).
       if (draft && vqaRounds.length >= 1) state.vqaDone = true;
+      if (!state.vqaDone && nearSoftBudget()) {
+        state.vqaDone = true;
+        autoNotes.push(`턴 시간 절약(${Math.round(elapsedMs() / 1000)}초 경과)으로 추가 화면 검수 라운드를 생략하고 마감함`);
+      }
       if (!state.vqaDone) {
         if (buildsWholeGame(env.ctx.project, env.request.task)) {
           const opened = await vqaStep(env);

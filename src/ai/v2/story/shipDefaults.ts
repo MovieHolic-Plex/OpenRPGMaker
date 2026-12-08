@@ -75,6 +75,7 @@ export function applyShipDefaults(project: Project, _task = project.gameBlueprin
   if (strayStepCopies(project).length) applied.push(...dropStrayStepCopies(project));
   if (silentLockedExits(project).length) applied.push(...explainLockedExits(project));
   applied.push(...(endsAtMvp(project, _task) ? endMvpAtLastStep(project) : attachEndingToLastStep(project)));
+  applied.push(...wireRomanceDefaults(project, _task));
   // 목표 줄이 있는데 필드 HUD 가 「현재 목표」 줄을 숨기면 켠다(출하 검사 objective-missing — 2026-10-29 vm4 argon 탈출, 목표 글은 다 있었다).
   {
     const hud = project.system.fieldHud as { objective?: boolean } | undefined;
@@ -513,6 +514,102 @@ function explainLockedExits(project: Project): string[] {
     notes.push(`조건부 출구에 막힘 안내: ${map.name ?? map.id} (${ev.x},${ev.y}) 「${line}」`);
   }
   return notes;
+}
+
+/**
+ * 연애 게임에서 호감·엔딩 분기가 빠져 있으면 결정적으로 보정한다(romance-no-relationship · romance-endings-unbranched 방지).
+ * 이미 호감 명령·호감 변수·조건부 엔딩이 있으면 건드리지 않는다.
+ */
+function wireRomanceDefaults(project: Project, task: string): string[] {
+  const ROMANCE_HINT = /연애|로맨스|호감|고백|romance|dating/iu;
+  const isRomance = project.gameDesignBrief?.interview?.genre === "romance"
+    || project.system?.genreLock?.preset === "romance"
+    || project.system?.fieldHud?.theme === "hearts"
+    || ROMANCE_HINT.test(`${project.gameBlueprint?.genre ?? ""} ${task}`);
+  if (!isRomance) return [];
+  const out: string[] = [];
+  const maps = Object.values(project.maps ?? {});
+  const heroName = project.database?.actors?.find((a) => a.id === project.system?.startActorIds?.[0])?.name?.trim() ?? "";
+  const PROP_NAME = /표지판|게시판|안내판|푯말|우편함|시계탑|나무|상자|벤치|분수대|자판기|포인트|안내데스크|다이어리|수첩|커피머신|간식|코너|출구|입구|문|계단|포털/u;
+  const AFF_VAR = /호감|friendship|affection|favou?r/iu;
+
+  let hasRelationship = (project.variables ?? []).some((v) => AFF_VAR.test(v.name ?? ""));
+  let hasFriendshipFork = false;
+  const walkCommands = (node: unknown, depth = 0): void => {
+    if (depth > 20 || !node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const item of node) walkCommands(item, depth + 1); return; }
+    const o = node as Obj;
+    if (o.kind === "changeFriendship" || o.kind === "talkFriendship") hasRelationship = true;
+    if (o.kind === "friendshipAtLeast") hasFriendshipFork = true;
+    for (const v of Object.values(o)) if (v && typeof v === "object") walkCommands(v, depth + 1);
+  };
+  for (const map of maps) {
+    for (const ev of map.events ?? []) {
+      if (ev.characterId?.trim() && (ev.talkFriendship === true || (ev.talkFriendship && typeof ev.talkFriendship === "object"))) {
+        hasRelationship = true;
+      }
+      walkCommands(ev.pages ?? []);
+    }
+  }
+  walkCommands(project.commonEvents ?? []);
+
+  // 1) 호감 수단이 하나도 없으면 대사가 있는 주요 인물 1~2명에게 talkFriendship 을 켠다.
+  if (!hasRelationship) {
+    const scored: Array<{ ev: (typeof maps)[number]["events"][number]; lines: number }> = [];
+    const seenNames = new Set<string>();
+    for (const map of maps) {
+      for (const ev of map.events ?? []) {
+        const name = (ev.name ?? "").trim();
+        if (!name || name === heroName || PROP_NAME.test(name) || seenNames.has(name)) continue;
+        const visible = (ev.pages ?? []).some((p) => {
+          const g = p.graphic as { transparent?: boolean; sprite?: unknown; appearanceId?: string; characterResourceId?: string } | undefined;
+          return g && g.transparent !== true && Boolean(g.sprite || g.appearanceId || g.characterResourceId);
+        });
+        if (!visible) continue;
+        let lines = 0;
+        const countLines = (n: unknown, d = 0): void => {
+          if (d > 14 || !n || typeof n !== "object") return;
+          if (Array.isArray(n)) { for (const x of n) countLines(x, d + 1); return; }
+          const r = n as Obj;
+          if (r.kind === "text") lines += 1;
+          for (const val of Object.values(r)) if (val && typeof val === "object") countLines(val, d + 1);
+        };
+        countLines(ev.pages ?? []);
+        if (lines >= 1) {
+          seenNames.add(name);
+          scored.push({ ev, lines });
+        }
+      }
+    }
+    scored.sort((a, b) => b.lines - a.lines);
+    for (const { ev } of scored.slice(0, 2)) {
+      if (!ev.characterId?.trim()) ev.characterId = `char_${ev.id.replace(/[^a-zA-Z0-9_-]/gu, "")}`;
+      ev.talkFriendship = true;
+      out.push(`연애 호감 자동 연결: 「${ev.name}」(${ev.characterId}) talkFriendship 켬`);
+    }
+  }
+
+  // 2) 엔딩이 2개 이상인데 호감 분기 조건이 전혀 없으면 티어별 friendshipAtLeast 조건·우선순위를 부여한다(마지막 1개는 기본 결말로 비워 둠).
+  const endings = project.endings ?? [];
+  const hasAnyFriendshipEnding = hasFriendshipFork || endings.some((e) => (e.conditions ?? []).some((c) => c.kind === "friendshipAtLeast"));
+  const unconditioned = endings.filter((e) => (e.conditions ?? []).length === 0);
+  if (!hasAnyFriendshipEnding && unconditioned.length >= 2) {
+    const HAPPY_RE = /해피|진|고백|연인|함께|약속|키스|사랑|영원|true|happy|love/iu;
+    const SOLO_RE = /혼자|이별|아쉬|배드|홀로|쓸쓸|bad|solo|alone/iu;
+    const happy = unconditioned.find((e) => HAPPY_RE.test(e.name ?? ""));
+    const solo = unconditioned.find((e) => e !== happy && SOLO_RE.test(e.name ?? "")) ?? unconditioned[unconditioned.length - 1]!;
+    const gated = unconditioned.filter((e) => e !== solo);
+    const ordered = happy && gated.includes(happy) ? [happy, ...gated.filter((e) => e !== happy)] : gated;
+    ordered.forEach((ending, idx) => {
+      const threshold = idx === 0 ? 40 : 15;
+      const priority = idx === 0 ? 30 : 20 - idx;
+      ending.conditions = [{ kind: "friendshipAtLeast", npcKey: "*", value: threshold }];
+      ending.priority = Math.max(ending.priority ?? 0, priority);
+      out.push(`연애 엔딩 분기 보정: 「${ending.name}」 → 호감 ≥ ${threshold} (priority ${ending.priority})`);
+    });
+    if ((solo.priority ?? 0) >= 20) solo.priority = 0;
+  }
+  return out;
 }
 
 /**

@@ -1139,15 +1139,17 @@ export function createDialogueUI(
           if (tallFull) {
             styleBehindPortrait(faceEl, logicalHostHeight(host), face, isDualFullbodyVeil);
             behindPortraits.push(faceEl);
-          if (isDualFullbodyVeil) {
-            veilFaceEl = renderVeilSpeakerFace(face);
-            if (veilFaceEl) {
-              box.classList.add("has-veil-speaker-face");
-              content.classList.add("has-veil-speaker-face");
-              content.prepend(veilFaceEl);
+          } else {
+            box.append(faceEl);
+            if (isDualFullbodyVeil) {
+              veilFaceEl = renderVeilSpeakerFace(face);
+              if (veilFaceEl) {
+                box.classList.add("has-veil-speaker-face");
+                content.classList.add("has-veil-speaker-face");
+                content.prepend(veilFaceEl);
+              }
             }
           }
-          } else box.append(faceEl);
           if (listenerPortrait) {
             const side: FaceGraphic["position"] = face.position === "right" ? "left" : "right";
             const other = renderFace({ ...listenerPortrait.face, position: side });
@@ -2154,7 +2156,7 @@ function placeBalloonNode(
   const width = node.offsetWidth;
   const height = node.offsetHeight;
   const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
-  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 10 : 0);
+  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
   const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));

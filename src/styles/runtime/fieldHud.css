@@ -28,7 +28,7 @@
 .hud-widget[data-kind="clock"] { text-align:right; gap:4px; }
 .hud-date { font-size:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hud-widget[data-kind="clock"][data-shape="number"] { flex-direction:row; align-items:center; justify-content:flex-end; gap:6px; padding:2px 6px; }
-.field-hud[data-font="pixel"] .hud-widget[data-kind="clock"][data-shape="number"] .hud-time { font-size:11px; }
+.field-hud[data-font="pixel"] .hud-widget[data-kind="clock"][data-shape="number"] .hud-time { font-size:10px; line-height:1; }
 .hud-time { font-size:15px; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:.3px; }
 .hud-text { font-size:12px; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hud-widget[data-kind="text"] { flex-direction:row; align-items:center; justify-content:space-between; gap:4px; }
@@ -56,7 +56,8 @@
 .hud-widget[data-kind="party"][data-source="friendship"][data-panel="dark"] { height:auto !important; min-height:0 !important; }
 .hud-rel-row { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:14px; }
 .hud-rel-name { font-size:7px; line-height:1.1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-rel-name { font-size:9px; line-height:1; letter-spacing:0; }
+.field-hud[data-font="pixel"] .hud-rel-name { font-size:10px; line-height:1.1; letter-spacing:0; }
+.field-hud[data-font="round"] .hud-rel-name { font-size:12px; line-height:1.1; letter-spacing:0; }
 .hud-effect { font-size:7px; border-left:2px solid var(--hud-accent); padding-left:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hud-widget[data-kind="image"] > .hud-art { width:100%; height:100%; }
 [data-field-hud]:not([data-field-hud="legacy"]) > .runtime-time-hud,
@@ -80,16 +81,22 @@
 .play-stage[data-field-hud]:not([data-field-hud="legacy"]):has(.hud-widget[data-kind="slots"]:not([hidden])) > .action-hud { --action-hud-hand-slot-band:38px; }
 .play-stage:is([data-field-hud="survival"],[data-field-hud="farm"],[data-field-hud="party"]) > .action-hud { left:auto; right:10px; bottom:10px; max-width:90px; font-size:6px; gap:2px; }
 
-/* Explicit, bundled Korean typography. Bitmap faces use their native 9/16px grids. */
+/* Explicit, bundled Korean typography. Galmuri9 = 10px/20px integer grid; Galmuri11 Regular = 12px integer grid. */
 .field-hud { font-synthesis:none; font-variant-numeric:tabular-nums; }
-.field-hud[data-font="pixel"] { font-family:var(--font-pixel-small); }
-.field-hud[data-font="round"] { font-family:var(--font-pixel-legacy); }
-.field-hud:is([data-font="pixel"],[data-font="round"]) :is(.hud-label,.hud-value,.hud-date,.hud-effect) { font-size:9px; line-height:1; letter-spacing:0; }
-.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-party-row { height:9px; }
-.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-party-name { font-size:9px; line-height:9px; letter-spacing:0; }
-.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-text { font-size:9px; line-height:1.3; }
-.field-hud[data-font="pixel"] .hud-time { font-size:18px; letter-spacing:0; }
-.field-hud[data-font="round"] .hud-time { font-size:16px; letter-spacing:0; }
+.field-hud[data-font="pixel"] { font-family:var(--font-pixel-small); -webkit-font-smoothing:none; text-rendering:optimizeSpeed; }
+.field-hud[data-font="round"] { font-family:var(--font-pixel-legacy); -webkit-font-smoothing:none; text-rendering:optimizeSpeed; }
+.field-hud[data-font="pixel"] :is(.hud-label,.hud-value,.hud-date,.hud-effect) { font-size:10px; line-height:1.1; letter-spacing:0; }
+.field-hud[data-font="round"] :is(.hud-label,.hud-value,.hud-date,.hud-effect) { font-size:12px; line-height:1.1; letter-spacing:0; }
+.field-hud[data-font="pixel"] .hud-party-row { height:10px; }
+.field-hud[data-font="round"] .hud-party-row { height:12px; }
+.field-hud[data-font="pixel"] .hud-party-name { font-size:10px; line-height:10px; letter-spacing:0; }
+.field-hud[data-font="round"] .hud-party-name { font-size:12px; line-height:12px; letter-spacing:0; }
+.field-hud[data-font="pixel"] .hud-text { font-size:10px; line-height:1.2; }
+.field-hud[data-font="round"] .hud-text { font-size:12px; line-height:1.2; }
+.field-hud[data-font="pixel"] .hud-time { font-size:20px; letter-spacing:0; }
+.field-hud[data-font="round"] .hud-time { font-size:12px; letter-spacing:0; }
+[data-hud-objective-font="pixel"] :is(.zone-feedback-objective,.zone-feedback-prompt,.objective-card-text,.objective-card-label,.objective-card-controls) { font-size:calc(10px * var(--play-ui-scale, 1)); line-height:calc(12px * var(--play-ui-scale, 1)); -webkit-font-smoothing:none; text-rendering:optimizeSpeed; }
+[data-hud-objective-font="round"] :is(.zone-feedback-objective,.zone-feedback-prompt,.objective-card-text,.objective-card-label,.objective-card-controls) { font-size:calc(10px * var(--play-ui-scale, 1)); line-height:calc(12px * var(--play-ui-scale, 1)); -webkit-font-smoothing:none; text-rendering:optimizeSpeed; }
 .hud-widget[data-show-value="false"] > .hud-value { display:none; }
 .field-hud[data-theme="collector"] .hud-widget[data-panel="paper"] { background:#faf9e9; border:2px solid #34494f; border-radius:1px; box-shadow:inset 0 0 0 1px #fff,0 2px 0 #243338; padding:5px 9px; color:#263c45; }
 .field-hud[data-theme="collector"] .hud-widget::before { content:""; width:3px; align-self:stretch; background:#b44949; flex-shrink:0; }
@@ -97,12 +104,12 @@
 .field-hud[data-theme="hearts"] .hud-heart { width:12px; height:11px; background:#312f36d9; }
 .field-hud[data-theme="hearts"] .hud-hearts { gap:2px; }
 .field-hud[data-theme="hearts"] .hud-slot { border:2px solid #ecdca5; background:#263b39d9; box-shadow:0 1px 0 #142624; border-radius:5px; }
-.field-hud[data-theme="hearts"] .hud-slot-key { font-family:var(--font-pixel-small); font-size:9px; left:2px; top:1px; }
+.field-hud[data-theme="hearts"] .hud-slot-key { font-family:var(--font-pixel-small); font-size:10px; left:2px; top:1px; }
 .field-hud[data-theme="hearts"] .hud-text { color:#ffe39a; }
-.field-hud[data-theme="farm"] .hud-widget[data-shape="vertical"] .hud-label { font-size:9px; }
-.field-hud[data-theme="farm"] .hud-widget[data-shape="vertical"] .hud-value { font-family:var(--runtime-ui-font); font-size:5px; }
+.field-hud[data-theme="farm"] .hud-widget[data-shape="vertical"] .hud-label { font-size:10px; }
+.field-hud[data-theme="farm"] .hud-widget[data-shape="vertical"] .hud-value { font-family:var(--runtime-ui-font); font-size:6px; }
 .field-hud[data-theme="farm"] .hud-widget[data-kind="slots"] .hud-label { display:none; }
-.field-hud[data-theme="farm"] .hud-date { font-size:9px; }
+.field-hud[data-theme="farm"] .hud-date { font-size:10px; }
 .hud-widget[data-shape="petals"] { align-items:center; padding:0; overflow:visible; }
 .hud-flower { width:38px; height:48px; position:relative; filter:drop-shadow(0 1px 1px #140e1b); }
 .hud-flower-stem { position:absolute; width:2px; height:31px; left:18px; top:15px; background:#82a490; transform:rotate(8deg); }
@@ -118,9 +125,9 @@
 .hud-flower-center { background:#602139; box-shadow:0 0 0 1px #db8a94; }
 .hud-widget[data-empty="true"] .hud-flower { filter:grayscale(1) drop-shadow(0 1px 1px #140e1b); opacity:.6; }
 .play-stage[data-field-hud="chase"] > .minimap-root { display:none; }
-/* 픽셀 격자 계약: 수집 테마(에메랄드 몬스터)는 Galmuri9 를 18px(정확히 2배)로 쓴다. 9px 는 도트 절반 크기다. 상자 크기는 저작 값(위젯 w/h)을 그대로 따르고 안쪽 여백만 줄인다. */
-.field-hud[data-theme="collector"][data-font="pixel"] :is(.hud-label,.hud-value,.hud-date,.hud-party-name,.hud-effect,.hud-rel-name,.hud-text) { font-size:18px; line-height:20px; }
-.field-hud[data-theme="collector"][data-font="pixel"] .hud-party-row { height:20px; }
+/* 픽셀 격자 계약: 수집 테마(에메랄드 몬스터)는 Galmuri9 를 20px(정확히 2배 격자)로 쓴다. 상자 크기는 저작 값(위젯 w/h)을 그대로 따르고 안쪽 여백만 줄인다. */
+.field-hud[data-theme="collector"][data-font="pixel"] :is(.hud-label,.hud-value,.hud-date,.hud-party-name,.hud-effect,.hud-rel-name,.hud-text) { font-size:20px; line-height:22px; }
+.field-hud[data-theme="collector"][data-font="pixel"] .hud-party-row { height:22px; }
 .field-hud[data-theme="collector"] .hud-widget[data-panel="paper"] { padding:2px 8px; }
 /* 한 줄 높이 칸(높이 16 미만 — fieldHudRender 가 data-compact 를 단다): 이름표·막대·숫자를 가로 한 줄로, 여백은 2px. 프리셋은 모두 이 크기다. */
 .hud-widget[data-compact="true"] { flex-direction:row; align-items:center; gap:3px; padding:2px 3px; }
@@ -134,7 +141,7 @@
 .field-hud .hud-widget[data-compact="true"][data-kind="clock"] { flex-direction:row; justify-content:flex-end; gap:4px; }
 .field-hud .hud-widget[data-compact="true"] .hud-date { font-size:6px; line-height:1; }
 .field-hud .hud-widget[data-compact="true"] .hud-time { font-size:8px; line-height:1; letter-spacing:0; }
-.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-widget[data-compact="true"] :is(.hud-text,.hud-date,.hud-time,.hud-label) { font-size:9px; line-height:1; }
+.field-hud:is([data-font="pixel"],[data-font="round"]) .hud-widget[data-compact="true"] :is(.hud-text,.hud-date,.hud-time,.hud-label) { font-size:10px; line-height:1; }
 .hud-widget[data-compact="true"][data-kind="slots"] { padding:2px; }
 .hud-widget[data-compact="true"] .hud-slots { gap:1px; align-self:stretch; }
 .hud-widget[data-compact="true"] .hud-slot-key { font-size:4px; }
