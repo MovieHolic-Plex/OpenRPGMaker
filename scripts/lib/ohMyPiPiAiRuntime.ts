@@ -14,6 +14,7 @@ import { antigravityToolEnumPayload } from "./ohMyPiToolEnums.ts";
 import { applyLegacyEnvAliases } from "./oprnEnv.mjs";
 import { codexVersionFetch, OPRN_CODEX_CLIENT_VERSION } from "./codexClientVersion.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
+import { isParallelWrapperToolName, makeUnpackedCallId, unpackParallelToolUses } from "../../src/ai/parallelToolCallUnpack.ts";
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
 
 applyLegacyEnvAliases();
@@ -142,7 +143,7 @@ function openaiToContextWithDelivery(provider: string, body: Record<string, unkn
 }
 
 
-function assistantToOpenAI(message: {
+export function assistantToOpenAI(message: {
   content?: unknown[];
   errorMessage?: string;
   errorStatus?: number;
@@ -156,19 +157,43 @@ function assistantToOpenAI(message: {
   }
   const texts: string[] = [];
   const tool_calls: Array<{ id: string; type: "function"; function: { name: string; arguments: string } }> = [];
+  const usedIds = new Set<string>();
   for (const part of message.content ?? []) {
     if (!part || typeof part !== "object") continue;
-    const rec = part as { type?: string; text?: string; id?: string; name?: string; arguments?: unknown };
+    const rec = part as { type?: string; text?: string; id?: string; name?: string; namespace?: string; arguments?: unknown };
     if (rec.type === "text" && rec.text) texts.push(rec.text);
     if (rec.type === "toolCall") {
       // id 폴백은 호출마다 달라야 한다. 예전 `?? "call"` 은 id 없는 병렬 toolCall 두 건에
       // **같은 tool_call_id** 를 붙였고, 세션은 id 마다 role:"tool" 응답을 실으므로 중복
       // function response 가 되어 다음 라운드가 400 으로 죽는다(2026-08-30 실측 계열 결함).
+      const rawName = rec.name ?? "tool";
+      const parentId = rec.id ?? `call_${tool_calls.length}_${rawName}`;
+      // OpenAI Responses API(Codex 등)가 내부 병렬 래퍼 `{ namespace: "multi_tool_use", name: "parallel" }` 를
+      // 그대로 내보내면 namespace 를 버리고 "parallel" 로 넘길 때 `알 수 없는 툴: parallel` 이 반복된다(2026-12-08 실측).
+      if (isParallelWrapperToolName(rawName, rec.namespace)) {
+        const unpacked = unpackParallelToolUses(rec.arguments);
+        if (unpacked) {
+          for (const [subIndex, sub] of unpacked.entries()) {
+            tool_calls.push({
+              id: makeUnpackedCallId(parentId, subIndex, usedIds),
+              type: "function",
+              function: {
+                name: sub.name,
+                arguments: JSON.stringify(sub.arguments),
+              },
+            });
+          }
+          continue;
+        }
+      }
+      let id = parentId;
+      if (usedIds.has(id)) id = makeUnpackedCallId(id, tool_calls.length, usedIds);
+      else usedIds.add(id);
       tool_calls.push({
-        id: rec.id ?? `call_${tool_calls.length}_${rec.name ?? "tool"}`,
+        id,
         type: "function",
         function: {
-          name: rec.name ?? "tool",
+          name: rawName,
           arguments: typeof rec.arguments === "string" ? rec.arguments : JSON.stringify(rec.arguments ?? {}),
         },
       });

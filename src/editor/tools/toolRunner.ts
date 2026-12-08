@@ -33,6 +33,7 @@ import { commitChangeset, createDraft, finishDraftMaps, finishDraftTilesets, rea
 import { readTileset } from "@/project/lazyTilesetRead";
 import { normalizeArgsForSchema, validateArgs } from "./jsonSchema";
 import { applyArgAliases, describeArgError } from "./argRepair";
+import { isParallelWrapperToolName, PARALLEL_WRAPPER_REJECTION_HINT } from "@/ai/parallelToolCallUnpack";
 import { getTool } from "./toolRegistry";
 import { formatTerrainFrameViolations, terrainFrameViolations } from "@/project/terrainFrame";
 import { ToolError, withActiveToolLockRegion, withToolRunFlags, type JsonSchema, type ToolContext, type ToolDefinition, type ToolResult } from "./types";
@@ -281,7 +282,10 @@ export function runTool(
 ): ToolResult {
   const tool = getTool(name);
   if (!tool) {
-    return { ok: false, summary: `알 수 없는 툴: ${name}`, issues: [{ severity: "error", code: "unknown-tool", message: `등록되지 않은 툴: ${name}` }] };
+    const message = isParallelWrapperToolName(name)
+      ? `등록되지 않은 툴: ${name}. ${PARALLEL_WRAPPER_REJECTION_HINT}`
+      : `등록되지 않은 툴: ${name}`;
+    return { ok: false, summary: `알 수 없는 툴: ${name}`, issues: [{ severity: "error", code: "unknown-tool", message }] };
   }
 
   return runToolDefinition(ctx, tool, args, options);
