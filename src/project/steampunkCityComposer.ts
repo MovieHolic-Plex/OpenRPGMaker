@@ -26,12 +26,6 @@ export type SteampunkStyle = SteampunkOutdoorStyle | SteampunkRoomStyle;
 export const STEAMPUNK_OUTDOOR_STYLES: readonly SteampunkOutdoorStyle[] = ["street", "industrial", "dock"];
 export const STEAMPUNK_ROOM_STYLES: readonly SteampunkRoomStyle[] = ["boiler-room", "engine-room", "workshop", "lab", "inn", "tavern"];
 
-const STEAMPUNK_BUILDING_DISTRICTS: Readonly<Record<SteampunkOutdoorStyle, readonly string[]>> = {
-  street: ["victorian_town", "clockwork_guild", "greenhouse_estate"],
-  industrial: ["boiler_industrial", "rail_foundry", "clockwork_guild"],
-  dock: ["airship_dock", "boiler_industrial", "victorian_town"],
-};
-
 export interface SteampunkKit {
   readonly id: string;
   readonly name?: string;
@@ -1077,7 +1071,6 @@ class V2Board {
   readonly reserved: boolean[];
   readonly recorder: DeferredPlacementRecorder;
   readonly buildings: SteampunkBuilding[] = [];
-  readonly usedBuildingCounts = new Map<string, number>();
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SteampunkResult["zones"] = [];
   readonly notes: string[] = [];
@@ -1091,7 +1084,6 @@ class V2Board {
     readonly rng: () => number,
     readonly seed: number,
     readonly baseMat: V2BaseMat,
-    readonly districtBuildingIds: readonly string[],
   ) {
     this.lower = new Array<number>(W * H).fill(0);
     this.upper = new Array<number>(W * H).fill(-1);
@@ -1300,7 +1292,6 @@ class V2Board {
       access,
     };
     this.buildings.push(placed);
-    this.usedBuildingCounts.set(kit.id, (this.usedBuildingCounts.get(kit.id) ?? 0) + 1);
     return placed;
   }
 
@@ -1511,18 +1502,20 @@ function packBuildingRow(
   let slot = 0;
   let prevPlaced: SteampunkBuilding | undefined;
   while (cursor + 4 <= xEnd && slot < 14) {
+    const candidates: string[] = [];
+    if (wantQueue.length > 0) {
+      candidates.push(wantQueue[0]!);
+    }
     const pool = pools[(slot + Math.abs(seed)) % pools.length]!;
     const rot = Math.abs(seed * 13 + slot * 7);
-    const rotate = (ids: readonly string[]) => {
-      const offset = rot % ids.length;
-      return [...ids.slice(offset), ...ids.slice(0, offset)];
-    };
-    const curated = rotate(pool);
-    const landmarks = slot % 4 === 0 ? curated.filter((id) => id.startsWith("sp-bgen-")) : [];
-    const requested = wantQueue.slice(0, 1);
-    const candidates = new Set([
-      ...requested, ...landmarks, ...b.districtBuildingIds, ...curated, ...rotate(FLUSH_INFILL_BUILDINGS),
-    ]);
+    for (let k = 0; k < pool.length; k++) {
+      const id = pool[(rot + k) % pool.length]!;
+      if (!candidates.includes(id)) candidates.push(id);
+    }
+    for (let k = 0; k < FLUSH_INFILL_BUILDINGS.length; k++) {
+      const inf = FLUSH_INFILL_BUILDINGS[(rot + k) % FLUSH_INFILL_BUILDINGS.length]!;
+      if (!candidates.includes(inf)) candidates.push(inf);
+    }
 
     let placed: SteampunkBuilding | undefined;
     let usedWant = false;
@@ -1532,9 +1525,9 @@ function packBuildingRow(
       for (const cid of candidates) {
         const kit = b.pal.kit(cid);
         if (!kit) continue;
-        const usedCnt = b.usedBuildingCounts.get(kit.id) ?? 0;
+        const usedCnt = b.buildings.filter((prev) => prev.kit === cid).length;
         if (usedCnt > maxAllowed) continue;
-        if (prevPlaced?.kit === kit.id) continue;
+        if (prevPlaced && prevPlaced.kit === cid) continue;
         // Leave a 1-tile alley when adjacent building heights differ by >= 2 tiles so tall upper walls don't jut awkwardly!
         const heightJumpGap = prevPlaced && tightPartyWall && Math.abs(prevPlaced.rect.h - kit.height) >= 2 ? 1 : 0;
         const tryX = cursor + heightJumpGap;
@@ -1852,7 +1845,7 @@ function closeV2NorthRowBack(b: V2Board): SteampunkResult {
 }
 
 function composeSteampunkV2Outdoor(
-  spec: SteampunkSpec & { readonly style: SteampunkOutdoorStyle },
+  spec: SteampunkSpec,
   pal: SteampunkPalette,
   seed: number,
   rng: () => number,
@@ -1861,16 +1854,6 @@ function composeSteampunkV2Outdoor(
   const H = spec.height;
   const cx = Math.floor(W / 2);
   const cy = Math.floor(H / 2);
-  const districts = STEAMPUNK_BUILDING_DISTRICTS[spec.style].join("|");
-  const districtBuildingIds = shuffle(mulberry(seed * 4871 + 313), pal.discover?.({
-    role: "building",
-    requireEntrance: true,
-    include: new RegExp(`^sp-bgen-1k-\\S+ .*\\bdistrict:(?:${districts})(?: |$)`),
-    minWidth: 4,
-    maxWidth: 12,
-    minHeight: 5,
-    maxHeight: 10,
-  }) ?? []);
   const streetUpperMaxH = spec.style === "street" ? (H >= 40 ? 10 : H >= 38 ? 7 : 6) : undefined;
   const wantQueue = (spec.buildings ?? [])
     .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed, streetUpperMaxH))
@@ -1881,24 +1864,13 @@ function composeSteampunkV2Outdoor(
     if (avail.length === 0) return undefined;
     return avail[Math.abs(seed * 11 + salt * 7) % avail.length];
   };
-  const preferredProp = (active: string, legacy: string) => pal.kit(active) ? active : legacy;
-  const stampTrain = (board: V2Board, x: number, y: number) => {
-    for (const id of [
-      preferredProp("sp-ogv2-coach", "sp-v2-prop-pullman-coach"),
-      preferredProp("sp-ogv2-tender", "sp-v2-prop-coal-tender-car"),
-      preferredProp("sp-ogv2-locomotive", "sp-v2-prop-steam-locomotive"),
-    ]) {
-      stampStructureSafe(board, id, x, y, "prop", true);
-      x += pal.kit(id)?.width ?? 0;
-    }
-  };
 
   // ═══════════════════════════════════════════════════════════════════════════
   // 1. `street` — High-Density Two-Tier Red-Brick Railway Viaduct, 3 Vaulted Arches,
   //               Connected Rowhouses + Twin Rose-Tree Planters + Steam Pumpworks!
   // ═══════════════════════════════════════════════════════════════════════════
   if (spec.style === "street") {
-    const b = new V2Board(W, H, pal, rng, seed, "cinder", districtBuildingIds);
+    const b = new V2Board(W, H, pal, rng, seed, "cinder");
     const allowStreet: readonly V2Use[] = ["cinder", "cobbleCinder", "brick", "grate"];
     const viaductY = H >= 40 ? 15 : H >= 38 ? 12 : 11;
     const upperRoadY = viaductY - 4;                 // 11 on H=40 -> 10 full rows (y=0..9) for bgen Upper Skyline!
@@ -1959,7 +1931,7 @@ function composeSteampunkV2Outdoor(
     const extraStreetBlds = pal.discover?.({
       role: "building",
       requireEntrance: true,
-      exclude: /실내|indoor|interior|-in-|-iwall-|industrial|foundry|depot|mooring|^sp-bgen-1k-/iu,
+      exclude: /실내|indoor|interior|-in-|-iwall-|industrial|foundry|depot|mooring/iu,
       minWidth: 3,
       maxWidth: 7,
       maxHeight: 9,
@@ -1981,8 +1953,8 @@ function composeSteampunkV2Outdoor(
       b.placeBuilding("sp-v4-rowhouse-terrace-b", 9, rowFaceY - 6, forecourtRoadY, "cobbleCinder", allowStreet, true);
     } else {
       const lowerWestPools: readonly (readonly string[])[] = [
-        ["sp-bgen-town-rowhouse", "sp-v4-rowhouse-terrace-a", "sp-v4-brick-annex-5w"],
-        ["sp-bgen-terrace-cottage", "sp-v4-rowhouse-terrace-b", "sp-v4-rowhouse-narrow-4w"],
+        ["sp-v4-rowhouse-terrace-a", "sp-v4-brick-annex-5w"],
+        ["sp-v4-rowhouse-terrace-b", "sp-v4-rowhouse-narrow-4w"],
       ];
       packBuildingRow(b, 1, archPassX - 2, rowFaceY, forecourtRoadY, "cobbleCinder", allowStreet, wantQueue, lowerWestPools, seed + 3, true);
     }
@@ -2060,7 +2032,9 @@ function composeSteampunkV2Outdoor(
       }
     }
     const trainX = Math.max(18, W - 24);
-    stampTrain(b, trainX, railY - 1);
+    stampStructureSafe(b, "sp-v2-prop-pullman-coach", trainX, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v2-prop-coal-tender-car", trainX + 6, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v2-prop-steam-locomotive", trainX + 10, railY - 1, "prop", true);
     stampStructureSafe(b, "sp-v4-rail-semaphore", W - 4, railY - 2, "prop", true);
 
     if (placedPump && pumpX + 16 <= W) {
@@ -2113,7 +2087,7 @@ function composeSteampunkV2Outdoor(
         "sp-ogv2-v3-fruit-crate-display",
         "sp-ogv2-v3-pub-barrel-vignette",
       ],
-      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", preferredProp("sp-ogv2-gaslamp-gauge-pillar", "sp-v2-prop-gaslight-single")],
+      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-v2-prop-gaslight-single"],
       seed,
     );
     sprinkleDiscoveredV2Props(b, allowStreet, "street", seed);
@@ -2126,7 +2100,7 @@ function composeSteampunkV2Outdoor(
   //                   3-Shed Connected Valve-Pipe Manifold, Coal Tipple & Sealed Wall!
   // ═══════════════════════════════════════════════════════════════════════════
   if (spec.style === "industrial") {
-    const b = new V2Board(W, H, pal, rng, seed, "cinder", districtBuildingIds);
+    const b = new V2Board(W, H, pal, rng, seed, "cinder");
     const allowInd: readonly V2Use[] = ["cinder", "cobbleCinder", "grate"];
     const has3Sheds = H >= 44 && W >= 52;
     const boilerX = W >= 52 ? 20 : cx - 5;
@@ -2220,13 +2194,13 @@ function composeSteampunkV2Outdoor(
     // 5) Distinct West vs East Lower Foundry Rows (`packBuildingRow` enforces uniqueness across the whole map!)
     const lowerWestFoundryPools: readonly (readonly string[])[] = [
       ["sp-bgen-boiler-foundry-courtyard", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24"],
-      ["sp-bgen-clockwork-workshop", "sp-v4-rowhouse-terrace-a"],
+      ["sp-v4-rowhouse-terrace-a", "sp-v2-house-35"],
       ["sp-v4-brick-annex-5w", "sp-v4-rowhouse-narrow-4w"],
     ];
     const lowerEastFoundryPools: readonly (readonly string[])[] = [
-      ["sp-bgen-canal-warehouse", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-24"],
+      ["sp-bgen-victorian-pub-hotel", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-24", "sp-v2-house-35"],
       ["sp-v4-rowhouse-terrace-b", "sp-ogv2-v3-bld-crimson-tavern"],
-      ["sp-v2-house-13", "sp-v4-rowhouse-narrow-4w"],
+      ["sp-v2-house-20", "sp-v2-house-13", "sp-v4-rowhouse-narrow-4w"],
     ];
     packBuildingRow(b, 1, gateX, southRoadY - 2, southRoadY, "cobbleCinder", allowInd, wantQueue, lowerWestFoundryPools, seed + 3, true);
     packBuildingRow(b, gateX + 4, W - 1, southRoadY - 2, southRoadY, "cobbleCinder", allowInd, wantQueue, lowerEastFoundryPools, seed + 19, true);
@@ -2300,7 +2274,7 @@ function composeSteampunkV2Outdoor(
     if (pal.kit(spurKit) && leftArchX >= 11) {
       b.stampRaw(spurKit, 5, 14, "rail");
       b.props.push({ kit: spurKit, x: 5, y: 14 });
-      stampStructureSafe(b, preferredProp("sp-ogv2-coal-hopper-cart", "sp-v2-prop-coal-ore-cart"), 6, 14, "prop", true);
+      stampStructureSafe(b, "sp-v2-prop-coal-ore-cart", 6, 14, "prop", true);
       stampStructureSafe(b, "sp-v2-prop-railway-buffer", 9, 14, "prop", true);
     }
     stampStructureSafe(b, "sp-v4-green-notice-board", 9, canteenY + 2, "prop");
@@ -2308,7 +2282,7 @@ function composeSteampunkV2Outdoor(
     b.placePropNearSafe("sp-v4-picnic-table-pair", [[2, courtyardRoadY + 1], [6, courtyardRoadY + 1]], allowInd, 0);
 
     // ── Curated Courtyard Machinery & Cargo Clusters ──
-    b.placePropNearSafe(preferredProp("sp-ogv2-aether-tesla-dynamo", "sp-v2-prop-tesla-transformer"), [[boilerX - 2, boilerY + 11], [boilerX - 1, boilerY + 11]], allowInd, 0);
+    b.placePropNearSafe("sp-v2-prop-tesla-transformer", [[boilerX - 2, boilerY + 11], [boilerX - 1, boilerY + 11]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[boilerX + 9, boilerY + 11], [boilerX + 8, boilerY + 11]], allowInd, 0);
     b.placePropNearSafe("sp-v2-prop-steam-pipe-run-h", [[boilerX - 2, boilerY + 15], [boilerX + 8, boilerY + 15]], allowInd, 0);
     b.placePropNearSafe("sp-v4-crate-barrel-yard", [[15, 8], [boilerX - 2, boilerY + 16]], allowInd, 0);
@@ -2340,21 +2314,23 @@ function composeSteampunkV2Outdoor(
       }
     }
     b.placePropSafe("sp-v2-prop-railway-buffer", 1, railY, ["cobbleCinder", "cinder", "rail"], 0, true);
-    const indTrainX = gateX + 5;
-    stampTrain(b, indTrainX, railY - 1);
+    const indTrainX = gateX + 5; // 29 on W=52 -> Coach 29..34, Tender 35..38, Locomotive 39..45, Semaphore 48..49!
+    stampStructureSafe(b, "sp-v2-prop-pullman-coach", indTrainX, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v2-prop-coal-tender-car", indTrainX + 6, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v2-prop-steam-locomotive", indTrainX + 10, railY - 1, "prop", true);
     if (indTrainX + 19 <= W - 1) {
       stampStructureSafe(b, "sp-v4-rail-semaphore", indTrainX + 19, railY - 2, "prop", true);
     }
     b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[6, southRoadY - 1], [13, southRoadY - 1]], allowInd, 0);
 
     for (const [gx, gy] of [[gateX - 1, gateY - 3], [gateX + 4, gateY - 3], [gateX - 1, southRoadY - 1], [gateX + 4, southRoadY - 1]] as const) {
-      b.placePropNearSafe(preferredProp("sp-ogv2-gaslamp-gauge-pillar", "sp-v2-prop-gaslight-single"), [[gx, gy]], allowInd, 0);
+      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, gy]], allowInd, 0);
     }
     hugStorefrontClutter(
       b,
       allowInd,
       ["sp-ogv2-v3-pub-barrel-vignette", "sp-v4-crate-barrel-yard"],
-      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", preferredProp("sp-ogv2-hydrant", "sp-v2-prop-brass-hydrant-meter")],
+      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-v2-prop-brass-hydrant-meter"],
       seed,
     );
     sprinkleDiscoveredV2Props(b, allowInd, "industrial", seed);
@@ -2366,7 +2342,7 @@ function composeSteampunkV2Outdoor(
   // 3. `dock` — Uniform 6-Wide Thames Emerald Canal, N–S Moored Narrowboats,
   //             8×4 Granite/Iron Bridge, Dedicated Coal Quay & Moored Airship Pad!
   // ═══════════════════════════════════════════════════════════════════════════
-  const b = new V2Board(W, H, pal, rng, seed, "cobbleBase", districtBuildingIds);
+  const b = new V2Board(W, H, pal, rng, seed, "cobbleBase");
   const canalW = 6;
   const canalX = Math.max(15, Math.min(17, Math.floor(W * 0.32))); // 16 on W=50 -> uniform canal `x = 16..21`!
   const bridgeY = cy - 1;
@@ -2403,15 +2379,15 @@ function composeSteampunkV2Outdoor(
 
   // 1) West Quayside North: Connected Rowhouse Terrace (`8w`) + Crimson Tavern (`6w`) = `14w` (`x = 1..14`)!
   const westNorthPools: readonly (readonly string[])[] = [
-    ["sp-bgen-gaslamp-tavern", "sp-v4-rowhouse-terrace-a", "sp-v4-rowhouse-terrace-b"],
-    ["sp-bgen-town-rowhouse", "sp-ogv2-v3-bld-crimson-tavern", "sp-v4-brick-annex-5w"],
+    ["sp-v4-rowhouse-terrace-a", "sp-v4-rowhouse-terrace-b"],
+    ["sp-ogv2-v3-bld-crimson-tavern", "sp-v4-brick-annex-5w"],
   ];
   packBuildingRow(b, 1, canalX - 1, northQuayY - 2, northQuayY - 1, "cobbleBase", allowDock, wantQueue, westNorthPools, seed + 1, true);
 
   // 2) West Quayside South: `packBuildingRow` automatically inserts a 1-tile alley when heights differ by >= 2 tiles!
   const westSouthPools: readonly (readonly string[])[] = [
-    ["sp-bgen-victorian-pub-hotel", "sp-bgen-airship-gantry-skybridge", "sp-bgen-canal-warehouse", "sp-ogv2-bld-airship-mooring", "sp-v4-foreman-canteen", "sp-ogv2-v3-bld-copper-foundry-hall"],
-    ["sp-bgen-canal-warehouse", "sp-v4-brick-annex-5w", "sp-v4-rowhouse-narrow-4w"],
+    ["sp-bgen-victorian-pub-hotel", "sp-bgen-airship-gantry-skybridge", "sp-ogv2-bld-airship-mooring", "sp-v4-foreman-canteen", "sp-ogv2-v3-bld-copper-foundry-hall"],
+    ["sp-v4-brick-annex-5w", "sp-v4-rowhouse-narrow-4w"],
   ];
   packBuildingRow(b, 1, canalX - 1, bridgeY + 9, bridgeY + 10, "cobbleBase", allowDock, wantQueue, westSouthPools, seed + 5, true);
 
@@ -2488,7 +2464,7 @@ function composeSteampunkV2Outdoor(
 
   // Dedicated SE Cast-Iron Airship Mooring Pad (`grate`: Mooring Pylon + Dirigible + Air-Skiff) separated from West Cargo Vehicles!
   b.placePropNearSafe("sp-v4-airship-mooring-pylon", [[W - 4, bridgeY + 5], [W - 5, bridgeY + 5]], allowDock, 0);
-  b.placePropNearSafe(preferredProp("sp-ogv2-airship-docked", "sp-v2-prop-brass-airship-dirigible"), [[W - 13, bridgeY + 5], [W - 14, bridgeY + 5]], allowDock, 0);
+  b.placePropNearSafe("sp-v2-prop-brass-airship-dirigible", [[W - 13, bridgeY + 5], [W - 14, bridgeY + 5]], allowDock, 0);
   b.placePropNearSafe("sp-v2-prop-scout-steam-skiff", [[W - 18, bridgeY + 7], [W - 17, bridgeY + 7]], allowDock, 0);
   // Road cargo vehicles & crates stay on the West/South brick cargo lane outside the grate landing pad!
   b.placePropNearSafe("sp-v4-crate-barrel-yard", [[startX + 2, bridgeY + 5], [startX + 3, bridgeY + 5]], allowDock, 0);
@@ -2571,8 +2547,8 @@ export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette)
     && pal.autotiles?.["sp-v2-at-cobble-on-turf"]
     && pal.base4x4?.["sp-v2-ter-soot-turf"],
   );
-  if (hasV2Outdoor && (spec.style === "street" || spec.style === "industrial" || spec.style === "dock")) {
-    return composeSteampunkV2Outdoor({ ...spec, style: spec.style }, pal, seed, rng);
+  if (hasV2Outdoor) {
+    return composeSteampunkV2Outdoor(spec, pal, seed, rng);
   }
   const b = new Board(spec.width, spec.height, pal, pal.tile(indoor ? "ceiling" : "cobble"), indoor ? "ceil" : "road");
   b.openAir = !indoor;

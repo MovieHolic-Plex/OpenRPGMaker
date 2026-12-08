@@ -309,12 +309,3 @@ harness-data/object-gate/calibration/answers/eye-*/
 # modern_city global2000 재조립 미리보기·검수 시트(정본은 shared_parts/ · packs/*/parts/ · packs/*/manifest.json · 생성 스크립트).
 /tiledata/modern-city/global2000/packs/*/assembled/
 /tiledata/modern-city/global2000/packs/*/contact_sheet.png
-# 4개 도시 bgen1000 / bgen400 재조립 미리보기·검수 시트(정본은 shared_parts/ · packs/*/manifest.json · 생성 스크립트).
-/tiledata/cyberpunk-city/bgen1000/packs/*/assembled/
-/tiledata/cyberpunk-city/bgen1000/packs/*/contact_sheet.png
-/tiledata/steampunk-city/bgen1000/packs/*/assembled/
-/tiledata/steampunk-city/bgen1000/packs/*/contact_sheet.png
-/tiledata/jp-city/bgen1000/packs/*/assembled/
-/tiledata/jp-city/bgen1000/packs/*/contact_sheet.png
-/tiledata/beodeul-city/bgen400/packs/*/assembled/
-/tiledata/beodeul-city/bgen400/packs/*/contact_sheet.png
