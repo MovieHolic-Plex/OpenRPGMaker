@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "hateno-ancient-lab",
+    "name": "Hateno Ancient Tech Lab",
+    "width": 9,
+    "height": 7,
+    "door": [
+      3,
+      5,
+      2
+    ],
+    "tags": [
+      "hateno",
+      "ancient-lab",
+      "sheikah",
+      "observatory",
+      "building",
+      "landmark"
+    ]
+  },
+  {
+    "slug": "hateno-inn-store",
+    "name": "Hateno General Store & Inn",
+    "width": 8,
+    "height": 6,
+    "door": [
+      5,
+      5,
+      2
+    ],
+    "tags": [
+      "hateno",
+      "inn",
+      "general-store",
+      "village",
+      "building"
+    ]
+  },
+  {
+    "slug": "hateno-dye-shop",
+    "name": "Kochi Dye Shop",
+    "width": 6,
+    "height": 6,
+    "door": [
+      2,
+      5,
+      1
+    ],
+    "tags": [
+      "hateno",
+      "dye-shop",
+      "craftsman",
+      "slate-roof",
+      "village",
+      "building"
+    ]
+  },
+  {
+    "slug": "hateno-house",
+    "name": "Hateno Two-Story House",
+    "width": 5,
+    "height": 5,
+    "door": [
+      2,
+      4,
+      1
+    ],
+    "tags": [
+      "hateno",
+      "house",
+      "cottage",
+      "residence",
+      "village",
+      "building"
+    ]
+  }
+]
