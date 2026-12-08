@@ -1,32 +1,32 @@
 {
   "dry": false,
   "categories": [
-    "j01_inaka_farm",
-    "j02_inaka_road_bus",
-    "j03_shrine_temple_jizo"
+    "j04_matsuri_yatai",
+    "j05_coast_kamakura_port",
+    "j06_onsen_ryokan_sento"
   ],
   "gate": {
     "bundle_open": 300,
     "owner_waiver": {
-      "batch": "owner-jp-objects-j01-j03-2026-12-08",
+      "batch": "owner-jp-objects-j04-j06-2026-12-08",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 300
     }
   },
-  "kits_before": 3348,
-  "kits_after": 3648,
+  "kits_before": 3648,
+  "kits_after": 3948,
   "kits_added": 300,
   "tileGroups_added": 3,
-  "tiles_before": 38984,
-  "tiles_after": 40717,
-  "cells_baked": 1733,
+  "tiles_before": 40717,
+  "tiles_after": 42598,
+  "cells_baked": 1881,
   "sheet_size_before": [
     1536,
-    6512
+    6800
   ],
   "sheet_size_after": [
     1536,
-    6800
+    7104
   ],
   "prior_tiles_changed": 0
 }
