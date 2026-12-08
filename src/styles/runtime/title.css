@@ -275,11 +275,12 @@
   text-rendering: optimizeSpeed;
   /* 1.05 는 18px 픽셀 글꼴에서 상하 2px 을 잘라먹었다(scrollHeight 21 vs clientHeight 19, 실측). */
   line-height: 1.2;
-  /* 제목 왼쪽 끝(--title-left)에서 오른쪽 가장자리까지만 쓴다 — 긴 제목이 화면 밖으로 잘리지 않고 줄을 바꾼다(romance-real-2 R05). */
-  max-width: min(72%, calc(100% - var(--title-left, 0%) - 16px));
+  /* 제목 왼쪽 끝(--title-left)에서 오른쪽 가장자리까지만 쓴다 — 긴 제목이 화면 밖으로 잘리지 않고 줄을 바꾼다(romance-real-2 R05 · JRPG R5). */
+  max-width: min(78%, calc(100% - var(--title-left, 0%) - 16px));
   overflow-wrap: break-word;
   text-align: left;
   transform: none;
+  white-space: normal;
   word-break: keep-all;
   z-index: 3;
   -webkit-text-stroke: 0;
@@ -309,18 +310,82 @@
 
 /* 타이틀 메뉴는 자료집 System 윈도스킨을 쓴다 — 필드 메뉴·상점·전투와 같은 변수다.
    단, 창은 **내용 크기**만 생긴다(min-width 96px). 전면 루트에 fill 을 걸지 않으므로
-   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다. */
+   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다.
+   기본 변수는 루트(.rm-title-screen-editorial)에 두어 renderTitleScreen 인라인 테마 변수가 자식 메뉴로 상속되게 한다. */
+.player-layout.system-shell .rm-title-screen.rm-title-screen-editorial {
+  --oprn-title-menu-bg: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), rgb(8 10 20 / 88%);
+  --oprn-title-menu-border: var(--runtime-glass-hairline);
+  --oprn-title-menu-inner: transparent;
+  --oprn-title-menu-radius: var(--runtime-glass-radius-small);
+  --oprn-title-menu-ink: var(--runtime-window-text);
+  --oprn-title-menu-muted: var(--runtime-window-muted);
+  --oprn-title-menu-sel-bg: var(--runtime-window-selected-bg);
+  --oprn-title-menu-sel-ink: var(--runtime-window-text);
+  --oprn-title-menu-accent: var(--runtime-window-focus);
+  --oprn-title-menu-shadow: none;
+  --oprn-title-menu-text-shadow: 0 1px 6px rgba(4, 10, 23, 0.7);
+}
+
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu {
-  /* 창 칠 아래에 짙은 받침을 한 겹 깐다 — 유리판(0.82)만으로는 타이틀 뒤 맵의 촛대·탁자가 메뉴 글자 뒤로 비쳤다(VQA vm 6·16, F 115, T 170). 합친 불투명도 약 0.98. */
-  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), rgb(8 10 20 / 88%);
-  border: 1px solid var(--runtime-glass-hairline);
-  border-radius: var(--runtime-glass-radius-small);
-  box-shadow: none;
+  background: var(--oprn-title-menu-bg);
+  border: 1px solid var(--oprn-title-menu-border);
+  border-radius: var(--oprn-title-menu-radius);
+  box-shadow: inset 0 0 0 1px var(--oprn-title-menu-inner), var(--oprn-title-menu-shadow);
   gap: 2px;
   min-width: 96px;
-  padding: 3px 4px;
+  padding: 4px 5px;
   transform: none;
   z-index: 3;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="crest-center"],
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="filigree-center"] {
+  min-width: 112px;
+  padding: 5px 8px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="crest-center"] .rm-title-menu-button,
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="filigree-center"] .rm-title-menu-button {
+  padding: 2px 10px;
+  text-align: center;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"] {
+  border-width: 2px;
+  min-width: 102px;
+  padding: 5px 8px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]::after {
+  background: var(--oprn-title-menu-accent);
+  content: "";
+  height: 5px;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 5px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="brass-right"] {
+  border-width: 2px;
+  min-width: 104px;
+  padding: 5px 7px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="terminal-left"] {
+  border-left-width: 3px;
+  min-width: 108px;
+  padding: 5px 6px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="terminal-left"] .rm-title-menu-button.selected::after {
+  color: var(--oprn-title-menu-accent);
+  content: ">";
+  font-weight: 700;
+  left: 3px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* 메뉴 항목은 마우스로도 누른다 — wireTitleOptionClicks 가 click 을 달아 두는데 기본 규칙(tabs-b-title-screen.css)의
@@ -333,7 +398,7 @@
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu-button {
   background: transparent;
   border: 0;
-  color: var(--runtime-window-muted);
+  color: var(--oprn-title-menu-muted);
   cursor: pointer;
   font-family: var(--font-pixel-small);
   font-size: 10px;
@@ -346,14 +411,15 @@
   line-height: 1.2;
   min-height: 16px;
   padding: 2px 6px 2px 10px;
+  position: relative;
   text-align: left;
-  text-shadow: 0 1px 6px rgba(4, 10, 23, 0.7);
+  text-shadow: var(--oprn-title-menu-text-shadow);
 }
 
 .player-layout.system-shell .rm-title-menu-button.selected {
-  background: var(--runtime-window-selected-bg);
-  box-shadow: inset 3px 0 0 var(--runtime-window-focus);
-  color: var(--runtime-window-text);
+  background: var(--oprn-title-menu-sel-bg);
+  box-shadow: inset 3px 0 0 var(--oprn-title-menu-accent);
+  color: var(--oprn-title-menu-sel-ink);
 }
 
 .player-layout.system-shell .rm-title-menu-button.selected::before {

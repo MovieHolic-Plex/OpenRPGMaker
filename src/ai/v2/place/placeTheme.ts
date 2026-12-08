@@ -197,7 +197,8 @@ const blueprintKindId = (project: Project, map: GameMap): string | undefined =>
 export function placeThemeOf(project: Project, mapId: string): PlaceTheme | undefined {
   const map = project.maps[mapId];
   if (!map) return undefined;
-  const world = [worldOf(project), WORLDS.find((w) => !!w.composer && w.tilesetId === map.tilesetId)].find((w) => !!w && w.tilesetId === map.tilesetId && !!THEMES[w.id]);
+  const canonicalTileset = map.tilesetId === "cyberpunk" ? "cyberpunk_city" : map.tilesetId;
+  const world = [worldOf(project), WORLDS.find((w) => !!w.composer && w.tilesetId === canonicalTileset)].find((w) => !!w && w.tilesetId === canonicalTileset && !!THEMES[w.id]);
   if (!world) return undefined;
   const kindId = blueprintKindId(project, map);
   const kind = kindId ? worldKind(world, kindId) : undefined;

@@ -727,12 +727,13 @@
   display: none;
 }
 
-/* 엄격 턴제의 진행 표시("명령 2/4")는 행을 먹지 않고 명령 카드 안쪽 우상단에 픽셀 칩으로 앉는다 —
-   top: -10px 로 윗변 밖으로 삐져나가면 적 2번 체력판과 겹쳤다(JRPG R2 MP4 VQA). */
+/* 엄격 턴제의 진행 표시("명령 2/4")는 명령 카드 바깥 우하단 테두리에 앉는다 —
+   top: -10px 는 적 2번 체력판과(JRPG R2), top: 2px 는 우상단 「스킬」 글자와 겹쳤다(JRPG R5 04·05·06). */
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"] .battle-flow-status {
   backdrop-filter: none;
   background: var(--rm-glass);
   border-radius: 0;
+  bottom: -8px;
   box-shadow: 0 0 0 1px var(--rm-hairline);
   color: var(--battle-text-muted);
   display: block;
@@ -743,12 +744,13 @@
   font-weight: 400;
   -webkit-font-smoothing: none;
   letter-spacing: 0.02em;
-  line-height: 14px;
+  line-height: 12px;
   padding: 1px 5px;
+  pointer-events: none;
   position: absolute;
   right: 6px;
   text-rendering: optimizeSpeed;
-  top: 2px;
+  top: auto;
   white-space: nowrap;
   z-index: 2;
 }
