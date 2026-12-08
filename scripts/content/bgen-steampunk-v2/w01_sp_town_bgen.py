@@ -144,51 +144,55 @@ def slate_mansard_px(cv: Canvas, x: int, y: int, tone: int = 0, seed: int = 11) 
 
 
 def copper_terracotta_px(cv: Canvas, x: int, y: int, tone: int = 0, seed: int = 19) -> RGB:
-    """Warm terracotta & verdigris-patinated copper batten roof shader."""
-    rt = cv.r["rooftile"]
-    og = cv.r["orange"]
+    """Victorian oxidized verdigris-copper & smoked slate-oxblood batten roof shader (matches sp-v4 cool moody tone)."""
     tl = cv.r["teal"]
     md = cv.r["midori"]
+    kw = cv.r["kawara"]
+    br = cv.r["brick"]
     row = y // 4
     cy = y % 4
     stag = (row % 2) * 3
     bx = (x + stag) % 6
     h = _h2((x + stag) // 6, row, seed)
 
-    # Subtle verdigris copper oxidation patch near eaves or batten seams
-    verdigris = (h % 7 == 0) or (bx == 0 and h % 4 == 0)
+    # Oxidized slate-copper mix: rich verdigris copper panels with subtle smoked oxblood-bronze seams
+    patina = (h % 5 != 0) or (bx == 0 and h % 3 == 0)
 
-    if tone > 0:  # Sunlit West hip/gable slope (bright warm copper-terracotta)
+    if tone > 0:  # Sunlit West hip/gable slope (cool verdigris copper + slate highlight)
         if cy == 3 or bx == 5:
-            return rt[3] if not verdigris else tl[3]
-        if verdigris:
-            return tl[5] if cy == 0 else tl[4]
+            return tl[2] if patina else br[2]
+        if patina:
+            if cy == 0:
+                return tl[5] if h % 3 == 0 else md[6]
+            return tl[4] if bx < 3 else md[5]
         if cy == 0:
-            return og[5] if h % 3 == 0 else rt[5]
-        return rt[5] if bx < 3 else og[4]
+            return kw[6] if h % 2 == 0 else br[4]
+        return br[4] if bx < 3 else kw[5]
 
-    if tone < 0:  # Shaded East hip/gable slope (deep oxidized bronze/terracotta)
+    if tone < 0:  # Shaded East hip/gable slope (deep shadowed teal-slate & dark oxblood)
         if cy == 3 or bx == 5:
-            return rt[1] if not verdigris else md[2]
-        if verdigris:
-            return md[4] if cy == 0 else tl[2]
+            return kw[1] if patina else br[1]
+        if patina:
+            if cy == 0 and h % 3 == 0:
+                return tl[3]
+            return md[2] if bx < 3 else tl[1]
         if cy == 0 and h % 3 == 0:
-            return rt[3]
-        return rt[2] if bx < 3 else og[1]
+            return br[2]
+        return br[2] if bx < 3 else kw[2]
 
-    # Front South slope (standing copper-terracotta ribs every 6px)
+    # Front South slope (standing verdigris-copper ribs every 6px)
     sx = x % 6
     h_front = _h2(x // 6, row, seed + 5)
-    v_front = (h_front % 6 == 0)
+    v_front = (h_front % 4 != 0)
     if sx == 0:
-        return og[4] if cy < 3 else rt[3]
+        return tl[4] if cy < 3 else md[3]
     if sx == 5 or cy == 3:
-        return rt[2] if not v_front else md[3]
+        return md[2] if v_front else kw[2]
     if v_front:
-        return tl[4] if cy == 0 else tl[3]
+        return tl[4] if cy == 0 else (tl[3] if h_front % 3 != 0 else md[4])
     if cy == 0:
-        return rt[5] if h_front % 2 == 0 else og[4]
-    return rt[4] if h_front % 3 != 0 else og[3]
+        return kw[5] if h_front % 2 == 0 else br[3]
+    return br[3] if h_front % 3 != 0 else kw[4]
 
 
 def soot_brick_px(cv: Canvas, x: int, y: int, seed: int = 23) -> RGB:
@@ -224,25 +228,26 @@ def soot_brick_px(cv: Canvas, x: int, y: int, seed: int = 23) -> RGB:
 
 
 def cream_plaster_px(cv: Canvas, x: int, y: int, seed: int = 41) -> RGB:
-    """Warm Victorian lime-cream plaster stucco with subtle trowel grain (`cream[3..6]`)."""
-    cr = cv.r["cream"]
-    kn = cv.r["kinari"]
+    """Cool Victorian Portland limestone & ashlar plaster (`stone[4..6]`, `concrete[4..5]`, `coolwhite[3..4]`)."""
+    st = cv.r["stone"]
+    cn = cv.r["concrete"]
+    cw = cv.r["coolwhite"]
     h = _h2(x // 2, y // 2, seed)
     if y < 3:
-        return cr[3]  # subtle top eave/beam under-shadow
+        return st[3]  # subtle top eave/beam under-shadow
     if h % 11 == 0:
-        return kn[4]
+        return cw[3]
     if h % 7 == 0:
-        return cr[4]
+        return cn[4]
     if h % 5 == 0:
-        return cr[6]
-    return cr[5]
+        return cn[5]
+    return st[5]
 
 
 def paint_stone_quoins(cv: Canvas, side: str, y0: int, y1: int) -> None:
-    """Dressed Bath-stone corner quoins on left (`x=2..6`) or right (`x=9..13`)."""
+    """Dressed Portland-stone corner quoins on left (`x=2..6`) or right (`x=9..13`)."""
     st = cv.r["stone"]
-    cr = cv.r["cream"]
+    cn = cv.r["concrete"]
     for y in range(y0, y1 + 1):
         blk = (y - y0) // 6
         by = (y - y0) % 6
@@ -253,11 +258,11 @@ def paint_stone_quoins(cv: Canvas, side: str, y0: int, y1: int) -> None:
                 if x == 2:
                     col = st[1]
                 elif by == 0:
-                    col = cr[5]
+                    col = cn[5]
                 elif by == 5:
                     col = st[2]
                 else:
-                    col = cr[4] if x <= 4 else st[5]
+                    col = cn[4] if x <= 4 else st[5]
                 cv.px(x, y, col)
         else:
             qx0 = 9 if long_q else 11
@@ -277,14 +282,14 @@ def paint_dark_plinth(cv: Canvas, x0: int, x1: int, h: int) -> None:
     """Dark basalt & riveted cast-iron grounded plinth (`botLum ~ 46 <= 95` for P8)."""
     pv = cv.r["pavement"]
     st = cv.r["steel"]
-    yl = cv.r["yellow"]
+    ch = cv.r["cha"]
     cv.hline(x0, x1, h - 5, st[4])
     for y in range(h - 4, h - 1):
         for x in range(x0, x1 + 1):
             joint = ((x + (y % 2) * 4) % 8 == 0)
             col = pv[0] if joint else (pv[2] if y == h - 4 else pv[1])
             if y == h - 3 and x % 6 == 3:
-                col = yl[2]  # bronze rivet boss
+                col = ch[3]  # tarnished bronze rivet boss
             cv.px(x, y, col)
     cv.hline(x0, x1, h - 1, st[1])
     if x0 > 0:
@@ -299,11 +304,12 @@ def paint_dark_plinth(cv: Canvas, x0: int, x1: int, h: int) -> None:
 
 
 def make_mansard_roof_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
-    """3/4 Flat-topped Lead & Brass-Crested Slate Mansard Roofs (`1x2` l, mA, r)."""
+    """3/4 Flat-topped Lead & Tarnished-Bronze-Crested Slate Mansard Roofs (`1x2` l, mA, r)."""
     out: list[tuple[dict[str, Any], Image.Image]] = []
-    yl, og, tl, st, ib = (
-        pal.ramps["yellow"],
-        pal.ramps["orange"],
+    # Cool tarnished bronze & pewter instead of neon yellow/orange
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
+    tl, st, ib = (
         pal.ramps["teal"],
         pal.ramps["steel"],
         pal.ramps["ibushi"],
@@ -413,7 +419,9 @@ def make_mansard_roof_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Im
 def make_copper_hip_roof_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
     """Warm Copper-Verdigris & Terracotta Pitched Hip Roofs (`hip_34`, l/mA/mB/r)."""
     out: list[tuple[dict[str, Any], Image.Image]] = []
-    yl, og, tl, st = pal.ramps["yellow"], pal.ramps["orange"], pal.ramps["teal"], pal.ramps["steel"]
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
+    tl, st = pal.ramps["teal"], pal.ramps["steel"]
 
     def paint_ridge_and_eave(cv: Canvas, x0: int, x1: int) -> None:
         for x in range(x0, x1 + 1):
@@ -511,15 +519,11 @@ def make_copper_hip_roof_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any],
 def make_gable_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
     """3-tile (`48px`) Gable Valley (`^`), Slope (`╱╲`), and Clock-Gear Timber Front (`P3b`, `P4`)."""
     out: list[tuple[dict[str, Any], Image.Image]] = []
-    yl, og, tl, st, cr, wd, dw = (
-        pal.ramps["yellow"],
-        pal.ramps["orange"],
-        pal.ramps["teal"],
-        pal.ramps["steel"],
-        pal.ramps["cream"],
-        pal.ramps["wood"],
-        pal.ramps["darkwood"],
-    )
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
+    tl, st = pal.ramps["teal"], pal.ramps["steel"]
+    cr = pal.ramps["concrete"]
+    wd, dw = pal.ramps["wood"], pal.ramps["darkwood"]
 
     # 8. sp2_gable_valley_3w (3x1 = 48x16): top corners transparent above '^' line, full 48px eave span, left L > right L + 2.5
     cv_v = Canvas(3, 1, pal)
@@ -621,9 +625,9 @@ def make_wall_and_band_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], I
     out: list[tuple[dict[str, Any], Image.Image]] = []
     st = pal.ramps["steel"]
     stone = pal.ramps["stone"]
-    cr = pal.ramps["cream"]
-    yl = pal.ramps["yellow"]
-    og = pal.ramps["orange"]
+    cr = pal.ramps["concrete"]
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
     tl = pal.ramps["teal"]
     wd = pal.ramps["wood"]
     dw = pal.ramps["darkwood"]
@@ -743,9 +747,9 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
     out: list[tuple[dict[str, Any], Image.Image]] = []
     st = pal.ramps["steel"]
     stone = pal.ramps["stone"]
-    cr = pal.ramps["cream"]
-    yl = pal.ramps["yellow"]
-    og = pal.ramps["orange"]
+    cr = pal.ramps["concrete"]
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
     tl = pal.ramps["teal"]
     gl = pal.ramps["glass"]
     wd = pal.ramps["wood"]
@@ -770,16 +774,16 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
     for px0, px1, bright in ((4, 8, False), (10, 21, True), (23, 27, False)):
         for py in range(10, 23):
             for px in range(px0, px1 + 1):
-                if py < 13:
-                    col = gl[5] if (px + py) % 4 == 0 else gl[4]
+                if py < 15:
+                    col = gl[4] if (px + py) % 4 == 0 else gl[3]
                 elif py > 19 and bright and px in (12, 13, 18, 19):
                     # Silhouetted brass clock/potion wares on display shelf!
-                    col = og[3] if px < 16 else tl[4]
+                    col = og[4] if px < 16 else tl[4]
                 else:
-                    col = cr[6] if (bright and (px + py) % 6 == 0) else (yl[5] if py < 18 else yl[4])
+                    col = yl[4] if (bright and py >= 17 and (px + py) % 3 == 0) else gl[2]
                 cv_bay.px(px, py, col)
-        cv_bay.hline(px0, px1, 14, yl[3])
-    cv_bay.vline(15, 10, 22, yl[3])
+        cv_bay.hline(px0, px1, 14, st[3])
+    cv_bay.vline(15, 10, 22, st[3])
     # Moulded mahogany & brass stallriser panel below display glass (y=24..27)
     cv_bay.rect(3, 24, 28, 27, wd[3])
     cv_bay.hline(3, 28, 24, yl[4])
@@ -802,11 +806,11 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
         for px in range(5, 11):
             if py < 9 and ((px - 7.5) / 3.2) ** 2 + ((py - 8.2) / 3.0) ** 2 > 1.0:
                 continue
-            col = gl[4] if py < 10 else (yl[5] if (px + py) % 4 == 0 else (yl[4] if py < 16 else og[4]))
+            col = gl[4] if py < 11 else (gl[3] if py < 16 else (yl[4] if (px + py) % 3 == 0 else gl[2]))
             cv_wa.px(px, py, col)
-    cv_wa.vline(7, 5, 20, yl[3])
-    cv_wa.hline(5, 10, 12, yl[3])
-    cv_wa.hline(5, 10, 16, og[2])
+    cv_wa.vline(7, 5, 20, st[3])
+    cv_wa.hline(5, 10, 12, st[3])
+    cv_wa.hline(5, 10, 16, st[2])
     cv_wa.rect(7, 2, 8, 4, cr[6])  # Bath-stone keystone
     cv_wa.rect(3, 22, 12, 23, cr[5])  # Projecting stone sill
     cv_wa.hline(3, 12, 24, stone[2])
@@ -875,7 +879,9 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
 
     # 23. sp2_canopy_shop_4w (4x3 = 64x48, role="canopy_portal", >=4x3 P5, grounded: True P8, C6-safe)
     cv_cp = Canvas(4, 3, pal)
-    # 3/4 Projecting Bronze & Verdigris-Copper Striped Awning Canopy (y=1..15)
+    mp = pal.ramps["maple"]
+    cw = pal.ramps["coolwhite"]
+    # 3/4 Projecting Victorian Crimson & Cool-Ivory Striped Awning Canopy (y=1..15)
     for y in range(1, 15):
         inset = max(0, (13 - y) // 3)
         for x in range(1 + inset, 63 - inset):
@@ -883,43 +889,49 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
             if x in (1 + inset, 62 - inset):
                 col = st[1]
             elif stripe == 0:
-                col = yl[5] if y < 6 else (yl[4] if y < 11 else og[3])
+                col = cw[5] if y < 6 else (cw[4] if y < 11 else st[4])
             else:
-                col = tl[4] if y < 6 else (tl[3] if y < 11 else tl[2])
+                col = mp[4] if y < 6 else (mp[3] if y < 11 else mp[2])
             cv_cp.px(x, y, col)
-    # Scalloped brass marquee valance + riveted iron frame (y=15..18)
-    cv_cp.rect(1, 14, 62, 16, yl[4])
-    cv_cp.hline(1, 62, 14, yl[5])
-    cv_cp.hline(1, 62, 17, og[2])
+    # Scalloped tarnished-bronze & iron valance (y=15..18)
+    cv_cp.rect(1, 14, 62, 16, st[3])
+    cv_cp.hline(1, 62, 14, yl[4])
+    cv_cp.hline(1, 62, 17, st[1])
     for x in range(2, 62):
         if (x % 6) in (1, 2, 3, 4):
-            cv_cp.px(x, 18, yl[5] if (x // 5) % 2 == 0 else og[3])
-    # Polished mahogany & brass Victorian shopfront (x=2..61, y=19..42)
+            cv_cp.px(x, 18, cw[4] if (x // 5) % 2 == 0 else mp[3])
+    # Polished mahogany & cast-iron Victorian shopfront (x=2..61, y=19..42)
     cv_cp.rect(2, 19, 61, 42, dw[2])
     cv_cp.vline(2, 19, 42, st[1])
     cv_cp.vline(61, 19, 42, st[1])
     # Cast-iron slender corner colonnettes
     for cx_p in (4, 20, 43, 59):
-        cv_cp.vline(cx_p, 19, 42, yl[3])
-    # Flanking glowing warm shop display windows (x=6..18 and x=45..57, y=21..36)
+        cv_cp.vline(cx_p, 19, 42, st[4])
+    # Flanking cool-leaded Victorian shop display windows with subtle warm lamp reflection (x=6..18 and x=45..57)
     for wx0 in (6, 45):
         cv_cp.rect(wx0, 21, wx0 + 12, 36, wd[4])
         for py in range(22, 36):
             for px in range(wx0 + 1, wx0 + 12):
-                col = cr[6] if (px + py) % 7 == 0 else (yl[5] if py < 30 else yl[4])
+                if py < 27:
+                    col = gl[4] if (px + py) % 5 == 0 else gl[3]
+                elif py < 32:
+                    col = gl[2] if (px + py) % 3 else gl[3]
+                else:
+                    col = yl[4] if (px + py) % 4 == 0 else gl[2]
                 if py >= 32 and px in (wx0 + 3, wx0 + 4, wx0 + 8, wx0 + 9):
-                    col = rd[3] if px < wx0 + 6 else tl[3]  # displayed brass/glass wares
+                    col = rd[3] if px < wx0 + 6 else tl[4]
                 cv_cp.px(px, py, col)
-        cv_cp.vline(wx0 + 6, 22, 35, yl[3])
-        cv_cp.hline(wx0 + 1, wx0 + 11, 27, yl[3])
+        cv_cp.vline(wx0 + 6, 22, 35, st[3])
+        cv_cp.hline(wx0 + 1, wx0 + 11, 27, st[3])
         cv_cp.rect(wx0, 37, wx0 + 12, 41, wd[3])
     # Central Double Glazed Mahogany Shop Doors (x=22..41, y=21..43)
     cv_cp.rect(22, 21, 41, 43, wd[3])
     cv_cp.vline(31, 21, 43, dw[1])
     cv_cp.vline(32, 21, 43, wd[5])
     for dx0 in (24, 34):
-        cv_cp.rect(dx0, 23, dx0 + 5, 32, yl[5])
-        cv_cp.rect(dx0 + 1, 24, dx0 + 4, 31, cr[6])
+        cv_cp.rect(dx0, 23, dx0 + 5, 32, gl[3])
+        cv_cp.rect(dx0 + 1, 24, dx0 + 4, 31, gl[4])
+        cv_cp.rect(dx0 + 2, 27, dx0 + 3, 30, yl[4])
         cv_cp.rect(dx0, 34, dx0 + 5, 40, wd[4])
     cv_cp.px(30, 33, yl[5])
     cv_cp.px(33, 33, yl[5])
@@ -1028,13 +1040,13 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
 def make_vertical_accents_and_props(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
     """Copper clock turret (`pavilion_34` + `tower_shaft`), brick chimney (`P9`), 3/4 dormer, sign & steam pipe props."""
     out: list[tuple[dict[str, Any], Image.Image]] = []
-    yl = pal.ramps["yellow"]
-    og = pal.ramps["orange"]
+    yl = [pal.ramps["cha"][i] for i in (1, 2, 3, 4, 5, 6)]
+    og = [pal.ramps["brick"][i] for i in (1, 2, 3, 4, 5, 5)]
     tl = pal.ramps["teal"]
     md = pal.ramps["midori"]
     st = pal.ramps["steel"]
     stone = pal.ramps["stone"]
-    cr = pal.ramps["cream"]
+    cr = pal.ramps["concrete"]
     pv = pal.ramps["pavement"]
     gl = pal.ramps["glass"]
     rd = pal.ramps["red"]

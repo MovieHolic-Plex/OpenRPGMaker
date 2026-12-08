@@ -50,7 +50,24 @@ RAMPS: dict[str, list[RGBA]] = load_ramps()
 ALLOWED_RGB: set[RGB] = load_palette(PALETTE_PATH)
 
 
+_VICTORIAN_REMAP: dict[str, tuple[str, int, int]] = {
+    "gilded_brass": ("antique_bronze", 13, 10),
+    "gaslight_amber": ("warm_gas_stone", 13, 11),
+    "gas_wash_amber": ("antique_bronze", 13, 10),
+    "autumn_gold": ("antique_bronze", 13, 10),
+    "marigold_awning": ("burnished_copper", 11, 9),
+    "ochre_stucco": ("yorkstone_buff", 11, 10),
+    "honey_bathstone": ("yorkstone_buff", 11, 10),
+    "cream": ("portland_ivory", 6, 10),
+    "cedar": ("walnut_burl", 5, 10),
+}
+
+
 def R(ramp: str, idx: int) -> RGBA:
+    if ramp in _VICTORIAN_REMAP:
+        target, src_max, dst_max = _VICTORIAN_REMAP[ramp]
+        ramp = target
+        idx = round(max(0, min(src_max, idx)) * dst_max / max(1, src_max))
     cols = RAMPS[ramp]
     c = cols[max(0, min(len(cols) - 1, idx))]
     if c[:3] not in ALLOWED_RGB or c[:3] == (0, 0, 0):

@@ -22,7 +22,7 @@
         "id": "tex_steampunk-city-bgen-v2",
         "name": "steampunk-city-bgen-v2.png",
         "kind": "tileset",
-        "blob": "eca55d3e66f48ced211a601065c10c499875f4d5844b0bb9cd19a3ca272f67a7",
+        "blob": "f16d89599c54232095f78c9ea896f4cea1714262a6afa8bd9d20d7dedcb4a413",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -9573,18 +9573,18 @@
     }
   },
   "previews": [
-    "ba175da3caf2075fdd7fb5ef0c374a6f5618b049cd872c3d13d6eeeeb2b424d9"
+    "ff1d3b57d34dd0fa30e613792d55e5f87332bc624e9f8c826817aa8b4d95637a"
   ],
   "blobs": [
     {
-      "sha256": "eca55d3e66f48ced211a601065c10c499875f4d5844b0bb9cd19a3ca272f67a7",
+      "sha256": "f16d89599c54232095f78c9ea896f4cea1714262a6afa8bd9d20d7dedcb4a413",
       "mime": "image/png",
-      "bytes": 32642
+      "bytes": 32878
     },
     {
-      "sha256": "ba175da3caf2075fdd7fb5ef0c374a6f5618b049cd872c3d13d6eeeeb2b424d9",
+      "sha256": "ff1d3b57d34dd0fa30e613792d55e5f87332bc624e9f8c826817aa8b4d95637a",
       "mime": "image/png",
-      "bytes": 44453
+      "bytes": 44571
     }
   ]
 }

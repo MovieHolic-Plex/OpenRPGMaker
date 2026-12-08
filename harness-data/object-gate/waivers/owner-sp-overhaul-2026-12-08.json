@@ -10,518 +10,518 @@
   ],
   "items": [
     {
-      "pixelSha256": "e45c7c57cc8145b75f8c78191f7044fe560be9a52cc30a50a60c7bfc156e79ec",
+      "pixelSha256": "b38b5d8ceb2b80d1862bccb7f5ddb275a4a43e2f8770833294041c0c06791fea",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_mansard_slate_l",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "10d4a89a582a539a17169398c2f66714e641c830b088226fa2889623e58c1381",
+      "pixelSha256": "cc16698547411ad834f256c58588456740c60578b38700987d90938e9f5b06bf",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_mansard_slate_mA",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "f84555de30db07f937a4ce06b03fde295f002b5050cc15119dacc62dcbd873b7",
+      "pixelSha256": "323ccc2607ebb758f236389f77d774e71d1dde3827b61964890b381e52568ff4",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_mansard_slate_r",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "cd5c2724711b2520c895ebfba1ebed9551d3d6fb6b15ac1eedab881c922b9650",
+      "pixelSha256": "5191a9afd226e17e115d00eee7af3ed351909323222b546c208d4fff7c4768ea",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_roof_copper_l",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "0985f6f5298e78c4d21b370acc1ac654331b39cfaed40a91c4ec01bc3fa9f0ba",
+      "pixelSha256": "5235bec1a51971e95506997e04d76b091dfcea9a224cc0ea50503c8ee5a3bf40",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_roof_copper_mA",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "79fd5393ee7821effc992a0e274644006ce9a3a55d2499a9b86890d0feb63079",
+      "pixelSha256": "7ad86d6e0e8d02495d60014ccbf9aa8c13a406a5e7047a0768b99b03c44416bd",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_roof_copper_r",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "242f512a5f3390ed16d1e81b8ab7e5c26e1c1d6859e8e3e373c9702fb4593551",
+      "pixelSha256": "589f2489b6edd241e022ba70d6436ff7d9427d18d3bde3d236f17e280ec4265e",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_gable_valley_3w",
       "width": 48,
       "height": 16
     },
     {
-      "pixelSha256": "11e38e9927cd0b5cc9b64f7b1d40fdb96d7cf8064c874488c550e3bebd440010",
+      "pixelSha256": "68da2cd81da340e97c4e39b076773938e6fabc37508f89cf946dea214ff70242",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_gable_slope_3w",
       "width": 48,
       "height": 16
     },
     {
-      "pixelSha256": "d5eb3438666b00e23b82faa13f4c1fad496860dcb5901892da21b6e844e7a856",
+      "pixelSha256": "60dd837cf48e03404be336e96bc0e6a8660015d9219180dfbfebd38ca95fee94",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_gable_front_3w",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "adf64fb5fda29150397170a9059153a7ab9b8ae30facd895edc777d2dd3a7e8e",
+      "pixelSha256": "58ea838dfa440220cb2aa2b646e33a117ae4c80753c5a9582398d6161813f205",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_brick_l",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "5737bea1f339c20e012f53497395625ccff2f67f9a34295d641655cb95f77549",
+      "pixelSha256": "f56f79459400c67084c0cb9479a0cbc692dafe4519a544fe47923b8621e9dccd",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_brick_mA",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "1a0aeab0f452b69bd63e7a18c4a4924e3fa17703739c4aad4b1da1b8c8228a0c",
+      "pixelSha256": "a307ebea85ec958a1c16e912217e43d81200735e74cbcc114a1bda71c7df328c",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_brick_r",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "627b72be5d3ff101c4fd3ebbec970d64f44d4786c08384a796fdb74aa0ae85c2",
+      "pixelSha256": "525f243591102835f011bc138655c85a8ef10963d6d3e4137dc673872744a924",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_timber_l",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "7d86f0e4082fe7a64852122b0080473325fc561e5d37001d4f81af95978cbf77",
+      "pixelSha256": "ee931c0a35588ea526c7773ffd1b8d3010803fd5c98bcbf6880ccaa6c053557d",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_timber_mA",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "0447e89f7642d384f54153555c0f5e32701ecedc4e98604cd3dcce1c99d56d75",
+      "pixelSha256": "daac0f2f673c0eb02cda19c11a859234498a9dc6e8cd16c2540e972beae3e64b",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_wall_timber_r",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "836eba6065a22ac6324134cd5aa347aee1fc2f3a46a04a140cb870cc1913506e",
+      "pixelSha256": "c2a9ec5ba5b1080be23020c0437cc9a221d7b741217701693f1505d6604be169",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_band_brass_l",
       "width": 16,
       "height": 16
     },
     {
-      "pixelSha256": "6ac74c7d8b990fd735056f9f90441a4a8f7d31111e19ed280da708ca195e1e47",
+      "pixelSha256": "60bfd3f30fc3326e07b865aa59828b3297de839a55d151af58d1e29e106e215f",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_band_brass_m",
       "width": 16,
       "height": 16
     },
     {
-      "pixelSha256": "dd1aceff76f4558f8d2047c2877fa5a7ad0f538b3345d8eb055580145d6b6e07",
+      "pixelSha256": "7618f0c3628b7995259215cef8a76fe963ef561a0b698d8bcaf0065b29384f8d",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_band_brass_r",
       "width": 16,
       "height": 16
     },
     {
-      "pixelSha256": "58f0f346b3c6dcbe03ee1dab192ab2b9ef09c6ff5418cb631f9d6a5cfa4589f4",
+      "pixelSha256": "0d0b257fd893ef391ea584fe0aec22333bd488af2b189c90e778e096ccfa0b12",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_win_shop_bay",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "7126d2089daa7dbc801a30781cc9b4c057a6874806cbc6b9494b35c154d8d356",
+      "pixelSha256": "e9e0b464bcfb87a419ce1223350e161c768843a2dcf1b0c9b091309065346e78",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_win_arch_brass",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "c8896ac7d61c905e558feddd2e565106c31bf651ed5280aadac02b191b6d3ea4",
+      "pixelSha256": "df1125110afad8bcb2b533f553dc9bb679fa34f6c6f076f7a473d8fe4aa9ec99",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_portal_town_3w",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "9fd045370b0156c3bcb83ddd7ec587228189f9da7e1d009a9b36fcc4a32194ab",
+      "pixelSha256": "e92c7a5fea8ab4dbf9e2bbc912222ff257fc923220560f61a1081a74b539770f",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_canopy_shop_4w",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "f39447422aaccb13816cc3ec6ebe5a8c7b99f542d4867b98ae60c4409b9af59e",
+      "pixelSha256": "3952a54389acb95c5ab98ffca90394761122399b1e6ef92fa17bf68133551bb9",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_arcade_loading_3w",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "d7b9c0de81f48a2b8a9a4ec6aa4e10e35069fae6b6900e51759968cb2a43136a",
+      "pixelSha256": "7797043e10b800e34510f62abf5307f2277b9a6238119077137e2fa276d13a53",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_stair_stone_2w",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "4ae2f538e1d40d227d9d5718350590bc4c4e73a9b281e6306d5764372f325eef",
+      "pixelSha256": "e90e7a5c566687bed9d7cc45789713cf3602531b84ca959491d4e7932b7985a2",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_turret_clock_top",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "6bdcd110efb32c29c687a3c38b96921d9a152fa0f6d4126705e40595d93bbe1a",
+      "pixelSha256": "e066f663e2ce623ddeef2908d206434afeafdf6069a7aa43e0694097af357630",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_turret_clock_shaft",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "a8b5a011f33da154a07293997833836432b0f054ed39bd9e05acaa3d0e839da0",
+      "pixelSha256": "cf664215cdebfa18188b99907085a49f6e24dcb7584254e8833dc40f69269194",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_chimney_brick",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "8d96d99fab52b430047a0489cbaa14f18136ad822c2fc87721c2f90631f5b8dc",
+      "pixelSha256": "d2bd647b7ce2c15b43ca587351e92641da6fc65baa6b8aeda887a9df5cf83213",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_dormer_copper",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "cc3d5153a47f3570003544114e874d010b1b5907e7cc487c36ea1ff6d88e8ce0",
+      "pixelSha256": "8c2ffa42777ac28719d1621f5c3a619e8bca50767956652850f7911c77dac869",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_prop_sign_gear",
       "width": 16,
       "height": 16
     },
     {
-      "pixelSha256": "b93296a2aeb5833d256fde54643527aa8f4d29ad04fe774f35698f104af6a846",
+      "pixelSha256": "9d57dc5ce0886ea7a3a045e96769853b2823a7849879b69eb3f3828c783264c2",
       "kind": "prop",
       "label": "steampunk_city/sp-bgen-part-sp2_prop_steam_pipes",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "3309ff849d8698337199781837cce88d905805bb1e1195932e9394d4449fac0f",
+      "pixelSha256": "b58d4275bfd08343d7ba7291b57d3072f2527f3738de6b79d9cd6f37b9c7010f",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-town-rowhouse",
       "width": 80,
       "height": 112
     },
     {
-      "pixelSha256": "69b0b73e31715ba8bbc18fc211e9444342fa7a9a4504c14331889ad56d310e40",
+      "pixelSha256": "31e5577c47bb02ec5184a1e6b4e718835eb9b592f0ac7c33a08dd2a59d82aaa8",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-terrace-cottage",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "b556f27df35df70a44b85e86a9eb1a25947161c7af6baf304fb42d834b036ffd",
+      "pixelSha256": "022434146ab31d5d87c1d6d42058ff2148b2bfde48beba7be13097d8d6977134",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-brass-gear-shop",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "93901a7b06fb23204932bb17e63c5fa7f799869a0a0df0d1c411f63342ad3d43",
+      "pixelSha256": "63297e504b8872d659eb22f0ccb8c8d118b34de18f8f2afffdfc8e0977c43b08",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-steam-bakery",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "432cb0c7061cd401042a4e78886eae3cfc32b68429c95628bd2570412041b066",
+      "pixelSha256": "533091e53108d3da9c5a2c4dbad5d417908cebc3b6217d5b2728494b779fd1d0",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-royal-apothecary",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "ad948d1ccdcc3479e0633d8ccfbfcd249e26997ea8cf442af2a3cbd70e635ad6",
+      "pixelSha256": "2cd84baf17e82a34908d26c34005c81107143dcc7c4596ae7c53ffe40d84afca",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-clockwork-workshop",
       "width": 128,
       "height": 112
     },
     {
-      "pixelSha256": "19a9f6073e89494aff00456667757852256c8e8054195abd1cce8b49838c375a",
+      "pixelSha256": "79e567f19e7924b7367d8a9795fb1bab093d20c03fbcb2d7d7cb7e1693c7b9db",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-canal-warehouse",
       "width": 128,
       "height": 128
     },
     {
-      "pixelSha256": "c146c37e91dbefdfea1f39e90085daddabc6e3e7019899f4c32c8842f8fca166",
+      "pixelSha256": "a0d1c47f9a5e04cead394f243ab96389a4d7d3d585929a4d8d48fc0c4cf58c50",
       "kind": "structure",
       "label": "steampunk_city/sp-bgen-gaslamp-tavern",
       "width": 128,
       "height": 128
     },
     {
-      "pixelSha256": "88e653b01ee239018eab6011acd5d7b597c3b1ddbf340062919c035cf76df084",
+      "pixelSha256": "82a37f1cd221a0a0556c2f1bca3de353bc14e4739ba05a302d0a72aa8efcfab8",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-airship-helm-wheel",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "99cefdd63a22e040f7352d4e9524b5798e425a9f165ed68dbb92dd082bd64c79",
+      "pixelSha256": "d1ed7c3cf1af3e04d666231f16df29f7ad30d93a5de0ae541ad5e73f081456a3",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-alchemical-glass-distiller",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "9c962d6bc22bb85b4a54fb6a837b4f35bd925303063d79b4a398ce20937d4c87",
+      "pixelSha256": "27c22afab1cfe747250e5a6640288f11fb98219a946b05ff21d367a3d4fcd139",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-automaton-assembly-frame",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "36792a525dca8af3c3916f5659a9cb99f2990d652a7ceb583de6d0f6593cab3c",
+      "pixelSha256": "728f535b4437b47aa27494fac1a206334b2123d8f9e27b8dbf8cbf1f4526cdb7",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-battery-jar-bank",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "f91c8a69ef67c31b03aaa6186620f66948ff8e36547b8a97ca98834a097ef077",
+      "pixelSha256": "382ffd1a0f3ef823bad56307319340eb373c47c86f64fed41543ef2158e8f8c7",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-blueprint-drafting-table",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "b8338585d70655f9279b39d5b06436106450837a700d12e8f04a5968801bb054",
+      "pixelSha256": "2f6d33e3ce0a0ef89a0142210440b82a775269a9da112123d23ba717d6c2e829",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-boiler-furnace-core",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "b20ed74439d8da47f02a5a066de9c783c09f12c200be6fb3c76721f1d738adfd",
+      "pixelSha256": "d5b29f221f35d3d78387311cb5c9f5b7e9adc9f14c93b5d8158af635de423e22",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-brass-beer-tap-backbar",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "084a76c709d320c7a4f2eaf6648ca64078b0f2dcb2c3c3eb8ed315bf3eb45578",
+      "pixelSha256": "6bb50200653882ee21bc32a68807b927df12d5bc06610c7b926b2ff581169e81",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-brass-orrery-globe",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "8bc71f3a0edf0ce5546c8132e7a3ce86fb2398aa4914dce91809ebefffd3dce0",
+      "pixelSha256": "9637b28d1267a76866d0b251413aa9ed9a24024c21cd896673b58c76f3e249c3",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-brass-pressure-manifold",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "a35ef99f8213af21d26a804d455703cd73405b85c8c7441285d195ef5754cc13",
+      "pixelSha256": "fe814e79011c3eb0c83ed39ba79fa2829630b9ac4b266db19f62768171bc1964",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-brass-ticket-booth",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "66fb2edcb74d291d44471da6bb64c0d85dcbdfc68495f80a42b7f4cd461290ea",
+      "pixelSha256": "3403c597ddfa4a59f9855a568a719a152ff08869f9a07b4544322b88e7eff521",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-cast-iron-potbelly-stove",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "570e05c0eaf4773c521d7049d873d3a80bfdc335aa8f16730f259c9655ff8235",
+      "pixelSha256": "b646a17b4729037928f638683484432476270eb2b2e469271103f5d51dc8aa43",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-clockmaker-workbench",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "7345fde123d3889dfca0cfce72aa9f6e7c6886c6d82df6098c52e71cceb4ae58",
+      "pixelSha256": "12b3cdcd930779e8a59d9e3300457a23b32cda1b27f3b52772383516d2e57a63",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-coal-hopper-bin",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "da811ddce8477b645620aabcb5ef8fa921c133da3176a65a966534760efd4af4",
+      "pixelSha256": "aaa36c3407a8b4bd13d2a81c08a94d2e917778a2fb8e2ceaac324fb0ebb12d04",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-copper-condenser-vat",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "0f16ddd243389be55cccd97535ba98ec1e618f7fb90b57a3483de8eb7b37fa82",
+      "pixelSha256": "add59854ef084d34bdae9a3af581e3457afa1c2b137703ae16bc74c2f5c82d9b",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-departure-flap-board",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "e9bf407dcee24a9cb8069f5d8874745dce3023ec5e4237861d3614301849d906",
+      "pixelSha256": "2eac29f42f54df943a1b7087e0d273abe5932cb9125ae2ab3c744983530434b0",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-gas-chandelier-rug",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "c933998a4f842018cad763c2c03327f312ea83346d5947f767ea2b3e063a2121",
+      "pixelSha256": "87b36cae2f8d05843263450428d8f6d1e204cda8180a411ac7890f1aa688853e",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-gear-lathe-machine",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "bba19be8b263dcda6cd166edfcd5bd3b0248c7ce8ea1b3d9e44cff01865a0544",
+      "pixelSha256": "9dcbc16f172f7856385319088585062c30107a15aa29e78b173fa3b28aed6d25",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-gramophone-horn-stand",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "5642576e356369ab8033274b8dffd3c4bcf08995e73a42baace674e277a11c88",
+      "pixelSha256": "02a804ae57edcc31ed1078ec54d2cb62022e80314322a53e2aef455c927ff017",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-grandfather-gear-clock",
       "width": 16,
       "height": 48
     },
     {
-      "pixelSha256": "69971c6ce573941aa77f66cf58cfb8e404b4b4fdf1872b358a7393eb7756716c",
+      "pixelSha256": "ef621de3c3dd953b0fec66bdb09bcb2a03046741228ecad371da770bbc95a501",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-iron-catwalk-stairs",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "b01be3b4766caae47f138154e55ce120042d68e0b1681f1661670d5e9f443459",
+      "pixelSha256": "b4989f83f703c77d77b35b62e38603e88d0849c7b0fd497240e3c1c33219fd0e",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-iron-frame-bunk-bed",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "d649e0d32920a23dd1a41637e1bc6d5f2249bcedf98c68689ab74c586065798e",
+      "pixelSha256": "1dd6e41eedd0d3c5cd2fb421fcd3653338e8170aa29c855bf684d1d4ae40fb88",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-leather-chesterfield-sofa",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "373721d6435a3e6ece2df8f1f8d40aa4af3f094fa6a47314a4b939d9b59423dc",
+      "pixelSha256": "123eefa27f7580def2e60b7990bcdb98732d690d886784765854c8736251a899",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-luggage-steamer-stack",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "83e9271b019a0ff587ab5cb82d594d80e5173c516ec18e818a54deb756bc5192",
+      "pixelSha256": "b836a7d27ef545af1bffb3eb320e016eb9fe6a272193578fb2d01a285d6df7f8",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-mahogany-brass-bar",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "336167a71d2355d5b598943c892498db9b731f536409e06425714c62ff01f44a",
+      "pixelSha256": "73263415a30c0c344d051ba382686830099189ce02699ae50459f32d626e82c2",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-navigation-chart-table",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "a4b9a2c2f01e7daad74efe6339192d654316b3bd4c9e17fb3c953e255bd47a85",
+      "pixelSha256": "0abd0222675a4f58ec9fa388e5a5c4532b605aa6027f977e095e36b0435153ab",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-oak-wardrobe-trunk",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "5c652edd856b0a40cabb349d9b4e40ed39bfa4eccd83542a44aafa3afed47985",
+      "pixelSha256": "7ed1db68cbe7b28c19da57eb4486779eafac3992781af3e1f8eaacc7b2bf1fc4",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-parts-pigeonhole-shelf",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "b264a5b267d556be2db898a091687d2e8425fb32f35785d3cce62ef5e9a776ea",
+      "pixelSha256": "388fbd88f82e9e87f3f57087eeacd5efb09050fa9f589914cc4d94c920ed31e5",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-pneumatic-tube-terminal",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "e382e7e5c426d7a7c04562ef871086777a7fa22380e40be3bfac91058feb01ce",
+      "pixelSha256": "526ddd139a186b04cbfd83bb6a1f9212aac9d338cf0678bd24d962f47631ceb4",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-pub-round-table-set",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "fa8bba155fcfa8c5c59dd5d99255cafc2e65f2ddc9bc76739a0044ae6319dd45",
+      "pixelSha256": "9c9ad9d36774adc7593596697ac6ebd8988606a65432571d94ea96337f63edad",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-station-oak-bench",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "0dba6be8c1ff80182881a58391e459c55d5b4aba26d6e2c4f3da13530d690362",
+      "pixelSha256": "bc3ab8055afbb6067b8ecfba74a156ba7462ef11df75f32d7818c675deec400d",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-steam-turbine-dynamo",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "fcea9cb5c4dcf4b2c2655f754925c45e24be87a040f5dc8b8b9a53340e0fae69",
+      "pixelSha256": "dd47b8e39b20a42077c1a83ca279f403e0d88e91247872db8d2e1b85afbe80e5",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-tool-pegboard-cabinet",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "a18099c4d96d726b98cbd3f38392c2adc1a897333e201bced83f722e68120099",
+      "pixelSha256": "102b1da1551d32ee849310f5320673778ae7f50c88542d810db25c9f29ab297c",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-valve-control-desk",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "ad5d8048faec2e9e21a1051baf136ef4172f612ea1ad32d96e7b84cde51cce82",
+      "pixelSha256": "79a4ab3177a452a772738a33e916dc298c922deb8189611fddff958f29edcb9e",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-vertical-piston-press",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "2ffecd1aa9bf241fb62fa9cdbea032241bc9dbc0d220d83832e34d4c4e3dfefd",
+      "pixelSha256": "e0cef0255a21518171eb5f1d7f803373e378b2cf4f1463f19779b94711b6070e",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-victorian-canopy-bed",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "4d0ec704e91eb7bc5379f04ecacf61b99582fccaa2b187070361edaf3c76a501",
+      "pixelSha256": "f2ac43d81be920b7413fd6b89c9213c4f9cc7a5f38478e58d762201fdecdc0d4",
       "kind": "prop",
       "label": "steampunk_city/sp-ogv2-in-voltaic-coil-rack",
       "width": 32,
