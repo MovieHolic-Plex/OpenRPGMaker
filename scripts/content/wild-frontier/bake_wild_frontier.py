@@ -1080,8 +1080,8 @@ def main() -> None:
             "documents": [
                 {
                     "id": f"{PREFIX}-doc-layout",
-                    "title": "야생의 대지 3/4 오픈월드 배치 원칙",
-                    "content": (
+                    "name": "야생의 대지 3/4 오픈월드 배치 원칙",
+                    "markdown": (
                         "1) 바탕은 하이랄 초원 4×4 심리스 잔디((y%4)*4+(x%4))로 깔고, "
                         "흙길(wf-at-trail-on-steppe)·계곡물(wf-at-brook-on-steppe)·원념 늪지(wf-at-malice-on-steppe)·고대 사당 바닥(wf-at-shrine-floor)은 47-블롭 오토타일로 칠한다.\n"
                         "2) 고원 지형은 45° 석회암 절벽 키트(rim 8종 + 2단 암벽 + 45° 사선 모서리 + 계단·폭포·동굴 입구)로 다단 지형을 쌓는다.\n"
