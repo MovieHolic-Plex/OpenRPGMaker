@@ -1,0 +1,857 @@
+{
+  "category": "c03_bedroom_study",
+  "nameKo": "침실·서재·원룸",
+  "total": 100,
+  "batches": {
+    "c03_b01": {
+      "title": "침대(싱글·퀸·킹·이층·로프트) 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-bed-queen-oak",
+          "nameKo": "원목 퀸 침대(화이트 침구)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm oak modern queen bed with crisp white duvet, terracotta folded throw blanket, and two plump pillows"
+        },
+        {
+          "id": "mo2k-c03-bed-king-hotel",
+          "nameKo": "호텔식 패브릭 킹 침대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Plush charcoal upholstered headboard king bed with layered hotel pillows, slate runner, and floating side panels"
+        },
+        {
+          "id": "mo2k-c03-bed-single-wood",
+          "nameKo": "원룸 원목 싱글 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy birch-wood single bed with sage-green quilted blanket, striped pillow, and under-bed storage drawer"
+        },
+        {
+          "id": "mo2k-c03-bed-single-iron",
+          "nameKo": "블랙 철제 싱글 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Slim matte-black tubular iron-frame single bed with warm mustard plaid comforter and white pillow"
+        },
+        {
+          "id": "mo2k-c03-bed-bunk-wood",
+          "nameKo": "원목 2층 침대(사다리)",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Sturdy pine double-decker bunk bed with wooden ladder, safety rail, navy upper bedding and coral lower bedding"
+        },
+        {
+          "id": "mo2k-c03-bed-loft-desk",
+          "nameKo": "로프트 침대 & 하부 책상",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Modern studio loft bed with elevated single mattress above and compact computer desk + chair tucked underneath"
+        },
+        {
+          "id": "mo2k-c03-bed-low-floor",
+          "nameKo": "저상형 원목 퀸 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Minimalist Japanese/Korean low platform walnut bed with cream linen duvet and reading book on corner"
+        },
+        {
+          "id": "mo2k-c03-bed-futon-floor",
+          "nameKo": "바닥 접이식 요·이불 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flat cozy floor futon mattress with plump folded pastel-blue quilt and soft buckwheat pillow"
+        },
+        {
+          "id": "mo2k-c03-bed-canopy-mod",
+          "nameKo": "모던 블랙 캐노피 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek four-poster matte-black modern canopy queen bed draped with airy sheer cream curtains"
+        },
+        {
+          "id": "mo2k-c03-bed-crib-baby",
+          "nameKo": "원목 아기 침대(모빌)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slatted natural-beech baby crib with pastel star mobile hanging above and tiny plush bear inside"
+        }
+      ]
+    },
+    "c03_b02": {
+      "title": "옷장·드레스룸·행거·서랍장 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-wardrobe-sliding",
+          "nameKo": "슬라이딩 대형 붙박이장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern matte-cream and warm-oak 3-panel sliding wardrobe closet with clean 5px top and vertical recessed pulls"
+        },
+        {
+          "id": "mo2k-c03-wardrobe-open",
+          "nameKo": "오픈형 드레스룸 행거장",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walk-in closet system rack hung with neatly color-sorted shirts, coats, folded sweaters, and lower shoe shelves"
+        },
+        {
+          "id": "mo2k-c03-wardrobe-glass",
+          "nameKo": "유리문 부티크 옷장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Luxury dark-walnut glass-door wardrobe with warm interior LED highlighting tailored jackets and handbags"
+        },
+        {
+          "id": "mo2k-c03-dresser-tall-5d",
+          "nameKo": "원목 5단 높은 서랍장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall Scandinavian oak 5-drawer chest with brass knobs, top tray holding perfume bottle and watch"
+        },
+        {
+          "id": "mo2k-c03-dresser-wide-6d",
+          "nameKo": "화이트 6칸 와이드 서랍장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean matte-white 6-drawer wide bedroom dresser topped with framed photo, jewelry box, and small potted succulent"
+        },
+        {
+          "id": "mo2k-c03-garment-rack-blk",
+          "nameKo": "스틸 이동식 행거(의류)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Minimalist matte-black steel rolling clothes rack hung with denim jacket, white tee, hoodie, and sneakers below"
+        },
+        {
+          "id": "mo2k-c03-garment-rack-wood",
+          "nameKo": "원목 A형 접이식 행거",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Warm birch A-frame wooden clothing stand draped with linen dresses, tote bag, and woven bottom basket"
+        },
+        {
+          "id": "mo2k-c03-nightstand-oak",
+          "nameKo": "원목 침대 협탁(스탠드)",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact warm-oak 2-drawer bedside nightstand topped with a warm glowing ceramic lamp and alarm clock"
+        },
+        {
+          "id": "mo2k-c03-nightstand-float",
+          "nameKo": "화이트 미니 협탁(충전기)",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist white cube bedside table holding smartphone on stand, eyeglasses, and water glass"
+        },
+        {
+          "id": "mo2k-c03-blanket-ladder",
+          "nameKo": "원목 사다리 담요 걸이",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Leaning bamboo blanket ladder draped with chunky mustard, cream, and sage knit throws"
+        }
+      ]
+    },
+    "c03_b03": {
+      "title": "화장대·전신거울·액세서리 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-vanity-hollywood",
+          "nameKo": "LED 전구 화장대 & 스툴",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern white vanity dressing table with deep cosmetics top (brushes, perfumes) and slim bulb-lit mirror above"
+        },
+        {
+          "id": "mo2k-c03-vanity-wood-round",
+          "nameKo": "원목 라운드 거울 화장대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Warm oak minimalist vanity desk with round thin-framed mirror, skincare bottles, and velvet pouf stool"
+        },
+        {
+          "id": "mo2k-c03-vanity-compact",
+          "nameKo": "원룸 접이식 미니 화장대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact walnut flip-top vanity table with open lid revealing interior mirror and neat makeup organizer"
+        },
+        {
+          "id": "mo2k-c03-mirror-full-arch",
+          "nameKo": "아치형 원목 전신거울",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall slim arched-oak floor standing full-length mirror with crisp diagonal glass reflection"
+        },
+        {
+          "id": "mo2k-c03-mirror-full-wave",
+          "nameKo": "물결 프레임 전신거울",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Trendy pastel-butter curvy wavy-frame full-length floor mirror leaning with clean sheen"
+        },
+        {
+          "id": "mo2k-c03-jewelry-cabinet",
+          "nameKo": "보석·시계 수납 유리장",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact walnut tabletop/stand jewelry display chest with velvet-lined watch and necklace compartments"
+        },
+        {
+          "id": "mo2k-c03-perfume-tray",
+          "nameKo": "향수·화장품 정리함",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Acrylic 2-tier skincare and perfume carousel organizer with amber dropper bottles and lipsticks"
+        },
+        {
+          "id": "mo2k-c03-hairdryer-stand",
+          "nameKo": "헤어드라이어 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sleek modern metallic-pink supersonic hairdryer resting on a slim chrome floor/table stand"
+        },
+        {
+          "id": "mo2k-c03-valet-stand",
+          "nameKo": "정장 발렛 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic mahogany gentleman's suit valet stand holding a navy blazer, crisp shirt, and leather oxfords below"
+        },
+        {
+          "id": "mo2k-c03-vanity-stool-velv",
+          "nameKo": "벨벳 골드 화장대 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Round dusty-rose pleated velvet vanity stool with brushed brass base ring"
+        }
+      ]
+    },
+    "c03_b04": {
+      "title": "컴퓨터 책상·게이밍 데스크·의자 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-desk-gaming-rgb",
+          "nameKo": "RGB 게이밍 듀얼모니터 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Matte-black carbon gaming desk (deep 6px top with RGB keyboard, mouse, headset) + 2 slim thin-bezel monitors"
+        },
+        {
+          "id": "mo2k-c03-desk-mac-minimal",
+          "nameKo": "미니멀 우드 데스크셋업",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm oak standing desk with wide slim silver 32-inch studio monitor, desk mat, mechanical keyboard, warm monitor lightbar"
+        },
+        {
+          "id": "mo2k-c03-desk-lshape-pc",
+          "nameKo": "L자형 코너 컴퓨터 책상",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Spacious L-shaped charcoal-and-oak corner PC workstation with thin monitor, glowing glass PC tower, and side drawer"
+        },
+        {
+          "id": "mo2k-c03-desk-laptop-study",
+          "nameKo": "원룸 1인 노트북 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact birch study desk with open silver laptop, notebook, pen cup, iced americano, and slim desk lamp"
+        },
+        {
+          "id": "mo2k-c03-desk-drafting",
+          "nameKo": "건축·일러스트 제도 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tilted wooden architect/artist drafting table with pinned blueprint sheet, ruler, and rolling supply caddy"
+        },
+        {
+          "id": "mo2k-c03-chair-gaming-blk",
+          "nameKo": "블랙·레드 게이밍 체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "High-back racing-style black gaming chair with crimson bolstering, lumbar pillow, armrests, and 5-star casters"
+        },
+        {
+          "id": "mo2k-c03-chair-ergo-mesh",
+          "nameKo": "인체공학 메쉬 사무 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern grey breathable-mesh ergonomic task chair with headrest, curved lumbar frame, and silver wheel base"
+        },
+        {
+          "id": "mo2k-c03-chair-study-wood",
+          "nameKo": "원목 쿠션 스터디 체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Warm curved-plywood study desk chair with oatmeal seat pad and slim swivel base"
+        },
+        {
+          "id": "mo2k-c03-pc-tower-glass",
+          "nameKo": "강화유리 RGB 게이밍 PC",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mid-tower matte-black PC case with glass front/side showing glowing cyan-and-magenta cooling fans"
+        },
+        {
+          "id": "mo2k-c03-desk-pedestal-3d",
+          "nameKo": "이동식 3단 책상 서랍통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact matte-white under-desk rolling 3-drawer file pedestal with lock and top tray"
+        }
+      ]
+    },
+    "c03_b05": {
+      "title": "서재 책장·도서·학업·취미 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-bookcase-wall-lg",
+          "nameKo": "대형 서재 벽면 책장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand floor-to-ceiling dark-walnut library bookcase packed with color-sorted hardcovers, encyclopedia sets, and rolling rail"
+        },
+        {
+          "id": "mo2k-c03-bookcase-low-oak",
+          "nameKo": "낮은 3단 원목 책장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Horizontal 3-tier oak bookcase with deep 6px top displaying potted plant, vinyl record, and alarm clock"
+        },
+        {
+          "id": "mo2k-c03-bookcase-rotating",
+          "nameKo": "360도 회전 원목 책장",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact square vertical rotating tower bookshelf packed on all tiers with paperback novels and manga"
+        },
+        {
+          "id": "mo2k-c03-book-cart-rolling",
+          "nameKo": "2단 이동식 북 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pastel-sage rolling metal book cart loaded with tilted textbooks, binders, and notebooks"
+        },
+        {
+          "id": "mo2k-c03-pegboard-desk-wall",
+          "nameKo": "벽걸이 타공판 데스크 정리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Matte-white IKEA-style wall pegboard organized with headphones, scissors, sticky notes, mini pot, and controller"
+        },
+        {
+          "id": "mo2k-c03-corkboard-pins",
+          "nameKo": "코르크 메모 보드(사진)",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Warm oak-framed cork pinboard covered with polaroid snapshots, pastel sticky notes, and calendar card"
+        },
+        {
+          "id": "mo2k-c03-whiteboard-study",
+          "nameKo": "미니 자석 화이트보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slim aluminum-framed study wall whiteboard with colorful mind-map diagrams and marker tray"
+        },
+        {
+          "id": "mo2k-c03-books-stack-floor",
+          "nameKo": "바닥에 쌓인 책 더미",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cozy untidy stack of hardcover art books and novels topped with a pair of reading glasses"
+        },
+        {
+          "id": "mo2k-c03-printer-desk-stand",
+          "nameKo": "가정용 잉크젯 프린터장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact oak printer stand holding a sleek white wireless inkjet printer with printed paper emerging"
+        },
+        {
+          "id": "mo2k-c03-shredder-home",
+          "nameKo": "가정용 미니 문서세단기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sleek matte-slate compact home paper shredder with white sheet feeding into top slot"
+        }
+      ]
+    },
+    "c03_b06": {
+      "title": "원룸 수납·리빙박스·행거·파티션 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-storage-trolley-3t",
+          "nameKo": "3단 철제 이동식 트롤리",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling butter-yellow 3-tier metal utility trolley filled with skincare, snacks, and notebooks"
+        },
+        {
+          "id": "mo2k-c03-storage-ottoman-bx",
+          "nameKo": "접이식 패브릭 수납 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Square quilted warm-grey linen storage cube ottoman with cushioned hinged lid"
+        },
+        {
+          "id": "mo2k-c03-storage-bins-wood",
+          "nameKo": "원목 장난감·잡화 수납장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Angled birch organizer rack holding 6 colorful cream, sage, and terracotta tilted storage bins"
+        },
+        {
+          "id": "mo2k-c03-closet-drawer-pl",
+          "nameKo": "5단 서랍형 리빙 수납장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean matte-white 5-tier plastic/wood-top bedroom clothing drawer tower with recessed pulls"
+        },
+        {
+          "id": "mo2k-c03-suitcase-set",
+          "nameKo": "하드캐리어 여행가방 2종",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ribbed champagne-silver large hard-shell rolling suitcase beside a navy carry-on covered in travel stickers"
+        },
+        {
+          "id": "mo2k-c03-backpack-chair",
+          "nameKo": "백팩 & 모자 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Structured olive-green canvas laptop backpack resting beside a small rack holding baseball caps"
+        },
+        {
+          "id": "mo2k-c03-shoe-rack-4tier",
+          "nameKo": "4단 오픈 신발 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim black-metal and bamboo 4-tier shoe rack neatly displaying colorful sneakers, loafers, and boots"
+        },
+        {
+          "id": "mo2k-c03-door-hanger-rack",
+          "nameKo": "문걸이 옷걸이 & 가방",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim white over-door hook organizer holding a hoodie, canvas eco-bag, and knitted beanie"
+        },
+        {
+          "id": "mo2k-c03-room-divider-shelf",
+          "nameKo": "원룸 공간분리 오픈 책장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open-back asymmetrical oak room-divider bookshelf displaying books, plants, and woven boxes"
+        },
+        {
+          "id": "mo2k-c03-safe-box-home",
+          "nameKo": "가정용 디지털 금고",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Heavy matte-charcoal home digital keypad safe box with glowing green lock LED and steel handle"
+        }
+      ]
+    },
+    "c03_b07": {
+      "title": "침실 조명·시계·무드등·가전 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-lamp-desk-arm",
+          "nameKo": "관절형 스윙암 책상 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic matte-black articulated architect desk lamp with warm glowing conical shade"
+        },
+        {
+          "id": "mo2k-c03-lamp-sunset-proj",
+          "nameKo": "선셋 무드 프로젝터 램프",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trendy slim sunset-glow floor/table projector lamp with warm golden-orange glowing glass lens"
+        },
+        {
+          "id": "mo2k-c03-lamp-bedside-pleat",
+          "nameKo": "플리츠 침실 단스탠드",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Cozy ceramic base table lamp with warm cream pleated fabric shade casting soft amber glow"
+        },
+        {
+          "id": "mo2k-c03-lamp-neon-sign",
+          "nameKo": "벽걸이 네온 무드 사인",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim clear acrylic wall neon sign glowing with a warm pink-and-cyan crescent moon and star"
+        },
+        {
+          "id": "mo2k-c03-clock-digital-led",
+          "nameKo": "LED 우드 디지털 탁상시계",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist walnut-block digital alarm clock glowing crisp warm white digits on front"
+        },
+        {
+          "id": "mo2k-c03-clock-flip-retro",
+          "nameKo": "레트로 플립 탁상시계",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Mid-century black-and-white mechanical flip-card desk clock with crisp bold numerals"
+        },
+        {
+          "id": "mo2k-c03-fan-desk-mini",
+          "nameKo": "탁상용 미니 서큘레이터",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact sage-green desktop air circulator fan with circular grille and tilt stand"
+        },
+        {
+          "id": "mo2k-c03-speaker-bluetooth",
+          "nameKo": "레트로 블루투스 스피커",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Marshall-style cream-and-brass vintage Bluetooth bedroom speaker with woven grille and gold knobs"
+        },
+        {
+          "id": "mo2k-c03-projector-ceiling",
+          "nameKo": "침실 미니 스마트 빔",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Sleek cylindrical white portable smart projector tilted upward on a mini gimbal stand"
+        },
+        {
+          "id": "mo2k-c03-charging-station",
+          "nameKo": "멀티 무선충전 도크",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Walnut bedside 3-in-1 charging stand holding smartphone, smartwatch, and wireless earbuds"
+        }
+      ]
+    },
+    "c03_b08": {
+      "title": "취미·음악·미술·크리에이터 침실 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-synth-keyboard-std",
+          "nameKo": "88건반 디지털 피아노",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim black 88-key digital stage piano on sturdy X-frame stand with sustain pedal and glowing display"
+        },
+        {
+          "id": "mo2k-c03-electric-guitar-r",
+          "nameKo": "일렉기타 & 이펙터 보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glossy sunburst electric guitar on floor stand beside a compact pedalboard and practice amp"
+        },
+        {
+          "id": "mo2k-c03-easel-painting",
+          "nameKo": "원목 미술 이젤 & 캔버스",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall A-frame wooden artist easel displaying a half-finished coastal landscape painting with palette"
+        },
+        {
+          "id": "mo2k-c03-sewing-desk",
+          "nameKo": "미싱 재봉틀 작업 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact oak craft table holding a classic white sewing machine, colorful thread spools, and folded fabric"
+        },
+        {
+          "id": "mo2k-c03-model-kit-desk",
+          "nameKo": "프라모델·디오라마 작업대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hobbyist workbench with green cutting mat, miniature painted mecha figure, paint jars, and magnifying lamp"
+        },
+        {
+          "id": "mo2k-c03-camera-dry-cab",
+          "nameKo": "카메라 제습 보관함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black glass-door electronic camera dry cabinet showing DSLR bodies and lenses with blue hygrometer LED"
+        },
+        {
+          "id": "mo2k-c03-vinyl-crate-floor",
+          "nameKo": "LP 레코드 나무 크레이트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Slatted pine crate overflowing with colorful illustrated vinyl record sleeves"
+        },
+        {
+          "id": "mo2k-c03-telescope-tripod",
+          "nameKo": "천체 망원경 & 삼각대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek white refractor astronomical telescope angled upward on a sturdy aluminum tripod"
+        },
+        {
+          "id": "mo2k-c03-yoga-mat-corner",
+          "nameKo": "요가매트·폼롤러 홈트 코너",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Woven basket holding rolled sage yoga mat, blue foam roller, and two pastel hand dumbbells"
+        },
+        {
+          "id": "mo2k-c03-display-shelf-fig",
+          "nameKo": "아크릴 계단식 피규어 선반",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Stepped clear acrylic desktop display riser showcasing cute miniature collectible figurines"
+        }
+      ]
+    },
+    "c03_b09": {
+      "title": "원룸 콤팩트 생활·간이식탁·소파베드 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-sofabed-compact",
+          "nameKo": "원룸 접이식 소파베드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact oatmeal-grey armless tufted folding studio sofa-bed with wooden legs and mustard cushion"
+        },
+        {
+          "id": "mo2k-c03-folding-table-low",
+          "nameKo": "원룸 접이식 좌식 테이블",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Low white folding floor table holding a cup ramen bowl, chopsticks, and smartphone"
+        },
+        {
+          "id": "mo2k-c03-bed-tray-laptop",
+          "nameKo": "침대용 베드 트레이",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact bamboo folding bed-tray with laptop, warm mug, and croissant"
+        },
+        {
+          "id": "mo2k-c03-mini-fridge-desk",
+          "nameKo": "화장품·음료 미니 냉장고",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Pastel-cream rounded personal skincare/beverage mini fridge with chrome handle"
+        },
+        {
+          "id": "mo2k-c03-clothes-chair-pile",
+          "nameKo": "옷 쌓인 의자(현실 고증)",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wooden bedroom chair realistically draped with a piled hoodie, jeans, and tote bag"
+        },
+        {
+          "id": "mo2k-c03-laundry-bag-studio",
+          "nameKo": "원룸 패브릭 빨래 주머니",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall cylindrical canvas drawstring laundry hamper bag with striped cuffs and handles"
+        },
+        {
+          "id": "mo2k-c03-curtain-blackout",
+          "nameKo": "암막 커튼(네이비·그레이)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy pleated deep-navy blackout bedroom drapes hanging cleanly from a matte-black rod"
+        },
+        {
+          "id": "mo2k-c03-rug-bedside-fluff",
+          "nameKo": "침대 옆 극세사 셔그 러그",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer fluffy cream sheepskin-style soft bedside rug with organic curved edge"
+        },
+        {
+          "id": "mo2k-c03-wall-poster-set",
+          "nameKo": "영화·밴드 벽면 포스터 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three casually taped indie movie and retro concert posters arranged on a bedroom wall"
+        },
+        {
+          "id": "mo2k-c03-plant-window-sill",
+          "nameKo": "창가 미니 다육이 화분 3종",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Three tiny terracotta and pastel ceramic pots holding plump succulents and cactus on a tray"
+        }
+      ]
+    },
+    "c03_b10": {
+      "title": "침실·서재 소품 & 생활 디테일 10종",
+      "items": [
+        {
+          "id": "mo2k-c03-bed-pillow-basket",
+          "nameKo": "쿠션·베개 라탄 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Wide woven rattan basket neatly holding two rolled pastel decorative cushions"
+        },
+        {
+          "id": "mo2k-c03-headphone-stand",
+          "nameKo": "원목 헤드폰 스탠드",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Curved walnut desktop stand holding sleek silver over-ear studio headphones"
+        },
+        {
+          "id": "mo2k-c03-desk-organizer-set",
+          "nameKo": "데스크 문구 정리함 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Warm birch desktop organizer caddy packed with colorful pens, sticky notes, scissors, and tape"
+        },
+        {
+          "id": "mo2k-c03-calendar-desk",
+          "nameKo": "탁상 캘린더 & 다이어리",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Spiral desk calendar next to an open fountain-pen journal and leather bookmark"
+        },
+        {
+          "id": "mo2k-c03-tissue-box-wood",
+          "nameKo": "원목 뚜껑 티슈 케이스",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist matte-white tissue box with warm oak lid and crisp white tissue peeking up"
+        },
+        {
+          "id": "mo2k-c03-humidifier-mini",
+          "nameKo": "무드등 미니 탁상 가습기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cute rounded cream bedside mini mist humidifier with soft amber nightlight ring"
+        },
+        {
+          "id": "mo2k-c03-slippers-pair",
+          "nameKo": "침실 거실화 슬리퍼 1켤레",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer pair of plush oatmeal-beige waffle-knit indoor house slippers"
+        },
+        {
+          "id": "mo2k-c03-power-strip-box",
+          "nameKo": "멀티탭 케이블 정리함",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Clean matte-white and oak cable management box with tidy braided charging cords emerging"
+        },
+        {
+          "id": "mo2k-c03-diary-lamp-vign",
+          "nameKo": "스탠드·책·찻잔 침실 소품",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Tiny bedside vignette of open novel, glowing mini candle, and ceramic mug on coaster"
+        },
+        {
+          "id": "mo2k-c03-plush-toy-pile",
+          "nameKo": "대형 인형 & 쿠션 코너",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Adorable plump brown teddy bear plush sitting beside a round pastel star cushion"
+        }
+      ]
+    }
+  }
+}

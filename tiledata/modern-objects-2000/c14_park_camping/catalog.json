@@ -1,0 +1,857 @@
+{
+  "category": "c14_park_camping",
+  "nameKo": "공원·놀이터·캠핑·해변",
+  "total": 100,
+  "batches": {
+    "c14_b01": {
+      "title": "도시 공원 벤치·파고라·분수·정자 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-park-bench-wood",
+          "nameKo": "공원 클래식 원목·주철 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic slatted warm-oak and black scrolled cast-iron park bench with a forgotten newspaper and coffee cup"
+        },
+        {
+          "id": "mo2k-c14-park-pergola-vine",
+          "nameKo": "공원 등나무 덩굴 파고라 쉼터",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sun-dappled cedar garden pergola arbor draped with lush green vines and purple wisteria blossoms shading a bench"
+        },
+        {
+          "id": "mo2k-c14-park-fountain-tier",
+          "nameKo": "공원 광장 2단 석재 분수대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved limestone two-tier circular park plaza fountain sparkling with arcing blue water jets and white foam ripples"
+        },
+        {
+          "id": "mo2k-c14-park-gazebo-hex",
+          "nameKo": "호수공원 팔각 목재 정자 쉼터",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Inviting park wooden pavilion shelter with tiled shingled roof, carved corner posts, and shaded seating railing"
+        },
+        {
+          "id": "mo2k-c14-park-picnic-tbl",
+          "nameKo": "공원 피크닉 테이블 & 도시락 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy pine park picnic table with red-checkered cloth runner, woven picnic basket, fruit, and drinks"
+        },
+        {
+          "id": "mo2k-c14-park-lamp-classic",
+          "nameKo": "산책로 클래식 2구 글로브 공원등",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Dark-green cast-iron Victorian park promenade lamp post topped with twin warm-glowing milk-glass globes"
+        },
+        {
+          "id": "mo2k-c14-park-map-board",
+          "nameKo": "공원 산책로 종합안내 지도판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Timber-roofed wooden park trailhead directory board showing green park paths, lake, restrooms, and red marker"
+        },
+        {
+          "id": "mo2k-c14-park-water-fnt",
+          "nameKo": "공원 석재 음수대 & 반려견 급수볼",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Natural stone-column park drinking fountain with gleaming chrome spout and low ground-level dog water dish"
+        },
+        {
+          "id": "mo2k-c14-park-trash-wood",
+          "nameKo": "공원 목재 슬랫 분리수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean cedar-slatted steel municipal park dual recycling & general waste bin blending with nature"
+        },
+        {
+          "id": "mo2k-c14-park-birdhouse-p",
+          "nameKo": "공원 나무 새집 기둥 & 모이통",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Charming painted pastel-green wooden park birdhouse & seed feeder mounted atop a rustic timber post"
+        }
+      ]
+    },
+    "c14_b02": {
+      "title": "어린이 놀이터 그네·미끄럼틀·시소·모래장 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-play-swing-2seat",
+          "nameKo": "놀이터 2인용 A프레임 그네",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Playful sky-blue and yellow tubular steel playground A-frame swing set with twin hanging chains and rubber seats"
+        },
+        {
+          "id": "mo2k-c14-play-slide-tower",
+          "nameKo": "놀이터 조합놀이대 미끄럼틀 타워",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Colorful red, yellow, and blue playground slide tower with ladder steps, lookout platform, and curved yellow chute"
+        },
+        {
+          "id": "mo2k-c14-play-seesaw-2p",
+          "nameKo": "놀이터 2인용 원색 시소",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic tilted crimson-and-yellow playground seesaw teeter-totter beam with steel handgrips and tire bumpers"
+        },
+        {
+          "id": "mo2k-c14-play-spring-ridr",
+          "nameKo": "놀이터 오리·말 스프링 흔들놀이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of adorable bright yellow duck and red pony coil-spring playground toddler rocker rides"
+        },
+        {
+          "id": "mo2k-c14-play-sandbox-toy",
+          "nameKo": "놀이터 모래놀이터 & 모래성·버킷",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber-framed playground square sandpit featuring a tiny sculpted sandcastle, red plastic bucket, and yellow shovel"
+        },
+        {
+          "id": "mo2k-c14-play-jungle-gym",
+          "nameKo": "놀이터 무지개 돔 정글짐 클라이머",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Geodesic playground climbing dome frame painted in cheerful primary red, yellow, and teal steel struts"
+        },
+        {
+          "id": "mo2k-c14-play-merry-go-r",
+          "nameKo": "놀이터 회전무대 뺑뺑이(메리고라운드)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic colorful segmented steel playground merry-go-round spinner platform with curved safety grab rails"
+        },
+        {
+          "id": "mo2k-c14-play-monkey-bars",
+          "nameKo": "놀이터 구름사다리(몽키바)",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Arched green-and-yellow tubular steel playground overhead monkey-bar ladder with side climbing rungs"
+        },
+        {
+          "id": "mo2k-c14-play-zipline-st",
+          "nameKo": "놀이터 짚라인 출발대 & 밧줄그네",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Timber-and-steel adventure playground mini-zipline launch post with hanging red disc seat and safety rail"
+        },
+        {
+          "id": "mo2k-c14-play-rules-sign",
+          "nameKo": "어린이놀이터 안전수칙 안내판 & 벤치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright colorful playground entrance safety-rules notice post beside a cheerful pastel parent bench"
+        }
+      ]
+    },
+    "c14_b03": {
+      "title": "공원 야외 운동기구·산책로·반려견 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-outdoor-airwalk",
+          "nameKo": "공원 야외운동기구 하늘걷기(워킹)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic Korean neighborhood park bright-blue and yellow outdoor steel air-walker elliptical fitness station"
+        },
+        {
+          "id": "mo2k-c14-outdoor-twister",
+          "nameKo": "공원 야외 허리돌리기 & 역기 기구",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic Korean park triple-disc waist-twister rotary outdoor exercise stand in cheerful yellow and forest green"
+        },
+        {
+          "id": "mo2k-c14-outdoor-situp",
+          "nameKo": "공원 야외 윗몸일으키기 & 평행봉",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sloped outdoor park steel sit-up bench paired with green-and-yellow chest-press dip bars"
+        },
+        {
+          "id": "mo2k-c14-outdoor-pullup",
+          "nameKo": "공원 철봉·등지압기 세트",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Outdoor fitness-park steel pull-up frame paired with a wooden-roller back-massage acupressure station"
+        },
+        {
+          "id": "mo2k-c14-foot-acupressure",
+          "nameKo": "공원 지압 보행로 발마사지 돌길",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Textured pebble-inlaid park barefoot foot-acupressure reflexology walkway bordered by wood handrail"
+        },
+        {
+          "id": "mo2k-c14-dogpark-agility",
+          "nameKo": "반려견 놀이터 어질리티 A프레임·허들",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Playful dog-park agility obstacle course featuring a blue-and-yellow A-frame ramp and striped jump hoop"
+        },
+        {
+          "id": "mo2k-c14-dogpark-waste-st",
+          "nameKo": "공원 반려견 배변봉투함 & 목줄걸이",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Green municipal dog-park waste bag dispenser & disposal post stamped with white paw icon and leash hook"
+        },
+        {
+          "id": "mo2k-c14-park-chess-table",
+          "nameKo": "공원 석재 장기·체스 테이블 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Outdoor granite park game table inlaid with a crisp checkered board, tiny pieces, and twin stone stools"
+        },
+        {
+          "id": "mo2k-c14-air-duster-trail",
+          "nameKo": "등산로 입구 흙먼지털이기 에어건",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Iconic Korean hiking-trail entrance green compressed-air shoe-dust blower station with twin coiled hoses"
+        },
+        {
+          "id": "mo2k-c14-trail-signpost",
+          "nameKo": "등산로 정상·약수터 목재 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Rustic carved timber mountain-trail mileage signpost pointing toward Summit, Spring Water, and Restroom"
+        }
+      ]
+    },
+    "c14_b04": {
+      "title": "캠핑 텐트·타프·글램핑·해먹 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-camp-dome-tent",
+          "nameKo": "캠핑 4인용 돔 텐트(올리브·탄)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy olive-green and warm-tan modern 4-person camping dome tent with zipped mesh doorway and glowing interior lantern"
+        },
+        {
+          "id": "mo2k-c14-camp-bell-glamp",
+          "nameKo": "감성 글램핑 화이트 면 벨텐트",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Instagrammable cream-canvas conical glamping bell tent strung with warm fairy lights, entrance rug, and wooden crate"
+        },
+        {
+          "id": "mo2k-c14-camp-aframe-tent",
+          "nameKo": "미니멀 오렌지 백패킹 삼각 텐트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisp burnt-orange and navy compact A-frame backpacking tent staked neatly with guy lines and sleeping pad"
+        },
+        {
+          "id": "mo2k-c14-camp-tarp-canopy",
+          "nameKo": "캠핑 대형 렉타 타프 그늘막",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Elevated tan waterproof camping sun tarp canopy pitched on tall steel poles shading a cozy outdoor basecamp"
+        },
+        {
+          "id": "mo2k-c14-camp-hammock-std",
+          "nameKo": "감성 캠핑 스탠드 스트라이프 해먹",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Freestanding wooden/steel hammock frame suspending a colorful woven terracotta-and-teal striped cotton hammock"
+        },
+        {
+          "id": "mo2k-c14-camp-folding-set",
+          "nameKo": "캠핑 롤테이블 & 릴렉스체어 2개",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slatted wooden roll-top camping table flanked by two khaki canvas folding camp chairs, enamel mugs, and lantern"
+        },
+        {
+          "id": "mo2k-c14-camp-cot-sleeping",
+          "nameKo": "캠핑 야전침대 & 침낭·랜턴",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated khaki folding camp cot topped with a puffy mustard-and-navy down sleeping bag and travel pillow"
+        },
+        {
+          "id": "mo2k-c14-camp-car-awning",
+          "nameKo": "차박용 감성 루프 어닝 & 폴딩박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Organized car-camping gear stack of olive-green folding cargo boxes with wood tabletop, coffee dripper, and mat"
+        },
+        {
+          "id": "mo2k-c14-camp-garland-pl",
+          "nameKo": "캠핑장 감성 알전구·삼각가랜드 폴",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pair of slim black camp lantern poles stringing warm glowing Edison string bulbs and colorful cloth pennants"
+        },
+        {
+          "id": "mo2k-c14-camp-shower-tent",
+          "nameKo": "캠핑장 팝업 간이 샤워·탈의 텐트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall slender teal-and-grey vertical pop-up outdoor camping privacy changing/shower tent with rolled door flap"
+        }
+      ]
+    },
+    "c14_b05": {
+      "title": "캠핑 불멍 화로대·바비큐·장작·장비 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-camp-firepit-log",
+          "nameKo": "불멍 스틸 화로대 & 활활 타는 장작",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Black cast-iron tripod camping firepit blazing with bright orange-gold flames, glowing embers, and stacked firewood"
+        },
+        {
+          "id": "mo2k-c14-camp-bbq-weber",
+          "nameKo": "원형 숯불 바비큐 그릴(고기·소시지)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic glossy-black kettle charcoal BBQ grill with open lid revealing sizzling steaks, sausages, corn, and smoke"
+        },
+        {
+          "id": "mo2k-c14-camp-kitchen-tbl",
+          "nameKo": "캠핑 투버너 키친테이블 & 조리도구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folding outdoor camping kitchen unit with dual-burner gas stove, cast-iron skillet, hanging ladle rack, and wash basin"
+        },
+        {
+          "id": "mo2k-c14-camp-cooler-ice",
+          "nameKo": "캠핑 대용량 하드 아이스박스 & 워터저그",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged tan heavy-duty rotomolded camp cooler chest paired with a classic stainless-and-teal insulated water jug"
+        },
+        {
+          "id": "mo2k-c14-camp-wood-stack",
+          "nameKo": "캠핑장 장작 보관 랙 & 손도끼",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat steel rack stacked high with split birch & oak firewood logs beside a chopping stump with embedded hatchet"
+        },
+        {
+          "id": "mo2k-c14-camp-wagon-cart",
+          "nameKo": "캠핑 접이식 만능 웨건 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "All-terrain khaki-and-black folding camping utility wagon piled high with rolled sleeping bags, lantern, and cooler"
+        },
+        {
+          "id": "mo2k-c14-camp-lantern-std",
+          "nameKo": "감성 캠핑 랜턴 스탠드 & 가스랜턴",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Slender tripod camp lantern hanger suspending a warm glowing brass-and-glass vintage camping lantern"
+        },
+        {
+          "id": "mo2k-c14-camp-dutch-oven",
+          "nameKo": "삼각대 모닥불 더치오븐 솥 요리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Black iron camping tripod suspending a steaming cast-iron Dutch oven pot over glowing wood coals"
+        },
+        {
+          "id": "mo2k-c14-camp-gear-shelf",
+          "nameKo": "캠핑 우드 3단 선반(코펠·버너·머그)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Folding wooden X-frame camp rack neatly displaying stacked titanium mugs, kettle, spice jars, and camp speaker"
+        },
+        {
+          "id": "mo2k-c14-camp-site-sign",
+          "nameKo": "캠핑장 사이트 번호판 & 배전함",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rustic wooden campsite pitch marker 'SITE A-04' paired with a weatherproof green campground electrical outlet post"
+        }
+      ]
+    },
+    "c14_b06": {
+      "title": "해변·해수욕장 파라솔·선베드·서핑·구조대 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-beach-parasol-st",
+          "nameKo": "해변 스트라이프 파라솔 & 비치타월",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Cheerful cobalt-blue and white striped beach umbrella shading a bright striped towel, sunglasses, and cooler bag"
+        },
+        {
+          "id": "mo2k-c14-beach-lounger-2",
+          "nameKo": "리조트 해변 선베드 2인 & 사이드테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of crisp white-and-turquoise resort beach sun loungers with rolled towels and tropical cocktail side table"
+        },
+        {
+          "id": "mo2k-c14-beach-lifeguard",
+          "nameKo": "해수욕장 인명구조대 망루 의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic elevated white wooden beach lifeguard tower chair draped with a bright red rescue buoy and megaphone"
+        },
+        {
+          "id": "mo2k-c14-beach-surf-rack",
+          "nameKo": "서핑숍 해변 서핑보드 4개 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sun-bleached driftwood beach surf rack holding 4 vibrant retro-striped longboards and shortboards in teal/coral/yellow"
+        },
+        {
+          "id": "mo2k-c14-beach-cabana-bed",
+          "nameKo": "비치 클럽 화이트 커튼 카바나 베드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Breezy resort beach timber daybed cabana draped in airy white linen curtains with turquoise throw pillows"
+        },
+        {
+          "id": "mo2k-c14-beach-shower-out",
+          "nameKo": "해변 야외 모래털이 발세척 샤워기",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Slatted timber-and-chrome outdoor beach rinse shower pole spraying cool blue water over a duckboard deck"
+        },
+        {
+          "id": "mo2k-c14-beach-tube-float",
+          "nameKo": "해변 튜브·비치볼·스노클 물놀이 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sunny beach-day cluster: pink flamingo/striped swim ring tube, primary-color beach ball, flip-flops, and snorkel fins"
+        },
+        {
+          "id": "mo2k-c14-beach-volleyball",
+          "nameKo": "해변 비치발리볼 네트 & 공",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Taut white-tape beach volleyball court net stretched between yellow timber posts with a colorful volleyball below"
+        },
+        {
+          "id": "mo2k-c14-beach-sandcastle",
+          "nameKo": "해변 대형 모래성 & 소라껍데기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Elaborate golden-sand beach castle crowned with a tiny red pennant flag beside starfish and plastic shovel"
+        },
+        {
+          "id": "mo2k-c14-beach-tiki-bar",
+          "nameKo": "해변 야자수 지붕 비치 칵테일 바",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive thatched-roof bamboo beach tiki drink bar counter lined with pineapples, colorful cocktails, and barstools"
+        }
+      ]
+    },
+    "c14_b07": {
+      "title": "호수·강변·낚시·보트·한강 피크닉 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-hangang-mat-set",
+          "nameKo": "한강공원 피크닉 돗자리·치킨·텐트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Iconic Seoul Han-River park picnic blanket laid with fried chicken box, cups, guitar, and a mini pastel shade tent"
+        },
+        {
+          "id": "mo2k-c14-duck-boat-pedal",
+          "nameKo": "호수공원 귀여운 흰 오리 페달보트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Nostalgic white-and-orange sculpted swan/duck park lake pedal boat with twin canopy seats"
+        },
+        {
+          "id": "mo2k-c14-kayak-rack-lake",
+          "nameKo": "강변 카약·패들보드 2대 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Timber lakeside boathouse rack holding bright yellow & turquoise recreational kayaks and crossed double-blade paddles"
+        },
+        {
+          "id": "mo2k-c14-fishing-spot-kit",
+          "nameKo": "강변 낚시 좌대·낚시대·태클박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Peaceful angler setup: folding fishing chair, propped carbon rod, open tackle box, landing net, and white fish bucket"
+        },
+        {
+          "id": "mo2k-c14-wood-pier-post",
+          "nameKo": "호수 목재 데크 난간 & 밧줄 기둥",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered timber lakeside boardwalk railing posts connected by heavy draped marine hemp rope and lantern"
+        },
+        {
+          "id": "mo2k-c14-observatory-deck",
+          "nameKo": "강변·산 정상 전망대 망원경 & 표지판",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Scenic overlook brass panoramic mountain-range plaque beside a gleaming twin-barrel observation telescope"
+        },
+        {
+          "id": "mo2k-c14-park-stage-busk",
+          "nameKo": "한강·공원 버스킹 앰프·마이크·기타",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Lively outdoor park busking corner: portable PA speaker amp, mic stand, acoustic guitar, and open tip-filled guitar case"
+        },
+        {
+          "id": "mo2k-c14-bike-rental-booth",
+          "nameKo": "한강공원 자전거 대여소 안내부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful mint-and-wood riverside bicycle rental hut with bike icon awning, helmets, and tandem price sign"
+        },
+        {
+          "id": "mo2k-c14-stone-bridge-mini",
+          "nameKo": "공원 연못 아치형 목재 소교량",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming gently arched garden timber footbridge with slatted handrails spanning a small park stream"
+        },
+        {
+          "id": "mo2k-c14-koi-pond-rock",
+          "nameKo": "공원 연못 바위·수련·비단잉어",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tranquil rock-rimmed park garden pond sparkling with emerald lily pads, pink lotus blooms, and bright orange koi fish"
+        }
+      ]
+    },
+    "c14_b08": {
+      "title": "식물원·온실·정원·농장·양봉 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-greenhouse-mini",
+          "nameKo": "정원 유리 미니 온실 & 모종선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming Victorian-modern white-framed glass garden greenhouse packed inside with blooming terracotta pots and ferns"
+        },
+        {
+          "id": "mo2k-c14-raised-veggie-bed",
+          "nameKo": "주말농장 목재 텃밭 상자(토마토·상추)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Raised cedar community-garden planter box thriving with staked red cherry tomatoes, leafy lettuce, and marigolds"
+        },
+        {
+          "id": "mo2k-c14-potting-bench-gd",
+          "nameKo": "정원사 분갈이 작업대 & 물뿌리개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic wooden garden potting bench topped with stacked terracotta pots, potting-soil bag, trowel, and green watering can"
+        },
+        {
+          "id": "mo2k-c14-botanical-cactus",
+          "nameKo": "식물원 대형 선인장·다육 암석화단",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sculptural botanical-garden arid rock bed bursting with tall saguaro/columnar cacti, golden barrels, and blue agave"
+        },
+        {
+          "id": "mo2k-c14-rose-arch-trellis",
+          "nameKo": "장미공원 붉은 장미 아치 트렐리스",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Romantic white wrought-iron botanical garden archway heavily garlanded with deep-crimson and pink climbing roses"
+        },
+        {
+          "id": "mo2k-c14-garden-wheelbar",
+          "nameKo": "정원 관리 외발 손수레 & 삽·갈퀴",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic forest-green metal garden wheelbarrow filled with rich soil and fresh saplings beside a rake and spade"
+        },
+        {
+          "id": "mo2k-c14-garden-hose-reel",
+          "nameKo": "정원 벽걸이·스탠드 호스릴 & 수도꼭지",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact garden faucet post paired with a rolling bright-yellow coiled garden hose reel and brass spray nozzle"
+        },
+        {
+          "id": "mo2k-c14-beehive-box-eco",
+          "nameKo": "도시 생태공원 목재 양봉 벌통 2개",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of pastel-cream and mint stacked wooden eco-park Langstroth beehives with pitched tin roofs and tiny wildflowers"
+        },
+        {
+          "id": "mo2k-c14-compost-rainbar",
+          "nameKo": "친환경 빗물저금통 & 퇴비함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Eco-garden rain-harvesting oak/green barrel with brass spigot beside a ventilated slatted wooden compost bin"
+        },
+        {
+          "id": "mo2k-c14-garden-statue-top",
+          "nameKo": "식물원 토피어리 정원수 & 석재화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Manicured sculpted spiral/double-tier evergreen boxwood topiary tree set in an ornate stone garden urn"
+        }
+      ]
+    },
+    "c14_b09": {
+      "title": "테마파크·유원지·동물원·포토존 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-ticket-booth-pk",
+          "nameKo": "놀이공원·동물원 줄무늬 매표소 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive red-and-cream striped theme-park ticket booth crowned with warm marquee bulbs and 'TICKETS' banner"
+        },
+        {
+          "id": "mo2k-c14-balloon-cart-pk",
+          "nameKo": "유원지 헬륨풍선·바람개비 판매카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Cheerful striped amusement-park vendor cart tethered with a buoyant bouquet of colorful star & round helium balloons"
+        },
+        {
+          "id": "mo2k-c14-photo-cutout-pk",
+          "nameKo": "관광지 얼굴넣기 포토존 보드",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Whimsical wooden tourist-spot painted face-in-hole photo standee depicting a cute bear & explorer scene"
+        },
+        {
+          "id": "mo2k-c14-zoo-sign-fence",
+          "nameKo": "동물원 관람 울타리 & 동물 설명판",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Natural timber-and-mesh zoo enclosure viewing rail mounted with an illustrated animal-fact educational plaque"
+        },
+        {
+          "id": "mo2k-c14-souvenir-cart-pk",
+          "nameKo": "테마파크 머리띠·인형 노점 카트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vibrant canopy theme-park merchandise kiosk packed with cute animal-ear headbands, plushies, and bubble wands"
+        },
+        {
+          "id": "mo2k-c14-ringtoss-booth",
+          "nameKo": "유원지 링던지기·풍선다트 게임부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carnival striped-awning midway game booth stocked with colorful bottle targets, hanging plush prizes, and fairy lights"
+        },
+        {
+          "id": "mo2k-c14-stroller-wagon-p",
+          "nameKo": "동물원·놀이공원 유모차 대여소",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Neat row of 2 colorful theme-park rental kids' buggies parked under a cheerful blue 'STROLLERS' sign"
+        },
+        {
+          "id": "mo2k-c14-bench-character",
+          "nameKo": "공원 하트 포토존 벤치 & 꽃아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Romantic park photo-spot white bench framed by a glowing pastel-pink heart-shaped floral arch"
+        },
+        {
+          "id": "mo2k-c14-penny-press-pk",
+          "nameKo": "관광지 기념주화 압인기 & 스탬프대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tourist-landmark wooden stamp-rally desk beside a gleaming brass hand-crank souvenir pressed-penny machine"
+        },
+        {
+          "id": "mo2k-c14-carousel-horse",
+          "nameKo": "유원지 포토존 회전목마 목마 장식",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Ornate white-and-gold painted vintage carousel horse figure mounted on a twisted brass pole and red pedestal"
+        }
+      ]
+    },
+    "c14_b10": {
+      "title": "겨울 스키·눈사람·계절 야외 레저 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c14-ski-rack-lodge",
+          "nameKo": "스키장 목재 스키·스노보드 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Timber alpine ski-lodge outdoor rack lined with colorful racing skis, poles, and graphic snowboards"
+        },
+        {
+          "id": "mo2k-c14-snowman-scarf",
+          "nameKo": "공원 빨간목도리 눈사람 & 썰매",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Jolly plump winter snowman wearing a crimson knit scarf, carrot nose, and bucket hat beside a wooden sled"
+        },
+        {
+          "id": "mo2k-c14-fire-brazier-sk",
+          "nameKo": "겨울 광장 야외 가스 히터 우산난로",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall stainless-steel outdoor winter cafe/plaza mushroom propane patio heater radiating warm amber flame glow"
+        },
+        {
+          "id": "mo2k-c14-kite-frisbee-set",
+          "nameKo": "잔디밭 연·배드민턴·돗자리 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Sunny park lawn leisure grouping: diamond kite with ribbon tail, twin badminton rackets, shuttlecock, and frisbee"
+        },
+        {
+          "id": "mo2k-c14-park-rock-bench",
+          "nameKo": "자연석 화강암 공원 바위 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted mossy natural granite park boulder seating block accented with wildflowers and small fern tuft"
+        },
+        {
+          "id": "mo2k-c14-stepping-stones",
+          "nameKo": "정원 화강암 디딤돌 4종 & 이끼",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Organic sequence of flat pale-stone garden stepping stones nestled with tiny emerald moss tufts"
+        },
+        {
+          "id": "mo2k-c14-outdoor-grill-pk",
+          "nameKo": "공원 공공 벽돌 고정식 바비큐 그릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy red-brick public park permanent charcoal barbecue pit topped with a blackened iron grate and glowing coals"
+        },
+        {
+          "id": "mo2k-c14-camp-telescope",
+          "nameKo": "캠핑 별관측 쌍안경·별자리판·의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stargazing night-camp corner with tripod spotting scope, star-chart board, red-light lantern, and folding stool"
+        },
+        {
+          "id": "mo2k-c14-log-bench-camp",
+          "nameKo": "숲속 캠핑 통나무 벤치 2개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic half-split bark-edged forest log bench sitting naturally beside a small stump side table"
+        },
+        {
+          "id": "mo2k-c14-park-flower-box",
+          "nameKo": "공원 입구 사계절 원목 플라워박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Lush cedar park-entrance planter overflowing with cheerful yellow marigolds, lavender spikes, and cascading ivy"
+        }
+      ]
+    }
+  }
+}

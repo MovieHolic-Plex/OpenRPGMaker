@@ -1,0 +1,1805 @@
+{
+  "note": "object-gate owner-waive manifest for owner-jp-objects-j01-j03-2026-12-08 (300 Carbon Medium 1-pass Japanese rural/shrine sprites).",
+  "items": [
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-scarecrow-classic.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-scarecrow-classic"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-scarecrow-raincoat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-scarecrow-raincoat"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-scarecrow-sailor.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-scarecrow-sailor"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-scarecrow-broken.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-scarecrow-broken"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-scarecrow-pair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-scarecrow-pair"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-bird-cd-line.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-bird-cd-line"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-bird-balloon-eye.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-bird-balloon-eye"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-crow-net-frame.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-crow-net-frame"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-boar-electric-fence.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-boar-electric-fence"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b01/pieces/jp-j01-pinwheel-stakes.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-pinwheel-stakes"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tractor-red-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tractor-red-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tractor-blue-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tractor-blue-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tractor-rusty-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tractor-rusty-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tractor-front-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tractor-front-n"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tiller-walk-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tiller-walk-red"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-tiller-trailer-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tiller-trailer-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-rice-transplanter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rice-transplanter"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-combine-harvester.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-combine-harvester"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-grass-mower-trim.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-grass-mower-trim"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b02/pieces/jp-j01-rice-huller-shed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rice-huller-shed"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-sluice-gate-iron.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-sluice-gate-iron"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-sluice-gate-wood.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-sluice-gate-wood"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-paddy-inlet-pipe.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-paddy-inlet-pipe"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-canal-plank-bridge.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-canal-plank-bridge"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-canal-concrete-slab.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-canal-concrete-slab"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-water-pump-engine.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-water-pump-engine"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-bamboo-flume-kakehi.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-bamboo-flume-kakehi"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-farm-well-handpump.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-well-handpump"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-rainwater-drum-blue.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rainwater-drum-blue"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b03/pieces/jp-j01-irrigation-valve-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-irrigation-valve-box"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-wood.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-wood"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-tin.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-tin"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-empty.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-empty"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-locker.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-locker"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-flowers.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-flowers"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-eggs.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-eggs"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-melon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-melon"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-bamboo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-bamboo"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-mujin-stand-abandoned.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mujin-stand-abandoned"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b04/pieces/jp-j01-farm-nobori-flags.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-nobori-flags"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-hazakake-gold.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-hazakake-gold"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-hazakake-empty.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-hazakake-empty"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-wara-nio-stack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-wara-nio-stack"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-hay-rolls-white.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-hay-rolls-white"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-rice-seedling-trays.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rice-seedling-trays"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-mini-tunnel-hoop.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mini-tunnel-hoop"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-greenhouse-vent-fan.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-greenhouse-vent-fan"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-greenhouse-torn.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-greenhouse-torn"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-rice-sacks-pallet.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rice-sacks-pallet"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b05/pieces/jp-j01-paddy-work-tent.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-paddy-work-tent"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-tomato-bamboo-trellis.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tomato-bamboo-trellis"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-cucumber-net-arch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-cucumber-net-arch"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-daikon-rack-dry.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-daikon-rack-dry"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-persimmon-tree-aut.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-persimmon-tree-aut"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-mikan-tree-citrus.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mikan-tree-citrus"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-grape-arbor-trellis.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-grape-arbor-trellis"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-tea-bush-rows.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-tea-bush-rows"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-watermelon-patch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-watermelon-patch"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-sunflower-cluster.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-sunflower-cluster"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b06/pieces/jp-j01-pumpkin-cabbage-bed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-pumpkin-cabbage-bed"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-chicken-coop-wood.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-chicken-coop-wood"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-chicken-feed-zone.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-chicken-feed-zone"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-beehive-boxes-jp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-beehive-boxes-jp"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-goat-tether-shed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-goat-tether-shed"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-cattle-trough-hay.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-cattle-trough-hay"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-paddy-duck-house.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-paddy-duck-house"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-shiba-doghouse-farm.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-shiba-doghouse-farm"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-feed-barrel-sacks.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-feed-barrel-sacks"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-farm-milk-cans.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-milk-cans"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b07/pieces/jp-j01-barn-wheelbarrow-hay.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-barn-wheelbarrow-hay"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-firewood-shed-full.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-firewood-shed-full"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-compost-bin-wood.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-compost-bin-wood"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-fertilizer-stack-tarp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-fertilizer-stack-tarp"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-pesticide-sprayer-tk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-pesticide-sprayer-tk"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-farm-tool-rack-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-tool-rack-wall"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-persimmon-hang-eave.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-persimmon-hang-eave"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-outdoor-sink-wash.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-outdoor-sink-wash"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-oil-drum-burn-can.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-oil-drum-burn-can"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-propane-gas-cages.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-propane-gas-cages"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b08/pieces/jp-j01-kerosene-tank-home.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-kerosene-tank-home"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-log-pile-forestry.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-log-pile-forestry"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-shiitake-log-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-shiitake-log-rack"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-charcoal-kiln-dome.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-charcoal-kiln-dome"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-bear-warning-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-bear-warning-sign"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-village-welcome-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-village-welcome-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-agri-notice-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-agri-notice-board"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-disaster-siren-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-disaster-siren-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-snow-depth-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-snow-depth-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-hillside-stone-ret.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-hillside-stone-ret"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b09/pieces/jp-j01-farm-gate-chain.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-gate-chain"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-harvest-baskets-jp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-harvest-baskets-jp"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-rubber-boots-hose.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rubber-boots-hose"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-watermelon-bucket-w.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-watermelon-bucket-w"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-mosquito-coil-porch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-mosquito-coil-porch"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-bug-net-cage-summer.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-bug-net-cage-summer"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-rice-balls-thermos.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-rice-balls-thermos"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-crate-mikan-stack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-crate-mikan-stack"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-old-tire-planter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-old-tire-planter"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-wild-lycoris-clump.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-wild-lycoris-clump"
+    },
+    {
+      "png": "tiledata/jp-objects/j01_inaka_farm/j01_b10/pieces/jp-j01-farm-cat-nap-straw.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j01_inaka_farm/jp-j01-farm-cat-nap-straw"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-open-l.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-open-l"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-open-r.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-open-r"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-shut-l.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-shut-l"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-shut-r.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-shut-r"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-coast.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-coast"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-abandoned.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-abandoned"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-double-arch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-double-arch"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-alarm-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-alarm-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-sos-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-sos-box"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b01/pieces/jp-j02-fumikiri-planks.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fumikiri-planks"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-ivy-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-ivy-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-shed-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-shed-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-base-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-base-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-horror-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-horror-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-front-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-front-n"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rust-snow-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rust-snow-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-showa-grn-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-showa-grn-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-showa-red-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-showa-red-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-showa-front-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-showa-front-n"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b02/pieces/jp-j02-bus-rural-micro-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bus-rural-micro-s"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-rust-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-rust-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-new-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-new-pole"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-totoro-hut.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-totoro-hut"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-tin-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-tin-bench"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-rainy-umb.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-rainy-umb"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-snow-hut.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-snow-hut"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-bent-dead.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-bent-dead"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-overgrown.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-overgrown"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-night-lit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-night-lit"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b03/pieces/jp-j02-busstop-timetable.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-busstop-timetable"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-phonebox-ntt-day.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-phonebox-ntt-day"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-phonebox-ntt-night.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-phonebox-ntt-night"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-phonebox-broken.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-phonebox-broken"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-phone-red-showa.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-phone-red-showa"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-phone-rural-open.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-phone-rural-open"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-postbox-round-new.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-postbox-round-new"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-postbox-round-rust.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-postbox-round-rust"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-postbox-round-snow.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-postbox-round-snow"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-postbox-box-retro.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-postbox-box-retro"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b04/pieces/jp-j02-postbox-twin-jp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-postbox-twin-jp"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-enamel-wall-a.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-enamel-wall-a"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-enamel-wall-b.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-enamel-wall-b"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-enamel-wall-c.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-enamel-wall-c"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-board-chonaikai.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-board-chonaikai"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-board-election.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-board-election"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-board-peeling.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-board-peeling"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-wall-block-moss.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-wall-block-moss"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-wall-bamboo-fence.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-wall-bamboo-fence"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-wall-brick-old.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-wall-brick-old"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b05/pieces/jp-j02-sign-no-dumping.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-sign-no-dumping"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-guardrail-white.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-guardrail-white"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-guardrail-ivy.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-guardrail-ivy"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-guardrail-snow.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-guardrail-snow"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-mirror-single-or.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-mirror-single-or"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-mirror-double-or.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-mirror-double-or"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-mirror-cracked.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-mirror-cracked"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-sign-tomare-jp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-sign-tomare-jp"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-sign-rockfall-yl.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-sign-rockfall-yl"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-beacon-amber-rd.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-beacon-amber-rd"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b06/pieces/jp-j02-delineator-row.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-delineator-row"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-pole-wood-retro.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-pole-wood-retro"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-pole-conc-trans.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-pole-conc-trans"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-pole-overgrown.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-pole-overgrown"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-pole-cat-flyer.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-pole-cat-flyer"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-lamp-showa-cap.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-lamp-showa-cap"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-lamp-moth-night.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-lamp-moth-night"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-lamp-rusty-alley.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-lamp-rusty-alley"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-lamp-sodium-or.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-lamp-sodium-or"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-fire-hydrant-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-fire-hydrant-sign"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b07/pieces/jp-j02-rail-signal-3.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-rail-signal-3"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-udon-retro.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-udon-retro"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-toast-retro.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-toast-retro"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-ramen-cup.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-ramen-cup"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-night-glow.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-night-glow"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-dead-ivy.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-dead-ivy"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-tilted-rust.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-tilted-rust"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-retro-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-retro-red"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-vend-drivein-row.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vend-drivein-row"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-drivein-bench-ash.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-drivein-bench-ash"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b08/pieces/jp-j02-coin-seimai-booth.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-coin-seimai-booth"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-bridge-truss-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bridge-truss-red"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-bridge-stone-arch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bridge-stone-arch"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-bridge-rust-foot.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bridge-rust-foot"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-dote-concrete-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-dote-concrete-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-dote-bench-bike.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-dote-bench-bike"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-tunnel-brick-dead.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-tunnel-brick-dead"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-tunnel-conc-lit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-tunnel-conc-lit"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-barricade-tachiiri.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-barricade-tachiiri"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-river-gauge-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-river-gauge-sign"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b09/pieces/jp-j02-rural-toilet-hut.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-rural-toilet-hut"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-bike-rust-ditch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-bike-rust-ditch"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-trash-net-blue.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-trash-net-blue"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-milk-crates-empty.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-milk-crates-empty"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-vinyl-umbrellas.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-vinyl-umbrellas"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-stray-cats-alley.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-stray-cats-alley"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-asphalt-puddle-lf.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-asphalt-puddle-lf"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-roadside-weeds-fl.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-roadside-weeds-fl"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-trail-milepost-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-trail-milepost-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-roadwork-drum-cn.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-roadwork-drum-cn"
+    },
+    {
+      "png": "tiledata/jp-objects/j02_inaka_road_bus/j02_b10/pieces/jp-j02-dumped-tire-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j02_inaka_road_bus/jp-j02-dumped-tire-box"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-vermilion-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-vermilion-n"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-wood-faded.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-wood-faded"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-stone-moss.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-stone-moss"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-senbon-front.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-senbon-front"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-senbon-side.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-senbon-side"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-ruined.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-ruined"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-sealed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-sealed"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-snow-win.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-snow-win"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-torii-sakura-spr.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-torii-sakura-spr"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b01/pieces/jp-j03-shrine-name-pillar.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-name-pillar"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-single-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-single-red"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-trio-offer.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-trio-offer"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-rokujizo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-rokujizo"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-hokora-roof.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-hokora-roof"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-forest-moss.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-forest-moss"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-pinwheels.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-pinwheels"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-snow-kasa.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-snow-kasa"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-jizo-headless.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-jizo-headless"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-dosojin-couple.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-dosojin-couple"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b02/pieces/jp-j03-koshinto-stele.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-koshinto-stele"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-saisen-box-lg.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-saisen-box-lg"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-saisen-box-sm.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-saisen-box-sm"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-ema-rack-full.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-ema-rack-full"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-ema-rack-heart.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-ema-rack-heart"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-omikuji-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-omikuji-rack"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-omikuji-booth.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-omikuji-booth"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-juyosho-booth.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-juyosho-booth"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-sake-barrels-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-sake-barrels-wall"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-shrine-flags-hono.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-flags-hono"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b03/pieces/jp-j03-shrine-history-bd.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-history-bd"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-komainu-left.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-komainu-left"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-komainu-right.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-komainu-right"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-komainu-mossy.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-komainu-mossy"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-inari-fox-left.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-inari-fox-left"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-inari-fox-right.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-inari-fox-right"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-inari-mini-shrine.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-inari-mini-shrine"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-lantern-stone-old.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lantern-stone-old"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-lantern-stone-lit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lantern-stone-lit"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-lantern-yukimi-sn.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lantern-yukimi-sn"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b04/pieces/jp-j03-lantern-kasuga-lg.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lantern-kasuga-lg"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-chozuya-dragon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-chozuya-dragon"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-chozuya-bamboo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-chozuya-bamboo"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-ladle-rack-stone.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-ladle-rack-stone"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-shinboku-cedar.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shinboku-cedar"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-shinboku-sakura.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shinboku-sakura"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-shinboku-ginkgo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shinboku-ginkgo"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-shinboku-hollow.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shinboku-hollow"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-taikobashi-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-taikobashi-red"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-shrine-steps-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-steps-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b05/pieces/jp-j03-tamagaki-fence.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-tamagaki-fence"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-incense-burner.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-incense-burner"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-temple-bell-shoro.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-temple-bell-shoro"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-daibutsu-bronze.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-daibutsu-bronze"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-kannon-statue.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-kannon-statue"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-stone-pagoda-5.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-stone-pagoda-5"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-temple-sutra-desk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-temple-sutra-desk"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-candle-offer-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-candle-offer-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-tsuijibei-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-tsuijibei-wall"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-tsukubai-bamboo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-tsukubai-bamboo"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b06/pieces/jp-j03-temple-niou-lamp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-temple-niou-lamp"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-chochin-rack-lit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-chochin-rack-lit"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-chochin-rack-day.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-chochin-rack-day"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-kagaribi-brazier.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-kagaribi-brazier"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-andon-wood-lit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-andon-wood-lit"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-lantern-string-arch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lantern-string-arch"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-bonbori-pair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-bonbori-pair"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-bamboo-candles.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-bamboo-candles"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-red-bench-tea.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-red-bench-tea"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-shrine-broom-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-broom-box"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b07/pieces/jp-j03-gravel-rake-pat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-gravel-rake-pat"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-hamaya-kumade-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-hamaya-kumade-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-chinowa-ring.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-chinowa-ring"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-tanabata-bamboo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-tanabata-bamboo"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-autumn-maple-bn.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-autumn-maple-bn"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-dondoyaki-fire.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-dondoyaki-fire"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-mochi-usu-kine.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-mochi-usu-kine"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-old-ofuda-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-old-ofuda-box"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-kagura-drum-set.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-kagura-drum-set"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-shinme-horse.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shinme-horse"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b08/pieces/jp-j03-lotus-pots-trio.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lotus-pots-trio"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-sealed-ofuda-door.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-sealed-ofuda-door"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-sealed-cave-shime.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-sealed-cave-shime"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-ruined-hokora-ivy.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-ruined-hokora-ivy"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-foxmask-tree-eerie.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-foxmask-tree-eerie"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-broken-lantern-st.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-broken-lantern-st"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-lycoris-stele-dark.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-lycoris-stele-dark"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-occult-candle-altar.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-occult-candle-altar"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-dry-chozuya-leaves.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-dry-chozuya-leaves"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-barrier-stakes-jp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-barrier-stakes-jp"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b09/pieces/jp-j03-willowisp-shrine.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-willowisp-shrine"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-dropped-omikuji.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-dropped-omikuji"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-inari-offering-tray.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-inari-offering-tray"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-shrine-broom-leaves.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-broom-leaves"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-omamori-bell-set.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-omamori-bell-set"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-stone-cairns-3.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-stone-cairns-3"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-senbazuru-cranes.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-senbazuru-cranes"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-water-bucket-ladle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-water-bucket-ladle"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-shrine-cat-path.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-shrine-cat-path"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-petal-stone-bowl.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-petal-stone-bowl"
+    },
+    {
+      "png": "tiledata/jp-objects/j03_shrine_temple_jizo/j03_b10/pieces/jp-j03-tea-dango-cushion.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "label": "jp_city/jp_objects/j03_shrine_temple_jizo/jp-j03-tea-dango-cushion"
+    }
+  ]
+}

@@ -1,0 +1,3003 @@
+{
+  "packId": "mo2k-c13-street-infra",
+  "title": "현대 오브젝트 2000 C13 — 거리 인프라·도로 시설 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (거리 인프라·도로 시설, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C13 (거리 인프라·도로 시설), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c13",
+    "3/4",
+    "object-gen-v2",
+    "야외",
+    "거리",
+    "도로",
+    "인프라"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c13-traffic-light-v",
+      "name": "교차로 차량용 수직 신호등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "교차로 차량용 수직 신호등 기둥 (거리 인프라·도로 시설 · c13_b01) — Urban charcoal-steel street traffic signal pole mounting a glowing red/amber/green vehicle signal head and crosswalk box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "교차로 차량용 수직 신호등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-traffic-light-h",
+      "name": "대로변 4구 가로형 신호등 암",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대로변 4구 가로형 신호등 암 (거리 인프라·도로 시설 · c13_b01) — Cantilevered Korean boulevard horizontal 4-lens traffic signal arm (red/amber/left-arrow/green) on sleek steel mast",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "대로변 4구 가로형 신호등 암"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-ped-signal-post",
+      "name": "횡단보도 보행자 신호등(녹색인간)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "횡단보도 보행자 신호등(녹색인간) (거리 인프라·도로 시설 · c13_b01) — Crisp pedestrian crosswalk signal pole with glowing green walking-person icon, countdown timer, and acoustic push-button",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "횡단보도 보행자 신호등(녹색인간)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-streetlight-mod",
+      "name": "도심 모던 LED 가로등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "도심 모던 LED 가로등 기둥 (거리 인프라·도로 시설 · c13_b01) — Sleek matte-charcoal modern avenue LED cobra-head streetlight casting warm golden lamp glow from curved arm",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도심 모던 LED 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-streetlight-dbl",
+      "name": "중앙분리대 양면 트윈 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "중앙분리대 양면 트윈 가로등 (거리 인프라·도로 시설 · c13_b01) — Symmetrical boulevard median dual-arm streetlight with warm glowing glass diffusers and cast-iron fluted base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "중앙분리대 양면 트윈 가로등"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-antique-lamp-st",
+      "name": "문화의거리 클래식 장식 가로등",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "문화의거리 클래식 장식 가로등 (거리 인프라·도로 시설 · c13_b01) — Charming European/Korean historic street wrought-iron lamppost topped with a glowing warm-amber hexagonal glass lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "문화의거리 클래식 장식 가로등"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-utility-pole-tr",
+      "name": "골목길 콘크리트 전봇대 & 변압기",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "골목길 콘크리트 전봇대 & 변압기 (거리 인프라·도로 시설 · c13_b01) — Iconic East-Asian neighborhood concrete utility pole fitted with twin grey cylindrical transformers, crossarms, and yellow guy-guard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목길 콘크리트 전봇대 & 변압기"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-solar-park-lamp",
+      "name": "태양광 스마트 보행로 볼라드등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "태양광 스마트 보행로 볼라드등 (거리 인프라·도로 시설 · c13_b01) — Eco-modern urban walkway light pole topped with a tilted blue photovoltaic solar panel and warm LED ring",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "태양광 스마트 보행로 볼라드등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-banner-pl",
+      "name": "거리 축제 배너 가로등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "거리 축제 배너 가로등 기둥 (거리 인프라·도로 시설 · c13_b01) — Downtown boulevard lamppost flying colorful vertical red-and-teal city festival street banners from twin brackets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 축제 배너 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-crosswalk-shade",
+      "name": "횡단보도 여름 대형 그늘막 파라솔",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "횡단보도 여름 대형 그늘막 파라솔 (거리 인프라·도로 시설 · c13_b01) — Iconic Korean crosswalk summer sun-shelter giant deep-green octagonal canopy umbrella mounted on a concrete street base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "횡단보도 여름 대형 그늘막 파라솔"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-bollard-steel-3",
+      "name": "인도 스테인리스 볼라드 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인도 스테인리스 볼라드 3열 (거리 인프라·도로 시설 · c13_b02) — Row of 3 brushed-stainless cylindrical sidewalk bollards banded with bright yellow-and-white reflective stripes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인도 스테인리스 볼라드 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-bollard-stone-ch",
+      "name": "광장 화강암 볼라드 & 쇠사슬",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 화강암 볼라드 & 쇠사슬 (거리 인프라·도로 시설 · c13_b02) — Pair of carved grey granite plaza bollards linked by a heavy black wrought-iron draped security chain",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "광장 화강암 볼라드 & 쇠사슬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-guardrail-ped",
+      "name": "보행자 도로 안전 가드레일 펜스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보행자 도로 안전 가드레일 펜스 (거리 인프라·도로 시설 · c13_b02) — Clean white-and-navy urban sidewalk pedestrian guard fence with geometric bar lattice separating road from curb",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "보행자 도로 안전 가드레일 펜스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-schoolzone-fence",
+      "name": "어린이보호구역 노란 안전펜스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어린이보호구역 노란 안전펜스 (거리 인프라·도로 시설 · c13_b02) — Bright canary-yellow Korean school-zone tubular sidewalk safety railing with '30 SCHOOL ZONE' emblem plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "어린이보호구역 노란 안전펜스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-convex-road-mir",
+      "name": "골목 사거리 주황색 반사경 거울",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 사거리 주황색 반사경 거울 (거리 인프라·도로 시설 · c13_b02) — Iconic East-Asian street-corner orange-hooded circular convex traffic safety mirror mounted on a striped steel pole",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목 사거리 주황색 반사경 거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-road-sign-stop",
+      "name": "교차로 일시정지·일방통행 표지판",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "교차로 일시정지·일방통행 표지판 (거리 인프라·도로 시설 · c13_b02) — Galvanized roadside sign pole mounting a bold red octagonal STOP sign above a blue one-way directional arrow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "교차로 일시정지·일방통행 표지판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-road-sign-blue",
+      "name": "대로변 파란 도로명 이정표 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대로변 파란 도로명 이정표 기둥 (거리 인프라·도로 시설 · c13_b02) — Tall urban intersection highway direction signpost holding crisp blue-and-white avenue destination arrow boards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "대로변 파란 도로명 이정표 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-highway-median-b",
+      "name": "도로 콘크리트 중앙분리대 방호벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 콘크리트 중앙분리대 방호벽 (거리 인프라·도로 시설 · c13_b02) — Interlocking concrete Jersey traffic barrier wall topped with amber reflective delineator blades",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로 콘크리트 중앙분리대 방호벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-water-barrier-o",
+      "name": "도로 통제 주황·흰 PE 방호벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 통제 주황·흰 PE 방호벽 (거리 인프라·도로 시설 · c13_b02) — Linked bright-orange and white plastic water-filled road-diversion barriers with reflective chevron bands",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로 통제 주황·흰 PE 방호벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-alley-mirror-lamp",
+      "name": "골목길 벽면 주소판 & 보안등",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목길 벽면 주소판 & 보안등 (거리 인프라·도로 시설 · c13_b02) — Charming urban alley wall fixture combining a dark-blue Korean street-address plaque with a warm gooseneck wall lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목길 벽면 주소판 & 보안등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-fire-hydrant-red",
+      "name": "인도 빨간 지상식 소화전",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "인도 빨간 지상식 소화전 (거리 인프라·도로 시설 · c13_b03) — Classic bright-crimson cast-iron sidewalk fire hydrant with brass side nozzle caps, top pentagon nut, and yellow curb mark",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인도 빨간 지상식 소화전"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-transformer-box",
+      "name": "인도 한전 지상 개폐기·배전함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "인도 한전 지상 개폐기·배전함 (거리 인프라·도로 시설 · c13_b03) — Sage-green municipal sidewalk electrical utility transformer cabinet with yellow high-voltage lightning decal & vents",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인도 한전 지상 개폐기·배전함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-phone-booth-mod",
+      "name": "거리 멀티 공중전화·WiFi 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 멀티 공중전화·WiFi 부스 (거리 인프라·도로 시설 · c13_b03) — Retro-modern glass-and-blue sidewalk public telephone & emergency-call booth with silver payphone and glowing roof sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 멀티 공중전화·WiFi 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-phone-booth-red",
+      "name": "클래식 레드 빈티지 전화박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "클래식 레드 빈티지 전화박스 (거리 인프라·도로 시설 · c13_b03) — Iconic crimson paneled glass-grid vintage British/photo-spot telephone box with warm interior glow and domed roof",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "클래식 레드 빈티지 전화박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-manhole-steam",
+      "name": "도로 주철 맨홀뚜껑 & 김 모락모락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "도로 주철 맨홀뚜껑 & 김 모락모락 (거리 인프라·도로 시설 · c13_b03) — Detailed patterned cast-iron urban street manhole cover releasing wisps of pale white subterranean steam",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로 주철 맨홀뚜껑 & 김 모락모락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-newsstand",
+      "name": "거리 가로판매대·신문가판대 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 가로판매대·신문가판대 부스 (거리 인프라·도로 시설 · c13_b03) — Iconic Seoul-style sidewalk dark-green metal street newsstand booth displaying newspapers, drinks, snacks, and umbrellas",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 가로판매대·신문가판대 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-shoe-repair-bth",
+      "name": "인도 구두수선·열쇠복사 미니부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "인도 구두수선·열쇠복사 미니부스 (거리 인프라·도로 시설 · c13_b03) — Nostalgic compact Korean sidewalk cobbler & key-duplicating street kiosk with brass key board and shoe display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인도 구두수선·열쇠복사 미니부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-gas-meter-bank",
+      "name": "건물 외벽 도시가스 계량기 & 배관",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건물 외벽 도시가스 계량기 & 배관 (거리 인프라·도로 시설 · c13_b03) — Realistic urban alley building-wall utility cluster of yellow-piped gas meters, shutoff valves, and conduit box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "건물 외벽 도시가스 계량기 & 배관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-ac-outdoor-stack",
+      "name": "골목 에어컨 실외기 2단 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 에어컨 실외기 2단 거치대 (거리 인프라·도로 시설 · c13_b03) — Weathered off-white commercial air-conditioner outdoor condenser units stacked on a steel wall/ground rack with dark fan grilles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목 에어컨 실외기 2단 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-water-drain-grate",
+      "name": "도로변 빗물받이 스틸 그레이팅",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "도로변 빗물받이 스틸 그레이팅 (거리 인프라·도로 시설 · c13_b03) — Slotted galvanized steel roadside stormwater gutter drain grate accented with a couple of fallen autumn leaves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로변 빗물받이 스틸 그레이팅"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-trash-duo",
+      "name": "가로변 일반·재활용 2구 쓰레기통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가로변 일반·재활용 2구 쓰레기통 (거리 인프라·도로 시설 · c13_b04) — Sleek charcoal-and-silver municipal street dual-compartment trash & cup-recycling bin with arched rain hood",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "가로변 일반·재활용 2구 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-clothes-donate-bn",
+      "name": "골목길 초록 의류수거함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "골목길 초록 의류수거함 (거리 인프라·도로 시설 · c13_b04) — Iconic forest-green Korean neighborhood metal clothing-donation drop box with tilted chute handle and shirt icon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목길 초록 의류수거함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-apt-recycle-row",
+      "name": "아파트 분리수거장 4색 마대 거치대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 분리수거장 4색 마대 거치대 (거리 인프라·도로 시설 · c13_b04) — Tubular metal apartment recycling frame holding 4 color-coded sorting sacks (paper, plastic, vinyl, cans) brimming neatly",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "아파트 분리수거장 4색 마대 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-dumpster-green",
+      "name": "뒷골목 대형 철제 폐기물 덤프스터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뒷골목 대형 철제 폐기물 덤프스터 (거리 인프라·도로 시설 · c13_b04) — Weathered industrial dark-green steel alley commercial trash dumpster with black hinged lids and tied garbage bags beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "뒷골목 대형 철제 폐기물 덤프스터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-wheelie-bin-trio",
+      "name": "바퀴달린 대형 쓰레기통 3색 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바퀴달린 대형 쓰레기통 3색 세트 (거리 인프라·도로 시설 · c13_b04) — Row of 3 rolling municipal plastic wheelie waste bins in forest green, royal blue, and mustard yellow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "바퀴달린 대형 쓰레기통 3색 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-foodwaste-rfid",
+      "name": "아파트 음식물쓰레기 RFID 종량기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트 음식물쓰레기 RFID 종량기 (거리 인프라·도로 시설 · c13_b04) — Clean white-and-orange Korean smart apartment RFID food-waste weighing disposal bin with card reader and top lid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "아파트 음식물쓰레기 RFID 종량기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-battery-drop-box",
+      "name": "폐건전지·폐형광등 전용 수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐건전지·폐형광등 전용 수거함 (거리 인프라·도로 시설 · c13_b04) — Yellow-and-green municipal eco-recycling drop station for spent batteries and fluorescent tubes with clear icon slots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "폐건전지·폐형광등 전용 수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-trash-bag-pile",
+      "name": "골목 종량제봉투 & 재활용 박스더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 종량제봉투 & 재활용 박스더미 (거리 인프라·도로 시설 · c13_b04) — Gritty realistic urban alley pickup cluster of tied sky-blue/white trash bags, flattened cardboard boxes, and milk crates",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목 종량제봉투 & 재활용 박스더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-smoking-ashtray",
+      "name": "흡연구역 스텐 재떨이 기둥 & 안내판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "흡연구역 스텐 재떨이 기둥 & 안내판 (거리 인프라·도로 시설 · c13_b04) — Brushed-steel outdoor smoking-zone cigarette butt disposal pillar topped with a small blue cigarette symbol plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "흡연구역 스텐 재떨이 기둥 & 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-smart-compactor",
+      "name": "태양광 스마트 압축 쓰레기통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태양광 스마트 압축 쓰레기통 (거리 인프라·도로 시설 · c13_b04) — Futuristic navy-and-green solar-powered smart street waste compactor bin with tilted photovoltaic top and foot pedal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "태양광 스마트 압축 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-vending-jp-red",
+      "name": "거리 빨간 캔음료 자판기(야간발광)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 빨간 캔음료 자판기(야간발광) (거리 인프라·도로 시설 · c13_b05) — Iconic glowing crimson East-Asian street beverage vending machine showcasing 3 bright rows of colorful cans and bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 빨간 캔음료 자판기(야간발광)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-vending-jp-blue",
+      "name": "거리 파란 이온음료·생수 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 파란 이온음료·생수 자판기 (거리 인프라·도로 시설 · c13_b05) — Crisp sky-blue and white refreshing street drink vending machine beside a small matching side bottle-recycle bin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 파란 이온음료·생수 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-vending-coffee-kr",
+      "name": "레트로 율무차·밀크커피 종이컵 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "레트로 율무차·밀크커피 종이컵 자판기 (거리 인프라·도로 시설 · c13_b05) — Nostalgic cream-and-brown Korean street hot-coffee & job's-tears tea vending machine with glowing drink buttons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "레트로 율무차·밀크커피 종이컵 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-vending-flower",
+      "name": "거리 꽃다발 무인 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 꽃다발 무인 자판기 (거리 인프라·도로 시설 · c13_b05) — Charming pastel-pink glass locker vending machine displaying fresh wrapped rose and sunflower bouquets inside cubbies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 꽃다발 무인 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-photo-booth-4cut",
+      "name": "인생네컷·즉석 네컷 포토부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "인생네컷·즉석 네컷 포토부스 (거리 인프라·도로 시설 · c13_b05) — Trendy lavender-and-cream Korean 4-cut self-photo booth with draped entry curtain, glowing '4CUT' marquee, and sample strips",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인생네컷·즉석 네컷 포토부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-gacha-row-4",
+      "name": "거리 캡슐토이 가챠폰 4연식",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 캡슐토이 가챠폰 4연식 (거리 인프라·도로 시설 · c13_b05) — Stacked 2x3 bank of colorful clear-globe street capsule-toy gachapon machines packed with rainbow plastic capsules",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 캡슐토이 가챠폰 4연식"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-claw-street-mini",
+      "name": "상가 앞 미니 인형뽑기 기계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "상가 앞 미니 인형뽑기 기계 (거리 인프라·도로 시설 · c13_b05) — Bright pink-and-yellow storefront claw crane arcade machine illuminated inside with pastel plush dolls and joystick",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "상가 앞 미니 인형뽑기 기계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-icecream-vm",
+      "name": "거리 24시 아이스크림·디저트 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 24시 아이스크림·디저트 자판기 (거리 인프라·도로 시설 · c13_b05) — Mint-and-white glowing street ice-cream & macaron vending machine with colorful flavor illustrations",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 24시 아이스크림·디저트 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-book-swap-box",
+      "name": "동네 공원 작은 무료 도서관 우체통",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 작은 무료 도서관 우체통 (거리 인프라·도로 시설 · c13_b05) — Charming miniature wooden roofed Little Free Library neighborhood book-exchange box on a timber post filled with books",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "동네 공원 작은 무료 도서관 우체통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-news-box-trio",
+      "name": "거리 무료신문·지역지 배포함 3구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거리 무료신문·지역지 배포함 3구 (거리 인프라·도로 시설 · c13_b05) — Row of 3 vibrant red, blue, and yellow sidewalk newspaper dispenser boxes displaying folded headline front pages",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 무료신문·지역지 배포함 3구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-air-dancer",
+      "name": "상가 입구 에어간판(풍선 입간판)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "상가 입구 에어간판(풍선 입간판) (거리 인프라·도로 시설 · c13_b06) — Iconic glowing cylindrical yellow-and-red Korean storefront inflatable air-tube column sign on a black blower base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "상가 입구 에어간판(풍선 입간판)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-neon-open",
+      "name": "번화가 벽면 네온사인 보드(OPEN·BAR)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "번화가 벽면 네온사인 보드(OPEN·BAR) (거리 인프라·도로 시설 · c13_b06) — Vibrant glowing magenta-and-cyan electric neon storefront wall sign framing a bright 'OPEN' script tube",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "번화가 벽면 네온사인 보드(OPEN·BAR)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-vertical-jp",
+      "name": "번화가 돌출 세로 조명간판(2단)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "번화가 돌출 세로 조명간판(2단) (거리 인프라·도로 시설 · c13_b06) — Glowing East-Asian downtown vertical projecting bracket lightbox sign in bold crimson, amber, and teal panels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "번화가 돌출 세로 조명간판(2단)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-aframe-cafe",
+      "name": "인도 원목 칠판 A형 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "인도 원목 칠판 A형 입간판 (거리 인프라·도로 시설 · c13_b06) — Trendy sidewalk wooden A-frame chalkboard menu sign with hand-drawn coffee cup & daily special chalk text",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "인도 원목 칠판 A형 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-led-totem",
+      "name": "도심 광장 대형 디지털 사이니지 탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "도심 광장 대형 디지털 사이니지 탑 (거리 인프라·도로 시설 · c13_b06) — Sleek matte-black double-sided downtown digital DOOH advertising totem glowing vibrant fashion/tech poster art",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도심 광장 대형 디지털 사이니지 탑"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-barber-pole",
+      "name": "이용원·바버숍 회전 삼색 사인볼",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "이용원·바버숍 회전 삼색 사인볼 (거리 인프라·도로 시설 · c13_b06) — Classic glowing red, white, and blue spiraled glass cylinder barbershop pole with gleaming chrome endcaps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "이용원·바버숍 회전 삼색 사인볼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-retro-round",
+      "name": "골목 감성 원형 돌출 간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 감성 원형 돌출 간판 (거리 인프라·도로 시설 · c13_b06) — Minimalist backlit cream-and-navy circular projecting boutique wall sign on black wrought-iron bracket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목 감성 원형 돌출 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-billboard-m",
+      "name": "상가 가로형 LED 전광판 사인",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상가 가로형 LED 전광판 사인 (거리 인프라·도로 시설 · c13_b06) — Wide dark urban storefront scrolling LED matrix signboard flashing bright amber/crimson/emerald promotional banners",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "상가 가로형 LED 전광판 사인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-alley-arch",
+      "name": "전통시장·먹자골목 입구 아치 사인",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전통시장·먹자골목 입구 아치 사인 (거리 인프라·도로 시설 · c13_b06) — Festive warm-lit steel alleyway shopping-street entrance archway decorated with colorful lantern strings & signboard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "전통시장·먹자골목 입구 아치 사인"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-sign-flag-feather",
+      "name": "거리 상점 페더 깃발 배너(스우퍼)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 상점 페더 깃발 배너(스우퍼) (거리 인프라·도로 시설 · c13_b06) — Curved tall teardrop/feather storefront sidewalk advertising flag in vibrant orange and white on weighted base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "거리 상점 페더 깃발 배너(스우퍼)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-plaza-sculpture",
+      "name": "도심 빌딩 앞 현대 추상 조형물",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 빌딩 앞 현대 추상 조형물 (거리 인프라·도로 시설 · c13_b07) — Bold crimson-red twisted geometric steel contemporary urban public-art sculpture set on a white granite plinth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도심 빌딩 앞 현대 추상 조형물"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-bench-mod",
+      "name": "대로변 목재·스틸 곡선 스트리트벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대로변 목재·스틸 곡선 스트리트벤치 (거리 인프라·도로 시설 · c13_b07) — Contemporary urban plaza slatted cedar-and-charcoal steel sidewalk bench with sleek side armrest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "대로변 목재·스틸 곡선 스트리트벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-planter-b",
+      "name": "광장 벤치 일체형 대형 석재 화단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 벤치 일체형 대형 석재 화단 (거리 인프라·도로 시설 · c13_b07) — Architectural light-grey granite plaza planter box integrated with wooden bench ledge and lush ornamental grasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "광장 벤치 일체형 대형 석재 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-tourist-map-st",
+      "name": "관광특구 다국어 거리 관광안내도",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "관광특구 다국어 거리 관광안내도 (거리 인프라·도로 시설 · c13_b07) — Refined bronze-and-glass historic district street map stand with glowing red 'YOU ARE HERE' pin and landmark icons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "관광특구 다국어 거리 관광안내도"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-drinking-fnt-st",
+      "name": "도심 보행로 아리수 야외 음수대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "도심 보행로 아리수 야외 음수대 (거리 인프라·도로 시설 · c13_b07) — Modern blue-and-stainless municipal street drinking fountain pedestal with upper human bubbler and lower pet water bowl",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도심 보행로 아리수 야외 음수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-smart-shelter-sm",
+      "name": "도심 미세먼지 쉼터·흡연 유리부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 미세먼지 쉼터·흡연 유리부스 (거리 인프라·도로 시설 · c13_b07) — Sleek transparent-glass and dark-steel urban sidewalk climate shelter booth with AC vent, bench, and glowing info sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도심 미세먼지 쉼터·흡연 유리부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-clock-mod",
+      "name": "번화가 만남의광장 디지털 시계탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "번화가 만남의광장 디지털 시계탑 (거리 인프라·도로 시설 · c13_b07) — Sleek brushed-steel downtown meeting-point square clock tower with glowing analog dial and digital temperature bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "번화가 만남의광장 디지털 시계탑"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-bike-repair-post",
+      "name": "자전거도로 무료 공기주입·정비기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "자전거도로 무료 공기주입·정비기둥 (거리 인프라·도로 시설 · c13_b07) — Bright blue riverside bike-path public repair totem with hanging hand pump, coiled air hose, and tethered wrenches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "자전거도로 무료 공기주입·정비기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-plaza-mist-pole",
+      "name": "여름 도심 쿨링포그 안개분사 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "여름 도심 쿨링포그 안개분사 기둥 (거리 인프라·도로 시설 · c13_b07) — Sleek silver summer urban cooling-fog misting arch/pole spraying delicate cool white water vapor wisps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "여름 도심 쿨링포그 안개분사 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-wayfind-fingerp",
+      "name": "관광지 다방향 이정표 핑거포스트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "관광지 다방향 이정표 핑거포스트 (거리 인프라·도로 시설 · c13_b07) — Classic dark-iron urban pedestrian wayfinding signpost sprouting 4 stacked directional arrow blades",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "관광지 다방향 이정표 핑거포스트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-roadwork-barric",
+      "name": "도로공사 노란 A형 바리케이드 2개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로공사 노란 A형 바리케이드 2개 (거리 인프라·도로 시설 · c13_b08) — Pair of yellow-and-black diagonal striped sawhorse roadwork barricades topped with flashing amber warning beacons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로공사 노란 A형 바리케이드 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-traffic-cones-3",
+      "name": "주황 라바콘 3개 & 연결 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주황 라바콘 3개 & 연결 바 (거리 인프라·도로 시설 · c13_b08) — Three bright fluorescent-orange rubber traffic cones with crisp white reflective collars linked by a striped bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "주황 라바콘 3개 & 연결 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-arrow-board-trl",
+      "name": "도로공사 이동식 LED 화살표 안내판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도로공사 이동식 LED 화살표 안내판 (거리 인프라·도로 시설 · c13_b08) — Wheeled yellow roadwork arrow-board trailer flashing bright amber chevron arrows directing traffic lanes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로공사 이동식 LED 화살표 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-manhole-guard",
+      "name": "맨홀 작업 안전펜스 & 환기 송풍기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "맨홀 작업 안전펜스 & 환기 송풍기 (거리 인프라·도로 시설 · c13_b08) — Open urban street manhole surrounded by a folding yellow safety cage and bright orange flexible ventilation duct",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "맨홀 작업 안전펜스 & 환기 송풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-temp-traffic-lt",
+      "name": "공사구간 이동식 태양광 임시신호등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공사구간 이동식 태양광 임시신호등 (거리 인프라·도로 시설 · c13_b08) — Compact wheeled roadwork temporary solar traffic light post with battery box and glowing red/green lens",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "공사구간 이동식 태양광 임시신호등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-steel-road-plate",
+      "name": "도로 굴착 복공판 철판 & 경사받침",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 굴착 복공판 철판 & 경사받침 (거리 인프라·도로 시설 · c13_b08) — Heavy weathered checker-plate steel road-trench cover slab edged with yellow safety paint and warning cone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "도로 굴착 복공판 철판 & 경사받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-cable-ramp-spd",
+      "name": "노란·검정 고무 과속방지턱·케이블보호",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "노란·검정 고무 과속방지턱·케이블보호 (거리 인프라·도로 시설 · c13_b08) — Alternating yellow-and-charcoal heavy-duty modular rubber street speed bump & outdoor event cable protector ramp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "노란·검정 고무 과속방지턱·케이블보호"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-work-tent-road",
+      "name": "통신·전력 맨홀작업 팝업 텐트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "통신·전력 맨홀작업 팝업 텐트 (거리 인프라·도로 시설 · c13_b08) — High-visibility white-and-orange striped utility repair pop-up work tent pitched cleanly over a sidewalk cable pit",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "통신·전력 맨홀작업 팝업 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-pipe-stack-road",
+      "name": "상수도 공사 대형 배수관 적재",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상수도 공사 대형 배수관 적재 (거리 인프라·도로 시설 · c13_b08) — Neatly chocked curbside stack of ribbed black/orange underground utility conduit pipes strapped for installation",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "상수도 공사 대형 배수관 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-road-sign-work",
+      "name": "전방 공사중·우회 삼각 표지 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전방 공사중·우회 삼각 표지 스탠드 (거리 인프라·도로 시설 · c13_b08) — Folding tripod road-construction warning frame holding an orange diamond worker-digging icon placard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "전방 공사중·우회 삼각 표지 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-water-tk",
+      "name": "옥상 대형 파란·스텐 물탱크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 파란·스텐 물탱크 (거리 인프라·도로 시설 · c13_b09) — Iconic Korean/Japanese rooftop cylindrical stainless-steel water storage tank on steel cradle with side ladder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 대형 파란·스텐 물탱크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-hvac-ch",
+      "name": "옥상 대형 중앙공조 냉각탑 유닛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 대형 중앙공조 냉각탑 유닛 (거리 인프라·도로 시설 · c13_b09) — Industrial rooftop galvanized-steel HVAC chiller box featuring twin circular top exhaust fans and louvered sides",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 대형 중앙공조 냉각탑 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-solar-p",
+      "name": "옥상 태양광 발전 패널 어레이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 태양광 발전 패널 어레이 (거리 인프라·도로 시설 · c13_b09) — Tilted steel-rack rooftop array of gleaming deep-blue gridded photovoltaic solar panels with inverter box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 태양광 발전 패널 어레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-sat-dish",
+      "name": "옥상 대형 위성안테나 & 통신중계탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 위성안테나 & 통신중계탑 (거리 인프라·도로 시설 · c13_b09) — Rooftop white parabolic satellite communication dish paired with a slim 5G cellular relay mast and red aviation beacon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 대형 위성안테나 & 통신중계탑"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-vent-fan",
+      "name": "옥상 회전 무동력 벤틸레이터 2구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 회전 무동력 벤틸레이터 2구 (거리 인프라·도로 시설 · c13_b09) — Pair of classic gleaming aluminum rooftop whirlybird turbine exhaust vents mounted on square sheet-metal ducts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 회전 무동력 벤틸레이터 2구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-rooftop-access-h",
+      "name": "옥상 배관 덕트 & 금속 비상사다리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 배관 덕트 & 금속 비상사다리 (거리 인프라·도로 시설 · c13_b09) — Industrial rooftop galvanized sheet-metal air duct run with flanged joints, valve wheel, and roof hatch door",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "옥상 배관 덕트 & 금속 비상사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-parking-mirror-c",
+      "name": "지하주차장 코너 안전거울 & 기둥범퍼",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하주차장 코너 안전거울 & 기둥범퍼 (거리 인프라·도로 시설 · c13_b09) — Underground garage concrete pillar wrapped in yellow-and-black corner rubber guards with convex mirror and 'B2' stencil",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "지하주차장 코너 안전거울 & 기둥범퍼"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-garage-exit-bell",
+      "name": "주차장 출차주의 경광등 & 반사경",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주차장 출차주의 경광등 & 반사경 (거리 인프라·도로 시설 · c13_b09) — Sidewalk driveway safety pole mounting a flashing red/amber rotating car-exit beacon and 'WATCH FOR CARS' box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "주차장 출차주의 경광등 & 반사경"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-fire-dept-conn",
+      "name": "건물 외벽 소방 연결송수구(쌍구)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "건물 외벽 소방 연결송수구(쌍구) (거리 인프라·도로 시설 · c13_b09) — Polished brass twin-inlet building exterior fire-department standpipe siamese connection with red sign plate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "건물 외벽 소방 연결송수구(쌍구)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-electric-panel-w",
+      "name": "외벽 방수 분전반 & 누전차단함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "외벽 방수 분전반 & 누전차단함 (거리 인프라·도로 시설 · c13_b09) — Weathered grey outdoor waterproof steel electrical breaker cabinet with padlock clasp and lightning warning sticker",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "외벽 방수 분전반 & 누전차단함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-alley-flower-pot",
+      "name": "골목길 다육·고추 화분 & 스티로폼 텃밭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목길 다육·고추 화분 & 스티로폼 텃밭 (거리 인프라·도로 시설 · c13_b10) — Endearing Korean alley sidewalk mini-garden: white foam box sprouting red chili peppers beside terracotta geranium pots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목길 다육·고추 화분 & 스티로폼 텃밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-parking-no-cone",
+      "name": "가게 앞 주차금지 물통 & 라바콘",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가게 앞 주차금지 물통 & 라바콘 (거리 인프라·도로 시설 · c13_b10) — Quintessential Korean neighborhood 'NO PARKING' sidewalk marker: yellow plastic jerrycan beside a red cone and small sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "가게 앞 주차금지 물통 & 라바콘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-bottle-crates-al",
+      "name": "식당 뒷골목 소주·맥주 공병 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 뒷골목 소주·맥주 공병 궤짝 (거리 인프라·도로 시설 · c13_b10) — Stacked yellow and crimson plastic restaurant crates neatly packed with green glass soju and amber beer bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "식당 뒷골목 소주·맥주 공병 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-folding-stool-al",
+      "name": "골목길 빨간 플라스틱 의자 & 바가지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "골목길 빨간 플라스틱 의자 & 바가지 (거리 인프라·도로 시설 · c13_b10) — Cozy Korean alleyway vignette of stacked crimson plastic stools beside a blue rubber tub and broom",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목길 빨간 플라스틱 의자 & 바가지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-milk-box-wall",
+      "name": "대문 앞 우유·신문 배달함 & 초인종",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "대문 앞 우유·신문 배달함 & 초인종 (거리 인프라·도로 시설 · c13_b10) — Charming residential gate-wall insulated white-and-blue milk delivery box beside a brass intercom bell",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "대문 앞 우유·신문 배달함 & 초인종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-delivery-helmet",
+      "name": "배달존 오토바이 헬멧 & 보온가방",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "배달존 오토바이 헬멧 & 보온가방 (거리 인프라·도로 시설 · c13_b10) — Urban rider break-spot grouping: mint insulated food-delivery backpack cube beside a glossy white scooter helmet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "배달존 오토바이 헬멧 & 보온가방"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-cat-bowl",
+      "name": "골목 길고양이 급식소 미니하우스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 길고양이 급식소 미니하우스 (거리 인프라·도로 시설 · c13_b10) — Heartwarming weatherproof wooden neighborhood stray-cat feeding shelter with tiny pitched roof and twin steel bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "골목 길고양이 급식소 미니하우스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-graffiti-elec-bx",
+      "name": "스티커·그래피티 도배 거리 배전함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스티커·그래피티 도배 거리 배전함 (거리 인프라·도로 시설 · c13_b10) — Edgy downtown Hongdae-style sidewalk utility box covered in vibrant street-art stickers, colorful paste-ups, and tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "스티커·그래피티 도배 거리 배전함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-puddle-cone-wet",
+      "name": "비온뒤 빗물 웅덩이 & 버려진 투명우산",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "비온뒤 빗물 웅덩이 & 버려진 투명우산 (거리 인프라·도로 시설 · c13_b10) — Atmospheric rainy-city curb vignette: sky-reflecting rain puddle beside a slightly crumpled clear vinyl umbrella",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "비온뒤 빗물 웅덩이 & 버려진 투명우산"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c13-street-tree-grt",
+      "name": "보도 가로수 주철 보호덮개 그레이트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보도 가로수 주철 보호덮개 그레이트 (거리 인프라·도로 시설 · c13_b10) — Square dark-iron geometric sidewalk tree-pit protective grate frame with central soil opening ready for any tree",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c13_street_infra",
+        "야외",
+        "거리",
+        "도로",
+        "인프라",
+        "보도 가로수 주철 보호덮개 그레이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

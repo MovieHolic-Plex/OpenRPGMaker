@@ -1,0 +1,857 @@
+{
+  "category": "c05_cafe_bakery",
+  "nameKo": "카페·베이커리·디저트",
+  "total": 100,
+  "batches": {
+    "c05_b01": {
+      "title": "에스프레소·로스팅·바리스타 머신 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-espresso-2grp",
+          "nameKo": "2그룹 상업용 에스프레소 머신",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brushed-steel and matte-black La Marzocco style 2-group commercial espresso machine with pressure gauges, steam wands, stacked ceramic cups on top"
+        },
+        {
+          "id": "mo2k-c05-espresso-3grp",
+          "nameKo": "3그룹 하이엔드 에스프레소 머신",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide copper-and-cream flagship 3-group Italian espresso machine with dual steam wands and glowing cup-warmer tray"
+        },
+        {
+          "id": "mo2k-c05-grinder-pro-dbl",
+          "nameKo": "업소용 원두 그라인더 2종",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of commercial café coffee grinders (matte-black & cream) topped with clear bean hoppers packed with roasted coffee beans"
+        },
+        {
+          "id": "mo2k-c05-roaster-drum-lg",
+          "nameKo": "대형 원두 로스터기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cast-iron dark-green and brass specialty coffee drum roaster with cooling tray swirling fresh beans and exhaust pipe"
+        },
+        {
+          "id": "mo2k-c05-coldbrew-tower",
+          "nameKo": "더치커피 콜드브루 타워",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall dark-walnut wooden laboratory-style slow-drip glass Dutch coffee tower with spiraling coil and amber carafe"
+        },
+        {
+          "id": "mo2k-c05-pourover-bar-3",
+          "nameKo": "3구 핸드드립 브루잉 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak specialty pour-over coffee bar lined with 3 glass servers, ceramic drippers, gooseneck kettles, and scales"
+        },
+        {
+          "id": "mo2k-c05-ice-maker-cafe",
+          "nameKo": "업소용 제빙기 & 스쿱",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless steel under-counter commercial café ice machine with angled front bin lid and ice scoop"
+        },
+        {
+          "id": "mo2k-c05-blender-soundenc",
+          "nameKo": "방음커버 업소용 블렌더",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Matte-black café commercial smoothie blender inside clear acrylic sound enclosure filled with berry frappe"
+        },
+        {
+          "id": "mo2k-c05-hot-water-disp",
+          "nameKo": "업소용 온수기·티 브루어",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless steel commercial café hot-water boiler with digital temp LED and porcelain drip grate"
+        },
+        {
+          "id": "mo2k-c05-syrup-pump-rack",
+          "nameKo": "시럽·소스 펌프 진열대",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "2-tier walnut café bar rack lined with 6 colorful glass coffee syrup bottles (vanilla, caramel, hazelnut) with gold pumps"
+        }
+      ]
+    },
+    "c05_b02": {
+      "title": "케이크·디저트·음료 쇼케이스 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-showcase-cake-lg",
+          "nameKo": "대형 유리 케이크 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated refrigerated glass bakery display case filled with strawberry shortcake, chocolate tart, tiramisu, and cheesecake"
+        },
+        {
+          "id": "mo2k-c05-showcase-macaron",
+          "nameKo": "마카롱·쁘띠가토 쇼케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pastel-brass glass patisserie counter display packed with neatly aligned rows of colorful pastel macarons and eclairs"
+        },
+        {
+          "id": "mo2k-c05-showcase-gelato",
+          "nameKo": "젤라또·아이스크림 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved-glass gelato freezer cabinet revealing 8 metal pans of vibrant pistachio, strawberry, mango, and chocolate scoops"
+        },
+        {
+          "id": "mo2k-c05-showcase-sandwich",
+          "nameKo": "샌드위치·샐러드 오픈냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall open-front chilled café grab-and-go display stocked with club sandwiches, fruit cups, bottled cold brew, and juice"
+        },
+        {
+          "id": "mo2k-c05-showcase-donut",
+          "nameKo": "도넛·크로플 유리 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm-lit wooden countertop glass pastry case displaying pink glazed donuts, chocolate crullers, and crispy croffles"
+        },
+        {
+          "id": "mo2k-c05-showcase-tart",
+          "nameKo": "과일 타르트 라운드 쇼케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brass-trimmed cylindrical glass patisserie display showcasing glossy strawberry, fig, and lemon meringue tarts"
+        },
+        {
+          "id": "mo2k-c05-display-caneles",
+          "nameKo": "까눌레·휘낭시에 구움과자대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak tiered bakery counter topped with wooden trays of caramelized caneles, madeleines, and scones under cloches"
+        },
+        {
+          "id": "mo2k-c05-fridge-bottled-cf",
+          "nameKo": "보틀음료·밀크티 유리냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matte-black glass-door café beverage cooler filled with neat rows of milk tea bottles, sparkling water, and oat milk"
+        },
+        {
+          "id": "mo2k-c05-showcase-bingsu",
+          "nameKo": "눈꽃 빙수기 & 토핑 바",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact café shaved-ice bingsu machine beside chilled bowls of red bean, mango cubes, condensed milk, and mochi"
+        },
+        {
+          "id": "mo2k-c05-display-giftbox",
+          "nameKo": "쿠키틴·선물박스 진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boutique cream-and-gold bakery shelving displaying ribbon-tied pastel cookie tins, drip-bag boxes, and tumblers"
+        }
+      ]
+    },
+    "c05_b03": {
+      "title": "베이커리 빵 진열대·오븐·제빵실 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-bread-rack-wood",
+          "nameKo": "원목 3단 베이커리 빵 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm pine slatted 3-tier artisan bakery display loaded with crusty sourdough loaves, croissants, and golden baguettes"
+        },
+        {
+          "id": "mo2k-c05-bread-island-tbl",
+          "nameKo": "중앙 아일랜드 빵 진열 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Generous oak bakery center display table with woven baskets of salt bread, cinnamon rolls, pretzels, and tongs"
+        },
+        {
+          "id": "mo2k-c05-baguette-basket",
+          "nameKo": "바게트 대형 라탄 바구니",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall woven wicker floor basket bristling with crusty golden French baguettes wrapped in kraft paper"
+        },
+        {
+          "id": "mo2k-c05-deck-oven-3tier",
+          "nameKo": "3단 업소용 데크 제빵 오븐",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy stainless commercial 3-deck bakery oven with glowing warm interior windows showing rising loaves and digital dials"
+        },
+        {
+          "id": "mo2k-c05-cooling-rack-tray",
+          "nameKo": "제빵 이동식 식힘 랙(10단)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall rolling stainless sheet-pan bakery rack loaded with golden freshly baked croissants and cookies"
+        },
+        {
+          "id": "mo2k-c05-dough-mixer-pro",
+          "nameKo": "업소용 대형 스파이럴 반죽기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy cream-enameled commercial bakery dough mixer with large stainless bowl full of risen bread dough"
+        },
+        {
+          "id": "mo2k-c05-pastry-marble-tbl",
+          "nameKo": "제빵 대리석 반죽 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cool white-marble pastry chef worktable dusted with flour, rolled croissant triangles, rolling pin, and flour bins below"
+        },
+        {
+          "id": "mo2k-c05-bread-slicer",
+          "nameKo": "식빵 자동 슬라이서 기계",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact cream-and-steel commercial bread slicing machine with a golden pullman loaf resting on the chute"
+        },
+        {
+          "id": "mo2k-c05-proofer-cabinet",
+          "nameKo": "반죽 발효기 유리 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stainless glass-door bakery dough proofer cabinet misted with warm humidity and racked dough trays"
+        },
+        {
+          "id": "mo2k-c05-tray-tong-station",
+          "nameKo": "베이커리 쟁반·집게 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean wooden bakery entrance stand neatly stacked with wooden bread trays, parchment sheets, and steel tongs"
+        }
+      ]
+    },
+    "c05_b04": {
+      "title": "카페 카운터·픽업바·POS·키오스크 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-counter-pos-oak",
+          "nameKo": "원목 카페 주문 POS 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm slatted-oak café front order counter with slim tablet POS terminal, card reader, tip jar, and pastry jar"
+        },
+        {
+          "id": "mo2k-c05-counter-pickup",
+          "nameKo": "음료 픽업 바 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean terrazzo-top café pickup bar with two iced lattes, hot takeaway cups on wooden coaster, and bell"
+        },
+        {
+          "id": "mo2k-c05-counter-corner-cf",
+          "nameKo": "L자형 카페 바 코너 카운터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Corner espresso-bar counter joining front tile fascia with brushed steel worktop and knock-box"
+        },
+        {
+          "id": "mo2k-c05-condiment-station",
+          "nameKo": "셀프 냅킨·빨대·물 컨디먼트바",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Café self-service wood console with chilled water pitcher, paper cups, straw/lid towers, napkins, and trash chute"
+        },
+        {
+          "id": "mo2k-c05-kiosk-order-cafe",
+          "nameKo": "카페 무인 주문 키오스크",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek white-and-oak freestanding touch-screen café order kiosk displaying colorful drink menu and card slot"
+        },
+        {
+          "id": "mo2k-c05-tray-return-cab",
+          "nameKo": "퇴식구 트레이 반납 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Café self-return cabinet with top tray stack, ice-dump sink hole, and dual cup/trash chute doors"
+        },
+        {
+          "id": "mo2k-c05-cup-dispenser-bar",
+          "nameKo": "테이크아웃 컵·리드 디스펜서",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Matte-black countertop organizer holding 4 neat vertical stacks of iced cups, kraft sleeves, and dome lids"
+        },
+        {
+          "id": "mo2k-c05-menu-board-wood",
+          "nameKo": "원목 자석 카페 메뉴보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm oak wall-mounted café letterboard menu with crisp cream menu lines and coffee icons (Class B slim)"
+        },
+        {
+          "id": "mo2k-c05-menu-chalkboard",
+          "nameKo": "칠판 손글씨 카페 메뉴판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark green framed chalkboard wall menu with cute chalk coffee cup sketch and seasonal latte specials"
+        },
+        {
+          "id": "mo2k-c05-bell-pager-rack",
+          "nameKo": "진동벨 충전 거치대 스테이션",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact matte-black café counter charger holding a neat stack of glowing red-rimmed customer buzzers"
+        }
+      ]
+    },
+    "c05_b05": {
+      "title": "카페 테이블·의자·바스툴·부스 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-cafe-tbl-round-2p",
+          "nameKo": "2인 원형 대리석 카페테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic Parisian round white-marble bistro table on black cast-iron pedestal holding two lattes and croissant"
+        },
+        {
+          "id": "mo2k-c05-cafe-tbl-wood-2p",
+          "nameKo": "2인 사각 원목 카페테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak 2-seat square café table with iced americano, slice of cake, and tiny bud vase"
+        },
+        {
+          "id": "mo2k-c05-cafe-tbl-comm-6p",
+          "nameKo": "6인용 대형 공용 우드 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long communal live-edge walnut café work table with power outlet strip, laptops, and ceramic mugs"
+        },
+        {
+          "id": "mo2k-c05-cafe-booth-sofa",
+          "nameKo": "카페 창가 붙박이 벤치 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tufted caramel-leather café banquette booth sofa with warm oak trim and crisp seat depth"
+        },
+        {
+          "id": "mo2k-c05-cafe-chair-bentwd",
+          "nameKo": "곡목 토넷 카페 체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic curved dark-walnut bentwood bistro café chair with woven cane seat and slender legs"
+        },
+        {
+          "id": "mo2k-c05-cafe-chair-rattan",
+          "nameKo": "라탄 원목 감성 카페 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trendy Korean-café oak-and-cane Cesca cantilever chair with chrome tubular frame"
+        },
+        {
+          "id": "mo2k-c05-cafe-barstool-wd",
+          "nameKo": "원목 하이 바스툴 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tall round walnut bar stool with matte-black footrest ring for café window counter"
+        },
+        {
+          "id": "mo2k-c05-cafe-window-bar",
+          "nameKo": "창가 1인 바 카운터 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim oak window-facing café counter bar with 2 tucked stools, tablet stand, and iced latte"
+        },
+        {
+          "id": "mo2k-c05-cafe-lounge-low",
+          "nameKo": "낮은 캠핑·감성 카페 좌석",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Low minimalist walnut slat coffee table paired with low canvas sling lounge chair"
+        },
+        {
+          "id": "mo2k-c05-cafe-high-table",
+          "nameKo": "스탠딩 하이 원형 카페테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tall slim espresso-bar standing round table holding a tiny espresso cup and pastry napkin"
+        }
+      ]
+    },
+    "c05_b06": {
+      "title": "야외 테라스·어닝·입간판·파라솔 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-terrace-parasol",
+          "nameKo": "카페 대형 테라스 파라솔",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Striped cream-and-forest-green canvas outdoor café market umbrella over round bistro table with shaded footprint"
+        },
+        {
+          "id": "mo2k-c05-terrace-set-2p",
+          "nameKo": "야외 철제 테라스 테이블세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pastel-sage French metal outdoor café table with two matching slatted folding bistro chairs"
+        },
+        {
+          "id": "mo2k-c05-aframe-sign-cafe",
+          "nameKo": "원목 A형 카페 입간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "A-frame walnut sidewalk chalkboard sign showing cute hand-drawn steaming coffee cup and 'OPEN' text"
+        },
+        {
+          "id": "mo2k-c05-aframe-sign-metal",
+          "nameKo": "스틸 미니멀 카페 입간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trendy matte-white bent-steel street café signboard with minimalist dark coffee emblem"
+        },
+        {
+          "id": "mo2k-c05-awning-striped",
+          "nameKo": "카페 스트라이프 어닝 천막",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sloped cream-and-terracotta striped fabric storefront café awning with scalloped valance and eave shadow"
+        },
+        {
+          "id": "mo2k-c05-takeout-window",
+          "nameKo": "테이크아웃 픽업 슬라이딩 창",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm wooden café walk-up takeaway window shelf with tiny potted herbs, bell, and iced coffee"
+        },
+        {
+          "id": "mo2k-c05-patio-heater",
+          "nameKo": "야외 테라스 가스 히터",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall stainless mushroom-dome outdoor café patio heater with glowing amber heating mesh"
+        },
+        {
+          "id": "mo2k-c05-planter-divider",
+          "nameKo": "테라스 화분 파티션 박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long cedar café patio planter box overflowing with lush rosemary, lavender, and boxwood hedges"
+        },
+        {
+          "id": "mo2k-c05-terrace-bench-cf",
+          "nameKo": "카페 입구 원목 대기 벤치",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cozy weathered-oak storefront waiting bench with small canvas cushion and coffee cup"
+        },
+        {
+          "id": "mo2k-c05-neon-coffee-sign",
+          "nameKo": "벽걸이 커피 네온 사인",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim glowing warm-amber & pink café window neon sign shaped like a steaming coffee cup"
+        }
+      ]
+    },
+    "c05_b07": {
+      "title": "원두·티·굿즈·머천다이즈 진열 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-bean-shelf-retail",
+          "nameKo": "스페셜티 원두 패키지 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm oak café retail display shelf lined with colorful matte kraft coffee-bean bags and tasting cards"
+        },
+        {
+          "id": "mo2k-c05-tumbler-display",
+          "nameKo": "텀블러·머그 MD 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern white-and-oak café merchandise shelf displaying pastel insulated tumblers, ceramic mugs, and canvas totes"
+        },
+        {
+          "id": "mo2k-c05-tea-tin-wall",
+          "nameKo": "프리미엄 홍차·티 틴 진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boutique dark-wood tea-salon wall cabinet lined with color-coded cylindrical brass-lid loose-leaf tea tins"
+        },
+        {
+          "id": "mo2k-c05-burlap-bean-sacks",
+          "nameKo": "생두 마대자루 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plump stamped burlap green-coffee-bean sacks leaning against each other beside a wooden scoop"
+        },
+        {
+          "id": "mo2k-c05-bean-hopper-wall",
+          "nameKo": "벽걸이 원두 실린더 디스펜서",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Four clear acrylic gravity coffee-bean dispensers filled with light-to-dark roasted beans mounted on wood"
+        },
+        {
+          "id": "mo2k-c05-jam-honey-rack",
+          "nameKo": "수제 잼·스프레드 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic wooden tiered bakery shelf stocked with jewel-toned strawberry jam, honey, and lemon curd jars"
+        },
+        {
+          "id": "mo2k-c05-vinyl-cafe-corner",
+          "nameKo": "LP 청음 카페 오디오 코너",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm walnut café music console with vintage speakers, turntable, and crate of jazz vinyls"
+        },
+        {
+          "id": "mo2k-c05-book-mag-cafe",
+          "nameKo": "카페 매거진·아트북 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slanted oak café magazine display wall rack showcasing colorful Kinfolk-style lifestyle periodicals"
+        },
+        {
+          "id": "mo2k-c05-postcard-spinner",
+          "nameKo": "엽서·스티커 회전 진열대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Countertop/floor brass wire spinning rack holding colorful illustrated indie café postcards"
+        },
+        {
+          "id": "mo2k-c05-coffee-sample-bar",
+          "nameKo": "원두 시향 아로마 테이블",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact tasting counter holding 4 glass cloche domes over whole roasted beans with small flavor cards"
+        }
+      ]
+    },
+    "c05_b08": {
+      "title": "디저트·케이크·음료 테이블 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-tray-latte-cake",
+          "nameKo": "라떼아트 & 딸기케이크 쟁반",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Oval wooden café serving tray with heart-art latte mug, fork, and slice of strawberry shortcake"
+        },
+        {
+          "id": "mo2k-c05-tray-iced-croiss",
+          "nameKo": "아이스라떼 & 크루아상 쟁반",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Clean café tray holding tall layered iced latte with straw and flaky golden butter croissant"
+        },
+        {
+          "id": "mo2k-c05-afternoontea-3t",
+          "nameKo": "3단 애프터눈 티 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Elegant gold 3-tier afternoon-tea tower loaded with finger sandwiches, scones, and pastel macarons"
+        },
+        {
+          "id": "mo2k-c05-bingsu-bowl-mango",
+          "nameKo": "망고 눈꽃빙수 & 연유 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Brass bowl piled high with golden cubed mango bingsu topped with ice cream scoop and mini pitcher"
+        },
+        {
+          "id": "mo2k-c05-waffle-icecream",
+          "nameKo": "아이스크림 크로플 접시",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Ceramic dessert plate with crispy caramelized croffle topped with vanilla scoop and berries"
+        },
+        {
+          "id": "mo2k-c05-cake-whole-box",
+          "nameKo": "리본 케이크 박스 & 촛불",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Crisp pastel-cream patisserie square cake box tied with crimson satin ribbon bow"
+        },
+        {
+          "id": "mo2k-c05-drink-carrier-4",
+          "nameKo": "4구 테이크아웃 커피 캐리어",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Kraft cardboard 4-cup café drink carrier holding two hot sleeved cups and two iced drinks"
+        },
+        {
+          "id": "mo2k-c05-pancake-souffle",
+          "nameKo": "수플레 팬케이크 브런치",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Fluffy jiggly Japanese soufflé pancake stack dusted with powdered sugar, butter pat, and maple syrup"
+        },
+        {
+          "id": "mo2k-c05-matcha-whisk-set",
+          "nameKo": "말차 라떼 다완·차선 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Dark stoneware chawan bowl with vibrant green frothy matcha beside bamboo chasen whisk"
+        },
+        {
+          "id": "mo2k-c05-cookie-jar-glass",
+          "nameKo": "카운터 유리 쿠키 항아리",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Round clear glass apothecary counter jar overflowing with chunky chocolate-chip cookies"
+        }
+      ]
+    },
+    "c05_b09": {
+      "title": "카페 주방·백오피스·청소·배달 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-under-fridge-cf",
+          "nameKo": "바 아래 테이블 냉장고",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial brushed-steel under-counter café worktable refrigerator with milk cartons and pitchers on top"
+        },
+        {
+          "id": "mo2k-c05-sink-bar-rinser",
+          "nameKo": "바리스타 피처린서 싱크대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact stainless café bar sink with built-in milk-pitcher rinser, tall faucet, and sanitizer bottle"
+        },
+        {
+          "id": "mo2k-c05-dishwash-cafe",
+          "nameKo": "업소용 언더카운터 식기세척기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed-steel front-door commercial glasswasher with steam gauge and blue cup rack resting on top"
+        },
+        {
+          "id": "mo2k-c05-milk-crate-stack",
+          "nameKo": "우유 크레이트·원두박스 적재",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked blue plastic café milk crates filled with fresh milk cartons beside kraft coffee bean boxes"
+        },
+        {
+          "id": "mo2k-c05-apron-hook-wall",
+          "nameKo": "바리스타 앞치마 벽걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wooden café backroom peg rail hung with denim and olive canvas barista aprons and kitchen towels"
+        },
+        {
+          "id": "mo2k-c05-cup-wash-rack",
+          "nameKo": "머그잔 세척 랙 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling grey commercial dishwasher rack stacked high with sparkling inverted café ceramic mugs"
+        },
+        {
+          "id": "mo2k-c05-delivery-pack-st",
+          "nameKo": "배달 포장 스테이션 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact packing counter with kraft delivery bags, cup sealing tape, insulated pouches, and receipt printer"
+        },
+        {
+          "id": "mo2k-c05-espresso-knockbox",
+          "nameKo": "스탠딩 커피 찌꺼기 넉박스",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall matte-black commercial barista espresso knock-box chute with rubber knock bar and coffee grounds"
+        },
+        {
+          "id": "mo2k-c05-water-filter-sys",
+          "nameKo": "업소용 정수 필터 시스템",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Triple vertical commercial café water-filtration cartridges mounted neatly with braided supply hoses"
+        },
+        {
+          "id": "mo2k-c05-menu-stand-floor",
+          "nameKo": "입구 스탠딩 메뉴 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sleek brass-and-walnut floor podium stand displaying an open café brunch & dessert menu"
+        }
+      ]
+    },
+    "c05_b10": {
+      "title": "카페 인테리어 조명·장식·포토존 10종",
+      "items": [
+        {
+          "id": "mo2k-c05-pendant-light-3",
+          "nameKo": "3구 글라스 펜던트 조명",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Ceiling-suspended bar holding three warm glowing ribbed amber-glass café pendant lamps"
+        },
+        {
+          "id": "mo2k-c05-wall-shelf-cups",
+          "nameKo": "카페 머그·원두 벽 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier oak café wall shelf lined with stacked pastel espresso cups, drippers, and small trailing ivy"
+        },
+        {
+          "id": "mo2k-c05-photo-mirror-cf",
+          "nameKo": "카페 포토존 영문 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Trendy arched full-length café selfie mirror with tiny cream lettering and dried flowers beside base"
+        },
+        {
+          "id": "mo2k-c05-flower-cart-cf",
+          "nameKo": "카페 입구 생화 데코 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Charming wooden flower-café cart filled with zinc buckets of tulips, daisies, and eucalyptus"
+        },
+        {
+          "id": "mo2k-c05-plant-olive-cafe",
+          "nameKo": "카페 대형 토분 올리브나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Large weathered Mediterranean terracotta planter with sculptural silvery-green café olive tree"
+        },
+        {
+          "id": "mo2k-c05-espresso-art-frm",
+          "nameKo": "커피 추출 일러스트 액자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slim walnut framed minimalist botanical coffee-bean and moka-pot illustration poster (Class B)"
+        },
+        {
+          "id": "mo2k-c05-open-sign-hang",
+          "nameKo": "유리문 OPEN·CLOSED 걸이",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Wooden hanging café door plaque painted deep forest green with crisp cream 'OPEN' lettering"
+        },
+        {
+          "id": "mo2k-c05-coat-basket-seat",
+          "nameKo": "좌석 옆 가방 보관 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact foldable canvas-and-wood café floor basket designed for guests' handbags beside chairs"
+        },
+        {
+          "id": "mo2k-c05-speaker-vintage-cf",
+          "nameKo": "카페 벽걸이 빈티지 스피커",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Warm walnut bookshelf café audio speaker with woven cream grille and brass badge"
+        },
+        {
+          "id": "mo2k-c05-wifi-qr-stand",
+          "nameKo": "와이파이·QR 테이블 스탠드",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Tiny walnut acrylic café counter plaque displaying crisp mini Wi-Fi icon and QR square"
+        }
+      ]
+    }
+  }
+}

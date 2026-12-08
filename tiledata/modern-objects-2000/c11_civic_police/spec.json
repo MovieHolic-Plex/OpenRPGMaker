@@ -1,0 +1,3179 @@
+{
+  "packId": "mo2k-c11-civic-police",
+  "title": "현대 오브젝트 2000 C11 — 경찰·소방·법원·은행 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (경찰·소방·법원·은행, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C11 (경찰·소방·법원·은행), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c11",
+    "3/4",
+    "object-gen-v2",
+    "공공",
+    "경찰",
+    "소방",
+    "은행"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c11-police-front-desk",
+      "name": "경찰서·지구대 민원 안내데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰서·지구대 민원 안내데스크 (경찰·소방·법원·은행 · c11_b01) — Authoritative navy-and-oak police station reception counter with gold badge emblem, slim dual monitors, and glass barrier",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서·지구대 민원 안내데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-detective-desk",
+      "name": "형사과 강력팀 수사 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "형사과 강력팀 수사 책상 (경찰·소방·법원·은행 · c11_b01) — Busy detective desk piled with manila case files, slim monitor, coffee mug, evidence bags, and metal desk lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "형사과 강력팀 수사 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-cork-case-board",
+      "name": "강력계 수사 사건현황판(실연결)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강력계 수사 사건현황판(실연결) (경찰·소방·법원·은행 · c11_b01) — Classic detective investigation corkboard pinned with suspect photos, city street map, sticky notes, and red yarn threads",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "강력계 수사 사건현황판(실연결)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-wanted-poster-brd",
+      "name": "경찰서 공개수배 전단 게시판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰서 공개수배 전단 게시판 (경찰·소방·법원·은행 · c11_b01) — Glass-fronted police lobby bulletin board displaying numbered wanted-suspect posters and safety flyers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서 공개수배 전단 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-evidence-locker",
+      "name": "증거물 보관실 철제 랙 & 박스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "증거물 보관실 철제 랙 & 박스 (경찰·소방·법원·은행 · c11_b01) — Heavy steel police evidence-room shelving stacked with numbered white evidence boxes and yellow bio-seal bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "증거물 보관실 철제 랙 & 박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-weapon-armory-cab",
+      "name": "경찰서 무기고·장구류 보안캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "경찰서 무기고·장구류 보안캐비닛 (경찰·소방·법원·은행 · c11_b01) — Reinforced dark-slate police equipment cabinet behind mesh door displaying riot shields, batons, vests, and radios",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서 무기고·장구류 보안캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-radio-dispatch-ds",
+      "name": "112 종합상황실 무전·관제 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "112 종합상황실 무전·관제 데스크 (경찰·소방·법원·은행 · c11_b01) — Police 112 emergency dispatch console with 3 glowing city-tracking screens, desk microphone, and radio charging dock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "112 종합상황실 무전·관제 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-radio-charger-rk",
+      "name": "경찰 무전기·바디캠 충전 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰 무전기·바디캠 충전 거치대 (경찰·소방·법원·은행 · c11_b01) — Compact police squad-room wall shelf holding 6 charging walkie-talkies with green LEDs and clipped bodycams",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰 무전기·바디캠 충전 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-police-locker-rm",
+      "name": "지구대 경찰관 개인장비 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지구대 경찰관 개인장비 사물함 (경찰·소방·법원·은행 · c11_b01) — Navy steel police station locker bank with one ajar door revealing a blue uniform shirt, peaked cap, and utility belt",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "지구대 경찰관 개인장비 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-breathalyzer-st",
+      "name": "교통과 음주측정·단속 장비함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교통과 음주측정·단속 장비함 (경찰·소방·법원·은행 · c11_b01) — Police traffic-unit rolling gear case displaying glowing red traffic batons, neon safety vests, and breathalyzer kit",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "교통과 음주측정·단속 장비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-interrog-table",
+      "name": "경찰서 취조실 스틸 테이블 & 의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰서 취조실 스틸 테이블 & 의자 (경찰·소방·법원·은행 · c11_b02) — Stark bolted stainless police interrogation table with 2 metal chairs, audio recorder, case folder, and spotlight pool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서 취조실 스틸 테이블 & 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-mugshot-backdrop",
+      "name": "머그샷 신장 측정 배경 & 카메라",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "머그샷 신장 측정 배경 & 카메라 (경찰·소방·법원·은행 · c11_b02) — Classic lined height-chart police booking mugshot wall backdrop paired with a tripod camera and number slate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "머그샷 신장 측정 배경 & 카메라"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-jail-cell-bars",
+      "name": "경찰서 유치장 철창문 & 칸막이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경찰서 유치장 철창문 & 칸막이 (경찰·소방·법원·은행 · c11_b02) — Heavy gunmetal-steel police holding-cell vertical bar partition with sliding lock door and food-tray slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서 유치장 철창문 & 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-jail-bunk-bench",
+      "name": "유치장 철제 침상 & 담요",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유치장 철제 침상 & 담요 (경찰·소방·법원·은행 · c11_b02) — Bolted grey steel holding-cell bench bunk topped with a neatly folded olive-grey wool blanket and flat pillow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "유치장 철제 침상 & 담요"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-oneway-obs-desk",
+      "name": "취조실 관찰실 녹화·오디오 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "취조실 관찰실 녹화·오디오 콘솔 (경찰·소방·법원·은행 · c11_b02) — Dark observation-room desk under a mirrored glass panel with twin recording monitors, audio mixer, and headphones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "취조실 관찰실 녹화·오디오 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fingerprint-kiosk",
+      "name": "지문 채취·신원조회 라이브스캐너",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지문 채취·신원조회 라이브스캐너 (경찰·소방·법원·은행 · c11_b02) — Modern police booking station digital fingerprint glass scanner unit with glowing cyan platen and slim monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "지문 채취·신원조회 라이브스캐너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-csi-evidence-kit",
+      "name": "과학수사대(CSI) 현장감식 키트 & 마커",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과학수사대(CSI) 현장감식 키트 & 마커 (경찰·소방·법원·은행 · c11_b02) — Open aluminum forensic CSI briefcase surrounded by numbered yellow crime-scene evidence tents and dusting brush",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "과학수사대(CSI) 현장감식 키트 & 마커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-police-line-tape",
+      "name": "폴리스라인 통제선 & 경광등 삼각대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폴리스라인 통제선 & 경광등 삼각대 (경찰·소방·법원·은행 · c11_b02) — Pair of orange safety cones strung with bright yellow 'POLICE LINE' barrier tape beside a flashing amber beacon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "폴리스라인 통제선 & 경광등 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-polygraph-desk",
+      "name": "거짓말탐지기(폴리그래프) 검사대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거짓말탐지기(폴리그래프) 검사대 (경찰·소방·법원·은행 · c11_b02) — Compact forensic examination table holding a multi-channel polygraph waveform recorder and sensor cuffs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "거짓말탐지기(폴리그래프) 검사대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-metal-detector-gt",
+      "name": "청사·법원 입구 문형 금속탐지기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청사·법원 입구 문형 금속탐지기 (경찰·소방·법원·은행 · c11_b02) — Walk-through grey security archway metal detector gate with glowing green/red zone indicators and tray table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "청사·법원 입구 문형 금속탐지기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-gear-rack",
+      "name": "소방서 방화복·헬멧 출동 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "소방서 방화복·헬멧 출동 거치대 (경찰·소방·법원·은행 · c11_b03) — Red wire firehouse turnout-gear rack neatly hanging yellow-striped bunker coats, red helmets, and rubber fire boots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방서 방화복·헬멧 출동 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-pole-brass",
+      "name": "소방서 2층 출동용 황동 슬라이드봉",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "소방서 2층 출동용 황동 슬라이드봉 (경찰·소방·법원·은행 · c11_b03) — Iconic gleaming vertical brass fire-station sliding pole anchored into a circular red-and-yellow floor landing pad",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방서 2층 출동용 황동 슬라이드봉"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-scba-air-rack",
+      "name": "소방용 공기호흡기(SCBA) 충전 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소방용 공기호흡기(SCBA) 충전 랙 (경찰·소방·법원·은행 · c11_b03) — Fire-station yellow cylinder storage rack loaded with high-pressure yellow SCBA air tanks and full-face masks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방용 공기호흡기(SCBA) 충전 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-hose-dryer",
+      "name": "소방호스 건조·보관 릴 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소방호스 건조·보관 릴 카트 (경찰·소방·법원·은행 · c11_b03) — Red steel firehouse mobile hose rack stacked with neatly coiled white-and-crimson fire hoses and brass nozzles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방호스 건조·보관 릴 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-rescue-jaws-table",
+      "name": "119 구조대 유압절단기·장비 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "119 구조대 유압절단기·장비 작업대 (경찰·소방·법원·은행 · c11_b03) — Red-steel firehouse rescue bench displaying hydraulic jaws-of-life spreader, circular rescue saw, axe, and rope coils",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "119 구조대 유압절단기·장비 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-dispatch-brd",
+      "name": "119 소방 상황판 & 출동 경보등",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "119 소방 상황판 & 출동 경보등 (경찰·소방·법원·은행 · c11_b03) — Fire-station wall dispatch board showing glowing city sector alarm map, unit status lights, and red bell strobe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "119 소방 상황판 & 출동 경보등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-ext-cabinet",
+      "name": "건물 실내 옥내소화전함(빨강)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "건물 실내 옥내소화전함(빨강) (경찰·소방·법원·은행 · c11_b03) — Recessed crimson indoor building fire-hydrant hose cabinet with red alarm beacon, push button, and hose reel icon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "건물 실내 옥내소화전함(빨강)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-hazmat-barrel-kit",
+      "name": "화학구조대 방재키트 & 흡착포함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화학구조대 방재키트 & 흡착포함 (경찰·소방·법원·은행 · c11_b03) — Bright yellow hazmat spill-response wheeled bin beside folded yellow protective chemical suit and hazard cones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "화학구조대 방재키트 & 흡착포함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-bunk-dorm",
+      "name": "소방서 대기실 2층 침대 & 비상등",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "소방서 대기실 2층 침대 & 비상등 (경찰·소방·법원·은행 · c11_b03) — Sturdy navy-steel firehouse crew bunk bed with crisp red-stripe blankets and quick-step rubber boots below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방서 대기실 2층 침대 & 비상등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-fire-helmet-shelf",
+      "name": "소방 안전교육 마네킹·소화기 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소방 안전교육 마네킹·소화기 세트 (경찰·소방·법원·은행 · c11_b03) — Fire-safety training corner displaying three red fire extinguishers, demo smoke alarm, and safety instruction board",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "소방 안전교육 마네킹·소화기 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-judge-bench-lg",
+      "name": "법정 판사석 대형 원목 법대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "법정 판사석 대형 원목 법대 (경찰·소방·법원·은행 · c11_b04) — Imposing elevated dark-walnut courtroom judge's bench with brass balance-scales crest, wooden gavel, and microphone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 판사석 대형 원목 법대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-witness-stand",
+      "name": "법정 증인석 박스 & 마이크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "법정 증인석 박스 & 마이크 (경찰·소방·법원·은행 · c11_b04) — Paneled mahogany courtroom witness box with padded leather chair, gooseneck mic, and brass nameplate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 증인석 박스 & 마이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-counsel-table-law",
+      "name": "검사·변호인석 원목 테이블 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검사·변호인석 원목 테이블 세트 (경찰·소방·법원·은행 · c11_b04) — Formal walnut courtroom counsel table lined with thick law binders, leather briefcase, laptop, and two wooden armchairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "검사·변호인석 원목 테이블 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-court-pew-gallery",
+      "name": "법정 방청석 원목 장의자(4인)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "법정 방청석 원목 장의자(4인) (경찰·소방·법원·은행 · c11_b04) — Classic polished oak courtroom spectator bench pew with carved end panels and burgundy seat cushion",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 방청석 원목 장의자(4인)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-jury-box-2tier",
+      "name": "법정 2단 배심원석 박스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "법정 2단 배심원석 박스 (경찰·소방·법원·은행 · c11_b04) — Two-tier walnut courtroom jury box enclosed by low paneling with 6 leather swivel chairs and notepad ledge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 2단 배심원석 박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-court-bar-rail",
+      "name": "법정 원목 방청 구분 난간 & 문",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "법정 원목 방청 구분 난간 & 문 (경찰·소방·법원·은행 · c11_b04) — Classic dark-wood courtroom balustrade rail with twin brass-hinged swinging center gates separating the bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 원목 방청 구분 난간 & 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-court-seal-emblem",
+      "name": "법정 벽면 사법부 저울 문장 부조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "법정 벽면 사법부 저울 문장 부조 (경찰·소방·법원·은행 · c11_b04) — Dignified circular gold-and-walnut courtroom wall emblem featuring the balanced Scales of Justice",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법정 벽면 사법부 저울 문장 부조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-stenographer-desk",
+      "name": "법원 속기사 속기키보드 데스크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "법원 속기사 속기키보드 데스크 (경찰·소방·법원·은행 · c11_b04) — Compact courtroom clerk & stenographer desk holding a tripod steno machine, slim monitor, and stamp pad",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법원 속기사 속기키보드 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-law-bookshelf-set",
+      "name": "법률사무소 육법전서·판례집 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "법률사무소 육법전서·판례집 서가 (경찰·소방·법원·은행 · c11_b04) — Tall mahogany law-firm bookcase densely lined with matching burgundy & navy gold-stamped legal volumes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "법률사무소 육법전서·판례집 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-gavel-scales-ped",
+      "name": "판사봉·정의의 저울 장식 협탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "판사봉·정의의 저울 장식 협탁 (경찰·소방·법원·은행 · c11_b04) — Walnut judicial side pedestal displaying a gleaming brass Scales of Justice statue beside a wooden gavel block",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "판사봉·정의의 저울 장식 협탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-bank-teller-cnt",
+      "name": "은행 2구 방탄유리 텔러 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 2구 방탄유리 텔러 창구 (경찰·소방·법원·은행 · c11_b05) — Refined marble-and-walnut bank teller counter with tall clear security glass screen, speak-through vents, and cash trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 2구 방탄유리 텔러 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-atm-machine-single",
+      "name": "은행 365코너 ATM 현금인출기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 365코너 ATM 현금인출기 (경찰·소방·법원·은행 · c11_b05) — Classic royal-blue and silver bank ATM kiosk with glowing cyan touch screen, metal keypad, card slot, and cash dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 365코너 ATM 현금인출기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-atm-booth-twin",
+      "name": "은행 2연식 ATM 부스 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 2연식 ATM 부스 파티션 (경찰·소방·법원·은행 · c11_b05) — Illuminated dual-bay bank ATM wall alcove framed with privacy dividers and glowing 'ATM' header bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 2연식 ATM 부스 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-bank-vault-door",
+      "name": "은행 지하 대형 원형 강철 금고문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 지하 대형 원형 강철 금고문 (경찰·소방·법원·은행 · c11_b05) — Massive brushed-steel bank vault circular door framed in reinforced steel with gleaming brass spoked lock wheel & bolts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 지하 대형 원형 강철 금고문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-deposit-box-wall",
+      "name": "은행 대여금고 스텐 사물함 벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 대여금고 스텐 사물함 벽 (경찰·소방·법원·은행 · c11_b05) — Grid of gleaming brushed-steel bank safe-deposit boxes with dual keyholes and one pulled-out metal strongbox",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 대여금고 스텐 사물함 벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-bank-queue-kiosk",
+      "name": "은행 번호표 발권기 & 대기전광판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 번호표 발권기 & 대기전광판 (경찰·소방·법원·은행 · c11_b05) — Sleek navy-and-white bank lobby ticket dispenser kiosk printing numbered white slips beside a red LED counter display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 번호표 발권기 & 대기전광판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-bank-slip-desk",
+      "name": "은행 입출금 전표 작성 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은행 입출금 전표 작성 스탠드 (경찰·소방·법원·은행 · c11_b05) — Standing wood-and-glass bank lobby writing desk stocked with deposit slips, chained ballpoint pens, and waste slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 입출금 전표 작성 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-cash-counter-tbl",
+      "name": "은행 화폐계수기·지폐다발 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은행 화폐계수기·지폐다발 카트 (경찰·소방·법원·은행 · c11_b05) — Back-office bank cash-handling cart holding an electric bill-counting machine, banded stacks of crisp banknotes, and coin rolls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 화폐계수기·지폐다발 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-forex-rate-board",
+      "name": "은행 벽걸이 실시간 환율 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은행 벽걸이 실시간 환율 전광판 (경찰·소방·법원·은행 · c11_b05) — Crisp dark-navy LED currency exchange rate board glowing amber/green rates for USD, EUR, JPY, and GBP",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 벽걸이 실시간 환율 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-gold-bullion-cart",
+      "name": "금고실 골드바·현금수송 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금고실 골드바·현금수송 트롤리 (경찰·소방·법원·은행 · c11_b05) — Heavy-duty steel vault trolley neatly stacked with gleaming gold bullion bars and sealed navy armored cash bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "금고실 골드바·현금수송 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-post-counter-red",
+      "name": "우체국 접수·소포 저울 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "우체국 접수·소포 저울 카운터 (경찰·소방·법원·은행 · c11_b06) — Crisp crimson-and-white post office service counter with built-in digital parcel scale, slim monitor, and stamp tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "우체국 접수·소포 저울 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-post-pack-table",
+      "name": "우체국 택배 포장대(박스·테이프)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우체국 택배 포장대(박스·테이프) (경찰·소방·법원·은행 · c11_b06) — Post-office self-packing station stocked with red-printed official parcel boxes, tape dispenser, scissors, and bubble wrap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "우체국 택배 포장대(박스·테이프)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-post-po-boxes",
+      "name": "우체국 개인 사서함 벽면(P.O. Box)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우체국 개인 사서함 벽면(P.O. Box) (경찰·소방·법원·은행 · c11_b06) — Classic grid of brass-and-steel post-office P.O. Box lockers with small numbered glass windows showing envelopes inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "우체국 개인 사서함 벽면(P.O. Box)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-post-mail-cage",
+      "name": "우체국 소포·우편물 롤테이너 케이지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우체국 소포·우편물 롤테이너 케이지 (경찰·소방·법원·은행 · c11_b06) — Wheeled red-mesh postal sorting roll-cage piled high with taped cardboard parcels and canvas mail sacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "우체국 소포·우편물 롤테이너 케이지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-mailbox-red-kr",
+      "name": "우체국 앞 빨간 우체통(스탠드형)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "우체국 앞 빨간 우체통(스탠드형) (경찰·소방·법원·은행 · c11_b06) — Iconic bright-crimson standing street postbox with twin mail slots, rounded weather hood, and white postal emblem",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "우체국 앞 빨간 우체통(스탠드형)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-civic-desk-gov",
+      "name": "주민센터·구청 민원발급 창구",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "주민센터·구청 민원발급 창구 (경찰·소방·법원·은행 · c11_b06) — Welcoming oak-and-blue municipal citizen-service counter with dual slim screens, glass divider, and 'CIVIL SERVICE' header",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "주민센터·구청 민원발급 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-civic-doc-kiosk",
+      "name": "주민센터 무인민원발급기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주민센터 무인민원발급기 (경찰·소방·법원·은행 · c11_b06) — Official sky-blue and white government unattended certificate kiosk with fingerprint reader, screen, and paper tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "주민센터 무인민원발급기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-voting-booth-2p",
+      "name": "선거 투표소 기표대 2연식",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "선거 투표소 기표대 2연식 (경찰·소방·법원·은행 · c11_b06) — Pair of clean white-and-navy civic election privacy voting booths with curtain flaps and ballot stamp ledge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "선거 투표소 기표대 2연식"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-ballot-box-seal",
+      "name": "선거 투표함 & 참관인 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선거 투표함 & 참관인 테이블 (경찰·소방·법원·은행 · c11_b06) — Official reinforced white-and-blue locked civic election ballot box with red security seal and top paper slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "선거 투표함 & 참관인 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-civic-brochure-rk",
+      "name": "관공서 행정안내 팸플릿 진열대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "관공서 행정안내 팸플릿 진열대 (경찰·소방·법원·은행 · c11_b06) — Clean metal municipal lobby literature stand neatly stocked with colorful public-service guides and city maps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "관공서 행정안내 팸플릿 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-press-podium-mics",
+      "name": "청사 브리핑룸 기자회견 연단",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청사 브리핑룸 기자회견 연단 (경찰·소방·법원·은행 · c11_b07) — Official navy-and-wood government press briefing lectern clustered with 5 broadcast microphones and city crest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "청사 브리핑룸 기자회견 연단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-press-backdrop-w",
+      "name": "기자회견장 공식 포토월 백드롭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기자회견장 공식 포토월 백드롭 (경찰·소방·법원·은행 · c11_b07) — Crisp royal-blue official municipal press-conference step-and-repeat backdrop wall flanked by twin standing flags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "기자회견장 공식 포토월 백드롭"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-council-desk-arc",
+      "name": "시의회 의원석 명패·마이크 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시의회 의원석 명패·마이크 데스크 (경찰·소방·법원·은행 · c11_b07) — Formal walnut city-council chamber desk row with 3 brass member nameplates, gooseneck microphones, and voting buttons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "시의회 의원석 명패·마이크 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-mayor-desk-hall",
+      "name": "시장실·기관장 접견 탁자 & 국기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시장실·기관장 접견 탁자 & 국기 (경찰·소방·법원·은행 · c11_b07) — Dignified municipal hall diplomatic reception table with two cream armchairs, tea service, and mini desk flags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "시장실·기관장 접견 탁자 & 국기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-embassy-crest-pd",
+      "name": "대사관·영사관 비자 접수 창구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대사관·영사관 비자 접수 창구 (경찰·소방·법원·은행 · c11_b07) — Secure marble-and-glass embassy visa window with document pass-through tray, passport stack, and crest seal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "대사관·영사관 비자 접수 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-security-xray-cv",
+      "name": "청사·대사관 입구 X-ray 가방검색대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청사·대사관 입구 X-ray 가방검색대 (경찰·소방·법원·은행 · c11_b07) — Civic building security baggage X-ray tunnel with dark lead curtains, conveyor rollers, and glowing orange-blue scan monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "청사·대사관 입구 X-ray 가방검색대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-archive-scroll-cb",
+      "name": "시청 기록보존소 토지대장 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "시청 기록보존소 토지대장 서가 (경찰·소방·법원·은행 · c11_b07) — High-density municipal records steel rolling archive shelf packed with dated ledger binders and rolled cadastral maps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "시청 기록보존소 토지대장 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-city-diorama-case",
+      "name": "시청 로비 도시개발 디오라마 유리관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시청 로비 도시개발 디오라마 유리관 (경찰·소방·법원·은행 · c11_b07) — Illuminated glass civic exhibition table showcasing a miniature urban-planning model with tiny buildings, roads, and river",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "시청 로비 도시개발 디오라마 유리관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-diploma-honor-wl",
+      "name": "청사 명예의 전당·역대기관장 액자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청사 명예의 전당·역대기관장 액자 (경찰·소방·법원·은행 · c11_b07) — Formal wood-paneled hall of honor wall featuring framed official portraits and brass commemorative plaques",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "청사 명예의 전당·역대기관장 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-ribbon-cut-stand",
+      "name": "관공서 개관식 테이프커팅 기둥 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "관공서 개관식 테이프커팅 기둥 세트 (경찰·소방·법원·은행 · c11_b07) — Pair of gold ceremonial stanchions stretching a wide crimson satin ribbon with rosette bows and golden scissors tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "관공서 개관식 테이프커팅 기둥 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-realtor-window-ls",
+      "name": "공인중개사 매물 시세 안내보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공인중개사 매물 시세 안내보드 (경찰·소방·법원·은행 · c11_b08) — Brightly illuminated Korean real-estate office window display tiled with apartment floorplan cards and price tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "공인중개사 매물 시세 안내보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-realtor-desk-map",
+      "name": "부동산 중개사 상담 책상 & 지적도",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부동산 중개사 상담 책상 & 지적도 (경찰·소방·법원·은행 · c11_b08) — Real-estate agency consultation desk spread with color neighborhood zoning map, contract folder, stamp, and monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "부동산 중개사 상담 책상 & 지적도"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-bank-loan-booth",
+      "name": "은행 프라이빗 자산관리(PB) 상담대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은행 프라이빗 자산관리(PB) 상담대 (경찰·소방·법원·은행 · c11_b08) — Upscale walnut-and-cream private banking consultation desk with two leather guest chairs, tablet, and coffee service",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 프라이빗 자산관리(PB) 상담대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-insurance-desk",
+      "name": "세무·회계사무소 결산 장부 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "세무·회계사무소 결산 장부 책상 (경찰·소방·법원·은행 · c11_b08) — Accountant desk stocked with paper-roll desktop calculator, neat receipt binders, slim spreadsheet monitor, and rubber stamps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "세무·회계사무소 결산 장부 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-notary-seal-desk",
+      "name": "공증사무소 인감·도장 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공증사무소 인감·도장 캐비닛 (경찰·소방·법원·은행 · c11_b08) — Traditional-modern legal notary counter holding brass embossing seal press, red ink pad, certificate tubes, and wax stamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "공증사무소 인감·도장 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-pawnshop-cage",
+      "name": "전당포·환전소 철창 쇼케이스 카운터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전당포·환전소 철창 쇼케이스 카운터 (경찰·소방·법원·은행 · c11_b08) — Gritty urban currency-exchange & pawnshop security glass counter displaying gold watches, cameras, and exchange sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "전당포·환전소 철창 쇼케이스 카운터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-stock-ticker-wall",
+      "name": "증권사 객장 대형 주가 시세전광판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "증권사 객장 대형 주가 시세전광판 (경찰·소방·법원·은행 · c11_b08) — Sleek dark securities brokerage wall board flashing crisp red-up and blue-down stock indices and scrolling ticker line",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "증권사 객장 대형 주가 시세전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-atm-outdoor-kiosk",
+      "name": "거리 독립형 유리 부스 ATM",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 독립형 유리 부스 ATM (경찰·소방·법원·은행 · c11_b08) — Compact glass-and-blue standalone sidewalk ATM shelter kiosk with illuminated top canopy and security mirror",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "거리 독립형 유리 부스 ATM"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-key-safe-realtor",
+      "name": "부동산·관리사무소 열쇠 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부동산·관리사무소 열쇠 보관함 (경찰·소방·법원·은행 · c11_b08) — Wall-mounted open steel key cabinet organized with rows of color-tagged apartment and office keys",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "부동산·관리사무소 열쇠 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-coin-exchange-m",
+      "name": "은행 동전교환기·지폐교환기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 동전교환기·지폐교환기 (경찰·소방·법원·은행 · c11_b08) — Brushed-steel and blue bank lobby automatic coin-sorting and bill-changer kiosk with coin hopper tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "은행 동전교환기·지폐교환기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-guard-booth-sm",
+      "name": "아파트·주차장 경비초소 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트·주차장 경비초소 부스 (경찰·소방·법원·은행 · c11_b09) — Compact blue-and-white security guard booth with sliding service window, small desk monitor, and roof strobe lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "아파트·주차장 경비초소 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-cctv-bms-console",
+      "name": "빌딩 방재실 CCTV·화재수신반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빌딩 방재실 CCTV·화재수신반 (경찰·소방·법원·은행 · c11_b09) — Building control-room steel fire-alarm annunciator panel & 4-way CCTV security desk glowing red/green indicator lamps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "빌딩 방재실 CCTV·화재수신반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-parking-boom-gate",
+      "name": "주차장 자동 차단기 바 & 정산기",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "주차장 자동 차단기 바 & 정산기 (경찰·소방·법원·은행 · c11_b09) — Yellow-and-black striped motorized parking-lot barrier gate arm beside a grey license-plate payment bollard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "주차장 자동 차단기 바 & 정산기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-emergency-shelter",
+      "name": "민방위·지하철 비상구호장비함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "민방위·지하철 비상구호장비함 (경찰·소방·법원·은행 · c11_b09) — Bright yellow-and-green subway/civic civil-defense locker glass cabinet packed with gas masks, flashlights, and mega-phone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "민방위·지하철 비상구호장비함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-sandbag-flood-st",
+      "name": "수해방지 모래주머니·양수기 거치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수해방지 모래주머니·양수기 거치 (경찰·소방·법원·은행 · c11_b09) — Stacked beige flood-barrier sandbags beside a compact yellow municipal emergency water-pump box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "수해방지 모래주머니·양수기 거치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-snow-salt-bin",
+      "name": "제설함(염화칼슘·제설삽 보관함)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "제설함(염화칼슘·제설삽 보관함) (경찰·소방·법원·은행 · c11_b09) — Iconic bright-yellow Korean sidewalk winter de-icing salt storage chest with red label and leaning snow shovel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "제설함(염화칼슘·제설삽 보관함)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-parcel-locker-ap",
+      "name": "아파트·동네 무인택배함 락커",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트·동네 무인택배함 락커 (경찰·소방·법원·은행 · c11_b09) — Modern orange-and-white smart community parcel locker bank with center touchscreen terminal and varied package doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "아파트·동네 무인택배함 락커"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-apt-intercom-box",
+      "name": "공동현관 로비폰 & 우편함 벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공동현관 로비폰 & 우편함 벽 (경찰·소방·법원·은행 · c11_b09) — Brushed-aluminum apartment entrance numbered mailbox cluster beside a glowing keypad video intercom panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "공동현관 로비폰 & 우편함 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-siren-pole-civic",
+      "name": "재난경보 옥외 스피커 폴대",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "재난경보 옥외 스피커 폴대 (경찰·소방·법원·은행 · c11_b09) — Tall galvanized municipal emergency warning speaker pole topped with 4 directional horn sirens and solar panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "재난경보 옥외 스피커 폴대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-defib-kiosk-pub",
+      "name": "공공장소 스탠드형 AED·비상벨",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "공공장소 스탠드형 AED·비상벨 (경찰·소방·법원·은행 · c11_b09) — Freestanding bright green-and-white public emergency AED station with red panic-call button and blue roof strobe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "공공장소 스탠드형 AED·비상벨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-police-cone-sign",
+      "name": "경찰서 입구 표지판 & 방범벨",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "경찰서 입구 표지판 & 방범벨 (경찰·소방·법원·은행 · c11_b10) — Illuminated navy-and-yellow standing 'POLICE' street sign pillar with blue beacon lamp on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰서 입구 표지판 & 방범벨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-cctv-pole-cam",
+      "name": "방범용 CCTV 카메라 & 비상벨 기둥",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "방범용 CCTV 카메라 & 비상벨 기둥 (경찰·소방·법원·은행 · c11_b10) — Urban crime-prevention pole mounting twin white dome/bullet CCTV cameras, glowing blue night LED, and yellow SOS bell",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "방범용 CCTV 카메라 & 비상벨 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-money-bag-brief",
+      "name": "현금가방·수갑·서류봉투 수사소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "현금가방·수갑·서류봉투 수사소품 (경찰·소방·법원·은행 · c11_b10) — Crime-drama vignette: brushed aluminum briefcase cracked open revealing green bills, silver handcuffs, and 'TOP SECRET' file",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "현금가방·수갑·서류봉투 수사소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-crowd-barricade",
+      "name": "경찰·집회용 철제 질서유지 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰·집회용 철제 질서유지 바리케이드 (경찰·소방·법원·은행 · c11_b10) — Galvanized steel interlocking police crowd-control metal barricade fence with yellow reflective stripe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰·집회용 철제 질서유지 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-lost-bike-sign",
+      "name": "관공서 화강암 머릿돌·청사 표석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "관공서 화강암 머릿돌·청사 표석 (경찰·소방·법원·은행 · c11_b10) — Polished grey granite municipal monument entrance stone engraved with gold civic emblem and small shrub base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "관공서 화강암 머릿돌·청사 표석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-civic-clock-plz",
+      "name": "시청 광장 4면 원형 기둥 시계",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "시청 광장 4면 원형 기둥 시계 (경찰·소방·법원·은행 · c11_b10) — Classic dark-bronze civic plaza standing post clock with crisp white circular dial and ornamental brackets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "시청 광장 4면 원형 기둥 시계"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-suggestion-box",
+      "name": "민원실 시민 건의함·청원함 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "민원실 시민 건의함·청원함 스탠드 (경찰·소방·법원·은행 · c11_b10) — Clean wooden-and-acrylic civic lobby suggestion box on pedestal with top slot, pen, and comment cards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "민원실 시민 건의함·청원함 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-flag-stand-3",
+      "name": "청사 로비 3연식 국기·시기 게양대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청사 로비 3연식 국기·시기 게양대 (경찰·소방·법원·은행 · c11_b10) — Ceremonial trio of tall indoor brass flagpoles displaying crisp draped national, city, and agency banners",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "청사 로비 3연식 국기·시기 게양대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-guard-dog-house",
+      "name": "경찰견 K9 이동 켄넬 & 훈련장비",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰견 K9 이동 켄넬 & 훈련장비 (경찰·소방·법원·은행 · c11_b10) — Heavy-duty navy-and-steel K9 police-dog ventilated transport kennel beside a leather leash and food bowl",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "경찰견 K9 이동 켄넬 & 훈련장비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c11-weather-aqi-kiosk",
+      "name": "공공 미세먼지·날씨 LED 안내탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공공 미세먼지·날씨 LED 안내탑 (경찰·소방·법원·은행 · c11_b10) — Modern civic plaza standing air-quality & weather LED totem glowing smiling green AQI icon and temperature readout",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c11_civic_police",
+        "공공",
+        "경찰",
+        "소방",
+        "은행",
+        "공공 미세먼지·날씨 LED 안내탑"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}
