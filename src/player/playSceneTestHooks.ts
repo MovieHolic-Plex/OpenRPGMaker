@@ -381,11 +381,13 @@ export function installPlaySceneTestHooks(
       const previousMapId = context.getMapId?.();
       if (previousMapId !== mapId && typeof context.transferTo === "function") {
         // 다른 맵으로 순간이동할 때 이전 맵의 열려 있던 말풍선·선택지·컷신 잠금·레터박스와 foreground 리스를 먼저 해제해 새 맵 소프트락·ESC 차단을 방지한다(rom4-03·rom4-11·jrpg4-03).
-        dialogueUi(scene as unknown as PlaySceneContext)?.hide();
+        if ((scene as { game?: { registry?: unknown } }).game?.registry) {
+          dialogueUi(scene as unknown as PlaySceneContext)?.hide();
+        }
         foregroundOwner(scene)?.release(true);
         const sess = getSession();
-        endCutsceneControl(sess);
-        if (sess.m2Runtime?.screen?.letterbox) {
+        if (sess?.flags) endCutsceneControl(sess);
+        if (sess?.m2Runtime?.screen?.letterbox) {
           delete sess.m2Runtime.screen.letterbox;
           sess.m2Runtime.screen.letterboxDurationMs = 0;
         }
