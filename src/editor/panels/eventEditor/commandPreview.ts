@@ -1905,7 +1905,7 @@ function screenEffectPreviewModel(effect: string, value: string, durationMs: num
           fromOpacity: 0,
           restOpacity: 0,
           neutral: true,
-          note: "원래 색",
+          note: "색조 제거",
         };
       }
       return { background: rgbaToCss(rgba), fromOpacity: 0, restOpacity: 1, ...(error ? { error } : {}) };
