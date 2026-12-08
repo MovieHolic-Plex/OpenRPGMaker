@@ -285,7 +285,12 @@ export function installSessionHooks(c: VerbContext) {
         const map = env.ctx.project.maps[mapId];
         if (!map || session.stockedPlaces.has(mapId)) continue;
         const stateKind = rec.builder === "world" ? String((rec.result.state as { kind?: string } | undefined)?.kind ?? "") : "";
-        const bpKind = !stateKind ? bpPlaces.find((p) => p.name === map.name || p.name === rec.spec.name)?.kind ?? "" : "";
+        const bpKind = !stateKind
+          ? bpPlaces.find((p) => {
+            const k = sameKey(p.name);
+            return (map.name && sameKey(map.name) === k) || (rec.spec.name && sameKey(rec.spec.name) === k);
+          })?.kind ?? ""
+          : "";
         const kind = worldKind(world, stateKind || bpKind);
         if (!kind?.danger) continue;
         session.stockedPlaces.add(mapId);
