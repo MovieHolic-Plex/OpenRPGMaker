@@ -2,49 +2,49 @@
   "schema": "oprn-store-pack/1",
   "totalPacks": 3,
   "totalSprites": 300,
-  "totalTiles": 1733,
+  "totalTiles": 1881,
   "packs": [
     {
-      "category": "j01_inaka_farm",
-      "packId": "jp-j01-inaka-farm",
-      "nameKo": "일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계",
+      "category": "j04_matsuri_yatai",
+      "packId": "jp-j04-matsuri-yatai",
+      "nameKo": "일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이",
       "sprites": 100,
-      "tiles": 522,
+      "tiles": 672,
       "sheetSize": [
         384,
-        352
+        448
       ],
-      "sheetSha256": "d50482c549e359ce109ceb14e6fa7522151aa462588e534a7ad020f18f5897ec",
-      "previewSha256": "78ef7517e781f7162028b15425d639e4d132376e2fe7cc80e567631959e17926",
-      "distDir": "tiledata/jp-objects/j01_inaka_farm/dist-pack"
+      "sheetSha256": "b87d4d64ab27f30509c91b26d67f92c822b5129cfd2722cc2d32d858539dfd1d",
+      "previewSha256": "7e3d63c62a4c27656bd5895868234151c6c98af8781a23e872e916e502c589fe",
+      "distDir": "tiledata/jp-objects/j04_matsuri_yatai/dist-pack"
     },
     {
-      "category": "j02_inaka_road_bus",
-      "packId": "jp-j02-inaka-road-bus",
-      "nameKo": "일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판",
+      "category": "j05_coast_kamakura_port",
+      "packId": "jp-j05-coast-kamakura-port",
+      "nameKo": "일본 해안마을·가마쿠라·에노덴·바다의집·어항·등대",
       "sprites": 100,
-      "tiles": 623,
+      "tiles": 615,
       "sheetSize": [
         384,
         416
       ],
-      "sheetSha256": "d656cdcd5a248d03d46eb332ea44f6bd013e9a60618c907ec10420aae191b439",
-      "previewSha256": "1a7e196ab20e17ead67a94a8f2baea64cddf94ebbcc1ed8e4af1e271d5d45145",
-      "distDir": "tiledata/jp-objects/j02_inaka_road_bus/dist-pack"
+      "sheetSha256": "b1197ad5a8950938cc98a03bc9e8416cf22a9a486be0ac0048906f4b1f1a5c9f",
+      "previewSha256": "167787c7532f97cd14c3def6be3b1bd51556fa9e51fc90b173c68a4502cfc815",
+      "distDir": "tiledata/jp-objects/j05_coast_kamakura_port/dist-pack"
     },
     {
-      "category": "j03_shrine_temple_jizo",
-      "packId": "jp-j03-shrine-temple-jizo",
-      "nameKo": "일본 신사·절·도리이·에마·오미쿠지·지장보살·이나리 여우·신목",
+      "category": "j06_onsen_ryokan_sento",
+      "packId": "jp-j06-onsen-ryokan-sento",
+      "nameKo": "일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리",
       "sprites": 100,
-      "tiles": 588,
+      "tiles": 594,
       "sheetSize": [
         384,
         400
       ],
-      "sheetSha256": "3b9b2ae4bac1e5d48079166c2f2287460468273de8a46ac11ebbd91fce36a40e",
-      "previewSha256": "44fe65eefc4100775488562b7e77c05484076b26c60cb332d400886a17297138",
-      "distDir": "tiledata/jp-objects/j03_shrine_temple_jizo/dist-pack"
+      "sheetSha256": "5f42b13511d0ca33ce3f3fc32ee47f4fadd447f61ed12197b83ae96edc7dc5cc",
+      "previewSha256": "acd5cd1aeb1195cedb83f9fdee85c493062034d60ff41507c2ad580a1c6d9819",
+      "distDir": "tiledata/jp-objects/j06_onsen_ryokan_sento/dist-pack"
     }
   ]
 }

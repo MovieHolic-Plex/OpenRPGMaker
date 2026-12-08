@@ -1,0 +1,158 @@
+{
+  "category": "j04_matsuri_yatai",
+  "nameKo": "일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "total": 100,
+  "batches": {
+    "j04_b01": {
+      "title": "마츠리 먹거리 야타이(屋台) 전반부 10종 (타코야키·야키소바·빙수·사과사탕·오코노미)",
+      "items": [
+        { "id": "jp-j04-yatai-takoyaki", "nameKo": "타코야키(たこ焼き) 붉은 야타이 노점", "w": 4, "h": 3, "formClass": "A", "brief": "Vibrant Japanese summer festival food stall (yatai) with red-white striped canopy, crimson noren reading takoyaki motif, cast-iron dimpled griddle sizzling golden octopus balls, and warm hanging bulbs (no baked-in person)" },
+        { "id": "jp-j04-yatai-yakisoba", "nameKo": "야키소바(焼きそば) 철판 야타이 노점", "w": 4, "h": 3, "formClass": "A", "brief": "Lively Japanese festival yakisoba noodle stall under navy-and-white awning with steaming wide flat iron teppan grill, red pickled ginger jar, sauce bottles, and stacked plastic packs (no baked-in person)" },
+        { "id": "jp-j04-yatai-kakigori", "nameKo": "카키고리(氷 빙수) 시원한 파란 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Refreshing Japanese summer shaved-ice festival stall with classic blue-and-white wave '氷' pennant banners, hand-crank ice shaver, and rainbow red/green/blue syrup bottles on counter (no baked-in person)" },
+        { "id": "jp-j04-yatai-ringoame", "nameKo": "링고아메(사과사탕)·초코바나나 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Sweet glowing Japanese festival candy-apple & chocolate-banana stall under pink-white striped awning displaying glossy crimson candied apples and sprinkled chocolate bananas on sticks (no baked-in person)" },
+        { "id": "jp-j04-yatai-watagashi", "nameKo": "와타가시(솜사탕) 캐릭터 봉지 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Whimsical pastel-blue and pink Japanese matsuri cotton-candy stall hung with puffy colorful character-printed cotton candy bags and stainless steel spinning drum (no baked-in person)" },
+        { "id": "jp-j04-yatai-okonomi", "nameKo": "오코노미야키·히로시마야키 야타이 노점", "w": 4, "h": 3, "formClass": "A", "brief": "Warm amber-lit Japanese okonomiyaki festival stall under vermilion awning with wide sizzling griddle, mayonnaise crisscross pancakes, spatulas, and glowing bulbs (no baked-in person)" },
+        { "id": "jp-j04-yatai-ikayaki", "nameKo": "오징어구이(イカ焼き)·옥수수구이 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Smoky charcoal-grill Japanese matsuri stall roasting whole glazed squid skewers and golden grilled corn-on-the-cob under dark indigo banner (no baked-in person)" },
+        { "id": "jp-j04-yatai-taiyaki", "nameKo": "타이야키(붕어빵)·베이비카스테라 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Golden-brown warm-glowing Japanese festival taiyaki & baby-castella stall under yellow-brown noren displaying cast-iron fish molds and piles of golden sponge cakes (no baked-in person)" },
+        { "id": "jp-j04-yatai-ramune-ice", "nameKo": "라무네·얼음통 음료 야타이 노점", "w": 3, "h": 3, "formClass": "A", "brief": "Cool Japanese festival chilled-drink stall featuring a wide ice-packed blue tub brimming with sparkling glass ramune marble-soda bottles and chilled canned drinks (no baked-in person)" },
+        { "id": "jp-j04-yatai-yakitori", "nameKo": "숯불 야키토리(닭꼬치) 연기 야타이 노점", "w": 4, "h": 3, "formClass": "A", "brief": "Classic vermilion-bannered Japanese festival yakitori charcoal-grill stall with glowing orange binchotan embers, rows of savory chicken skewers, and rising pale smoke (no baked-in person)" }
+      ]
+    },
+    "j04_b02": {
+      "title": "마츠리 놀이·게임 야타이 10종 (금붕어·요요·사격·가면·다트·폐점)",
+      "items": [
+        { "id": "jp-j04-yatai-kingyo", "nameKo": "금붕어 건지기(金魚すくい) 파란 수조 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic Japanese summer festival goldfish-scooping stall with glowing turquoise rectangular pool dotted with tiny bright-orange goldfish, white paper poi scoops, and small bowls (no baked-in person)" },
+        { "id": "jp-j04-yatai-yoyo", "nameKo": "요요 낚시(ヨーヨー釣り) 물풍선 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Colorful Japanese festival water-balloon yoyo-fishing stall featuring a bright cyan basin packed with striped pink, yellow, blue, and red floating water balloons under hanging lanterns (no baked-in person)" },
+        { "id": "jp-j04-yatai-shateki", "nameKo": "코르크 사격(射的 샤테키) 경품 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic Japanese festival cork-rifle shooting gallery stall lined with tiered shelves of boxed toys, plush prizes, and wooden cork rifles resting on red counter (no baked-in person)" },
+        { "id": "jp-j04-yatai-omen", "nameKo": "축제 가면(お面 오멘) 벽걸이 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Striking Japanese matsuri mask stall with its entire back wall densely hung with painted white fox masks (kitsune), red tengu, hyottoko, and colorful hero masks under bright bulbs (no baked-in person)" },
+        { "id": "jp-j04-yatai-wanage", "nameKo": "고리 던지기(輪投げ 와나게) 놀이 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Cheerful Japanese festival ring-toss booth with sloped wooden pegboard stacked with colorful prize bottles and braided bamboo toss rings on counter (no baked-in person)" },
+        { "id": "jp-j04-yatai-superball", "nameKo": "슈퍼볼 건지기(スーパーボールすくい) 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Sparkling blue-water Japanese festival bouncy-ball scooping trough overflowing with neon pink, yellow, green, and cyan rubber superballs under bright bare bulbs (no baked-in person)" },
+        { "id": "jp-j04-yatai-kuji", "nameKo": "제비뽑기(くじ引き)·가챠 경품 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Festive red-and-gold Japanese festival lucky-draw lottery booth with hanging numbered prize ribbons, spinning ticket box, and toy display board (no baked-in person)" },
+        { "id": "jp-j04-yatai-katanuki", "nameKo": "쇼와 설탕 뽑기(型抜き 카타누키) 노점", "w": 3, "h": 3, "formClass": "A", "brief": "Retro Showa Japanese festival katanuki sugar-carving wooden booth with tiny pink/cream candy plaques, sewing pins, and a row of small wooden stools (no baked-in person)" },
+        { "id": "jp-j04-yatai-closed-day", "nameKo": "낮 시간 천막 닫힌 준비중 야타이", "w": 4, "h": 3, "formClass": "A", "brief": "Daytime Japanese festival stall frame with folded blue vinyl tarp, dark unlit bulb string, stacked folded crates, and closed wooden shutter panels" },
+        { "id": "jp-j04-yatai-empty-frame", "nameKo": "철수 직전 빈 목조 야타이 골조 & 전구줄", "w": 4, "h": 3, "formClass": "C", "brief": "Atmospheric post-festival bare wooden yatai stall skeleton frame with unlit dangling cord of bare bulbs and swept cardboard scraps underneath" }
+      ]
+    },
+    "j04_b03": {
+      "title": "본오도리 야구라(櫓)·미코시(神輿)·축제 무대 구조물 10종",
+      "items": [
+        { "id": "jp-j04-yagura-stage", "nameKo": "본오도리 2층 목조 야구라(櫓) & 타이코 북(4×4)", "w": 4, "h": 4, "formClass": "A", "brief": "Centerpiece Japanese Bon-Odori festival two-tier timber dance tower (yagura) draped in red-and-white kohaku vertical cloth, topped with a grand taiko drum and glowing festival lanterns" },
+        { "id": "jp-j04-yagura-ladder", "nameKo": "야구라 측면 나무 사다리 & 홍백 천막", "w": 2, "h": 3, "formClass": "C", "brief": "Wooden festival scaffold ladder leaning beside a red-and-white striped kohaku cloth skirted platform rail" },
+        { "id": "jp-j04-mikoshi-gold", "nameKo": "황금 봉황 마츠리 미코시(神輿) 가마(3×3)", "w": 3, "h": 3, "formClass": "C", "brief": "Magnificent black-lacquered and gold-gilded Japanese portable shrine (mikoshi) crowned with a gleaming golden phoenix finial, crimson braided cords, and long cedar carrying poles" },
+        { "id": "jp-j04-mikoshi-stand", "nameKo": "미코시 거치용 나무 말(馬) 받침 & 홍백줄", "w": 3, "h": 2, "formClass": "C", "brief": "Sturdy pair of wooden sawhorse trestle stands draped with red-and-white ceremonial cloth prepared to rest a festival mikoshi" },
+        { "id": "jp-j04-dashi-float-sm", "nameKo": "시골 마츠리 미니 수레 다시(山車 3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Ornate wooden-wheeled Japanese festival parade float (dashi) decorated with crimson brocade curtains, gilded trim, and glowing paper lanterns" },
+        { "id": "jp-j04-taiko-drum-lg", "nameKo": "축제 대형 오다이코(大太鼓) & 북채 거치대", "w": 2, "h": 2, "formClass": "C", "brief": "Grand festival wooden taiko barrel drum with white stretched leather head, crimson tomoye crest, and pair of thick wooden bachi drumsticks on stand" },
+        { "id": "jp-j04-kohaku-tent", "nameKo": "마츠리 본부 홍백막(紅白幕) 흰 천막(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Classic Japanese festival headquarters white canopy tent skirted with festive red-and-white striped kohaku bunting, folding table, and megaphone (no baked-in person)" },
+        { "id": "jp-j04-matsuri-arch", "nameKo": "마츠리 입구 대형 祭 제등 아치 게이트(4×3)", "w": 4, "h": 3, "formClass": "C", "brief": "Grand Japanese summer festival entrance timber archway topped with a glowing crimson '祭' banner and hanging red-white paper lanterns (keep center walk-through cleanly alpha=0!)" },
+        { "id": "jp-j04-donation-board", "nameKo": "축제 후원자 이름 나무패 게시판(奉納板)", "w": 4, "h": 2, "formClass": "B", "brief": "Authentic Japanese neighborhood matsuri wooden sponsor signboard lined neatly with rows of vertical pale-wood donor name plaques and glowing top bulb strip" },
+        { "id": "jp-j04-pa-speaker-pole", "nameKo": "본오도리 트럼펫 확성기·전선 대나무 기둥", "w": 1, "h": 4, "formClass": "C", "brief": "Tall festival bamboo-and-steel PA pole topped with twin white horn speakers broadcasting Bon-Odori music and stringing warm bare bulbs" }
+      ]
+    },
+    "j04_b04": {
+      "title": "마츠리 제등(提灯)·깃발·홍백막·야간 조명 10종",
+      "items": [
+        { "id": "jp-j04-chochin-str-h", "nameKo": "가로 점등 축제 제등줄(4×1)", "w": 4, "h": 1, "formClass": "C", "brief": "Horizontal overhead festival cord strung with five warmly glowing red-and-white Japanese paper chochin lanterns" },
+        { "id": "jp-j04-chochin-str-v", "nameKo": "세로 점등 축제 제등 기둥줄(1×3)", "w": 1, "h": 3, "formClass": "C", "brief": "Vertical bamboo pole hung with a glowing vertical column of four crimson-and-cream Japanese festival paper lanterns" },
+        { "id": "jp-j04-chochin-wall-lg", "nameKo": "대형 점등 축제 제등 탑 벽면(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Spectacular glowing wall of 3-tiered white-and-vermilion Japanese matsuri sponsor chochin lanterns radiating golden night light" },
+        { "id": "jp-j04-kohaku-curtain-h", "nameKo": "홍백막(紅白幕) 축제 울타리 가로(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Crisp pleated red-and-white striped Japanese ceremonial kohaku bunting curtain stretched cleanly between wooden festival posts" },
+        { "id": "jp-j04-nobori-matsuri-r", "nameKo": "붉은 祭(마츠리) 노보리 깃발 한 쌍", "w": 2, "h": 3, "formClass": "C", "brief": "Pair of vivid crimson-and-gold Japanese festival nobori flags boldly emblazoned with '祭' motif fluttering on white bamboo poles" },
+        { "id": "jp-j04-nobori-natsu-b", "nameKo": "파란 夏祭り(여름축제)·빙수 노보리 깃발", "w": 2, "h": 3, "formClass": "C", "brief": "Refreshing sky-blue and white Japanese summer festival nobori flag pair with crisp wave pattern and '氷' summer crest" },
+        { "id": "jp-j04-bulb-pole-fest", "nameKo": "알전구 줄 매단 축제 대나무 기둥(1×3)", "w": 1, "h": 3, "formClass": "C", "brief": "Festive green bamboo festival pole wrapped in red-white tape topped with warmly glowing bare filament string bulbs" },
+        { "id": "jp-j04-paper-lantern-tr", "nameKo": "야간 점등 사각 목조 축제 행등(行灯)", "w": 1, "h": 2, "formClass": "A", "brief": "Tall glowing cream-paper wooden festival pathway lantern box painted with a bold red sun-and-wave festival crest" },
+        { "id": "jp-j04-toro-nagashi-boat", "nameKo": "강물 위 떠가는 오봉 등롱배(灯籠流し 3기)", "w": 3, "h": 1, "formClass": "C", "brief": "Poetic Japanese Obon floating river lanterns: three small wooden-frame glowing warm amber paper lanterns drifting gently on dark water ripples" },
+        { "id": "jp-j04-generator-fest", "nameKo": "야타이 뒤편 빨간 휴대용 발전기 & 전선릴", "w": 2, "h": 2, "formClass": "A", "brief": "Authentic backstage Japanese festival detail: compact bright-red portable gas generator beside a coiled yellow extension-cord drum" }
+      ]
+    },
+    "j04_b05": {
+      "title": "불꽃놀이(花火)·강변 관람석·피크닉 10종",
+      "items": [
+        { "id": "jp-j04-hanabi-mat-blue", "nameKo": "불꽃놀이 강변 파란 돗자리 & 간식(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Nostalgic Japanese fireworks-night blue vinyl picnic tarp spread on grass topped with chilled beer cans, yakisoba trays, uchiwa fans, and sandals" },
+        { "id": "jp-j04-hanabi-mat-straw", "nameKo": "고자 돗자리·수박·모기향 여름 피크닉(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional woven rush-straw goza picnic mat laid out with sliced crimson watermelon, tea thermos, paper lantern, and coil mosquito incense" },
+        { "id": "jp-j04-hanabi-bucket-set", "nameKo": "손불꽃(手持ち花火) 세트·물양동이·양초", "w": 2, "h": 2, "formClass": "C", "brief": "Heartwarming Japanese summer evening vignette: blue plastic water safety bucket beside colorful handheld sparkler packs, glowing candle, and sparkling senko-hanabi sparks" },
+        { "id": "jp-j04-hanabi-launcher", "nameKo": "불꽃대회 강변 발사통(打上筒) 거치대", "w": 3, "h": 2, "formClass": "C", "brief": "Authentic Japanese fireworks-display steel mortar launch tubes braced securely in a timber rack beside warning tape" },
+        { "id": "jp-j04-hanabi-box-pile", "nameKo": "불꽃놀이 화약 나무상자 & 화기엄금 판", "w": 2, "h": 2, "formClass": "A", "brief": "Stacked wooden '花火' fireworks transport crates beside a crisp red-and-white '火気厳禁' (no open flame) safety stand" },
+        { "id": "jp-j04-viewer-bench-fest", "nameKo": "축제 관람용 긴 나무 벤치 & 종이컵(3×1)", "w": 3, "h": 1, "formClass": "A", "brief": "Simple portable wooden festival seating bench with a forgotten paper festival fan and shaved-ice cup resting on it" },
+        { "id": "jp-j04-cooler-box-fest", "nameKo": "아이스박스·얼음통·음료 상자 더미", "w": 2, "h": 2, "formClass": "A", "brief": "Blue-and-white insulated picnic cooler box packed beside yellow bottle crates and bags of ice for festival night" },
+        { "id": "jp-j04-trash-station-fest", "nameKo": "축제장 대형 분리수거 쓰레기통 3연(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Festival ground cardboard-and-frame recycling bin trio overflowing neatly with shaved-ice cups, skewers, and aluminum cans" },
+        { "id": "jp-j04-portapotty-fest", "nameKo": "불꽃대회 강변 임시 간이화장실 2연(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Pair of clean grey-and-blue Japanese outdoor festival portable restroom cabins standing side-by-side with tiny red/blue sign badges" },
+        { "id": "jp-j04-crowd-fence-fest", "nameKo": "불꽃대회 관람객 통제 흰 철제 바리케이드", "w": 3, "h": 1, "formClass": "C", "brief": "Crisp Japanese festival crowd-control steel pipe barricade hung with a yellow '観覧席' (viewing area) directional cloth strip" }
+      ]
+    },
+    "j04_b06": {
+      "title": "마츠리 먹을거리·시원한 얼음통·야타이 소품 10종",
+      "items": [
+        { "id": "jp-j04-ice-tub-ramune", "nameKo": "얼음 가득 나무통 라무네·맥주병(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Rustic cedar-stave festival ice tub filled with sparkling crushed ice cooling sky-blue glass ramune bottles and amber beer bottles" },
+        { "id": "jp-j04-kakigori-sign-fl", "nameKo": "펄럭이는 氷(빙수) 빨간 글씨 입간판", "w": 1, "h": 2, "formClass": "C", "brief": "Iconic Japanese summer white-and-blue wave '氷' (ice) vertical hanging flag banner framed on a slim wooden street stand" },
+        { "id": "jp-j04-gas-tank-yatai", "nameKo": "야타이 뒤편 회색 LP 프로판 가스통 2개", "w": 2, "h": 2, "formClass": "C", "brief": "Authentic Japanese yatai kitchen backstage detail: twin chained grey LP propane gas cylinders with brass regulator valve" },
+        { "id": "jp-j04-folding-table-fd", "nameKo": "축제 간이 접이식 테이블 & 타코야키·맥주", "w": 3, "h": 2, "formClass": "A", "brief": "Red-cloth-draped festival folding table set with wooden boat trays of takoyaki, foaming draft beer cups, and chopsticks" },
+        { "id": "jp-j04-beer-keg-tap", "nameKo": "축제 생맥주 서버·은색 케그통 카운터", "w": 2, "h": 2, "formClass": "A", "brief": "Compact festival draft-beer pouring stand with stainless steel tap tower, CO2 tank, stacked plastic cups, and golden foam mug" },
+        { "id": "jp-j04-shaved-ice-cart", "nameKo": "수동 레트로 빙수기 손수레(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Charming retro wooden pushcart topped with a cast-iron blue hand-cranked kakigori ice shaver, glass syrup jars, and '氷' mini flag" },
+        { "id": "jp-j04-candy-apple-rack", "nameKo": "사과사탕·포도사탕 진열 미니 유리장", "w": 2, "h": 2, "formClass": "A", "brief": "Illuminated compact tabletop festival display rack gleaming with rows of glossy crimson candied apples and emerald muscat skewers" },
+        { "id": "jp-j04-taiko-cart-small", "nameKo": "어린이 마츠리 작은 북수레(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Adorable neighborhood kids-festival small wooden wheeled cart carrying a compact taiko drum adorned with red-white cords" },
+        { "id": "jp-j04-festival-menu-bd", "nameKo": "야타이 붓글씨 메뉴판 이젤(타코야키 500엔)", "w": 2, "h": 2, "formClass": "B", "brief": "Wooden A-frame Japanese festival menu easel displaying bold brush-painted crimson price strips and cute food doodles" },
+        { "id": "jp-j04-water-tank-poly", "nameKo": "야타이 급수용 흰 폴리에틸렌 물통 & 대야", "w": 2, "h": 1, "formClass": "C", "brief": "Practical Japanese food-stall supply cluster: two translucent white 20L plastic water jerrycans beside a blue wash basin" }
+      ]
+    },
+    "j04_b07": {
+      "title": "마츠리 장식·풍경(風鈴)·유카타·의상 거치대 10종",
+      "items": [
+        { "id": "jp-j04-furin-tunnel-arch", "nameKo": "유리 풍경(風鈴 후린) 100개 터널 아치(4×3)", "w": 4, "h": 3, "formClass": "C", "brief": "Dreamy Japanese summer shrine wind-chime archway (furin tunnel) hung densely with sparkling pastel glass wind chimes and fluttering colorful paper tanzaku strips (keep center walk-through alpha=0!)" },
+        { "id": "jp-j04-furin-rack-wood", "nameKo": "유리 풍경 진열 목조 가판대(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Artisan cedar wooden rack hanging rows of hand-painted red, blue, and clear glass Edo furin wind chimes catching summer sunlight" },
+        { "id": "jp-j04-uchiwa-stand", "nameKo": "여름 축제 부채(うちわ)·센스 진열대", "w": 2, "h": 2, "formClass": "A", "brief": "Compact festival shop rack fan-displaying colorful round Japanese uchiwa paper fans painted with fireworks, goldfish, and morning glories" },
+        { "id": "jp-j04-happi-coat-rack", "nameKo": "마츠리 祭 핫피(法被)·하치마키 의상 걸이", "w": 2, "h": 2, "formClass": "C", "brief": "Wooden festival preparation coat rack neatly hanging indigo and crimson Japanese '祭' happi festival jackets and twisted headbands" },
+        { "id": "jp-j04-yukata-display", "nameKo": "여름 유카타(浴衣)·오비 목조 기모노 행거", "w": 2, "h": 3, "formClass": "C", "brief": "Traditional Japanese iko lacquer kimono stand displaying a graceful navy-and-gold firework-patterned yukata with crimson obi sash" },
+        { "id": "jp-j04-geta-sandal-rack", "nameKo": "유카타용 나무 게타(下駄) 신발 진열대", "w": 2, "h": 2, "formClass": "A", "brief": "Neat wooden festival display shelves arranged with pairs of wooden geta clogs sporting vibrant red, pink, and indigo cloth thongs" },
+        { "id": "jp-j04-kasa-umbrella-st", "nameKo": "일본 전통 와가사(和傘) 종이우산 거치대", "w": 2, "h": 2, "formClass": "C", "brief": "Atmospheric Japanese wooden umbrella stand displaying open and folded crimson, purple, and cream oiled-paper wagasa parasols" },
+        { "id": "jp-j04-mask-display-bd", "nameKo": "여우·텐구·오카메 전통 축제 가면 장식판", "w": 2, "h": 2, "formClass": "B", "brief": "Decorative dark-wood vertical festival display frame neatly mounting white fox, red long-nose tengu, and smiling okame traditional masks" },
+        { "id": "jp-j04-bamboo-pole-dec", "nameKo": "축제 거리 시메나와·오색 종이꽃 대나무 장식", "w": 2, "h": 3, "formClass": "C", "brief": "Tall green street-side festival bamboo pole decorated with paper flower pom-poms, red-white spiral tape, and fluttering streamers" },
+        { "id": "jp-j04-paper-flower-arch", "nameKo": "상점가 여름축제 오색 종이꽃 아치(3×3)", "w": 3, "h": 3, "formClass": "C", "brief": "Nostalgic Showa shopping-street summer festival welcome arch wrapped in pastel pink, yellow, and blue tissue-paper flowers (keep center walk-through alpha=0!)" }
+      ]
+    },
+    "j04_b08": {
+      "title": "마츠리 광장·무대·경비·응급·안내 시설 10종",
+      "items": [
+        { "id": "jp-j04-stage-karaoke-sm", "nameKo": "마을 여름축제 소형 노래자랑·공연 무대(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Charming Japanese neighborhood matsuri outdoor wooden performance stage with red-white striped skirting, mic stand, glowing overhead bulbs, and speakers" },
+        { "id": "jp-j04-firstaid-tent", "nameKo": "마츠리 구호소(救護所) 십자 흰 천막(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Clean white Japanese festival first-aid tent marked with a crisp green cross banner, folding cot, and medical supply table inside" },
+        { "id": "jp-j04-lostchild-booth", "nameKo": "미아보호소(迷子センター)·안내소 부스(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Friendly yellow-bannered Japanese festival lost-child & information counter tent with desk lamp, megaphone, and neighborhood map board" },
+        { "id": "jp-j04-security-stand", "nameKo": "축제 경비원 유도봉·확성기 대기 부스", "w": 2, "h": 2, "formClass": "A", "brief": "Compact Japanese festival traffic-control post holding glowing red LED traffic batons, yellow safety helmet, folding stool, and directional arrow sign" },
+        { "id": "jp-j04-festival-map-bd", "nameKo": "야타이 배치·불꽃 관람 대형 행사 안내도", "w": 3, "h": 2, "formClass": "B", "brief": "Illuminated wooden Japanese festival venue directory board illustrating yatai row colors, yagura center, restrooms, and fireworks riverfront" },
+        { "id": "jp-j04-coin-booth-fest", "nameKo": "축제 티켓·식권 교환 판매 부스(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Striped festival coupon-ticket exchange wooden booth with glowing '食券' sign, cash box, and neatly stacked colored ticket strips" },
+        { "id": "jp-j04-floodlight-tripod", "nameKo": "야간 축제장 LED 투광기 삼각대 조명", "w": 1, "h": 3, "formClass": "C", "brief": "Tall yellow-and-black festival portable twin-head halogen/LED work floodlight mounted on a tripod casting warm night illumination" },
+        { "id": "jp-j04-cable-ramp-fest", "nameKo": "축제 도로 전선 보호 노랑·검정 케이블램프", "w": 3, "h": 1, "formClass": "A", "brief": "Heavy-duty black-and-yellow striped rubber festival power-cable floor protector ramp spanning across pavement" },
+        { "id": "jp-j04-fire-ext-stand", "nameKo": "야타이 구역 빨간 소화기 2개 & 모래통", "w": 2, "h": 1, "formClass": "C", "brief": "Essential Japanese festival fire-safety cluster: twin bright-red fire extinguishers beside a red steel bucket of water/sand" },
+        { "id": "jp-j04-bike-park-fest", "nameKo": "축제장 임시 자전거 주차 표지 & 세워둔 자전거", "w": 3, "h": 2, "formClass": "C", "brief": "Temporary Japanese matsuri bicycle parking zone sign beside three parked colorful commuter mamachari bicycles" }
+      ]
+    },
+    "j04_b09": {
+      "title": "오봉(お盆)·괴담·밤축제 신비 바리에이션 10종",
+      "items": [
+        { "id": "jp-j04-obon-mukae-fire", "nameKo": "오봉 맞이불(迎え火)·오이말·가지소 제상", "w": 2, "h": 2, "formClass": "C", "brief": "Poignant traditional Japanese Obon ancestor-welcoming vignette: earthen dish burning welcoming hemp sticks beside tiny cucumber horse & eggplant cow (shoryoma)" },
+        { "id": "jp-j04-fox-wedding-lantern", "nameKo": "여우 시집가는 날(狐の嫁入り) 흰 제등 행렬 기둥", "w": 2, "h": 3, "formClass": "C", "brief": "Mystical Japanese folklore kitsune-no-yomeiri spirit-festival tall bamboo stand bearing eerie pale-cyan glowing paper lanterns and red fox crest" },
+        { "id": "jp-j04-yokai-yatai-eerie", "nameKo": "요괴 야시장 보라·청록 안개 신비 야타이(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Enchanting Spirited-Away style supernatural night-market wooden stall draped in deep indigo curtains glowing eerie teal-and-amber spirit lanterns with mysterious masks and glowing orbs" },
+        { "id": "jp-j04-abandoned-yatai", "nameKo": "찢어진 천막·불 꺼진 버려진 옛 야타이(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Melancholic forgotten rusted wooden festival stall with tattered faded red awning, cracked counter planks, and overgrown weeds" },
+        { "id": "jp-j04-lantern-burnt-out", "nameKo": "축제 끝난 새벽 불 꺼지고 찢어진 제등줄", "w": 3, "h": 2, "formClass": "C", "brief": "Quiet 3AM post-matsuri atmosphere: sagging cord of dark unlit paper lanterns with one torn crooked lantern swaying gently" },
+        { "id": "jp-j04-kimo-dameshi-sign", "nameKo": "담력시험(肝試し) 촛불 나무 화살표 표지", "w": 2, "h": 2, "formClass": "C", "brief": "Classic Japanese summer test-of-courage crooked wooden arrow sign lit by a single flickering white candle in a tin can" },
+        { "id": "jp-j04-ghost-booth-tent", "nameKo": "축제 귀신의집(お化け屋敷) 검은 천막 입구(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Spooky retro Japanese festival haunted-house tent entrance hung with tattered indigo curtains, eerie green lantern, skull/willow sign, and dark entry" },
+        { "id": "jp-j04-tanabata-arch-lg", "nameKo": "센다이풍 대형 칠석 후키나가시(吹き流し) 장식(3×4)", "w": 3, "h": 4, "formClass": "C", "brief": "Spectacular Sendai-Tanabata style giant colorful paper-sphere streamers (fukinagashi) cascading in rainbow ribbons from a tall bamboo frame" },
+        { "id": "jp-j04-bonfire-beach-fest", "nameKo": "강변 여름밤 캠프파이어·모닥불 & 통나무(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Warm glowing riverside summer-night stacked log bonfire ringed by river stones and two rustic log seats" },
+        { "id": "jp-j04-wish-lantern-sky", "nameKo": "밤하늘 스카이랜턴(풍등) 준비 테이블", "w": 3, "h": 2, "formClass": "A", "brief": "Romantic Japanese night-festival wooden table lined with glowing warm-orange translucent paper sky-lanterns ready for release" }
+      ]
+    },
+    "j04_b10": {
+      "title": "마츠리 바닥·길가 스토리텔링 마이크로 소품 10종",
+      "items": [
+        { "id": "jp-j04-dropped-mask-fan", "nameKo": "길에 떨어진 여우가면 & 축제 종이부채", "w": 2, "h": 1, "formClass": "C", "brief": "Evocative post-festival street detail: dropped painted white fox mask lying beside a colorful summer paper uchiwa fan" },
+        { "id": "jp-j04-goldfish-bag-set", "nameKo": "금붕어 비닐봉지 & 물풍선 요요 소품", "w": 2, "h": 1, "formClass": "C", "brief": "Adorable Japanese festival keepsake vignette: tied clear water bag holding tiny orange goldfish resting beside a striped pink water-balloon yoyo" },
+        { "id": "jp-j04-takoyaki-drinks", "nameKo": "타코야키 배접시·빙수컵·라무네 병 소품", "w": 2, "h": 1, "formClass": "C", "brief": "Festive snack cluster on pavement/bench: wooden boat tray of sauced takoyaki, rainbow shaved-ice cup, and sparkling glass ramune bottle" },
+        { "id": "jp-j04-sparkler-ash-spot", "nameKo": "타고 남은 손불꽃 막대 & 젖은 양동이 흔적", "w": 2, "h": 1, "formClass": "C", "brief": "Nostalgic summer-night aftermath: charred wire sparkler stems, spent fireworks ash ring, and a tiny empty sparkler box" },
+        { "id": "jp-j04-festival-confetti", "nameKo": "마츠리 끝난 길바닥 종이조각·꼬치·컵 흔적", "w": 2, "h": 1, "formClass": "C", "brief": "Subtle late-night matsuri street scatter: colorful fallen paper confetti, bamboo yakitori skewers, and a crushed paper cup" },
+        { "id": "jp-j04-candy-apple-drop", "nameKo": "포장 벗긴 사과사탕 & 초코바나나 받침", "w": 2, "h": 1, "formClass": "C", "brief": "Cute miniature festival treat vignette: glossy crimson candy apple and colorful sprinkled chocolate banana resting on a paper napkin" },
+        { "id": "jp-j04-geta-pair-step", "nameKo": "돌계단에 나란히 벗어둔 유카타 게타 한 켤레", "w": 2, "h": 1, "formClass": "C", "brief": "Poetic summer evening micro-prop: neat pair of wooden Japanese geta sandals with crimson patterned straps resting cleanly" },
+        { "id": "jp-j04-folding-lantern-sm", "nameKo": "손잡이 달린 휴대용 소형 마츠리 제등 2개", "w": 2, "h": 1, "formClass": "C", "brief": "Two compact hand-held Japanese festival chochin paper lanterns on curved wire handles glowing soft warm yellow" },
+        { "id": "jp-j04-mosquito-coil-can", "nameKo": "야타이 밑 모기향 깡통·부채·모기퇴치 스프레이", "w": 2, "h": 1, "formClass": "C", "brief": "Authentic Japanese summer stall floor detail: green spiral mosquito coil smoking in a round tin holder beside a round paper fan" },
+        { "id": "jp-j04-festival-cat-snack", "nameKo": "야타이 뒤편 생선꼬치 노리는 길고양이", "w": 2, "h": 1, "formClass": "C", "brief": "Charming Japanese festival alley vignette: curious tabby street cat sitting eagerly beside a fallen paper tray under lantern light" }
+      ]
+    }
+  }
+}

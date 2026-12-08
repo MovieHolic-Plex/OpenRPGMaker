@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j01-j03-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j04-j06-2026-12-08"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -50,12 +50,37 @@ DECAL_IDS: set[str] = {
     "jp-j02-roadside-weeds-fl",
     "jp-j03-gravel-rake-pat",
     "jp-j03-dropped-omikuji",
+    "jp-j04-hanabi-mat-blue",
+    "jp-j04-hanabi-mat-straw",
+    "jp-j04-cable-ramp-fest",
+    "jp-j04-sparkler-ash-spot",
+    "jp-j04-festival-confetti",
+    "jp-j05-tidepool-starfish",
+    "jp-j05-submerged-rail",
+    "jp-j06-onsen-stone-bridge",
 }
 
 CAT_TAGS: dict[str, list[str]] = {
     "j01_inaka_farm": ["일본", "시골", "이나카", "농업", "논밭", "허수아비"],
     "j02_inaka_road_bus": ["일본", "시골", "도로", "건널목", "폐버스", "정류장"],
     "j03_shrine_temple_jizo": ["일본", "신사", "절", "도리이", "지장보살", "오컬트"],
+    "j04_matsuri_yatai": ["일본", "마츠리", "축제", "야타이", "포장마차", "미코시", "불꽃놀이"],
+    "j05_coast_kamakura_port": ["일본", "해안", "가마쿠라", "에노덴", "바다의집", "어항", "등대"],
+    "j06_onsen_ryokan_sento": ["일본", "온천", "료칸", "노천탕", "센토", "목욕탕", "족욕"],
+    "j07_tatami_kominka_garden": ["일본", "다다미", "고민가", "코타츠", "일본정원", "툇마루"],
+    "j08_school_classroom_rooftop": ["일본", "학교", "교실", "신발장", "보건실", "옥상"],
+    "j09_school_clubs_pool_fest": ["일본", "부활동", "수영장", "운동장", "문화제"],
+    "j10_akihabara_otaku_maid": ["일본", "아키하바라", "오타쿠", "게임샵", "가챠", "메이드카페"],
+    "j11_shibuya_shinjuku_night": ["일본", "시부야", "신주쿠", "라이브하우스", "교번", "유흥가"],
+    "j12_showa_shotengai_kissaten": ["일본", "쇼와", "상점가", "다가시야", "킷사텐"],
+    "j13_ramen_izakaya_sushi": ["일본", "라멘", "이자카야", "스시", "야키토리", "오코노미"],
+    "j14_konbini_vending_infra": ["일본", "콘비니", "편의점", "자판기", "생활인프라"],
+    "j15_train_station_interior": ["일본", "전철", "무인역", "승강장", "개찰구", "객차"],
+    "j16_jp_vehicles_keitora_cub": ["일본", "차량", "경트럭", "파토카", "택시", "슈퍼커브"],
+    "j17_jp_horror_grave_occult": ["일본", "공포", "괴담", "묘지", "오컬트", "저주"],
+    "j18_exit8_abandoned_ruins": ["일본", "8번출구", "지하보도", "폐교", "폐병원", "폐허"],
+    "j19_jp_danchi_alley_rooftop": ["일본", "주택가", "단지", "골목", "옥상"],
+    "j20_jp_seasons_nature_vignette": ["일본", "사계절", "벚꽃", "대숲", "수국", "눈사람"],
 }
 
 
@@ -113,8 +138,11 @@ def solid_cells_for(it: dict) -> list[list[int]]:
         return [[x, y] for y in range(max(0, h - 2), h) for x in range(w)]
     if uc in ("tree-boulevard", "tree-sidewalk"):
         return [[w // 2, h - 1]]
-    # Torii / arches allow walking through center!
-    if "torii-" in it["id"] or "chinowa-ring" in it["id"] or "lantern-string-arch" in it["id"]:
+    # Torii / arches / noren doorways allow walking through center!
+    sid = it["id"]
+    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren")):
+        if w <= 2:
+            return []
         return [[0, h - 1], [w - 1, h - 1]]
     return [[x, h - 1] for x in range(w)]
 
@@ -195,12 +223,25 @@ def cmd_pack(filter_codes: list[str]) -> None:
     finally:
         shutil.rmtree(stage_root, ignore_errors=True)
 
+    # Merge with existing packs_report.json so subset pack calls don't drop earlier packs
+    existing_packs: dict[str, dict] = {}
+    if PACKS_REPORT_PATH.exists():
+        try:
+            prev = json.loads(PACKS_REPORT_PATH.read_text(encoding="utf-8"))
+            for p in prev.get("packs", []):
+                if p.get("packId"):
+                    existing_packs[p["packId"]] = p
+        except Exception:
+            pass
+    for r in reports:
+        existing_packs[r["packId"]] = r
+    merged = sorted(existing_packs.values(), key=lambda x: x["category"])
     PACKS_REPORT_PATH.write_text(json.dumps({
         "schema": "oprn-store-pack/1",
-        "totalPacks": len(reports),
-        "totalSprites": sum(r["sprites"] for r in reports),
-        "totalTiles": sum(r["tiles"] for r in reports),
-        "packs": reports,
+        "totalPacks": len(merged),
+        "totalSprites": sum(r["sprites"] for r in merged),
+        "totalTiles": sum(r["tiles"] for r in merged),
+        "packs": merged,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -441,7 +482,7 @@ def cmd_bake(filter_codes: list[str], dry: bool = False) -> None:
 
     rows_n = math.ceil(count / cols)
     new_h = max(sheet.height, rows_n * T)
-    assert new_h <= 8192, f"jp_city sheet height {new_h} exceeds 8192px WebGL ceiling!"
+    assert new_h <= 16384, f"jp_city sheet height {new_h} exceeds 16384px WebGL2 ceiling!"
     out_sheet = Image.new("RGBA", (cols * T, new_h), (0, 0, 0, 0))
     out_sheet.paste(sheet, (0, 0))
     for tid, (cell_im, *_rest) in mine.items():
@@ -523,8 +564,19 @@ def cmd_bake(filter_codes: list[str], dry: bool = False) -> None:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pack"
-    args = [a for a in sys.argv[2:] if not a.startswith("--")]
-    dry = "--dry" in sys.argv[2:]
+    raw = sys.argv[2:]
+    args: list[str] = []
+    dry = False
+    i = 0
+    while i < len(raw):
+        if raw[i] == "--dry":
+            dry = True
+        elif raw[i] == "--batch" and i + 1 < len(raw):
+            WAIVER_BATCH_ID = raw[i + 1]
+            i += 1
+        elif not raw[i].startswith("--"):
+            args.append(raw[i])
+        i += 1
     if cmd == "pack":
         cmd_pack(args)
     elif cmd == "manifest":

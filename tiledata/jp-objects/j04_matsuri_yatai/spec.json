@@ -1,0 +1,3470 @@
+{
+  "packId": "jp-j04-matsuri-yatai",
+  "title": "일본 오브젝트 J04 — 일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J04 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j04",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "마츠리",
+    "축제",
+    "야타이",
+    "포장마차",
+    "미코시",
+    "불꽃놀이"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j04-yatai-takoyaki",
+      "name": "타코야키(たこ焼き) 붉은 야타이 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "타코야키(たこ焼き) 붉은 야타이 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Vibrant Japanese summer festival food stall (yatai) with red-white striped canopy, crimson noren reading takoyaki motif, cast-iron dimpled griddle sizzling golden octopus balls, and warm hanging bulbs (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "타코야키(たこ焼き) 붉은 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-yakisoba",
+      "name": "야키소바(焼きそば) 철판 야타이 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "야키소바(焼きそば) 철판 야타이 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Lively Japanese festival yakisoba noodle stall under navy-and-white awning with steaming wide flat iron teppan grill, red pickled ginger jar, sauce bottles, and stacked plastic packs (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야키소바(焼きそば) 철판 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-kakigori",
+      "name": "카키고리(氷 빙수) 시원한 파란 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "카키고리(氷 빙수) 시원한 파란 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Refreshing Japanese summer shaved-ice festival stall with classic blue-and-white wave '氷' pennant banners, hand-crank ice shaver, and rainbow red/green/blue syrup bottles on counter (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "카키고리(氷 빙수) 시원한 파란 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-ringoame",
+      "name": "링고아메(사과사탕)·초코바나나 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "링고아메(사과사탕)·초코바나나 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Sweet glowing Japanese festival candy-apple & chocolate-banana stall under pink-white striped awning displaying glossy crimson candied apples and sprinkled chocolate bananas on sticks (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "링고아메(사과사탕)·초코바나나 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-watagashi",
+      "name": "와타가시(솜사탕) 캐릭터 봉지 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "와타가시(솜사탕) 캐릭터 봉지 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Whimsical pastel-blue and pink Japanese matsuri cotton-candy stall hung with puffy colorful character-printed cotton candy bags and stainless steel spinning drum (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "와타가시(솜사탕) 캐릭터 봉지 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-okonomi",
+      "name": "오코노미야키·히로시마야키 야타이 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오코노미야키·히로시마야키 야타이 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Warm amber-lit Japanese okonomiyaki festival stall under vermilion awning with wide sizzling griddle, mayonnaise crisscross pancakes, spatulas, and glowing bulbs (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "오코노미야키·히로시마야키 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-ikayaki",
+      "name": "오징어구이(イカ焼き)·옥수수구이 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오징어구이(イカ焼き)·옥수수구이 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Smoky charcoal-grill Japanese matsuri stall roasting whole glazed squid skewers and golden grilled corn-on-the-cob under dark indigo banner (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "오징어구이(イカ焼き)·옥수수구이 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-taiyaki",
+      "name": "타이야키(붕어빵)·베이비카스테라 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "타이야키(붕어빵)·베이비카스테라 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Golden-brown warm-glowing Japanese festival taiyaki & baby-castella stall under yellow-brown noren displaying cast-iron fish molds and piles of golden sponge cakes (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "타이야키(붕어빵)·베이비카스테라 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-ramune-ice",
+      "name": "라무네·얼음통 음료 야타이 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "라무네·얼음통 음료 야타이 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Cool Japanese festival chilled-drink stall featuring a wide ice-packed blue tub brimming with sparkling glass ramune marble-soda bottles and chilled canned drinks (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "라무네·얼음통 음료 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-yakitori",
+      "name": "숯불 야키토리(닭꼬치) 연기 야타이 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "숯불 야키토리(닭꼬치) 연기 야타이 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b01) — Classic vermilion-bannered Japanese festival yakitori charcoal-grill stall with glowing orange binchotan embers, rows of savory chicken skewers, and rising pale smoke (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "숯불 야키토리(닭꼬치) 연기 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-kingyo",
+      "name": "금붕어 건지기(金魚すくい) 파란 수조 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금붕어 건지기(金魚すくい) 파란 수조 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Iconic Japanese summer festival goldfish-scooping stall with glowing turquoise rectangular pool dotted with tiny bright-orange goldfish, white paper poi scoops, and small bowls (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "금붕어 건지기(金魚すくい) 파란 수조 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-yoyo",
+      "name": "요요 낚시(ヨーヨー釣り) 물풍선 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "요요 낚시(ヨーヨー釣り) 물풍선 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Colorful Japanese festival water-balloon yoyo-fishing stall featuring a bright cyan basin packed with striped pink, yellow, blue, and red floating water balloons under hanging lanterns (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "요요 낚시(ヨーヨー釣り) 물풍선 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-shateki",
+      "name": "코르크 사격(射的 샤테키) 경품 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "코르크 사격(射的 샤테키) 경품 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Nostalgic Japanese festival cork-rifle shooting gallery stall lined with tiered shelves of boxed toys, plush prizes, and wooden cork rifles resting on red counter (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "코르크 사격(射的 샤테키) 경품 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-omen",
+      "name": "축제 가면(お面 오멘) 벽걸이 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "축제 가면(お面 오멘) 벽걸이 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Striking Japanese matsuri mask stall with its entire back wall densely hung with painted white fox masks (kitsune), red tengu, hyottoko, and colorful hero masks under bright bulbs (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 가면(お面 오멘) 벽걸이 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-wanage",
+      "name": "고리 던지기(輪投げ 와나게) 놀이 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고리 던지기(輪投げ 와나게) 놀이 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Cheerful Japanese festival ring-toss booth with sloped wooden pegboard stacked with colorful prize bottles and braided bamboo toss rings on counter (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "고리 던지기(輪投げ 와나게) 놀이 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-superball",
+      "name": "슈퍼볼 건지기(スーパーボールすくい) 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "슈퍼볼 건지기(スーパーボールすくい) 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Sparkling blue-water Japanese festival bouncy-ball scooping trough overflowing with neon pink, yellow, green, and cyan rubber superballs under bright bare bulbs (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "슈퍼볼 건지기(スーパーボールすくい) 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-kuji",
+      "name": "제비뽑기(くじ引き)·가챠 경품 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "제비뽑기(くじ引き)·가챠 경품 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Festive red-and-gold Japanese festival lucky-draw lottery booth with hanging numbered prize ribbons, spinning ticket box, and toy display board (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "제비뽑기(くじ引き)·가챠 경품 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-katanuki",
+      "name": "쇼와 설탕 뽑기(型抜き 카타누키) 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 설탕 뽑기(型抜き 카타누키) 노점 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Retro Showa Japanese festival katanuki sugar-carving wooden booth with tiny pink/cream candy plaques, sewing pins, and a row of small wooden stools (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "쇼와 설탕 뽑기(型抜き 카타누키) 노점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-closed-day",
+      "name": "낮 시간 천막 닫힌 준비중 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "낮 시간 천막 닫힌 준비중 야타이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Daytime Japanese festival stall frame with folded blue vinyl tarp, dark unlit bulb string, stacked folded crates, and closed wooden shutter panels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "낮 시간 천막 닫힌 준비중 야타이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yatai-empty-frame",
+      "name": "철수 직전 빈 목조 야타이 골조 & 전구줄",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "철수 직전 빈 목조 야타이 골조 & 전구줄 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b02) — Atmospheric post-festival bare wooden yatai stall skeleton frame with unlit dangling cord of bare bulbs and swept cardboard scraps underneath",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "철수 직전 빈 목조 야타이 골조 & 전구줄"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yagura-stage",
+      "name": "본오도리 2층 목조 야구라(櫓) & 타이코 북(4×4)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "본오도리 2층 목조 야구라(櫓) & 타이코 북(4×4) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Centerpiece Japanese Bon-Odori festival two-tier timber dance tower (yagura) draped in red-and-white kohaku vertical cloth, topped with a grand taiko drum and glowing festival lanterns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "본오도리 2층 목조 야구라(櫓) & 타이코 북(4×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yagura-ladder",
+      "name": "야구라 측면 나무 사다리 & 홍백 천막",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야구라 측면 나무 사다리 & 홍백 천막 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Wooden festival scaffold ladder leaning beside a red-and-white striped kohaku cloth skirted platform rail",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야구라 측면 나무 사다리 & 홍백 천막"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-mikoshi-gold",
+      "name": "황금 봉황 마츠리 미코시(神輿) 가마(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 봉황 마츠리 미코시(神輿) 가마(3×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Magnificent black-lacquered and gold-gilded Japanese portable shrine (mikoshi) crowned with a gleaming golden phoenix finial, crimson braided cords, and long cedar carrying poles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "황금 봉황 마츠리 미코시(神輿) 가마(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-mikoshi-stand",
+      "name": "미코시 거치용 나무 말(馬) 받침 & 홍백줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미코시 거치용 나무 말(馬) 받침 & 홍백줄 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Sturdy pair of wooden sawhorse trestle stands draped with red-and-white ceremonial cloth prepared to rest a festival mikoshi",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "미코시 거치용 나무 말(馬) 받침 & 홍백줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-dashi-float-sm",
+      "name": "시골 마츠리 미니 수레 다시(山車 3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 마츠리 미니 수레 다시(山車 3×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Ornate wooden-wheeled Japanese festival parade float (dashi) decorated with crimson brocade curtains, gilded trim, and glowing paper lanterns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "시골 마츠리 미니 수레 다시(山車 3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-taiko-drum-lg",
+      "name": "축제 대형 오다이코(大太鼓) & 북채 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 대형 오다이코(大太鼓) & 북채 거치대 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Grand festival wooden taiko barrel drum with white stretched leather head, crimson tomoye crest, and pair of thick wooden bachi drumsticks on stand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 대형 오다이코(大太鼓) & 북채 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-kohaku-tent",
+      "name": "마츠리 본부 홍백막(紅白幕) 흰 천막(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마츠리 본부 홍백막(紅白幕) 흰 천막(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Classic Japanese festival headquarters white canopy tent skirted with festive red-and-white striped kohaku bunting, folding table, and megaphone (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마츠리 본부 홍백막(紅白幕) 흰 천막(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-matsuri-arch",
+      "name": "마츠리 입구 대형 祭 제등 아치 게이트(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마츠리 입구 대형 祭 제등 아치 게이트(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Grand Japanese summer festival entrance timber archway topped with a glowing crimson '祭' banner and hanging red-white paper lanterns (keep center walk-through cleanly alpha=0!)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마츠리 입구 대형 祭 제등 아치 게이트(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-donation-board",
+      "name": "축제 후원자 이름 나무패 게시판(奉納板)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 후원자 이름 나무패 게시판(奉納板) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Authentic Japanese neighborhood matsuri wooden sponsor signboard lined neatly with rows of vertical pale-wood donor name plaques and glowing top bulb strip",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 후원자 이름 나무패 게시판(奉納板)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-pa-speaker-pole",
+      "name": "본오도리 트럼펫 확성기·전선 대나무 기둥",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "본오도리 트럼펫 확성기·전선 대나무 기둥 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b03) — Tall festival bamboo-and-steel PA pole topped with twin white horn speakers broadcasting Bon-Odori music and stringing warm bare bulbs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "본오도리 트럼펫 확성기·전선 대나무 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-chochin-str-h",
+      "name": "가로 점등 축제 제등줄(4×1)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "가로 점등 축제 제등줄(4×1) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Horizontal overhead festival cord strung with five warmly glowing red-and-white Japanese paper chochin lanterns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "가로 점등 축제 제등줄(4×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-chochin-str-v",
+      "name": "세로 점등 축제 제등 기둥줄(1×3)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "세로 점등 축제 제등 기둥줄(1×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Vertical bamboo pole hung with a glowing vertical column of four crimson-and-cream Japanese festival paper lanterns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "세로 점등 축제 제등 기둥줄(1×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-chochin-wall-lg",
+      "name": "대형 점등 축제 제등 탑 벽면(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 점등 축제 제등 탑 벽면(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Spectacular glowing wall of 3-tiered white-and-vermilion Japanese matsuri sponsor chochin lanterns radiating golden night light",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "대형 점등 축제 제등 탑 벽면(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-kohaku-curtain-h",
+      "name": "홍백막(紅白幕) 축제 울타리 가로(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "홍백막(紅白幕) 축제 울타리 가로(4×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Crisp pleated red-and-white striped Japanese ceremonial kohaku bunting curtain stretched cleanly between wooden festival posts",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "홍백막(紅白幕) 축제 울타리 가로(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-nobori-matsuri-r",
+      "name": "붉은 祭(마츠리) 노보리 깃발 한 쌍",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 祭(마츠리) 노보리 깃발 한 쌍 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Pair of vivid crimson-and-gold Japanese festival nobori flags boldly emblazoned with '祭' motif fluttering on white bamboo poles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "붉은 祭(마츠리) 노보리 깃발 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-nobori-natsu-b",
+      "name": "파란 夏祭り(여름축제)·빙수 노보리 깃발",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "파란 夏祭り(여름축제)·빙수 노보리 깃발 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Refreshing sky-blue and white Japanese summer festival nobori flag pair with crisp wave pattern and '氷' summer crest",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "파란 夏祭り(여름축제)·빙수 노보리 깃발"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-bulb-pole-fest",
+      "name": "알전구 줄 매단 축제 대나무 기둥(1×3)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "알전구 줄 매단 축제 대나무 기둥(1×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Festive green bamboo festival pole wrapped in red-white tape topped with warmly glowing bare filament string bulbs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "알전구 줄 매단 축제 대나무 기둥(1×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-paper-lantern-tr",
+      "name": "야간 점등 사각 목조 축제 행등(行灯)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "야간 점등 사각 목조 축제 행등(行灯) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Tall glowing cream-paper wooden festival pathway lantern box painted with a bold red sun-and-wave festival crest",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야간 점등 사각 목조 축제 행등(行灯)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-toro-nagashi-boat",
+      "name": "강물 위 떠가는 오봉 등롱배(灯籠流し 3기)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "강물 위 떠가는 오봉 등롱배(灯籠流し 3기) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Poetic Japanese Obon floating river lanterns: three small wooden-frame glowing warm amber paper lanterns drifting gently on dark water ripples",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "강물 위 떠가는 오봉 등롱배(灯籠流し 3기)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-generator-fest",
+      "name": "야타이 뒤편 빨간 휴대용 발전기 & 전선릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야타이 뒤편 빨간 휴대용 발전기 & 전선릴 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b04) — Authentic backstage Japanese festival detail: compact bright-red portable gas generator beside a coiled yellow extension-cord drum",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 뒤편 빨간 휴대용 발전기 & 전선릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-hanabi-mat-blue",
+      "name": "불꽃놀이 강변 파란 돗자리 & 간식(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "불꽃놀이 강변 파란 돗자리 & 간식(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Nostalgic Japanese fireworks-night blue vinyl picnic tarp spread on grass topped with chilled beer cans, yakisoba trays, uchiwa fans, and sandals",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "불꽃놀이 강변 파란 돗자리 & 간식(3×2)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j04-hanabi-mat-straw",
+      "name": "고자 돗자리·수박·모기향 여름 피크닉(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고자 돗자리·수박·모기향 여름 피크닉(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Traditional woven rush-straw goza picnic mat laid out with sliced crimson watermelon, tea thermos, paper lantern, and coil mosquito incense",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "고자 돗자리·수박·모기향 여름 피크닉(3×2)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j04-hanabi-bucket-set",
+      "name": "손불꽃(手持ち花火) 세트·물양동이·양초",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "손불꽃(手持ち花火) 세트·물양동이·양초 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Heartwarming Japanese summer evening vignette: blue plastic water safety bucket beside colorful handheld sparkler packs, glowing candle, and sparkling senko-hanabi sparks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "손불꽃(手持ち花火) 세트·물양동이·양초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-hanabi-launcher",
+      "name": "불꽃대회 강변 발사통(打上筒) 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "불꽃대회 강변 발사통(打上筒) 거치대 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Authentic Japanese fireworks-display steel mortar launch tubes braced securely in a timber rack beside warning tape",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "불꽃대회 강변 발사통(打上筒) 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-hanabi-box-pile",
+      "name": "불꽃놀이 화약 나무상자 & 화기엄금 판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불꽃놀이 화약 나무상자 & 화기엄금 판 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Stacked wooden '花火' fireworks transport crates beside a crisp red-and-white '火気厳禁' (no open flame) safety stand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "불꽃놀이 화약 나무상자 & 화기엄금 판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-viewer-bench-fest",
+      "name": "축제 관람용 긴 나무 벤치 & 종이컵(3×1)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "축제 관람용 긴 나무 벤치 & 종이컵(3×1) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Simple portable wooden festival seating bench with a forgotten paper festival fan and shaved-ice cup resting on it",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 관람용 긴 나무 벤치 & 종이컵(3×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-cooler-box-fest",
+      "name": "아이스박스·얼음통·음료 상자 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아이스박스·얼음통·음료 상자 더미 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Blue-and-white insulated picnic cooler box packed beside yellow bottle crates and bags of ice for festival night",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "아이스박스·얼음통·음료 상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-trash-station-fest",
+      "name": "축제장 대형 분리수거 쓰레기통 3연(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제장 대형 분리수거 쓰레기통 3연(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Festival ground cardboard-and-frame recycling bin trio overflowing neatly with shaved-ice cups, skewers, and aluminum cans",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제장 대형 분리수거 쓰레기통 3연(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-portapotty-fest",
+      "name": "불꽃대회 강변 임시 간이화장실 2연(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불꽃대회 강변 임시 간이화장실 2연(3×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Pair of clean grey-and-blue Japanese outdoor festival portable restroom cabins standing side-by-side with tiny red/blue sign badges",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "불꽃대회 강변 임시 간이화장실 2연(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-crowd-fence-fest",
+      "name": "불꽃대회 관람객 통제 흰 철제 바리케이드",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "불꽃대회 관람객 통제 흰 철제 바리케이드 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b05) — Crisp Japanese festival crowd-control steel pipe barricade hung with a yellow '観覧席' (viewing area) directional cloth strip",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "불꽃대회 관람객 통제 흰 철제 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-ice-tub-ramune",
+      "name": "얼음 가득 나무통 라무네·맥주병(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 가득 나무통 라무네·맥주병(2×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Rustic cedar-stave festival ice tub filled with sparkling crushed ice cooling sky-blue glass ramune bottles and amber beer bottles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "얼음 가득 나무통 라무네·맥주병(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-kakigori-sign-fl",
+      "name": "펄럭이는 氷(빙수) 빨간 글씨 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "펄럭이는 氷(빙수) 빨간 글씨 입간판 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Iconic Japanese summer white-and-blue wave '氷' (ice) vertical hanging flag banner framed on a slim wooden street stand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "펄럭이는 氷(빙수) 빨간 글씨 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-gas-tank-yatai",
+      "name": "야타이 뒤편 회색 LP 프로판 가스통 2개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야타이 뒤편 회색 LP 프로판 가스통 2개 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Authentic Japanese yatai kitchen backstage detail: twin chained grey LP propane gas cylinders with brass regulator valve",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 뒤편 회색 LP 프로판 가스통 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-folding-table-fd",
+      "name": "축제 간이 접이식 테이블 & 타코야키·맥주",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 간이 접이식 테이블 & 타코야키·맥주 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Red-cloth-draped festival folding table set with wooden boat trays of takoyaki, foaming draft beer cups, and chopsticks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 간이 접이식 테이블 & 타코야키·맥주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-beer-keg-tap",
+      "name": "축제 생맥주 서버·은색 케그통 카운터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 생맥주 서버·은색 케그통 카운터 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Compact festival draft-beer pouring stand with stainless steel tap tower, CO2 tank, stacked plastic cups, and golden foam mug",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 생맥주 서버·은색 케그통 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-shaved-ice-cart",
+      "name": "수동 레트로 빙수기 손수레(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수동 레트로 빙수기 손수레(2×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Charming retro wooden pushcart topped with a cast-iron blue hand-cranked kakigori ice shaver, glass syrup jars, and '氷' mini flag",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "수동 레트로 빙수기 손수레(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-candy-apple-rack",
+      "name": "사과사탕·포도사탕 진열 미니 유리장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사과사탕·포도사탕 진열 미니 유리장 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Illuminated compact tabletop festival display rack gleaming with rows of glossy crimson candied apples and emerald muscat skewers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "사과사탕·포도사탕 진열 미니 유리장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-taiko-cart-small",
+      "name": "어린이 마츠리 작은 북수레(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "어린이 마츠리 작은 북수레(2×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Adorable neighborhood kids-festival small wooden wheeled cart carrying a compact taiko drum adorned with red-white cords",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "어린이 마츠리 작은 북수레(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-festival-menu-bd",
+      "name": "야타이 붓글씨 메뉴판 이젤(타코야키 500엔)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야타이 붓글씨 메뉴판 이젤(타코야키 500엔) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Wooden A-frame Japanese festival menu easel displaying bold brush-painted crimson price strips and cute food doodles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 붓글씨 메뉴판 이젤(타코야키 500엔)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-water-tank-poly",
+      "name": "야타이 급수용 흰 폴리에틸렌 물통 & 대야",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야타이 급수용 흰 폴리에틸렌 물통 & 대야 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b06) — Practical Japanese food-stall supply cluster: two translucent white 20L plastic water jerrycans beside a blue wash basin",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 급수용 흰 폴리에틸렌 물통 & 대야"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-furin-tunnel-arch",
+      "name": "유리 풍경(風鈴 후린) 100개 터널 아치(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 풍경(風鈴 후린) 100개 터널 아치(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Dreamy Japanese summer shrine wind-chime archway (furin tunnel) hung densely with sparkling pastel glass wind chimes and fluttering colorful paper tanzaku strips (keep center walk-through alpha=0!)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "유리 풍경(風鈴 후린) 100개 터널 아치(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-furin-rack-wood",
+      "name": "유리 풍경 진열 목조 가판대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 풍경 진열 목조 가판대(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Artisan cedar wooden rack hanging rows of hand-painted red, blue, and clear glass Edo furin wind chimes catching summer sunlight",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "유리 풍경 진열 목조 가판대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-uchiwa-stand",
+      "name": "여름 축제 부채(うちわ)·센스 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여름 축제 부채(うちわ)·센스 진열대 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Compact festival shop rack fan-displaying colorful round Japanese uchiwa paper fans painted with fireworks, goldfish, and morning glories",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "여름 축제 부채(うちわ)·센스 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-happi-coat-rack",
+      "name": "마츠리 祭 핫피(法被)·하치마키 의상 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마츠리 祭 핫피(法被)·하치마키 의상 걸이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Wooden festival preparation coat rack neatly hanging indigo and crimson Japanese '祭' happi festival jackets and twisted headbands",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마츠리 祭 핫피(法被)·하치마키 의상 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yukata-display",
+      "name": "여름 유카타(浴衣)·오비 목조 기모노 행거",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "여름 유카타(浴衣)·오비 목조 기모노 행거 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Traditional Japanese iko lacquer kimono stand displaying a graceful navy-and-gold firework-patterned yukata with crimson obi sash",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "여름 유카타(浴衣)·오비 목조 기모노 행거"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-geta-sandal-rack",
+      "name": "유카타용 나무 게타(下駄) 신발 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유카타용 나무 게타(下駄) 신발 진열대 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Neat wooden festival display shelves arranged with pairs of wooden geta clogs sporting vibrant red, pink, and indigo cloth thongs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "유카타용 나무 게타(下駄) 신발 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-kasa-umbrella-st",
+      "name": "일본 전통 와가사(和傘) 종이우산 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 전통 와가사(和傘) 종이우산 거치대 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Atmospheric Japanese wooden umbrella stand displaying open and folded crimson, purple, and cream oiled-paper wagasa parasols",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "일본 전통 와가사(和傘) 종이우산 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-mask-display-bd",
+      "name": "여우·텐구·오카메 전통 축제 가면 장식판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여우·텐구·오카메 전통 축제 가면 장식판 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Decorative dark-wood vertical festival display frame neatly mounting white fox, red long-nose tengu, and smiling okame traditional masks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "여우·텐구·오카메 전통 축제 가면 장식판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-bamboo-pole-dec",
+      "name": "축제 거리 시메나와·오색 종이꽃 대나무 장식",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "축제 거리 시메나와·오색 종이꽃 대나무 장식 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Tall green street-side festival bamboo pole decorated with paper flower pom-poms, red-white spiral tape, and fluttering streamers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 거리 시메나와·오색 종이꽃 대나무 장식"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-paper-flower-arch",
+      "name": "상점가 여름축제 오색 종이꽃 아치(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "상점가 여름축제 오색 종이꽃 아치(3×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b07) — Nostalgic Showa shopping-street summer festival welcome arch wrapped in pastel pink, yellow, and blue tissue-paper flowers (keep center walk-through alpha=0!)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "상점가 여름축제 오색 종이꽃 아치(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-stage-karaoke-sm",
+      "name": "마을 여름축제 소형 노래자랑·공연 무대(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 여름축제 소형 노래자랑·공연 무대(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Charming Japanese neighborhood matsuri outdoor wooden performance stage with red-white striped skirting, mic stand, glowing overhead bulbs, and speakers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마을 여름축제 소형 노래자랑·공연 무대(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-firstaid-tent",
+      "name": "마츠리 구호소(救護所) 십자 흰 천막(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마츠리 구호소(救護所) 십자 흰 천막(3×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Clean white Japanese festival first-aid tent marked with a crisp green cross banner, folding cot, and medical supply table inside",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마츠리 구호소(救護所) 십자 흰 천막(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-lostchild-booth",
+      "name": "미아보호소(迷子センター)·안내소 부스(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미아보호소(迷子センター)·안내소 부스(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Friendly yellow-bannered Japanese festival lost-child & information counter tent with desk lamp, megaphone, and neighborhood map board",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "미아보호소(迷子センター)·안내소 부스(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-security-stand",
+      "name": "축제 경비원 유도봉·확성기 대기 부스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 경비원 유도봉·확성기 대기 부스 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Compact Japanese festival traffic-control post holding glowing red LED traffic batons, yellow safety helmet, folding stool, and directional arrow sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 경비원 유도봉·확성기 대기 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-festival-map-bd",
+      "name": "야타이 배치·불꽃 관람 대형 행사 안내도",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야타이 배치·불꽃 관람 대형 행사 안내도 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Illuminated wooden Japanese festival venue directory board illustrating yatai row colors, yagura center, restrooms, and fireworks riverfront",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 배치·불꽃 관람 대형 행사 안내도"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-coin-booth-fest",
+      "name": "축제 티켓·식권 교환 판매 부스(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 티켓·식권 교환 판매 부스(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Striped festival coupon-ticket exchange wooden booth with glowing '食券' sign, cash box, and neatly stacked colored ticket strips",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 티켓·식권 교환 판매 부스(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-floodlight-tripod",
+      "name": "야간 축제장 LED 투광기 삼각대 조명",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 축제장 LED 투광기 삼각대 조명 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Tall yellow-and-black festival portable twin-head halogen/LED work floodlight mounted on a tripod casting warm night illumination",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야간 축제장 LED 투광기 삼각대 조명"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-cable-ramp-fest",
+      "name": "축제 도로 전선 보호 노랑·검정 케이블램프",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "축제 도로 전선 보호 노랑·검정 케이블램프 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Heavy-duty black-and-yellow striped rubber festival power-cable floor protector ramp spanning across pavement",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 도로 전선 보호 노랑·검정 케이블램프"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j04-fire-ext-stand",
+      "name": "야타이 구역 빨간 소화기 2개 & 모래통",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야타이 구역 빨간 소화기 2개 & 모래통 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Essential Japanese festival fire-safety cluster: twin bright-red fire extinguishers beside a red steel bucket of water/sand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 구역 빨간 소화기 2개 & 모래통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-bike-park-fest",
+      "name": "축제장 임시 자전거 주차 표지 & 세워둔 자전거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제장 임시 자전거 주차 표지 & 세워둔 자전거 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b08) — Temporary Japanese matsuri bicycle parking zone sign beside three parked colorful commuter mamachari bicycles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제장 임시 자전거 주차 표지 & 세워둔 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-obon-mukae-fire",
+      "name": "오봉 맞이불(迎え火)·오이말·가지소 제상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오봉 맞이불(迎え火)·오이말·가지소 제상 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Poignant traditional Japanese Obon ancestor-welcoming vignette: earthen dish burning welcoming hemp sticks beside tiny cucumber horse & eggplant cow (shoryoma)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "오봉 맞이불(迎え火)·오이말·가지소 제상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-fox-wedding-lantern",
+      "name": "여우 시집가는 날(狐の嫁入り) 흰 제등 행렬 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "여우 시집가는 날(狐の嫁入り) 흰 제등 행렬 기둥 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Mystical Japanese folklore kitsune-no-yomeiri spirit-festival tall bamboo stand bearing eerie pale-cyan glowing paper lanterns and red fox crest",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "여우 시집가는 날(狐の嫁入り) 흰 제등 행렬 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-yokai-yatai-eerie",
+      "name": "요괴 야시장 보라·청록 안개 신비 야타이(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "요괴 야시장 보라·청록 안개 신비 야타이(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Enchanting Spirited-Away style supernatural night-market wooden stall draped in deep indigo curtains glowing eerie teal-and-amber spirit lanterns with mysterious masks and glowing orbs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "요괴 야시장 보라·청록 안개 신비 야타이(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-abandoned-yatai",
+      "name": "찢어진 천막·불 꺼진 버려진 옛 야타이(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 천막·불 꺼진 버려진 옛 야타이(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Melancholic forgotten rusted wooden festival stall with tattered faded red awning, cracked counter planks, and overgrown weeds",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "찢어진 천막·불 꺼진 버려진 옛 야타이(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-lantern-burnt-out",
+      "name": "축제 끝난 새벽 불 꺼지고 찢어진 제등줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 끝난 새벽 불 꺼지고 찢어진 제등줄 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Quiet 3AM post-matsuri atmosphere: sagging cord of dark unlit paper lanterns with one torn crooked lantern swaying gently",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 끝난 새벽 불 꺼지고 찢어진 제등줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-kimo-dameshi-sign",
+      "name": "담력시험(肝試し) 촛불 나무 화살표 표지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "담력시험(肝試し) 촛불 나무 화살표 표지 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Classic Japanese summer test-of-courage crooked wooden arrow sign lit by a single flickering white candle in a tin can",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "담력시험(肝試し) 촛불 나무 화살표 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-ghost-booth-tent",
+      "name": "축제 귀신의집(お化け屋敷) 검은 천막 입구(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "축제 귀신의집(お化け屋敷) 검은 천막 입구(4×3) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Spooky retro Japanese festival haunted-house tent entrance hung with tattered indigo curtains, eerie green lantern, skull/willow sign, and dark entry",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "축제 귀신의집(お化け屋敷) 검은 천막 입구(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-tanabata-arch-lg",
+      "name": "센다이풍 대형 칠석 후키나가시(吹き流し) 장식(3×4)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "센다이풍 대형 칠석 후키나가시(吹き流し) 장식(3×4) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Spectacular Sendai-Tanabata style giant colorful paper-sphere streamers (fukinagashi) cascading in rainbow ribbons from a tall bamboo frame",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "센다이풍 대형 칠석 후키나가시(吹き流し) 장식(3×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-bonfire-beach-fest",
+      "name": "강변 여름밤 캠프파이어·모닥불 & 통나무(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강변 여름밤 캠프파이어·모닥불 & 통나무(3×2) (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Warm glowing riverside summer-night stacked log bonfire ringed by river stones and two rustic log seats",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "강변 여름밤 캠프파이어·모닥불 & 통나무(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-wish-lantern-sky",
+      "name": "밤하늘 스카이랜턴(풍등) 준비 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밤하늘 스카이랜턴(풍등) 준비 테이블 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b09) — Romantic Japanese night-festival wooden table lined with glowing warm-orange translucent paper sky-lanterns ready for release",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "밤하늘 스카이랜턴(풍등) 준비 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-dropped-mask-fan",
+      "name": "길에 떨어진 여우가면 & 축제 종이부채",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "길에 떨어진 여우가면 & 축제 종이부채 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Evocative post-festival street detail: dropped painted white fox mask lying beside a colorful summer paper uchiwa fan",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "길에 떨어진 여우가면 & 축제 종이부채"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-goldfish-bag-set",
+      "name": "금붕어 비닐봉지 & 물풍선 요요 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "금붕어 비닐봉지 & 물풍선 요요 소품 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Adorable Japanese festival keepsake vignette: tied clear water bag holding tiny orange goldfish resting beside a striped pink water-balloon yoyo",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "금붕어 비닐봉지 & 물풍선 요요 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-takoyaki-drinks",
+      "name": "타코야키 배접시·빙수컵·라무네 병 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "타코야키 배접시·빙수컵·라무네 병 소품 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Festive snack cluster on pavement/bench: wooden boat tray of sauced takoyaki, rainbow shaved-ice cup, and sparkling glass ramune bottle",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "타코야키 배접시·빙수컵·라무네 병 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-sparkler-ash-spot",
+      "name": "타고 남은 손불꽃 막대 & 젖은 양동이 흔적",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "타고 남은 손불꽃 막대 & 젖은 양동이 흔적 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Nostalgic summer-night aftermath: charred wire sparkler stems, spent fireworks ash ring, and a tiny empty sparkler box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "타고 남은 손불꽃 막대 & 젖은 양동이 흔적"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j04-festival-confetti",
+      "name": "마츠리 끝난 길바닥 종이조각·꼬치·컵 흔적",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "마츠리 끝난 길바닥 종이조각·꼬치·컵 흔적 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Subtle late-night matsuri street scatter: colorful fallen paper confetti, bamboo yakitori skewers, and a crushed paper cup",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "마츠리 끝난 길바닥 종이조각·꼬치·컵 흔적"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j04-candy-apple-drop",
+      "name": "포장 벗긴 사과사탕 & 초코바나나 받침",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "포장 벗긴 사과사탕 & 초코바나나 받침 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Cute miniature festival treat vignette: glossy crimson candy apple and colorful sprinkled chocolate banana resting on a paper napkin",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "포장 벗긴 사과사탕 & 초코바나나 받침"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-geta-pair-step",
+      "name": "돌계단에 나란히 벗어둔 유카타 게타 한 켤레",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "돌계단에 나란히 벗어둔 유카타 게타 한 켤레 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Poetic summer evening micro-prop: neat pair of wooden Japanese geta sandals with crimson patterned straps resting cleanly",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "돌계단에 나란히 벗어둔 유카타 게타 한 켤레"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-folding-lantern-sm",
+      "name": "손잡이 달린 휴대용 소형 마츠리 제등 2개",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "손잡이 달린 휴대용 소형 마츠리 제등 2개 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Two compact hand-held Japanese festival chochin paper lanterns on curved wire handles glowing soft warm yellow",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "손잡이 달린 휴대용 소형 마츠리 제등 2개"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-mosquito-coil-can",
+      "name": "야타이 밑 모기향 깡통·부채·모기퇴치 스프레이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야타이 밑 모기향 깡통·부채·모기퇴치 스프레이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Authentic Japanese summer stall floor detail: green spiral mosquito coil smoking in a round tin holder beside a round paper fan",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 밑 모기향 깡통·부채·모기퇴치 스프레이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j04-festival-cat-snack",
+      "name": "야타이 뒤편 생선꼬치 노리는 길고양이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야타이 뒤편 생선꼬치 노리는 길고양이 (일본 여름 마츠리·야타이(屋台)·야구라·미코시·불꽃놀이 · j04_b10) — Charming Japanese festival alley vignette: curious tabby street cat sitting eagerly beside a fallen paper tray under lantern light",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j04_matsuri_yatai",
+        "일본",
+        "마츠리",
+        "축제",
+        "야타이",
+        "포장마차",
+        "미코시",
+        "불꽃놀이",
+        "야타이 뒤편 생선꼬치 노리는 길고양이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

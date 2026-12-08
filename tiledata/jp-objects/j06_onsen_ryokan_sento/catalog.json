@@ -1,0 +1,158 @@
+{
+  "category": "j06_onsen_ryokan_sento",
+  "nameKo": "일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "total": 100,
+  "batches": {
+    "j06_b01": {
+      "title": "노천탕(露天風呂)·히노키탕·온천 바위 욕조 10종",
+      "items": [
+        { "id": "jp-j06-rotenburo-rock-lg", "nameKo": "자연석 노천온천탕(露天風呂) & 김 모락모락(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Serene Japanese mountain-inn outdoor hot-spring rock bath (rotenburo) rimmed with mossy volcanic boulders, glowing milky-turquoise mineral water, bamboo spout, and rising white steam wisps" },
+        { "id": "jp-j06-rotenburo-snow", "nameKo": "설국 눈 쌓인 겨울 노천온천탕(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Breathtaking winter Japanese outdoor rock hot spring crowned with crisp white snow pillows atop mossy boulders, warm turquoise water, wooden floating sake tray, and curling steam" },
+        { "id": "jp-j06-rotenburo-maple", "nameKo": "가을 단풍잎 떠다니는 노천탕(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Poetic Kyoto/Hakone autumn outdoor stone hot-spring pool floating bright scarlet and golden maple leaves across warm misty water beside a mossy lantern" },
+        { "id": "jp-j06-hinoki-bath-lg", "nameKo": "대형 히노키(편백나무) 실내 온천 욕조(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Luxurious golden Japanese cypress-wood indoor soaking tub (hinokiburo) filled with clear steaming aqua water, wooden water chute, and floating hinoki thermometer" },
+        { "id": "jp-j06-hinoki-bath-sm", "nameKo": "객실 전용 개인 히노키 반노천 욕조(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Intimate private ryokan-suite hinoki cypress soaking tub brimming with hot steaming water beside a folded white bath towel and wooden pail" },
+        { "id": "jp-j06-goemon-iron-tub", "nameKo": "시골 전통 쇠가마 고에몬부로(五右衛門風呂 2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Nostalgic rural Japanese cast-iron cauldron soaking tub (goemonburo) set on brick hearth with floating cedar footboard and curling steam" },
+        { "id": "jp-j06-yuzu-bath-winter", "nameKo": "동지 유자 동동 띄운 온천탕(柚子湯 3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Cozy winter-solstice Japanese wooden soaking bath filled with warm misty water dotted with bright golden-yellow floating yuzu citrus fruits" },
+        { "id": "jp-j06-onsen-bamboo-spout", "nameKo": "온천수 쏟아지는 바위·대나무 유구치(湯口 2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Mossy volcanic hot-spring mineral rock water-inlet spout (yuguchi) gushing steaming white-blue hot-spring water from a thick green bamboo pipe" },
+        { "id": "jp-j06-onsen-lion-spout", "nameKo": "쇼와 레트로 사자머리 온천수 토출구(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Iconic retro Japanese bathhouse sculpted stone lion-head mineral water spout pouring foaming turquoise hot-spring water down tiled wall" },
+        { "id": "jp-j06-onsen-bamboo-screen", "nameKo": "노천탕 대나무 눈가림 울타리(竹垣 4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Authentic Japanese hot-spring privacy fence of split weathered bamboo bound with dark hemp twine knots and top cedar rail" }
+      ]
+    },
+    "j06_b02": {
+      "title": "센토(銭湯) 대중목욕탕·후지산 벽화·반다이·씻는 곳 10종",
+      "items": [
+        { "id": "jp-j06-sento-fuji-mural", "nameKo": "센토 대중목욕탕 후지산 대형 타일 벽화(4×3)", "w": 4, "h": 3, "formClass": "B", "brief": "Iconic Showa Japanese public bathhouse (sento) painted ceramic tile wall mural depicting snow-capped blue Mount Fuji, pine coast, drifting clouds, and bright azure sky" },
+        { "id": "jp-j06-sento-fuji-sunset", "nameKo": "센토 붉은 노을 아카후지(赤富士) 타일 벽화(4×3)", "w": 4, "h": 3, "formClass": "B", "brief": "Dramatic retro Japanese bathhouse tile mural showcasing glowing crimson-orange sunset Mount Fuji (Akafuji) over golden-amber waves" },
+        { "id": "jp-j06-sento-wash-row", "nameKo": "목욕탕 타일 세면대·거울·수도꼭지 3연(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Quintessential Japanese sento tiled washing station row with three wall mirrors, red/blue push faucets, yellow Kerorin basins, and small plastic stools" },
+        { "id": "jp-j06-sento-tile-tub", "nameKo": "쇼와 파란 모자이크 타일 대중목욕탕 욕조(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Classic retro Japanese sento pale-blue mosaic-tiled hot soaking pool with bubbling jacuzzi corner, granite rim, and misty rising steam" },
+        { "id": "jp-j06-sento-bandai", "nameKo": "목욕탕 중앙 목조 카운터 반다이(番台 3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Nostalgic Showa Japanese bathhouse elevated wooden attendant desk (bandai) with vintage cash box, towel stacks, and retro wall clock (no baked-in person)" },
+        { "id": "jp-j06-sento-noren-blue", "nameKo": "남탕(男 ゆ) 파란 노렌 커튼 입구(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Crisp cobalt-blue Japanese bathhouse split doorway noren curtain printed with bold white 'ゆ' (hot water) crest over warm wooden lintel" },
+        { "id": "jp-j06-sento-noren-red", "nameKo": "여탕(女 ゆ) 붉은 노렌 커튼 입구(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Matching vibrant crimson-red Japanese bathhouse split doorway noren curtain emblazoned with crisp white 'ゆ' emblem over cedar frame" },
+        { "id": "jp-j06-sento-locker-wood", "nameKo": "목욕탕 옛 나무 번호 신발장·옷장(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Classic Japanese sento wooden changing-room locker bank with numbered cedar doors, wooden key tags (matsutake keys), and bench" },
+        { "id": "jp-j06-sento-baskets-rack", "nameKo": "탈의실 등나무 탈의 바구니(脱衣かご) 선반(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional Japanese bathhouse changing shelf stacked neatly with woven rattan clothes baskets and folded crisp white towels" },
+        { "id": "jp-j06-sento-scale-retro", "nameKo": "쇼와 목욕탕 아날로그 다이얼 체중계 & 선풍기", "w": 2, "h": 2, "formClass": "C", "brief": "Nostalgic Japanese sento changing-room corner pairing a tall cream vintage round-dial weighing scale beside a retro mint-blue electric fan" }
+      ]
+    },
+    "j06_b03": {
+      "title": "병우유 냉장고·온천 탁구·안마의자·휴게실 10종",
+      "items": [
+        { "id": "jp-j06-milk-fridge-sento", "nameKo": "목욕 후 병우유·커피우유 유리 냉장고(2×3)", "w": 2, "h": 3, "formClass": "A", "brief": "Iconic Japanese post-bath glass-door beverage cooler packed with glowing rows of glass white-milk, coffee-milk, and fruit-milk bottles with paper caps" },
+        { "id": "jp-j06-milk-crate-return", "nameKo": "빈 병우유 반납 노란 상자 & 병뚜껑통", "w": 2, "h": 1, "formClass": "C", "brief": "Charming Japanese bathhouse lobby crate filled with rinsed empty glass milk bottles beside a small paper-cap bin" },
+        { "id": "jp-j06-onsen-pingpong", "nameKo": "온천 료칸 오락실 녹색 탁구대(온천탁구 4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Beloved Japanese hot-spring inn tradition: classic forest-green regulation ping-pong table with white lines, taut net, twin red paddles, and tiny white ball" },
+        { "id": "jp-j06-massage-chair-ret", "nameKo": "쇼와 100엔 동전 가죽 안마의자(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Retro Japanese bathhouse coin-operated caramel-brown leather massage recliner chair with attached silver 100-yen timer box" },
+        { "id": "jp-j06-hairdryer-mirror", "nameKo": "탈의실 20엔 동전 드라이기 화장대(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Classic Japanese sento vanity counter with twin mirrors, retro tethered hair dryers, coin slots, and neat lotion bottles" },
+        { "id": "jp-j06-water-cooler-sento", "nameKo": "온천 탈의실 스테인리스 냉수기 & 종이컵", "w": 1, "h": 2, "formClass": "A", "brief": "Clean brushed-steel Japanese bathhouse cold drinking-water fountain dispenser with white paper-cup tube beside it" },
+        { "id": "jp-j06-icecream-freezer", "nameKo": "목욕탕 로비 아이스크림·라무네 냉동고(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Inviting glass-top Japanese sento lobby ice-cream chest freezer displaying colorful popsicles, monaka wafers, and mini price tags" },
+        { "id": "jp-j06-lounge-tatami-bench", "nameKo": "목욕탕 휴게실 다다미 평상 & 잡지 바구니(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Relaxing Japanese bathhouse post-soak tatami-topped wooden lounge bench with green-bordered rush mat and manga/magazine basket" },
+        { "id": "jp-j06-sauna-stove-wood", "nameKo": "목욕탕 건식 사우나 돌 난로 & 모래시계(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Warm cedar-fenced Japanese bathhouse dry sauna electric stone heater piled with glowing dark lava rocks, wooden water ladle, and wall hourglass" },
+        { "id": "jp-j06-cold-plunge-tub", "nameKo": "사우나 옆 시원한 푸른 냉탕(水風呂 3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Crisp pale-blue ceramic-tiled Japanese sauna cold-plunge bath (mizuburo) overflowing with crystal-clear chilled water" }
+      ]
+    },
+    "j06_b04": {
+      "title": "온천거리(温泉街)·족욕탕(足湯)·온천계란·유바타케 10종",
+      "items": [
+        { "id": "jp-j06-ashiyu-footbath", "nameKo": "온천거리 지붕형 목조 무료 족욕탕(足湯 4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Welcoming Japanese hot-spring town street-side wooden roofed public footbath pavilion (ashiyu) with steaming turquoise mineral trench and cedar sitting ledges" },
+        { "id": "jp-j06-onsen-tamago-pot", "nameKo": "온천 증기 온센타마고(온천계란) 바구니 찜통(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Authentic Japanese hot-spring street steaming stone mineral well dipping woven bamboo baskets filled with pale boiled onsen eggs" },
+        { "id": "jp-j06-onsen-manju-steam", "nameKo": "온천거리 김 나는 온천만주 대나무 찜기 매대(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Appetizing Japanese hot-spring souvenir stall counter stacked with round bamboo steamers billowing white steam over brown sweet-bean onsen manju buns" },
+        { "id": "jp-j06-yubatake-trough", "nameKo": "구사쓰풍 유바타케(湯畑) 목조 온천수 수로(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Spectacular Kusatsu-Onsen inspired weathered timber mineral-cooling sluice troughs channeling luminous emerald-turquoise steaming sulfur spring water" },
+        { "id": "jp-j06-onsen-steam-vent", "nameKo": "온천마을 도로 유황 김 뿜는 격자 배기구(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Atmospheric Beppu/Hakone hot-spring street iron-grate geothermal steam vent billowing tall white clouds of mineral vapor" },
+        { "id": "jp-j06-onsen-mark-sign", "nameKo": "붉은 ♨ 온천 마크 레트로 목조·네온 간판(2×3)", "w": 2, "h": 3, "formClass": "B", "brief": "Iconic Japanese hot-spring town warm-lit retro wooden-and-lantern street signpost crowned with a bold glowing crimson '♨' onsen emblem" },
+        { "id": "jp-j06-onsen-drink-fount", "nameKo": "마시는 온천수 음천장(飲泉所) 돌 수반 & 컵", "w": 2, "h": 2, "formClass": "C", "brief": "Traditional Japanese hot-spring drinking fountain carved in mineral-crusted stone with warm trickling spout and hanging wooden cups" },
+        { "id": "jp-j06-onsen-stone-bridge", "nameKo": "온천거리 붉은 난간 계곡 목조 다리(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Iconic Ginzan/Shima-Onsen nostalgic arched vermilion-railed timber bridge spanning a steaming mountain river with brass lamp finials" },
+        { "id": "jp-j06-gaslamp-ginzan", "nameKo": "긴잔온천풍 다이쇼 로망 가스등 가로등(1×4)", "w": 1, "h": 4, "formClass": "C", "brief": "Romantic Taisho-era Ginzan-Onsen dark cast-iron street gaslamp crowned with a hexagonal warm amber glowing glass lantern" },
+        { "id": "jp-j06-onsen-monkey-rock", "nameKo": "눈 덮인 바위 위 온천 즐기는 일본 원숭이(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Heartwarming Nagano Jigokudani snow-monkey vignette: rosy-faced Japanese macaque soaking blissfully in a tiny steaming snowy mineral rock pool" }
+      ]
+    },
+    "j06_b05": {
+      "title": "전통 료칸(旅館) 현관·프런트·연회장·가이세키 10종",
+      "items": [
+        { "id": "jp-j06-ryokan-front-desk", "nameKo": "전통 료칸 목조 프런트 데스크·열쇠함(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Refined Japanese ryokan inn cedar reception counter backed by wooden room-key cubbies, brass call bell, guestbook, and ikebana vase (no baked-in person)" },
+        { "id": "jp-j06-ryokan-shoe-bench", "nameKo": "료칸 현관 나무 신발장·실내 슬리퍼 거치대(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Welcoming ryokan entrance genkan wooden slipper rack neatly displaying pairs of woven tatami slippers beside a bamboo shoehorn" },
+        { "id": "jp-j06-ryokan-welcome-bd", "nameKo": "료칸 입구 '환영 ○○님' 붓글씨 나무 안내판(2×3)", "w": 2, "h": 3, "formClass": "B", "brief": "Classic hospitable Japanese ryokan entrance wooden welcome board framed under tiny shingle eaves bearing neat vertical guest-group welcome strips" },
+        { "id": "jp-j06-ryokan-lantern-lg", "nameKo": "료칸 현관 대형 흰 종이 상호 제등(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Grand stately cream-paper Japanese ryokan entrance standing lantern glowing warm amber with bold dark calligraphy crest" },
+        { "id": "jp-j06-kaiseki-table-lg", "nameKo": "료칸 가이세키 요리(会席料理) 붉은 상차림(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Sumptuous Japanese ryokan low lacquered dining table overflowing with sashimi boat, miniature sizzling hotpot (konro), tempura, and sake flask" },
+        { "id": "jp-j06-kaiseki-tray-solo", "nameKo": "1인용 가이세키 옻칠 소반(御膳) & 1인 화로", "w": 2, "h": 2, "formClass": "A", "brief": "Elegant individual red-lacquered footed Japanese ryokan banquet tray (ozen) holding sashimi, tiny flickering solid-fuel nabe pot, and rice bowl" },
+        { "id": "jp-j06-ryokan-gold-screen", "nameKo": "료칸 연회장 금빛 병풍(金屏風) 4폭(4×2)", "w": 4, "h": 2, "formClass": "B", "brief": "Opulent Japanese ryokan banquet-hall folding gold-leaf byobu screen painted with graceful emerald pine boughs and white cranes" },
+        { "id": "jp-j06-ryokan-yukata-rack", "nameKo": "료칸 복도 유카타·단젠(丹前) 선택 진열장(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Charming hot-spring inn corridor cabinet neatly displaying folded colorful guest yukatas, padded tanzen winter coats, and obi sashes" },
+        { "id": "jp-j06-ryokan-souvenir-sh", "nameKo": "료칸 로비 온천 기념품·과자 매대(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Nostalgic ryokan lobby souvenir corner displaying gift-wrapped manju boxes, kokeshi wooden dolls, bath-salt packets, and local sake" },
+        { "id": "jp-j06-ryokan-tea-cart", "nameKo": "료칸 객실 안내 말차·화과자 다기 쟁반 수레", "w": 2, "h": 2, "formClass": "A", "brief": "Tidy wooden ryokan hospitality rolling cart carrying a cast-iron tetsubin teapot, green tea cups, sweet manju dish, and warm oshibori towels" }
+      ]
+    },
+    "j06_b06": {
+      "title": "료칸 객실 가구·화장대·다다미 침구·발코니 10종",
+      "items": [
+        { "id": "jp-j06-ryokan-futon-pair", "nameKo": "료칸 객실 나란히 깐 고급 2인 이불(布団 3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Inviting Japanese ryokan guestroom pair of plump crisp white-and-indigo patterned futons laid neatly side by side with buckwheat pillows" },
+        { "id": "jp-j06-ryokan-zabuton-tbl", "nameKo": "료칸 객실 낮은 차탁·좌식의자(座椅子)·다기(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Classic ryokan low glossy cedar table flanked by twin curved wooden legless floor chairs (zaisu), green zabuton cushions, and tea set" },
+        { "id": "jp-j06-ryokan-hiroen-set", "nameKo": "료칸 창가 히로엔(広縁) 라탄 의자·원탁 세트(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Iconic Japanese hot-spring inn window-alcove (hiroen) set: two cozy curved rattan armchairs flanking a round glass-top coffee table" },
+        { "id": "jp-j06-ryokan-safe-fridge", "nameKo": "료칸 객실 미니 냉장고·금고·전화기 선반(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Authentic Japanese ryokan guestroom amenity cabinet housing a compact hotel safe, mini fridge, electric kettle, and cream rotary/button room phone" },
+        { "id": "jp-j06-ryokan-yukata-chest", "nameKo": "료칸 객실 옷걸이(衣桁)·유카타·목욕바구니(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Traditional ryokan guestroom cedar clothes rack draped with crisp guest yukata and woven bamboo bath-tote basket at its feet" },
+        { "id": "jp-j06-ryokan-shoji-lamp", "nameKo": "료칸 복도 은은한 한지 바닥 스탠드 등(행등 1×2)", "w": 1, "h": 2, "formClass": "A", "brief": "Warm glowing shoji-lattice cedar floor lantern (andon) casting cozy amber hallway illumination in a traditional Japanese inn" },
+        { "id": "jp-j06-ryokan-mirror-van", "nameKo": "료칸 객실 좌식 경대(鏡台)·빗·비누 세트(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Refined Japanese traditional low wooden dressing mirror stand (kyodai) with red brocade mirror cover and cosmetic box" },
+        { "id": "jp-j06-ryokan-ikebana-alc", "nameKo": "료칸 로비 대형 도자기 꽃꽂이(生け花) 받침(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Stately ceramic vase overflowing with seasonal plum/cherry branches and white lilies arranged artfully on a dark lacquered display stand" },
+        { "id": "jp-j06-ryokan-scroll-stand", "nameKo": "료칸 장식 족자(掛け軸)·분재 장식단(3×2)", "w": 3, "h": 2, "formClass": "B", "brief": "Serene ryokan tokonoma display shelf featuring an ink-wash mountain hanging scroll beside a sculpted miniature pine bonsai" },
+        { "id": "jp-j06-ryokan-washbasin", "nameKo": "료칸 복도 도자기 수반 세면대 & 수건걸이(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Artisanal glazed-ceramic round hand-wash basin set into a warm cedar ryokan vanity topped with brass tap and rolled white hand towels" }
+      ]
+    },
+    "j06_b07": {
+      "title": "목욕 용품·케로린 대야·유노하나·타월 거치대 10종",
+      "items": [
+        { "id": "jp-j06-kerorin-stack", "nameKo": "노란 케로린 목욕 대야(桶) & 나무 의자 탑(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Unmistakable Japanese sento icon: tidy stack of bright-yellow round Kerorin bath basins beside stacked cedar bath stools" },
+        { "id": "jp-j06-hinoki-bucket-set", "nameKo": "히노키 나무 물통(湯桶)·나무 의자·수건 세트(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Refined hot-spring inn cypress-wood soaking pail with copper hoops, matching hinoki bath stool, and neatly folded white towel" },
+        { "id": "jp-j06-towel-rack-dry", "nameKo": "료칸 목조 수건 건조대 & 흰 온천 타월(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Classic collapsible wooden ryokan towel-drying horse neatly draped with printed '♨' white guest bath towels" },
+        { "id": "jp-j06-onsen-sake-float", "nameKo": "노천탕 물 위 떠다니는 나무 도쿠리 술쟁반(2×1)", "w": 2, "h": 1, "formClass": "C", "brief": "Iconic luxury hot-spring vignette: floating hinoki wood tray carrying a ceramic sake flask (tokkuri) and two tiny ochoko cups on steaming water" },
+        { "id": "jp-j06-shampoo-basket-on", "nameKo": "온천 샴푸·비누·목욕타월 대나무 바구니(2×1)", "w": 2, "h": 1, "formClass": "C", "brief": "Charming guest bath-hopping woven bamboo caddy packed with amber shampoo bottles, rolled white towel, and bar soap" },
+        { "id": "jp-j06-yumomi-boards", "nameKo": "구사쓰 유모미(湯もみ) 온천수 젓는 긴 나무판(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Authentic Kusatsu-Onsen wooden stand leaning three tall flat wooden yumomi water-stirring paddles painted with red crest" },
+        { "id": "jp-j06-onsen-rule-board", "nameKo": "온천 입욕법·효능(温泉分析書) 목조 안내판(3×2)", "w": 3, "h": 2, "formClass": "B", "brief": "Traditional Japanese hot-spring bathhouse wall signboard framed in dark cedar detailing mineral spring contents and bathing etiquette pictograms" },
+        { "id": "jp-j06-bath-salt-shelf", "nameKo": "유노하나(湯の花) 입욕제·비누 진열 목조 선반(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Warm wooden onsen shop shelf neatly displaying colorful paper packets of mineral bath salts, cedar soaps, and bath sponges" },
+        { "id": "jp-j06-sento-chimney-base", "nameKo": "센토 뒤편 보일러실 장작더미 & 붉은 벽돌 굴뚝 기단(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Nostalgic backstage Japanese bathhouse brick furnace base stacked high with split firewood logs for heating bath water" },
+        { "id": "jp-j06-onsen-pipe-steam", "nameKo": "산속 온천수 끌어오는 이끼 낀 대나무·철관 파이프(4×1)", "w": 4, "h": 1, "formClass": "C", "brief": "Authentic mountain hot-spring town insulated mineral-water conduit pipes encrusted with pale sulfur deposits and wisps of escaping steam" }
+      ]
+    },
+    "j06_b08": {
+      "title": "온천거리 오락·사격장·스마트볼·온천신사 10종",
+      "items": [
+        { "id": "jp-j06-onsen-shateki-shop", "nameKo": "온천거리 레트로 실내 사격장(射的場) 카운터(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic Showa hot-spring town streetfront cork-rifle shooting parlor with warm wood shelves of retro toys, glowing '射的' lantern, and cork guns (no baked-in person)" },
+        { "id": "jp-j06-smartball-row", "nameKo": "온천거리 쇼와 스마트볼(핀볼) 목조 게임대(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Iconic retro Japanese hot-spring arcade row of twin vintage wooden glass-top smartball pinball machines glowing warm amber bulbs" },
+        { "id": "jp-j06-onsen-jizo-shrine", "nameKo": "온천 수호 약사여래·유카미(湯神) 작은 사당(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Charming hot-spring town mossy cedar shrine dedicated to the hot-spring deity (Yakushi/Yugami) flanked by steaming mineral basin and red lanterns" },
+        { "id": "jp-j06-onsen-rickshaw-rk", "nameKo": "온천거리 관광 인력거(人力車) 주차(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Classic sleek black-and-crimson two-wheeled Japanese tourist rickshaw (jinrikisha) parked cleanly with folded canopy and brass lamps" },
+        { "id": "jp-j06-onsen-kokeshi-disp", "nameKo": "도호쿠 온천 전통 코케시(こけし) 인형 진열장(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Artisan Japanese hot-spring craft cabinet showcasing charming hand-painted red-and-black cylindrical wooden kokeshi dolls" },
+        { "id": "jp-j06-onsen-arcade-retro", "nameKo": "료칸 오락실 구식 CRT 아케이드·두더지잡기 2대(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Beloved nostalgic Japanese ryokan game-corner pairing a retro wooden CRT arcade cabinet beside a colorful mallet whack-a-mole machine" },
+        { "id": "jp-j06-onsen-sign-cluster", "nameKo": "온천거리 여러 료칸 방향 목조 안내 이정표(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Tall rustic cedar hot-spring resort crossroads signpost sprouting multi-directional painted wooden planks pointing to baths and inns" },
+        { "id": "jp-j06-onsen-umbrella-ln", "nameKo": "료칸 현관 무료 대여 투명·종이우산 거치대(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Hospitable ryokan doorway wooden umbrella rack holding guest bamboo-handled wagasa and clear vinyl umbrellas" },
+        { "id": "jp-j06-onsen-bus-shuttle", "nameKo": "온천 료칸 송영 미니버스 정류장 표지 & 벤치(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Charming Japanese hot-spring resort shuttle-bus waiting shelter with cedar bench, warm lantern, and '旅館送迎' pickup sign" },
+        { "id": "jp-j06-onsen-foot-towel-vm", "nameKo": "족욕탕 앞 100엔 온천 수건 무인 자판기(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Compact retro cream-and-blue coin-operated towel dispenser kiosk beside a hot-spring footbath displaying neatly rolled '♨' towels" }
+      ]
+    },
+    "j06_b09": {
+      "title": "폐온천·유령 료칸·기묘한 비탕(秘湯) 바리에이션 10종",
+      "items": [
+        { "id": "jp-j06-ruined-rotenburo", "nameKo": "물 마르고 이끼·잡초 덮인 폐 노천탕(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Melancholic abandoned mountain hot-spring rock bath cracked and drained dry, choked with fallen autumn leaves, moss, and wild ferns" },
+        { "id": "jp-j06-abandoned-sento-tb", "nameKo": "타일 깨지고 물 고인 폐 센토 목욕탕 욕조(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Haunting derelict Showa public bathhouse tiled pool with missing cracked tiles, stagnant murky green puddle, and overturned rusted stool" },
+        { "id": "jp-j06-blood-hell-onsen", "nameKo": "벳푸 지옥온천풍 붉게 끓는 피의 연못(血の池 4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Dramatic Beppu 'Chinoike Jigoku' geothermal crimson-red boiling iron-clay hot-spring pond ringed by jagged volcanic rocks, bamboo fence, and billowing steam" },
+        { "id": "jp-j06-cobalt-hell-onsen", "nameKo": "벳푸 바다지옥풍 에메랄드 코발트 열천(海地獄 4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Mesmerizing Beppu 'Umi Jigoku' vivid boiling cobalt-turquoise geothermal spring crater surrounded by warning rope and dense white vapor" },
+        { "id": "jp-j06-spirit-bath-lantern", "nameKo": "센과 치히로풍 유바바 목욕탕 붉은 대형 제등(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Magical Spirited-Away inspired towering crimson-and-gold lacquer bathhouse entrance lantern glowing enchanting warm twilight radiance" },
+        { "id": "jp-j06-spirit-herb-cabinet", "nameKo": "신비한 약탕(薬湯) 한약 서랍장 & 약초 주머니(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Atmospheric traditional bathhouse herbal-bath apothecary cedar cabinet packed with dozens of tiny labeled drawers and hanging aromatic herb sachets" },
+        { "id": "jp-j06-broken-noren-inn", "nameKo": "찢어진 ♨ 노렌·거미줄 친 폐료칸 입구(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Eerie abandoned hot-spring inn doorway draped with a faded torn '♨' cloth curtain, crooked shutter, and creeping ivy" },
+        { "id": "jp-j06-sulfur-rock-crust", "nameKo": "노란 유황 결정 덮인 온천 바위 분기공(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Wild volcanic hot-spring mountainside boulder mound crusted in bright sulfur-yellow crystals venting hazy geothermal mist" },
+        { "id": "jp-j06-closed-onsen-sign", "nameKo": "'휴업중·출입금지' 녹슨 ♨ 온천 쇠사슬 표지", "w": 2, "h": 2, "formClass": "C", "brief": "Weathered rusted hot-spring closure signboard with faded '♨' mark chained across two mossy posts beside overgrown weeds" },
+        { "id": "jp-j06-dark-hall-andon", "nameKo": "폐료칸 복도 깜빡이는 찢어진 한지 행등", "w": 1, "h": 2, "formClass": "A", "brief": "Spooky abandoned ryokan corridor floor lantern with torn yellowed washi paper casting a dim flickering pale amber glow" }
+      ]
+    },
+    "j06_b10": {
+      "title": "온천·센토 스토리텔링 마이크로 소품 10종",
+      "items": [
+        { "id": "jp-j06-kerorin-rubberduck", "nameKo": "노란 케로린 대야·비누·수건·오리 장난감", "w": 2, "h": 1, "formClass": "C", "brief": "Adorable Japanese bathhouse micro-prop: yellow Kerorin washbasin holding a folded white towel, pink soap bar, and tiny yellow rubber duck" },
+        { "id": "jp-j06-milk-bottles-trio", "nameKo": "병우유·커피우유·과일우유 3종 & 종이뚜껑", "w": 2, "h": 1, "formClass": "C", "brief": "Classic post-sento treat vignette: three chilled glass milk bottles (white, coffee-brown, peach-yellow) resting neatly on a wooden coaster" },
+        { "id": "jp-j06-onsen-eggs-basket", "nameKo": "대나무 바구니 온천계란·소금·간장 소품", "w": 2, "h": 1, "formClass": "C", "brief": "Appetizing Japanese hot-spring snack vignette: tiny woven basket cradling warm speckled onsen eggs beside a small salt pinch dish" },
+        { "id": "jp-j06-ryokan-slippers-pr", "nameKo": "다다미방 앞 가지런히 벗어둔 료칸 슬리퍼 2켤레", "w": 2, "h": 1, "formClass": "C", "brief": "Tidy ryokan hallway detail: two pairs of neat woven-straw guest house slippers lined up cleanly side by side" },
+        { "id": "jp-j06-pingpong-paddles", "nameKo": "온천 탁구채 2개·탁구공·수건 소품", "w": 2, "h": 1, "formClass": "C", "brief": "Playful ryokan recreation micro-prop: twin crimson-faced wooden ping-pong paddles crossed beside two crisp white balls and towel" },
+        { "id": "jp-j06-ryokan-manju-tea", "nameKo": "객실 웰컴 온천만주 접시·녹차 주전자 쟁반", "w": 2, "h": 1, "formClass": "C", "brief": "Welcoming Japanese inn table detail: lacquered tray holding warm brown onsen manju sweet buns, ceramic teapot, and celadon tea cups" },
+        { "id": "jp-j06-bath-sandals-geta", "nameKo": "온천거리 산책용 나무 게타 & 버선(足袋)", "w": 2, "h": 1, "formClass": "C", "brief": "Charming hot-spring resort micro-vignette: pair of traditional wooden ryokan geta clogs with navy straps beside crisp white tabi socks" },
+        { "id": "jp-j06-bath-thermometer-fl", "nameKo": "온천수 물 위 떠다니는 히노키 온도계 & 유자 2개", "w": 2, "h": 1, "formClass": "C", "brief": "Soothing bath-surface micro-prop: floating cypress-wood bath thermometer drifting gently beside two bright yellow yuzu fruits" },
+        { "id": "jp-j06-onsen-cat-warm", "nameKo": "온천 김 나는 돌 위 웅크린 온천마을 고양이", "w": 2, "h": 1, "formClass": "C", "brief": "Heartwarming Japanese hot-spring town vignette: fluffy calico cat curled happily atop a warm steam-heated volcanic paving stone" },
+        { "id": "jp-j06-yukata-obi-folded", "nameKo": "료칸 쟁반 위 곱게 접은 유카타·오비·수건", "w": 2, "h": 1, "formClass": "C", "brief": "Classic ryokan welcome amenity set: neatly folded indigo-and-white guest yukata, crimson obi belt, and rolled '♨' towel in a cedar tray" }
+      ]
+    }
+  }
+}
