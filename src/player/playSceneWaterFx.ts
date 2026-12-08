@@ -322,7 +322,10 @@ export function liquidMapForTileset(tileset: TilesetDef | undefined): Map<number
     for (const [tid, raw] of entries) {
       if (!Number.isFinite(tid) || tid < 0 || !raw || typeof raw !== "object") continue;
       if (byTile.has(tid)) continue;
-      const entry = raw as { label?: string; tags?: readonly string[] };
+      const entry = raw as { label?: string; tags?: readonly string[]; role?: string };
+      // 건조 실내 마루·다다미·벽·지붕 타일이 테마 태그("온천" 등) 때문에 물결·기포로 애니메이션되지 않도록 차단한다(rom4-26).
+      if (entry.role && entry.role !== "water" && entry.role !== "hazard") continue;
+      if (/(?:바닥|마루|복도|다다미|벽|지붕|창문|계단|난간|기둥|floor|wood|tatami|wall|roof|window|stair|deck|plank)/iu.test(entry.label ?? "")) continue;
       const kind = classifyLiquidText(`${entry.label ?? ""} ${(entry.tags ?? []).join(" ")}`);
       if (kind !== LIQUID_NONE) byTile.set(tid, kind);
     }

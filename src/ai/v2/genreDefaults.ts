@@ -19,7 +19,11 @@ import type { Project } from "@/project/types";
 import { declaredTurn, type TurnDeclaration } from "./request/declaration";
 const PRISTINE_HERO = new Set([undefined, "easyrpg-charset-actor1", "oprn-charset-heroes1"]);
 const isPristineHero = (hero: Project["database"]["actors"][number] | undefined): boolean =>
-  !!hero && PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0;
+  !!hero && (
+    (PRISTINE_HERO.has(hero.characterResourceId) && (hero.characterIndex ?? 0) === 0)
+    // applyStorySetupDefaults 가 genreLock 전에 «젊은 여성»으로 배정한 중세 공주(people3#3)도 현대·연애 셋업 시 교체 대상으로 본다(rom4-08·23·26).
+    || (hero.characterResourceId === "easyrpg-charset-people3" && (hero.characterIndex ?? 0) === 3)
+  );
 const isPristineHeroFace = (faceId: string | undefined): boolean =>
   faceId === undefined
   || faceId === "easyrpg-faceset-actor1-00"
@@ -122,9 +126,14 @@ function redressStoryHero(project: Project, turn: TurnDeclaration | undefined, o
   if (!hero || (!options.allowOverride && !isPristineHero(hero))) return undefined;
   // 모험가·용사가 주인공인 판타지 이야기(전투를 선언하지 않았어도)는 검사 차림이 맞다 — 선언의 genre adventure. 주인공 모습을 선언했으면 그 모습이 먼저다.
   if (turn?.genre === "adventure" && !turn.hero) return undefined;
-  const query = heroQuery(turn?.hero);
+  const baseQuery = heroQuery(turn?.hero);
+  const modernKit = (turn?.kits ?? []).some((k) => /(?:modern_city|modern_campus|jp_city|cyberpunk|sf_station|hunter_gate|occult_zombie)/iu.test(k))
+    || Object.values(project.maps ?? {}).some((m) => /(?:modern_city|modern_campus|jp_city|cyberpunk|sf_station|hunter_gate|occult_zombie)/iu.test(m?.tilesetId ?? ""));
+  const query = modernKit || project.system.genreLock?.preset === "romance" ? `현대 ${baseQuery}` : baseQuery;
   const filter = genreLockCharsetCatalogFilter(project);
-  const pick = (filter ? withNpcGraphicCatalogFilter(filter, () => resolveNpcGraphic(query)) : null) ?? resolveNpcGraphic(query);
+  const pick = (filter ? withNpcGraphicCatalogFilter(filter, () => resolveNpcGraphic(query)) : null)
+    ?? resolveNpcGraphic(query)
+    ?? (query !== baseQuery ? resolveNpcGraphic(baseQuery) : null);
   const asset = pick ? findCharsetAsset(pick.textureKey) : undefined;
   if (!pick || !asset) return undefined;
   const pristineFace = isPristineHeroFace(hero.faceResourceId);
