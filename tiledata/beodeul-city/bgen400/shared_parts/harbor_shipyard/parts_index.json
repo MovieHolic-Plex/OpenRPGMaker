@@ -1,0 +1,667 @@
+{
+  "city": "beodeul_city",
+  "district": "harbor_shipyard",
+  "region": "harbor_shipyard",
+  "prefix": "bd_hs_",
+  "count": 40,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "bd_hs_roof_seacopper_ridge_l",
+      "bd_hs_roof_seacopper_ridge_m",
+      "bd_hs_roof_seacopper_ridge_r",
+      "bd_hs_roof_seacopper_slope_l",
+      "bd_hs_roof_seacopper_slope_mA",
+      "bd_hs_roof_seacopper_slope_mB",
+      "bd_hs_roof_seacopper_slope_r",
+      "bd_hs_roof_seacopper_eave_l",
+      "bd_hs_roof_seacopper_eave_m",
+      "bd_hs_roof_seacopper_eave_r"
+    ],
+    "walls": [
+      "bd_hs_wall_cedar_l",
+      "bd_hs_wall_cedar_mA",
+      "bd_hs_wall_cedar_mB",
+      "bd_hs_wall_cedar_r",
+      "bd_hs_wall_cedar_gf_l",
+      "bd_hs_wall_cedar_gf_m",
+      "bd_hs_wall_cedar_gf_r",
+      "bd_hs_wall_tarred_l",
+      "bd_hs_wall_tarred_mA",
+      "bd_hs_wall_tarred_mB",
+      "bd_hs_wall_tarred_r",
+      "bd_hs_wall_tarred_gf_l",
+      "bd_hs_wall_tarred_gf_m",
+      "bd_hs_wall_tarred_gf_r"
+    ],
+    "windows": [
+      "bd_hs_win_porthole",
+      "bd_hs_win_tavern_lit",
+      "bd_hs_win_shutter",
+      "bd_hs_win_chandler_2x1"
+    ],
+    "doors": [
+      "bd_hs_door_boatyard_2x2",
+      "bd_hs_door_tavern_1x2",
+      "bd_hs_door_hatch_2x1"
+    ],
+    "awnings": [
+      "bd_hs_awning_canvas_2x1",
+      "bd_hs_awning_net_2x1"
+    ],
+    "signs": [
+      "bd_hs_sign_anchor_1x1",
+      "bd_hs_sign_fish_1x1",
+      "bd_hs_sign_board_2x1"
+    ],
+    "props": [
+      "bd_hs_prop_crowsnest_1x2",
+      "bd_hs_prop_pulley_2x1",
+      "bd_hs_prop_bell_1x1",
+      "bd_hs_prop_vent_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "bd_hs_roof_seacopper_ridge_l",
+      "file": "bd_hs_roof_seacopper_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (ridge_l)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_ridge_m",
+      "file": "bd_hs_roof_seacopper_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (ridge_m)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_ridge_r",
+      "file": "bd_hs_roof_seacopper_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (ridge_r)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_slope_l",
+      "file": "bd_hs_roof_seacopper_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (slope_l)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_slope_mA",
+      "file": "bd_hs_roof_seacopper_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (slope_mA)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_slope_mB",
+      "file": "bd_hs_roof_seacopper_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (slope_mB)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_slope_r",
+      "file": "bd_hs_roof_seacopper_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (slope_r)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_eave_l",
+      "file": "bd_hs_roof_seacopper_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (eave_l)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_eave_m",
+      "file": "bd_hs_roof_seacopper_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (eave_m)"
+    },
+    {
+      "id": "bd_hs_roof_seacopper_eave_r",
+      "file": "bd_hs_roof_seacopper_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard sea-slate & verdigris copper sloped roof (eave_r)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_l",
+      "file": "bd_hs_wall_cedar_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (l)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_mA",
+      "file": "bd_hs_wall_cedar_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (mA)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_mB",
+      "file": "bd_hs_wall_cedar_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (mB)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_r",
+      "file": "bd_hs_wall_cedar_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (r)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_gf_l",
+      "file": "bd_hs_wall_cedar_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (gf_l)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_gf_m",
+      "file": "bd_hs_wall_cedar_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (gf_m)"
+    },
+    {
+      "id": "bd_hs_wall_cedar_gf_r",
+      "file": "bd_hs_wall_cedar_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard salt-weathered cedar plank wall (gf_r)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_l",
+      "file": "bd_hs_wall_tarred_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (l)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_mA",
+      "file": "bd_hs_wall_tarred_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (mA)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_mB",
+      "file": "bd_hs_wall_tarred_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (mB)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_r",
+      "file": "bd_hs_wall_tarred_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (r)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_gf_l",
+      "file": "bd_hs_wall_tarred_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (gf_l)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_gf_m",
+      "file": "bd_hs_wall_tarred_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (gf_m)"
+    },
+    {
+      "id": "bd_hs_wall_tarred_gf_r",
+      "file": "bd_hs_wall_tarred_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Harbor Shipyard tarred hull-plank & cedar timber-frame wall (gf_r)"
+    },
+    {
+      "id": "bd_hs_win_porthole",
+      "file": "bd_hs_win_porthole.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 96,
+      "dark0Ratio": 0.0,
+      "description": "Bronze-rimmed circular ship porthole window"
+    },
+    {
+      "id": "bd_hs_win_tavern_lit",
+      "file": "bd_hs_win_tavern_lit.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 178,
+      "dark0Ratio": 0.0,
+      "description": "Verdigris-shuttered warm lantern-lit harbor tavern window"
+    },
+    {
+      "id": "bd_hs_win_shutter",
+      "file": "bd_hs_win_shutter.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Timber sea-breeze shuttered shipyard loft window"
+    },
+    {
+      "id": "bd_hs_win_chandler_2x1",
+      "file": "bd_hs_win_chandler_2x1.png",
+      "role": "window",
+      "category": "win",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Wide 2x1 ship-chandler display window with lantern & rope"
+    },
+    {
+      "id": "bd_hs_door_boatyard_2x2",
+      "file": "bd_hs_door_boatyard_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 908,
+      "dark0Ratio": 0.0,
+      "description": "Wide X-braced boatyard double timber cargo doors 2x2"
+    },
+    {
+      "id": "bd_hs_door_tavern_1x2",
+      "file": "bd_hs_door_tavern_1x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 396,
+      "dark0Ratio": 0.0,
+      "description": "Weathered captain tavern plank door with brass porthole 1x2"
+    },
+    {
+      "id": "bd_hs_door_hatch_2x1",
+      "file": "bd_hs_door_hatch_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 458,
+      "dark0Ratio": 0.0,
+      "description": "Compact wharf storehouse double timber doors 2x1"
+    },
+    {
+      "id": "bd_hs_awning_canvas_2x1",
+      "file": "bd_hs_awning_canvas_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 298,
+      "dark0Ratio": 0.0,
+      "description": "Nautical navy & sailcloth striped canvas awning 2x1"
+    },
+    {
+      "id": "bd_hs_awning_net_2x1",
+      "file": "bd_hs_awning_net_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Sea-green dock canopy draped with hemp net & cork floats 2x1"
+    },
+    {
+      "id": "bd_hs_sign_anchor_1x1",
+      "file": "bd_hs_sign_anchor_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 123,
+      "dark0Ratio": 0.0,
+      "description": "Hanging forged-iron ship anchor tavern/guild sign 1x1"
+    },
+    {
+      "id": "bd_hs_sign_fish_1x1",
+      "file": "bd_hs_sign_fish_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 116,
+      "dark0Ratio": 0.0,
+      "description": "Carved silver-blue sea bream hanging fishmonger sign 1x1"
+    },
+    {
+      "id": "bd_hs_sign_board_2x1",
+      "file": "bd_hs_sign_board_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Driftwood & brass-riveted shipyard fascia signboard 2x1"
+    },
+    {
+      "id": "bd_hs_prop_crowsnest_1x2",
+      "file": "bd_hs_prop_crowsnest_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 244,
+      "dark0Ratio": 0.0,
+      "description": "Grounded rooftop timber lookout crow's-nest mast & pennant 1x2"
+    },
+    {
+      "id": "bd_hs_prop_pulley_2x1",
+      "file": "bd_hs_prop_pulley_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 298,
+      "dark0Ratio": 0.0,
+      "description": "Grounded rooftop shipwright A-frame cargo hoist & pulley 2x1"
+    },
+    {
+      "id": "bd_hs_prop_bell_1x1",
+      "file": "bd_hs_prop_bell_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 140,
+      "dark0Ratio": 0.0,
+      "description": "Grounded harbor watch-bell under verdigris copper hood 1x1"
+    },
+    {
+      "id": "bd_hs_prop_vent_1x1",
+      "file": "bd_hs_prop_vent_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 112,
+      "dark0Ratio": 0.0,
+      "description": "Grounded ship-style brass & verdigris cowl ventilator 1x1"
+    }
+  ]
+}

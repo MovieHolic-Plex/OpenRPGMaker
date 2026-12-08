@@ -1,0 +1,682 @@
+{
+  "district": "rail_foundry",
+  "region": "rail_foundry",
+  "prefix": "sp_rf_",
+  "count": 41,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "sp_rf_roof_trainshed_ridge_l",
+      "sp_rf_roof_trainshed_ridge_m",
+      "sp_rf_roof_trainshed_ridge_r",
+      "sp_rf_roof_trainshed_slope_l",
+      "sp_rf_roof_trainshed_slope_mA",
+      "sp_rf_roof_trainshed_slope_mB",
+      "sp_rf_roof_trainshed_slope_r",
+      "sp_rf_roof_trainshed_eave_l",
+      "sp_rf_roof_trainshed_eave_m",
+      "sp_rf_roof_trainshed_eave_r"
+    ],
+    "walls": [
+      "sp_rf_wall_sootbrick_l",
+      "sp_rf_wall_sootbrick_mA",
+      "sp_rf_wall_sootbrick_mB",
+      "sp_rf_wall_sootbrick_r",
+      "sp_rf_wall_sootbrick_gf_l",
+      "sp_rf_wall_sootbrick_gf_m",
+      "sp_rf_wall_sootbrick_gf_r",
+      "sp_rf_wall_ironstone_l",
+      "sp_rf_wall_ironstone_mA",
+      "sp_rf_wall_ironstone_mB",
+      "sp_rf_wall_ironstone_r",
+      "sp_rf_wall_ironstone_gf_l",
+      "sp_rf_wall_ironstone_gf_m",
+      "sp_rf_wall_ironstone_gf_r"
+    ],
+    "windows": [
+      "sp_rf_win_tall_arch_1x2",
+      "sp_rf_win_foundry_arch",
+      "sp_rf_win_furnace_glow",
+      "sp_rf_win_clerestory_2x1",
+      "sp_rf_win_iron_louver"
+    ],
+    "doors": [
+      "sp_rf_door_roundhouse_2x2",
+      "sp_rf_door_rolling_bay_2x1",
+      "sp_rf_door_station_1x1"
+    ],
+    "awnings": [
+      "sp_rf_awning_platform_2x1",
+      "sp_rf_awning_corrugated_2x1"
+    ],
+    "signs": [
+      "sp_rf_sign_station_clock_2x1",
+      "sp_rf_sign_foundry_plaque_2x1",
+      "sp_rf_sign_platform_clock_1x1"
+    ],
+    "props": [
+      "sp_rf_prop_water_tower_2x2",
+      "sp_rf_prop_clerestory_vent_2x1",
+      "sp_rf_prop_smokestack_1x2",
+      "sp_rf_prop_turbine_vent_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "sp_rf_roof_trainshed_ridge_l",
+      "file": "sp_rf_roof_trainshed_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_ridge_m",
+      "file": "sp_rf_roof_trainshed_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_ridge_r",
+      "file": "sp_rf_roof_trainshed_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_slope_l",
+      "file": "sp_rf_roof_trainshed_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_slope_mA",
+      "file": "sp_rf_roof_trainshed_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_slope_mB",
+      "file": "sp_rf_roof_trainshed_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_slope_r",
+      "file": "sp_rf_roof_trainshed_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_eave_l",
+      "file": "sp_rf_roof_trainshed_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_eave_m",
+      "file": "sp_rf_roof_trainshed_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_roof_trainshed_eave_r",
+      "file": "sp_rf_roof_trainshed_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Victorian arched iron-and-glass train-shed roof with riveted ribs"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_l",
+      "file": "sp_rf_wall_sootbrick_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_mA",
+      "file": "sp_rf_wall_sootbrick_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_mB",
+      "file": "sp_rf_wall_sootbrick_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_r",
+      "file": "sp_rf_wall_sootbrick_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_gf_l",
+      "file": "sp_rf_wall_sootbrick_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_gf_m",
+      "file": "sp_rf_wall_sootbrick_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_sootbrick_gf_r",
+      "file": "sp_rf_wall_sootbrick_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-weathered Victorian foundry brick wall with iron tie-plates & basalt plinth"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_l",
+      "file": "sp_rf_wall_ironstone_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_mA",
+      "file": "sp_rf_wall_ironstone_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_mB",
+      "file": "sp_rf_wall_ironstone_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_r",
+      "file": "sp_rf_wall_ironstone_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_gf_l",
+      "file": "sp_rf_wall_ironstone_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_gf_m",
+      "file": "sp_rf_wall_ironstone_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_wall_ironstone_gf_r",
+      "file": "sp_rf_wall_ironstone_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Heavy charcoal-slate foundry masonry & riveted cast-iron I-beam wall"
+    },
+    {
+      "id": "sp_rf_win_tall_arch_1x2",
+      "file": "sp_rf_win_tall_arch_1x2.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 334,
+      "dark0Ratio": 0.0,
+      "description": "Tall 1x2 arched cast-iron multi-pane foundry window"
+    },
+    {
+      "id": "sp_rf_win_foundry_arch",
+      "file": "sp_rf_win_foundry_arch.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 140,
+      "dark0Ratio": 0.0,
+      "description": "1x1 arched cast-iron factory multipane window"
+    },
+    {
+      "id": "sp_rf_win_furnace_glow",
+      "file": "sp_rf_win_furnace_glow.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 130,
+      "dark0Ratio": 0.0,
+      "description": "Arched foundry window with muted copper-rose furnace reflection"
+    },
+    {
+      "id": "sp_rf_win_clerestory_2x1",
+      "file": "sp_rf_win_clerestory_2x1.png",
+      "role": "window",
+      "category": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Wide 2x1 riveted steel train-shed clerestory ribbon window"
+    },
+    {
+      "id": "sp_rf_win_iron_louver",
+      "file": "sp_rf_win_iron_louver.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 154,
+      "dark0Ratio": 0.0,
+      "description": "Heavy cast-iron industrial exhaust louver shutter window"
+    },
+    {
+      "id": "sp_rf_door_roundhouse_2x2",
+      "file": "sp_rf_door_roundhouse_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 888,
+      "dark0Ratio": 0.0,
+      "description": "Wide 2x2 arched locomotive roundhouse rolling portal with rail tracks"
+    },
+    {
+      "id": "sp_rf_door_rolling_bay_2x1",
+      "file": "sp_rf_door_rolling_bay_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 424,
+      "dark0Ratio": 0.0,
+      "description": "2x1 riveted steel rolling freight shutter door"
+    },
+    {
+      "id": "sp_rf_door_station_1x1",
+      "file": "sp_rf_door_station_1x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 196,
+      "dark0Ratio": 0.0,
+      "description": "1x1 riveted iron & wired-glass station master door"
+    },
+    {
+      "id": "sp_rf_awning_platform_2x1",
+      "file": "sp_rf_awning_platform_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Victorian railway platform iron-and-glass sawtooth canopy 2x1"
+    },
+    {
+      "id": "sp_rf_awning_corrugated_2x1",
+      "file": "sp_rf_awning_corrugated_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 248,
+      "dark0Ratio": 0.0,
+      "description": "Heavy corrugated iron loading-dock hood with stay chains 2x1"
+    },
+    {
+      "id": "sp_rf_sign_station_clock_2x1",
+      "file": "sp_rf_sign_station_clock_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 272,
+      "dark0Ratio": 0.0,
+      "description": "Victorian railway terminus signboard with central station clock 2x1"
+    },
+    {
+      "id": "sp_rf_sign_foundry_plaque_2x1",
+      "file": "sp_rf_sign_foundry_plaque_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Riveted charcoal-iron & antique-bronze foundry nameplate 2x1"
+    },
+    {
+      "id": "sp_rf_sign_platform_clock_1x1",
+      "file": "sp_rf_sign_platform_clock_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 130,
+      "dark0Ratio": 0.0,
+      "description": "Bracketed railway platform station clock 1x1"
+    },
+    {
+      "id": "sp_rf_prop_water_tower_2x2",
+      "file": "sp_rf_prop_water_tower_2x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 502,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x2 riveted-iron & dark-timber railway water tower"
+    },
+    {
+      "id": "sp_rf_prop_clerestory_vent_2x1",
+      "file": "sp_rf_prop_clerestory_vent_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 350,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x1 train-shed rooftop clerestory monitor vent"
+    },
+    {
+      "id": "sp_rf_prop_smokestack_1x2",
+      "file": "sp_rf_prop_smokestack_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 276,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x2 soot-brick & iron-banded foundry smokestack"
+    },
+    {
+      "id": "sp_rf_prop_turbine_vent_1x1",
+      "file": "sp_rf_prop_turbine_vent_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 122,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x1 cast-iron rotary foundry exhaust ventilator"
+    }
+  ]
+}

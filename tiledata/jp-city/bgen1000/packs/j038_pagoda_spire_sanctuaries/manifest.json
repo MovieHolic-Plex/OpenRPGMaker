@@ -1,0 +1,5356 @@
+{
+  "city": "jp_city",
+  "district": "shrine_temple",
+  "packId": "j038_pagoda_spire_sanctuaries",
+  "packCode": "j038",
+  "title": "탑 사원 · 소린 첨탑 전각",
+  "count": 20,
+  "uniqueTilesInPack": 44,
+  "buildings": [
+    {
+      "id": "jp-bgen-j038-01",
+      "nameEn": "East Quay Pagoda Sanctuary",
+      "nameKo": "동부 부두 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 10,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "setback_penthouse",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:4"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-01.png"
+    },
+    {
+      "id": "jp-bgen-j038-02",
+      "nameEn": "East Quay Sorin Spire Hall",
+      "nameKo": "동부 부두 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 7,
+      "height": 6,
+      "topology": "stepped_L_left",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "stepped_L_left",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-02.png"
+    },
+    {
+      "id": "jp-bgen-j038-03",
+      "nameEn": "Pine Grove Pagoda Sanctuary",
+      "nameKo": "솔숲 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 12,
+      "height": 10,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "setback_penthouse",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-03.png"
+    },
+    {
+      "id": "jp-bgen-j038-04",
+      "nameEn": "Pine Grove Sorin Spire Hall",
+      "nameKo": "솔숲 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 5,
+      "height": 7,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "single_narrow",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-04.png"
+    },
+    {
+      "id": "jp-bgen-j038-05",
+      "nameEn": "Maple Hill Pagoda Sanctuary",
+      "nameKo": "단풍 언덕 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 7,
+      "height": 8,
+      "topology": "asymmetric_tower",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "asymmetric_tower",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-05.png"
+    },
+    {
+      "id": "jp-bgen-j038-06",
+      "nameEn": "Maple Hill Sorin Spire Hall",
+      "nameKo": "단풍 언덕 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 6,
+      "massFloors": [
+        6
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "shikkui",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "wide_storefront",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:6"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-06.png"
+    },
+    {
+      "id": "jp-bgen-j038-07",
+      "nameEn": "Silver Stream Pagoda Sanctuary",
+      "nameKo": "은빛 시내 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_sign_chochin_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "stepped_L_right",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-07.png"
+    },
+    {
+      "id": "jp-bgen-j038-08",
+      "nameEn": "Silver Stream Sorin Spire Hall",
+      "nameKo": "은빛 시내 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "wide_storefront",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-08.png"
+    },
+    {
+      "id": "jp-bgen-j038-09",
+      "nameEn": "Wisteria Lane Pagoda Sanctuary",
+      "nameKo": "등나무길 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "stepped_L_left",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-09.png"
+    },
+    {
+      "id": "jp-bgen-j038-10",
+      "nameEn": "Wisteria Lane Sorin Spire Hall",
+      "nameKo": "등나무길 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 9,
+      "height": 7,
+      "topology": "twin_wing_courtyard",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "twin_wing_courtyard",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "small",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-10.png"
+    },
+    {
+      "id": "jp-bgen-j038-11",
+      "nameEn": "West Gate Pagoda Sanctuary",
+      "nameKo": "서문 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "stepped_L_right",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-11.png"
+    },
+    {
+      "id": "jp-bgen-j038-12",
+      "nameEn": "West Gate Sorin Spire Hall",
+      "nameKo": "서문 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "asymmetric_tower",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-12.png"
+    },
+    {
+      "id": "jp-bgen-j038-13",
+      "nameEn": "Morning Tide Pagoda Sanctuary",
+      "nameKo": "아침 물결 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 11,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_sign_chochin_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "rowhouse_twin",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:3"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-13.png"
+    },
+    {
+      "id": "jp-bgen-j038-14",
+      "nameEn": "Morning Tide Sorin Spire Hall",
+      "nameKo": "아침 물결 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "asymmetric_tower",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:3"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-14.png"
+    },
+    {
+      "id": "jp-bgen-j038-15",
+      "nameEn": "North Crossing Pagoda Sanctuary",
+      "nameKo": "북쪽 교차로 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_sign_chochin_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "asymmetric_tower",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-15.png"
+    },
+    {
+      "id": "jp-bgen-j038-16",
+      "nameEn": "North Crossing Sorin Spire Hall",
+      "nameKo": "북쪽 교차로 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "rowhouse_twin",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "small",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-16.png"
+    },
+    {
+      "id": "jp-bgen-j038-17",
+      "nameEn": "Willow Bank Pagoda Sanctuary",
+      "nameKo": "버드나무 둑 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3,
+        3
+      ],
+      "roofDepths": [
+        4,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_door_kuri_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_sign_chochin_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "twin_wing_courtyard",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:3"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-17.png"
+    },
+    {
+      "id": "jp-bgen-j038-18",
+      "nameEn": "Willow Bank Sorin Spire Hall",
+      "nameKo": "버드나무 둑 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mB",
+            "jpc_st_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "setback_penthouse",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-18.png"
+    },
+    {
+      "id": "jp-bgen-j038-19",
+      "nameEn": "Cedar Bridge Pagoda Sanctuary",
+      "nameKo": "삼나무 다리 탑 사원",
+      "category": "religious",
+      "interior": "temple",
+      "width": 8,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "shikkui",
+          "fascia": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mB",
+            "jpc_st_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mB",
+            "jpc_st_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_l",
+          "right": "jpc_st_wall_shikkui_r",
+          "mids": [
+            "jpc_st_wall_shikkui_mA",
+            "jpc_st_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_shikkui_gf_l",
+          "right": "jpc_st_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_st_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_st_win_renji",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_win_katou",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "setback_penthouse",
+        "pagoda sanctuary",
+        "탑 사원",
+        "floors:2"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "large",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-19.png"
+    },
+    {
+      "id": "jp-bgen-j038-20",
+      "nameEn": "Cedar Bridge Sorin Spire Hall",
+      "nameKo": "삼나무 다리 소린 첨탑 전각",
+      "category": "religious",
+      "interior": "temple",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar",
+          "fascia": "cedar"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_ridge_l",
+          "right": "jpc_st_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_st_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_slope_l",
+          "right": "jpc_st_roof_kawara_slope_r",
+          "mids": [
+            "jpc_st_roof_kawara_slope_mA",
+            "jpc_st_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_roof_kawara_eave_l",
+          "right": "jpc_st_roof_kawara_eave_r",
+          "mids": [
+            "jpc_st_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_l",
+          "right": "jpc_st_wall_cedar_r",
+          "mids": [
+            "jpc_st_wall_cedar_mA",
+            "jpc_st_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_st_wall_cedar_gf_l",
+          "right": "jpc_st_wall_cedar_gf_r",
+          "mids": [
+            "jpc_st_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_st_door_karado_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_st_sign_plaque_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_st_prop_sorin_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:religious",
+        "interior:temple",
+        "district:shrine_temple",
+        "shrine_temple",
+        "j038_pagoda_spire_sanctuaries",
+        "pack:j038_pagoda_spire_sanctuaries",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "pagoda_spire_sanctuaries",
+        "single_narrow",
+        "sorin spire hall",
+        "소린 첨탑 전각",
+        "floors:1"
+      ],
+      "packId": "j038_pagoda_spire_sanctuaries",
+      "packCode": "j038",
+      "city": "jp_city",
+      "district": "shrine_temple",
+      "style": "shrine_temple",
+      "tier": "small",
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j038_pagoda_spire_sanctuaries/assembled/jp-bgen-j038-20.png"
+    }
+  ]
+}

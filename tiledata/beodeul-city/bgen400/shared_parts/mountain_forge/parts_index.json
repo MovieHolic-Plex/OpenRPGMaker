@@ -1,0 +1,667 @@
+{
+  "city": "beodeul_city",
+  "district": "mountain_forge",
+  "region": "mountain_forge",
+  "prefix": "bd_mf_",
+  "count": 40,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "bd_mf_roof_ironslate_ridge_l",
+      "bd_mf_roof_ironslate_ridge_m",
+      "bd_mf_roof_ironslate_ridge_r",
+      "bd_mf_roof_ironslate_slope_l",
+      "bd_mf_roof_ironslate_slope_mA",
+      "bd_mf_roof_ironslate_slope_mB",
+      "bd_mf_roof_ironslate_slope_r",
+      "bd_mf_roof_ironslate_eave_l",
+      "bd_mf_roof_ironslate_eave_m",
+      "bd_mf_roof_ironslate_eave_r"
+    ],
+    "walls": [
+      "bd_mf_wall_ashlar_l",
+      "bd_mf_wall_ashlar_mA",
+      "bd_mf_wall_ashlar_mB",
+      "bd_mf_wall_ashlar_r",
+      "bd_mf_wall_ashlar_gf_l",
+      "bd_mf_wall_ashlar_gf_m",
+      "bd_mf_wall_ashlar_gf_r",
+      "bd_mf_wall_sootbrick_l",
+      "bd_mf_wall_sootbrick_mA",
+      "bd_mf_wall_sootbrick_mB",
+      "bd_mf_wall_sootbrick_r",
+      "bd_mf_wall_sootbrick_gf_l",
+      "bd_mf_wall_sootbrick_gf_m",
+      "bd_mf_wall_sootbrick_gf_r"
+    ],
+    "windows": [
+      "bd_mf_win_forge_glow",
+      "bd_mf_win_iron_grille",
+      "bd_mf_win_furnace_2x1",
+      "bd_mf_win_slit"
+    ],
+    "doors": [
+      "bd_mf_door_smithy_2x2",
+      "bd_mf_door_armory_1x2",
+      "bd_mf_door_foundry_2x1"
+    ],
+    "awnings": [
+      "bd_mf_awning_iron_2x1",
+      "bd_mf_awning_slate_2x1"
+    ],
+    "signs": [
+      "bd_mf_sign_anvil_1x1",
+      "bd_mf_sign_hammer_1x2",
+      "bd_mf_sign_guild_2x1"
+    ],
+    "props": [
+      "bd_mf_prop_chimney_1x2",
+      "bd_mf_prop_bellows_2x1",
+      "bd_mf_prop_smokestack_1x1",
+      "bd_mf_prop_coalhopper_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "bd_mf_roof_ironslate_ridge_l",
+      "file": "bd_mf_roof_ironslate_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (ridge_l)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_ridge_m",
+      "file": "bd_mf_roof_ironslate_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (ridge_m)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_ridge_r",
+      "file": "bd_mf_roof_ironslate_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (ridge_r)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_slope_l",
+      "file": "bd_mf_roof_ironslate_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (slope_l)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_slope_mA",
+      "file": "bd_mf_roof_ironslate_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (slope_mA)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_slope_mB",
+      "file": "bd_mf_roof_ironslate_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (slope_mB)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_slope_r",
+      "file": "bd_mf_roof_ironslate_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (slope_r)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_eave_l",
+      "file": "bd_mf_roof_ironslate_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (eave_l)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_eave_m",
+      "file": "bd_mf_roof_ironslate_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (eave_m)"
+    },
+    {
+      "id": "bd_mf_roof_ironslate_eave_r",
+      "file": "bd_mf_roof_ironslate_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge dark slate & riveted iron sloped roof (eave_r)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_l",
+      "file": "bd_mf_wall_ashlar_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (l)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_mA",
+      "file": "bd_mf_wall_ashlar_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (mA)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_mB",
+      "file": "bd_mf_wall_ashlar_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (mB)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_r",
+      "file": "bd_mf_wall_ashlar_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (r)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_gf_l",
+      "file": "bd_mf_wall_ashlar_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (gf_l)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_gf_m",
+      "file": "bd_mf_wall_ashlar_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (gf_m)"
+    },
+    {
+      "id": "bd_mf_wall_ashlar_gf_r",
+      "file": "bd_mf_wall_ashlar_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge rugged Cyclopean ashlar stone wall (gf_r)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_l",
+      "file": "bd_mf_wall_sootbrick_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (l)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_mA",
+      "file": "bd_mf_wall_sootbrick_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (mA)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_mB",
+      "file": "bd_mf_wall_sootbrick_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (mB)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_r",
+      "file": "bd_mf_wall_sootbrick_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (r)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_gf_l",
+      "file": "bd_mf_wall_sootbrick_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (gf_l)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_gf_m",
+      "file": "bd_mf_wall_sootbrick_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (gf_m)"
+    },
+    {
+      "id": "bd_mf_wall_sootbrick_gf_r",
+      "file": "bd_mf_wall_sootbrick_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Mountain Forge soot-stained kiln brick & iron-band wall (gf_r)"
+    },
+    {
+      "id": "bd_mf_win_forge_glow",
+      "file": "bd_mf_win_forge_glow.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 178,
+      "dark0Ratio": 0.0,
+      "description": "Iron-shuttered smithy window radiating molten orange forge glow"
+    },
+    {
+      "id": "bd_mf_win_iron_grille",
+      "file": "bd_mf_win_iron_grille.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Recessed ashlar stone window with forged iron grille bars"
+    },
+    {
+      "id": "bd_mf_win_furnace_2x1",
+      "file": "bd_mf_win_furnace_2x1.png",
+      "role": "window",
+      "category": "win",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 384,
+      "dark0Ratio": 0.0,
+      "description": "Wide 2x1 foundry blast-hearth window with glowing coals & grating"
+    },
+    {
+      "id": "bd_mf_win_slit",
+      "file": "bd_mf_win_slit.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 96,
+      "dark0Ratio": 0.0,
+      "description": "Beveled mountain-stone armory slit with inner forge gleam"
+    },
+    {
+      "id": "bd_mf_door_smithy_2x2",
+      "file": "bd_mf_door_smithy_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 882,
+      "dark0Ratio": 0.0,
+      "description": "Heavy iron-banded smithy double oak doors in stone arch 2x2"
+    },
+    {
+      "id": "bd_mf_door_armory_1x2",
+      "file": "bd_mf_door_armory_1x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 372,
+      "dark0Ratio": 0.0,
+      "description": "Riveted iron-plate armory vault single doorway 1x2"
+    },
+    {
+      "id": "bd_mf_door_foundry_2x1",
+      "file": "bd_mf_door_foundry_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 458,
+      "dark0Ratio": 0.0,
+      "description": "Compact iron-strapped double foundry/coal-cellar doors 2x1"
+    },
+    {
+      "id": "bd_mf_awning_iron_2x1",
+      "file": "bd_mf_awning_iron_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 316,
+      "dark0Ratio": 0.0,
+      "description": "Riveted hammered-iron cantilevered smithy spark-hood canopy 2x1"
+    },
+    {
+      "id": "bd_mf_awning_slate_2x1",
+      "file": "bd_mf_awning_slate_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 286,
+      "dark0Ratio": 0.0,
+      "description": "Mountain-slate & bronze-strapped shelter hood on stone corbels 2x1"
+    },
+    {
+      "id": "bd_mf_sign_anvil_1x1",
+      "file": "bd_mf_sign_anvil_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 142,
+      "dark0Ratio": 0.0,
+      "description": "Hanging forged-iron blacksmith anvil & hot-iron emblem sign 1x1"
+    },
+    {
+      "id": "bd_mf_sign_hammer_1x2",
+      "file": "bd_mf_sign_hammer_1x2.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 274,
+      "dark0Ratio": 0.0,
+      "description": "Iron-bound Guild of Smiths vertical warhammer shield banner 1x2"
+    },
+    {
+      "id": "bd_mf_sign_guild_2x1",
+      "file": "bd_mf_sign_guild_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Riveted iron & bronze foundry fascia plaque with ember runes 2x1"
+    },
+    {
+      "id": "bd_mf_prop_chimney_1x2",
+      "file": "bd_mf_prop_chimney_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 276,
+      "dark0Ratio": 0.0,
+      "description": "Grounded ashlar-stone & iron-banded forge chimney with ember throat 1x2"
+    },
+    {
+      "id": "bd_mf_prop_bellows_2x1",
+      "file": "bd_mf_prop_bellows_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Grounded rooftop mechanical leather-and-oak forge bellows 2x1"
+    },
+    {
+      "id": "bd_mf_prop_smokestack_1x1",
+      "file": "bd_mf_prop_smokestack_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 122,
+      "dark0Ratio": 0.0,
+      "description": "Grounded riveted iron smelting flue with spark-arrestor hood 1x1"
+    },
+    {
+      "id": "bd_mf_prop_coalhopper_1x1",
+      "file": "bd_mf_prop_coalhopper_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 156,
+      "dark0Ratio": 0.0,
+      "description": "Grounded iron-bound stone coal/ore hopper hatch 1x1"
+    }
+  ]
+}

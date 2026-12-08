@@ -1,0 +1,4081 @@
+{
+  "city": "cyberpunk_city",
+  "district": "canal_industrial",
+  "packId": "c040_crane_depots",
+  "packCode": "c040",
+  "title": "부두 크레인 집하장",
+  "count": 20,
+  "uniqueTilesInPack": 42,
+  "buildings": [
+    {
+      "id": "c040-01",
+      "nameEn": "Dockside Crane Depot · Narrow House 01",
+      "nameKo": "부두 크레인 집하장 · 협폭형 01",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "single_narrow"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-01.png"
+    },
+    {
+      "id": "c040-02",
+      "nameEn": "Dockside Crane Depot · Narrow House 02",
+      "nameKo": "부두 크레인 집하장 · 협폭형 02",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "single_narrow",
+      "width": 5,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "single_narrow"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-02.png"
+    },
+    {
+      "id": "c040-03",
+      "nameEn": "Dockside Crane Depot · Broad Hall 03",
+      "nameKo": "부두 크레인 집하장 · 광폭형 03",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "wide_storefront",
+      "width": 8,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "wide_storefront"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-03.png"
+    },
+    {
+      "id": "c040-04",
+      "nameEn": "Dockside Crane Depot · Broad Hall 04",
+      "nameKo": "부두 크레인 집하장 · 광폭형 04",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "wide_storefront",
+      "width": 12,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "wide_storefront"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "small",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-04.png"
+    },
+    {
+      "id": "c040-05",
+      "nameEn": "Dockside Crane Depot · Left Wing 05",
+      "nameKo": "부두 크레인 집하장 · 좌익형 05",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "stepped_L_left",
+      "width": 7,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "stepped_L_left"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-05.png"
+    },
+    {
+      "id": "c040-06",
+      "nameEn": "Dockside Crane Depot · Left Wing 06",
+      "nameKo": "부두 크레인 집하장 · 좌익형 06",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "stepped_L_left",
+      "width": 10,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "stepped_L_left"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-06.png"
+    },
+    {
+      "id": "c040-07",
+      "nameEn": "Dockside Crane Depot · Right Wing 07",
+      "nameKo": "부두 크레인 집하장 · 우익형 07",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "stepped_L_right",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "stepped_L_right"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-07.png"
+    },
+    {
+      "id": "c040-08",
+      "nameEn": "Dockside Crane Depot · Right Wing 08",
+      "nameKo": "부두 크레인 집하장 · 우익형 08",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "stepped_L_right",
+      "width": 11,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "stepped_L_right"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "large",
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-08.png"
+    },
+    {
+      "id": "c040-09",
+      "nameEn": "Dockside Crane Depot · Open Court 09",
+      "nameKo": "부두 크레인 집하장 · 중정형 09",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-09.png"
+    },
+    {
+      "id": "c040-10",
+      "nameEn": "Dockside Crane Depot · Open Court 10",
+      "nameKo": "부두 크레인 집하장 · 중정형 10",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "twin_wing_courtyard",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 8,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-10.png"
+    },
+    {
+      "id": "c040-11",
+      "nameEn": "Dockside Crane Depot · Offset Tower 11",
+      "nameKo": "부두 크레인 집하장 · 편심 탑형 11",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "asymmetric_tower",
+      "width": 6,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "asymmetric_tower"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-11.png"
+    },
+    {
+      "id": "c040-12",
+      "nameEn": "Dockside Crane Depot · Offset Tower 12",
+      "nameKo": "부두 크레인 집하장 · 편심 탑형 12",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "asymmetric_tower",
+      "width": 9,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 4,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "asymmetric_tower"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "large",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-12.png"
+    },
+    {
+      "id": "c040-13",
+      "nameEn": "Dockside Crane Depot · Roof Pavilion 13",
+      "nameKo": "부두 크레인 집하장 · 옥상 누각형 13",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "setback_penthouse"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-13.png"
+    },
+    {
+      "id": "c040-14",
+      "nameEn": "Dockside Crane Depot · Roof Pavilion 14",
+      "nameKo": "부두 크레인 집하장 · 옥상 누각형 14",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "setback_penthouse",
+      "width": 11,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "setback_penthouse"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-14.png"
+    },
+    {
+      "id": "c040-15",
+      "nameEn": "Dockside Crane Depot · Twin Row 15",
+      "nameKo": "부두 크레인 집하장 · 연립형 15",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "rowhouse_twin",
+      "width": 6,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "rowhouse_twin"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-15.png"
+    },
+    {
+      "id": "c040-16",
+      "nameEn": "Dockside Crane Depot · Twin Row 16",
+      "nameKo": "부두 크레인 집하장 · 연립형 16",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "rowhouse_twin"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-16.png"
+    },
+    {
+      "id": "c040-17",
+      "nameEn": "Dockside Crane Depot · Offset Tower 17",
+      "nameKo": "부두 크레인 집하장 · 편심 탑형 17",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "asymmetric_tower",
+      "width": 7,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "asymmetric_tower"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-17.png"
+    },
+    {
+      "id": "c040-18",
+      "nameEn": "Dockside Crane Depot · Open Court 18",
+      "nameKo": "부두 크레인 집하장 · 중정형 18",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "twin_wing_courtyard",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mA",
+            "cp_ci_wall_bunker_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-18.png"
+    },
+    {
+      "id": "c040-19",
+      "nameEn": "Dockside Crane Depot · Offset Tower 19",
+      "nameKo": "부두 크레인 집하장 · 편심 탑형 19",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "asymmetric_tower",
+      "width": 11,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 3,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mB",
+            "cp_ci_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "part": "cp_ci_door_freight_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_foundry_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_prop_turbine_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_ci_prop_crane_2x2",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "asymmetric_tower"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-19.png"
+    },
+    {
+      "id": "c040-20",
+      "nameEn": "Dockside Crane Depot · Open Court 20",
+      "nameKo": "부두 크레인 집하장 · 중정형 20",
+      "category": "industrial",
+      "interior": "warehouse",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_ci_deck_cA",
+            "cp_ci_deck_cB"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_l",
+          "right": "cp_ci_wall_corrugated_r",
+          "mids": [
+            "cp_ci_wall_corrugated_mA",
+            "cp_ci_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cp_ci_wall_corrugated_gf_l",
+          "right": "cp_ci_wall_corrugated_gf_r",
+          "mids": [
+            "cp_ci_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_ci_deck_cB",
+            "cp_ci_deck_cA"
+          ],
+          "w_edge": "cp_ci_deck_w",
+          "e_edge": "cp_ci_deck_e",
+          "nw": "cp_ci_deck_nw",
+          "n": "cp_ci_deck_n",
+          "ne": "cp_ci_deck_ne",
+          "sw": "cp_ci_deck_sw",
+          "s": "cp_ci_deck_s",
+          "se": "cp_ci_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_l",
+          "right": "cp_ci_wall_bunker_r",
+          "mids": [
+            "cp_ci_wall_bunker_mB",
+            "cp_ci_wall_bunker_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "left": "cp_ci_wall_bunker_gf_l",
+          "right": "cp_ci_wall_bunker_gf_r",
+          "mids": [
+            "cp_ci_wall_bunker_gf_m"
+          ]
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_ci_door_blast_1x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_ci_awning_steel_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_sign_beacon_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_ci_win_porthole",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_ci_prop_pipes_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:warehouse",
+        "district:canal_industrial",
+        "canal_industrial",
+        "c040_crane_depots",
+        "pack:c040_crane_depots",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "crane_depots",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c040_crane_depots",
+      "packCode": "c040",
+      "city": "cyberpunk_city",
+      "district": "canal_industrial",
+      "style": "canal_industrial",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c040_crane_depots/assembled/c040-20.png"
+    }
+  ]
+}

@@ -1,0 +1,6425 @@
+{
+  "city": "steampunk_city",
+  "district": "clockwork_guild",
+  "packId": "s029_brass_exchanges",
+  "packCode": "s029",
+  "title": "Brass Banks and Exchanges",
+  "count": 20,
+  "uniqueTilesInPack": 40,
+  "buildings": [
+    {
+      "id": "sp_s029_01",
+      "nameEn": "Brass Banks and Exchanges · Gate Lodge",
+      "nameKo": "황동 은행·거래소 · 문지기 별관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 4,
+      "height": 5,
+      "silhouette": "single_narrow",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:single_narrow"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 5,
+          "roofDepth": 2,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_01.png"
+    },
+    {
+      "id": "sp_s029_02",
+      "nameEn": "Brass Banks and Exchanges · Street Hall",
+      "nameKo": "황동 은행·거래소 · 가로 회관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 9,
+      "height": 5,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 9,
+          "top": 0,
+          "bottom": 5,
+          "roofDepth": 2,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_02.png"
+    },
+    {
+      "id": "sp_s029_03",
+      "nameEn": "Brass Banks and Exchanges · West Annex",
+      "nameKo": "황동 은행·거래소 · 서쪽 별관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 7,
+      "height": 7,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 3,
+          "floors": 4
+        },
+        {
+          "x": 5,
+          "width": 2,
+          "top": 2,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_03.png"
+    },
+    {
+      "id": "sp_s029_04",
+      "nameEn": "Brass Banks and Exchanges · East Annex",
+      "nameKo": "황동 은행·거래소 · 동쪽 별관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 8,
+      "height": 8,
+      "silhouette": "stepped_L_right",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:stepped_L_right"
+      ],
+      "volumes": [
+        {
+          "x": 3,
+          "width": 5,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 6
+        },
+        {
+          "x": 0,
+          "width": 3,
+          "top": 4,
+          "bottom": 8,
+          "roofDepth": 3,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_04.png"
+    },
+    {
+      "id": "sp_s029_05",
+      "nameEn": "Brass Banks and Exchanges · Open Court",
+      "nameKo": "황동 은행·거래소 · 개방 중정",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 11,
+      "height": 10,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 4,
+          "width": 3,
+          "top": 4,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 1
+        },
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        },
+        {
+          "x": 7,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_05.png"
+    },
+    {
+      "id": "sp_s029_06",
+      "nameEn": "Brass Banks and Exchanges · West Tower",
+      "nameKo": "황동 은행·거래소 · 서쪽 탑동",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 9,
+      "height": 10,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 4,
+          "top": 2,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 6
+        },
+        {
+          "x": 7,
+          "width": 2,
+          "top": 5,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 4,
+          "width": 3,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "large",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_06.png"
+    },
+    {
+      "id": "sp_s029_07",
+      "nameEn": "Brass Banks and Exchanges · Upper Gallery",
+      "nameKo": "황동 은행·거래소 · 상층 회랑",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 8,
+      "height": 9,
+      "silhouette": "setback_penthouse",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:setback_penthouse"
+      ],
+      "volumes": [
+        {
+          "x": 1,
+          "width": 5,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 3
+        },
+        {
+          "x": 0,
+          "width": 8,
+          "top": 5,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_07.png"
+    },
+    {
+      "id": "sp_s029_08",
+      "nameEn": "Brass Banks and Exchanges · Paired Lodges",
+      "nameKo": "황동 은행·거래소 · 쌍둥이 별관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 6,
+      "height": 6,
+      "silhouette": "rowhouse_twin",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:rowhouse_twin"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 4
+        },
+        {
+          "x": 4,
+          "width": 2,
+          "top": 1,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_08.png"
+    },
+    {
+      "id": "sp_s029_09",
+      "nameEn": "Brass Banks and Exchanges · Tall Lodge",
+      "nameKo": "황동 은행·거래소 · 고층 별관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 5,
+      "height": 7,
+      "silhouette": "single_narrow",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:single_narrow"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 4,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_09.png"
+    },
+    {
+      "id": "sp_s029_10",
+      "nameEn": "Brass Banks and Exchanges · Market Front",
+      "nameKo": "황동 은행·거래소 · 시장 정면동",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 10,
+      "height": 6,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 10,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 4,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_10.png"
+    },
+    {
+      "id": "sp_s029_11",
+      "nameEn": "Brass Banks and Exchanges · West Arcade",
+      "nameKo": "황동 은행·거래소 · 서쪽 회랑",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 10,
+      "height": 9,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 8,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 7
+        },
+        {
+          "x": 8,
+          "width": 2,
+          "top": 1,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 1,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_11.png"
+    },
+    {
+      "id": "sp_s029_12",
+      "nameEn": "Brass Banks and Exchanges · East Exchange",
+      "nameKo": "황동 은행·거래소 · 동쪽 별동",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 7,
+      "height": 6,
+      "silhouette": "stepped_L_right",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:stepped_L_right"
+      ],
+      "volumes": [
+        {
+          "x": 2,
+          "width": 5,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 4
+        },
+        {
+          "x": 0,
+          "width": 2,
+          "top": 1,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_12.png"
+    },
+    {
+      "id": "sp_s029_13",
+      "nameEn": "Brass Banks and Exchanges · Grand Court",
+      "nameKo": "황동 은행·거래소 · 대중정",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 12,
+      "height": 9,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 7,
+          "width": 2,
+          "top": 3,
+          "bottom": 7,
+          "roofDepth": 3,
+          "floors": 1
+        },
+        {
+          "x": 0,
+          "width": 7,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 7
+        },
+        {
+          "x": 9,
+          "width": 3,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 4,
+          "floors": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 38,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_13.png"
+    },
+    {
+      "id": "sp_s029_14",
+      "nameEn": "Brass Banks and Exchanges · East Tower",
+      "nameKo": "황동 은행·거래소 · 동쪽 탑동",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 11,
+      "height": 10,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 5,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 9,
+          "width": 2,
+          "top": 2,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 6
+        },
+        {
+          "x": 5,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_14.png"
+    },
+    {
+      "id": "sp_s029_15",
+      "nameEn": "Brass Banks and Exchanges · Upper Terrace",
+      "nameKo": "황동 은행·거래소 · 상층 테라스",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 11,
+      "height": 10,
+      "silhouette": "setback_penthouse",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:setback_penthouse"
+      ],
+      "volumes": [
+        {
+          "x": 2,
+          "width": 4,
+          "top": 0,
+          "bottom": 4,
+          "roofDepth": 2,
+          "floors": 2
+        },
+        {
+          "x": 0,
+          "width": 11,
+          "top": 3,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "large",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_15.png"
+    },
+    {
+      "id": "sp_s029_16",
+      "nameEn": "Brass Banks and Exchanges · Paired Chambers",
+      "nameKo": "황동 은행·거래소 · 쌍둥이 회관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 8,
+      "height": 8,
+      "silhouette": "rowhouse_twin",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:rowhouse_twin"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 6
+        },
+        {
+          "x": 5,
+          "width": 3,
+          "top": 1,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "small",
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_16.png"
+    },
+    {
+      "id": "sp_s029_17",
+      "nameEn": "Brass Banks and Exchanges · Broad Hall",
+      "nameKo": "황동 은행·거래소 · 대회관",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 12,
+      "height": 7,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 12,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_17.png"
+    },
+    {
+      "id": "sp_s029_18",
+      "nameEn": "Brass Banks and Exchanges · West Pavilion",
+      "nameKo": "황동 은행·거래소 · 서쪽 전각",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 11,
+      "height": 10,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 9,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 8
+        },
+        {
+          "x": 9,
+          "width": 2,
+          "top": 3,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 3,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_18.png"
+    },
+    {
+      "id": "sp_s029_19",
+      "nameEn": "Brass Banks and Exchanges · Deep Court",
+      "nameKo": "황동 은행·거래소 · 깊은 중정",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 11,
+      "height": 10,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 4,
+          "width": 4,
+          "top": 1,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 4
+        },
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 8
+        },
+        {
+          "x": 8,
+          "width": 3,
+          "top": 1,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 1,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 3,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_door_bronze_1x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_prop_steam_chimney_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "medium",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_19.png"
+    },
+    {
+      "id": "sp_s029_20",
+      "nameEn": "Brass Banks and Exchanges · Corner Tower",
+      "nameKo": "황동 은행·거래소 · 모퉁이 탑동",
+      "category": "commercial",
+      "interior": "bank",
+      "style": "brass_exchanges",
+      "width": 12,
+      "height": 10,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:bank",
+        "district:clockwork_guild",
+        "clockwork_guild",
+        "s029_brass_exchanges",
+        "pack:s029_brass_exchanges",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brass_exchanges",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 5,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 10,
+          "width": 2,
+          "top": 6,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 2
+        },
+        {
+          "x": 5,
+          "width": 5,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 10,
+          "y": 6,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 2,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 2,
+          "left": "sp_cg_wall_limestone_gf_l",
+          "mids": [
+            "sp_cg_wall_limestone_gf_m"
+          ],
+          "right": "sp_cg_wall_limestone_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_ridge_l",
+          "mids": [
+            "sp_cg_roof_verdigris_ridge_m"
+          ],
+          "right": "sp_cg_roof_verdigris_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_slope_l",
+          "mids": [
+            "sp_cg_roof_verdigris_slope_mA",
+            "sp_cg_roof_verdigris_slope_mB"
+          ],
+          "right": "sp_cg_roof_verdigris_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "sp_cg_roof_verdigris_eave_l",
+          "mids": [
+            "sp_cg_roof_verdigris_eave_m"
+          ],
+          "right": "sp_cg_roof_verdigris_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "sp_cg_wall_limestone_l",
+          "mids": [
+            "sp_cg_wall_limestone_mA",
+            "sp_cg_wall_limestone_mB"
+          ],
+          "right": "sp_cg_wall_limestone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_l",
+          "mids": [
+            "sp_cg_wall_bronze_mA",
+            "sp_cg_wall_bronze_mB"
+          ],
+          "right": "sp_cg_wall_bronze_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
+          "left": "sp_cg_wall_bronze_gf_l",
+          "mids": [
+            "sp_cg_wall_bronze_gf_m"
+          ],
+          "right": "sp_cg_wall_bronze_gf_r"
+        },
+        {
+          "part": "sp_cg_door_guild_arch_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_sign_frieze_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_oriel_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_clockface",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_cg_win_lancet_arch",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sp_cg_prop_orrery_turret_1x2",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "packId": "s029_brass_exchanges",
+      "packCode": "s029",
+      "city": "steampunk_city",
+      "district": "clockwork_guild",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s029_brass_exchanges/assembled/sp_s029_20.png"
+    }
+  ]
+}

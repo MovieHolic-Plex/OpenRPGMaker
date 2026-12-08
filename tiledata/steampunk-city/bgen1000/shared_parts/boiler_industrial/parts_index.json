@@ -1,0 +1,698 @@
+{
+  "district": "boiler_industrial",
+  "region": "boiler_industrial",
+  "prefix": "sp_bi_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "sp_bi_deck_iron_cA",
+      "sp_bi_deck_iron_cB",
+      "sp_bi_deck_iron_nw",
+      "sp_bi_deck_iron_n",
+      "sp_bi_deck_iron_ne",
+      "sp_bi_deck_iron_w",
+      "sp_bi_deck_iron_e",
+      "sp_bi_deck_iron_sw",
+      "sp_bi_deck_iron_s",
+      "sp_bi_deck_iron_se"
+    ],
+    "roofs": [],
+    "walls": [
+      "sp_bi_wall_iron_l",
+      "sp_bi_wall_iron_mA",
+      "sp_bi_wall_iron_mB",
+      "sp_bi_wall_iron_r",
+      "sp_bi_wall_iron_gf_l",
+      "sp_bi_wall_iron_gf_m",
+      "sp_bi_wall_iron_gf_r",
+      "sp_bi_wall_sootbrick_l",
+      "sp_bi_wall_sootbrick_mA",
+      "sp_bi_wall_sootbrick_mB",
+      "sp_bi_wall_sootbrick_r",
+      "sp_bi_wall_sootbrick_gf_l",
+      "sp_bi_wall_sootbrick_gf_m",
+      "sp_bi_wall_sootbrick_gf_r"
+    ],
+    "windows": [
+      "sp_bi_win_factory",
+      "sp_bi_win_furnace_lit",
+      "sp_bi_win_clerestory_2x1",
+      "sp_bi_win_louver",
+      "sp_bi_win_sightglass"
+    ],
+    "doors": [
+      "sp_bi_door_foundry_2x2",
+      "sp_bi_door_furnace_1x2",
+      "sp_bi_door_shutter_2x1",
+      "sp_bi_door_bulkhead_1x1"
+    ],
+    "awnings": [
+      "sp_bi_awning_verdigris_2x1",
+      "sp_bi_awning_ironhood_2x1"
+    ],
+    "signs": [
+      "sp_bi_sign_gears_2x1",
+      "sp_bi_sign_gauges_1x1",
+      "sp_bi_sign_cagelamp_1x1"
+    ],
+    "props": [
+      "sp_bi_prop_smokestack_1x2",
+      "sp_bi_prop_steampipes_2x1",
+      "sp_bi_prop_gauge_unit_1x1",
+      "sp_bi_prop_verdigris_monitor_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "sp_bi_deck_iron_cA",
+      "file": "sp_bi_deck_iron_cA.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_cB",
+      "file": "sp_bi_deck_iron_cB.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_nw",
+      "file": "sp_bi_deck_iron_nw.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_n",
+      "file": "sp_bi_deck_iron_n.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_ne",
+      "file": "sp_bi_deck_iron_ne.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_w",
+      "file": "sp_bi_deck_iron_w.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_e",
+      "file": "sp_bi_deck_iron_e.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_sw",
+      "file": "sp_bi_deck_iron_sw.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_s",
+      "file": "sp_bi_deck_iron_s.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_deck_iron_se",
+      "file": "sp_bi_deck_iron_se.png",
+      "role": "structural",
+      "category": "deck",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron factory flat roof deck with oxidized verdigris copper parapet"
+    },
+    {
+      "id": "sp_bi_wall_iron_l",
+      "file": "sp_bi_wall_iron_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_mA",
+      "file": "sp_bi_wall_iron_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_mB",
+      "file": "sp_bi_wall_iron_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_r",
+      "file": "sp_bi_wall_iron_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_gf_l",
+      "file": "sp_bi_wall_iron_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_gf_m",
+      "file": "sp_bi_wall_iron_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_iron_gf_r",
+      "file": "sp_bi_wall_iron_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark cast-iron & steel boiler-house plate wall"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_l",
+      "file": "sp_bi_wall_sootbrick_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_mA",
+      "file": "sp_bi_wall_sootbrick_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_mB",
+      "file": "sp_bi_wall_sootbrick_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_r",
+      "file": "sp_bi_wall_sootbrick_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_gf_l",
+      "file": "sp_bi_wall_sootbrick_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_gf_m",
+      "file": "sp_bi_wall_sootbrick_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_wall_sootbrick_gf_r",
+      "file": "sp_bi_wall_sootbrick_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Soot-stained industrial kiln brick wall with cast-iron tie plates"
+    },
+    {
+      "id": "sp_bi_win_factory",
+      "file": "sp_bi_win_factory.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 160,
+      "dark0Ratio": 0.0,
+      "description": "Multi-pane steel-grid industrial factory casement window"
+    },
+    {
+      "id": "sp_bi_win_furnace_lit",
+      "file": "sp_bi_win_furnace_lit.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 160,
+      "dark0Ratio": 0.0,
+      "description": "Foundry multi-pane iron window with deep furnace ember glow"
+    },
+    {
+      "id": "sp_bi_win_clerestory_2x1",
+      "file": "sp_bi_win_clerestory_2x1.png",
+      "role": "window",
+      "category": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Riveted steel & wire-glass factory clerestory ribbon window 2x1"
+    },
+    {
+      "id": "sp_bi_win_louver",
+      "file": "sp_bi_win_louver.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 156,
+      "dark0Ratio": 0.0,
+      "description": "Cast-iron & oxidized verdigris boiler exhaust louver shutter"
+    },
+    {
+      "id": "sp_bi_win_sightglass",
+      "file": "sp_bi_win_sightglass.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 135,
+      "dark0Ratio": 0.0,
+      "description": "Bolted antique-bronze circular boiler sight-glass inspection port"
+    },
+    {
+      "id": "sp_bi_door_foundry_2x2",
+      "file": "sp_bi_door_foundry_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 884,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-iron foundry double blast-door with furnace grate transom 2x2"
+    },
+    {
+      "id": "sp_bi_door_furnace_1x2",
+      "file": "sp_bi_door_furnace_1x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 384,
+      "dark0Ratio": 0.0,
+      "description": "Heavy riveted boiler-room bulkhead iron door with bronze valve wheel 1x2"
+    },
+    {
+      "id": "sp_bi_door_shutter_2x1",
+      "file": "sp_bi_door_shutter_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 460,
+      "dark0Ratio": 0.0,
+      "description": "Corrugated dark-steel freight shutter under verdigris drum hood 2x1"
+    },
+    {
+      "id": "sp_bi_door_bulkhead_1x1",
+      "file": "sp_bi_door_bulkhead_1x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 184,
+      "dark0Ratio": 0.0,
+      "description": "Compact riveted steel & antique-bronze maintenance hatch door 1x1"
+    },
+    {
+      "id": "sp_bi_awning_verdigris_2x1",
+      "file": "sp_bi_awning_verdigris_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 290,
+      "dark0Ratio": 0.0,
+      "description": "Corrugated oxidized verdigris copper loading-bay canopy on iron brackets 2x1"
+    },
+    {
+      "id": "sp_bi_awning_ironhood_2x1",
+      "file": "sp_bi_awning_ironhood_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 326,
+      "dark0Ratio": 0.0,
+      "description": "Riveted dark-steel & antique-bronze industrial exhaust hood canopy 2x1"
+    },
+    {
+      "id": "sp_bi_sign_gears_2x1",
+      "file": "sp_bi_sign_gears_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 312,
+      "dark0Ratio": 0.0,
+      "description": "Riveted iron foundry fascia mounted with twin interlocking bronze cogwheels 2x1"
+    },
+    {
+      "id": "sp_bi_sign_gauges_1x1",
+      "file": "sp_bi_sign_gauges_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 142,
+      "dark0Ratio": 0.0,
+      "description": "Wall-mounted antique-bronze steam manifold & twin pressure-gauge dials 1x1"
+    },
+    {
+      "id": "sp_bi_sign_cagelamp_1x1",
+      "file": "sp_bi_sign_cagelamp_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 86,
+      "dark0Ratio": 0.0,
+      "description": "Industrial iron wire-caged bulkhead lamp on cast-iron bracket 1x1"
+    },
+    {
+      "id": "sp_bi_prop_smokestack_1x2",
+      "file": "sp_bi_prop_smokestack_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 280,
+      "dark0Ratio": 0.0,
+      "description": "Grounded riveted black-iron & soot-brick boiler smokestack with bronze rings 1x2"
+    },
+    {
+      "id": "sp_bi_prop_steampipes_2x1",
+      "file": "sp_bi_prop_steampipes_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 302,
+      "dark0Ratio": 0.0,
+      "description": "Grounded antique-bronze & steel twin steam-pipe vent manifold 2x1"
+    },
+    {
+      "id": "sp_bi_prop_gauge_unit_1x1",
+      "file": "sp_bi_prop_gauge_unit_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 124,
+      "dark0Ratio": 0.0,
+      "description": "Grounded pressurized verdigris boiler drum & pressure-gauge stand 1x1"
+    },
+    {
+      "id": "sp_bi_prop_verdigris_monitor_2x1",
+      "file": "sp_bi_prop_verdigris_monitor_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Grounded oxidized verdigris copper vaulted boiler-roof monitor hood 2x1"
+    }
+  ]
+}

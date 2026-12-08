@@ -1,0 +1,9058 @@
+{
+  "city": "cyberpunk_city",
+  "district": "kowloon",
+  "packId": "c012_noodle_food_blocks",
+  "packCode": "c012",
+  "title": "Noodle and Street Food Blocks",
+  "count": 20,
+  "uniqueTilesInPack": 42,
+  "buildings": [
+    {
+      "id": "cp-bgen-1k-c012-01",
+      "nameEn": "Noodle and Street Food Blocks – Lantern Lane",
+      "nameKo": "국수 골목 식당가 · 등불길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-01.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-02",
+      "nameEn": "Noodle and Street Food Blocks – Circuit Avenue",
+      "nameKo": "국수 골목 식당가 · 회로대로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 6,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-02.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-03",
+      "nameEn": "Noodle and Street Food Blocks – Relay Steps",
+      "nameKo": "국수 골목 식당가 · 중계계단",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_prop_dish_mast_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-03.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-04",
+      "nameEn": "Noodle and Street Food Blocks – North Exchange",
+      "nameKo": "국수 골목 식당가 · 북쪽 교차로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_prop_conduit_rack_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-04.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-05",
+      "nameEn": "Noodle and Street Food Blocks – Prism Yard",
+      "nameKo": "국수 골목 식당가 · 프리즘 마당",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_prop_water_tank_1x2",
+          "x": 8,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-05.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-06",
+      "nameEn": "Noodle and Street Food Blocks – Glass Alley",
+      "nameKo": "국수 골목 식당가 · 유리골목",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_prop_water_tank_1x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-06.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-07",
+      "nameEn": "Noodle and Street Food Blocks – Night Market",
+      "nameKo": "국수 골목 식당가 · 야시장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-07.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-08",
+      "nameEn": "Noodle and Street Food Blocks – Skyline Gate",
+      "nameKo": "국수 골목 식당가 · 스카이라인 관문",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_prop_conduit_rack_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "large",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-08.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-09",
+      "nameEn": "Noodle and Street Food Blocks – Threadneedle",
+      "nameKo": "국수 골목 식당가 · 바늘길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 10,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-09.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-10",
+      "nameEn": "Noodle and Street Food Blocks – Echo Cross",
+      "nameKo": "국수 골목 식당가 · 메아리 사거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_prop_dish_mast_1x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-10.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-11",
+      "nameEn": "Noodle and Street Food Blocks – Transit Row",
+      "nameKo": "국수 골목 식당가 · 환승로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-11.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-12",
+      "nameEn": "Noodle and Street Food Blocks – Rain Court",
+      "nameKo": "국수 골목 식당가 · 빗물 중정",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_prop_water_tank_1x2",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_prop_dish_mast_1x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-12.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-13",
+      "nameEn": "Noodle and Street Food Blocks – Copper Spur",
+      "nameKo": "국수 골목 식당가 · 구리 지선",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-13.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-14",
+      "nameEn": "Noodle and Street Food Blocks – Signal Walk",
+      "nameKo": "국수 골목 식당가 · 신호 보행로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 6,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-14.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-15",
+      "nameEn": "Noodle and Street Food Blocks – South Concourse",
+      "nameKo": "국수 골목 식당가 · 남쪽 광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-15.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-16",
+      "nameEn": "Noodle and Street Food Blocks – Meridian Rise",
+      "nameKo": "국수 골목 식당가 · 자오선 언덕",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_prop_water_tank_1x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-16.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-17",
+      "nameEn": "Noodle and Street Food Blocks – Tungsten Row",
+      "nameKo": "국수 골목 식당가 · 텅스텐 거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 7,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-17.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-18",
+      "nameEn": "Noodle and Street Food Blocks – Lumen Square",
+      "nameKo": "국수 골목 식당가 · 루멘광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-18.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-19",
+      "nameEn": "Noodle and Street Food Blocks – Switchback",
+      "nameKo": "국수 골목 식당가 · 굽잇길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_door_tenement_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_amber_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_prop_water_tank_1x2",
+          "x": 7,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-19.png"
+    },
+    {
+      "id": "cp-bgen-1k-c012-20",
+      "nameEn": "Noodle and Street Food Blocks – Canal Corner",
+      "nameKo": "국수 골목 식당가 · 운하 모퉁이",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kowloon",
+        "kowloon",
+        "c012_noodle_food_blocks",
+        "pack:c012_noodle_food_blocks",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "noodle-food-blocks",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_brick_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_l",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_wall_ferro_gf_r",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_wall_ferro_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_ferro_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_wall_brick_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_door_shop_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_kw_awning_tarp_3x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_sign_blade_amber_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_kw_win_shop_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_kw_prop_ac_tangle_2x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c012_noodle_food_blocks",
+      "packCode": "c012",
+      "city": "cyberpunk_city",
+      "district": "kowloon",
+      "style": "kowloon",
+      "tier": "large",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c012_noodle_food_blocks/assembled/cp-bgen-1k-c012-20.png"
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "region": "jp",
+  "district": "station_commercial",
+  "title": "JP City Station & Commercial District Shared Modular Parts",
+  "prefix": "jpc_sc_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "familyCounts": {
+    "deck": 10,
+    "wall": 14,
+    "window": 5,
+    "door": 4,
+    "awning": 2,
+    "sign": 3,
+    "prop": 4
+  },
+  "families": {
+    "decks": [
+      "jpc_sc_deck_parapet_cA",
+      "jpc_sc_deck_parapet_cB",
+      "jpc_sc_deck_parapet_nw",
+      "jpc_sc_deck_parapet_n",
+      "jpc_sc_deck_parapet_ne",
+      "jpc_sc_deck_parapet_w",
+      "jpc_sc_deck_parapet_e",
+      "jpc_sc_deck_parapet_sw",
+      "jpc_sc_deck_parapet_s",
+      "jpc_sc_deck_parapet_se"
+    ],
+    "roofs": [],
+    "walls": [
+      "jpc_sc_wall_glass_l",
+      "jpc_sc_wall_glass_mA",
+      "jpc_sc_wall_glass_mB",
+      "jpc_sc_wall_glass_r",
+      "jpc_sc_wall_glass_gf_l",
+      "jpc_sc_wall_glass_gf_m",
+      "jpc_sc_wall_glass_gf_r",
+      "jpc_sc_wall_ceramic_l",
+      "jpc_sc_wall_ceramic_mA",
+      "jpc_sc_wall_ceramic_mB",
+      "jpc_sc_wall_ceramic_r",
+      "jpc_sc_wall_ceramic_gf_l",
+      "jpc_sc_wall_ceramic_gf_m",
+      "jpc_sc_wall_ceramic_gf_r"
+    ],
+    "windows": [
+      "jpc_sc_win_curtain",
+      "jpc_sc_win_curtain_lit",
+      "jpc_sc_win_ribbon",
+      "jpc_sc_win_showcase_2x1",
+      "jpc_sc_win_concourse_2x1"
+    ],
+    "doors": [
+      "jpc_sc_door_concourse_2x2",
+      "jpc_sc_door_concourse_2x1",
+      "jpc_sc_door_dept_2x2",
+      "jpc_sc_door_office_1x2"
+    ],
+    "awnings": [
+      "jpc_sc_awning_canopy_2x1",
+      "jpc_sc_awning_canopy_3x1"
+    ],
+    "signs": [
+      "jpc_sc_sign_station_2x1",
+      "jpc_sc_sign_led_2x1",
+      "jpc_sc_sign_blade_1x2"
+    ],
+    "props": [
+      "jpc_sc_prop_helipad_3x3",
+      "jpc_sc_prop_cooling_2x1",
+      "jpc_sc_prop_billboard_2x1",
+      "jpc_sc_prop_penthouse_2x2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "jpc_sc_deck_parapet_cA",
+      "file": "jpc_sc_deck_parapet_cA.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (cA)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_cB",
+      "file": "jpc_sc_deck_parapet_cB.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (cB)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_nw",
+      "file": "jpc_sc_deck_parapet_nw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (nw)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_n",
+      "file": "jpc_sc_deck_parapet_n.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (n)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_ne",
+      "file": "jpc_sc_deck_parapet_ne.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (ne)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_w",
+      "file": "jpc_sc_deck_parapet_w.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (w)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_e",
+      "file": "jpc_sc_deck_parapet_e.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (e)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_sw",
+      "file": "jpc_sc_deck_parapet_sw.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (sw)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_s",
+      "file": "jpc_sc_deck_parapet_s.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (s)"
+    },
+    {
+      "id": "jpc_sc_deck_parapet_se",
+      "file": "jpc_sc_deck_parapet_se.png",
+      "family": "deck",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store concrete flat parapet roof deck (se)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_l",
+      "file": "jpc_sc_wall_glass_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (l)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_mA",
+      "file": "jpc_sc_wall_glass_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (mA)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_mB",
+      "file": "jpc_sc_wall_glass_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (mB)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_r",
+      "file": "jpc_sc_wall_glass_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (r)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_gf_l",
+      "file": "jpc_sc_wall_glass_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (gf_l)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_gf_m",
+      "file": "jpc_sc_wall_glass_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (gf_m)"
+    },
+    {
+      "id": "jpc_sc_wall_glass_gf_r",
+      "file": "jpc_sc_wall_glass_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese station/department-store glass curtain wall (gf_r)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_l",
+      "file": "jpc_sc_wall_ceramic_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (l)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_mA",
+      "file": "jpc_sc_wall_ceramic_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (mA)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_mB",
+      "file": "jpc_sc_wall_ceramic_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (mB)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_r",
+      "file": "jpc_sc_wall_ceramic_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (r)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_gf_l",
+      "file": "jpc_sc_wall_ceramic_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (gf_l)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_gf_m",
+      "file": "jpc_sc_wall_ceramic_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (gf_m)"
+    },
+    {
+      "id": "jpc_sc_wall_ceramic_gf_r",
+      "file": "jpc_sc_wall_ceramic_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial bright ceramic panel facade wall (gf_r)"
+    },
+    {
+      "id": "jpc_sc_win_curtain",
+      "file": "jpc_sc_win_curtain.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 136,
+      "dark0Ratio": 0.0,
+      "description": "Station commercial mullioned curtain window 1x1"
+    },
+    {
+      "id": "jpc_sc_win_curtain_lit",
+      "file": "jpc_sc_win_curtain_lit.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 136,
+      "dark0Ratio": 0.0,
+      "description": "Warm illuminated department-store window 1x1"
+    },
+    {
+      "id": "jpc_sc_win_ribbon",
+      "file": "jpc_sc_win_ribbon.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 192,
+      "dark0Ratio": 0.0,
+      "description": "Horizontal transit concourse ribbon window 1x1"
+    },
+    {
+      "id": "jpc_sc_win_showcase_2x1",
+      "file": "jpc_sc_win_showcase_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Department-store wide showcase display window 2x1"
+    },
+    {
+      "id": "jpc_sc_win_concourse_2x1",
+      "file": "jpc_sc_win_concourse_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 384,
+      "dark0Ratio": 0.0,
+      "description": "Station elevated concourse panoramic window with LED departure board 2x1"
+    },
+    {
+      "id": "jpc_sc_door_concourse_2x2",
+      "file": "jpc_sc_door_concourse_2x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 1024,
+      "dark0Ratio": 0.0,
+      "description": "Railway station sliding glass concourse portal with IC ticket gates 2x2"
+    },
+    {
+      "id": "jpc_sc_door_concourse_2x1",
+      "file": "jpc_sc_door_concourse_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 512,
+      "dark0Ratio": 0.0,
+      "description": "Compact railway station sliding glass concourse portal 2x1"
+    },
+    {
+      "id": "jpc_sc_door_dept_2x2",
+      "file": "jpc_sc_door_dept_2x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 908,
+      "dark0Ratio": 0.0,
+      "description": "Department-store grand double automatic glass entrance with brass trim 2x2"
+    },
+    {
+      "id": "jpc_sc_door_office_1x2",
+      "file": "jpc_sc_door_office_1x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 396,
+      "dark0Ratio": 0.0,
+      "description": "Modern station office / retail staff glass-and-steel door 1x2"
+    },
+    {
+      "id": "jpc_sc_awning_canopy_2x1",
+      "file": "jpc_sc_awning_canopy_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 386,
+      "dark0Ratio": 0.0,
+      "description": "Cantilevered steel-and-glass station entry canopy 2x1"
+    },
+    {
+      "id": "jpc_sc_awning_canopy_3x1",
+      "file": "jpc_sc_awning_canopy_3x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 1,
+      "pxSize": [
+        48,
+        16
+      ],
+      "opaquePx": 584,
+      "dark0Ratio": 0.0,
+      "description": "Wide cantilevered terminal/department-store steel-and-glass marquee canopy 3x1"
+    },
+    {
+      "id": "jpc_sc_sign_station_2x1",
+      "file": "jpc_sc_sign_station_2x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 394,
+      "dark0Ratio": 0.0,
+      "description": "Illuminated railway station fascia signboard with transit stripe & clock 2x1"
+    },
+    {
+      "id": "jpc_sc_sign_led_2x1",
+      "file": "jpc_sc_sign_led_2x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Glowing commercial LED electronic display board 2x1"
+    },
+    {
+      "id": "jpc_sc_sign_blade_1x2",
+      "file": "jpc_sc_sign_blade_1x2.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 348,
+      "dark0Ratio": 0.0,
+      "description": "Vertical multi-tenant commercial directory blade sign (sode-kanban) 1x2"
+    },
+    {
+      "id": "jpc_sc_prop_helipad_3x3",
+      "file": "jpc_sc_prop_helipad_3x3.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 3,
+      "pxSize": [
+        48,
+        48
+      ],
+      "opaquePx": 1792,
+      "dark0Ratio": 0.0,
+      "description": "Grounded rooftop concrete/asphalt emergency helipad deck 3x3"
+    },
+    {
+      "id": "jpc_sc_prop_cooling_2x1",
+      "file": "jpc_sc_prop_cooling_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 402,
+      "dark0Ratio": 0.0,
+      "description": "Grounded twin commercial rooftop HVAC cooling tower skid 2x1"
+    },
+    {
+      "id": "jpc_sc_prop_billboard_2x1",
+      "file": "jpc_sc_prop_billboard_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 365,
+      "dark0Ratio": 0.0,
+      "description": "Grounded steel-truss rooftop illuminated commercial billboard 2x1"
+    },
+    {
+      "id": "jpc_sc_prop_penthouse_2x2",
+      "file": "jpc_sc_prop_penthouse_2x2.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 762,
+      "dark0Ratio": 0.0,
+      "description": "Grounded commercial elevator/stair rooftop penthouse (touya) 2x2"
+    }
+  ]
+}

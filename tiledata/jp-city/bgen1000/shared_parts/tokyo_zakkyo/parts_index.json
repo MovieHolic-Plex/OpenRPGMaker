@@ -1,0 +1,656 @@
+{
+  "region": "tokyo_zakkyo",
+  "district": "tokyo_zakkyo",
+  "prefix": "jpc_tz_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "jpc_tz_deck_conc_cA",
+      "jpc_tz_deck_conc_cB",
+      "jpc_tz_deck_conc_nw",
+      "jpc_tz_deck_conc_n",
+      "jpc_tz_deck_conc_ne",
+      "jpc_tz_deck_conc_w",
+      "jpc_tz_deck_conc_e",
+      "jpc_tz_deck_conc_sw",
+      "jpc_tz_deck_conc_s",
+      "jpc_tz_deck_conc_se"
+    ],
+    "roofs": [],
+    "walls": [
+      "jpc_tz_wall_ceramic_l",
+      "jpc_tz_wall_ceramic_mA",
+      "jpc_tz_wall_ceramic_mB",
+      "jpc_tz_wall_ceramic_r",
+      "jpc_tz_wall_ceramic_gf_l",
+      "jpc_tz_wall_ceramic_gf_m",
+      "jpc_tz_wall_ceramic_gf_r",
+      "jpc_tz_wall_conc_l",
+      "jpc_tz_wall_conc_mA",
+      "jpc_tz_wall_conc_mB",
+      "jpc_tz_wall_conc_r",
+      "jpc_tz_wall_conc_gf_l",
+      "jpc_tz_wall_conc_gf_m",
+      "jpc_tz_wall_conc_gf_r"
+    ],
+    "windows": [
+      "jpc_tz_win_balc",
+      "jpc_tz_win_ribbon",
+      "jpc_tz_win_lit",
+      "jpc_tz_win_curtain_2x1",
+      "jpc_tz_win_louver"
+    ],
+    "doors": [
+      "jpc_tz_door_konbini_2x1",
+      "jpc_tz_door_clinic_2x1",
+      "jpc_tz_door_izakaya_1x1"
+    ],
+    "awnings": [
+      "jpc_tz_awning_steel_2x1",
+      "jpc_tz_awning_konbini_2x1"
+    ],
+    "signs": [
+      "jpc_tz_sign_stack_1x2",
+      "jpc_tz_sign_stack_b_1x2",
+      "jpc_tz_sign_neon_1x2",
+      "jpc_tz_sign_fascia_2x1"
+    ],
+    "props": [
+      "jpc_tz_prop_water_tank",
+      "jpc_tz_prop_penthouse_2x2",
+      "jpc_tz_prop_billboard_2x1",
+      "jpc_tz_prop_chiller_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "jpc_tz_deck_conc_cA",
+      "file": "jpc_tz_deck_conc_cA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_cB",
+      "file": "jpc_tz_deck_conc_cB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_nw",
+      "file": "jpc_tz_deck_conc_nw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_n",
+      "file": "jpc_tz_deck_conc_n.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_ne",
+      "file": "jpc_tz_deck_conc_ne.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_w",
+      "file": "jpc_tz_deck_conc_w.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_e",
+      "file": "jpc_tz_deck_conc_e.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_sw",
+      "file": "jpc_tz_deck_conc_sw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_s",
+      "file": "jpc_tz_deck_conc_s.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_deck_conc_se",
+      "file": "jpc_tz_deck_conc_se.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru flat waterproof concrete parapet roof deck"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_l",
+      "file": "jpc_tz_wall_ceramic_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_mA",
+      "file": "jpc_tz_wall_ceramic_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_mB",
+      "file": "jpc_tz_wall_ceramic_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_r",
+      "file": "jpc_tz_wall_ceramic_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_gf_l",
+      "file": "jpc_tz_wall_ceramic_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_gf_m",
+      "file": "jpc_tz_wall_ceramic_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_ceramic_gf_r",
+      "file": "jpc_tz_wall_ceramic_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru glazed white & blue-gray ceramic tile wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_l",
+      "file": "jpc_tz_wall_conc_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_mA",
+      "file": "jpc_tz_wall_conc_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_mB",
+      "file": "jpc_tz_wall_conc_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_r",
+      "file": "jpc_tz_wall_conc_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_gf_l",
+      "file": "jpc_tz_wall_conc_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_gf_m",
+      "file": "jpc_tz_wall_conc_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_wall_conc_gf_r",
+      "file": "jpc_tz_wall_conc_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo-biru architectural precast concrete & glazed spandrel wall"
+    },
+    {
+      "id": "jpc_tz_win_balc",
+      "file": "jpc_tz_win_balc.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 212,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo projecting steel balcony window"
+    },
+    {
+      "id": "jpc_tz_win_ribbon",
+      "file": "jpc_tz_win_ribbon.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 176,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo horizontal aluminum & glass ribbon window"
+    },
+    {
+      "id": "jpc_tz_win_lit",
+      "file": "jpc_tz_win_lit.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 124,
+      "dark0Ratio": 0.0,
+      "description": "Late-night Tokyo zakkyo warm-lit bar/office window"
+    },
+    {
+      "id": "jpc_tz_win_curtain_2x1",
+      "file": "jpc_tz_win_curtain_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo 2F commercial cafe/salon glazed curtain window 2x1"
+    },
+    {
+      "id": "jpc_tz_win_louver",
+      "file": "jpc_tz_win_louver.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo stairwell steel louver & fire window"
+    },
+    {
+      "id": "jpc_tz_door_konbini_2x1",
+      "file": "jpc_tz_door_konbini_2x1.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo 1F konbini bright automatic glass portal 2x1"
+    },
+    {
+      "id": "jpc_tz_door_clinic_2x1",
+      "file": "jpc_tz_door_clinic_2x1.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo 1F urban clinic/pharmacy clean white & glass portal 2x1"
+    },
+    {
+      "id": "jpc_tz_door_izakaya_1x1",
+      "file": "jpc_tz_door_izakaya_1x1.png",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo 1F tenant stair & basement izakaya lantern portal 1x1"
+    },
+    {
+      "id": "jpc_tz_awning_steel_2x1",
+      "file": "jpc_tz_awning_steel_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 248,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo cantilevered steel & smoked-glass entrance canopy 2x1"
+    },
+    {
+      "id": "jpc_tz_awning_konbini_2x1",
+      "file": "jpc_tz_awning_konbini_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo urban blue/white striped vinyl storefront awning 2x1"
+    },
+    {
+      "id": "jpc_tz_sign_stack_1x2",
+      "file": "jpc_tz_sign_stack_1x2.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 327,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo 4-tier stacked multi-tenant vertical projecting sign A 1x2"
+    },
+    {
+      "id": "jpc_tz_sign_stack_b_1x2",
+      "file": "jpc_tz_sign_stack_b_1x2.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 327,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo 4-tier stacked multi-tenant vertical projecting sign B 1x2"
+    },
+    {
+      "id": "jpc_tz_sign_neon_1x2",
+      "file": "jpc_tz_sign_neon_1x2.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo night-district glowing vertical neon blade sign 1x2"
+    },
+    {
+      "id": "jpc_tz_sign_fascia_2x1",
+      "file": "jpc_tz_sign_fascia_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo zakkyo 3-panel multi-tenant horizontal lightbox fascia 2x1"
+    },
+    {
+      "id": "jpc_tz_prop_water_tank",
+      "file": "jpc_tz_prop_water_tank.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 136,
+      "dark0Ratio": 0.0,
+      "description": "Grounded Tokyo elevated FRP panel rooftop water tank"
+    },
+    {
+      "id": "jpc_tz_prop_penthouse_2x2",
+      "file": "jpc_tz_prop_penthouse_2x2.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 756,
+      "dark0Ratio": 0.0,
+      "description": "Grounded Tokyo zakkyo concrete elevator/stair penthouse (touya) 2x2"
+    },
+    {
+      "id": "jpc_tz_prop_billboard_2x1",
+      "file": "jpc_tz_prop_billboard_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 362,
+      "dark0Ratio": 0.0,
+      "description": "Grounded Tokyo rooftop steel-truss illuminated billboard 2x1"
+    },
+    {
+      "id": "jpc_tz_prop_chiller_2x1",
+      "file": "jpc_tz_prop_chiller_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 316,
+      "dark0Ratio": 0.0,
+      "description": "Grounded Tokyo commercial twin-fan rooftop HVAC chiller 2x1"
+    }
+  ]
+}

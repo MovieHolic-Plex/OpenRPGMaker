@@ -1,0 +1,5423 @@
+{
+  "city": "jp_city",
+  "district": "station_commercial",
+  "packId": "j034_corner_glass_landmarks",
+  "packCode": "j034",
+  "title": "모퉁이 유리 랜드마크 · 유리 파빌리온",
+  "count": 20,
+  "uniqueTilesInPack": 44,
+  "buildings": [
+    {
+      "id": "jp-bgen-j034-01",
+      "nameEn": "East Quay Corner Glass Landmark",
+      "nameKo": "동부 부두 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_right",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-01.png"
+    },
+    {
+      "id": "jp-bgen-j034-02",
+      "nameEn": "East Quay Glass Pavilion",
+      "nameKo": "동부 부두 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 7,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "ceramic",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_sign_led_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "single_narrow",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-02.png"
+    },
+    {
+      "id": "jp-bgen-j034-03",
+      "nameEn": "Pine Grove Corner Glass Landmark",
+      "nameKo": "솔숲 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 5,
+      "massFloors": [
+        5,
+        4,
+        3
+      ],
+      "roofDepths": [
+        3,
+        3,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 11,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_sign_blade_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_cooling_2x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "twin_wing_courtyard",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:5"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-03.png"
+    },
+    {
+      "id": "jp-bgen-j034-04",
+      "nameEn": "Pine Grove Glass Pavilion",
+      "nameKo": "솔숲 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "single_narrow",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:2"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-04.png"
+    },
+    {
+      "id": "jp-bgen-j034-05",
+      "nameEn": "Maple Hill Corner Glass Landmark",
+      "nameKo": "단풍 언덕 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 7,
+      "height": 6,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_left",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:2"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-05.png"
+    },
+    {
+      "id": "jp-bgen-j034-06",
+      "nameEn": "Maple Hill Glass Pavilion",
+      "nameKo": "단풍 언덕 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        4,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jpc_sc_prop_penthouse_2x2",
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_right",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:4"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-06.png"
+    },
+    {
+      "id": "jp-bgen-j034-07",
+      "nameEn": "Silver Stream Corner Glass Landmark",
+      "nameKo": "은빛 시내 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "stepped_L_right",
+      "floors": 6,
+      "massFloors": [
+        6,
+        5
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_sign_blade_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_right",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:6"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-07.png"
+    },
+    {
+      "id": "jp-bgen-j034-08",
+      "nameEn": "Silver Stream Glass Pavilion",
+      "nameKo": "은빛 시내 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "setback_penthouse",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-08.png"
+    },
+    {
+      "id": "jp-bgen-j034-09",
+      "nameEn": "Wisteria Lane Corner Glass Landmark",
+      "nameKo": "등나무길 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 4,
+      "massFloors": [
+        3,
+        4
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_sign_blade_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_cooling_2x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_left",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:4"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-09.png"
+    },
+    {
+      "id": "jp-bgen-j034-10",
+      "nameEn": "Wisteria Lane Glass Pavilion",
+      "nameKo": "등나무길 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "asymmetric_tower",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:4"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-10.png"
+    },
+    {
+      "id": "jp-bgen-j034-11",
+      "nameEn": "West Gate Corner Glass Landmark",
+      "nameKo": "서문 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 5,
+      "massFloors": [
+        5
+      ],
+      "roofDepths": [
+        5
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 5,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_sign_blade_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_prop_penthouse_2x2",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "wide_storefront",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:5"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-11.png"
+    },
+    {
+      "id": "jp-bgen-j034-12",
+      "nameEn": "West Gate Glass Pavilion",
+      "nameKo": "서문 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 5,
+      "massFloors": [
+        5,
+        4
+      ],
+      "roofDepths": [
+        3,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_sign_led_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_penthouse_2x2",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "rowhouse_twin",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:5"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "medium",
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-12.png"
+    },
+    {
+      "id": "jp-bgen-j034-13",
+      "nameEn": "Morning Tide Corner Glass Landmark",
+      "nameKo": "아침 물결 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "rowhouse_twin",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:2"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-13.png"
+    },
+    {
+      "id": "jp-bgen-j034-14",
+      "nameEn": "Morning Tide Glass Pavilion",
+      "nameKo": "아침 물결 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 5,
+      "massFloors": [
+        5,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_cooling_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "asymmetric_tower",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:5"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-14.png"
+    },
+    {
+      "id": "jp-bgen-j034-15",
+      "nameEn": "North Crossing Corner Glass Landmark",
+      "nameKo": "북쪽 교차로 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        4,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_sign_led_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_prop_penthouse_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "asymmetric_tower",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-15.png"
+    },
+    {
+      "id": "jp-bgen-j034-16",
+      "nameEn": "North Crossing Glass Pavilion",
+      "nameKo": "북쪽 교차로 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 6,
+      "massFloors": [
+        6,
+        5
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_sign_blade_1x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "asymmetric_tower",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:6"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-16.png"
+    },
+    {
+      "id": "jp-bgen-j034-17",
+      "nameEn": "Willow Bank Corner Glass Landmark",
+      "nameKo": "버드나무 둑 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 9,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_sign_led_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_prop_penthouse_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "stepped_L_right",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-17.png"
+    },
+    {
+      "id": "jp-bgen-j034-18",
+      "nameEn": "Willow Bank Glass Pavilion",
+      "nameKo": "버드나무 둑 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "topology": "twin_wing_courtyard",
+      "floors": 4,
+      "massFloors": [
+        2,
+        4,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "ceramic",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_gf_l",
+          "right": "jpc_sc_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "twin_wing_courtyard",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:4"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-18.png"
+    },
+    {
+      "id": "jp-bgen-j034-19",
+      "nameEn": "Cedar Bridge Corner Glass Landmark",
+      "nameKo": "삼나무 다리 모퉁이 유리 랜드마크",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        },
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mB",
+            "jpc_sc_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mB",
+            "jpc_sc_wall_glass_mA"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_ceramic_l",
+          "right": "jpc_sc_wall_ceramic_r",
+          "mids": [
+            "jpc_sc_wall_ceramic_mA",
+            "jpc_sc_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_dept_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_win_curtain",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "setback_penthouse",
+        "corner glass landmark",
+        "모퉁이 유리 랜드마크",
+        "floors:3"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "large",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-19.png"
+    },
+    {
+      "id": "jp-bgen-j034-20",
+      "nameEn": "Cedar Bridge Glass Pavilion",
+      "nameKo": "삼나무 다리 유리 파빌리온",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "glass",
+          "ground": "glass",
+          "fascia": "glass"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "jpc_sc_deck_parapet_nw",
+          "n": "jpc_sc_deck_parapet_n",
+          "ne": "jpc_sc_deck_parapet_ne",
+          "sw": "jpc_sc_deck_parapet_sw",
+          "s": "jpc_sc_deck_parapet_s",
+          "se": "jpc_sc_deck_parapet_se",
+          "w_edge": "jpc_sc_deck_parapet_w",
+          "e_edge": "jpc_sc_deck_parapet_e",
+          "center": [
+            "jpc_sc_deck_parapet_cA",
+            "jpc_sc_deck_parapet_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_l",
+          "right": "jpc_sc_wall_glass_r",
+          "mids": [
+            "jpc_sc_wall_glass_mA",
+            "jpc_sc_wall_glass_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_sc_wall_glass_gf_l",
+          "right": "jpc_sc_wall_glass_gf_r",
+          "mids": [
+            "jpc_sc_wall_glass_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_door_office_1x2",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_sc_win_curtain_lit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_sc_prop_billboard_2x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:station_commercial",
+        "station_commercial",
+        "j034_corner_glass_landmarks",
+        "pack:j034_corner_glass_landmarks",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "corner_glass_landmarks",
+        "wide_storefront",
+        "glass pavilion",
+        "유리 파빌리온",
+        "floors:2"
+      ],
+      "packId": "j034_corner_glass_landmarks",
+      "packCode": "j034",
+      "city": "jp_city",
+      "district": "station_commercial",
+      "style": "station_commercial",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j034_corner_glass_landmarks/assembled/jp-bgen-j034-20.png"
+    }
+  ]
+}

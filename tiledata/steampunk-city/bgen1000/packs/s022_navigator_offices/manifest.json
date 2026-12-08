@@ -1,0 +1,5350 @@
+{
+  "city": "steampunk_city",
+  "district": "airship_dock",
+  "packId": "s022_navigator_offices",
+  "packCode": "s022",
+  "title": "항법사 사무소 · 항로 지도실",
+  "count": 20,
+  "uniqueTilesInPack": 43,
+  "buildings": [
+    {
+      "id": "sp-bgen-s022-01",
+      "nameEn": "Lamplight Navigator Office",
+      "nameKo": "등불길 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "single_narrow",
+        "navigator office",
+        "항법사 사무소",
+        "floors:1"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "small",
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-01.png"
+    },
+    {
+      "id": "sp-bgen-s022-02",
+      "nameEn": "Lamplight Chart Room",
+      "nameKo": "등불길 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 11,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "rowhouse_twin",
+        "chart room",
+        "항로 지도실",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-02.png"
+    },
+    {
+      "id": "sp-bgen-s022-03",
+      "nameEn": "Coppergate Navigator Office",
+      "nameKo": "구리문 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_loft",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "navigator office",
+        "항법사 사무소",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-03.png"
+    },
+    {
+      "id": "sp-bgen-s022-04",
+      "nameEn": "Coppergate Chart Room",
+      "nameKo": "구리문 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "timber"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "truss",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_prop_mooring_1x2",
+          "x": 10,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "twin_wing_courtyard",
+        "chart room",
+        "항로 지도실",
+        "floors:3"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-04.png"
+    },
+    {
+      "id": "sp-bgen-s022-05",
+      "nameEn": "Brassbridge Navigator Office",
+      "nameKo": "놋쇠교 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 7,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "truss",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_mooring_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "stepped_L_left",
+        "navigator office",
+        "항법사 사무소",
+        "floors:1"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-05.png"
+    },
+    {
+      "id": "sp-bgen-s022-06",
+      "nameEn": "Brassbridge Chart Room",
+      "nameKo": "놋쇠교 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 6,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "wide_storefront",
+        "chart room",
+        "항로 지도실",
+        "floors:1"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "small",
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-06.png"
+    },
+    {
+      "id": "sp-bgen-s022-07",
+      "nameEn": "Cinder Lane Navigator Office",
+      "nameKo": "잿골목 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 9,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "truss",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_door_hatch_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "navigator office",
+        "항법사 사무소",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-07.png"
+    },
+    {
+      "id": "sp-bgen-s022-08",
+      "nameEn": "Cinder Lane Chart Room",
+      "nameKo": "잿골목 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "truss",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "single_narrow",
+        "chart room",
+        "항로 지도실",
+        "floors:3"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-08.png"
+    },
+    {
+      "id": "sp-bgen-s022-09",
+      "nameEn": "Foundry Square Navigator Office",
+      "nameKo": "주물 광장 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_loft",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_loft",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "asymmetric_tower",
+        "navigator office",
+        "항법사 사무소",
+        "floors:4"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-09.png"
+    },
+    {
+      "id": "sp-bgen-s022-10",
+      "nameEn": "Foundry Square Chart Room",
+      "nameKo": "주물 광장 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 7,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_door_hatch_1x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "wide_storefront",
+        "chart room",
+        "항로 지도실",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-10.png"
+    },
+    {
+      "id": "sp-bgen-s022-11",
+      "nameEn": "West Viaduct Navigator Office",
+      "nameKo": "서쪽 고가교 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "truss",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "twin_wing_courtyard",
+        "navigator office",
+        "항법사 사무소",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-11.png"
+    },
+    {
+      "id": "sp-bgen-s022-12",
+      "nameEn": "West Viaduct Chart Room",
+      "nameKo": "서쪽 고가교 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 6,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "chart room",
+        "항로 지도실",
+        "floors:1"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-12.png"
+    },
+    {
+      "id": "sp-bgen-s022-13",
+      "nameEn": "Fogbank Navigator Office",
+      "nameKo": "안개 둑 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "timber"
+        },
+        {
+          "upper": "truss",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "asymmetric_tower",
+        "navigator office",
+        "항법사 사무소",
+        "floors:4"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-13.png"
+    },
+    {
+      "id": "sp-bgen-s022-14",
+      "nameEn": "Fogbank Chart Room",
+      "nameKo": "안개 둑 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "truss",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "chart room",
+        "항로 지도실",
+        "floors:1"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-14.png"
+    },
+    {
+      "id": "sp-bgen-s022-15",
+      "nameEn": "North Quay Navigator Office",
+      "nameKo": "북부 선착장 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "truss",
+          "ground": "timber"
+        },
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_loft",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "rowhouse_twin",
+        "navigator office",
+        "항법사 사무소",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-15.png"
+    },
+    {
+      "id": "sp-bgen-s022-16",
+      "nameEn": "North Quay Chart Room",
+      "nameKo": "북부 선착장 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 9,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "truss",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mB",
+            "sp_ad_wall_truss_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_l",
+          "right": "sp_ad_wall_truss_r",
+          "mids": [
+            "sp_ad_wall_truss_mA",
+            "sp_ad_wall_truss_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "stepped_L_left",
+        "chart room",
+        "항로 지도실",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "large",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-16.png"
+    },
+    {
+      "id": "sp-bgen-s022-17",
+      "nameEn": "High Street Navigator Office",
+      "nameKo": "큰길 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_truss_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_win_truss_arch",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_win_truss_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_windvane_1x2",
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "stepped_L_right",
+        "navigator office",
+        "항법사 사무소",
+        "floors:3"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-17.png"
+    },
+    {
+      "id": "sp-bgen-s022-18",
+      "nameEn": "High Street Chart Room",
+      "nameKo": "큰길 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "timber"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "chart room",
+        "항로 지도실",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-18.png"
+    },
+    {
+      "id": "sp-bgen-s022-19",
+      "nameEn": "Iron Market Navigator Office",
+      "nameKo": "무쇠 시장 항법사 사무소",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "timber"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_gf_l",
+          "right": "sp_ad_wall_timber_gf_r",
+          "mids": [
+            "sp_ad_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_ad_door_hatch_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_beacon_dome_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "setback_penthouse",
+        "navigator office",
+        "항법사 사무소",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-19.png"
+    },
+    {
+      "id": "sp-bgen-s022-20",
+      "nameEn": "Iron Market Chart Room",
+      "nameKo": "무쇠 시장 항로 지도실",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "timber",
+          "ground": "truss"
+        },
+        {
+          "upper": "timber",
+          "ground": "truss"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_ridge_l",
+          "right": "sp_ad_roof_hangar_ridge_r",
+          "mids": [
+            "sp_ad_roof_hangar_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_slope_l",
+          "right": "sp_ad_roof_hangar_slope_r",
+          "mids": [
+            "sp_ad_roof_hangar_slope_mA",
+            "sp_ad_roof_hangar_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_roof_hangar_eave_l",
+          "right": "sp_ad_roof_hangar_eave_r",
+          "mids": [
+            "sp_ad_roof_hangar_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mB",
+            "sp_ad_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_timber_l",
+          "right": "sp_ad_wall_timber_r",
+          "mids": [
+            "sp_ad_wall_timber_mA",
+            "sp_ad_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_ad_wall_truss_gf_l",
+          "right": "sp_ad_wall_truss_gf_r",
+          "mids": [
+            "sp_ad_wall_truss_gf_m"
+          ]
+        },
+        {
+          "part": "sp_ad_door_crew_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_sign_lantern_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ad_win_porthole",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_ad_win_obs_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ad_prop_winch_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_ad_prop_mooring_1x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:airship_dock",
+        "airship_dock",
+        "s022_navigator_offices",
+        "pack:s022_navigator_offices",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "navigator_offices",
+        "stepped_L_right",
+        "chart room",
+        "항로 지도실",
+        "floors:2"
+      ],
+      "packId": "s022_navigator_offices",
+      "packCode": "s022",
+      "city": "steampunk_city",
+      "district": "airship_dock",
+      "style": "airship_dock",
+      "tier": "medium",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s022_navigator_offices/assembled/sp-bgen-s022-20.png"
+    }
+  ]
+}

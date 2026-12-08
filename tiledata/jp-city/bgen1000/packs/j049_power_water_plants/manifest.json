@@ -1,0 +1,5373 @@
+{
+  "city": "jp_city",
+  "district": "harbor_factory",
+  "packId": "j049_power_water_plants",
+  "packCode": "j049",
+  "title": "항만 발전소 · 양수장",
+  "count": 20,
+  "uniqueTilesInPack": 49,
+  "buildings": [
+    {
+      "id": "jp-bgen-j049-01",
+      "nameEn": "East Quay Harbor Power Plant",
+      "nameKo": "동부 부두 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "setback_penthouse",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-01.png"
+    },
+    {
+      "id": "jp-bgen-j049-02",
+      "nameEn": "East Quay Water Pumping Station",
+      "nameKo": "동부 부두 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "corrugated",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "wide_storefront",
+        "water pumping station",
+        "양수장",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-02.png"
+    },
+    {
+      "id": "jp-bgen-j049-03",
+      "nameEn": "Pine Grove Harbor Power Plant",
+      "nameKo": "솔숲 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "brick",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "single_narrow",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "small",
+      "dualCells": 4,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-03.png"
+    },
+    {
+      "id": "jp-bgen-j049-04",
+      "nameEn": "Pine Grove Water Pumping Station",
+      "nameKo": "솔숲 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 10,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "setback_penthouse",
+        "water pumping station",
+        "양수장",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-04.png"
+    },
+    {
+      "id": "jp-bgen-j049-05",
+      "nameEn": "Maple Hill Harbor Power Plant",
+      "nameKo": "단풍 언덕 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 9,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "rowhouse_twin",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:3"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-05.png"
+    },
+    {
+      "id": "jp-bgen-j049-06",
+      "nameEn": "Maple Hill Water Pumping Station",
+      "nameKo": "단풍 언덕 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 5,
+      "massFloors": [
+        5
+      ],
+      "roofDepths": [
+        5
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "corrugated",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_sign_soko_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "wide_storefront",
+        "water pumping station",
+        "양수장",
+        "floors:5"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-06.png"
+    },
+    {
+      "id": "jp-bgen-j049-07",
+      "nameEn": "Silver Stream Harbor Power Plant",
+      "nameKo": "은빛 시내 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 7,
+      "topology": "twin_wing_courtyard",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "twin_wing_courtyard",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-07.png"
+    },
+    {
+      "id": "jp-bgen-j049-08",
+      "nameEn": "Silver Stream Water Pumping Station",
+      "nameKo": "은빛 시내 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        2,
+        2,
+        3
+      ],
+      "roofDepths": [
+        4,
+        4,
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_sign_soko_1x2",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "twin_wing_courtyard",
+        "water pumping station",
+        "양수장",
+        "floors:3"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-08.png"
+    },
+    {
+      "id": "jp-bgen-j049-09",
+      "nameEn": "Wisteria Lane Harbor Power Plant",
+      "nameKo": "등나무길 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "asymmetric_tower",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:3"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-09.png"
+    },
+    {
+      "id": "jp-bgen-j049-10",
+      "nameEn": "Wisteria Lane Water Pumping Station",
+      "nameKo": "등나무길 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "stepped_L_left",
+        "water pumping station",
+        "양수장",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-10.png"
+    },
+    {
+      "id": "jp-bgen-j049-11",
+      "nameEn": "West Gate Harbor Power Plant",
+      "nameKo": "서문 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 8,
+      "topology": "asymmetric_tower",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "asymmetric_tower",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-11.png"
+    },
+    {
+      "id": "jp-bgen-j049-12",
+      "nameEn": "West Gate Water Pumping Station",
+      "nameKo": "서문 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 12,
+      "height": 10,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_exhaust_2x1",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "setback_penthouse",
+        "water pumping station",
+        "양수장",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-12.png"
+    },
+    {
+      "id": "jp-bgen-j049-13",
+      "nameEn": "Morning Tide Harbor Power Plant",
+      "nameKo": "아침 물결 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "setback_penthouse",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-13.png"
+    },
+    {
+      "id": "jp-bgen-j049-14",
+      "nameEn": "Morning Tide Water Pumping Station",
+      "nameKo": "아침 물결 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "rowhouse_twin",
+        "water pumping station",
+        "양수장",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-14.png"
+    },
+    {
+      "id": "jp-bgen-j049-15",
+      "nameEn": "North Crossing Harbor Power Plant",
+      "nameKo": "북쪽 교차로 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "asymmetric_tower",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-15.png"
+    },
+    {
+      "id": "jp-bgen-j049-16",
+      "nameEn": "North Crossing Water Pumping Station",
+      "nameKo": "북쪽 교차로 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 4,
+      "massFloors": [
+        4,
+        3
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "stepped_L_right",
+        "water pumping station",
+        "양수장",
+        "floors:4"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-16.png"
+    },
+    {
+      "id": "jp-bgen-j049-17",
+      "nameEn": "Willow Bank Harbor Power Plant",
+      "nameKo": "버드나무 둑 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_clerestory_lit_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "asymmetric_tower",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "large",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-17.png"
+    },
+    {
+      "id": "jp-bgen-j049-18",
+      "nameEn": "Willow Bank Water Pumping Station",
+      "nameKo": "버드나무 둑 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mA",
+            "jpc_hf_roof_corrugated_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mA",
+            "jpc_hf_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_steel_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_prop_tank_1x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_hf_prop_exhaust_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "stepped_L_right",
+        "water pumping station",
+        "양수장",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-18.png"
+    },
+    {
+      "id": "jp-bgen-j049-19",
+      "nameEn": "Cedar Bridge Harbor Power Plant",
+      "nameKo": "삼나무 다리 항만 발전소",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 5,
+      "height": 7,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "brick",
+          "fascia": "corrugated"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_slope_l",
+          "right": "jpc_hf_roof_corrugated_slope_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_slope_mB",
+            "jpc_hf_roof_corrugated_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mB",
+            "jpc_hf_wall_corrugated_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_bulkhead_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_hf_sign_safety_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_prop_flue_1x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "single_narrow",
+        "harbor power plant",
+        "항만 발전소",
+        "floors:2"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-19.png"
+    },
+    {
+      "id": "jp-bgen-j049-20",
+      "nameEn": "Cedar Bridge Water Pumping Station",
+      "nameKo": "삼나무 다리 양수장",
+      "category": "industrial",
+      "interior": "utility",
+      "width": 7,
+      "height": 6,
+      "topology": "stepped_L_left",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "corrugated",
+          "ground": "corrugated",
+          "fascia": "corrugated"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick",
+          "fascia": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_l",
+          "right": "jpc_hf_wall_corrugated_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_mA",
+            "jpc_hf_wall_corrugated_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_corrugated_gf_l",
+          "right": "jpc_hf_wall_corrugated_gf_r",
+          "mids": [
+            "jpc_hf_wall_corrugated_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_ridge_l",
+          "right": "jpc_hf_roof_corrugated_ridge_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_roof_corrugated_eave_l",
+          "right": "jpc_hf_roof_corrugated_eave_r",
+          "mids": [
+            "jpc_hf_roof_corrugated_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_l",
+          "right": "jpc_hf_wall_brick_r",
+          "mids": [
+            "jpc_hf_wall_brick_mB",
+            "jpc_hf_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_hf_wall_brick_gf_l",
+          "right": "jpc_hf_wall_brick_gf_r",
+          "mids": [
+            "jpc_hf_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_hf_door_shutter_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_hf_win_louver_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_hf_prop_exhaust_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:utility",
+        "district:harbor_factory",
+        "harbor_factory",
+        "j049_power_water_plants",
+        "pack:j049_power_water_plants",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "power_water_plants",
+        "stepped_L_left",
+        "water pumping station",
+        "양수장",
+        "floors:1"
+      ],
+      "packId": "j049_power_water_plants",
+      "packCode": "j049",
+      "city": "jp_city",
+      "district": "harbor_factory",
+      "style": "harbor_factory",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j049_power_water_plants/assembled/jp-bgen-j049-20.png"
+    }
+  ]
+}

@@ -1,0 +1,4120 @@
+{
+  "city": "cyberpunk_city",
+  "district": "transit_hub",
+  "packId": "c049_dome_interchanges",
+  "packCode": "c049",
+  "title": "유리 돔 환승 센터",
+  "count": 20,
+  "uniqueTilesInPack": 43,
+  "buildings": [
+    {
+      "id": "c049-01",
+      "nameEn": "Glass-Dome Interchange · Narrow House 01",
+      "nameKo": "유리 돔 환승 센터 · 협폭형 01",
+      "category": "civic",
+      "interior": "station",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "single_narrow"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-01.png"
+    },
+    {
+      "id": "c049-02",
+      "nameEn": "Glass-Dome Interchange · Narrow House 02",
+      "nameKo": "유리 돔 환승 센터 · 협폭형 02",
+      "category": "civic",
+      "interior": "station",
+      "topology": "single_narrow",
+      "width": 5,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "single_narrow"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-02.png"
+    },
+    {
+      "id": "c049-03",
+      "nameEn": "Glass-Dome Interchange · Broad Hall 03",
+      "nameKo": "유리 돔 환승 센터 · 광폭형 03",
+      "category": "civic",
+      "interior": "station",
+      "topology": "wide_storefront",
+      "width": 8,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "wide_storefront"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-03.png"
+    },
+    {
+      "id": "c049-04",
+      "nameEn": "Glass-Dome Interchange · Broad Hall 04",
+      "nameKo": "유리 돔 환승 센터 · 광폭형 04",
+      "category": "civic",
+      "interior": "station",
+      "topology": "wide_storefront",
+      "width": 12,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "wide_storefront"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-04.png"
+    },
+    {
+      "id": "c049-05",
+      "nameEn": "Glass-Dome Interchange · Left Wing 05",
+      "nameKo": "유리 돔 환승 센터 · 좌익형 05",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_left",
+      "width": 7,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "stepped_L_left"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-05.png"
+    },
+    {
+      "id": "c049-06",
+      "nameEn": "Glass-Dome Interchange · Left Wing 06",
+      "nameKo": "유리 돔 환승 센터 · 좌익형 06",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_left",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "stepped_L_left"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-06.png"
+    },
+    {
+      "id": "c049-07",
+      "nameEn": "Glass-Dome Interchange · Right Wing 07",
+      "nameKo": "유리 돔 환승 센터 · 우익형 07",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_right",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "stepped_L_right"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-07.png"
+    },
+    {
+      "id": "c049-08",
+      "nameEn": "Glass-Dome Interchange · Right Wing 08",
+      "nameKo": "유리 돔 환승 센터 · 우익형 08",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_right",
+      "width": 11,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "stepped_L_right"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-08.png"
+    },
+    {
+      "id": "c049-09",
+      "nameEn": "Glass-Dome Interchange · Open Court 09",
+      "nameKo": "유리 돔 환승 센터 · 중정형 09",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-09.png"
+    },
+    {
+      "id": "c049-10",
+      "nameEn": "Glass-Dome Interchange · Open Court 10",
+      "nameKo": "유리 돔 환승 센터 · 중정형 10",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-10.png"
+    },
+    {
+      "id": "c049-11",
+      "nameEn": "Glass-Dome Interchange · Offset Tower 11",
+      "nameKo": "유리 돔 환승 센터 · 편심 탑형 11",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 6,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "asymmetric_tower"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-11.png"
+    },
+    {
+      "id": "c049-12",
+      "nameEn": "Glass-Dome Interchange · Offset Tower 12",
+      "nameKo": "유리 돔 환승 센터 · 편심 탑형 12",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 9,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "asymmetric_tower"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-12.png"
+    },
+    {
+      "id": "c049-13",
+      "nameEn": "Glass-Dome Interchange · Roof Pavilion 13",
+      "nameKo": "유리 돔 환승 센터 · 옥상 누각형 13",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "setback_penthouse"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-13.png"
+    },
+    {
+      "id": "c049-14",
+      "nameEn": "Glass-Dome Interchange · Roof Pavilion 14",
+      "nameKo": "유리 돔 환승 센터 · 옥상 누각형 14",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 11,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "setback_penthouse"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-14.png"
+    },
+    {
+      "id": "c049-15",
+      "nameEn": "Glass-Dome Interchange · Twin Row 15",
+      "nameKo": "유리 돔 환승 센터 · 연립형 15",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 6,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "rowhouse_twin"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-15.png"
+    },
+    {
+      "id": "c049-16",
+      "nameEn": "Glass-Dome Interchange · Twin Row 16",
+      "nameKo": "유리 돔 환승 센터 · 연립형 16",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "rowhouse_twin"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-16.png"
+    },
+    {
+      "id": "c049-17",
+      "nameEn": "Glass-Dome Interchange · Roof Pavilion 17",
+      "nameKo": "유리 돔 환승 센터 · 옥상 누각형 17",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "setback_penthouse"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-17.png"
+    },
+    {
+      "id": "c049-18",
+      "nameEn": "Glass-Dome Interchange · Offset Tower 18",
+      "nameKo": "유리 돔 환승 센터 · 편심 탑형 18",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 7,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "asymmetric_tower"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-18.png"
+    },
+    {
+      "id": "c049-19",
+      "nameEn": "Glass-Dome Interchange · Roof Pavilion 19",
+      "nameKo": "유리 돔 환승 센터 · 옥상 누각형 19",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 12,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "setback_penthouse"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-19.png"
+    },
+    {
+      "id": "c049-20",
+      "nameEn": "Glass-Dome Interchange · Offset Tower 20",
+      "nameKo": "유리 돔 환승 센터 · 편심 탑형 20",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 11,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "part": "cp_th_door_portal_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_lounge_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_dome_2x2",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c049_dome_interchanges",
+        "pack:c049_dome_interchanges",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "dome_interchanges",
+        "asymmetric_tower"
+      ],
+      "packId": "c049_dome_interchanges",
+      "packCode": "c049",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c049_dome_interchanges/assembled/c049-20.png"
+    }
+  ]
+}

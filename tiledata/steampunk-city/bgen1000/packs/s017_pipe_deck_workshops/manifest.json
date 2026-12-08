@@ -1,0 +1,5358 @@
+{
+  "city": "steampunk_city",
+  "district": "boiler_industrial",
+  "packId": "s017_pipe_deck_workshops",
+  "packCode": "s017",
+  "title": "배관 갑판 공방 · 분배관 공방",
+  "count": 20,
+  "uniqueTilesInPack": 40,
+  "buildings": [
+    {
+      "id": "sp-bgen-s017-01",
+      "nameEn": "Lamplight Pipe-Deck Workshop",
+      "nameKo": "등불길 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 9,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "asymmetric_tower",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:4"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-01.png"
+    },
+    {
+      "id": "sp-bgen-s017-02",
+      "nameEn": "Lamplight Manifold Shop",
+      "nameKo": "등불길 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "setback_penthouse",
+        "manifold shop",
+        "분배관 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "large",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-02.png"
+    },
+    {
+      "id": "sp-bgen-s017-03",
+      "nameEn": "Coppergate Pipe-Deck Workshop",
+      "nameKo": "구리문 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-03.png"
+    },
+    {
+      "id": "sp-bgen-s017-04",
+      "nameEn": "Coppergate Manifold Shop",
+      "nameKo": "구리문 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 12,
+      "height": 9,
+      "topology": "rowhouse_twin",
+      "floors": 4,
+      "massFloors": [
+        4,
+        3
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "manifold shop",
+        "분배관 공방",
+        "floors:4"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-04.png"
+    },
+    {
+      "id": "sp-bgen-s017-05",
+      "nameEn": "Brassbridge Pipe-Deck Workshop",
+      "nameKo": "놋쇠교 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "sootbrick",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_louver",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-05.png"
+    },
+    {
+      "id": "sp-bgen-s017-06",
+      "nameEn": "Brassbridge Manifold Shop",
+      "nameKo": "놋쇠교 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "sootbrick",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 5,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "stepped_L_right",
+        "manifold shop",
+        "분배관 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-06.png"
+    },
+    {
+      "id": "sp-bgen-s017-07",
+      "nameEn": "Cinder Lane Pipe-Deck Workshop",
+      "nameKo": "잿골목 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 12,
+      "height": 7,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "sootbrick",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_door_bulkhead_1x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "wide_storefront",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-07.png"
+    },
+    {
+      "id": "sp-bgen-s017-08",
+      "nameEn": "Cinder Lane Manifold Shop",
+      "nameKo": "잿골목 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "sootbrick",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "stepped_L_right",
+        "manifold shop",
+        "분배관 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-08.png"
+    },
+    {
+      "id": "sp-bgen-s017-09",
+      "nameEn": "Foundry Square Pipe-Deck Workshop",
+      "nameKo": "주물 광장 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "single_narrow",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-09.png"
+    },
+    {
+      "id": "sp-bgen-s017-10",
+      "nameEn": "Foundry Square Manifold Shop",
+      "nameKo": "주물 광장 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "stepped_L_left",
+        "manifold shop",
+        "분배관 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-10.png"
+    },
+    {
+      "id": "sp-bgen-s017-11",
+      "nameEn": "West Viaduct Pipe-Deck Workshop",
+      "nameKo": "서쪽 고가교 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_louver",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_louver",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_louver",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-11.png"
+    },
+    {
+      "id": "sp-bgen-s017-12",
+      "nameEn": "West Viaduct Manifold Shop",
+      "nameKo": "서쪽 고가교 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "manifold shop",
+        "분배관 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-12.png"
+    },
+    {
+      "id": "sp-bgen-s017-13",
+      "nameEn": "Fogbank Pipe-Deck Workshop",
+      "nameKo": "안개 둑 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "single_narrow",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-13.png"
+    },
+    {
+      "id": "sp-bgen-s017-14",
+      "nameEn": "Fogbank Manifold Shop",
+      "nameKo": "안개 둑 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "sootbrick",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_louver",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "asymmetric_tower",
+        "manifold shop",
+        "분배관 공방",
+        "floors:4"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-14.png"
+    },
+    {
+      "id": "sp-bgen-s017-15",
+      "nameEn": "North Quay Pipe-Deck Workshop",
+      "nameKo": "북부 선착장 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "sootbrick",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 8,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "rowhouse_twin",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-15.png"
+    },
+    {
+      "id": "sp-bgen-s017-16",
+      "nameEn": "North Quay Manifold Shop",
+      "nameKo": "북부 선착장 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3,
+        3
+      ],
+      "roofDepths": [
+        2,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "sootbrick",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mA",
+            "sp_bi_wall_sootbrick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_l",
+          "right": "sp_bi_wall_sootbrick_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_mB",
+            "sp_bi_wall_sootbrick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 10,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "twin_wing_courtyard",
+        "manifold shop",
+        "분배관 공방",
+        "floors:3"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-16.png"
+    },
+    {
+      "id": "sp-bgen-s017-17",
+      "nameEn": "High Street Pipe-Deck Workshop",
+      "nameKo": "큰길 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "stepped_L_left",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "large",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-17.png"
+    },
+    {
+      "id": "sp-bgen-s017-18",
+      "nameEn": "High Street Manifold Shop",
+      "nameKo": "큰길 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "iron"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mB",
+            "sp_bi_wall_iron_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_bi_door_furnace_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_sightglass",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_prop_verdigris_monitor_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "twin_wing_courtyard",
+        "manifold shop",
+        "분배관 공방",
+        "floors:2"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-18.png"
+    },
+    {
+      "id": "sp-bgen-s017-19",
+      "nameEn": "Iron Market Pipe-Deck Workshop",
+      "nameKo": "무쇠 시장 배관 갑판 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 6,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "iron"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_gf_l",
+          "right": "sp_bi_wall_iron_gf_r",
+          "mids": [
+            "sp_bi_wall_iron_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_bi_prop_steampipes_2x1",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "wide_storefront",
+        "pipe-deck workshop",
+        "배관 갑판 공방",
+        "floors:1"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-19.png"
+    },
+    {
+      "id": "sp-bgen-s017-20",
+      "nameEn": "Iron Market Manifold Shop",
+      "nameKo": "무쇠 시장 분배관 공방",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        },
+        {
+          "upper": "iron",
+          "ground": "sootbrick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 2,
+          "nw": "sp_bi_deck_iron_nw",
+          "n": "sp_bi_deck_iron_n",
+          "ne": "sp_bi_deck_iron_ne",
+          "sw": "sp_bi_deck_iron_sw",
+          "s": "sp_bi_deck_iron_s",
+          "se": "sp_bi_deck_iron_se",
+          "w_edge": "sp_bi_deck_iron_w",
+          "e_edge": "sp_bi_deck_iron_e",
+          "center": [
+            "sp_bi_deck_iron_cA",
+            "sp_bi_deck_iron_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_iron_l",
+          "right": "sp_bi_wall_iron_r",
+          "mids": [
+            "sp_bi_wall_iron_mA",
+            "sp_bi_wall_iron_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_bi_wall_sootbrick_gf_l",
+          "right": "sp_bi_wall_sootbrick_gf_r",
+          "mids": [
+            "sp_bi_wall_sootbrick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_bi_door_shutter_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_sign_gauges_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_win_factory",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_bi_prop_gauge_unit_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_bi_prop_smokestack_1x2",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:boiler_industrial",
+        "boiler_industrial",
+        "s017_pipe_deck_workshops",
+        "pack:s017_pipe_deck_workshops",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "pipe_deck_workshops",
+        "setback_penthouse",
+        "manifold shop",
+        "분배관 공방",
+        "floors:1"
+      ],
+      "packId": "s017_pipe_deck_workshops",
+      "packCode": "s017",
+      "city": "steampunk_city",
+      "district": "boiler_industrial",
+      "style": "boiler_industrial",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s017_pipe_deck_workshops/assembled/sp-bgen-s017-20.png"
+    }
+  ]
+}

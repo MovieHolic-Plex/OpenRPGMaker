@@ -1,0 +1,4458 @@
+{
+  "city": "cyberpunk_city",
+  "district": "neojapan",
+  "packId": "c033_neo_machiya",
+  "packCode": "c033",
+  "title": "다층 네오 마치야",
+  "count": 20,
+  "uniqueTilesInPack": 34,
+  "buildings": [
+    {
+      "id": "c033-01",
+      "nameEn": "Multi-Storey Neo-Machiya · Narrow House 01",
+      "nameKo": "다층 네오 마치야 · 협폭형 01",
+      "category": "residential",
+      "interior": "house",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "single_narrow"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-01.png"
+    },
+    {
+      "id": "c033-02",
+      "nameEn": "Multi-Storey Neo-Machiya · Narrow House 02",
+      "nameKo": "다층 네오 마치야 · 협폭형 02",
+      "category": "residential",
+      "interior": "house",
+      "topology": "single_narrow",
+      "width": 5,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "single_narrow"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-02.png"
+    },
+    {
+      "id": "c033-03",
+      "nameEn": "Multi-Storey Neo-Machiya · Broad Hall 03",
+      "nameKo": "다층 네오 마치야 · 광폭형 03",
+      "category": "residential",
+      "interior": "house",
+      "topology": "wide_storefront",
+      "width": 8,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "wide_storefront"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-03.png"
+    },
+    {
+      "id": "c033-04",
+      "nameEn": "Multi-Storey Neo-Machiya · Broad Hall 04",
+      "nameKo": "다층 네오 마치야 · 광폭형 04",
+      "category": "residential",
+      "interior": "house",
+      "topology": "wide_storefront",
+      "width": 12,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 4,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "wide_storefront"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-04.png"
+    },
+    {
+      "id": "c033-05",
+      "nameEn": "Multi-Storey Neo-Machiya · Left Wing 05",
+      "nameKo": "다층 네오 마치야 · 좌익형 05",
+      "category": "residential",
+      "interior": "house",
+      "topology": "stepped_L_left",
+      "width": 7,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "stepped_L_left"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-05.png"
+    },
+    {
+      "id": "c033-06",
+      "nameEn": "Multi-Storey Neo-Machiya · Left Wing 06",
+      "nameKo": "다층 네오 마치야 · 좌익형 06",
+      "category": "residential",
+      "interior": "house",
+      "topology": "stepped_L_left",
+      "width": 10,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "stepped_L_left"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-06.png"
+    },
+    {
+      "id": "c033-07",
+      "nameEn": "Multi-Storey Neo-Machiya · Right Wing 07",
+      "nameKo": "다층 네오 마치야 · 우익형 07",
+      "category": "residential",
+      "interior": "house",
+      "topology": "stepped_L_right",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "stepped_L_right"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-07.png"
+    },
+    {
+      "id": "c033-08",
+      "nameEn": "Multi-Storey Neo-Machiya · Right Wing 08",
+      "nameKo": "다층 네오 마치야 · 우익형 08",
+      "category": "residential",
+      "interior": "house",
+      "topology": "stepped_L_right",
+      "width": 11,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 8,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "stepped_L_right"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-08.png"
+    },
+    {
+      "id": "c033-09",
+      "nameEn": "Multi-Storey Neo-Machiya · Open Court 09",
+      "nameKo": "다층 네오 마치야 · 중정형 09",
+      "category": "residential",
+      "interior": "house",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-09.png"
+    },
+    {
+      "id": "c033-10",
+      "nameEn": "Multi-Storey Neo-Machiya · Open Court 10",
+      "nameKo": "다층 네오 마치야 · 중정형 10",
+      "category": "residential",
+      "interior": "house",
+      "topology": "twin_wing_courtyard",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-10.png"
+    },
+    {
+      "id": "c033-11",
+      "nameEn": "Multi-Storey Neo-Machiya · Offset Tower 11",
+      "nameKo": "다층 네오 마치야 · 편심 탑형 11",
+      "category": "residential",
+      "interior": "house",
+      "topology": "asymmetric_tower",
+      "width": 6,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "asymmetric_tower"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-11.png"
+    },
+    {
+      "id": "c033-12",
+      "nameEn": "Multi-Storey Neo-Machiya · Offset Tower 12",
+      "nameKo": "다층 네오 마치야 · 편심 탑형 12",
+      "category": "residential",
+      "interior": "house",
+      "topology": "asymmetric_tower",
+      "width": 9,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "asymmetric_tower"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-12.png"
+    },
+    {
+      "id": "c033-13",
+      "nameEn": "Multi-Storey Neo-Machiya · Roof Pavilion 13",
+      "nameKo": "다층 네오 마치야 · 옥상 누각형 13",
+      "category": "residential",
+      "interior": "house",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "setback_penthouse"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-13.png"
+    },
+    {
+      "id": "c033-14",
+      "nameEn": "Multi-Storey Neo-Machiya · Roof Pavilion 14",
+      "nameKo": "다층 네오 마치야 · 옥상 누각형 14",
+      "category": "residential",
+      "interior": "house",
+      "topology": "setback_penthouse",
+      "width": 11,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 9,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "setback_penthouse"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-14.png"
+    },
+    {
+      "id": "c033-15",
+      "nameEn": "Multi-Storey Neo-Machiya · Twin Row 15",
+      "nameKo": "다층 네오 마치야 · 연립형 15",
+      "category": "residential",
+      "interior": "house",
+      "topology": "rowhouse_twin",
+      "width": 6,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "rowhouse_twin"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-15.png"
+    },
+    {
+      "id": "c033-16",
+      "nameEn": "Multi-Storey Neo-Machiya · Twin Row 16",
+      "nameKo": "다층 네오 마치야 · 연립형 16",
+      "category": "residential",
+      "interior": "house",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "rowhouse_twin"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-16.png"
+    },
+    {
+      "id": "c033-17",
+      "nameEn": "Multi-Storey Neo-Machiya · Twin Row 17",
+      "nameKo": "다층 네오 마치야 · 연립형 17",
+      "category": "residential",
+      "interior": "house",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "rowhouse_twin"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-17.png"
+    },
+    {
+      "id": "c033-18",
+      "nameEn": "Multi-Storey Neo-Machiya · Narrow House 18",
+      "nameKo": "다층 네오 마치야 · 협폭형 18",
+      "category": "residential",
+      "interior": "house",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "single_narrow"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-18.png"
+    },
+    {
+      "id": "c033-19",
+      "nameEn": "Multi-Storey Neo-Machiya · Twin Row 19",
+      "nameKo": "다층 네오 마치야 · 연립형 19",
+      "category": "residential",
+      "interior": "house",
+      "topology": "rowhouse_twin",
+      "width": 8,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_koushi_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "rowhouse_twin"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-19.png"
+    },
+    {
+      "id": "c033-20",
+      "nameEn": "Multi-Storey Neo-Machiya · Narrow House 20",
+      "nameKo": "다층 네오 마치야 · 협폭형 20",
+      "category": "residential",
+      "interior": "house",
+      "topology": "single_narrow",
+      "width": 6,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 4,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_sign_chochin_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_balc_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_ac_stack_1x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:neojapan",
+        "neojapan",
+        "c033_neo_machiya",
+        "pack:c033_neo_machiya",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "neo_machiya",
+        "single_narrow"
+      ],
+      "packId": "c033_neo_machiya",
+      "packCode": "c033",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c033_neo_machiya/assembled/c033-20.png"
+    }
+  ]
+}

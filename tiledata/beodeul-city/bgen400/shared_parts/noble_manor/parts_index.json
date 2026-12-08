@@ -1,0 +1,667 @@
+{
+  "city": "beodeul_city",
+  "district": "noble_manor",
+  "region": "noble_manor",
+  "prefix": "bd_nm_",
+  "count": 40,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "bd_nm_roof_terracotta_ridge_l",
+      "bd_nm_roof_terracotta_ridge_m",
+      "bd_nm_roof_terracotta_ridge_r",
+      "bd_nm_roof_terracotta_slope_l",
+      "bd_nm_roof_terracotta_slope_mA",
+      "bd_nm_roof_terracotta_slope_mB",
+      "bd_nm_roof_terracotta_slope_r",
+      "bd_nm_roof_terracotta_eave_l",
+      "bd_nm_roof_terracotta_eave_m",
+      "bd_nm_roof_terracotta_eave_r"
+    ],
+    "walls": [
+      "bd_nm_wall_plaster_l",
+      "bd_nm_wall_plaster_mA",
+      "bd_nm_wall_plaster_mB",
+      "bd_nm_wall_plaster_r",
+      "bd_nm_wall_plaster_gf_l",
+      "bd_nm_wall_plaster_gf_m",
+      "bd_nm_wall_plaster_gf_r",
+      "bd_nm_wall_halftimber_l",
+      "bd_nm_wall_halftimber_mA",
+      "bd_nm_wall_halftimber_mB",
+      "bd_nm_wall_halftimber_r",
+      "bd_nm_wall_halftimber_gf_l",
+      "bd_nm_wall_halftimber_gf_m",
+      "bd_nm_wall_halftimber_gf_r"
+    ],
+    "windows": [
+      "bd_nm_win_flowerbox",
+      "bd_nm_win_bow_2x1",
+      "bd_nm_win_balcony",
+      "bd_nm_win_mullion_lit"
+    ],
+    "doors": [
+      "bd_nm_door_manor_2x2",
+      "bd_nm_door_townhouse_1x2",
+      "bd_nm_door_garden_2x1"
+    ],
+    "awnings": [
+      "bd_nm_awning_burgundy_2x1",
+      "bd_nm_awning_balustrade_2x1"
+    ],
+    "signs": [
+      "bd_nm_sign_crest_1x1",
+      "bd_nm_sign_banner_1x2",
+      "bd_nm_sign_plaque_2x1"
+    ],
+    "props": [
+      "bd_nm_prop_dormer_1x1",
+      "bd_nm_prop_chimney_1x2",
+      "bd_nm_prop_skylight_2x1",
+      "bd_nm_prop_weathervane_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "bd_nm_roof_terracotta_ridge_l",
+      "file": "bd_nm_roof_terracotta_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 218,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (ridge_l)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_ridge_m",
+      "file": "bd_nm_roof_terracotta_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (ridge_m)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_ridge_r",
+      "file": "bd_nm_roof_terracotta_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 218,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (ridge_r)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_slope_l",
+      "file": "bd_nm_roof_terracotta_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (slope_l)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_slope_mA",
+      "file": "bd_nm_roof_terracotta_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (slope_mA)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_slope_mB",
+      "file": "bd_nm_roof_terracotta_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (slope_mB)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_slope_r",
+      "file": "bd_nm_roof_terracotta_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (slope_r)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_eave_l",
+      "file": "bd_nm_roof_terracotta_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (eave_l)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_eave_m",
+      "file": "bd_nm_roof_terracotta_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (eave_m)"
+    },
+    {
+      "id": "bd_nm_roof_terracotta_eave_r",
+      "file": "bd_nm_roof_terracotta_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor warm terracotta & burgundy barrel-tile sloped roof (eave_r)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_l",
+      "file": "bd_nm_wall_plaster_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (l)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_mA",
+      "file": "bd_nm_wall_plaster_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (mA)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_mB",
+      "file": "bd_nm_wall_plaster_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (mB)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_r",
+      "file": "bd_nm_wall_plaster_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (r)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_gf_l",
+      "file": "bd_nm_wall_plaster_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (gf_l)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_gf_m",
+      "file": "bd_nm_wall_plaster_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (gf_m)"
+    },
+    {
+      "id": "bd_nm_wall_plaster_gf_r",
+      "file": "bd_nm_wall_plaster_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor refined cream plaster & stone-quoin wall (gf_r)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_l",
+      "file": "bd_nm_wall_halftimber_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (l)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_mA",
+      "file": "bd_nm_wall_halftimber_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (mA)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_mB",
+      "file": "bd_nm_wall_halftimber_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (mB)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_r",
+      "file": "bd_nm_wall_halftimber_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (r)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_gf_l",
+      "file": "bd_nm_wall_halftimber_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (gf_l)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_gf_m",
+      "file": "bd_nm_wall_halftimber_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (gf_m)"
+    },
+    {
+      "id": "bd_nm_wall_halftimber_gf_r",
+      "file": "bd_nm_wall_halftimber_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Noble Manor walnut half-timber & ashlar stone base wall (gf_r)"
+    },
+    {
+      "id": "bd_nm_win_flowerbox",
+      "file": "bd_nm_win_flowerbox.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 150,
+      "dark0Ratio": 0.0,
+      "description": "Mullioned cream-stone casement window with blooming flower box"
+    },
+    {
+      "id": "bd_nm_win_bow_2x1",
+      "file": "bd_nm_win_bow_2x1.png",
+      "role": "window",
+      "category": "win",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 414,
+      "dark0Ratio": 0.0,
+      "description": "Grand projecting mullioned bow window with flower ledge 2x1"
+    },
+    {
+      "id": "bd_nm_win_balcony",
+      "file": "bd_nm_win_balcony.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 160,
+      "dark0Ratio": 0.0,
+      "description": "Arched lit French window with gilded Juliette balcony"
+    },
+    {
+      "id": "bd_nm_win_mullion_lit",
+      "file": "bd_nm_win_mullion_lit.png",
+      "role": "window",
+      "category": "win",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Warm gold-lit leaded manor window with burgundy drapes"
+    },
+    {
+      "id": "bd_nm_door_manor_2x2",
+      "file": "bd_nm_door_manor_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 934,
+      "dark0Ratio": 0.0,
+      "description": "Grand arched limestone & burgundy double manor portal 2x2"
+    },
+    {
+      "id": "bd_nm_door_townhouse_1x2",
+      "file": "bd_nm_door_townhouse_1x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 368,
+      "dark0Ratio": 0.0,
+      "description": "Refined noble townhouse arched single doorway 1x2"
+    },
+    {
+      "id": "bd_nm_door_garden_2x1",
+      "file": "bd_nm_door_garden_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 448,
+      "dark0Ratio": 0.0,
+      "description": "Arched cream-stone French conservatory double doors 2x1"
+    },
+    {
+      "id": "bd_nm_awning_burgundy_2x1",
+      "file": "bd_nm_awning_burgundy_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 298,
+      "dark0Ratio": 0.0,
+      "description": "Royal burgundy & cream striped velvet awning with gold fringe 2x1"
+    },
+    {
+      "id": "bd_nm_awning_balustrade_2x1",
+      "file": "bd_nm_awning_balustrade_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 316,
+      "dark0Ratio": 0.0,
+      "description": "Carved limestone cornice overhang with gilded balustrade 2x1"
+    },
+    {
+      "id": "bd_nm_sign_crest_1x1",
+      "file": "bd_nm_sign_crest_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 122,
+      "dark0Ratio": 0.0,
+      "description": "Gilded noble coat-of-arms heraldic shield crest 1x1"
+    },
+    {
+      "id": "bd_nm_sign_banner_1x2",
+      "file": "bd_nm_sign_banner_1x2.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 274,
+      "dark0Ratio": 0.0,
+      "description": "Royal burgundy & gold silk house banner 1x2"
+    },
+    {
+      "id": "bd_nm_sign_plaque_2x1",
+      "file": "bd_nm_sign_plaque_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Gilded royal burgundy horizontal manor/guild plaque 2x1"
+    },
+    {
+      "id": "bd_nm_prop_dormer_1x1",
+      "file": "bd_nm_prop_dormer_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 148,
+      "dark0Ratio": 0.0,
+      "description": "Grounded terracotta gabled manor dormer with gilded finial 1x1"
+    },
+    {
+      "id": "bd_nm_prop_chimney_1x2",
+      "file": "bd_nm_prop_chimney_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 258,
+      "dark0Ratio": 0.0,
+      "description": "Grounded twin-pot brick & limestone manor chimney stack 1x2"
+    },
+    {
+      "id": "bd_nm_prop_skylight_2x1",
+      "file": "bd_nm_prop_skylight_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 364,
+      "dark0Ratio": 0.0,
+      "description": "Grounded leaded-glass & gilded conservatory ridge skylight 2x1"
+    },
+    {
+      "id": "bd_nm_prop_weathervane_1x1",
+      "file": "bd_nm_prop_weathervane_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 106,
+      "dark0Ratio": 0.0,
+      "description": "Grounded terracotta turret pinnacle with gilded weathervane 1x1"
+    }
+  ]
+}

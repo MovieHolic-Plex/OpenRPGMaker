@@ -1,0 +1,8658 @@
+{
+  "city": "cyberpunk_city",
+  "district": "megacorp",
+  "packId": "c004_executive_glass",
+  "packCode": "c004",
+  "title": "Executive Glass Offices",
+  "count": 20,
+  "uniqueTilesInPack": 41,
+  "buildings": [
+    {
+      "id": "cp-bgen-1k-c004-01",
+      "nameEn": "Executive Glass Offices – Lantern Lane",
+      "nameKo": "유리 임원청사 · 등불길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-01.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-02",
+      "nameEn": "Executive Glass Offices – Circuit Avenue",
+      "nameKo": "유리 임원청사 · 회로대로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 6,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-02.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-03",
+      "nameEn": "Executive Glass Offices – Relay Steps",
+      "nameKo": "유리 임원청사 · 중계계단",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-03.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-04",
+      "nameEn": "Executive Glass Offices – North Exchange",
+      "nameKo": "유리 임원청사 · 북쪽 교차로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-04.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-05",
+      "nameEn": "Executive Glass Offices – Prism Yard",
+      "nameKo": "유리 임원청사 · 프리즘 마당",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-05.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-06",
+      "nameEn": "Executive Glass Offices – Glass Alley",
+      "nameKo": "유리 임원청사 · 유리골목",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-06.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-07",
+      "nameEn": "Executive Glass Offices – Night Market",
+      "nameKo": "유리 임원청사 · 야시장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-07.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-08",
+      "nameEn": "Executive Glass Offices – Skyline Gate",
+      "nameKo": "유리 임원청사 · 스카이라인 관문",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-08.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-09",
+      "nameEn": "Executive Glass Offices – Threadneedle",
+      "nameKo": "유리 임원청사 · 바늘길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 10,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_prop_holo_spire_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-09.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-10",
+      "nameEn": "Executive Glass Offices – Echo Cross",
+      "nameKo": "유리 임원청사 · 메아리 사거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 7,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-10.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-11",
+      "nameEn": "Executive Glass Offices – Transit Row",
+      "nameKo": "유리 임원청사 · 환승로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-11.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-12",
+      "nameEn": "Executive Glass Offices – Rain Court",
+      "nameKo": "유리 임원청사 · 빗물 중정",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-12.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-13",
+      "nameEn": "Executive Glass Offices – Copper Spur",
+      "nameKo": "유리 임원청사 · 구리 지선",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-13.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-14",
+      "nameEn": "Executive Glass Offices – Signal Walk",
+      "nameKo": "유리 임원청사 · 신호 보행로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-14.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-15",
+      "nameEn": "Executive Glass Offices – South Concourse",
+      "nameKo": "유리 임원청사 · 남쪽 광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-15.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-16",
+      "nameEn": "Executive Glass Offices – Meridian Rise",
+      "nameKo": "유리 임원청사 · 자오선 언덕",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-16.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-17",
+      "nameEn": "Executive Glass Offices – Tungsten Row",
+      "nameKo": "유리 임원청사 · 텅스텐 거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 7,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_prop_holo_spire_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-17.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-18",
+      "nameEn": "Executive Glass Offices – Lumen Square",
+      "nameKo": "유리 임원청사 · 루멘광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-18.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-19",
+      "nameEn": "Executive Glass Offices – Switchback",
+      "nameKo": "유리 임원청사 · 굽잇길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-19.png"
+    },
+    {
+      "id": "cp-bgen-1k-c004-20",
+      "nameEn": "Executive Glass Offices – Canal Corner",
+      "nameKo": "유리 임원청사 · 운하 모퉁이",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:megacorp",
+        "megacorp",
+        "c004_executive_glass",
+        "pack:c004_executive_glass",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "executive-glass",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_blade_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_ribbon_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c004_executive_glass",
+      "packCode": "c004",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c004_executive_glass/assembled/cp-bgen-1k-c004-20.png"
+    }
+  ]
+}

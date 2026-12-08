@@ -1,0 +1,6067 @@
+{
+  "city": "steampunk_city",
+  "district": "victorian_town",
+  "packId": "s003_brick_terraced_rows",
+  "packCode": "s003",
+  "title": "벽돌 연립주택 · 테라스 주택",
+  "count": 20,
+  "uniqueTilesInPack": 46,
+  "buildings": [
+    {
+      "id": "sp-bgen-s003-01",
+      "nameEn": "Lamplight Brick Rowhouse",
+      "nameKo": "등불길 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "single_narrow",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-01.png"
+    },
+    {
+      "id": "sp-bgen-s003-02",
+      "nameEn": "Lamplight Terraced Residence",
+      "nameKo": "등불길 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 8,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "terraced residence",
+        "테라스 주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-02.png"
+    },
+    {
+      "id": "sp-bgen-s003-03",
+      "nameEn": "Coppergate Brick Rowhouse",
+      "nameKo": "구리문 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick"
+        },
+        {
+          "upper": "stone",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_prop_cupola_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_cupola_1x2",
+          "x": 8,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "twin_wing_courtyard",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-03.png"
+    },
+    {
+      "id": "sp-bgen-s003-04",
+      "nameEn": "Coppergate Terraced Residence",
+      "nameKo": "구리문 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 9,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_cupola_1x2",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "stepped_L_left",
+        "terraced residence",
+        "테라스 주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-04.png"
+    },
+    {
+      "id": "sp-bgen-s003-05",
+      "nameEn": "Brassbridge Brick Rowhouse",
+      "nameKo": "놋쇠교 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "stone",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "setback_penthouse",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:1"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-05.png"
+    },
+    {
+      "id": "sp-bgen-s003-06",
+      "nameEn": "Brassbridge Terraced Residence",
+      "nameKo": "놋쇠교 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "single_narrow",
+        "terraced residence",
+        "테라스 주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-06.png"
+    },
+    {
+      "id": "sp-bgen-s003-07",
+      "nameEn": "Cinder Lane Brick Rowhouse",
+      "nameKo": "잿골목 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "stone",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_cupola_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 9,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "stepped_L_right",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-07.png"
+    },
+    {
+      "id": "sp-bgen-s003-08",
+      "nameEn": "Cinder Lane Terraced Residence",
+      "nameKo": "잿골목 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 9,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "stone",
+          "ground": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_cupola_1x2",
+          "x": 9,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "terraced residence",
+        "테라스 주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-08.png"
+    },
+    {
+      "id": "sp-bgen-s003-09",
+      "nameEn": "Foundry Square Brick Rowhouse",
+      "nameKo": "주물 광장 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-09.png"
+    },
+    {
+      "id": "sp-bgen-s003-10",
+      "nameEn": "Foundry Square Terraced Residence",
+      "nameKo": "주물 광장 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 9,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "terraced residence",
+        "테라스 주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-10.png"
+    },
+    {
+      "id": "sp-bgen-s003-11",
+      "nameEn": "West Viaduct Brick Rowhouse",
+      "nameKo": "서쪽 고가교 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 6,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "wide_storefront",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-11.png"
+    },
+    {
+      "id": "sp-bgen-s003-12",
+      "nameEn": "West Viaduct Terraced Residence",
+      "nameKo": "서쪽 고가교 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 9,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "setback_penthouse",
+        "terraced residence",
+        "테라스 주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "large",
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-12.png"
+    },
+    {
+      "id": "sp-bgen-s003-13",
+      "nameEn": "Fogbank Brick Rowhouse",
+      "nameKo": "안개 둑 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick"
+        },
+        {
+          "upper": "stone",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "asymmetric_tower",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-13.png"
+    },
+    {
+      "id": "sp-bgen-s003-14",
+      "nameEn": "Fogbank Terraced Residence",
+      "nameKo": "안개 둑 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "stone",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "stepped_L_right",
+        "terraced residence",
+        "테라스 주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-14.png"
+    },
+    {
+      "id": "sp-bgen-s003-15",
+      "nameEn": "North Quay Brick Rowhouse",
+      "nameKo": "북부 선착장 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "stone",
+          "ground": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_rose",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "asymmetric_tower",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:4"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-15.png"
+    },
+    {
+      "id": "sp-bgen-s003-16",
+      "nameEn": "North Quay Terraced Residence",
+      "nameKo": "북부 선착장 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "stone",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mA",
+            "sp_vt_wall_stone_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_l",
+          "right": "sp_vt_wall_stone_r",
+          "mids": [
+            "sp_vt_wall_stone_mB",
+            "sp_vt_wall_stone_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_skylight_2x1",
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "terraced residence",
+        "테라스 주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-16.png"
+    },
+    {
+      "id": "sp-bgen-s003-17",
+      "nameEn": "High Street Brick Rowhouse",
+      "nameKo": "큰길 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "brick"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_prop_skylight_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "twin_wing_courtyard",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-17.png"
+    },
+    {
+      "id": "sp-bgen-s003-18",
+      "nameEn": "High Street Terraced Residence",
+      "nameKo": "큰길 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 7,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "wide_storefront",
+        "terraced residence",
+        "테라스 주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-18.png"
+    },
+    {
+      "id": "sp-bgen-s003-19",
+      "nameEn": "Iron Market Brick Rowhouse",
+      "nameKo": "무쇠 시장 벽돌 연립주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "brick"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_gf_l",
+          "right": "sp_vt_wall_brick_gf_r",
+          "mids": [
+            "sp_vt_wall_brick_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_slope_l",
+          "right": "sp_vt_roof_slate_slope_r",
+          "mids": [
+            "sp_vt_roof_slate_slope_mA",
+            "sp_vt_roof_slate_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_chimney_brick",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "stepped_L_left",
+        "brick rowhouse",
+        "벽돌 연립주택",
+        "floors:2"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-19.png"
+    },
+    {
+      "id": "sp-bgen-s003-20",
+      "nameEn": "Iron Market Terraced Residence",
+      "nameKo": "무쇠 시장 테라스 주택",
+      "category": "residential",
+      "interior": "house",
+      "width": 11,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "brick",
+          "ground": "stone"
+        },
+        {
+          "upper": "brick",
+          "ground": "stone"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_ridge_l",
+          "right": "sp_vt_roof_slate_ridge_r",
+          "mids": [
+            "sp_vt_roof_slate_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_roof_slate_eave_l",
+          "right": "sp_vt_roof_slate_eave_r",
+          "mids": [
+            "sp_vt_roof_slate_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mB",
+            "sp_vt_wall_brick_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_brick_l",
+          "right": "sp_vt_wall_brick_r",
+          "mids": [
+            "sp_vt_wall_brick_mA",
+            "sp_vt_wall_brick_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "sp_vt_wall_stone_gf_l",
+          "right": "sp_vt_wall_stone_gf_r",
+          "mids": [
+            "sp_vt_wall_stone_gf_m"
+          ]
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_door_townhouse_1x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_vt_sign_gaslamp_1x2",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_balcony",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_lit",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_win_arch_brass",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sp_vt_prop_skylight_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_vt_prop_dormer_1x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:victorian_town",
+        "victorian_town",
+        "s003_brick_terraced_rows",
+        "pack:s003_brick_terraced_rows",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "brick_terraced_rows",
+        "rowhouse_twin",
+        "terraced residence",
+        "테라스 주택",
+        "floors:3"
+      ],
+      "packId": "s003_brick_terraced_rows",
+      "packCode": "s003",
+      "city": "steampunk_city",
+      "district": "victorian_town",
+      "style": "victorian_town",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s003_brick_terraced_rows/assembled/sp-bgen-s003-20.png"
+    }
+  ]
+}

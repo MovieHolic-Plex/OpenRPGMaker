@@ -1,0 +1,655 @@
+{
+  "district": "kowloon",
+  "region": "kowloon",
+  "prefix": "cp_kw_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "cp_kw_deck_cA",
+      "cp_kw_deck_cB",
+      "cp_kw_deck_nw",
+      "cp_kw_deck_n",
+      "cp_kw_deck_ne",
+      "cp_kw_deck_w",
+      "cp_kw_deck_e",
+      "cp_kw_deck_sw",
+      "cp_kw_deck_s",
+      "cp_kw_deck_se"
+    ],
+    "walls": [
+      "cp_kw_wall_ferro_l",
+      "cp_kw_wall_ferro_mA",
+      "cp_kw_wall_ferro_mB",
+      "cp_kw_wall_ferro_r",
+      "cp_kw_wall_ferro_gf_l",
+      "cp_kw_wall_ferro_gf_m",
+      "cp_kw_wall_ferro_gf_r",
+      "cp_kw_wall_brick_l",
+      "cp_kw_wall_brick_mA",
+      "cp_kw_wall_brick_mB",
+      "cp_kw_wall_brick_r",
+      "cp_kw_wall_brick_gf_l",
+      "cp_kw_wall_brick_gf_m",
+      "cp_kw_wall_brick_gf_r"
+    ],
+    "windows": [
+      "cp_kw_win_amber_1x1",
+      "cp_kw_win_cage_1x1",
+      "cp_kw_win_cage_ac_2x1",
+      "cp_kw_win_conduit_1x1",
+      "cp_kw_win_shop_2x1"
+    ],
+    "doors": [
+      "cp_kw_door_shutter_2x1",
+      "cp_kw_door_shutter_2x2",
+      "cp_kw_door_tenement_1x1",
+      "cp_kw_door_shop_2x1"
+    ],
+    "awnings": [
+      "cp_kw_awning_tin_2x1",
+      "cp_kw_awning_tarp_3x1"
+    ],
+    "signs": [
+      "cp_kw_sign_blade_amber_1x2",
+      "cp_kw_sign_blade_teal_1x2",
+      "cp_kw_sign_fascia_2x1"
+    ],
+    "props": [
+      "cp_kw_prop_water_tank_1x2",
+      "cp_kw_prop_ac_tangle_2x1",
+      "cp_kw_prop_conduit_rack_2x1",
+      "cp_kw_prop_dish_mast_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "cp_kw_deck_cA",
+      "file": "cp_kw_deck_cA.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (cA)"
+    },
+    {
+      "id": "cp_kw_deck_cB",
+      "file": "cp_kw_deck_cB.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (cB)"
+    },
+    {
+      "id": "cp_kw_deck_nw",
+      "file": "cp_kw_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (nw)"
+    },
+    {
+      "id": "cp_kw_deck_n",
+      "file": "cp_kw_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (n)"
+    },
+    {
+      "id": "cp_kw_deck_ne",
+      "file": "cp_kw_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (ne)"
+    },
+    {
+      "id": "cp_kw_deck_w",
+      "file": "cp_kw_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (w)"
+    },
+    {
+      "id": "cp_kw_deck_e",
+      "file": "cp_kw_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (e)"
+    },
+    {
+      "id": "cp_kw_deck_sw",
+      "file": "cp_kw_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (sw)"
+    },
+    {
+      "id": "cp_kw_deck_s",
+      "file": "cp_kw_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (s)"
+    },
+    {
+      "id": "cp_kw_deck_se",
+      "file": "cp_kw_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered ferroconcrete flat roof parapet deck (se)"
+    },
+    {
+      "id": "cp_kw_wall_ferro_l",
+      "file": "cp_kw_wall_ferro_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (l) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_mA",
+      "file": "cp_kw_wall_ferro_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (mA) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_mB",
+      "file": "cp_kw_wall_ferro_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (mB) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_r",
+      "file": "cp_kw_wall_ferro_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (r) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_gf_l",
+      "file": "cp_kw_wall_ferro_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (gf_l) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_gf_m",
+      "file": "cp_kw_wall_ferro_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (gf_m) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_ferro_gf_r",
+      "file": "cp_kw_wall_ferro_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered slate ferroconcrete wall (gf_r) with formwork & conduit detail"
+    },
+    {
+      "id": "cp_kw_wall_brick_l",
+      "file": "cp_kw_wall_brick_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (l) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_mA",
+      "file": "cp_kw_wall_brick_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (mA) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_mB",
+      "file": "cp_kw_wall_brick_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (mB) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_r",
+      "file": "cp_kw_wall_brick_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (r) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_gf_l",
+      "file": "cp_kw_wall_brick_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (gf_l) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_gf_m",
+      "file": "cp_kw_wall_brick_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (gf_m) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_wall_brick_gf_r",
+      "file": "cp_kw_wall_brick_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grimy soot-stained dark brick wall (gf_r) with ferroconcrete tie-beams"
+    },
+    {
+      "id": "cp_kw_win_amber_1x1",
+      "file": "cp_kw_win_amber_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon warm amber lit apartment casement window 1x1"
+    },
+    {
+      "id": "cp_kw_win_cage_1x1",
+      "file": "cp_kw_win_cage_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 192,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon rusted iron-caged balcony over warm amber window 1x1"
+    },
+    {
+      "id": "cp_kw_win_cage_ac_2x1",
+      "file": "cp_kw_win_cage_ac_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon 2x1 caged apartment bay with bolted external AC unit"
+    },
+    {
+      "id": "cp_kw_win_conduit_1x1",
+      "file": "cp_kw_win_conduit_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 132,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon stairwell louver window with clamped conduit pipe 1x1"
+    },
+    {
+      "id": "cp_kw_win_shop_2x1",
+      "file": "cp_kw_win_shop_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon cyber-pawnshop & noodle bar barred display window 2x1"
+    },
+    {
+      "id": "cp_kw_door_shutter_2x1",
+      "file": "cp_kw_door_shutter_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon rusted corrugated roll-up iron shutter bay 2x1"
+    },
+    {
+      "id": "cp_kw_door_shutter_2x2",
+      "file": "cp_kw_door_shutter_2x2.png",
+      "role": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 960,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon tall 2-tile rusted shutter bay with amber transom slit 2x2"
+    },
+    {
+      "id": "cp_kw_door_tenement_1x1",
+      "file": "cp_kw_door_tenement_1x1.png",
+      "role": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 184,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon iron-barred tenement stairwell entrance 1x1"
+    },
+    {
+      "id": "cp_kw_door_shop_2x1",
+      "file": "cp_kw_door_shop_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon late-night alley shop curtain & warm amber entrance 2x1"
+    },
+    {
+      "id": "cp_kw_awning_tin_2x1",
+      "file": "cp_kw_awning_tin_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 270,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon patched corrugated tin & rust alley awning 2x1"
+    },
+    {
+      "id": "cp_kw_awning_tarp_3x1",
+      "file": "cp_kw_awning_tarp_3x1.png",
+      "role": "awning",
+      "w": 3,
+      "h": 1,
+      "pxSize": [
+        48,
+        16
+      ],
+      "opaquePx": 460,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon night-market weathered crimson/slate canopy 3x1"
+    },
+    {
+      "id": "cp_kw_sign_blade_amber_1x2",
+      "file": "cp_kw_sign_blade_amber_1x2.png",
+      "role": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 335,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon iron-bracketed crimson & warm amber neon blade sign 1x2"
+    },
+    {
+      "id": "cp_kw_sign_blade_teal_1x2",
+      "file": "cp_kw_sign_blade_teal_1x2.png",
+      "role": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 286,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon pawnshop teal & amber neon blade sign 1x2"
+    },
+    {
+      "id": "cp_kw_sign_fascia_2x1",
+      "file": "cp_kw_sign_fascia_2x1.png",
+      "role": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon weathered metal lightbox amber/red fascia sign 2x1"
+    },
+    {
+      "id": "cp_kw_prop_water_tank_1x2",
+      "file": "cp_kw_prop_water_tank_1x2.png",
+      "role": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 272,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon elevated rooftop cylindrical water tank on iron trestle 1x2"
+    },
+    {
+      "id": "cp_kw_prop_ac_tangle_2x1",
+      "file": "cp_kw_prop_ac_tangle_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 352,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon tangled rooftop AC chillers & copper coolant pipes 2x1"
+    },
+    {
+      "id": "cp_kw_prop_conduit_rack_2x1",
+      "file": "cp_kw_prop_conduit_rack_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 340,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon exposed industrial conduit manifold & transformer 2x1"
+    },
+    {
+      "id": "cp_kw_prop_dish_mast_1x1",
+      "file": "cp_kw_prop_dish_mast_1x1.png",
+      "role": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 115,
+      "dark0Ratio": 0.0,
+      "description": "Kowloon grounded concrete-ballast satellite dish cluster 1x1"
+    }
+  ]
+}

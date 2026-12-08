@@ -1,0 +1,5736 @@
+{
+  "city": "jp_city",
+  "district": "kyoto_machiya",
+  "packId": "j011_machiya_townhouses",
+  "packCode": "j011",
+  "title": "삼나무 마치야 · 회벽 마치야",
+  "count": 20,
+  "uniqueTilesInPack": 44,
+  "buildings": [
+    {
+      "id": "jp-bgen-j011-01",
+      "nameEn": "Willow Cedar Machiya",
+      "nameKo": "버드나무 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "setback_penthouse",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-01.png"
+    },
+    {
+      "id": "jp-bgen-j011-02",
+      "nameEn": "Willow Plaster Machiya",
+      "nameKo": "버드나무 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "stepped_L_left",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-02.png"
+    },
+    {
+      "id": "jp-bgen-j011-03",
+      "nameEn": "Wisteria Cedar Machiya",
+      "nameKo": "등나무 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "stepped_L_right",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-03.png"
+    },
+    {
+      "id": "jp-bgen-j011-04",
+      "nameEn": "Wisteria Plaster Machiya",
+      "nameKo": "등나무 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "single_narrow",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-04.png"
+    },
+    {
+      "id": "jp-bgen-j011-05",
+      "nameEn": "Maple Cedar Machiya",
+      "nameKo": "단풍 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-05.png"
+    },
+    {
+      "id": "jp-bgen-j011-06",
+      "nameEn": "Maple Plaster Machiya",
+      "nameKo": "단풍 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 11,
+      "height": 9,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-06.png"
+    },
+    {
+      "id": "jp-bgen-j011-07",
+      "nameEn": "Pine Cedar Machiya",
+      "nameKo": "소나무 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "single_narrow",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-07.png"
+    },
+    {
+      "id": "jp-bgen-j011-08",
+      "nameEn": "Pine Plaster Machiya",
+      "nameKo": "소나무 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "stepped_L_right",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-08.png"
+    },
+    {
+      "id": "jp-bgen-j011-09",
+      "nameEn": "Plum Cedar Machiya",
+      "nameKo": "매화 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "stepped_L_left",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-09.png"
+    },
+    {
+      "id": "jp-bgen-j011-10",
+      "nameEn": "Plum Plaster Machiya",
+      "nameKo": "매화 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "wide_storefront",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-10.png"
+    },
+    {
+      "id": "jp-bgen-j011-11",
+      "nameEn": "Morning Cedar Machiya",
+      "nameKo": "아침 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "setback_penthouse",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-11.png"
+    },
+    {
+      "id": "jp-bgen-j011-12",
+      "nameEn": "Morning Plaster Machiya",
+      "nameKo": "아침 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 9,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 10,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "twin_wing_courtyard",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-12.png"
+    },
+    {
+      "id": "jp-bgen-j011-13",
+      "nameEn": "Moonrise Cedar Machiya",
+      "nameKo": "달맞이 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 12,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-13.png"
+    },
+    {
+      "id": "jp-bgen-j011-14",
+      "nameEn": "Moonrise Plaster Machiya",
+      "nameKo": "달맞이 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 6,
+      "height": 6,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "wide_storefront",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-14.png"
+    },
+    {
+      "id": "jp-bgen-j011-15",
+      "nameEn": "Lantern Cedar Machiya",
+      "nameKo": "등불 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "twin_wing_courtyard",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-15.png"
+    },
+    {
+      "id": "jp-bgen-j011-16",
+      "nameEn": "Lantern Plaster Machiya",
+      "nameKo": "등불 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_sudare",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "asymmetric_tower",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-16.png"
+    },
+    {
+      "id": "jp-bgen-j011-17",
+      "nameEn": "Streamside Cedar Machiya",
+      "nameKo": "시냇가 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 9,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-17.png"
+    },
+    {
+      "id": "jp-bgen-j011-18",
+      "nameEn": "Streamside Plaster Machiya",
+      "nameKo": "시냇가 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 7,
+      "height": 5,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_awning_yoshizu_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-18.png"
+    },
+    {
+      "id": "jp-bgen-j011-19",
+      "nameEn": "East Gate Cedar Machiya",
+      "nameKo": "동문 삼나무 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 9,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "asymmetric_tower",
+        "cedar machiya",
+        "삼나무 마치야",
+        "floors:3"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-19.png"
+    },
+    {
+      "id": "jp-bgen-j011-20",
+      "nameEn": "East Gate Plaster Machiya",
+      "nameKo": "동문 회벽 마치야",
+      "category": "residential",
+      "interior": "house",
+      "width": 10,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:residential",
+        "interior:house",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j011_machiya_townhouses",
+        "pack:j011_machiya_townhouses",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "machiya_townhouses",
+        "rowhouse_twin",
+        "plaster machiya",
+        "회벽 마치야",
+        "floors:2"
+      ],
+      "packId": "j011_machiya_townhouses",
+      "packCode": "j011",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j011_machiya_townhouses/assembled/jp-bgen-j011-20.png"
+    }
+  ]
+}

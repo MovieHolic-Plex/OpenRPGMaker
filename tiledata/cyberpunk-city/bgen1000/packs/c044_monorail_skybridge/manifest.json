@@ -1,0 +1,3921 @@
+{
+  "city": "cyberpunk_city",
+  "district": "transit_hub",
+  "packId": "c044_monorail_skybridge",
+  "packCode": "c044",
+  "title": "모노레일 스카이브리지 허브",
+  "count": 20,
+  "uniqueTilesInPack": 41,
+  "buildings": [
+    {
+      "id": "c044-01",
+      "nameEn": "Monorail Skybridge Hub · Narrow House 01",
+      "nameKo": "모노레일 스카이브리지 허브 · 협폭형 01",
+      "category": "civic",
+      "interior": "station",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "single_narrow"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-01.png"
+    },
+    {
+      "id": "c044-02",
+      "nameEn": "Monorail Skybridge Hub · Narrow House 02",
+      "nameKo": "모노레일 스카이브리지 허브 · 협폭형 02",
+      "category": "civic",
+      "interior": "station",
+      "topology": "single_narrow",
+      "width": 5,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "single_narrow"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-02.png"
+    },
+    {
+      "id": "c044-03",
+      "nameEn": "Monorail Skybridge Hub · Broad Hall 03",
+      "nameKo": "모노레일 스카이브리지 허브 · 광폭형 03",
+      "category": "civic",
+      "interior": "station",
+      "topology": "wide_storefront",
+      "width": 8,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "wide_storefront"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-03.png"
+    },
+    {
+      "id": "c044-04",
+      "nameEn": "Monorail Skybridge Hub · Broad Hall 04",
+      "nameKo": "모노레일 스카이브리지 허브 · 광폭형 04",
+      "category": "civic",
+      "interior": "station",
+      "topology": "wide_storefront",
+      "width": 12,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "wide_storefront"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-04.png"
+    },
+    {
+      "id": "c044-05",
+      "nameEn": "Monorail Skybridge Hub · Left Wing 05",
+      "nameKo": "모노레일 스카이브리지 허브 · 좌익형 05",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_left",
+      "width": 7,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "stepped_L_left"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-05.png"
+    },
+    {
+      "id": "c044-06",
+      "nameEn": "Monorail Skybridge Hub · Left Wing 06",
+      "nameKo": "모노레일 스카이브리지 허브 · 좌익형 06",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_left",
+      "width": 10,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "stepped_L_left"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-06.png"
+    },
+    {
+      "id": "c044-07",
+      "nameEn": "Monorail Skybridge Hub · Right Wing 07",
+      "nameKo": "모노레일 스카이브리지 허브 · 우익형 07",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_right",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "stepped_L_right"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-07.png"
+    },
+    {
+      "id": "c044-08",
+      "nameEn": "Monorail Skybridge Hub · Right Wing 08",
+      "nameKo": "모노레일 스카이브리지 허브 · 우익형 08",
+      "category": "civic",
+      "interior": "station",
+      "topology": "stepped_L_right",
+      "width": 11,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "stepped_L_right"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-08.png"
+    },
+    {
+      "id": "c044-09",
+      "nameEn": "Monorail Skybridge Hub · Open Court 09",
+      "nameKo": "모노레일 스카이브리지 허브 · 중정형 09",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "twin_wing_courtyard",
+        "skybridge"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-09.png"
+    },
+    {
+      "id": "c044-10",
+      "nameEn": "Monorail Skybridge Hub · Open Court 10",
+      "nameKo": "모노레일 스카이브리지 허브 · 중정형 10",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "twin_wing_courtyard",
+        "skybridge"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-10.png"
+    },
+    {
+      "id": "c044-11",
+      "nameEn": "Monorail Skybridge Hub · Offset Tower 11",
+      "nameKo": "모노레일 스카이브리지 허브 · 편심 탑형 11",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 6,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "asymmetric_tower"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-11.png"
+    },
+    {
+      "id": "c044-12",
+      "nameEn": "Monorail Skybridge Hub · Offset Tower 12",
+      "nameKo": "모노레일 스카이브리지 허브 · 편심 탑형 12",
+      "category": "civic",
+      "interior": "station",
+      "topology": "asymmetric_tower",
+      "width": 9,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "asymmetric_tower"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-12.png"
+    },
+    {
+      "id": "c044-13",
+      "nameEn": "Monorail Skybridge Hub · Roof Pavilion 13",
+      "nameKo": "모노레일 스카이브리지 허브 · 옥상 누각형 13",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "setback_penthouse"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-13.png"
+    },
+    {
+      "id": "c044-14",
+      "nameEn": "Monorail Skybridge Hub · Roof Pavilion 14",
+      "nameKo": "모노레일 스카이브리지 허브 · 옥상 누각형 14",
+      "category": "civic",
+      "interior": "station",
+      "topology": "setback_penthouse",
+      "width": 11,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "setback_penthouse"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "large",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-14.png"
+    },
+    {
+      "id": "c044-15",
+      "nameEn": "Monorail Skybridge Hub · Twin Row 15",
+      "nameKo": "모노레일 스카이브리지 허브 · 연립형 15",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 6,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "rowhouse_twin"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-15.png"
+    },
+    {
+      "id": "c044-16",
+      "nameEn": "Monorail Skybridge Hub · Twin Row 16",
+      "nameKo": "모노레일 스카이브리지 허브 · 연립형 16",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "rowhouse_twin"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-16.png"
+    },
+    {
+      "id": "c044-17",
+      "nameEn": "Monorail Skybridge Hub · Open Court 17",
+      "nameKo": "모노레일 스카이브리지 허브 · 중정형 17",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 9,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "twin_wing_courtyard",
+        "skybridge"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-17.png"
+    },
+    {
+      "id": "c044-18",
+      "nameEn": "Monorail Skybridge Hub · Twin Row 18",
+      "nameKo": "모노레일 스카이브리지 허브 · 연립형 18",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "rowhouse_twin"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-18.png"
+    },
+    {
+      "id": "c044-19",
+      "nameEn": "Monorail Skybridge Hub · Open Court 19",
+      "nameKo": "모노레일 스카이브리지 허브 · 중정형 19",
+      "category": "civic",
+      "interior": "station",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mA",
+            "cp_th_wall_concourse_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cA",
+            "cp_th_deck_cB"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mA",
+            "cp_th_wall_chrome_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_th_prop_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "twin_wing_courtyard",
+        "skybridge"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-19.png"
+    },
+    {
+      "id": "c044-20",
+      "nameEn": "Monorail Skybridge Hub · Twin Row 20",
+      "nameKo": "모노레일 스카이브리지 허브 · 연립형 20",
+      "category": "civic",
+      "interior": "station",
+      "topology": "rowhouse_twin",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "cp_th_wall_concourse_l",
+          "right": "cp_th_wall_concourse_r",
+          "mids": [
+            "cp_th_wall_concourse_mB",
+            "cp_th_wall_concourse_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cp_th_wall_chrome_gf_l",
+          "right": "cp_th_wall_chrome_gf_r",
+          "mids": [
+            "cp_th_wall_chrome_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_th_deck_cB",
+            "cp_th_deck_cA"
+          ],
+          "w_edge": "cp_th_deck_w",
+          "e_edge": "cp_th_deck_e",
+          "nw": "cp_th_deck_nw",
+          "n": "cp_th_deck_n",
+          "ne": "cp_th_deck_ne",
+          "sw": "cp_th_deck_sw",
+          "s": "cp_th_deck_s",
+          "se": "cp_th_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "cp_th_wall_chrome_l",
+          "right": "cp_th_wall_chrome_r",
+          "mids": [
+            "cp_th_wall_chrome_mB",
+            "cp_th_wall_chrome_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "cp_th_wall_concourse_gf_l",
+          "right": "cp_th_wall_concourse_gf_r",
+          "mids": [
+            "cp_th_wall_concourse_gf_m"
+          ]
+        },
+        {
+          "part": "cp_th_door_maglev_2x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_th_door_service_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_th_awning_express_3x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_th_sign_pylon_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_ribbon_cyan",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_th_win_concourse_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_th_prop_monorail_ant_1x2",
+          "x": 10,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:station",
+        "district:transit_hub",
+        "transit_hub",
+        "c044_monorail_skybridge",
+        "pack:c044_monorail_skybridge",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "monorail_skybridge",
+        "rowhouse_twin"
+      ],
+      "packId": "c044_monorail_skybridge",
+      "packCode": "c044",
+      "city": "cyberpunk_city",
+      "district": "transit_hub",
+      "style": "transit_hub",
+      "tier": "medium",
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c044_monorail_skybridge/assembled/c044-20.png"
+    }
+  ]
+}

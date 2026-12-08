@@ -1,0 +1,682 @@
+{
+  "district": "clockwork_guild",
+  "region": "clockwork_guild",
+  "prefix": "sp_cg_",
+  "count": 41,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "sp_cg_roof_verdigris_ridge_l",
+      "sp_cg_roof_verdigris_ridge_m",
+      "sp_cg_roof_verdigris_ridge_r",
+      "sp_cg_roof_verdigris_slope_l",
+      "sp_cg_roof_verdigris_slope_mA",
+      "sp_cg_roof_verdigris_slope_mB",
+      "sp_cg_roof_verdigris_slope_r",
+      "sp_cg_roof_verdigris_eave_l",
+      "sp_cg_roof_verdigris_eave_m",
+      "sp_cg_roof_verdigris_eave_r"
+    ],
+    "walls": [
+      "sp_cg_wall_limestone_l",
+      "sp_cg_wall_limestone_mA",
+      "sp_cg_wall_limestone_mB",
+      "sp_cg_wall_limestone_r",
+      "sp_cg_wall_limestone_gf_l",
+      "sp_cg_wall_limestone_gf_m",
+      "sp_cg_wall_limestone_gf_r",
+      "sp_cg_wall_bronze_l",
+      "sp_cg_wall_bronze_mA",
+      "sp_cg_wall_bronze_mB",
+      "sp_cg_wall_bronze_r",
+      "sp_cg_wall_bronze_gf_l",
+      "sp_cg_wall_bronze_gf_m",
+      "sp_cg_wall_bronze_gf_r"
+    ],
+    "windows": [
+      "sp_cg_win_rose_gear",
+      "sp_cg_win_clockface",
+      "sp_cg_win_lancet_arch",
+      "sp_cg_win_lancet_lit",
+      "sp_cg_win_oriel_2x1"
+    ],
+    "doors": [
+      "sp_cg_door_guild_arch_2x2",
+      "sp_cg_door_guild_2x1",
+      "sp_cg_door_bronze_1x1"
+    ],
+    "awnings": [
+      "sp_cg_awning_verdigris_2x1",
+      "sp_cg_awning_bronze_glass_2x1"
+    ],
+    "signs": [
+      "sp_cg_sign_frieze_2x1",
+      "sp_cg_sign_astro_clock_1x1",
+      "sp_cg_sign_guild_banner_1x2"
+    ],
+    "props": [
+      "sp_cg_prop_obs_dome_2x2",
+      "sp_cg_prop_clock_spire_2x2",
+      "sp_cg_prop_orrery_turret_1x2",
+      "sp_cg_prop_steam_chimney_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "sp_cg_roof_verdigris_ridge_l",
+      "file": "sp_cg_roof_verdigris_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_ridge_m",
+      "file": "sp_cg_roof_verdigris_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_ridge_r",
+      "file": "sp_cg_roof_verdigris_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_slope_l",
+      "file": "sp_cg_roof_verdigris_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_slope_mA",
+      "file": "sp_cg_roof_verdigris_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_slope_mB",
+      "file": "sp_cg_roof_verdigris_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_slope_r",
+      "file": "sp_cg_roof_verdigris_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_eave_l",
+      "file": "sp_cg_roof_verdigris_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_eave_m",
+      "file": "sp_cg_roof_verdigris_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_roof_verdigris_eave_r",
+      "file": "sp_cg_roof_verdigris_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Clockwork Guild oxidized verdigris copper & antique-bronze sloped roof"
+    },
+    {
+      "id": "sp_cg_wall_limestone_l",
+      "file": "sp_cg_wall_limestone_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_mA",
+      "file": "sp_cg_wall_limestone_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_mB",
+      "file": "sp_cg_wall_limestone_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_r",
+      "file": "sp_cg_wall_limestone_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_gf_l",
+      "file": "sp_cg_wall_limestone_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_gf_m",
+      "file": "sp_cg_wall_limestone_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_limestone_gf_r",
+      "file": "sp_cg_wall_limestone_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Carved pale limestone guild masonry wall with antique-bronze trim"
+    },
+    {
+      "id": "sp_cg_wall_bronze_l",
+      "file": "sp_cg_wall_bronze_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_mA",
+      "file": "sp_cg_wall_bronze_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_mB",
+      "file": "sp_cg_wall_bronze_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_r",
+      "file": "sp_cg_wall_bronze_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_gf_l",
+      "file": "sp_cg_wall_bronze_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_gf_m",
+      "file": "sp_cg_wall_bronze_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_wall_bronze_gf_r",
+      "file": "sp_cg_wall_bronze_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Charcoal-slate & riveted antique-bronze guild pilaster wall"
+    },
+    {
+      "id": "sp_cg_win_rose_gear",
+      "file": "sp_cg_win_rose_gear.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 138,
+      "dark0Ratio": 0.0,
+      "description": "Ornate antique-bronze rose-gear oculus window"
+    },
+    {
+      "id": "sp_cg_win_clockface",
+      "file": "sp_cg_win_clockface.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 156,
+      "dark0Ratio": 0.0,
+      "description": "Astronomical parchment clockface guild window"
+    },
+    {
+      "id": "sp_cg_win_lancet_arch",
+      "file": "sp_cg_win_lancet_arch.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 134,
+      "dark0Ratio": 0.0,
+      "description": "Gothic-arched bronze-mullioned guild window"
+    },
+    {
+      "id": "sp_cg_win_lancet_lit",
+      "file": "sp_cg_win_lancet_lit.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 134,
+      "dark0Ratio": 0.0,
+      "description": "Softly gaslit ivory-champagne guild lancet window"
+    },
+    {
+      "id": "sp_cg_win_oriel_2x1",
+      "file": "sp_cg_win_oriel_2x1.png",
+      "role": "window",
+      "category": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 382,
+      "dark0Ratio": 0.0,
+      "description": "Wide 2x1 horologist leaded bay window with verdigris hood"
+    },
+    {
+      "id": "sp_cg_door_guild_arch_2x2",
+      "file": "sp_cg_door_guild_arch_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 830,
+      "dark0Ratio": 0.0,
+      "description": "Grand 2x2 arched guildhall double portal with gear fanlight"
+    },
+    {
+      "id": "sp_cg_door_guild_2x1",
+      "file": "sp_cg_door_guild_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Arched 2x1 limestone & antique-bronze guildhall entrance"
+    },
+    {
+      "id": "sp_cg_door_bronze_1x1",
+      "file": "sp_cg_door_bronze_1x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 182,
+      "dark0Ratio": 0.0,
+      "description": "1x1 antique-bronze & stone guild side portal"
+    },
+    {
+      "id": "sp_cg_awning_verdigris_2x1",
+      "file": "sp_cg_awning_verdigris_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 328,
+      "dark0Ratio": 0.0,
+      "description": "Oxidized verdigris copper & bronze scalloped marquee 2x1"
+    },
+    {
+      "id": "sp_cg_awning_bronze_glass_2x1",
+      "file": "sp_cg_awning_bronze_glass_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 274,
+      "dark0Ratio": 0.0,
+      "description": "Cantilevered antique-bronze & leaded glass canopy 2x1"
+    },
+    {
+      "id": "sp_cg_sign_frieze_2x1",
+      "file": "sp_cg_sign_frieze_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Antique-bronze & slate guildhall frieze signboard with gear crest"
+    },
+    {
+      "id": "sp_cg_sign_astro_clock_1x1",
+      "file": "sp_cg_sign_astro_clock_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 136,
+      "dark0Ratio": 0.0,
+      "description": "Projecting wrought-iron & bronze turret clock sign"
+    },
+    {
+      "id": "sp_cg_sign_guild_banner_1x2",
+      "file": "sp_cg_sign_guild_banner_1x2.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 302,
+      "dark0Ratio": 0.0,
+      "description": "Vertical verdigris & bronze guild emblem blade sign 1x2"
+    },
+    {
+      "id": "sp_cg_prop_obs_dome_2x2",
+      "file": "sp_cg_prop_obs_dome_2x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 676,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x2 verdigris copper astronomical observatory dome"
+    },
+    {
+      "id": "sp_cg_prop_clock_spire_2x2",
+      "file": "sp_cg_prop_clock_spire_2x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 544,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x2 Victorian verdigris clock-turret spire"
+    },
+    {
+      "id": "sp_cg_prop_orrery_turret_1x2",
+      "file": "sp_cg_prop_orrery_turret_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x2 antique-bronze armillary sphere rooftop turret"
+    },
+    {
+      "id": "sp_cg_prop_steam_chimney_1x1",
+      "file": "sp_cg_prop_steam_chimney_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 114,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x1 limestone & verdigris-louver guild chimney"
+    }
+  ]
+}

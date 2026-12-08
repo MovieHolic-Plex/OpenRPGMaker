@@ -1,0 +1,5480 @@
+{
+  "city": "jp_city",
+  "district": "tokyo_zakkyo",
+  "packId": "j024_penthouse_towers",
+  "packCode": "j024",
+  "title": "계단형 펜트하우스 타워 · 테라스 임대 타워",
+  "count": 20,
+  "uniqueTilesInPack": 46,
+  "buildings": [
+    {
+      "id": "jp-bgen-j024-01",
+      "nameEn": "Willow Stepped Penthouse Tower",
+      "nameKo": "버드나무 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 10,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-01.png"
+    },
+    {
+      "id": "jp-bgen-j024-02",
+      "nameEn": "Willow Terraced Tenant Tower",
+      "nameKo": "버드나무 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 10,
+      "topology": "setback_penthouse",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-02.png"
+    },
+    {
+      "id": "jp-bgen-j024-03",
+      "nameEn": "Wisteria Stepped Penthouse Tower",
+      "nameKo": "등나무 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 5,
+      "massFloors": [
+        5,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "asymmetric_tower",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-03.png"
+    },
+    {
+      "id": "jp-bgen-j024-04",
+      "nameEn": "Wisteria Terraced Tenant Tower",
+      "nameKo": "등나무 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "floors": 5,
+      "massFloors": [
+        5,
+        5
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "stepped_L_left",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 39,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-04.png"
+    },
+    {
+      "id": "jp-bgen-j024-05",
+      "nameEn": "Maple Stepped Penthouse Tower",
+      "nameKo": "단풍 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "single_narrow",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-05.png"
+    },
+    {
+      "id": "jp-bgen-j024-06",
+      "nameEn": "Maple Terraced Tenant Tower",
+      "nameKo": "단풍 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "topology": "wide_storefront",
+      "floors": 4,
+      "massFloors": [
+        4
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "wide_storefront",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-06.png"
+    },
+    {
+      "id": "jp-bgen-j024-07",
+      "nameEn": "Pine Stepped Penthouse Tower",
+      "nameKo": "소나무 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 5,
+      "massFloors": [
+        5
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 8,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "wide_storefront",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 44,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-07.png"
+    },
+    {
+      "id": "jp-bgen-j024-08",
+      "nameEn": "Pine Terraced Tenant Tower",
+      "nameKo": "소나무 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "stepped_L_left",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-08.png"
+    },
+    {
+      "id": "jp-bgen-j024-09",
+      "nameEn": "Plum Stepped Penthouse Tower",
+      "nameKo": "매화 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 9,
+      "topology": "twin_wing_courtyard",
+      "floors": 4,
+      "massFloors": [
+        2,
+        4,
+        4
+      ],
+      "roofDepths": [
+        4,
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_prop_billboard_2x1",
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "twin_wing_courtyard",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-09.png"
+    },
+    {
+      "id": "jp-bgen-j024-10",
+      "nameEn": "Plum Terraced Tenant Tower",
+      "nameKo": "매화 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 5,
+      "massFloors": [
+        1,
+        5,
+        3
+      ],
+      "roofDepths": [
+        4,
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "twin_wing_courtyard",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-10.png"
+    },
+    {
+      "id": "jp-bgen-j024-11",
+      "nameEn": "Morning Stepped Penthouse Tower",
+      "nameKo": "아침 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 9,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 4,
+      "massFloors": [
+        4,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-11.png"
+    },
+    {
+      "id": "jp-bgen-j024-12",
+      "nameEn": "Morning Terraced Tenant Tower",
+      "nameKo": "아침 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 5,
+      "massFloors": [
+        5,
+        4
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "asymmetric_tower",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-12.png"
+    },
+    {
+      "id": "jp-bgen-j024-13",
+      "nameEn": "Moonrise Stepped Penthouse Tower",
+      "nameKo": "달맞이 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "floors": 4,
+      "massFloors": [
+        4,
+        4
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "stepped_L_right",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-13.png"
+    },
+    {
+      "id": "jp-bgen-j024-14",
+      "nameEn": "Moonrise Terraced Tenant Tower",
+      "nameKo": "달맞이 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 4,
+      "massFloors": [
+        4
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "single_narrow",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:4"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-14.png"
+    },
+    {
+      "id": "jp-bgen-j024-15",
+      "nameEn": "Lantern Stepped Penthouse Tower",
+      "nameKo": "등불 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "stepped_L_right",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "large",
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-15.png"
+    },
+    {
+      "id": "jp-bgen-j024-16",
+      "nameEn": "Lantern Terraced Tenant Tower",
+      "nameKo": "등불 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "rowhouse_twin",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-16.png"
+    },
+    {
+      "id": "jp-bgen-j024-17",
+      "nameEn": "Streamside Stepped Penthouse Tower",
+      "nameKo": "시냇가 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 8,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:3"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-17.png"
+    },
+    {
+      "id": "jp-bgen-j024-18",
+      "nameEn": "Streamside Terraced Tenant Tower",
+      "nameKo": "시냇가 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        },
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_ribbon",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:2"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-18.png"
+    },
+    {
+      "id": "jp-bgen-j024-19",
+      "nameEn": "East Gate Stepped Penthouse Tower",
+      "nameKo": "동문 계단형 펜트하우스 타워",
+      "category": "commercial",
+      "interior": "office",
+      "width": 12,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 5,
+      "massFloors": [
+        5,
+        5
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mB",
+            "jpc_tz_wall_conc_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_gf_l",
+          "right": "jpc_tz_wall_ceramic_gf_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mB",
+            "jpc_tz_wall_ceramic_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_clinic_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_door_izakaya_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_sign_stack_b_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_curtain_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "jpc_tz_prop_penthouse_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "jpc_tz_prop_water_tank",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:office",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "rowhouse_twin",
+        "stepped penthouse tower",
+        "계단형 펜트하우스 타워",
+        "floors:5"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "medium",
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-19.png"
+    },
+    {
+      "id": "jp-bgen-j024-20",
+      "nameEn": "East Gate Terraced Tenant Tower",
+      "nameKo": "동문 테라스 임대 타워",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "conc",
+          "ground": "ceramic"
+        },
+        {
+          "upper": "ceramic",
+          "ground": "conc"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_l",
+          "right": "jpc_tz_wall_conc_r",
+          "mids": [
+            "jpc_tz_wall_conc_mA",
+            "jpc_tz_wall_conc_mB"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "jpc_tz_deck_conc_nw",
+          "n": "jpc_tz_deck_conc_n",
+          "ne": "jpc_tz_deck_conc_ne",
+          "sw": "jpc_tz_deck_conc_sw",
+          "s": "jpc_tz_deck_conc_s",
+          "se": "jpc_tz_deck_conc_se",
+          "w_edge": "jpc_tz_deck_conc_w",
+          "e_edge": "jpc_tz_deck_conc_e",
+          "center": [
+            "jpc_tz_deck_conc_cA",
+            "jpc_tz_deck_conc_cB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_ceramic_l",
+          "right": "jpc_tz_wall_ceramic_r",
+          "mids": [
+            "jpc_tz_wall_ceramic_mA",
+            "jpc_tz_wall_ceramic_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_tz_wall_conc_gf_l",
+          "right": "jpc_tz_wall_conc_gf_r",
+          "mids": [
+            "jpc_tz_wall_conc_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_tz_door_konbini_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_sign_stack_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_balc",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_tz_win_lit",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_tz_prop_chiller_2x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:tokyo_zakkyo",
+        "tokyo_zakkyo",
+        "j024_penthouse_towers",
+        "pack:j024_penthouse_towers",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "penthouse_towers",
+        "setback_penthouse",
+        "terraced tenant tower",
+        "테라스 임대 타워",
+        "floors:2"
+      ],
+      "packId": "j024_penthouse_towers",
+      "packCode": "j024",
+      "city": "jp_city",
+      "district": "tokyo_zakkyo",
+      "style": "tokyo_zakkyo",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j024_penthouse_towers/assembled/jp-bgen-j024-20.png"
+    }
+  ]
+}

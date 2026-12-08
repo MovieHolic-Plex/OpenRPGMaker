@@ -1,0 +1,5361 @@
+{
+  "city": "jp_city",
+  "district": "kyoto_machiya",
+  "packId": "j009_tea_wagashi",
+  "packCode": "j009",
+  "title": "찻집 · 화과자점",
+  "count": 20,
+  "uniqueTilesInPack": 51,
+  "buildings": [
+    {
+      "id": "jp-bgen-j009-01",
+      "nameEn": "Willow Tea House",
+      "nameKo": "버드나무 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "stepped_L_right",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-01.png"
+    },
+    {
+      "id": "jp-bgen-j009-02",
+      "nameEn": "Willow Wagashi Shop",
+      "nameKo": "버드나무 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "twin_wing_courtyard",
+        "wagashi shop",
+        "화과자점",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-02.png"
+    },
+    {
+      "id": "jp-bgen-j009-03",
+      "nameEn": "Wisteria Tea House",
+      "nameKo": "등나무 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "rowhouse_twin",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-03.png"
+    },
+    {
+      "id": "jp-bgen-j009-04",
+      "nameEn": "Wisteria Wagashi Shop",
+      "nameKo": "등나무 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "setback_penthouse",
+        "wagashi shop",
+        "화과자점",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-04.png"
+    },
+    {
+      "id": "jp-bgen-j009-05",
+      "nameEn": "Maple Tea House",
+      "nameKo": "단풍 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 12,
+      "height": 9,
+      "topology": "twin_wing_courtyard",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "twin_wing_courtyard",
+        "tea house",
+        "찻집",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-05.png"
+    },
+    {
+      "id": "jp-bgen-j009-06",
+      "nameEn": "Maple Wagashi Shop",
+      "nameKo": "단풍 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 10,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-06.png"
+    },
+    {
+      "id": "jp-bgen-j009-07",
+      "nameEn": "Pine Tea House",
+      "nameKo": "소나무 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 7,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "tea house",
+        "찻집",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-07.png"
+    },
+    {
+      "id": "jp-bgen-j009-08",
+      "nameEn": "Pine Wagashi Shop",
+      "nameKo": "소나무 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        4,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "rowhouse_twin",
+        "wagashi shop",
+        "화과자점",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-08.png"
+    },
+    {
+      "id": "jp-bgen-j009-09",
+      "nameEn": "Plum Tea House",
+      "nameKo": "매화 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 8,
+      "height": 6,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-09.png"
+    },
+    {
+      "id": "jp-bgen-j009-10",
+      "nameEn": "Plum Wagashi Shop",
+      "nameKo": "매화 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "floors": 3,
+      "massFloors": [
+        3,
+        3
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "stepped_L_left",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-10.png"
+    },
+    {
+      "id": "jp-bgen-j009-11",
+      "nameEn": "Morning Tea House",
+      "nameKo": "아침 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "single_narrow",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-11.png"
+    },
+    {
+      "id": "jp-bgen-j009-12",
+      "nameEn": "Morning Wagashi Shop",
+      "nameKo": "아침 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        2,
+        3
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_prop_hibukuro_vent",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "asymmetric_tower",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-12.png"
+    },
+    {
+      "id": "jp-bgen-j009-13",
+      "nameEn": "Moonrise Tea House",
+      "nameKo": "달맞이 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 11,
+      "height": 8,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "tea house",
+        "찻집",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-13.png"
+    },
+    {
+      "id": "jp-bgen-j009-14",
+      "nameEn": "Moonrise Wagashi Shop",
+      "nameKo": "달맞이 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_andon_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_tenmado_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "stepped_L_right",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-14.png"
+    },
+    {
+      "id": "jp-bgen-j009-15",
+      "nameEn": "Lantern Tea House",
+      "nameKo": "등불 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        },
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_door_koushido_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "stepped_L_left",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-15.png"
+    },
+    {
+      "id": "jp-bgen-j009-16",
+      "nameEn": "Lantern Wagashi Shop",
+      "nameKo": "등불 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "single_narrow",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-16.png"
+    },
+    {
+      "id": "jp-bgen-j009-17",
+      "nameEn": "Streamside Tea House",
+      "nameKo": "시냇가 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "setback_penthouse",
+        "tea house",
+        "찻집",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-17.png"
+    },
+    {
+      "id": "jp-bgen-j009-18",
+      "nameEn": "Streamside Wagashi Shop",
+      "nameKo": "시냇가 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "koushi",
+          "ground": "shikkui"
+        },
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mB",
+            "jpc_km_wall_koushi_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_l",
+          "right": "jpc_km_wall_koushi_r",
+          "mids": [
+            "jpc_km_wall_koushi_mA",
+            "jpc_km_wall_koushi_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_gf_l",
+          "right": "jpc_km_wall_shikkui_gf_r",
+          "mids": [
+            "jpc_km_wall_shikkui_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "landmark",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "asymmetric_tower",
+        "wagashi shop",
+        "화과자점",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-18.png"
+    },
+    {
+      "id": "jp-bgen-j009-19",
+      "nameEn": "East Gate Tea House",
+      "nameKo": "동문 찻집",
+      "category": "commercial",
+      "interior": "cafe",
+      "width": 10,
+      "height": 7,
+      "topology": "wide_storefront",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mA",
+            "jpc_km_roof_kawara_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_machiya_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_awning_hisashi_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_mushiko",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_win_koushi",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "jpc_km_prop_kemuridashi",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:cafe",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "tea house",
+        "찻집",
+        "floors:3"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "medium",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-19.png"
+    },
+    {
+      "id": "jp-bgen-j009-20",
+      "nameEn": "East Gate Wagashi Shop",
+      "nameKo": "동문 화과자점",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 6,
+      "topology": "wide_storefront",
+      "floors": 2,
+      "massFloors": [
+        2
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "shikkui",
+          "ground": "koushi"
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_ridge_l",
+          "right": "jpc_km_roof_kawara_ridge_r",
+          "mids": [
+            "jpc_km_roof_kawara_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_slope_l",
+          "right": "jpc_km_roof_kawara_slope_r",
+          "mids": [
+            "jpc_km_roof_kawara_slope_mB",
+            "jpc_km_roof_kawara_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_roof_kawara_eave_l",
+          "right": "jpc_km_roof_kawara_eave_r",
+          "mids": [
+            "jpc_km_roof_kawara_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mA",
+            "jpc_km_wall_shikkui_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_shikkui_l",
+          "right": "jpc_km_wall_shikkui_r",
+          "mids": [
+            "jpc_km_wall_shikkui_mB",
+            "jpc_km_wall_shikkui_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "jpc_km_wall_koushi_gf_l",
+          "right": "jpc_km_wall_koushi_gf_r",
+          "mids": [
+            "jpc_km_wall_koushi_gf_m"
+          ]
+        },
+        {
+          "part": "jpc_km_door_noren_aka_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_sign_gaku_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "jpc_km_win_koushi_lit",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "jpc_km_prop_lantern_turret",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "jp_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:kyoto_machiya",
+        "kyoto_machiya",
+        "j009_tea_wagashi",
+        "pack:j009_tea_wagashi",
+        "jp",
+        "일본",
+        "일본도시",
+        "건물",
+        "모듈집",
+        "tea_wagashi",
+        "wide_storefront",
+        "wagashi shop",
+        "화과자점",
+        "floors:2"
+      ],
+      "packId": "j009_tea_wagashi",
+      "packCode": "j009",
+      "city": "jp_city",
+      "district": "kyoto_machiya",
+      "style": "kyoto_machiya",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/jp-city/bgen1000/packs/j009_tea_wagashi/assembled/jp-bgen-j009-20.png"
+    }
+  ]
+}

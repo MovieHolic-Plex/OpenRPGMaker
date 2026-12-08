@@ -1,0 +1,656 @@
+{
+  "district": "canal_industrial",
+  "region": "canal_industrial",
+  "prefix": "cp_ci_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "cp_ci_deck_cA",
+      "cp_ci_deck_cB",
+      "cp_ci_deck_nw",
+      "cp_ci_deck_n",
+      "cp_ci_deck_ne",
+      "cp_ci_deck_w",
+      "cp_ci_deck_e",
+      "cp_ci_deck_sw",
+      "cp_ci_deck_s",
+      "cp_ci_deck_se"
+    ],
+    "roofs": [],
+    "walls": [
+      "cp_ci_wall_corrugated_l",
+      "cp_ci_wall_corrugated_mA",
+      "cp_ci_wall_corrugated_mB",
+      "cp_ci_wall_corrugated_r",
+      "cp_ci_wall_corrugated_gf_l",
+      "cp_ci_wall_corrugated_gf_m",
+      "cp_ci_wall_corrugated_gf_r",
+      "cp_ci_wall_bunker_l",
+      "cp_ci_wall_bunker_mA",
+      "cp_ci_wall_bunker_mB",
+      "cp_ci_wall_bunker_r",
+      "cp_ci_wall_bunker_gf_l",
+      "cp_ci_wall_bunker_gf_m",
+      "cp_ci_wall_bunker_gf_r"
+    ],
+    "windows": [
+      "cp_ci_win_louver",
+      "cp_ci_win_wireglass",
+      "cp_ci_win_porthole",
+      "cp_ci_win_pipes_1x1",
+      "cp_ci_win_foundry_2x1"
+    ],
+    "doors": [
+      "cp_ci_door_shutter_2x1",
+      "cp_ci_door_blast_1x1",
+      "cp_ci_door_blast_2x2",
+      "cp_ci_door_freight_2x2"
+    ],
+    "awnings": [
+      "cp_ci_awning_steel_2x1",
+      "cp_ci_awning_pipe_2x1"
+    ],
+    "signs": [
+      "cp_ci_sign_hazard_2x1",
+      "cp_ci_sign_stencil_1x2",
+      "cp_ci_sign_beacon_1x1"
+    ],
+    "props": [
+      "cp_ci_prop_turbine_1x1",
+      "cp_ci_prop_pipes_2x1",
+      "cp_ci_prop_crane_2x2",
+      "cp_ci_prop_scrubber_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "cp_ci_deck_cA",
+      "file": "cp_ci_deck_cA.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (cA)"
+    },
+    {
+      "id": "cp_ci_deck_cB",
+      "file": "cp_ci_deck_cB.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (cB)"
+    },
+    {
+      "id": "cp_ci_deck_nw",
+      "file": "cp_ci_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (nw)"
+    },
+    {
+      "id": "cp_ci_deck_n",
+      "file": "cp_ci_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (n)"
+    },
+    {
+      "id": "cp_ci_deck_ne",
+      "file": "cp_ci_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (ne)"
+    },
+    {
+      "id": "cp_ci_deck_w",
+      "file": "cp_ci_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (w)"
+    },
+    {
+      "id": "cp_ci_deck_e",
+      "file": "cp_ci_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (e)"
+    },
+    {
+      "id": "cp_ci_deck_sw",
+      "file": "cp_ci_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (sw)"
+    },
+    {
+      "id": "cp_ci_deck_s",
+      "file": "cp_ci_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (s)"
+    },
+    {
+      "id": "cp_ci_deck_se",
+      "file": "cp_ci_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel & hazard-striped flat roof deck (se)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_l",
+      "file": "cp_ci_wall_corrugated_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (l)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_mA",
+      "file": "cp_ci_wall_corrugated_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (mA)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_mB",
+      "file": "cp_ci_wall_corrugated_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (mB)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_r",
+      "file": "cp_ci_wall_corrugated_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (r)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_gf_l",
+      "file": "cp_ci_wall_corrugated_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (gf_l)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_gf_m",
+      "file": "cp_ci_wall_corrugated_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (gf_m)"
+    },
+    {
+      "id": "cp_ci_wall_corrugated_gf_r",
+      "file": "cp_ci_wall_corrugated_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial corrugated armored steel wall with hazard plinth (gf_r)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_l",
+      "file": "cp_ci_wall_bunker_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (l)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_mA",
+      "file": "cp_ci_wall_bunker_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (mA)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_mB",
+      "file": "cp_ci_wall_bunker_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (mB)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_r",
+      "file": "cp_ci_wall_bunker_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (r)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_gf_l",
+      "file": "cp_ci_wall_bunker_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (gf_l)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_gf_m",
+      "file": "cp_ci_wall_bunker_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (gf_m)"
+    },
+    {
+      "id": "cp_ci_wall_bunker_gf_r",
+      "file": "cp_ci_wall_bunker_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial dark concrete bunker slab wall (gf_r)"
+    },
+    {
+      "id": "cp_ci_win_louver",
+      "file": "cp_ci_win_louver.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial armored steel exhaust louver with furnace glow & hazard sill"
+    },
+    {
+      "id": "cp_ci_win_wireglass",
+      "file": "cp_ci_win_wireglass.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial wire-mesh foundry safety window"
+    },
+    {
+      "id": "cp_ci_win_porthole",
+      "file": "cp_ci_win_porthole.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 112,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial twin pressurized bulkhead porthole windows"
+    },
+    {
+      "id": "cp_ci_win_pipes_1x1",
+      "file": "cp_ci_win_pipes_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 168,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial vertical cooling pipe manifold & lit pressure slit bay"
+    },
+    {
+      "id": "cp_ci_win_foundry_2x1",
+      "file": "cp_ci_win_foundry_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial 2x1 reinforced factory clerestory window with amber crane-bay glow"
+    },
+    {
+      "id": "cp_ci_door_shutter_2x1",
+      "file": "cp_ci_door_shutter_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 460,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial 2x1 heavy corrugated freight roll-up shutter with hazard strip"
+    },
+    {
+      "id": "cp_ci_door_blast_1x1",
+      "file": "cp_ci_door_blast_1x1.png",
+      "role": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial 1x1 armored bulkhead blast door with locking wheel"
+    },
+    {
+      "id": "cp_ci_door_blast_2x2",
+      "file": "cp_ci_door_blast_2x2.png",
+      "role": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 960,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial 2x2 interlocking armored blast portal with hydraulic lock"
+    },
+    {
+      "id": "cp_ci_door_freight_2x2",
+      "file": "cp_ci_door_freight_2x2.png",
+      "role": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 908,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial 2x2 tall warehouse freight shutter cracked with warm loading glow"
+    },
+    {
+      "id": "cp_ci_awning_steel_2x1",
+      "file": "cp_ci_awning_steel_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 250,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial cantilevered corrugated steel dock hood with hazard bar 2x1"
+    },
+    {
+      "id": "cp_ci_awning_pipe_2x1",
+      "file": "cp_ci_awning_pipe_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 270,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial horizontal cooling-pipe manifold & floodlight canopy 2x1"
+    },
+    {
+      "id": "cp_ci_sign_hazard_2x1",
+      "file": "cp_ci_sign_hazard_2x1.png",
+      "role": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial hazard-framed dock sector LED stencil board 2x1"
+    },
+    {
+      "id": "cp_ci_sign_stencil_1x2",
+      "file": "cp_ci_sign_stencil_1x2.png",
+      "role": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial vertical hazard & pressure-gauge dockyard blade sign 1x2"
+    },
+    {
+      "id": "cp_ci_sign_beacon_1x1",
+      "file": "cp_ci_sign_beacon_1x1.png",
+      "role": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 100,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial caged rotary amber strobe beacon placard 1x1"
+    },
+    {
+      "id": "cp_ci_prop_turbine_1x1",
+      "file": "cp_ci_prop_turbine_1x1.png",
+      "role": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 140,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial grounded rooftop rotary exhaust turbine ventilator 1x1"
+    },
+    {
+      "id": "cp_ci_prop_pipes_2x1",
+      "file": "cp_ci_prop_pipes_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 341,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial grounded cooling-pipe stack & heat-exchanger skid 2x1"
+    },
+    {
+      "id": "cp_ci_prop_crane_2x2",
+      "file": "cp_ci_prop_crane_2x2.png",
+      "role": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 463,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial grounded rooftop cargo jib-crane, hoist & crate skid 2x2"
+    },
+    {
+      "id": "cp_ci_prop_scrubber_2x1",
+      "file": "cp_ci_prop_scrubber_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 282,
+      "dark0Ratio": 0.0,
+      "description": "Canal Industrial grounded twin exhaust scrubber stacks & catwalk 2x1"
+    }
+  ]
+}

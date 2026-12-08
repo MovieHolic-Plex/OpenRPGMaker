@@ -1,0 +1,5589 @@
+{
+  "city": "beodeul_city",
+  "district": "harbor_shipyard",
+  "packId": "b010_lighthouse_watchhouses",
+  "packCode": "b010",
+  "title": "등대 망루",
+  "count": 20,
+  "uniqueTilesInPack": 37,
+  "buildings": [
+    {
+      "id": "b010-01",
+      "nameEn": "North Gate Lighthouse Watchhouse",
+      "nameKo": "북문 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        2,
+        2,
+        2
+      ],
+      "roofDepths": [
+        3,
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 9,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 9,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "twin_wing_courtyard",
+        "floors:2"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-01.png"
+    },
+    {
+      "id": "b010-02",
+      "nameEn": "River Gate Lighthouse Watchhouse",
+      "nameKo": "강문 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 7,
+      "height": 8,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-02.png"
+    },
+    {
+      "id": "b010-03",
+      "nameEn": "Old Market Lighthouse Watchhouse",
+      "nameKo": "옛 장터 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 9,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "stepped_L_left",
+        "floors:2"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-03.png"
+    },
+    {
+      "id": "b010-04",
+      "nameEn": "Bell Square Lighthouse Watchhouse",
+      "nameKo": "종 광장 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 11,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 9,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-04.png"
+    },
+    {
+      "id": "b010-05",
+      "nameEn": "West Bank Lighthouse Watchhouse",
+      "nameKo": "서안 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 11,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        4,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "rowhouse_twin",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-05.png"
+    },
+    {
+      "id": "b010-06",
+      "nameEn": "East Bank Lighthouse Watchhouse",
+      "nameKo": "동안 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "floors": 4,
+      "massFloors": [
+        4,
+        2
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 9,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:4"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-06.png"
+    },
+    {
+      "id": "b010-07",
+      "nameEn": "Stone Bridge Lighthouse Watchhouse",
+      "nameKo": "돌다리 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 12,
+      "height": 7,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        4
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "wide_storefront",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-07.png"
+    },
+    {
+      "id": "b010-08",
+      "nameEn": "Fountain Lane Lighthouse Watchhouse",
+      "nameKo": "분수 거리 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 8,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "cedar",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "stepped_L_right",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-08.png"
+    },
+    {
+      "id": "b010-09",
+      "nameEn": "South Gate Lighthouse Watchhouse",
+      "nameKo": "남문 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 9,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "setback_penthouse",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-09.png"
+    },
+    {
+      "id": "b010-10",
+      "nameEn": "Willow Steps Lighthouse Watchhouse",
+      "nameKo": "버들 계단 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 6,
+      "height": 5,
+      "topology": "wide_storefront",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "wide_storefront",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-10.png"
+    },
+    {
+      "id": "b010-11",
+      "nameEn": "Moon Lane Lighthouse Watchhouse",
+      "nameKo": "달 골목 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 8,
+      "height": 6,
+      "topology": "rowhouse_twin",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "rowhouse_twin",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "small",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-11.png"
+    },
+    {
+      "id": "b010-12",
+      "nameEn": "Sun Court Lighthouse Watchhouse",
+      "nameKo": "해마당 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 8,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-12.png"
+    },
+    {
+      "id": "b010-13",
+      "nameEn": "Hilltop Lighthouse Watchhouse",
+      "nameKo": "언덕마루 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 11,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "floors": 3,
+      "massFloors": [
+        3,
+        2
+      ],
+      "roofDepths": [
+        2,
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "stepped_L_right",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-13.png"
+    },
+    {
+      "id": "b010-14",
+      "nameEn": "Mill Lane Lighthouse Watchhouse",
+      "nameKo": "방앗길 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 7,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "stepped_L_left",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-14.png"
+    },
+    {
+      "id": "b010-15",
+      "nameEn": "Crescent Square Lighthouse Watchhouse",
+      "nameKo": "초승달 광장 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 12,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mA",
+            "bd_hs_wall_cedar_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_vent_1x1",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "landmark",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "large",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-15.png"
+    },
+    {
+      "id": "b010-16",
+      "nameEn": "Garden Gate Lighthouse Watchhouse",
+      "nameKo": "정원문 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 5,
+      "height": 8,
+      "topology": "single_narrow",
+      "floors": 3,
+      "massFloors": [
+        3
+      ],
+      "roofDepths": [
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "single_narrow",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-16.png"
+    },
+    {
+      "id": "b010-17",
+      "nameEn": "Arch Lane Lighthouse Watchhouse",
+      "nameKo": "아치 골목 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 9,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "floors": 3,
+      "massFloors": [
+        3,
+        1
+      ],
+      "roofDepths": [
+        3,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 2,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "asymmetric_tower",
+        "floors:3"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-17.png"
+    },
+    {
+      "id": "b010-18",
+      "nameEn": "Upper Terrace Lighthouse Watchhouse",
+      "nameKo": "윗단 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 10,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "floors": 2,
+      "massFloors": [
+        1,
+        2,
+        1
+      ],
+      "roofDepths": [
+        4,
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        },
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mA",
+            "bd_hs_roof_seacopper_slope_mB"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 3,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 3,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "bd_hs_sign_anchor_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_win_porthole",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "twin_wing_courtyard",
+        "floors:2"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-18.png"
+    },
+    {
+      "id": "b010-19",
+      "nameEn": "Lower Terrace Lighthouse Watchhouse",
+      "nameKo": "아랫단 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "floors": 1,
+      "massFloors": [
+        1
+      ],
+      "roofDepths": [
+        3
+      ],
+      "wallMixes": [
+        {
+          "upper": "tarred",
+          "ground": "tarred"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_slope_l",
+          "right": "bd_hs_roof_seacopper_slope_r",
+          "mids": [
+            "bd_hs_roof_seacopper_slope_mB",
+            "bd_hs_roof_seacopper_slope_mA"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mB",
+            "bd_hs_wall_tarred_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_gf_l",
+          "right": "bd_hs_wall_tarred_gf_r",
+          "mids": [
+            "bd_hs_wall_tarred_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "bd_hs_prop_crowsnest_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "single_narrow",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "small",
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-19.png"
+    },
+    {
+      "id": "b010-20",
+      "nameEn": "Crossroad Lighthouse Watchhouse",
+      "nameKo": "네거리 등대 망루",
+      "category": "civic",
+      "interior": "guardhouse",
+      "width": 7,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "floors": 1,
+      "massFloors": [
+        1,
+        1
+      ],
+      "roofDepths": [
+        2,
+        2
+      ],
+      "wallMixes": [
+        {
+          "upper": "cedar",
+          "ground": "cedar"
+        },
+        {
+          "upper": "tarred",
+          "ground": "cedar"
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_l",
+          "right": "bd_hs_wall_cedar_r",
+          "mids": [
+            "bd_hs_wall_cedar_mB",
+            "bd_hs_wall_cedar_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_ridge_l",
+          "right": "bd_hs_roof_seacopper_ridge_r",
+          "mids": [
+            "bd_hs_roof_seacopper_ridge_m"
+          ]
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_roof_seacopper_eave_l",
+          "right": "bd_hs_roof_seacopper_eave_r",
+          "mids": [
+            "bd_hs_roof_seacopper_eave_m"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_tarred_l",
+          "right": "bd_hs_wall_tarred_r",
+          "mids": [
+            "bd_hs_wall_tarred_mA",
+            "bd_hs_wall_tarred_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "leftW": 1,
+          "rightW": 1,
+          "left": "bd_hs_wall_cedar_gf_l",
+          "right": "bd_hs_wall_cedar_gf_r",
+          "mids": [
+            "bd_hs_wall_cedar_gf_m"
+          ]
+        },
+        {
+          "part": "bd_hs_door_tavern_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_win_shutter",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "bd_hs_prop_pulley_2x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bd_hs_prop_bell_1x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "tags": [
+        "beodeul_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:guardhouse",
+        "district:harbor_shipyard",
+        "harbor_shipyard",
+        "b010_lighthouse_watchhouses",
+        "pack:b010_lighthouse_watchhouses",
+        "fantasy",
+        "판타지",
+        "버들항",
+        "건물",
+        "모듈집",
+        "lighthouse_watchhouses",
+        "lighthouse watchhouse",
+        "등대 망루",
+        "setback_penthouse",
+        "floors:1"
+      ],
+      "packId": "b010_lighthouse_watchhouses",
+      "packCode": "b010",
+      "city": "beodeul_city",
+      "district": "harbor_shipyard",
+      "style": "harbor_shipyard",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/beodeul-city/bgen400/packs/b010_lighthouse_watchhouses/assembled/b010-20.png"
+    }
+  ]
+}

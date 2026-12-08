@@ -1,0 +1,8853 @@
+{
+  "city": "cyberpunk_city",
+  "district": "neon_arcade",
+  "packId": "c019_pachinko_vr",
+  "packCode": "c019",
+  "title": "Pachinko and VR Arcades",
+  "count": 20,
+  "uniqueTilesInPack": 49,
+  "buildings": [
+    {
+      "id": "cp-bgen-1k-c019-01",
+      "nameEn": "Pachinko and VR Arcades – Lantern Lane",
+      "nameKo": "파친코와 VR 오락실 · 등불길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-01.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-02",
+      "nameEn": "Pachinko and VR Arcades – Circuit Avenue",
+      "nameKo": "파친코와 VR 오락실 · 회로대로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 6,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_3x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-02.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-03",
+      "nameEn": "Pachinko and VR Arcades – Relay Steps",
+      "nameKo": "파친코와 VR 오락실 · 중계계단",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-03.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-04",
+      "nameEn": "Pachinko and VR Arcades – North Exchange",
+      "nameKo": "파친코와 VR 오락실 · 북쪽 교차로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-04.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-05",
+      "nameEn": "Pachinko and VR Arcades – Prism Yard",
+      "nameKo": "파친코와 VR 오락실 · 프리즘 마당",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 9,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-05.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-06",
+      "nameEn": "Pachinko and VR Arcades – Glass Alley",
+      "nameKo": "파친코와 VR 오락실 · 유리골목",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_prop_club_chiller_2x1",
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-06.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-07",
+      "nameEn": "Pachinko and VR Arcades – Night Market",
+      "nameKo": "파친코와 VR 오락실 · 야시장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-07.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-08",
+      "nameEn": "Pachinko and VR Arcades – Skyline Gate",
+      "nameKo": "파친코와 VR 오락실 · 스카이라인 관문",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "large",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-08.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-09",
+      "nameEn": "Pachinko and VR Arcades – Threadneedle",
+      "nameKo": "파친코와 VR 오락실 · 바늘길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 5,
+      "height": 10,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_2x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-09.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-10",
+      "nameEn": "Pachinko and VR Arcades – Echo Cross",
+      "nameKo": "파친코와 VR 오락실 · 메아리 사거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-10.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-11",
+      "nameEn": "Pachinko and VR Arcades – Transit Row",
+      "nameKo": "파친코와 VR 오락실 · 환승로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-11.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-12",
+      "nameEn": "Pachinko and VR Arcades – Rain Court",
+      "nameKo": "파친코와 VR 오락실 · 빗물 중정",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_2x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-12.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-13",
+      "nameEn": "Pachinko and VR Arcades – Copper Spur",
+      "nameKo": "파친코와 VR 오락실 · 구리 지선",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-13.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-14",
+      "nameEn": "Pachinko and VR Arcades – Signal Walk",
+      "nameKo": "파친코와 VR 오락실 · 신호 보행로",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_prop_club_chiller_2x1",
+          "x": 6,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-14.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-15",
+      "nameEn": "Pachinko and VR Arcades – South Concourse",
+      "nameKo": "파친코와 VR 오락실 · 남쪽 광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-15.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-16",
+      "nameEn": "Pachinko and VR Arcades – Meridian Rise",
+      "nameKo": "파친코와 VR 오락실 · 자오선 언덕",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 7,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_2x2",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-16.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-17",
+      "nameEn": "Pachinko and VR Arcades – Tungsten Row",
+      "nameKo": "파친코와 VR 오락실 · 텅스텐 거리",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 4,
+      "height": 7,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-17.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-18",
+      "nameEn": "Pachinko and VR Arcades – Lumen Square",
+      "nameKo": "파친코와 VR 오락실 · 루멘광장",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_3x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_na_prop_holo_projector_1x1",
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-18.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-19",
+      "nameEn": "Pachinko and VR Arcades – Switchback",
+      "nameKo": "파친코와 VR 오락실 · 굽잇길",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 9,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_door_vip_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_matrix_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_prop_holo_billboard_2x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "small",
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-19.png"
+    },
+    {
+      "id": "cp-bgen-1k-c019-20",
+      "nameEn": "Pachinko and VR Arcades – Canal Corner",
+      "nameKo": "파친코와 VR 오락실 · 운하 모퉁이",
+      "category": "commercial",
+      "interior": "shop",
+      "width": 8,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:commercial",
+        "interior:shop",
+        "district:neon_arcade",
+        "neon_arcade",
+        "c019_pachinko_vr",
+        "pack:c019_pachinko_vr",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pachinko-vr",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_na_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_l",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_na_wall_indigo_gf_r",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_na_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_na_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_e",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_na_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_na_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_na_wall_indigo_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_indigo_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_na_wall_marquee_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_na_wall_marquee_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_na_door_pachinko_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_na_awning_marquee_3x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_na_sign_marquee_3x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_na_win_pachinko_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_na_prop_club_chiller_2x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c019_pachinko_vr",
+      "packCode": "c019",
+      "city": "cyberpunk_city",
+      "district": "neon_arcade",
+      "style": "neon_arcade",
+      "tier": "large",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c019_pachinko_vr/assembled/cp-bgen-1k-c019-20.png"
+    }
+  ]
+}

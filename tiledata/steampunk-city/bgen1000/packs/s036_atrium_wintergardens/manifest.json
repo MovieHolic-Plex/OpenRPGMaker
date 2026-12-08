@@ -1,0 +1,6092 @@
+{
+  "city": "steampunk_city",
+  "district": "greenhouse_estate",
+  "packId": "s036_atrium_wintergardens",
+  "packCode": "s036",
+  "title": "Glass Atrium Wintergardens",
+  "count": 20,
+  "uniqueTilesInPack": 41,
+  "buildings": [
+    {
+      "id": "sp_s036_01",
+      "nameEn": "Glass Atrium Wintergardens · Gate Lodge",
+      "nameKo": "유리 아트리움 겨울정원 · 문지기 별관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 4,
+      "height": 5,
+      "silhouette": "single_narrow",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:single_narrow"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 5,
+          "roofDepth": 3,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_01.png"
+    },
+    {
+      "id": "sp_s036_02",
+      "nameEn": "Glass Atrium Wintergardens · Street Hall",
+      "nameKo": "유리 아트리움 겨울정원 · 가로 회관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 8,
+      "height": 5,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 8,
+          "top": 0,
+          "bottom": 5,
+          "roofDepth": 2,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_02.png"
+    },
+    {
+      "id": "sp_s036_03",
+      "nameEn": "Glass Atrium Wintergardens · West Annex",
+      "nameKo": "유리 아트리움 겨울정원 · 서쪽 별관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 7,
+      "height": 7,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 3,
+          "floors": 4
+        },
+        {
+          "x": 5,
+          "width": 2,
+          "top": 3,
+          "bottom": 7,
+          "roofDepth": 3,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_03.png"
+    },
+    {
+      "id": "sp_s036_04",
+      "nameEn": "Glass Atrium Wintergardens · East Annex",
+      "nameKo": "유리 아트리움 겨울정원 · 동쪽 별관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 8,
+      "height": 8,
+      "silhouette": "stepped_L_right",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:stepped_L_right"
+      ],
+      "volumes": [
+        {
+          "x": 2,
+          "width": 6,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 3,
+          "floors": 5
+        },
+        {
+          "x": 0,
+          "width": 2,
+          "top": 4,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 6,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 6,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_04.png"
+    },
+    {
+      "id": "sp_s036_05",
+      "nameEn": "Glass Atrium Wintergardens · Open Court",
+      "nameKo": "유리 아트리움 겨울정원 · 개방 중정",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 11,
+      "height": 9,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 3,
+          "width": 4,
+          "top": 4,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 1
+        },
+        {
+          "x": 0,
+          "width": 3,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 3,
+          "floors": 6
+        },
+        {
+          "x": 7,
+          "width": 4,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_prop_oct_gazebo_1x2",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_05.png"
+    },
+    {
+      "id": "sp_s036_06",
+      "nameEn": "Glass Atrium Wintergardens · West Tower",
+      "nameKo": "유리 아트리움 겨울정원 · 서쪽 탑동",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 9,
+      "height": 10,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 2,
+          "top": 3,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 3
+        },
+        {
+          "x": 6,
+          "width": 3,
+          "top": 5,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 1
+        },
+        {
+          "x": 2,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 4,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_06.png"
+    },
+    {
+      "id": "sp_s036_07",
+      "nameEn": "Glass Atrium Wintergardens · Upper Gallery",
+      "nameKo": "유리 아트리움 겨울정원 · 상층 회랑",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 8,
+      "height": 9,
+      "silhouette": "setback_penthouse",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:setback_penthouse"
+      ],
+      "volumes": [
+        {
+          "x": 2,
+          "width": 3,
+          "top": 0,
+          "bottom": 4,
+          "roofDepth": 2,
+          "floors": 2
+        },
+        {
+          "x": 0,
+          "width": 8,
+          "top": 3,
+          "bottom": 9,
+          "roofDepth": 4,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_prop_steam_humidifier_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_07.png"
+    },
+    {
+      "id": "sp_s036_08",
+      "nameEn": "Glass Atrium Wintergardens · Paired Lodges",
+      "nameKo": "유리 아트리움 겨울정원 · 쌍둥이 별관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 6,
+      "height": 6,
+      "silhouette": "rowhouse_twin",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:rowhouse_twin"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 4
+        },
+        {
+          "x": 4,
+          "width": 2,
+          "top": 2,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 2,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_08.png"
+    },
+    {
+      "id": "sp_s036_09",
+      "nameEn": "Glass Atrium Wintergardens · Tall Lodge",
+      "nameKo": "유리 아트리움 겨울정원 · 고층 별관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 5,
+      "height": 8,
+      "silhouette": "single_narrow",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:single_narrow"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_09.png"
+    },
+    {
+      "id": "sp_s036_10",
+      "nameEn": "Glass Atrium Wintergardens · Market Front",
+      "nameKo": "유리 아트리움 겨울정원 · 시장 정면동",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 10,
+      "height": 6,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 10,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_10.png"
+    },
+    {
+      "id": "sp_s036_11",
+      "nameEn": "Glass Atrium Wintergardens · West Arcade",
+      "nameKo": "유리 아트리움 겨울정원 · 서쪽 회랑",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 10,
+      "height": 9,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 6,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 7
+        },
+        {
+          "x": 6,
+          "width": 4,
+          "top": 3,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 30,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_11.png"
+    },
+    {
+      "id": "sp_s036_12",
+      "nameEn": "Glass Atrium Wintergardens · East Exchange",
+      "nameKo": "유리 아트리움 겨울정원 · 동쪽 별동",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 8,
+      "height": 6,
+      "silhouette": "stepped_L_right",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:stepped_L_right"
+      ],
+      "volumes": [
+        {
+          "x": 3,
+          "width": 5,
+          "top": 0,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 3
+        },
+        {
+          "x": 0,
+          "width": 3,
+          "top": 2,
+          "bottom": 6,
+          "roofDepth": 3,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_12.png"
+    },
+    {
+      "id": "sp_s036_13",
+      "nameEn": "Glass Atrium Wintergardens · Grand Court",
+      "nameKo": "유리 아트리움 겨울정원 · 대중정",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 12,
+      "height": 8,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 4,
+          "width": 5,
+          "top": 3,
+          "bottom": 6,
+          "roofDepth": 2,
+          "floors": 1
+        },
+        {
+          "x": 0,
+          "width": 4,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 3,
+          "floors": 5
+        },
+        {
+          "x": 9,
+          "width": 3,
+          "top": 0,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_13.png"
+    },
+    {
+      "id": "sp_s036_14",
+      "nameEn": "Glass Atrium Wintergardens · East Tower",
+      "nameKo": "유리 아트리움 겨울정원 · 동쪽 탑동",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 11,
+      "height": 9,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 2,
+          "bottom": 9,
+          "roofDepth": 2,
+          "floors": 5
+        },
+        {
+          "x": 9,
+          "width": 2,
+          "top": 4,
+          "bottom": 9,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 5,
+          "width": 4,
+          "top": 0,
+          "bottom": 9,
+          "roofDepth": 4,
+          "floors": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 4,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 2,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 2,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_14.png"
+    },
+    {
+      "id": "sp_s036_15",
+      "nameEn": "Glass Atrium Wintergardens · Upper Terrace",
+      "nameKo": "유리 아트리움 겨울정원 · 상층 테라스",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 11,
+      "height": 10,
+      "silhouette": "setback_penthouse",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:setback_penthouse"
+      ],
+      "volumes": [
+        {
+          "x": 3,
+          "width": 4,
+          "top": 0,
+          "bottom": 5,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 0,
+          "width": 11,
+          "top": 4,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 11,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 11,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 11,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "large",
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_15.png"
+    },
+    {
+      "id": "sp_s036_16",
+      "nameEn": "Glass Atrium Wintergardens · Paired Chambers",
+      "nameKo": "유리 아트리움 겨울정원 · 쌍둥이 회관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 9,
+      "height": 7,
+      "silhouette": "rowhouse_twin",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:rowhouse_twin"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 5,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 5
+        },
+        {
+          "x": 5,
+          "width": 4,
+          "top": 1,
+          "bottom": 7,
+          "roofDepth": 2,
+          "floors": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "small",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_16.png"
+    },
+    {
+      "id": "sp_s036_17",
+      "nameEn": "Glass Atrium Wintergardens · Broad Hall",
+      "nameKo": "유리 아트리움 겨울정원 · 대회관",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 12,
+      "height": 7,
+      "silhouette": "wide_storefront",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:wide_storefront"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 12,
+          "top": 0,
+          "bottom": 7,
+          "roofDepth": 4,
+          "floors": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 7,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_17.png"
+    },
+    {
+      "id": "sp_s036_18",
+      "nameEn": "Glass Atrium Wintergardens · West Pavilion",
+      "nameKo": "유리 아트리움 겨울정원 · 서쪽 전각",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 10,
+      "height": 10,
+      "silhouette": "stepped_L_left",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:stepped_L_left"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 7,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 8
+        },
+        {
+          "x": 7,
+          "width": 3,
+          "top": 5,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_18.png"
+    },
+    {
+      "id": "sp_s036_19",
+      "nameEn": "Glass Atrium Wintergardens · Deep Court",
+      "nameKo": "유리 아트리움 겨울정원 · 깊은 중정",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 12,
+      "height": 10,
+      "silhouette": "twin_wing_courtyard",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:twin_wing_courtyard"
+      ],
+      "volumes": [
+        {
+          "x": 6,
+          "width": 3,
+          "top": 5,
+          "bottom": 8,
+          "roofDepth": 2,
+          "floors": 1
+        },
+        {
+          "x": 0,
+          "width": 6,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        },
+        {
+          "x": 9,
+          "width": 3,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 4,
+          "floors": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 3,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_door_manor_1x1",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "medium",
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_19.png"
+    },
+    {
+      "id": "sp_s036_20",
+      "nameEn": "Glass Atrium Wintergardens · Corner Tower",
+      "nameKo": "유리 아트리움 겨울정원 · 모퉁이 탑동",
+      "category": "civic",
+      "interior": "greenhouse",
+      "style": "atrium_wintergardens",
+      "width": 12,
+      "height": 10,
+      "silhouette": "asymmetric_tower",
+      "tags": [
+        "steampunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:greenhouse",
+        "district:greenhouse_estate",
+        "greenhouse_estate",
+        "s036_atrium_wintergardens",
+        "pack:s036_atrium_wintergardens",
+        "landmark",
+        "steampunk",
+        "스팀펑크",
+        "빅토리아",
+        "건물",
+        "모듈집",
+        "atrium_wintergardens",
+        "silhouette:asymmetric_tower"
+      ],
+      "volumes": [
+        {
+          "x": 0,
+          "width": 2,
+          "top": 5,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 2
+        },
+        {
+          "x": 6,
+          "width": 6,
+          "top": 6,
+          "bottom": 10,
+          "roofDepth": 3,
+          "floors": 1
+        },
+        {
+          "x": 2,
+          "width": 4,
+          "top": 0,
+          "bottom": 10,
+          "roofDepth": 2,
+          "floors": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 6,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_slope_l",
+          "mids": [
+            "sp_ge_roof_conservatory_slope_mA",
+            "sp_ge_roof_conservatory_slope_mB"
+          ],
+          "right": "sp_ge_roof_conservatory_slope_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 6,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 9,
+          "w": 6,
+          "left": "sp_ge_wall_crystal_gf_l",
+          "mids": [
+            "sp_ge_wall_crystal_gf_m"
+          ],
+          "right": "sp_ge_wall_crystal_gf_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_ridge_l",
+          "mids": [
+            "sp_ge_roof_conservatory_ridge_m"
+          ],
+          "right": "sp_ge_roof_conservatory_ridge_r",
+          "leftW": 1,
+          "rightW": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 1,
+          "w": 4,
+          "left": "sp_ge_roof_conservatory_eave_l",
+          "mids": [
+            "sp_ge_roof_conservatory_eave_m"
+          ],
+          "right": "sp_ge_roof_conservatory_eave_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 6,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 4,
+          "left": "sp_ge_wall_crystal_l",
+          "mids": [
+            "sp_ge_wall_crystal_mA",
+            "sp_ge_wall_crystal_mB"
+          ],
+          "right": "sp_ge_wall_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 4,
+          "left": "sp_ge_wall_manor_l",
+          "mids": [
+            "sp_ge_wall_manor_mA",
+            "sp_ge_wall_manor_mB"
+          ],
+          "right": "sp_ge_wall_manor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 9,
+          "w": 4,
+          "left": "sp_ge_wall_manor_gf_l",
+          "mids": [
+            "sp_ge_wall_manor_gf_m"
+          ],
+          "right": "sp_ge_wall_manor_gf_r"
+        },
+        {
+          "part": "sp_ge_door_conservatory_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_sign_hanging_terrarium_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_oriel_bay_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_herbarium_lit",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp_ge_win_conservatory_arch",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_ge_prop_ridge_skylight_2x1",
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "packId": "s036_atrium_wintergardens",
+      "packCode": "s036",
+      "city": "steampunk_city",
+      "district": "greenhouse_estate",
+      "tier": "large",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/steampunk-city/bgen1000/packs/s036_atrium_wintergardens/assembled/sp_s036_20.png"
+    }
+  ]
+}

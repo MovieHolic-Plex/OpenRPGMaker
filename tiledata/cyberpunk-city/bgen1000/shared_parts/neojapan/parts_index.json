@@ -1,0 +1,656 @@
+{
+  "district": "neojapan",
+  "region": "neojapan",
+  "prefix": "cp_nj_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "cp_nj_deck_cA",
+      "cp_nj_deck_cB",
+      "cp_nj_deck_nw",
+      "cp_nj_deck_n",
+      "cp_nj_deck_ne",
+      "cp_nj_deck_w",
+      "cp_nj_deck_e",
+      "cp_nj_deck_sw",
+      "cp_nj_deck_s",
+      "cp_nj_deck_se"
+    ],
+    "roofs": [],
+    "walls": [
+      "cp_nj_wall_timber_l",
+      "cp_nj_wall_timber_mA",
+      "cp_nj_wall_timber_mB",
+      "cp_nj_wall_timber_r",
+      "cp_nj_wall_timber_gf_l",
+      "cp_nj_wall_timber_gf_m",
+      "cp_nj_wall_timber_gf_r",
+      "cp_nj_wall_kawara_l",
+      "cp_nj_wall_kawara_mA",
+      "cp_nj_wall_kawara_mB",
+      "cp_nj_wall_kawara_r",
+      "cp_nj_wall_kawara_gf_l",
+      "cp_nj_wall_kawara_gf_m",
+      "cp_nj_wall_kawara_gf_r"
+    ],
+    "windows": [
+      "cp_nj_win_shoji_neon",
+      "cp_nj_win_shoji_cyan",
+      "cp_nj_win_koushi_lit",
+      "cp_nj_win_balc_neon",
+      "cp_nj_win_izakaya_2x1"
+    ],
+    "doors": [
+      "cp_nj_door_noren_ramen_2x1",
+      "cp_nj_door_izakaya_2x1",
+      "cp_nj_door_hikido_1x1",
+      "cp_nj_door_shrine_2x2"
+    ],
+    "awnings": [
+      "cp_nj_awning_kawara_2x1",
+      "cp_nj_awning_vermilion_2x1"
+    ],
+    "signs": [
+      "cp_nj_sign_chochin_2x1",
+      "cp_nj_sign_blade_red_1x2",
+      "cp_nj_sign_ramen_2x1"
+    ],
+    "props": [
+      "cp_nj_prop_torii_mast_2x2",
+      "cp_nj_prop_pagoda_spire_1x2",
+      "cp_nj_prop_ac_stack_1x1",
+      "cp_nj_prop_holo_shrine_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "cp_nj_deck_cA",
+      "file": "cp_nj_deck_cA.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (cA)"
+    },
+    {
+      "id": "cp_nj_deck_cB",
+      "file": "cp_nj_deck_cB.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (cB)"
+    },
+    {
+      "id": "cp_nj_deck_nw",
+      "file": "cp_nj_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (nw)"
+    },
+    {
+      "id": "cp_nj_deck_n",
+      "file": "cp_nj_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (n)"
+    },
+    {
+      "id": "cp_nj_deck_ne",
+      "file": "cp_nj_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (ne)"
+    },
+    {
+      "id": "cp_nj_deck_w",
+      "file": "cp_nj_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (w)"
+    },
+    {
+      "id": "cp_nj_deck_e",
+      "file": "cp_nj_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (e)"
+    },
+    {
+      "id": "cp_nj_deck_sw",
+      "file": "cp_nj_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (sw)"
+    },
+    {
+      "id": "cp_nj_deck_s",
+      "file": "cp_nj_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (s)"
+    },
+    {
+      "id": "cp_nj_deck_se",
+      "file": "cp_nj_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan cyber-shrine stepped kawara parapet roof deck (se)"
+    },
+    {
+      "id": "cp_nj_wall_timber_l",
+      "file": "cp_nj_wall_timber_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (l)"
+    },
+    {
+      "id": "cp_nj_wall_timber_mA",
+      "file": "cp_nj_wall_timber_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (mA)"
+    },
+    {
+      "id": "cp_nj_wall_timber_mB",
+      "file": "cp_nj_wall_timber_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (mB)"
+    },
+    {
+      "id": "cp_nj_wall_timber_r",
+      "file": "cp_nj_wall_timber_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (r)"
+    },
+    {
+      "id": "cp_nj_wall_timber_gf_l",
+      "file": "cp_nj_wall_timber_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (gf_l)"
+    },
+    {
+      "id": "cp_nj_wall_timber_gf_m",
+      "file": "cp_nj_wall_timber_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (gf_m)"
+    },
+    {
+      "id": "cp_nj_wall_timber_gf_r",
+      "file": "cp_nj_wall_timber_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Neo-Japan charred machiya darkwood & vermilion conduit wall (gf_r)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_l",
+      "file": "cp_nj_wall_kawara_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (l)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_mA",
+      "file": "cp_nj_wall_kawara_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (mA)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_mB",
+      "file": "cp_nj_wall_kawara_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (mB)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_r",
+      "file": "cp_nj_wall_kawara_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (r)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_gf_l",
+      "file": "cp_nj_wall_kawara_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (gf_l)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_gf_m",
+      "file": "cp_nj_wall_kawara_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (gf_m)"
+    },
+    {
+      "id": "cp_nj_wall_kawara_gf_r",
+      "file": "cp_nj_wall_kawara_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan dark cyber-kawara ceramic panel wall (gf_r)"
+    },
+    {
+      "id": "cp_nj_win_shoji_neon",
+      "file": "cp_nj_win_shoji_neon.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 156,
+      "dark0Ratio": 0.2692,
+      "description": "Neo-Japan warm amber shoji lattice window with vermilion neon lintel"
+    },
+    {
+      "id": "cp_nj_win_shoji_cyan",
+      "file": "cp_nj_win_shoji_cyan.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan holographic cyan shoji lattice window"
+    },
+    {
+      "id": "cp_nj_win_koushi_lit",
+      "file": "cp_nj_win_koushi_lit.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 176,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan wooden koushi grille window with warm izakaya glow"
+    },
+    {
+      "id": "cp_nj_win_balc_neon",
+      "file": "cp_nj_win_balc_neon.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 196,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan projecting cyber-manshon balcony with teal & vermilion neon rail"
+    },
+    {
+      "id": "cp_nj_win_izakaya_2x1",
+      "file": "cp_nj_win_izakaya_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 402,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan 2x1 glowing ramen/izakaya counter window with kawara lintel"
+    },
+    {
+      "id": "cp_nj_door_noren_ramen_2x1",
+      "file": "cp_nj_door_noren_ramen_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan glowing vermilion ramen noren curtain entrance 2x1"
+    },
+    {
+      "id": "cp_nj_door_izakaya_2x1",
+      "file": "cp_nj_door_izakaya_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan izakaya sliding cedar lattice door with alcove chochin lantern 2x1"
+    },
+    {
+      "id": "cp_nj_door_hikido_1x1",
+      "file": "cp_nj_door_hikido_1x1.png",
+      "role": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 204,
+      "dark0Ratio": 0.1667,
+      "description": "Neo-Japan 1x1 cyber-hikido alley door with teal biometric lock"
+    },
+    {
+      "id": "cp_nj_door_shrine_2x2",
+      "file": "cp_nj_door_shrine_2x2.png",
+      "role": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 908,
+      "dark0Ratio": 0.033,
+      "description": "Neo-Japan 2x2 grand cyber-shrine vermilion portal with double kumiko doors"
+    },
+    {
+      "id": "cp_nj_awning_kawara_2x1",
+      "file": "cp_nj_awning_kawara_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 294,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan projecting dark kawara tiled eave canopy with vermilion neon underglow 2x1"
+    },
+    {
+      "id": "cp_nj_awning_vermilion_2x1",
+      "file": "cp_nj_awning_vermilion_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan vermilion & darkwood striped shop awning with teal neon trim 2x1"
+    },
+    {
+      "id": "cp_nj_sign_chochin_2x1",
+      "file": "cp_nj_sign_chochin_2x1.png",
+      "role": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 246,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan row of 3 glowing vermilion chochin lanterns on cyber conduit beam 2x1"
+    },
+    {
+      "id": "cp_nj_sign_blade_red_1x2",
+      "file": "cp_nj_sign_blade_red_1x2.png",
+      "role": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan vertical vermilion & teal cyber-kanji blade sign 1x2"
+    },
+    {
+      "id": "cp_nj_sign_ramen_2x1",
+      "file": "cp_nj_sign_ramen_2x1.png",
+      "role": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan illuminated ramen/izakaya neon fascia signboard 2x1"
+    },
+    {
+      "id": "cp_nj_prop_torii_mast_2x2",
+      "file": "cp_nj_prop_torii_mast_2x2.png",
+      "role": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 450,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan grounded rooftop Neo-Torii cyber-shrine signal mast 2x2"
+    },
+    {
+      "id": "cp_nj_prop_pagoda_spire_1x2",
+      "file": "cp_nj_prop_pagoda_spire_1x2.png",
+      "role": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 200,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan grounded rooftop cyber-pagoda tiered relay spire 1x2"
+    },
+    {
+      "id": "cp_nj_prop_ac_stack_1x1",
+      "file": "cp_nj_prop_ac_stack_1x1.png",
+      "role": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 168,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan grounded twin stacked shitsugaiki AC condenser unit 1x1"
+    },
+    {
+      "id": "cp_nj_prop_holo_shrine_2x1",
+      "file": "cp_nj_prop_holo_shrine_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 325,
+      "dark0Ratio": 0.0,
+      "description": "Neo-Japan grounded rooftop cyber-hokora server shrine & cooler skid 2x1"
+    }
+  ]
+}

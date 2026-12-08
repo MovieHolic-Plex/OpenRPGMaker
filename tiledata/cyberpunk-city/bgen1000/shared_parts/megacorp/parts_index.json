@@ -1,0 +1,655 @@
+{
+  "district": "megacorp",
+  "region": "megacorp",
+  "prefix": "cp_mc_",
+  "count": 42,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "cp_mc_deck_cA",
+      "cp_mc_deck_cB",
+      "cp_mc_deck_nw",
+      "cp_mc_deck_n",
+      "cp_mc_deck_ne",
+      "cp_mc_deck_w",
+      "cp_mc_deck_e",
+      "cp_mc_deck_sw",
+      "cp_mc_deck_s",
+      "cp_mc_deck_se"
+    ],
+    "walls": [
+      "cp_mc_wall_gunmetal_l",
+      "cp_mc_wall_gunmetal_mA",
+      "cp_mc_wall_gunmetal_mB",
+      "cp_mc_wall_gunmetal_r",
+      "cp_mc_wall_gunmetal_gf_l",
+      "cp_mc_wall_gunmetal_gf_m",
+      "cp_mc_wall_gunmetal_gf_r",
+      "cp_mc_wall_curtain_l",
+      "cp_mc_wall_curtain_mA",
+      "cp_mc_wall_curtain_mB",
+      "cp_mc_wall_curtain_r",
+      "cp_mc_wall_curtain_gf_l",
+      "cp_mc_wall_curtain_gf_m",
+      "cp_mc_wall_curtain_gf_r"
+    ],
+    "windows": [
+      "cp_mc_win_ribbon_1x1",
+      "cp_mc_win_cyan_lit_1x1",
+      "cp_mc_win_exec_fin_1x1",
+      "cp_mc_win_lobby_2x1",
+      "cp_mc_win_holo_bay_2x1"
+    ],
+    "doors": [
+      "cp_mc_door_portal_2x2",
+      "cp_mc_door_sliding_2x1",
+      "cp_mc_door_sec_1x1",
+      "cp_mc_door_shutter_2x1"
+    ],
+    "awnings": [
+      "cp_mc_awning_chrome_2x1",
+      "cp_mc_awning_chrome_3x1"
+    ],
+    "signs": [
+      "cp_mc_sign_fascia_2x1",
+      "cp_mc_sign_fascia_3x1",
+      "cp_mc_sign_blade_1x2"
+    ],
+    "props": [
+      "cp_mc_prop_holo_spire_1x2",
+      "cp_mc_prop_helipad_2x2",
+      "cp_mc_prop_hvac_pod_1x1",
+      "cp_mc_prop_cryo_hvac_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "cp_mc_deck_cA",
+      "file": "cp_mc_deck_cA.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (cA) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_cB",
+      "file": "cp_mc_deck_cB.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (cB) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_nw",
+      "file": "cp_mc_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (nw) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_n",
+      "file": "cp_mc_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (n) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_ne",
+      "file": "cp_mc_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (ne) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_w",
+      "file": "cp_mc_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (w) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_e",
+      "file": "cp_mc_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (e) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_sw",
+      "file": "cp_mc_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (sw) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_s",
+      "file": "cp_mc_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (s) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_deck_se",
+      "file": "cp_mc_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal flat roof deck (se) with chrome parapet & cyan neon rim"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_l",
+      "file": "cp_mc_wall_gunmetal_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (l) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_mA",
+      "file": "cp_mc_wall_gunmetal_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (mA) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_mB",
+      "file": "cp_mc_wall_gunmetal_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (mB) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_r",
+      "file": "cp_mc_wall_gunmetal_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (r) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_gf_l",
+      "file": "cp_mc_wall_gunmetal_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (gf_l) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_gf_m",
+      "file": "cp_mc_wall_gunmetal_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (gf_m) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_gunmetal_gf_r",
+      "file": "cp_mc_wall_gunmetal_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp anodized gunmetal armor panel wall (gf_r) with chrome spandrel"
+    },
+    {
+      "id": "cp_mc_wall_curtain_l",
+      "file": "cp_mc_wall_curtain_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (l) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_mA",
+      "file": "cp_mc_wall_curtain_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (mA) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_mB",
+      "file": "cp_mc_wall_curtain_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (mB) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_r",
+      "file": "cp_mc_wall_curtain_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (r) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_gf_l",
+      "file": "cp_mc_wall_curtain_gf_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (gf_l) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_gf_m",
+      "file": "cp_mc_wall_curtain_gf_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (gf_m) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_wall_curtain_gf_r",
+      "file": "cp_mc_wall_curtain_gf_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp reflective cyan curtain-glass wall (gf_r) with chrome mullions"
+    },
+    {
+      "id": "cp_mc_win_ribbon_1x1",
+      "file": "cp_mc_win_ribbon_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 140,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp chrome-framed cyan ribbon window 1x1"
+    },
+    {
+      "id": "cp_mc_win_cyan_lit_1x1",
+      "file": "cp_mc_win_cyan_lit_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp glowing cyan telemetry office window 1x1"
+    },
+    {
+      "id": "cp_mc_win_exec_fin_1x1",
+      "file": "cp_mc_win_exec_fin_1x1.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 168,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp armored chrome brise-soleil fin window 1x1"
+    },
+    {
+      "id": "cp_mc_win_lobby_2x1",
+      "file": "cp_mc_win_lobby_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp glowing cyan panoramic lobby window 2x1"
+    },
+    {
+      "id": "cp_mc_win_holo_bay_2x1",
+      "file": "cp_mc_win_holo_bay_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp tinted atrium window with cyan HUD graph 2x1"
+    },
+    {
+      "id": "cp_mc_door_portal_2x2",
+      "file": "cp_mc_door_portal_2x2.png",
+      "role": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 960,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp 2-tile tall chrome & cyan sliding glass portal 2x2"
+    },
+    {
+      "id": "cp_mc_door_sliding_2x1",
+      "file": "cp_mc_door_sliding_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp automatic cyan-tinted glass lobby portal 2x1"
+    },
+    {
+      "id": "cp_mc_door_sec_1x1",
+      "file": "cp_mc_door_sec_1x1.png",
+      "role": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 184,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp gunmetal biometric security access door 1x1"
+    },
+    {
+      "id": "cp_mc_door_shutter_2x1",
+      "file": "cp_mc_door_shutter_2x1.png",
+      "role": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 450,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp armored gunmetal mag-lock cargo shutter 2x1"
+    },
+    {
+      "id": "cp_mc_awning_chrome_2x1",
+      "file": "cp_mc_awning_chrome_2x1.png",
+      "role": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 250,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp cantilevered chrome & cyan-LED glass canopy 2x1"
+    },
+    {
+      "id": "cp_mc_awning_chrome_3x1",
+      "file": "cp_mc_awning_chrome_3x1.png",
+      "role": "awning",
+      "w": 3,
+      "h": 1,
+      "pxSize": [
+        48,
+        16
+      ],
+      "opaquePx": 378,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp wide executive chrome & cyan-LED glass canopy 3x1"
+    },
+    {
+      "id": "cp_mc_sign_fascia_2x1",
+      "file": "cp_mc_sign_fascia_2x1.png",
+      "role": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp brushed-chrome & cyan holographic fascia sign 2x1"
+    },
+    {
+      "id": "cp_mc_sign_fascia_3x1",
+      "file": "cp_mc_sign_fascia_3x1.png",
+      "role": "sign",
+      "w": 3,
+      "h": 1,
+      "pxSize": [
+        48,
+        16
+      ],
+      "opaquePx": 460,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp flagship headquarters chrome & cyan fascia sign 3x1"
+    },
+    {
+      "id": "cp_mc_sign_blade_1x2",
+      "file": "cp_mc_sign_blade_1x2.png",
+      "role": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 337,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp vertical gunmetal & cyan neon blade sign 1x2"
+    },
+    {
+      "id": "cp_mc_prop_holo_spire_1x2",
+      "file": "cp_mc_prop_holo_spire_1x2.png",
+      "role": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 202,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp grounded rooftop holo-antenna telemetry spire 1x2"
+    },
+    {
+      "id": "cp_mc_prop_helipad_2x2",
+      "file": "cp_mc_prop_helipad_2x2.png",
+      "role": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 768,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp raised octagonal rooftop helipad beacon deck 2x2"
+    },
+    {
+      "id": "cp_mc_prop_hvac_pod_1x1",
+      "file": "cp_mc_prop_hvac_pod_1x1.png",
+      "role": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 160,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp armored rooftop HVAC condenser pod 1x1"
+    },
+    {
+      "id": "cp_mc_prop_cryo_hvac_2x1",
+      "file": "cp_mc_prop_cryo_hvac_2x1.png",
+      "role": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 368,
+      "dark0Ratio": 0.0,
+      "description": "Megacorp twin-turbine cryo-HVAC rooftop chiller bank 2x1"
+    }
+  ]
+}

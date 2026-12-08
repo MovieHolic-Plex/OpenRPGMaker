@@ -1,0 +1,3960 @@
+{
+  "city": "cyberpunk_city",
+  "district": "neojapan",
+  "packId": "c034_pagoda_spires",
+  "packCode": "c034",
+  "title": "파고다 첨탑 랜드마크",
+  "count": 20,
+  "uniqueTilesInPack": 41,
+  "buildings": [
+    {
+      "id": "c034-01",
+      "nameEn": "Pagoda-Spire Landmark · Narrow House 01",
+      "nameKo": "파고다 첨탑 랜드마크 · 협폭형 01",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "single_narrow",
+      "width": 4,
+      "height": 5,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "single_narrow"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-01.png"
+    },
+    {
+      "id": "c034-02",
+      "nameEn": "Pagoda-Spire Landmark · Narrow House 02",
+      "nameKo": "파고다 첨탑 랜드마크 · 협폭형 02",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "single_narrow",
+      "width": 5,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "single_narrow"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-02.png"
+    },
+    {
+      "id": "c034-03",
+      "nameEn": "Pagoda-Spire Landmark · Broad Hall 03",
+      "nameKo": "파고다 첨탑 랜드마크 · 광폭형 03",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "wide_storefront",
+      "width": 8,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 4,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "wide_storefront"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-03.png"
+    },
+    {
+      "id": "c034-04",
+      "nameEn": "Pagoda-Spire Landmark · Broad Hall 04",
+      "nameKo": "파고다 첨탑 랜드마크 · 광폭형 04",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "wide_storefront",
+      "width": 12,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 4,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "wide_storefront"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-04.png"
+    },
+    {
+      "id": "c034-05",
+      "nameEn": "Pagoda-Spire Landmark · Left Wing 05",
+      "nameKo": "파고다 첨탑 랜드마크 · 좌익형 05",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "stepped_L_left",
+      "width": 7,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "stepped_L_left"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-05.png"
+    },
+    {
+      "id": "c034-06",
+      "nameEn": "Pagoda-Spire Landmark · Left Wing 06",
+      "nameKo": "파고다 첨탑 랜드마크 · 좌익형 06",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "stepped_L_left",
+      "width": 10,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "stepped_L_left"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-06.png"
+    },
+    {
+      "id": "c034-07",
+      "nameEn": "Pagoda-Spire Landmark · Right Wing 07",
+      "nameKo": "파고다 첨탑 랜드마크 · 우익형 07",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "stepped_L_right",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "stepped_L_right"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-07.png"
+    },
+    {
+      "id": "c034-08",
+      "nameEn": "Pagoda-Spire Landmark · Right Wing 08",
+      "nameKo": "파고다 첨탑 랜드마크 · 우익형 08",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "stepped_L_right",
+      "width": 11,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 6,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "stepped_L_right"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 26,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-08.png"
+    },
+    {
+      "id": "c034-09",
+      "nameEn": "Pagoda-Spire Landmark · Open Court 09",
+      "nameKo": "파고다 첨탑 랜드마크 · 중정형 09",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "twin_wing_courtyard",
+      "width": 8,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-09.png"
+    },
+    {
+      "id": "c034-10",
+      "nameEn": "Pagoda-Spire Landmark · Open Court 10",
+      "nameKo": "파고다 첨탑 랜드마크 · 중정형 10",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "twin_wing_courtyard",
+      "width": 12,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_prop_torii_mast_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "twin_wing_courtyard"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-10.png"
+    },
+    {
+      "id": "c034-11",
+      "nameEn": "Pagoda-Spire Landmark · Offset Tower 11",
+      "nameKo": "파고다 첨탑 랜드마크 · 편심 탑형 11",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "asymmetric_tower",
+      "width": 6,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_torii_mast_2x2",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "asymmetric_tower"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-11.png"
+    },
+    {
+      "id": "c034-12",
+      "nameEn": "Pagoda-Spire Landmark · Offset Tower 12",
+      "nameKo": "파고다 첨탑 랜드마크 · 편심 탑형 12",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "asymmetric_tower",
+      "width": 9,
+      "height": 10,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 9,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 2,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "asymmetric_tower"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-12.png"
+    },
+    {
+      "id": "c034-13",
+      "nameEn": "Pagoda-Spire Landmark · Roof Pavilion 13",
+      "nameKo": "파고다 첨탑 랜드마크 · 옥상 누각형 13",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "setback_penthouse"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-13.png"
+    },
+    {
+      "id": "c034-14",
+      "nameEn": "Pagoda-Spire Landmark · Roof Pavilion 14",
+      "nameKo": "파고다 첨탑 랜드마크 · 옥상 누각형 14",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "setback_penthouse",
+      "width": 11,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 11,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 9,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "setback_penthouse"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-14.png"
+    },
+    {
+      "id": "c034-15",
+      "nameEn": "Pagoda-Spire Landmark · Twin Row 15",
+      "nameKo": "파고다 첨탑 랜드마크 · 연립형 15",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "rowhouse_twin",
+      "width": 6,
+      "height": 6,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "rowhouse_twin"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "small",
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-15.png"
+    },
+    {
+      "id": "c034-16",
+      "nameEn": "Pagoda-Spire Landmark · Twin Row 16",
+      "nameKo": "파고다 첨탑 랜드마크 · 연립형 16",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "rowhouse_twin",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 4,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mA",
+            "cp_nj_wall_timber_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 5,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "rowhouse_twin"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 19,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-16.png"
+    },
+    {
+      "id": "c034-17",
+      "nameEn": "Pagoda-Spire Landmark · Offset Tower 17",
+      "nameKo": "파고다 첨탑 랜드마크 · 편심 탑형 17",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "asymmetric_tower",
+      "width": 8,
+      "height": 7,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_gf_l",
+          "right": "cp_nj_wall_kawara_gf_r",
+          "mids": [
+            "cp_nj_wall_kawara_gf_m"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "asymmetric_tower"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-17.png"
+    },
+    {
+      "id": "c034-18",
+      "nameEn": "Pagoda-Spire Landmark · Roof Pavilion 18",
+      "nameKo": "파고다 첨탑 랜드마크 · 옥상 누각형 18",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "setback_penthouse",
+      "width": 10,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 6,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 6,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 6,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_neon",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "setback_penthouse"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "large",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-18.png"
+    },
+    {
+      "id": "c034-19",
+      "nameEn": "Pagoda-Spire Landmark · Offset Tower 19",
+      "nameKo": "파고다 첨탑 랜드마크 · 편심 탑형 19",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "asymmetric_tower",
+      "width": 10,
+      "height": 8,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cB",
+            "cp_nj_deck_cA"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 2,
+          "w": 5,
+          "left": "cp_nj_wall_timber_l",
+          "right": "cp_nj_wall_timber_r",
+          "mids": [
+            "cp_nj_wall_timber_mB",
+            "cp_nj_wall_timber_mA"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 3,
+          "w": 5,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mB",
+            "cp_nj_wall_kawara_mA"
+          ]
+        },
+        {
+          "part": "cp_nj_door_shrine_2x2",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_nj_awning_kawara_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_sign_blade_red_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_prop_torii_mast_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "asymmetric_tower"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-19.png"
+    },
+    {
+      "id": "c034-20",
+      "nameEn": "Pagoda-Spire Landmark · Roof Pavilion 20",
+      "nameKo": "파고다 첨탑 랜드마크 · 옥상 누각형 20",
+      "category": "civic",
+      "interior": "shrine",
+      "topology": "setback_penthouse",
+      "width": 7,
+      "height": 9,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "h": 3,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cp_nj_wall_timber_gf_l",
+          "right": "cp_nj_wall_timber_gf_r",
+          "mids": [
+            "cp_nj_wall_timber_gf_m"
+          ]
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "center": [
+            "cp_nj_deck_cA",
+            "cp_nj_deck_cB"
+          ],
+          "w_edge": "cp_nj_deck_w",
+          "e_edge": "cp_nj_deck_e",
+          "nw": "cp_nj_deck_nw",
+          "n": "cp_nj_deck_n",
+          "ne": "cp_nj_deck_ne",
+          "sw": "cp_nj_deck_sw",
+          "s": "cp_nj_deck_s",
+          "se": "cp_nj_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 3,
+          "left": "cp_nj_wall_kawara_l",
+          "right": "cp_nj_wall_kawara_r",
+          "mids": [
+            "cp_nj_wall_kawara_mA",
+            "cp_nj_wall_kawara_mB"
+          ]
+        },
+        {
+          "part": "cp_nj_door_hikido_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_nj_win_shoji_cyan",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_nj_prop_pagoda_spire_1x2",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:civic",
+        "interior:shrine",
+        "district:neojapan",
+        "neojapan",
+        "c034_pagoda_spires",
+        "pack:c034_pagoda_spires",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "pagoda_spires",
+        "setback_penthouse"
+      ],
+      "packId": "c034_pagoda_spires",
+      "packCode": "c034",
+      "city": "cyberpunk_city",
+      "district": "neojapan",
+      "style": "neojapan",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c034_pagoda_spires/assembled/c034-20.png"
+    }
+  ]
+}

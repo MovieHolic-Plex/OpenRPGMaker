@@ -1,0 +1,682 @@
+{
+  "district": "greenhouse_estate",
+  "region": "greenhouse_estate",
+  "prefix": "sp_ge_",
+  "count": 41,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [],
+    "roofs": [
+      "sp_ge_roof_conservatory_ridge_l",
+      "sp_ge_roof_conservatory_ridge_m",
+      "sp_ge_roof_conservatory_ridge_r",
+      "sp_ge_roof_conservatory_slope_l",
+      "sp_ge_roof_conservatory_slope_mA",
+      "sp_ge_roof_conservatory_slope_mB",
+      "sp_ge_roof_conservatory_slope_r",
+      "sp_ge_roof_conservatory_eave_l",
+      "sp_ge_roof_conservatory_eave_m",
+      "sp_ge_roof_conservatory_eave_r"
+    ],
+    "walls": [
+      "sp_ge_wall_crystal_l",
+      "sp_ge_wall_crystal_mA",
+      "sp_ge_wall_crystal_mB",
+      "sp_ge_wall_crystal_r",
+      "sp_ge_wall_crystal_gf_l",
+      "sp_ge_wall_crystal_gf_m",
+      "sp_ge_wall_crystal_gf_r",
+      "sp_ge_wall_manor_l",
+      "sp_ge_wall_manor_mA",
+      "sp_ge_wall_manor_mB",
+      "sp_ge_wall_manor_r",
+      "sp_ge_wall_manor_gf_l",
+      "sp_ge_wall_manor_gf_m",
+      "sp_ge_wall_manor_gf_r"
+    ],
+    "windows": [
+      "sp_ge_win_botanical_box",
+      "sp_ge_win_conservatory_arch",
+      "sp_ge_win_oriel_bay_2x1",
+      "sp_ge_win_manor_casement",
+      "sp_ge_win_herbarium_lit"
+    ],
+    "doors": [
+      "sp_ge_door_conservatory_2x2",
+      "sp_ge_door_conservatory_2x1",
+      "sp_ge_door_manor_1x1"
+    ],
+    "awnings": [
+      "sp_ge_awning_crystal_fan_2x1",
+      "sp_ge_awning_trellis_vine_2x1"
+    ],
+    "signs": [
+      "sp_ge_sign_estate_crest_2x1",
+      "sp_ge_sign_hanging_terrarium_1x1",
+      "sp_ge_sign_botanical_blade_1x2"
+    ],
+    "props": [
+      "sp_ge_prop_lantern_cupola_2x2",
+      "sp_ge_prop_ridge_skylight_2x1",
+      "sp_ge_prop_oct_gazebo_1x2",
+      "sp_ge_prop_steam_humidifier_1x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "sp_ge_roof_conservatory_ridge_l",
+      "file": "sp_ge_roof_conservatory_ridge_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_ridge_m",
+      "file": "sp_ge_roof_conservatory_ridge_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_ridge_r",
+      "file": "sp_ge_roof_conservatory_ridge_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 210,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_slope_l",
+      "file": "sp_ge_roof_conservatory_slope_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_slope_mA",
+      "file": "sp_ge_roof_conservatory_slope_mA.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_slope_mB",
+      "file": "sp_ge_roof_conservatory_slope_mB.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_slope_r",
+      "file": "sp_ge_roof_conservatory_slope_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_eave_l",
+      "file": "sp_ge_roof_conservatory_eave_l.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_eave_m",
+      "file": "sp_ge_roof_conservatory_eave_m.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_roof_conservatory_eave_r",
+      "file": "sp_ge_roof_conservatory_eave_r.png",
+      "role": "structural",
+      "category": "roof",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory sloped glass roof with teal cresting"
+    },
+    {
+      "id": "sp_ge_wall_crystal_l",
+      "file": "sp_ge_wall_crystal_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_mA",
+      "file": "sp_ge_wall_crystal_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_mB",
+      "file": "sp_ge_wall_crystal_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_r",
+      "file": "sp_ge_wall_crystal_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_gf_l",
+      "file": "sp_ge_wall_crystal_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_gf_m",
+      "file": "sp_ge_wall_crystal_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_crystal_gf_r",
+      "file": "sp_ge_wall_crystal_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Iron-ribbed crystal conservatory glass wall with indoor foliage & stone plinth"
+    },
+    {
+      "id": "sp_ge_wall_manor_l",
+      "file": "sp_ge_wall_manor_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_mA",
+      "file": "sp_ge_wall_manor_mA.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_mB",
+      "file": "sp_ge_wall_manor_mB.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_r",
+      "file": "sp_ge_wall_manor_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_gf_l",
+      "file": "sp_ge_wall_manor_gf_l.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_gf_m",
+      "file": "sp_ge_wall_manor_gf_m.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_wall_manor_gf_r",
+      "file": "sp_ge_wall_manor_gf_r.png",
+      "role": "structural",
+      "category": "wall",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian conservatory manor stone wall"
+    },
+    {
+      "id": "sp_ge_win_botanical_box",
+      "file": "sp_ge_win_botanical_box.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 138,
+      "dark0Ratio": 0.0,
+      "description": "Arched conservatory manor window with lush botanical flowerbox"
+    },
+    {
+      "id": "sp_ge_win_conservatory_arch",
+      "file": "sp_ge_win_conservatory_arch.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 134,
+      "dark0Ratio": 0.0,
+      "description": "Gothic-arched crystal conservatory window with iron tracery"
+    },
+    {
+      "id": "sp_ge_win_oriel_bay_2x1",
+      "file": "sp_ge_win_oriel_bay_2x1.png",
+      "role": "window",
+      "category": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 380,
+      "dark0Ratio": 0.0,
+      "description": "Projecting 2x1 Wardian crystal bay window with indoor ferns"
+    },
+    {
+      "id": "sp_ge_win_manor_casement",
+      "file": "sp_ge_win_manor_casement.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 148,
+      "dark0Ratio": 0.0,
+      "description": "Refined ivory-slate Victorian manor casement window"
+    },
+    {
+      "id": "sp_ge_win_herbarium_lit",
+      "file": "sp_ge_win_herbarium_lit.png",
+      "role": "window",
+      "category": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 124,
+      "dark0Ratio": 0.0,
+      "description": "Softly illuminated evening herbarium study window with fern silhouette"
+    },
+    {
+      "id": "sp_ge_door_conservatory_2x2",
+      "file": "sp_ge_door_conservatory_2x2.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 830,
+      "dark0Ratio": 0.0,
+      "description": "Grand 2x2 arched crystal conservatory double portal"
+    },
+    {
+      "id": "sp_ge_door_conservatory_2x1",
+      "file": "sp_ge_door_conservatory_2x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 416,
+      "dark0Ratio": 0.0,
+      "description": "Arched 2x1 iron-and-glass conservatory double entrance"
+    },
+    {
+      "id": "sp_ge_door_manor_1x1",
+      "file": "sp_ge_door_manor_1x1.png",
+      "role": "door_cavity",
+      "category": "door",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 196,
+      "dark0Ratio": 0.0,
+      "description": "1x1 ivory-stone & patinated-teal garden door"
+    },
+    {
+      "id": "sp_ge_awning_crystal_fan_2x1",
+      "file": "sp_ge_awning_crystal_fan_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Curved crystal glass & wrought-iron marquise canopy 2x1"
+    },
+    {
+      "id": "sp_ge_awning_trellis_vine_2x1",
+      "file": "sp_ge_awning_trellis_vine_2x1.png",
+      "role": "prop_addon",
+      "category": "awning",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 244,
+      "dark0Ratio": 0.0,
+      "description": "Wrought-iron trellis pergola canopy draped with vines 2x1"
+    },
+    {
+      "id": "sp_ge_sign_estate_crest_2x1",
+      "file": "sp_ge_sign_estate_crest_2x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Carved ivory-stone & teal botanical estate plaque 2x1"
+    },
+    {
+      "id": "sp_ge_sign_hanging_terrarium_1x1",
+      "file": "sp_ge_sign_hanging_terrarium_1x1.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 102,
+      "dark0Ratio": 0.0,
+      "description": "Bracketed crystal Wardian lantern terrarium sign 1x1"
+    },
+    {
+      "id": "sp_ge_sign_botanical_blade_1x2",
+      "file": "sp_ge_sign_botanical_blade_1x2.png",
+      "role": "prop_addon",
+      "category": "sign",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 302,
+      "dark0Ratio": 0.0,
+      "description": "Vertical patinated-teal conservatory blade sign 1x2"
+    },
+    {
+      "id": "sp_ge_prop_lantern_cupola_2x2",
+      "file": "sp_ge_prop_lantern_cupola_2x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 682,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x2 crystal-and-iron Palm-House lantern cupola"
+    },
+    {
+      "id": "sp_ge_prop_ridge_skylight_2x1",
+      "file": "sp_ge_prop_ridge_skylight_2x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 396,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 2x1 pitched crystal conservatory rooftop skylight"
+    },
+    {
+      "id": "sp_ge_prop_oct_gazebo_1x2",
+      "file": "sp_ge_prop_oct_gazebo_1x2.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 284,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x2 octagonal crystal belvedere rooftop turret"
+    },
+    {
+      "id": "sp_ge_prop_steam_humidifier_1x1",
+      "file": "sp_ge_prop_steam_humidifier_1x1.png",
+      "role": "prop_addon",
+      "category": "prop",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 100,
+      "dark0Ratio": 0.0,
+      "description": "Grounded 1x1 bronze & teal conservatory steam-mister vent"
+    }
+  ]
+}

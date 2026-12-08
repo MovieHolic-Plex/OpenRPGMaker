@@ -1,0 +1,9038 @@
+{
+  "city": "cyberpunk_city",
+  "district": "megacorp",
+  "packId": "c006_biotech_labs",
+  "packCode": "c006",
+  "title": "Biotech Labs",
+  "count": 20,
+  "uniqueTilesInPack": 44,
+  "buildings": [
+    {
+      "id": "cp-bgen-1k-c006-01",
+      "nameEn": "Biotech Labs – Lantern Lane",
+      "nameKo": "바이오테크 연구소 · 등불길",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 4,
+      "height": 5,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-01.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-02",
+      "nameEn": "Biotech Labs – Circuit Avenue",
+      "nameKo": "바이오테크 연구소 · 회로대로",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 12,
+      "height": 6,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-02.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-03",
+      "nameEn": "Biotech Labs – Relay Steps",
+      "nameKo": "바이오테크 연구소 · 중계계단",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 6,
+      "height": 7,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-03.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-04",
+      "nameEn": "Biotech Labs – North Exchange",
+      "nameKo": "바이오테크 연구소 · 북쪽 교차로",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 8,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 22,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-04.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-05",
+      "nameEn": "Biotech Labs – Prism Yard",
+      "nameKo": "바이오테크 연구소 · 프리즘 마당",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 9,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-05.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-06",
+      "nameEn": "Biotech Labs – Glass Alley",
+      "nameKo": "바이오테크 연구소 · 유리골목",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 7,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-06.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-07",
+      "nameEn": "Biotech Labs – Night Market",
+      "nameKo": "바이오테크 연구소 · 야시장",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 8,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-07.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-08",
+      "nameEn": "Biotech Labs – Skyline Gate",
+      "nameKo": "바이오테크 연구소 · 스카이라인 관문",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 10,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 36,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-08.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-09",
+      "nameEn": "Biotech Labs – Threadneedle",
+      "nameKo": "바이오테크 연구소 · 바늘길",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 5,
+      "height": 10,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 17,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-09.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-10",
+      "nameEn": "Biotech Labs – Echo Cross",
+      "nameKo": "바이오테크 연구소 · 메아리 사거리",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 11,
+      "height": 7,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-10.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-11",
+      "nameEn": "Biotech Labs – Transit Row",
+      "nameKo": "바이오테크 연구소 · 환승로",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 5,
+      "topology": "wide_storefront",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "wide_storefront"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-11.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-12",
+      "nameEn": "Biotech Labs – Rain Court",
+      "nameKo": "바이오테크 연구소 · 빗물 중정",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 12,
+      "height": 10,
+      "topology": "twin_wing_courtyard",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "twin_wing_courtyard"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_prop_holo_spire_1x2",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 9,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 8,
+          "y": 9,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-12.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-13",
+      "nameEn": "Biotech Labs – Copper Spur",
+      "nameKo": "바이오테크 연구소 · 구리 지선",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 6,
+      "height": 8,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-13.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-14",
+      "nameEn": "Biotech Labs – Signal Walk",
+      "nameKo": "바이오테크 연구소 · 신호 보행로",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 9,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_prop_helipad_2x2",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-14.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-15",
+      "nameEn": "Biotech Labs – South Concourse",
+      "nameKo": "바이오테크 연구소 · 남쪽 광장",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 8,
+      "topology": "rowhouse_twin",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "rowhouse_twin"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-15.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-16",
+      "nameEn": "Biotech Labs – Meridian Rise",
+      "nameKo": "바이오테크 연구소 · 자오선 언덕",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 7,
+      "height": 9,
+      "topology": "asymmetric_tower",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:medium",
+        "medium",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "asymmetric_tower"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "medium",
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-16.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-17",
+      "nameEn": "Biotech Labs – Tungsten Row",
+      "nameKo": "바이오테크 연구소 · 텅스텐 거리",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 4,
+      "height": 7,
+      "topology": "single_narrow",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "single_narrow"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-17.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-18",
+      "nameEn": "Biotech Labs – Lumen Square",
+      "nameKo": "바이오테크 연구소 · 루멘광장",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 10,
+      "height": 8,
+      "topology": "stepped_L_left",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_left"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_prop_hvac_pod_1x1",
+          "x": 8,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-18.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-19",
+      "nameEn": "Biotech Labs – Switchback",
+      "nameKo": "바이오테크 연구소 · 굽잇길",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 9,
+      "height": 7,
+      "topology": "setback_penthouse",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:small",
+        "small",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "setback_penthouse"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_cB",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_e",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_door_sec_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_cyan_lit_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "small",
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-19.png"
+    },
+    {
+      "id": "cp-bgen-1k-c006-20",
+      "nameEn": "Biotech Labs – Canal Corner",
+      "nameKo": "바이오테크 연구소 · 운하 모퉁이",
+      "category": "industrial",
+      "interior": "workshop",
+      "width": 8,
+      "height": 9,
+      "topology": "stepped_L_right",
+      "tags": [
+        "cyberpunk_city",
+        "building-gen",
+        "layered-2l",
+        "building",
+        "tier:large",
+        "large",
+        "cat:industrial",
+        "interior:workshop",
+        "district:megacorp",
+        "megacorp",
+        "c006_biotech_labs",
+        "pack:c006_biotech_labs",
+        "landmark",
+        "cyberpunk",
+        "사이버펑크",
+        "네온",
+        "건물",
+        "모듈집",
+        "biotech-labs",
+        "stepped_L_right"
+      ],
+      "stamps": [
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_l",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_gf_r",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_deck_nw",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_n",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_ne",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "cp_mc_deck_sw",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_s",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_deck_se",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_gunmetal_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_wall_curtain_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_r",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_wall_curtain_gf_r",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_door_sliding_2x1",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_awning_chrome_3x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_sign_fascia_2x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cp_mc_win_holo_bay_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cp_mc_prop_cryo_hvac_2x1",
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "packId": "c006_biotech_labs",
+      "packCode": "c006",
+      "city": "cyberpunk_city",
+      "district": "megacorp",
+      "style": "megacorp",
+      "tier": "large",
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "assembledPng": "tiledata/cyberpunk-city/bgen1000/packs/c006_biotech_labs/assembled/cp-bgen-1k-c006-20.png"
+    }
+  ]
+}

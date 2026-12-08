@@ -1,0 +1,692 @@
+{
+  "region": "jp",
+  "district": "shrine_temple",
+  "title": "JP City Shrine & Traditional Temple District Shared Modular Parts",
+  "prefix": "jpc_st_",
+  "count": 41,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "familyCounts": {
+    "roof": 10,
+    "wall": 14,
+    "window": 4,
+    "door": 4,
+    "awning": 2,
+    "sign": 3,
+    "prop": 4
+  },
+  "families": {
+    "decks": [],
+    "roofs": [
+      "jpc_st_roof_kawara_ridge_l",
+      "jpc_st_roof_kawara_ridge_m",
+      "jpc_st_roof_kawara_ridge_r",
+      "jpc_st_roof_kawara_slope_l",
+      "jpc_st_roof_kawara_slope_mA",
+      "jpc_st_roof_kawara_slope_mB",
+      "jpc_st_roof_kawara_slope_r",
+      "jpc_st_roof_kawara_eave_l",
+      "jpc_st_roof_kawara_eave_m",
+      "jpc_st_roof_kawara_eave_r"
+    ],
+    "walls": [
+      "jpc_st_wall_shikkui_l",
+      "jpc_st_wall_shikkui_mA",
+      "jpc_st_wall_shikkui_mB",
+      "jpc_st_wall_shikkui_r",
+      "jpc_st_wall_shikkui_gf_l",
+      "jpc_st_wall_shikkui_gf_m",
+      "jpc_st_wall_shikkui_gf_r",
+      "jpc_st_wall_cedar_l",
+      "jpc_st_wall_cedar_mA",
+      "jpc_st_wall_cedar_mB",
+      "jpc_st_wall_cedar_r",
+      "jpc_st_wall_cedar_gf_l",
+      "jpc_st_wall_cedar_gf_m",
+      "jpc_st_wall_cedar_gf_r"
+    ],
+    "windows": [
+      "jpc_st_win_renji",
+      "jpc_st_win_katou",
+      "jpc_st_win_koushi",
+      "jpc_st_win_renji_2x1"
+    ],
+    "doors": [
+      "jpc_st_door_karado_2x2",
+      "jpc_st_door_karado_2x1",
+      "jpc_st_door_haiden_2x2",
+      "jpc_st_door_kuri_1x2"
+    ],
+    "awnings": [
+      "jpc_st_awning_copper_2x1",
+      "jpc_st_awning_karahafu_2x1"
+    ],
+    "signs": [
+      "jpc_st_sign_chochin_2x1",
+      "jpc_st_sign_plaque_1x1",
+      "jpc_st_sign_ema_2x1"
+    ],
+    "props": [
+      "jpc_st_prop_chigi_2x1",
+      "jpc_st_prop_shachihoko_2x1",
+      "jpc_st_prop_sorin_1x2",
+      "jpc_st_prop_copper_gable_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "jpc_st_roof_kawara_ridge_l",
+      "file": "jpc_st_roof_kawara_ridge_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (ridge_l)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_ridge_m",
+      "file": "jpc_st_roof_kawara_ridge_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (ridge_m)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_ridge_r",
+      "file": "jpc_st_roof_kawara_ridge_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (ridge_r)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_slope_l",
+      "file": "jpc_st_roof_kawara_slope_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (slope_l)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_slope_mA",
+      "file": "jpc_st_roof_kawara_slope_mA.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (slope_mA)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_slope_mB",
+      "file": "jpc_st_roof_kawara_slope_mB.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (slope_mB)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_slope_r",
+      "file": "jpc_st_roof_kawara_slope_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (slope_r)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_eave_l",
+      "file": "jpc_st_roof_kawara_eave_l.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (eave_l)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_eave_m",
+      "file": "jpc_st_roof_kawara_eave_m.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (eave_m)"
+    },
+    {
+      "id": "jpc_st_roof_kawara_eave_r",
+      "file": "jpc_st_roof_kawara_eave_r.png",
+      "family": "roof",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional dark kawara/ibushi curved temple roof with verdigris/gold ridge clasp (eave_r)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_l",
+      "file": "jpc_st_wall_shikkui_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (l)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_mA",
+      "file": "jpc_st_wall_shikkui_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (mA)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_mB",
+      "file": "jpc_st_wall_shikkui_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (mB)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_r",
+      "file": "jpc_st_wall_shikkui_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (r)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_gf_l",
+      "file": "jpc_st_wall_shikkui_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (gf_l)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_gf_m",
+      "file": "jpc_st_wall_shikkui_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (gf_m)"
+    },
+    {
+      "id": "jpc_st_wall_shikkui_gf_r",
+      "file": "jpc_st_wall_shikkui_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese temple white shikkui plaster & vermilion lacquer pillar wall (gf_r)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_l",
+      "file": "jpc_st_wall_cedar_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (l)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_mA",
+      "file": "jpc_st_wall_cedar_mA.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (mA)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_mB",
+      "file": "jpc_st_wall_cedar_mB.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (mB)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_r",
+      "file": "jpc_st_wall_cedar_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (r)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_gf_l",
+      "file": "jpc_st_wall_cedar_gf_l.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (gf_l)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_gf_m",
+      "file": "jpc_st_wall_cedar_gf_m.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (gf_m)"
+    },
+    {
+      "id": "jpc_st_wall_cedar_gf_r",
+      "file": "jpc_st_wall_cedar_gf_r.png",
+      "family": "wall",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Traditional Japanese cedar & darkwood timber shrine/temple wall (gf_r)"
+    },
+    {
+      "id": "jpc_st_win_renji",
+      "file": "jpc_st_win_renji.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 148,
+      "dark0Ratio": 0.0,
+      "description": "Temple vermilion & verdigris renjimado lattice window 1x1"
+    },
+    {
+      "id": "jpc_st_win_katou",
+      "file": "jpc_st_win_katou.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 130,
+      "dark0Ratio": 0.0,
+      "description": "Zen temple cusped bell-arch katoumado window 1x1"
+    },
+    {
+      "id": "jpc_st_win_koushi",
+      "file": "jpc_st_win_koushi.png",
+      "family": "window",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 176,
+      "dark0Ratio": 0.2614,
+      "description": "Traditional cedar koushi wooden grille window 1x1"
+    },
+    {
+      "id": "jpc_st_win_renji_2x1",
+      "file": "jpc_st_win_renji_2x1.png",
+      "family": "window",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 360,
+      "dark0Ratio": 0.0,
+      "description": "Wide sanctuary renjimado & shoji screen window 2x1"
+    },
+    {
+      "id": "jpc_st_door_karado_2x2",
+      "file": "jpc_st_door_karado_2x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 910,
+      "dark0Ratio": 0.2066,
+      "description": "Buddhist temple paneled cedar karado double doors 2x2"
+    },
+    {
+      "id": "jpc_st_door_karado_2x1",
+      "file": "jpc_st_door_karado_2x1.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 458,
+      "dark0Ratio": 0.2314,
+      "description": "Compact wooden karado temple double portal 2x1"
+    },
+    {
+      "id": "jpc_st_door_haiden_2x2",
+      "file": "jpc_st_door_haiden_2x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 974,
+      "dark0Ratio": 0.0986,
+      "description": "Shinto shrine haiden portal with shimenawa & offering box 2x2"
+    },
+    {
+      "id": "jpc_st_door_kuri_1x2",
+      "file": "jpc_st_door_kuri_1x2.png",
+      "family": "door",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 396,
+      "dark0Ratio": 0.1667,
+      "description": "Sub-temple / shamusho sliding cedar shoji entrance 1x2"
+    },
+    {
+      "id": "jpc_st_awning_copper_2x1",
+      "file": "jpc_st_awning_copper_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 296,
+      "dark0Ratio": 0.0,
+      "description": "Verdigris copper traditional hisashi porch canopy 2x1"
+    },
+    {
+      "id": "jpc_st_awning_karahafu_2x1",
+      "file": "jpc_st_awning_karahafu_2x1.png",
+      "family": "awning",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0933,
+      "description": "Verdigris copper curved karahafu imperial/temple gable canopy 2x1"
+    },
+    {
+      "id": "jpc_st_sign_chochin_2x1",
+      "file": "jpc_st_sign_chochin_2x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 246,
+      "dark0Ratio": 0.0,
+      "description": "Hanging white & vermilion sacred chochin lanterns 2x1"
+    },
+    {
+      "id": "jpc_st_sign_plaque_1x1",
+      "file": "jpc_st_sign_plaque_1x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 120,
+      "dark0Ratio": 0.0,
+      "description": "Carved wooden hengaku temple/shrine name plaque 1x1"
+    },
+    {
+      "id": "jpc_st_sign_ema_2x1",
+      "file": "jpc_st_sign_ema_2x1.png",
+      "family": "sign",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 370,
+      "dark0Ratio": 0.0,
+      "description": "Shrine wooden ema votive plaque rack & notice board 2x1"
+    },
+    {
+      "id": "jpc_st_prop_chigi_2x1",
+      "file": "jpc_st_prop_chigi_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 243,
+      "dark0Ratio": 0.0,
+      "description": "Shinto shrine rooftop chigi & katsuogi ridge finials 2x1"
+    },
+    {
+      "id": "jpc_st_prop_shachihoko_2x1",
+      "file": "jpc_st_prop_shachihoko_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 238,
+      "dark0Ratio": 0.0,
+      "description": "Golden temple rooftop shachihoko carp-tiger finials 2x1"
+    },
+    {
+      "id": "jpc_st_prop_sorin_1x2",
+      "file": "jpc_st_prop_sorin_1x2.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 198,
+      "dark0Ratio": 0.0,
+      "description": "Buddhist temple/pagoda bronze & verdigris sorin spire 1x2"
+    },
+    {
+      "id": "jpc_st_prop_copper_gable_2x1",
+      "file": "jpc_st_prop_copper_gable_2x1.png",
+      "family": "prop",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.1333,
+      "description": "Grounded verdigris copper chidori-hafu dormer gable 2x1"
+    }
+  ]
+}
