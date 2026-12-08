@@ -330,8 +330,8 @@ try {
       if (dbg?.teleport) try { dbg.teleport(mapId, x, y); } catch {}
       if (dbg?.runEvent) try { dbg.runEvent(eventId); } catch {}
     }, { mapId: battleHit.mapId, x: bx, y: by, eventId: battleHit.event.id, unlock }).catch(() => {});
-    for (let step = 0; step < 8; step++) {
-      await page.waitForTimeout(850);
+    for (let step = 0; step < 18; step++) {
+      await page.waitForTimeout(750);
       const battleOn = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
       if (battleOn) {
         await playBattleTurn();

@@ -382,6 +382,8 @@ export function installPlaySceneTestHooks(
         // 다른 맵으로 순간이동할 때 이전 맵의 열려 있던 말풍선·선택지와 foreground 리스를 먼저 해제해 새 맵 소프트락·대화 잔류를 방지한다(rom4-03·rom4-11).
         dialogueUi(scene as unknown as PlaySceneContext)?.hide();
         foregroundOwner(scene)?.release(true);
+        // 직전 컷신 transfer(fade:"black") 도중 순간이동하면 카메라 암전이 풀리지 않는 결함 방지(JRPG R3 jrpg3-02).
+        (scene as unknown as { cameras?: { main?: { resetFX?: () => void } } }).cameras?.main?.resetFX?.();
         // fade:"none" 이면 transferTo 는 await 없이 끝까지 동기로 돈다 — 호출 직후 readState 가 도착 맵을 본다.
         void context.transferTo({ mapId, x, y, fade: "none", direction: "retain" }).then(syncRuntimeState);
         syncRuntimeState();
