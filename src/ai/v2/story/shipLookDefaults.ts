@@ -389,15 +389,21 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     if (resId && typeof g?.pattern === "number") used.add(`${resId}#${decodeCharsetFrameIndex(g.pattern).characterIndex}`);
   }
   const out: string[] = [];
+  const MALE_HERO_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|prince|boy|man|male)/iu;
   for (const actor of party) {
     const fa = fActors.get(actor.id);
     if (!fa) continue;
-    const lookDefault = fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0);
-    const faceDefault = !!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId;
+    const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
+    const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
+    const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
+    const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
+      && (actor.characterIndex ?? 0) === 3
+      && MALE_HERO_RE.test(actorOwn);
+    const lookDefault = (fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
+      || isStalePrincessOnMale;
+    const faceDefault = (!!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
+      || (isStalePrincessOnMale && actor.faceResourceId === "easyrpg-faceset-people2-03");
     if (lookDefault) {
-      const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
-      const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
-      const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
       const pick = pickChip(`${actorOwn} ${premise}`, used, project.charsetLabels, project, actorOwn);
       if (pick) {
         actor.characterResourceId = pick.resourceId;
