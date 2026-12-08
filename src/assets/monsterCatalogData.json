@@ -1325,5 +1325,229 @@
       "근접"
     ],
     "description": "붉은 머리띠와 곰가죽 조끼 차림에 굵은 곡도 대도를 휘두르며 달려드는 산적굴 산적."
+  },
+  "generated-enemy-pirate-deckhand": {
+    "name": "해적 선원",
+    "tags": [
+      "해적",
+      "선원",
+      "바다",
+      "항구",
+      "커틀러스",
+      "인간형",
+      "pirate",
+      "deckhand"
+    ],
+    "description": "붉은 두건과 줄무늬 선원 조끼, 진홍 허리띠 차림으로 커틀러스를 휘두르며 돌진하는 해적 선원."
+  },
+  "generated-enemy-pirate-gunner": {
+    "name": "화승총 해적",
+    "tags": [
+      "해적",
+      "화승총",
+      "총잡이",
+      "안대",
+      "원거리",
+      "인간형",
+      "pirate",
+      "gunner"
+    ],
+    "description": "붉은 깃털 삼각모와 안대, 갈색 가죽 코트 차림으로 황동 나팔 화승총을 조준 사격하는 해적 포수."
+  },
+  "generated-enemy-ghost-captain": {
+    "name": "유령 선장",
+    "tags": [
+      "해적",
+      "유령",
+      "선장",
+      "보스",
+      "언데드",
+      "난파선",
+      "ghost",
+      "captain"
+    ],
+    "description": "금테 삼각모와 청록 영혼 수염, 유령 등불과 영혼 커틀러스를 들고 바다 안개처럼 떠다니는 해적 유령 선장 보스."
+  },
+  "generated-enemy-frost-knight": {
+    "name": "빙결 기사",
+    "tags": [
+      "설원",
+      "기사",
+      "빙결",
+      "얼음",
+      "갑옷",
+      "방패",
+      "frost",
+      "knight"
+    ],
+    "description": "뿔 달린 빙결 판금 투구와 얼음 결정 견갑, 눈꽃 방패와 빙결 대검으로 무장한 북방 성채의 빙결 기사."
+  },
+  "generated-enemy-chronos-colossus": {
+    "name": "태엽 거신",
+    "tags": [
+      "스팀펑크",
+      "태엽",
+      "거신",
+      "보스",
+      "기계",
+      "시계",
+      "chronos",
+      "colossus"
+    ],
+    "description": "양어깨의 흑철 증기 굴뚝과 흉부 대형 시계 문자판 코어, 거대한 황동 피스톤 건틀릿으로 대지를 울리는 태엽 거신 보스."
+  },
+  "generated-enemy-cyber-punk": {
+    "name": "사이버 갱",
+    "tags": [
+      "사이버펑크",
+      "갱단",
+      "네온",
+      "모호크",
+      "인간형",
+      "근접",
+      "cyber",
+      "punk"
+    ],
+    "description": "뾰족한 밝은 주황 모호크 머리와 시안 광학 바이저, 크롬 의수와 시안 에너지 칼날을 휘두르는 사이버 갱."
+  },
+  "generated-enemy-cyber-enforcer": {
+    "name": "경비 사이보그",
+    "tags": [
+      "사이버펑크",
+      "사이보그",
+      "경비",
+      "기계",
+      "방패",
+      "중장갑",
+      "cyber",
+      "enforcer"
+    ],
+    "description": "진홍 광학 바이저와 시안 테두리 라이엇 방패, 전기 충격봉으로 무장한 메가코프 경비 사이보그."
+  },
+  "generated-enemy-omega-mech": {
+    "name": "오메가 메카",
+    "tags": [
+      "사이버펑크",
+      "메카",
+      "로봇",
+      "보스",
+      "기계",
+      "중화기",
+      "omega",
+      "mech"
+    ],
+    "description": "육중한 건메탈 이족보행 장갑 동체와 호박색 트림, 시안 원자로 코어와 팔 캐논을 퍼붓는 오메가 메카 보스."
+  },
+  "generated-enemy-corsair-raider": {
+    "name": "해골 갑판병",
+    "tags": [
+      "해적",
+      "해골",
+      "언데드",
+      "갑판병",
+      "난파선",
+      "커틀러스",
+      "corsair",
+      "raider"
+    ],
+    "description": "남색 삼각모와 해적 조끼 아래 상아빛 갈비뼈를 드러내고 청록 안광을 빛내며 커틀러스로 베어내는 해골 갑판병."
+  },
+  "generated-enemy-blizzard-wolf": {
+    "name": "눈보라 늑대",
+    "tags": [
+      "설원",
+      "늑대",
+      "눈보라",
+      "얼음",
+      "야수",
+      "네발",
+      "blizzard",
+      "wolf"
+    ],
+    "description": "어깨에 뾰족한 얼음 결정 갈기가 돋아나고 매서운 한기를 뿜으며 덮치는 북방 설원 눈보라 늑대."
+  },
+  "generated-enemy-frost-wraith": {
+    "name": "서리 정령",
+    "tags": [
+      "설원",
+      "얼음",
+      "서리",
+      "정령",
+      "빙결",
+      "부유",
+      "frost",
+      "wraith"
+    ],
+    "description": "얼음 결정 가면과 푸른 수정 어깨 갑주, 소용돌이 냉기 꼬리로 떠다니며 빙결 손톱을 휘두르는 서리 정령."
+  },
+  "generated-enemy-winter-archon": {
+    "name": "혹한 대군주",
+    "tags": [
+      "설원",
+      "대군주",
+      "보스",
+      "얼음",
+      "빙결",
+      "마법사",
+      "winter",
+      "archon"
+    ],
+    "description": "얼음 결정 왕관과 서리 망토를 두르고 눈보라 위에 부유하며 빙결 홀로 한파를 부르는 혹한 대군주 보스."
+  },
+  "generated-enemy-steam-drone": {
+    "name": "증기 드론",
+    "tags": [
+      "스팀펑크",
+      "증기",
+      "드론",
+      "기계",
+      "비행",
+      "원거리",
+      "steam",
+      "drone"
+    ],
+    "description": "황동·구리 장갑 날개와 돔 동체, 호박색 단안 렌즈를 빛내며 공중에서 증기 탄환을 사격하는 증기 드론."
+  },
+  "generated-enemy-furnace-trooper": {
+    "name": "용광로 화염병",
+    "tags": [
+      "스팀펑크",
+      "용광로",
+      "화염병",
+      "방독면",
+      "불",
+      "원거리",
+      "furnace",
+      "trooper"
+    ],
+    "description": "주황 고글 방독면과 등 뒤 구리 보일러 탱크를 메고 황동 화염포로 불길을 뿜어내는 용광로 화염병."
+  },
+  "generated-enemy-bronze-golem": {
+    "name": "청동 기갑병",
+    "tags": [
+      "스팀펑크",
+      "청동",
+      "오토마톤",
+      "기갑병",
+      "기계",
+      "근접",
+      "bronze",
+      "golem"
+    ],
+    "description": "호박색 바이저 청동 투구와 흉부 주황 화로 코어를 가동하며 묵직한 청동 건틀릿으로 내려찍는 청동 기갑병."
+  },
+  "generated-enemy-cyber-drone": {
+    "name": "사이버 드론",
+    "tags": [
+      "사이버펑크",
+      "드론",
+      "해커",
+      "기계",
+      "비행",
+      "번개",
+      "cyber",
+      "drone"
+    ],
+    "description": "건메탈 삼각 스텔스 날개와 전기 시안 스캐너 바이저로 침입자를 요격하는 사이버 드론."
   }
 }
