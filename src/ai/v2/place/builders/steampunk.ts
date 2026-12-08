@@ -101,7 +101,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       if (map && isBlankMap(map)) { mainTarget = map.id; break; }
     }
   }
-  const seedBase = requestKeyOf(spec) + ((spec.salt ?? 0) >>> 0) + (previous ? (previous.rounds + 1) * 7919 : 0);
+  const seedBase = requestKeyOf(spec) + (previous ? (previous.rounds + 1) * 7919 : 0);
 
   if (outdoor) {
     const kind = presetOf(spec.preset, STEAMPUNK_OUTDOOR_PRESETS) ?? DEFAULT_OUTDOOR;

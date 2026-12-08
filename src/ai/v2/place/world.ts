@@ -487,8 +487,9 @@ export function pickWorld(project: Pick<Project, "tilesets" | "maps">, projectKe
   if (!projectKey?.trim() || !fitsAnyWorld(task)) return undefined;
   // 요청 원문에 현대·학교·연애·카페·추리·호러·조선·무림·SF·농장 등 고유 무대가 있으면 임의 판타지 월드(사막·해적 등)를 강제하지 않는다.
   if (/(학교|교실|옥상|동아리|밴드|강당|무대|편의점|도시|거리|카페|바리스타|커피|북카페|서점|미술관|전시실|저택|무도회|귀족|도서관|병원|사무실|오피스|야근|직장|회사|퇴근|법정|지하철|전철|버스|포장마차|축제|신사|서울|도쿄|일본|한국|폐가|현대|사이버|네온|우주|기지|관측소|조선|궁궐|무림|무협|객잔|농장|목장|연애|로맨스|고백|소개팅|썸|추리|공포)/u.test(request)) return undefined;
-  // 기본 중세 판타지(마을·동굴·숲·유적·용사·슬라임·마왕)인데 사막·해적·설원 언급이 없으면 beodeul 을 우선한다(사막 피라미드 강제 방지).
-  if (/(판타지|마을|동굴|유적|용사|슬라임|마왕)/u.test(request) && !/(사막|오아시스|피라미드|해적|보물섬|설원|눈밭|얼음|스팀펑크|황무지)/u.test(request)) {
+  // 기본 중세 판타지(마을·동굴·유적·용사·슬라임·마왕)인데 사막·해적·설원 언급이 없으면 beodeul 을 우선한다(사막 피라미드 강제 방지).
+  // 일반 "판타지 RPG" 요청(adventure 풀)은 프로젝트 열쇠로 판타지 풀 전체에 고르게 배분한다.
+  if (/(마을|동굴|유적|용사|슬라임|마왕)/u.test(request) && !/(사막|오아시스|피라미드|해적|보물섬|설원|눈밭|얼음|스팀펑크|황무지)/u.test(request)) {
     return have.find((w) => w.id === "beodeul");
   }
   const pool = have.filter((w) => w.pool === "fantasy" || (w.pool === "open" && !FANTASY_WORDS.test(task)));

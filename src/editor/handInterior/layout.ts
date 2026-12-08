@@ -988,27 +988,19 @@ function buildCandidatesForVariant(
   return (rowCand ? [rowCand, ...ranked.filter((c) => c !== rowCand)] : ranked).slice(0, limit);
 }
 
-const ALL_STYLE_VARIANTS: readonly InteriorStyleVariant[] = ["A", "B", "C", "D"];
-
-/** 배치 후보를 점수 순으로(낮을수록 좋다). count>1 이고 styleVariant 미지정이면 seed 에 따라 A/B/C/D 순서를 회전해 변형을 담는다. */
+/** 배치 후보를 점수 순으로(낮을수록 좋다). count>1 이고 styleVariant 미지정이면 A/B/C/D 구조·색감 변형을 차례로 담는다. */
 export function layoutCandidates(tilesetId: string, req: LayoutRequest, S: HandInteriorSpec, count = 3): LayoutCandidate[] {
-  const seedNum = typeof req.seed === "number" && Number.isFinite(req.seed) ? Math.floor(req.seed) : 1;
-  const shift = !req.styleVariant && seedNum > 1
-    ? (((seedNum - 1) % ALL_STYLE_VARIANTS.length) + ALL_STYLE_VARIANTS.length) % ALL_STYLE_VARIANTS.length
-    : 0;
-  const variants: readonly InteriorStyleVariant[] = shift === 0
-    ? ALL_STYLE_VARIANTS
-    : [...ALL_STYLE_VARIANTS.slice(shift), ...ALL_STYLE_VARIANTS.slice(0, shift)];
   if (req.styleVariant || count <= 1) {
-    return buildCandidatesForVariant(tilesetId, req, S, req.styleVariant ?? variants[0]!, count);
+    return buildCandidatesForVariant(tilesetId, req, S, req.styleVariant ?? "A", count);
   }
+  const variants: readonly InteriorStyleVariant[] = ["A", "B", "C", "D"];
   const out: LayoutCandidate[] = [];
   for (const sv of variants) {
     const cands = buildCandidatesForVariant(tilesetId, req, S, sv, 2);
     if (cands[0]) out.push(cands[0]);
   }
   if (out.length < count) {
-    for (const extra of buildCandidatesForVariant(tilesetId, req, S, variants[0]!, count)) {
+    for (const extra of buildCandidatesForVariant(tilesetId, req, S, "A", count)) {
       if (out.length >= count) break;
       if (!out.includes(extra)) out.push(extra);
     }

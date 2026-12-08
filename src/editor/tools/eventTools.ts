@@ -1572,9 +1572,10 @@ const upsertEvent: ToolDefinition = {
         const g = (pg.graphic ?? {}) as { transparent?: boolean; sprite?: unknown; appearanceId?: unknown; tileId?: number };
         // runtimeEventState.ts 는 graphic.sprite / appearanceId 만 그린다(graphic.tileId 는 런타임에서 그려지지 않는다).
         const hasVisibleGraphic = g.transparent !== true && Boolean(g.sprite || g.appearanceId);
-        if (!hasVisibleGraphic && !pg.nearSparkle && !pg.glow) {
+        // 통행 불가 칸(가구·벽·문 타일) 위의 이벤트는 타일 자체가 그림이므로 반짝임을 억지로 달지 않는다(맨바닥만).
+        if (onWalkableFloor && !hasVisibleGraphic && !pg.nearSparkle && !pg.glow) {
           pg.nearSparkle = { radius: 2 };
-          if (onWalkableFloor) pg.glow = { color: "#ffd875", radius: 1 };
+          pg.glow = { color: "#ffd875", radius: 1 };
           sparkled = true;
         }
       }
