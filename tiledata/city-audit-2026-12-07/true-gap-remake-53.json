@@ -1,0 +1,884 @@
+{
+  "schema": "oprn-city-audit-true-gap-remake/1",
+  "date": "2026-12-07",
+  "count": 53,
+  "items": [
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-surgical-cyber-chair",
+      "name": "사이버웨어 시술 로봇 체어",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-surgical-cyber-chair"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 3,
+      "fill_pct": 54.0,
+      "blk_pct": 0.0,
+      "code": "B02-147",
+      "reason": "3/4 시점은 갖췄으나 단색 블록 위주의 단순 음영이라 리퍼닥 시술실 핵심 가구로 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-cyberarm-display-case",
+      "name": "크롬 사이버암 조명 진열장",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-cyberarm-display-case"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 3,
+      "fill_pct": 80.4,
+      "blk_pct": 0.0,
+      "code": "B02-148",
+      "reason": "상단면과 진열장 질감이 단조로운 평면 코드도트 수준이라 사이버웨어 진열장으로 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-biomonitor-console",
+      "name": "생체신호 바이탈 모니터 콘솔",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-biomonitor-console"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 70.1,
+      "blk_pct": 0.0,
+      "code": "B02-149",
+      "reason": "단순 사각 면과 단조로운 음영의 코드도트 스타일이라 클리닉 핵심 장비로 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-club-speaker-stack",
+      "name": "대형 클럽 서브우퍼 스피커 스택",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-club-speaker-stack"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 3,
+      "fill_pct": 67.6,
+      "blk_pct": 0.0,
+      "code": "B02-153",
+      "reason": "우퍼 콘 입체감 없이 단순 사각 테두리로만 그린 코드도트 스타일이라 클럽 스피커로 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-triple-monitor-rig",
+      "name": "커브드 트리플 모니터 사이버덱 리그",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-triple-monitor-rig"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 2,
+      "fill_pct": 78.1,
+      "blk_pct": 0.0,
+      "code": "B02-158",
+      "reason": "단순 사각형 모니터와 평면 데스크 위주의 코드도트 스타일이라 해커 리그 핵심 기물로 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-netrunner-recliner",
+      "name": "뉴럴잭 해커 리클라이너 체어",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-netrunner-recliner"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 54.7,
+      "blk_pct": 0.0,
+      "code": "B02-159",
+      "reason": "어두운 단색 블록 위주로 인체공학적 입체감과 가죽/메탈 질감이 부족해 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-exec-leather-desk",
+      "name": "중역실 다크월넛·블랙레더 데스크",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-exec-leather-desk"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 2,
+      "fill_pct": 65.9,
+      "blk_pct": 0.0,
+      "code": "B02-165",
+      "reason": "월넛 목재·가죽 질감 없이 단순 사각 면으로만 그린 코드도트 데스크라 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-prototype-cyber-stasis-vat",
+      "name": "프로토타입 사이버체 배양 배트",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-prototype-cyber-stasis-vat"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 3,
+      "fill_pct": 67.3,
+      "blk_pct": 0.0,
+      "code": "B02-166",
+      "reason": "배양 탱크와 내부 사이버체 형태가 단순 사각형·점 수준으로 조악해 재작화 필요"
+    },
+    {
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-smart-glass-partition",
+      "name": "스마트 프로스트 글래스 파티션",
+      "role": "prop",
+      "variants": [
+        "cp-v1-in-smart-glass-partition"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 2,
+      "fill_pct": 74.0,
+      "blk_pct": 0.0,
+      "code": "B02-167",
+      "reason": "동일한 사선 반사선과 단색 프레임의 평면 코드도트 파티션이라 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-guard-mid",
+      "name": "가드레일",
+      "role": "prop",
+      "variants": [
+        "jp-st-guard-mid"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 1,
+      "fill_pct": 44.5,
+      "blk_pct": 0.0,
+      "code": "B11-048",
+      "reason": "납작한 구형 코드도트이나 일본 거리 필수 설비(가드레일)이므로 object-gen-v2 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-net-g",
+      "name": "철망 울타리",
+      "role": "prop",
+      "variants": [
+        "jp-st-net-g"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 46.5,
+      "blk_pct": 0.0,
+      "code": "B11-116",
+      "reason": "납작한 구형 체커보드 코드도트이나 일본 거리·공터 필수 설비(철망 울타리)라 재작화 권장"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-barrier--alley",
+      "name": "주차 차단기 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-barrier--alley",
+        "jp-st-barrier--earth",
+        "jp-st-barrier--forecourt",
+        "jp-st-barrier--lawn",
+        "jp-st-barrier--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 40.6,
+      "blk_pct": 0.0,
+      "code": "B11-162",
+      "reason": "단순 사각형 몸체와 투박한 단색 보라 그림자로 그린 구형 코드도트이나 필수 거리 설비(주차 차단기)라 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-cage--pave",
+      "name": "쓰레기 수거 망 · 거리 · 보도 블록 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-cage--lane",
+        "jp-st-cage--pave"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 52.7,
+      "blk_pct": 0.0,
+      "code": "B12-008",
+      "reason": "평면 격자형 코드도트이나 일본 골목 필수 기물(쓰레기 수거 망)로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-cones--alley",
+      "name": "고깔 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-cones--alley",
+        "jp-st-cones--earth",
+        "jp-st-cones--forecourt",
+        "jp-st-cones--lawn",
+        "jp-st-cones--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 1,
+      "fill_pct": 60.2,
+      "blk_pct": 0.0,
+      "code": "B12-015",
+      "reason": "2D 정면 도트와 단색 보라 그림자 띠의 구형 고깔이나 거리 필수 설비로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-gacha--alley",
+      "name": "캡슐 뽑기 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-gacha--alley",
+        "jp-st-gacha--earth",
+        "jp-st-gacha--forecourt",
+        "jp-st-gacha--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 77.3,
+      "blk_pct": 0.0,
+      "code": "B12-035",
+      "reason": "납작한 2D 정면 사각 코드도트이나 일본 거리 핵심 소품(캡슐 뽑기)으로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-heater--alley",
+      "name": "급탕기 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-heater--alley",
+        "jp-st-heater--earth",
+        "jp-st-heater--forecourt",
+        "jp-st-heater--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 52.0,
+      "blk_pct": 0.0,
+      "code": "B12-041",
+      "reason": "캘리브레이션 반려 예시와 같은 납작한 2D 정면 코드도트이나 일본 골목 필수 설비(급탕기)로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-menucase--alley",
+      "name": "음식 견본 진열장 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-menucase--alley",
+        "jp-st-menucase--earth",
+        "jp-st-menucase--forecourt",
+        "jp-st-menucase--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 47.1,
+      "blk_pct": 0.0,
+      "code": "B12-069",
+      "reason": "단순 사각 틀(fillRect)과 투박한 보라 그림자의 구형 진열장이나 일본 상점가 핵심 소품으로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-signbox--alley",
+      "name": "불 켜진 간판 상자 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-signbox--alley",
+        "jp-st-signbox--earth",
+        "jp-st-signbox--forecourt",
+        "jp-st-signbox--pave"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 47.9,
+      "blk_pct": 0.0,
+      "code": "B12-116",
+      "reason": "단순 직사각형(fillRect)과 투박한 보라 그림자 띠의 구형 입간판이나 일본 골목 필수 소품으로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-swing--alley",
+      "name": "그네 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-swing--alley",
+        "jp-st-swing--earth",
+        "jp-st-swing--forecourt",
+        "jp-st-swing--lawn",
+        "jp-st-swing--pave"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 28.2,
+      "blk_pct": 0.0,
+      "code": "B12-123",
+      "reason": "단순 직선 사각 틀(fillRect)의 2D 정면 코드도트이나 공원 필수 설비(그네)로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-st-yatai-tako--alley",
+      "name": "다코야키 노점 · 거리 · 골목 돌길 위",
+      "role": "prop",
+      "variants": [
+        "jp-st-yatai-tako--alley",
+        "jp-st-yatai-tako--earth",
+        "jp-st-yatai-tako--forecourt",
+        "jp-st-yatai-tako--lawn",
+        "jp-st-yatai-tako--pave"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 3,
+      "fill_pct": 76.6,
+      "blk_pct": 0.0,
+      "code": "B12-168",
+      "reason": "평면 2D 정면 사각 코드도트와 보라 그림자 띠의 구형 도트이나 일본 거리 핵심 소품(다코야키 노점)으로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-kamidana",
+      "name": "카미다나(神棚)",
+      "role": "prop",
+      "variants": [
+        "jp-in-kamidana"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 1,
+      "fill_pct": 54.7,
+      "blk_pct": 0.0,
+      "code": "B15-006",
+      "reason": "단색 사각형 조합의 납작한 정면형 카미다나로 3/4 입체감과 디테일이 부족한 필수 일본 기물"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-ikebana",
+      "name": "꽃꽂이(生け花)",
+      "role": "prop",
+      "variants": [
+        "jp-in-ikebana"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 1,
+      "fill_pct": 35.2,
+      "blk_pct": 0.0,
+      "code": "B15-008",
+      "reason": "단색 원형 블록과 평면 화병으로 구성된 조악한 구형 이케바나 소품"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-tv-old",
+      "name": "브라운관 TV",
+      "role": "prop",
+      "variants": [
+        "jp-in-tv-old"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 1,
+      "fill_pct": 80.5,
+      "blk_pct": 0.0,
+      "code": "B15-009",
+      "reason": "두꺼운 어두운 테두리와 단조로운 사각형 면으로 된 구형 브라운관 TV로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-fd-water-jug",
+      "name": "물병 스탠드",
+      "role": "prop",
+      "variants": [
+        "jp-in-fd-water-jug"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 66.8,
+      "blk_pct": 0.0,
+      "code": "B15-033",
+      "reason": "물병이 카운터 위 허공에 떠 있는 분리 구조이며 재질 표현이 단조로운 구형 기물"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-h2-irori",
+      "name": "이로리(화덕)",
+      "role": "prop",
+      "variants": [
+        "jp-in-h2-irori"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 1,
+      "fill_pct": 71.1,
+      "blk_pct": 0.0,
+      "code": "B15-069",
+      "reason": "두꺼운 어두운 테두리와 단조로운 사각 틀·거친 재 표현의 구형 이로리로 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-cs-scaffold",
+      "name": "비계(틀 비계 한 칸)",
+      "role": "prop",
+      "variants": [
+        "jp-in-cs-scaffold"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 59.8,
+      "blk_pct": 0.0,
+      "code": "B16-031",
+      "reason": "직선 기둥과 1px 대각선 X가새, 단색 판자로 구성된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-wh-shop-window",
+      "name": "어두운 진열창",
+      "role": "prop",
+      "variants": [
+        "jp-in-wh-shop-window"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B16-052",
+      "reason": "단순 사각 채우기와 1px 대각선 점선으로 구성된 구형 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-fr-soup-bar",
+      "name": "수프 바",
+      "role": "prop",
+      "variants": [
+        "jp-in-fr-soup-bar"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 85.2,
+      "blk_pct": 0.0,
+      "code": "B16-079",
+      "reason": "단순 사각 카운터와 기하학 솥·직선 국자로 된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-fr-gyu-pot",
+      "name": "규동 소고기 냄비대",
+      "role": "prop",
+      "variants": [
+        "jp-in-fr-gyu-pot"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 80.7,
+      "blk_pct": 0.0,
+      "code": "B16-083",
+      "reason": "단색 사각 채우기와 직선 국자·기하학 김 표현으로 된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-hs-ultrasound",
+      "name": "초음파 진단기 카트",
+      "role": "prop",
+      "variants": [
+        "jp-in-hs-ultrasound"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 76.6,
+      "blk_pct": 0.0,
+      "code": "B16-112",
+      "reason": "단색 사각 채우기와 단순 버튼 점으로 구성된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sx-xylophone",
+      "name": "실로폰(목금)",
+      "role": "prop",
+      "variants": [
+        "jp-in-sx-xylophone"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 2,
+      "fill_pct": 65.8,
+      "blk_pct": 0.0,
+      "code": "B16-126",
+      "reason": "단순 사각 틀과 직선 다리·막대 음판으로 구성된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-ox-shredder",
+      "name": "문서 파쇄기",
+      "role": "prop",
+      "variants": [
+        "jp-in-ox-shredder"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 68.8,
+      "blk_pct": 0.0,
+      "code": "B16-132",
+      "reason": "단색 사각 채우기와 단순 파쇄창으로 구성된 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-ox-water-boiler",
+      "name": "벽 전기 온수기(給湯器)",
+      "role": "prop",
+      "variants": [
+        "jp-in-ox-water-boiler"
+      ],
+      "anchor": null,
+      "w": 1,
+      "h": 2,
+      "fill_pct": 64.1,
+      "blk_pct": 0.0,
+      "code": "B16-134",
+      "reason": "단색 사각 채우기와 점 버튼으로 구성된 납작한 코드도트"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-utility-pole2",
+      "name": "전봇대(가는 기둥+완금+변압기+전선 토막)",
+      "role": "prop",
+      "variants": [
+        "jp-prop-utility-pole2"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 5,
+      "fill_pct": 32.8,
+      "blk_pct": 0.0,
+      "code": "B17-036",
+      "reason": "완금·변압기 구성은 있으나 2D 정면 납작함과 하단 점선 아티팩트가 있어 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-swing",
+      "name": "그네",
+      "role": "prop",
+      "variants": [
+        "jp-prop-swing"
+      ],
+      "anchor": null,
+      "w": 3,
+      "h": 3,
+      "fill_pct": 54.6,
+      "blk_pct": 0.0,
+      "code": "B17-040",
+      "reason": "단순 직선·사각 채우기와 하단 점선 아티팩트가 있는 구형 그네 — 공원 필수 기물"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-h",
+      "name": "생활도로 · 직선(가로)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-h"
+      ],
+      "anchor": null,
+      "w": 6,
+      "h": 4,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-021",
+      "reason": "단조로운 대각선 도트 반복 패턴과 1px 직선 차선으로만 그려진 구형 코드도트 도로 타일로 질감 재작화 필요"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-v",
+      "name": "생활도로 · 직선(세로)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-v"
+      ],
+      "anchor": null,
+      "w": 4,
+      "h": 6,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-022",
+      "reason": "단조로운 대각선 도트 반복 패턴과 1px 직선 차선으로만 그려진 구형 코드도트 세로 도로 타일"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-t-s",
+      "name": "T자 생활도로 · 남쪽 가지",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-t-s"
+      ],
+      "anchor": null,
+      "w": 12,
+      "h": 8,
+      "fill_pct": 68.8,
+      "blk_pct": 0.0,
+      "code": "B18-023",
+      "reason": "계단식 직각 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 T자 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-t-w",
+      "name": "T자 생활도로 · 서쪽 가지",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-t-w"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 12,
+      "fill_pct": 68.8,
+      "blk_pct": 0.0,
+      "code": "B18-024",
+      "reason": "계단식 직각 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 T자 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-t-n",
+      "name": "T자 생활도로 · 북쪽 가지",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-t-n"
+      ],
+      "anchor": null,
+      "w": 12,
+      "h": 8,
+      "fill_pct": 68.8,
+      "blk_pct": 0.0,
+      "code": "B18-025",
+      "reason": "계단식 직각 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 T자 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-t-e",
+      "name": "T자 생활도로 · 동쪽 가지",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-t-e"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 12,
+      "fill_pct": 68.8,
+      "blk_pct": 0.0,
+      "code": "B18-027",
+      "reason": "계단식 직각 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 T자 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-x",
+      "name": "생활도로 · 십자 교차로",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-x"
+      ],
+      "anchor": null,
+      "w": 12,
+      "h": 12,
+      "fill_pct": 58.3,
+      "blk_pct": 0.0,
+      "code": "B18-028",
+      "reason": "계단식 직각 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 십자 교차로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-crosswalk-h",
+      "name": "생활도로 · 횡단보도(가로 도로)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-crosswalk-h"
+      ],
+      "anchor": null,
+      "w": 6,
+      "h": 4,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-029",
+      "reason": "단순 사각형 횡단보도와 대각선 도트 반복 패턴의 구형 코드도트 도로 타일"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-crosswalk-v",
+      "name": "생활도로 · 횡단보도(세로 도로)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-crosswalk-v"
+      ],
+      "anchor": null,
+      "w": 4,
+      "h": 6,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-030",
+      "reason": "단순 사각형 횡단보도와 대각선 도트 반복 패턴의 구형 코드도트 세로 도로 타일"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-bend-es",
+      "name": "생활도로 · 굽은 길(동·남)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-bend-es"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 8,
+      "fill_pct": 75.0,
+      "blk_pct": 0.0,
+      "code": "B18-031",
+      "reason": "계단식 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 곡선 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-bend-sw",
+      "name": "생활도로 · 굽은 길(남·서)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-bend-sw"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 8,
+      "fill_pct": 75.0,
+      "blk_pct": 0.0,
+      "code": "B18-032",
+      "reason": "계단식 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 곡선 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-bend-wn",
+      "name": "생활도로 · 굽은 길(서·북)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-bend-wn"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 8,
+      "fill_pct": 75.0,
+      "blk_pct": 0.0,
+      "code": "B18-033",
+      "reason": "계단식 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 곡선 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-bend-ne",
+      "name": "생활도로 · 굽은 길(북·동)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-bend-ne"
+      ],
+      "anchor": null,
+      "w": 8,
+      "h": 8,
+      "fill_pct": 75.0,
+      "blk_pct": 0.0,
+      "code": "B18-034",
+      "reason": "계단식 모서리와 단조로운 아스팔트 반복 패턴의 구형 코드도트 곡선 도로"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-end-w",
+      "name": "생활도로 · 막다른 길(서쪽 끝)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-end-w"
+      ],
+      "anchor": null,
+      "w": 6,
+      "h": 4,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-035",
+      "reason": "직선 테두리와 단조로운 대각선 도트 반복 패턴의 구형 코드도트 막다른 길"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-end-n",
+      "name": "생활도로 · 막다른 길(북쪽 끝)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-end-n"
+      ],
+      "anchor": null,
+      "w": 4,
+      "h": 6,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-036",
+      "reason": "직선 테두리와 단조로운 대각선 도트 반복 패턴의 구형 코드도트 막다른 길"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-end-e",
+      "name": "생활도로 · 막다른 길(동쪽 끝)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-end-e"
+      ],
+      "anchor": null,
+      "w": 6,
+      "h": 4,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-037",
+      "reason": "직선 테두리와 단조로운 대각선 도트 반복 패턴의 구형 코드도트 막다른 길"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-lane-end-s",
+      "name": "생활도로 · 막다른 길(남쪽 끝)",
+      "role": "terrain",
+      "variants": [
+        "jp-road-lane-end-s"
+      ],
+      "anchor": null,
+      "w": 4,
+      "h": 6,
+      "fill_pct": 100.0,
+      "blk_pct": 0.0,
+      "code": "B18-038",
+      "reason": "직선 테두리와 단조로운 대각선 도트 반복 패턴의 구형 코드도트 막다른 길"
+    },
+    {
+      "tilesetId": "jp_city",
+      "kitId": "jp-mirror2",
+      "name": "커브미러(주황, 둘)",
+      "role": "prop",
+      "variants": [
+        "jp-mirror2"
+      ],
+      "anchor": null,
+      "w": 2,
+      "h": 3,
+      "fill_pct": 45.8,
+      "blk_pct": 0.0,
+      "code": "B18-080",
+      "reason": "단조로운 원형·직선 fillRect로 그린 납작한 구형 코드도트 2구 커브미러로 재작화 필요"
+    }
+  ]
+}
