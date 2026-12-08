@@ -1,0 +1,50 @@
+{
+  "schema": "oprn-store-pack/1",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 1733,
+  "packs": [
+    {
+      "category": "j01_inaka_farm",
+      "packId": "jp-j01-inaka-farm",
+      "nameKo": "일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계",
+      "sprites": 100,
+      "tiles": 522,
+      "sheetSize": [
+        384,
+        352
+      ],
+      "sheetSha256": "d50482c549e359ce109ceb14e6fa7522151aa462588e534a7ad020f18f5897ec",
+      "previewSha256": "78ef7517e781f7162028b15425d639e4d132376e2fe7cc80e567631959e17926",
+      "distDir": "tiledata/jp-objects/j01_inaka_farm/dist-pack"
+    },
+    {
+      "category": "j02_inaka_road_bus",
+      "packId": "jp-j02-inaka-road-bus",
+      "nameKo": "일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판",
+      "sprites": 100,
+      "tiles": 623,
+      "sheetSize": [
+        384,
+        416
+      ],
+      "sheetSha256": "d656cdcd5a248d03d46eb332ea44f6bd013e9a60618c907ec10420aae191b439",
+      "previewSha256": "1a7e196ab20e17ead67a94a8f2baea64cddf94ebbcc1ed8e4af1e271d5d45145",
+      "distDir": "tiledata/jp-objects/j02_inaka_road_bus/dist-pack"
+    },
+    {
+      "category": "j03_shrine_temple_jizo",
+      "packId": "jp-j03-shrine-temple-jizo",
+      "nameKo": "일본 신사·절·도리이·에마·오미쿠지·지장보살·이나리 여우·신목",
+      "sprites": 100,
+      "tiles": 588,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "sheetSha256": "3b9b2ae4bac1e5d48079166c2f2287460468273de8a46ac11ebbd91fce36a40e",
+      "previewSha256": "44fe65eefc4100775488562b7e77c05484076b26c60cb332d400886a17297138",
+      "distDir": "tiledata/jp-objects/j03_shrine_temple_jizo/dist-pack"
+    }
+  ]
+}

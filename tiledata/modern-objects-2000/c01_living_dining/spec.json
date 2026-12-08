@@ -1,0 +1,2895 @@
+{
+  "packId": "mo2k-c01-living-dining",
+  "title": "현대 오브젝트 2000 C01 — 현대 거실·다이닝 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (현대 거실·다이닝, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C01 (현대 거실·다이닝), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c01",
+    "3/4",
+    "object-gen-v2",
+    "실내",
+    "거실",
+    "다이닝",
+    "가구"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c01-sofa-fabric-3s",
+      "name": "패브릭 3인 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "패브릭 3인 소파 (현대 거실·다이닝 · c01_b01) — Warm oatmeal/beige 3-seat modern fabric sofa with plump seat cushions, low wooden legs, 2 accent throw pillows",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "패브릭 3인 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-sofa-leather-3s",
+      "name": "브라운 가죽 3인 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "브라운 가죽 3인 소파 (현대 거실·다이닝 · c01_b01) — Rich cognac brown tufted leather 3-seat sofa with rolled armrests and crisp specular highlights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "브라운 가죽 3인 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-sofa-velvet-2s",
+      "name": "에메랄드 벨벳 2인 소파",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에메랄드 벨벳 2인 소파 (현대 거실·다이닝 · c01_b01) — Deep teal-emerald velvet loveseat with brass hairpin legs and scalloped stitched backrest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "에메랄드 벨벳 2인 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-sofa-sectional-l",
+      "name": "L자 카우치 소파",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "L자 카우치 소파 (현대 거실·다이닝 · c01_b01) — Modern charcoal-grey L-shaped sectional sofa with right-side chaise lounge and warm terracotta cushion",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "L자 카우치 소파"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-sofa-modular-1s",
+      "name": "모듈형 1인 암체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모듈형 1인 암체어 (현대 거실·다이닝 · c01_b01) — Chunky cream boucle 1-seat lounge armchair with wide cushioned armrests and thick seat depth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모듈형 1인 암체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-recliner-leather",
+      "name": "가죽 리클라이너 체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 리클라이너 체어 (현대 거실·다이닝 · c01_b01) — Plush dark espresso leather recliner chair with thick headrest pillow and side lever",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "가죽 리클라이너 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-ottoman-round",
+      "name": "원형 패브릭 오토만",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원형 패브릭 오토만 (현대 거실·다이닝 · c01_b01) — Round tufted mustard-ochre fabric footstool ottoman with elliptical 3/4 top cushion and short wood feet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원형 패브릭 오토만"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-ottoman-storage",
+      "name": "수납형 직사각 오토만",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "수납형 직사각 오토만 (현대 거실·다이닝 · c01_b01) — Rectangular navy-blue stitched leather storage ottoman bench with hinged padded top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "수납형 직사각 오토만"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-daybed-modern",
+      "name": "모던 데이베드 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 데이베드 소파 (현대 거실·다이닝 · c01_b01) — Mid-century oak-frame daybed with sage mattress cushion and cylindrical bolster pillows on both ends",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모던 데이베드 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-beanbag-lounge",
+      "name": "대형 빈백 라운지 체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 빈백 라운지 체어 (현대 거실·다이닝 · c01_b01) — Slouchy warm-terracotta canvas beanbag lounge chair with soft cloth folds and grounded shadow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 빈백 라운지 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-tv-stand-oak",
+      "name": "원목 슬라이딩 TV장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 슬라이딩 TV장 (현대 거실·다이닝 · c01_b02) — Mid-century warm oak lowboard TV console with slatted wood sliding doors, deep 6px top, tapered legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 슬라이딩 TV장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-tv-oled-65",
+      "name": "65인치 OLED TV & 장식장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "65인치 OLED TV & 장식장 (현대 거실·다이닝 · c01_b02) — Low matte-slate media console (deep 6px top + soundbar) topped with a SLIM 1-2px thin-bezel 65-inch glowing OLED TV",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "65인치 OLED TV & 장식장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-tv-easel-stand",
+      "name": "이젤 스탠드 프레임 TV",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이젤 스탠드 프레임 TV (현대 거실·다이닝 · c01_b02) — Gallery-style thin flatscreen art TV displaying sunset painting on a wooden tripod easel stand (Class B slim screen)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "이젤 스탠드 프레임 TV"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-turntable-console",
+      "name": "LP 턴테이블 오디오장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LP 턴테이블 오디오장 (현대 거실·다이닝 · c01_b02) — Walnut vinyl record cabinet storing colorful LP spines below, topped with open dust-cover turntable spinning a black vinyl",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "LP 턴테이블 오디오장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-hifi-tower-spk",
+      "name": "하이파이 톨보이 스피커",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "하이파이 톨보이 스피커 (현대 거실·다이닝 · c01_b02) — Sleek walnut-and-black floorstanding Hi-Fi tower speaker with dual gold-ring drivers and clean 4px top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "하이파이 톨보이 스피커"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-soundbar-sub",
+      "name": "사운드바 & 우퍼 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "사운드바 & 우퍼 세트 (현대 거실·다이닝 · c01_b02) — Matte-black Dolby soundbar paired beside a compact cube wireless subwoofer with subtle LED indicator",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "사운드바 & 우퍼 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-console-gaming-tv",
+      "name": "콘솔 게임기 TV 셋업",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘솔 게임기 TV 셋업 (현대 거실·다이닝 · c01_b02) — Modern white-and-wood TV unit with next-gen white vertical game console, two controllers on top, slim thin-bezel TV showing RPG UI",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "콘솔 게임기 TV 셋업"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-cd-vinyl-rack",
+      "name": "LP·CD 수직 진열 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "LP·CD 수직 진열 선반 (현대 거실·다이닝 · c01_b02) — Tall 4-tier walnut record shelf packed with tilted vinyl sleeves, headphones hanging on side hook",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "LP·CD 수직 진열 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-projector-table",
+      "name": "미니 빔프로젝터 테이블",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "미니 빔프로젝터 테이블 (현대 거실·다이닝 · c01_b02) — Compact tripod side table holding a crisp white mini home-cinema projector with glowing glass lens",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "미니 빔프로젝터 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-retro-amp-stack",
+      "name": "빈티지 진공관 앰프장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빈티지 진공관 앰프장 (현대 거실·다이닝 · c01_b02) — Brushed-silver vintage audio receiver with warm glowing VU meters & orange vacuum tubes atop a dark walnut rack",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "빈티지 진공관 앰프장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-coffee-tbl-wood",
+      "name": "원목 거실 커피테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 거실 커피테이블 (현대 거실·다이닝 · c01_b03) — Warm walnut rectangular coffee table with deep 7px tabletop holding art book, ceramic mug, remote control, lower shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 거실 커피테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-coffee-tbl-glass",
+      "name": "유리 상판 커피테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 상판 커피테이블 (현대 거실·다이닝 · c01_b03) — Sleek chrome-frame tempered glass coffee table showing translucent sky sheen, magazine visible on lower oak shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "유리 상판 커피테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-coffee-tbl-marble",
+      "name": "대리석 원형 소파테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 원형 소파테이블 (현대 거실·다이닝 · c01_b03) — Round cream-veined marble coffee table on matte gold geometric legs with small brass tray and candle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대리석 원형 소파테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-coffee-tbl-lift",
+      "name": "리프트업 수납 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "리프트업 수납 테이블 (현대 거실·다이닝 · c01_b03) — Modern white-and-oak coffee table with raised tray surface holding a laptop and snack bowl",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "리프트업 수납 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-side-tbl-round",
+      "name": "원형 원목 협탁",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원형 원목 협탁 (현대 거실·다이닝 · c01_b03) — Small round oak side table with raised lip, teacup, and tripod splayed legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원형 원목 협탁"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-side-tbl-cshape",
+      "name": "C자형 소파 사이드테이블",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "C자형 소파 사이드테이블 (현대 거실·다이닝 · c01_b03) — Slim black-metal C-shaped slide-under side table with thin oak top holding smartphone and iced coffee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "C자형 소파 사이드테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-nesting-tables",
+      "name": "네스팅 이중 테이블",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "네스팅 이중 테이블 (현대 거실·다이닝 · c01_b03) — Two overlapping round Scandinavian wood-and-white nesting tables at staggered heights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "네스팅 이중 테이블"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-entry-console",
+      "name": "현관 대리석 콘솔테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 대리석 콘솔테이블 (현대 거실·다이닝 · c01_b03) — Slim hallway console table with white marble top, black steel frame, ceramic vase, key tray, and woven basket below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "현관 대리석 콘솔테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-bar-cart-gold",
+      "name": "골드 홈바 트롤리 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골드 홈바 트롤리 카트 (현대 거실·다이닝 · c01_b03) — 2-tier brass rolling bar cart with crystal whiskey decanter, wine glasses, cocktail shaker, and caster wheels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "골드 홈바 트롤리 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-magazine-rack",
+      "name": "원목 잡지 꽂이 스탠드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 잡지 꽂이 스탠드 (현대 거실·다이닝 · c01_b03) — A-frame walnut and canvas sling magazine holder filled with colorful design magazines",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 잡지 꽂이 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-tbl-6p",
+      "name": "6인용 원목 식탁",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "6인용 원목 식탁 (현대 거실·다이닝 · c01_b04) — Generous 6-seat warm oak dining table with deep tabletop, woven table runner, fruit bowl, and solid square legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "6인용 원목 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-tbl-4p",
+      "name": "4인용 화이트 세라믹 식탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "4인용 화이트 세라믹 식탁 (현대 거실·다이닝 · c01_b04) — Clean 4-seat white ceramic-top dining table with oak trestle legs, place mats, and ceramic pitcher",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "4인용 화이트 세라믹 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-tbl-round",
+      "name": "원형 카페형 다이닝 식탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 카페형 다이닝 식탁 (현대 거실·다이닝 · c01_b04) — Round 4-seat walnut pedestal dining table with small flower vase at center",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원형 카페형 다이닝 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-chair-oak",
+      "name": "원목 다이닝 체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 다이닝 체어 (현대 거실·다이닝 · c01_b04) — Scandinavian curved-back oak dining chair with padded cream seat cushion and clean 3/4 legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 다이닝 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-chair-uphol",
+      "name": "패브릭 식탁 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "패브릭 식탁 의자 (현대 거실·다이닝 · c01_b04) — Modern sage-green upholstered dining chair with slim black steel legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "패브릭 식탁 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-bench",
+      "name": "원목 다이닝 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 다이닝 벤치 (현대 거실·다이닝 · c01_b04) — Long solid-oak dining bench with 5px top plank, chamfered edge, and splayed wooden legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 다이닝 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-high-chair-baby",
+      "name": "유아용 원목 하이체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "유아용 원목 하이체어 (현대 거실·다이닝 · c01_b04) — Nordic wooden baby high chair with small white feeding tray, footrest, and splayed A-frame legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "유아용 원목 하이체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dining-set-4p",
+      "name": "4인 식탁 풀세트(상차림)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "4인 식탁 풀세트(상차림) (현대 거실·다이닝 · c01_b04) — Complete 4-seat dining table set with neatly tucked chairs, steaming stew pot, plates, and chopsticks on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "4인 식탁 풀세트(상차림)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-breakfast-nook",
+      "name": "미니 2인 브런치 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "미니 2인 브런치 테이블 (현대 거실·다이닝 · c01_b04) — Cozy 2-seat square bistro oak dining table with pancakes, orange juice, and warm sunlight highlight",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "미니 2인 브런치 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-sideboard-buffet",
+      "name": "다이닝 뷔페 사이드보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다이닝 뷔페 사이드보드 (현대 거실·다이닝 · c01_b04) — Wide walnut dining credenza with 3 cabinet doors, deep top displaying coffee pot, fruit basket, and framed print",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "다이닝 뷔페 사이드보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-bookcase-tall",
+      "name": "원목 5단 거실 책장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 5단 거실 책장 (현대 거실·다이닝 · c01_b05) — Tall 5-shelf warm oak bookcase packed with colorful books, bookends, and small trailing ivy plant",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 5단 거실 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-display-vitrine",
+      "name": "유리 피규어 장식장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 피규어 장식장 (현대 거실·다이닝 · c01_b05) — Tall glass-door collector display cabinet with warm LED downlight illuminating miniature models and trophies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "유리 피규어 장식장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-china-cabinet",
+      "name": "식기 유리 찬장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "식기 유리 찬장 (현대 거실·다이닝 · c01_b05) — Classic cream-painted upper glass hutch cabinet displaying blue-and-white porcelain plates and tea sets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "식기 유리 찬장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-modular-cube-3x3",
+      "name": "3×3 모듈 큐브 수납장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "3×3 모듈 큐브 수납장 (현대 거실·다이닝 · c01_b05) — Modern white 3x3 cube shelving unit mixing woven rattan baskets, vinyl records, and decor pieces",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "3×3 모듈 큐브 수납장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-fireplace-modern",
+      "name": "모던 전기 벽난로장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 전기 벽난로장 (현대 거실·다이닝 · c01_b05) — Sleek white-marble-and-slate modern fireplace mantel with glowing orange ember hearth and framed art above",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모던 전기 벽난로장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-wall-shelf-unit",
+      "name": "우드 스틸 랙 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우드 스틸 랙 선반 (현대 거실·다이닝 · c01_b05) — Open matte-black steel ladder shelf with 4 oak planks holding plants, speakers, and ceramics",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "우드 스틸 랙 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-chest-living",
+      "name": "미드센추리 6칸 서랍장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미드센추리 6칸 서랍장 (현대 거실·다이닝 · c01_b05) — Warm teak 6-drawer living room chest with brass pulls, deep tabletop holding lamp and ceramic bust",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "미드센추리 6칸 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-shoe-cabinet-ent",
+      "name": "현관 신발장 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 신발장 벤치 (현대 거실·다이닝 · c01_b05) — Entryway slatted-wood shoe storage cabinet with cushioned bench top and umbrella stand beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "현관 신발장 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-umbrella-stand",
+      "name": "세라믹 우산꽂이",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "세라믹 우산꽂이 (현대 거실·다이닝 · c01_b05) — Fluted navy-ceramic entryway umbrella stand holding a clear vinyl umbrella and a red folded umbrella",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "세라믹 우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-coat-rack-tree",
+      "name": "원목 스탠드 옷걸이",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 스탠드 옷걸이 (현대 거실·다이닝 · c01_b05) — Tall turned-wood coat tree stand draped with a beige trench coat, scarf, and tote bag on top hooks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 스탠드 옷걸이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-lamp-arc-floor",
+      "name": "아치형 플로어 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "아치형 플로어 스탠드 (현대 거실·다이닝 · c01_b06) — Iconic mid-century curved brass arc floor lamp with heavy marble base and glowing warm dome shade",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "아치형 플로어 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-lamp-tripod-wood",
+      "name": "삼각대 패브릭 장스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 패브릭 장스탠드 (현대 거실·다이닝 · c01_b06) — Warm oak tripod floor lamp with cylindrical cream linen shade casting a soft top glow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "삼각대 패브릭 장스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-lamp-mushroom",
+      "name": "머쉬룸 테이블 램프",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "머쉬룸 테이블 램프 (현대 거실·다이닝 · c01_b06) — Glossy amber-orange mid-century glass mushroom lamp on a compact base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "머쉬룸 테이블 램프"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-ac-stand-tower",
+      "name": "스탠드형 타워 에어컨",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드형 타워 에어컨 (현대 거실·다이닝 · c01_b06) — Sleek matte-white cylindrical-front Korean tower air conditioner with dual circular air vents and cyan temp LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "스탠드형 타워 에어컨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-air-purifier",
+      "name": "원통형 공기청정기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원통형 공기청정기 (현대 거실·다이닝 · c01_b06) — Modern white perforated cylindrical air purifier with top circular grille and glowing green air-quality ring",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원통형 공기청정기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-robot-vac-dock",
+      "name": "로봇청소기 & 클린스테이션",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "로봇청소기 & 클린스테이션 (현대 거실·다이닝 · c01_b06) — Compact white auto-empty docking tower with sleek circular matte-black robot vacuum docked at base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "로봇청소기 & 클린스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-humidifier-tower",
+      "name": "타워형 가습기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "타워형 가습기 (현대 거실·다이닝 · c01_b06) — Slim white ultrasonic mist humidifier with subtle cool blue water-level window and fine mist top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "타워형 가습기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-fan-standing",
+      "name": "모던 스탠드 선풍기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 스탠드 선풍기 (현대 거실·다이닝 · c01_b06) — Minimalist matte-white standing circulator fan with slim pole, round caged blades, and weighted round base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모던 스탠드 선풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-heater-oil",
+      "name": "라디에이터 전기 히터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "라디에이터 전기 히터 (현대 거실·다이닝 · c01_b06) — Classic cream finned oil-filled electric space heater on caster wheels with amber power switch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "라디에이터 전기 히터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dehumidifier",
+      "name": "이동식 제습기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 제습기 (현대 거실·다이닝 · c01_b06) — Compact boxy white-and-silver portable dehumidifier with top louvre vent, handle, and water tank window",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "이동식 제습기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-monstera",
+      "name": "대형 몬스테라 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 몬스테라 화분 (현대 거실·다이닝 · c01_b07) — Lush fenestrated Monstera deliciosa with layered broad tropical leaves in a fluted terracotta pot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 몬스테라 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-fiddle-fig",
+      "name": "떡갈고무나무 대형 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "떡갈고무나무 대형 화분 (현대 거실·다이닝 · c01_b07) — Tall indoor Fiddle-Leaf Fig tree with sculpted broad green leaf clusters in a woven seagrass basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "떡갈고무나무 대형 화분"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-olive-tree",
+      "name": "실내 올리브나무 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "실내 올리브나무 화분 (현대 거실·다이닝 · c01_b07) — Graceful silvery-green indoor olive tree in a cream stoneware pot on a low wooden plant stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "실내 올리브나무 화분"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-palm-areca",
+      "name": "아레카야자 실내 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "아레카야자 실내 화분 (현대 거실·다이닝 · c01_b07) — Feathery arching Areca palm fronds bursting from a matte-white cylindrical planter",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "아레카야자 실내 화분"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-snake",
+      "name": "산세베리아 화분",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "산세베리아 화분 (현대 거실·다이닝 · c01_b07) — Upright sword-shaped variegated snake plant leaves in a minimalist concrete pot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "산세베리아 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-cactus-tall",
+      "name": "대형 선인장 테라코타",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 선인장 테라코타 (현대 거실·다이닝 · c01_b07) — Sculptural ribbed columnar cactus with side arm in a warm clay pot topped with white pebbles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 선인장 테라코타"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-stand-3tier",
+      "name": "3단 원목 화분 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "3단 원목 화분 스탠드 (현대 거실·다이닝 · c01_b07) — Stepped wooden plant stand holding trailing pothos, succulent pot, and small ceramic watering can",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "3단 원목 화분 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-plant-terrarium",
+      "name": "대형 유리 테라리움",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 유리 테라리움 (현대 거실·다이닝 · c01_b07) — Glass geometric dome terrarium on walnut stand containing lush moss, ferns, and mini pebbles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 유리 테라리움"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-vase-pampas",
+      "name": "팜파스 대형 바닥 화병",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "팜파스 대형 바닥 화병 (현대 거실·다이닝 · c01_b07) — Tall matte-cream ceramic floor vase filled with fluffy warm-beige pampas grass plumes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "팜파스 대형 바닥 화병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-aquarium-living",
+      "name": "대형 수초 어항 수조장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 수초 어항 수조장 (현대 거실·다이닝 · c01_b07) — Modern dark-oak cabinet supporting a bright cyan-lit planted freshwater aquarium with driftwood and tiny neon fish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 수초 어항 수조장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-art-frame-large",
+      "name": "대형 추상화 액자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 추상화 액자 (현대 거실·다이닝 · c01_b08) — Large slim-oak framed modern abstract canvas painting in terracotta, navy, and cream tones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 추상화 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-art-triptych",
+      "name": "3연작 갤러리 월 액자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "3연작 갤러리 월 액자 (현대 거실·다이닝 · c01_b08) — Three aligned slim-framed botanical and landscape prints forming a curated gallery wall",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "3연작 갤러리 월 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-mirror-arch-wall",
+      "name": "아치형 골드 벽거울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아치형 골드 벽거울 (현대 거실·다이닝 · c01_b08) — Arched brass-framed living room wall mirror with clean diagonal glass reflection sheen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "아치형 골드 벽거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-clock-pendulum",
+      "name": "모던 벽걸이 진자시계",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 벽걸이 진자시계 (현대 거실·다이닝 · c01_b08) — Minimalist walnut-and-brass wall clock with crisp white dial and small brass pendulum",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모던 벽걸이 진자시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-clock-round-big",
+      "name": "대형 미니멀 원형 벽시계",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "대형 미니멀 원형 벽시계 (현대 거실·다이닝 · c01_b08) — Crisp oversized matte-white round wall clock with bold hands and warm oak rim",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "대형 미니멀 원형 벽시계"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-curtain-sheer",
+      "name": "쉬폰 이중 커튼(좌우)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쉬폰 이중 커튼(좌우) (현대 거실·다이닝 · c01_b08) — Floor-to-ceiling pleated warm-linen drape framing airy sunlit sheer curtains on a slim rod",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "쉬폰 이중 커튼(좌우)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-blinds-wood",
+      "name": "우드 베네시안 블라인드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우드 베네시안 블라인드 (현대 거실·다이닝 · c01_b08) — Warm walnut slatted window blinds partially tilted with sunlit horizontal highlight lines",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "우드 베네시안 블라인드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-wall-shelves-deco",
+      "name": "벽걸이 무지주 선반",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벽걸이 무지주 선반 (현대 거실·다이닝 · c01_b08) — Floating oak wall shelf holding tiny trailing ivy, framed postcard, and ceramic candle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "벽걸이 무지주 선반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-tapestry-woven",
+      "name": "마크라메 월 행잉",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마크라메 월 행잉 (현대 거실·다이닝 · c01_b08) — Handwoven cream-and-ochre macrame fiber wall hanging suspended from a wooden dowel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "마크라메 월 행잉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-wall-tv-mount",
+      "name": "벽걸이 75인치 시네마 TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 75인치 시네마 TV (현대 거실·다이닝 · c01_b08) — Ultra-thin wall-mounted 75-inch flatscreen OLED TV displaying atmospheric city nightscape",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "벽걸이 75인치 시네마 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-rug-persian-lg",
+      "name": "빈티지 패턴 거실 러그",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빈티지 패턴 거실 러그 (현대 거실·다이닝 · c01_b09) — Flat floor-layer warm rust-and-navy woven Persian living room rug with subtle fringed edges",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "빈티지 패턴 거실 러그"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-rug-checker-mod",
+      "name": "모던 체커보드 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 체커보드 러그 (현대 거실·다이닝 · c01_b09) — Flat floor-layer cream-and-sage plush checkerboard tufted living room rug",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "모던 체커보드 러그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-rug-jute-round",
+      "name": "원형 라탄 황마 러그",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 라탄 황마 러그 (현대 거실·다이닝 · c01_b09) — Flat floor-layer braided natural-jute circular rug with concentric woven texture",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원형 라탄 황마 러그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-piano-upright",
+      "name": "거실 업라이트 피아노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거실 업라이트 피아노 (현대 거실·다이닝 · c01_b09) — Glossy ebony-black upright piano with sheet music stand, crisp ivory keys, brass pedals, and matching bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "거실 업라이트 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-guitar-stand-amp",
+      "name": "어쿠스틱 기타 & 미니앰프",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "어쿠스틱 기타 & 미니앰프 (현대 거실·다이닝 · c01_b09) — Warm spruce acoustic guitar resting on an A-frame stand beside a vintage tweed practice amp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "어쿠스틱 기타 & 미니앰프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-cat-tower-wood",
+      "name": "원목 대형 캣타워",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 대형 캣타워 (현대 거실·다이닝 · c01_b09) — Multi-level birch wood cat tree with sisal scratching posts, clear acrylic bowl, and cozy top perch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "원목 대형 캣타워"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-dog-bed-plush",
+      "name": "반려견 쿠션 침대",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "반려견 쿠션 침대 (현대 거실·다이닝 · c01_b09) — Bolstered oatmeal-and-navy plush dog bed with small squeaky bone toy tucked inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "반려견 쿠션 침대"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-homecafe-cart",
+      "name": "홈카페 캡슐 머신장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홈카페 캡슐 머신장 (현대 거실·다이닝 · c01_b09) — Compact oak home-cafe sideboard holding espresso capsule machine, ceramic mugs, and syrup bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "홈카페 캡슐 머신장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-wine-cooler-mini",
+      "name": "가정용 미니 와인셀러",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 미니 와인셀러 (현대 거실·다이닝 · c01_b09) — Matte-black glass-door wine fridge showing glowing warm-lit wooden racks with wine bottles inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "가정용 미니 와인셀러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-boardgame-table",
+      "name": "보드게임 세팅 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보드게임 세팅 테이블 (현대 거실·다이닝 · c01_b09) — Warm square wood table set mid-game with colorful board map, wooden meeples, dice, and snack bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "보드게임 세팅 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-folding-screen",
+      "name": "라탄 3단 접이식 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "라탄 3단 접이식 파티션 (현대 거실·다이닝 · c01_b10) — 3-panel arched oak-and-cane rattan folding room divider standing in gentle zig-zag depth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "라탄 3단 접이식 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-floor-cushion-set",
+      "name": "좌식 방석 & 미니 소반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "좌식 방석 & 미니 소반 (현대 거실·다이닝 · c01_b10) — Low round Korean/Japanese tea table flanked by two plump indigo and mustard floor cushions",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "좌식 방석 & 미니 소반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-basket-blanket",
+      "name": "담요 라탄 바구니",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "담요 라탄 바구니 (현대 거실·다이닝 · c01_b10) — Woven seagrass laundry/throw basket overflowing with a folded chunky knit cream blanket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "담요 라탄 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-stool-wooden",
+      "name": "스태킹 원목 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "스태킹 원목 스툴 (현대 거실·다이닝 · c01_b10) — Minimalist round birch 4-legged stool with crisp 4px top seat and angled legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "스태킹 원목 스툴"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-massage-chair",
+      "name": "프리미엄 안마의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "프리미엄 안마의자 (현대 거실·다이닝 · c01_b10) — Sculpted champagne-and-espresso full-body robotic massage chair with footrest and side control panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "프리미엄 안마의자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-diffuser-tray",
+      "name": "디퓨저 & 캔들 트레이",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "디퓨저 & 캔들 트레이 (현대 거실·다이닝 · c01_b10) — Small oval marble tray holding reed diffuser bottle, lit pillar candle, and miniature ceramic dish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "디퓨저 & 캔들 트레이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-globe-stand",
+      "name": "앤틱 스탠드 지구본",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "앤틱 스탠드 지구본 (현대 거실·다이닝 · c01_b10) — Floor-standing brass-meridian vintage world globe on a turned walnut tripod stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "앤틱 스탠드 지구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-trash-bin-modern",
+      "name": "센서형 스테인리스 휴지통",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "센서형 스테인리스 휴지통 (현대 거실·다이닝 · c01_b10) — Sleek brushed-steel rectangular smart trash bin with dark sensor lid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "센서형 스테인리스 휴지통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-wall-intercom",
+      "name": "거실 스마트 월패드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "거실 스마트 월패드 (현대 거실·다이닝 · c01_b10) — Flush-mounted modern Korean apartment smart home wallpad screen with glowing home UI",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "거실 스마트 월패드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c01-tea-set-tray",
+      "name": "다도 티세트 원목 쟁반",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "다도 티세트 원목 쟁반 (현대 거실·다이닝 · c01_b10) — Rectangular walnut serving tray holding ceramic teapot, two matching teacups, and small wagashi plate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c01_living_dining",
+        "실내",
+        "거실",
+        "다이닝",
+        "가구",
+        "다도 티세트 원목 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

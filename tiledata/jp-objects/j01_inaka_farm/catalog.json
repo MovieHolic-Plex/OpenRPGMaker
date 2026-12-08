@@ -1,0 +1,158 @@
+{
+  "category": "j01_inaka_farm",
+  "nameKo": "일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "total": 100,
+  "batches": {
+    "j01_b01": {
+      "title": "허수아비(案山子) & 조류·유해조수 퇴치 바리에이션 10종",
+      "items": [
+        { "id": "jp-j01-scarecrow-classic", "nameKo": "전통 삿갓·유카타 허수아비(案山子)", "w": 1, "h": 2, "formClass": "C", "brief": "Classic Japanese rural scarecrow with conical sedge hat (sugegasa), he-no-he-no-mo-he-ji cloth face, indigo yukata, and bamboo cross arms" },
+        { "id": "jp-j01-scarecrow-raincoat", "nameKo": "노란 우비·빨간 모자 농촌 허수아비", "w": 1, "h": 2, "formClass": "C", "brief": "Weathered bright-yellow farm rain slicker and red cap scarecrow propped on bamboo pole over a rice ridge" },
+        { "id": "jp-j01-scarecrow-sailor", "nameKo": "낡은 교복·밀짚모자 괴담풍 허수아비", "w": 1, "h": 2, "formClass": "C", "brief": "Uncanny Japanese countryside folklore scarecrow wearing a faded navy school uniform, red scarf, and tilted straw hat" },
+        { "id": "jp-j01-scarecrow-broken", "nameKo": "쓰러진 낡은 허수아비 & 까마귀", "w": 2, "h": 2, "formClass": "C", "brief": "Toppled weathered straw scarecrow tilted sideways into tall paddy weeds with scattered straw and a perched black crow" },
+        { "id": "jp-j01-scarecrow-pair", "nameKo": "시골 축제 부부 짚 허수아비 한 쌍", "w": 2, "h": 2, "formClass": "C", "brief": "Cheerful Japanese village scarecrow-contest couple dressed in vermilion and indigo happi festival coats with straw hats" },
+        { "id": "jp-j01-bird-cd-line", "nameKo": "참새 퇴치 반짝이 CD·빨간테이프 줄", "w": 3, "h": 1, "formClass": "C", "brief": "Three slender bamboo field stakes strung with glinting silver optical CD discs and red reflective bird-scare tape" },
+        { "id": "jp-j01-bird-balloon-eye", "nameKo": "논밭 조류퇴치 노란 눈알 풍선", "w": 2, "h": 2, "formClass": "C", "brief": "Iconic Japanese yellow predatory-eye bird-repellent balloon tethered to a tall bamboo pole with fluttering red tail streamers" },
+        { "id": "jp-j01-crow-net-frame", "nameKo": "밭작물 초록 방조망 아치 프레임", "w": 3, "h": 2, "formClass": "C", "brief": "Emerald agricultural bird-protection mesh net draped neatly over arched white PVC garden hoops above leafy crops" },
+        { "id": "jp-j01-boar-electric-fence", "nameKo": "산간 멧돼지 방지 전기울타리 & 주의판", "w": 3, "h": 2, "formClass": "C", "brief": "Mountain-edge rural wild-boar electric wire fence on fiberglass posts featuring a vivid yellow warning placard" },
+        { "id": "jp-j01-pinwheel-stakes", "nameKo": "두더지 퇴치 컬러 바람개비 말뚝", "w": 2, "h": 1, "formClass": "C", "brief": "Two bright pinwheel-spinner pest-deterrent stakes (red/white & blue/yellow) planted along a mossy field ridge" }
+      ]
+    },
+    "j01_b02": {
+      "title": "일본 농기계·트랙터·경운기·이앙기·콤바인 바리에이션 10종",
+      "items": [
+        { "id": "jp-j01-tractor-red-s", "nameKo": "주홍색 일본 소형 트랙터(측면 우향)", "w": 3, "h": 2, "formClass": "A", "brief": "Kubota-style vermilion-red compact Japanese paddy tractor facing right with black ROPS rollbar, rear rotary tiller, and muddy lug tires" },
+        { "id": "jp-j01-tractor-blue-s", "nameKo": "파란색 일본 캐노피 트랙터(측면 좌향)", "w": 3, "h": 2, "formClass": "A", "brief": "Iseki-style cobalt-blue compact Japanese farm tractor facing left with white sun canopy roof, exhaust pipe, and deep-tread wheels" },
+        { "id": "jp-j01-tractor-rusty-s", "nameKo": "잡초·덩굴 덮인 버려진 녹슨 폐트랙터", "w": 3, "h": 2, "formClass": "A", "brief": "Abandoned rusted vintage orange-brown Japanese tractor with flat tire half-swallowed by creeping green ivy and tall weeds" },
+        { "id": "jp-j01-tractor-front-n", "nameKo": "주홍색 일본 트랙터 정면 주차(2×3)", "w": 2, "h": 3, "formClass": "A", "brief": "Vermilion-red compact Japanese farm tractor parked facing down showing sloped hood, twin round headlights, steering wheel, and rear tiller" },
+        { "id": "jp-j01-tiller-walk-red", "nameKo": "보행형 빨간 소형 경운기(耕運機)", "w": 2, "h": 2, "formClass": "C", "brief": "Classic Japanese walk-behind vermilion hand-cultivator tiller with twin long handlebars, engine housing, and steel rotary blades" },
+        { "id": "jp-j01-tiller-trailer-s", "nameKo": "경운기 + 볏가마 적재 나무 트레일러", "w": 4, "h": 2, "formClass": "A", "brief": "Nostalgic rural Japanese walk-behind cultivator hitched to a weathered wooden cargo cart piled with brown rice sacks" },
+        { "id": "jp-j01-rice-transplanter", "nameKo": "모판 적재 일본 4조 이앙기(田植機)", "w": 3, "h": 2, "formClass": "A", "brief": "Crisp white-and-emerald Japanese 4-row riding paddy rice transplanter loaded with slanted lush green seedling mats" },
+        { "id": "jp-j01-combine-harvester", "nameKo": "일본 궤도형 소형 콤바인 수확기", "w": 4, "h": 3, "formClass": "A", "brief": "Compact Japanese vermilion-and-cream rubber-tracked paddy combine harvester with harvest header, grain hopper, and discharge auger" },
+        { "id": "jp-j01-grass-mower-trim", "nameKo": "논두렁 예초기(草刈り機)·기름통 세트", "w": 2, "h": 1, "formClass": "C", "brief": "Japanese ridge-trimming long-shaft brush cutter resting beside a red gasoline can, mesh-visor helmet, and ear protectors" },
+        { "id": "jp-j01-rice-huller-shed", "nameKo": "농가 탈곡기·정미기 & 현미 포대", "w": 3, "h": 2, "formClass": "A", "brief": "Galvanized-steel and teal rural Japanese rice huller/threshing machine with overhead hopper chute and stacked kraft rice sacks" }
+      ]
+    },
+    "j01_b03": {
+      "title": "논 수로·물꼬·배수문·펌프·우물·대나무수로 10종",
+      "items": [
+        { "id": "jp-j01-sluice-gate-iron", "nameKo": "콘크리트 농수로 철제 핸들 수문(水門)", "w": 2, "h": 2, "formClass": "A", "brief": "Concrete Japanese paddy irrigation canal sluice gate with tall threaded steel spindle and weathered vermilion handwheel" },
+        { "id": "jp-j01-sluice-gate-wood", "nameKo": "전통 나무판자 논 물꼬·수로 보", "w": 2, "h": 2, "formClass": "A", "brief": "Mossy stone-walled rural irrigation channel fitted with removable weathered cedar water-diversion planks and trickling water" },
+        { "id": "jp-j01-paddy-inlet-pipe", "nameKo": "물 쏟아지는 논 급수관 파이프", "w": 2, "h": 1, "formClass": "C", "brief": "Grey PVC agricultural irrigation inlet pipe mounted in grassy bank gushing clear sparkling water onto dark paddy soil" },
+        { "id": "jp-j01-canal-plank-bridge", "nameKo": "농수로 좁은 나무판자 외나무다리", "w": 3, "h": 2, "formClass": "A", "brief": "Weathered twin-plank cedar agricultural footbridge spanning a concrete farm irrigation ditch with grassy banks" },
+        { "id": "jp-j01-canal-concrete-slab", "nameKo": "농로 콘크리트 수로 다리 & 반사봉", "w": 3, "h": 2, "formClass": "A", "brief": "Precast grey concrete rural lane culvert bridge slab flanked by mossy ditch walls and two white-and-red edge reflector posts" },
+        { "id": "jp-j01-water-pump-engine", "nameKo": "논밭 양수기 엔진펌프 & 파란 호스", "w": 2, "h": 2, "formClass": "C", "brief": "Compact red portable gasoline irrigation water pump in a steel roll-cage with coiled bright-blue lay-flat discharge hose" },
+        { "id": "jp-j01-bamboo-flume-kakehi", "nameKo": "산골 대나무 물홈통(筧) & 돌 물받이", "w": 3, "h": 2, "formClass": "C", "brief": "Rustic split-bamboo mountain-spring water trough supported on crossed bamboo poles trickling into a mossy stone basin" },
+        { "id": "jp-j01-farm-well-handpump", "nameKo": "시골 녹색 수동 작두펌프(手押しポンプ)", "w": 2, "h": 2, "formClass": "C", "brief": "Nostalgic dark-green cast-iron manual lever water pump mounted on a round mossy stone well apron with wooden bucket" },
+        { "id": "jp-j01-rainwater-drum-blue", "nameKo": "밭가 빗물받이 파란 드럼통 & 물뿌리개", "w": 2, "h": 2, "formClass": "A", "brief": "Blue 200L rural agricultural rainwater storage drum with wooden dipper beside two green plastic garden watering cans" },
+        { "id": "jp-j01-irrigation-valve-box", "nameKo": "밭 수도꼭지·감긴 호스·고무장화", "w": 2, "h": 2, "formClass": "A", "brief": "Concrete rural field faucet post with brass tap, coiled emerald garden hose, and a pair of muddy rubber boots" }
+      ]
+    },
+    "j01_b04": {
+      "title": "무인 야채 판매대(無人販売所) & 마을 직판장 바리에이션 10종",
+      "items": [
+        { "id": "jp-j01-mujin-stand-wood", "nameKo": "전통 목조 무인 야채판매대(100円)", "w": 3, "h": 2, "formClass": "A", "brief": "Iconic Japanese countryside wooden unmanned veggie stand with hand-painted '100' board, daikon, tomatoes, cucumbers, and red coin box" },
+        { "id": "jp-j01-mujin-stand-tin", "nameKo": "함석지붕 귤·양배추 무인판매대", "w": 3, "h": 2, "formClass": "A", "brief": "Weathered corrugated-tin roof roadside farm stand stocked with red-netted mikan oranges, green cabbages, and tin money tube" },
+        { "id": "jp-j01-mujin-stand-empty", "nameKo": "매진(売切) 팻말 걸린 빈 무인판매대", "w": 3, "h": 2, "formClass": "A", "brief": "Late-afternoon sold-out rural unmanned veggie stall with wooden 'sold-out' sign, empty woven baskets, and locked metal coin box" },
+        { "id": "jp-j01-mujin-stand-locker", "nameKo": "일본 시골 코인로커형 직판 자판기", "w": 3, "h": 3, "formClass": "A", "brief": "Modern rural Japanese glass-door coin-locker farmstand cabinet filled with strawberry packs, eggs, and bagged veggies" },
+        { "id": "jp-j01-mujin-stand-flowers", "nameKo": "길가 무인 생화 꽃다발 판매대", "w": 2, "h": 2, "formClass": "A", "brief": "Charming small roofed roadside unmanned cut-flower stand with buckets overflowing with sunflowers, cosmos, and white mums" },
+        { "id": "jp-j01-mujin-stand-eggs", "nameKo": "시골 양계장 유정란 무인판매대", "w": 2, "h": 2, "formClass": "A", "brief": "Cozy timber farm-lane fresh-egg unmanned shelf stocked with brown egg cartons, painted chicken sign, and coin box" },
+        { "id": "jp-j01-mujin-stand-melon", "nameKo": "여름 길가 수박·멜론 천막 직판대", "w": 3, "h": 2, "formClass": "A", "brief": "Striped-awning summer countryside roadside stall piled high with dark-striped green watermelons and boxed sweet melons" },
+        { "id": "jp-j01-mujin-stand-bamboo", "nameKo": "봄 산촌 죽순·산나물 무인판매대", "w": 2, "h": 2, "formClass": "A", "brief": "Spring mountain-village wooden shelf selling freshly dug brown bamboo shoots (takenoko), wild greens, and old metal scale" },
+        { "id": "jp-j01-mujin-stand-abandoned", "nameKo": "덩굴 감긴 버려진 폐 무인판매대", "w": 3, "h": 2, "formClass": "A", "brief": "Abandoned crooked unmanned roadside farm stall swallowed by creeping green ivy with rusted tin roof and broken wooden crates" },
+        { "id": "jp-j01-farm-nobori-flags", "nameKo": "시골 직판장 노보리 깃발 2개(야채·직판)", "w": 2, "h": 3, "formClass": "C", "brief": "Pair of tall fluttering Japanese vertical nobori flags (emerald fresh-produce & crimson farm-direct) in weighted water bases" }
+      ]
+    },
+    "j01_b05": {
+      "title": "벼 건조(はざ掛け)·짚더미·비닐하우스·모판 10종",
+      "items": [
+        { "id": "jp-j01-hazakake-gold", "nameKo": "가을 황금 볏단 걸이(はざ掛け)", "w": 4, "h": 2, "formClass": "C", "brief": "Sunlit autumn Japanese crossed-bamboo drying rack (hazakake) draped heavily with thick golden harvested rice sheaves" },
+        { "id": "jp-j01-hazakake-empty", "nameKo": "수확 후 빈 대나무 볏단 건조대", "w": 4, "h": 2, "formClass": "C", "brief": "Post-harvest bare A-frame crossed bamboo drying rack poles standing empty with dangling hemp twine over autumn ground" },
+        { "id": "jp-j01-wara-nio-stack", "nameKo": "전통 원뿔형 짚가리(わらぼっち)", "w": 2, "h": 2, "formClass": "C", "brief": "Traditional conical Japanese bundled rice-straw stack (warabocchi) tied tightly with rope around a projecting center bamboo pole" },
+        { "id": "jp-j01-hay-rolls-white", "nameKo": "흰 비닐 곤포 사일리지 & 건초더미", "w": 3, "h": 2, "formClass": "A", "brief": "Two crisp white-wrapped cylindrical silage hay bales (marshmallow rolls) beside a golden bound straw bale" },
+        { "id": "jp-j01-rice-seedling-trays", "nameKo": "봄 모내기용 벼 모판(苗箱) 적재대", "w": 3, "h": 2, "formClass": "A", "brief": "Spring paddy-edge staging rack lined with bright emerald-green rice seedling trays (naebako) ready for planting" },
+        { "id": "jp-j01-mini-tunnel-hoop", "nameKo": "밭 소형 아치형 비닐 터널 하우스", "w": 3, "h": 2, "formClass": "A", "brief": "Low translucent arched agricultural plastic cold-frame tunnel covering neat rows of strawberries and spinach" },
+        { "id": "jp-j01-greenhouse-vent-fan", "nameKo": "비닐하우스 환기팬·등유 온풍기", "w": 2, "h": 2, "formClass": "A", "brief": "Agricultural greenhouse galvanized louvered exhaust fan unit standing beside a red industrial kerosene heater" },
+        { "id": "jp-j01-greenhouse-torn", "nameKo": "찢어진 방치 폐 비닐하우스 골조", "w": 4, "h": 3, "formClass": "A", "brief": "Abandoned weathered greenhouse steel pipe arches with tattered flapping white plastic sheets and tall invading weeds" },
+        { "id": "jp-j01-rice-sacks-pallet", "nameKo": "팔레트 위 30kg 현미 쌀포대 더미", "w": 3, "h": 2, "formClass": "A", "brief": "Neat stack of 30kg brown Japanese kraft paper rice sacks stamped with dark emblem on a timber pallet under blue tarp edge" },
+        { "id": "jp-j01-paddy-work-tent", "nameKo": "모내기 농번기 파란 그늘막·보온통", "w": 3, "h": 2, "formClass": "A", "brief": "Fold-out blue field-edge rest canopy sheltering a red water jug, straw hats, cooler box, and folded towels" }
+      ]
+    },
+    "j01_b06": {
+      "title": "밭작물·과수·지지대·여름~가을 시골 작물 10종",
+      "items": [
+        { "id": "jp-j01-tomato-bamboo-trellis", "nameKo": "대나무 A형 토마토 덩굴 지지대", "w": 3, "h": 2, "formClass": "C", "brief": "Classic Japanese crossed-bamboo garden trellis overflowing with green vines, bright red summer tomatoes, and yellow blossoms" },
+        { "id": "jp-j01-cucumber-net-arch", "nameKo": "오이·고야(여주) 아치형 그물 덩굴", "w": 3, "h": 3, "formClass": "C", "brief": "Tall arched emerald garden netting lush with broad leaves, hanging green cucumbers, and bitter-melon vines" },
+        { "id": "jp-j01-daikon-rack-dry", "nameKo": "겨울 단무지용 무(大根) 건조대", "w": 3, "h": 2, "formClass": "C", "brief": "Traditional Japanese winter countryside wooden drying rack hung with neat rows of pale ivory-white daikon radishes" },
+        { "id": "jp-j01-persimmon-tree-aut", "nameKo": "가을 홍시 주렁주렁 시골 감나무(3×4)", "w": 3, "h": 4, "formClass": "C", "urbanClass": "tree-boulevard", "brief": "Iconic gnarled Japanese countryside persimmon tree (kaki) with 7-9 organic layered foliage clusters (zero lollipop!) dotted with glowing orange persimmons" },
+        { "id": "jp-j01-mikan-tree-citrus", "nameKo": "언덕 과수원 귤(みかん) 나무(2×3)", "w": 2, "h": 3, "formClass": "C", "urbanClass": "tree-sidewalk", "brief": "Compact sunny Japanese hillside tangerine orchard tree with organic dark-green leaf clusters dotted with bright orange mikan fruits" },
+        { "id": "jp-j01-grape-arbor-trellis", "nameKo": "시골 포도밭 거봉 포도 덩굴 시렁", "w": 4, "h": 3, "formClass": "C", "brief": "Timber-and-wire rural Japanese vineyard pergola roofed with dappled green vine leaves and heavy purple grape clusters" },
+        { "id": "jp-j01-tea-bush-rows", "nameKo": "시즈오카풍 녹차밭 둥근 차나무 줄", "w": 3, "h": 2, "formClass": "A", "brief": "Sculpted parallel rows of lush rounded emerald Japanese green-tea bushes (chabatake) with crisp leaf texture and furrow shadows" },
+        { "id": "jp-j01-watermelon-patch", "nameKo": "밀짚 위 여름 줄무늬 수박 밭", "w": 3, "h": 2, "formClass": "C", "brief": "Sunlit summer garden mound sprawled with curled vines and three plump striped green watermelons cushioned on golden straw" },
+        { "id": "jp-j01-sunflower-cluster", "nameKo": "여름방학 시골 울타리 해바라기 군락", "w": 3, "h": 2, "formClass": "C", "brief": "Nostalgic tall golden-yellow summer sunflowers nodding warmly beside a weathered rustic cedar farm fence" },
+        { "id": "jp-j01-pumpkin-cabbage-bed", "nameKo": "양배추·단호박·가지 농가 밭이랑", "w": 3, "h": 2, "formClass": "A", "brief": "Neat dark-soil raised Japanese home vegetable bed crowded with round green cabbages, dark kabocha squash, and purple eggplants" }
+      ]
+    },
+    "j01_b07": {
+      "title": "축사·닭장·양봉·시골 동물 시설 10종",
+      "items": [
+        { "id": "jp-j01-chicken-coop-wood", "nameKo": "시골 농가 나무 닭장 & 암탉", "w": 3, "h": 2, "formClass": "A", "brief": "Charming weathered timber-and-mesh backyard chicken coop with sloped corrugated tin roof, nest box, and pecking white/red hens" },
+        { "id": "jp-j01-chicken-feed-zone", "nameKo": "마당 닭 모이통·암탉·병아리 무리", "w": 2, "h": 2, "formClass": "C", "brief": "Farmyard galvanized poultry feeder and waterer surrounded by two plump hens and three tiny golden chicks" },
+        { "id": "jp-j01-beehive-boxes-jp", "nameKo": "산골 양봉 벌통 3단 & 훈연기", "w": 3, "h": 2, "formClass": "A", "brief": "Three pale-cream wooden Japanese mountain apiary beehive boxes resting on concrete blocks beside a steel bee smoker" },
+        { "id": "jp-j01-goat-tether-shed", "nameKo": "시골 밭가 작은 염소 오두막 & 염소", "w": 3, "h": 2, "formClass": "A", "brief": "Rustic small wooden lean-to goat shelter with hay manger, metal pail, and friendly white goat resting in shade" },
+        { "id": "jp-j01-cattle-trough-hay", "nameKo": "목장 소 물통·건초 여물통 세트", "w": 3, "h": 2, "formClass": "A", "brief": "Heavy galvanized steel livestock water trough paired with a slatted timber hay rack stuffed with golden fodder" },
+        { "id": "jp-j01-paddy-duck-house", "nameKo": "친환경 논 오리(合鴨) 집 & 오리", "w": 2, "h": 2, "formClass": "A", "brief": "Cute miniature pitched-roof wooden paddy-duck shelter hut with plank ramp and a pair of dabbling white/brown ducks" },
+        { "id": "jp-j01-shiba-doghouse-farm", "nameKo": "농가 마당 시바견 개집(ポチ) & 시바", "w": 2, "h": 2, "formClass": "A", "brief": "Classic Japanese farmhouse yard cedar doghouse with tiled eaves, red food bowl, and curled happy orange Shiba Inu dog" },
+        { "id": "jp-j01-feed-barrel-sacks", "nameKo": "축사 파란 사료통·배합사료 포대", "w": 2, "h": 2, "formClass": "A", "brief": "Blue lidded livestock feed drum beside stacked paper grain sacks, metal scoop, and white mineral salt block" },
+        { "id": "jp-j01-farm-milk-cans", "nameKo": "목장 길가 알루미늄 우유통(집유대)", "w": 2, "h": 2, "formClass": "C", "brief": "Three gleaming vintage aluminum rural dairy milk churn cans standing on a weathered wooden roadside milk-pickup stand" },
+        { "id": "jp-j01-barn-wheelbarrow-hay", "nameKo": "건초 가득 낡은 파란 외바퀴 수레", "w": 2, "h": 2, "formClass": "C", "brief": "Rust-flecked blue steel Japanese farm wheelbarrow heaped with golden hay, three-prong pitchfork, and hemp rope" }
+      ]
+    },
+    "j01_b08": {
+      "title": "농가 창고·장작·비료·곶감·마당 생활기물 10종",
+      "items": [
+        { "id": "jp-j01-firewood-shed-full", "nameKo": "지붕 있는 농가 장작더미 & 도끼 그루터기", "w": 3, "h": 2, "formClass": "A", "brief": "Weathered timber-and-tin roofed firewood rack packed tightly with split oak logs beside a chopping stump and embedded red axe" },
+        { "id": "jp-j01-compost-bin-wood", "nameKo": "밭가 2칸 나무 퇴비함 & 쇠스랑", "w": 3, "h": 2, "formClass": "A", "brief": "Twin-bay rustic cedar-slat agricultural compost enclosure brimming with rich dark humus, dry leaves, and leaning pitchfork" },
+        { "id": "jp-j01-fertilizer-stack-tarp", "nameKo": "파란 천막(블루시트)·타이어 덮은 비료더미", "w": 3, "h": 2, "formClass": "A", "brief": "Iconic Japanese farmyard stack of fertilizer sacks draped with a vivid blue poly tarp weighted down by old black tires" },
+        { "id": "jp-j01-pesticide-sprayer-tk", "nameKo": "농업용 500L 물탱크(로링탱크) & 분무호스", "w": 2, "h": 2, "formClass": "A", "brief": "White/yellow 500L ribbed agricultural water tank mounted on a metal skid with coiled yellow pressure-sprayer hose" },
+        { "id": "jp-j01-farm-tool-rack-wall", "nameKo": "농가 외벽 괭이·갈퀴·낫·밀짚모자 거치대", "w": 3, "h": 2, "formClass": "B", "brief": "Farmhouse barn wall rack neatly hung with Japanese kuwa hoes, bamboo rakes, sickles, conical straw hat, and apron" },
+        { "id": "jp-j01-persimmon-hang-eave", "nameKo": "가을 농가 처마 주황 곶감(干し柿) 발", "w": 3, "h": 2, "formClass": "B", "brief": "Nostalgic autumn farmhouse timber frame strung with glowing vertical curtains of peeled orange hanging persimmons (hoshigaki)" },
+        { "id": "jp-j01-outdoor-sink-wash", "nameKo": "농가 마당 야외 콘크리트 야채 세척대", "w": 3, "h": 2, "formClass": "A", "brief": "Classic Japanese rural concrete outdoor washbasin (soto-nagashi) with brass tap, scrubbed white daikon, and green colander" },
+        { "id": "jp-j01-oil-drum-burn-can", "nameKo": "농가 마당 그을린 소각 드럼통 & 나뭇가지", "w": 2, "h": 2, "formClass": "C", "brief": "Soot-darkened rusted steel farmyard burn barrel (drum-kan) with faint ash embers and bundled dry twigs beside it" },
+        { "id": "jp-j01-propane-gas-cages", "nameKo": "시골 주택 외벽 회색 LP 프로판 가스통 2개", "w": 2, "h": 2, "formClass": "A", "brief": "Quintessential Japanese countryside pair of tall grey LP propane gas cylinders chained cleanly against a base with brass manifold" },
+        { "id": "jp-j01-kerosene-tank-home", "nameKo": "시골 농가 실외 등유 탱크(홈탱크) & 빨간통", "w": 2, "h": 2, "formClass": "A", "brief": "Elevated cream-white steel residential heating-kerosene tank on legs with red 18L kerosene poly-cans tucked underneath" }
+      ]
+    },
+    "j01_b09": {
+      "title": "산촌·임업·방재무선·마을경계·시골 안내 10종",
+      "items": [
+        { "id": "jp-j01-log-pile-forestry", "nameKo": "산촌 임도 삼나무 통나무 적재더미", "w": 4, "h": 2, "formClass": "A", "brief": "Mountain forestry-road landing stacked high with freshly cut Japanese cedar logs showing warm pale cut ends and bark" },
+        { "id": "jp-j01-shiitake-log-rack", "nameKo": "숲가 참나무 표고버섯 재배 원목(ほだ木)", "w": 3, "h": 2, "formClass": "C", "brief": "Shady woodland-edge slanted rows of mossy oak hodagi logs sprouting plump brown shiitake mushrooms" },
+        { "id": "jp-j01-charcoal-kiln-dome", "nameKo": "산골 전통 흙·돌 숯가마(炭窯)", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional Japanese mountain clay-and-stone domed charcoal kiln with arched dark firebox, chimney pipe, and stacked oak" },
+        { "id": "jp-j01-bear-warning-sign", "nameKo": "산길 노란 곰 출몰 주의(クマ注意) 표지판", "w": 2, "h": 2, "formClass": "B", "brief": "Vivid yellow Japanese mountain-village roadside warning sign depicting a black bear silhouette on a weathered cedar post" },
+        { "id": "jp-j01-village-welcome-pole", "nameKo": "시골 마을 경계 원목 환영 기둥", "w": 2, "h": 3, "formClass": "C", "brief": "Tall carved-cedar Japanese rural village entrance boundary marker post flanked by mossy boulders and wildflowers" },
+        { "id": "jp-j01-agri-notice-board", "nameKo": "농협(JA)·마을회관 지붕형 목조 게시판", "w": 3, "h": 2, "formClass": "B", "brief": "Small-roofed timber rural village notice board pinned with harvest flyers, agricultural maps, and weather notices" },
+        { "id": "jp-j01-disaster-siren-pole", "nameKo": "시골 방재행정무선 확성기 기둥(5시 차임)", "w": 2, "h": 4, "formClass": "C", "brief": "Iconic Japanese countryside steel municipal disaster-radio speaker mast topped with 4 white trumpet horns and grey control box" },
+        { "id": "jp-j01-snow-depth-pole", "nameKo": "산간 도로 빨간·흰 줄무늬 적설계(積雪標)", "w": 1, "h": 3, "formClass": "C", "brief": "Tall red-and-white banded Japanese mountain-pass roadside snow-depth gauge marker pole with reflective top arrow" },
+        { "id": "jp-j01-hillside-stone-ret", "nameKo": "다랑논 언덕 이끼 돌축대(石垣) 섹션", "w": 4, "h": 2, "formClass": "A", "brief": "Terraced Japanese rural hillside mossy dry-stone retaining wall topped with grassy turf, wild ferns, and PVC drainage pipes" },
+        { "id": "jp-j01-farm-gate-chain", "nameKo": "임도·산길 출입금지 빨간흰색 차단봉", "w": 3, "h": 2, "formClass": "C", "brief": "Weathered red-and-white striped tubular steel mountain forestry-road vehicle barrier gate with padlock and warning sign" }
+      ]
+    },
+    "j01_b10": {
+      "title": "시골 여름방학·논두렁 생활 마이크로 비네트 10종",
+      "items": [
+        { "id": "jp-j01-harvest-baskets-jp", "nameKo": "대나무 바구니 갓 딴 가지·토마토·오이", "w": 2, "h": 1, "formClass": "C", "brief": "Woven bamboo harvest baskets brimming with glossy purple eggplants, bright red tomatoes, and crisp green cucumbers" },
+        { "id": "jp-j01-rubber-boots-hose", "nameKo": "진흙 묻은 농촌 고무장화·밀짚모자·낫", "w": 2, "h": 1, "formClass": "C", "brief": "Mud-splattered dark-green Japanese farm rubber boots standing beside a straw sunhat, cotton work gloves, and curved sickle" },
+        { "id": "jp-j01-watermelon-bucket-w", "nameKo": "우물물 대야에 띄운 수박 & 라무네 병", "w": 2, "h": 1, "formClass": "C", "brief": "Iconic Japanese summer rural vignette: galvanized wash tub filled with cool water chilling a striped green watermelon and blue Ramune bottles" },
+        { "id": "jp-j01-mosquito-coil-porch", "nameKo": "툇마루 돼지 모기향(蚊取り豚)·부채·보리차", "w": 2, "h": 1, "formClass": "C", "brief": "Classic Japanese summer engawa veranda cluster: white ceramic pig mosquito-coil burner with smoke wisp, round uchiwa fan, and glass of barley tea" },
+        { "id": "jp-j01-bug-net-cage-summer", "nameKo": "여름방학 잠자리채·곤충채집통(장수풍뎅이)", "w": 2, "h": 1, "formClass": "C", "brief": "Boku no Natsuyasumi kid's summer vignette: green bug-catching net, clear plastic insect cage with beetle, and straw hat" },
+        { "id": "jp-j01-rice-balls-thermos", "nameKo": "논두렁 새참 삼각김밥(오니기리)·보온병", "w": 2, "h": 1, "formClass": "C", "brief": "Paddy-ridge break-time woven mat laid with nori-wrapped triangular onigiri rice balls, yellow takuan pickles, and retro green thermos" },
+        { "id": "jp-j01-crate-mikan-stack", "nameKo": "귤 가득 쌓인 노란 농업용 플라스틱 콘테나", "w": 2, "h": 2, "formClass": "A", "brief": "Two stacked vivid yellow ventilated Japanese agricultural harvest crates overflowing with bright orange mikan tangerines" },
+        { "id": "jp-j01-old-tire-planter", "nameKo": "시골 마당 하얀 폐타이어 메리골드 화단", "w": 2, "h": 1, "formClass": "C", "brief": "Nostalgic countryside yard white-painted old tractor tire used as a flower ring bursting with bright orange marigolds and cosmos" },
+        { "id": "jp-j01-wild-lycoris-clump", "nameKo": "논두렁 붉은 피안화(彼岸花) 군락", "w": 2, "h": 1, "formClass": "C", "brief": "Dramatic Japanese autumn paddy-ridge cluster of vivid crimson spider lilies (higanbana) blooming beside a mossy field stone" },
+        { "id": "jp-j01-farm-cat-nap-straw", "nameKo": "햇볕 드는 짚단 위 낮잠 자는 삼색 고양이", "w": 2, "h": 1, "formClass": "C", "brief": "Peaceful rural Japan vignette: plump calico cat curled asleep atop a sunlit golden straw bundle beside a terracotta pot" }
+      ]
+    }
+  }
+}

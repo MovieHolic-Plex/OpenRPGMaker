@@ -1,0 +1,3111 @@
+{
+  "packId": "mo2k-c08-office-cowork",
+  "title": "현대 오브젝트 2000 C08 — 오피스·스타트업·회의실 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (오피스·스타트업·회의실, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C08 (오피스·스타트업·회의실), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c08",
+    "3/4",
+    "object-gen-v2",
+    "업무",
+    "오피스",
+    "회의실",
+    "스타트업"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c08-desk-dual-mon",
+      "name": "듀얼모니터 오피스 워크스테이션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "듀얼모니터 오피스 워크스테이션 (오피스·스타트업·회의실 · c08_b01) — Clean white modern office desk with slim dual monitors displaying code/charts, keyboard, coffee mug, and rolling mesh chair",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "듀얼모니터 오피스 워크스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-cubicle-4",
+      "name": "4인 파티션 오픈 오피스 데스크",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "4인 파티션 오픈 오피스 데스크 (오피스·스타트업·회의실 · c08_b01) — Four-seat modern startup bench desk divided by low fabric acoustic screens with slim laptops, monitors, and office chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "4인 파티션 오픈 오피스 데스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-lshape-dev",
+      "name": "L자형 개발자 코너 워크스테이션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "L자형 개발자 코너 워크스테이션 (오피스·스타트업·회의실 · c08_b01) — L-shaped walnut-and-black developer desk with ultrawide monitor, vertical code display, mechanical keyboard, and desk plant",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "L자형 개발자 코너 워크스테이션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-standing-adj",
+      "name": "전동 스탠딩 모션데스크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전동 스탠딩 모션데스크 (오피스·스타트업·회의실 · c08_b01) — Elevated height-adjustable motorized oak standing desk with slim laptop on riser, monitor, and anti-fatigue floor mat",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "전동 스탠딩 모션데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-cubicle-part",
+      "name": "하이파티션 1인 오피스 큐비클",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하이파티션 1인 오피스 큐비클 (오피스·스타트업·회의실 · c08_b01) — Classic grey-fabric corporate office cubicle partition enclosing a compact computer desk, sticky notes, and file tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "하이파티션 1인 오피스 큐비클"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-architect",
+      "name": "디자이너·건축가 대형 도면책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "디자이너·건축가 대형 도면책상 (오피스·스타트업·회의실 · c08_b01) — Wide pale-wood studio drafting table spread with architectural blueprints, Pantone swatch book, stylus tablet, and swing lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "디자이너·건축가 대형 도면책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-trading-4m",
+      "name": "금융 트레이딩 4모니터 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금융 트레이딩 4모니터 데스크 (오피스·스타트업·회의실 · c08_b01) — Dark finance-office desk topped with a crisp 2x2 quad array of slim stock-chart monitors glowing green and red",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "금융 트레이딩 4모니터 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-chair-ergo-mesh",
+      "name": "인체공학 메쉬 오피스 체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "인체공학 메쉬 오피스 체어 (오피스·스타트업·회의실 · c08_b01) — High-back charcoal ergonomic mesh office swivel chair with headrest, armrests, and 5-star chrome caster base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "인체공학 메쉬 오피스 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-pedestal-drawer",
+      "name": "이동식 3단 오피스 서랍통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 3단 오피스 서랍통 (오피스·스타트업·회의실 · c08_b01) — Compact matte-white steel under-desk 3-drawer rolling filing pedestal with key lock and top tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "이동식 3단 오피스 서랍통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-partition-screen",
+      "name": "흡음 펠트 이동식 오피스 파티션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흡음 펠트 이동식 오피스 파티션 (오피스·스타트업·회의실 · c08_b01) — Freestanding sage-and-slate acoustic felt room divider screen on slim steel T-feet for open-plan offices",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "흡음 펠트 이동식 오피스 파티션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-conf-table-long",
+      "name": "8인용 대형 컨퍼런스 회의테이블",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "8인용 대형 컨퍼런스 회의테이블 (오피스·스타트업·회의실 · c08_b02) — Long walnut corporate boardroom table with center power-hub strip, spider conference phone, notebooks, and 6 chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "8인용 대형 컨퍼런스 회의테이블"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-conf-table-round",
+      "name": "4인 원형 미팅룸 테이블 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "4인 원형 미팅룸 테이블 세트 (오피스·스타트업·회의실 · c08_b02) — Bright round Scandinavian meeting table surrounded by 4 sage-teal molded chairs with open laptop and water carafe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "4인 원형 미팅룸 테이블 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-whiteboard-roll",
+      "name": "이동식 대형 화이트보드(마커·포스트잇)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 대형 화이트보드(마커·포스트잇) (오피스·스타트업·회의실 · c08_b02) — Slim rolling aluminum-frame office whiteboard covered with flowcharts, colorful sticky notes, and marker tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "이동식 대형 화이트보드(마커·포스트잇)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-glass-kanban-brd",
+      "name": "스타트업 칸반 유리보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스타트업 칸반 유리보드 (오피스·스타트업·회의실 · c08_b02) — Wall-mounted frosted glass agile sprint board organized into 3 neat columns of yellow, pink, and blue sticky notes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 칸반 유리보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-smart-tv-cart",
+      "name": "이동식 회의용 대형 스마트TV 스탠드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 회의용 대형 스마트TV 스탠드 (오피스·스타트업·회의실 · c08_b02) — Ultra-slim conference presentation display mounted on a rolling matte-black A-frame cart with webcam bar and pie chart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "이동식 회의용 대형 스마트TV 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-proj-screen-wall",
+      "name": "회의실 전동 프로젝터 스크린",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "회의실 전동 프로젝터 스크린 (오피스·스타트업·회의실 · c08_b02) — Pulled-down matte-white corporate projection screen showing a crisp bar-graph slide deck in a dark top casing",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "회의실 전동 프로젝터 스크린"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-podium-lecture",
+      "name": "세미나·타운홀 발표 연단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "세미나·타운홀 발표 연단 (오피스·스타트업·회의실 · c08_b02) — Modern oak-and-steel presentation lectern with gooseneck microphone, open laptop, and glass of water",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "세미나·타운홀 발표 연단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-flipchart-easel",
+      "name": "브레인스토밍 플립차트 이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "브레인스토밍 플립차트 이젤 (오피스·스타트업·회의실 · c08_b02) — Tripod office presentation easel holding a large paper flipchart pad sketched with mind-map diagrams",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "브레인스토밍 플립차트 이젤"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-video-conf-bar",
+      "name": "화상회의 테이블 콘솔 & 스피커폰",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화상회의 테이블 콘솔 & 스피커폰 (오피스·스타트업·회의실 · c08_b02) — Compact glass-top huddle desk holding a slim video-call display, wide-angle camera bar, and touch controller puck",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "화상회의 테이블 콘솔 & 스피커폰"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-room-tablet-sign",
+      "name": "회의실 예약 현황 벽걸이 태블릿",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "회의실 예약 현황 벽걸이 태블릿 (오피스·스타트업·회의실 · c08_b02) — Wall-mounted sleek meeting-room booking tablet glowing green/red LED strip beside room name plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "회의실 예약 현황 벽걸이 태블릿"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-exec-desk-ceo",
+      "name": "대표이사 중역용 대형 원목책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대표이사 중역용 대형 원목책상 (오피스·스타트업·회의실 · c08_b03) — Prestigious dark mahogany executive CEO desk with leather blotter, slim ultrawide display, brass nameplate, and lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "대표이사 중역용 대형 원목책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-exec-chair-leath",
+      "name": "임원용 블랙 가죽 중역의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "임원용 블랙 가죽 중역의자 (오피스·스타트업·회의실 · c08_b03) — Plush high-back tufted charcoal-leather executive swivel armchair with polished aluminum armrests and base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원용 블랙 가죽 중역의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-exec-credenza",
+      "name": "임원실 고급 사이드보드 & 트로피장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "임원실 고급 사이드보드 & 트로피장 (오피스·스타트업·회의실 · c08_b03) — Low walnut executive credenza cabinet displaying gold company awards, framed diploma, and brass table lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 고급 사이드보드 & 트로피장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-exec-sofa-set",
+      "name": "접견실 블랙 가죽 소파 & 유리탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "접견실 블랙 가죽 소파 & 유리탁자 (오피스·스타트업·회의실 · c08_b03) — Formal dark-leather 3-seat executive reception sofa paired with a smoked-glass coffee table and tea service",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "접견실 블랙 가죽 소파 & 유리탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-exec-bookcase",
+      "name": "임원실 원목 법률·경영 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "임원실 원목 법률·경영 서가 (오피스·스타트업·회의실 · c08_b03) — Tall dark-walnut executive glass-front bookcase filled with leather-bound reference volumes, globe, and folders",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 원목 법률·경영 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-office-safe-box",
+      "name": "대표실 디지털 대형 내화금고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대표실 디지털 대형 내화금고 (오피스·스타트업·회의실 · c08_b03) — Heavy slate-steel corporate fireproof safe with digital keypad, brushed handle wheel, and bolted base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "대표실 디지털 대형 내화금고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-flag-stand-corp",
+      "name": "임원실 국기·사기 실내 게양대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "임원실 국기·사기 실내 게양대 (오피스·스타트업·회의실 · c08_b03) — Polished brass indoor corporate flagpole stand draping a deep navy company banner with gold finial",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 국기·사기 실내 게양대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-golf-putt-mat",
+      "name": "임원실 실내 골프 퍼팅 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "임원실 실내 골프 퍼팅 매트 (오피스·스타트업·회의실 · c08_b03) — Roll-out emerald indoor office golf putting green with ball-return cup, white golf balls, and leaning putter",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 실내 골프 퍼팅 매트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-coat-rack-exec",
+      "name": "임원실 원목 수트·코트 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "임원실 원목 수트·코트 스탠드 (오피스·스타트업·회의실 · c08_b03) — Refined walnut valet coat rack holding a tailored navy suit jacket, striped tie, and leather briefcase at base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 원목 수트·코트 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-art-frame-office",
+      "name": "임원실 대형 추상화 액자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "임원실 대형 추상화 액자 (오피스·스타트업·회의실 · c08_b03) — Bold mid-century modern framed geometric abstract canvas painting in warm ochre, navy, and cream tones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "임원실 대형 추상화 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-reception-desk",
+      "name": "사옥 로비 대리석 리셉션 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사옥 로비 대리석 리셉션 데스크 (오피스·스타트업·회의실 · c08_b04) — Sleek white-marble and warm-wood corporate lobby reception counter with slim dual monitors, orchid pot, and badge tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사옥 로비 대리석 리셉션 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-speedgate-turn",
+      "name": "사옥 출입카드 스피드게이트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사옥 출입카드 스피드게이트 (오피스·스타트업·회의실 · c08_b04) — Brushed stainless corporate lobby security flap turnstile with glowing green RFID badge reader and clear glass wings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사옥 출입카드 스피드게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-visitor-kiosk",
+      "name": "방문자 무인 출입증 발급 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방문자 무인 출입증 발급 키오스크 (오피스·스타트업·회의실 · c08_b04) — Modern standing white-and-black lobby visitor registration kiosk with slim tablet screen and badge printer slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "방문자 무인 출입증 발급 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-lobby-logo-wall",
+      "name": "사옥 로비 회사 로고 아트월",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "사옥 로비 회사 로고 아트월 (오피스·스타트업·회의실 · c08_b04) — Architectural wood-slat corporate lobby feature wall with backlit glowing geometric emblem and clean typography bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사옥 로비 회사 로고 아트월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-lobby-bench-mod",
+      "name": "로비 모듈형 원형 라운지 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로비 모듈형 원형 라운지 벤치 (오피스·스타트업·회의실 · c08_b04) — Contemporary tufted stone-grey modular lobby waiting bench with built-in walnut side shelf and magazines",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "로비 모듈형 원형 라운지 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-tenant-dir-board",
+      "name": "빌딩 로비 입주사 층별 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빌딩 로비 입주사 층별 안내판 (오피스·스타트업·회의실 · c08_b04) — Freestanding dark-bronze and glass office building directory board listing floor numbers and tenant bars",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "빌딩 로비 입주사 층별 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-umbrella-dryer",
+      "name": "로비 자동 우산 빗물제거기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "로비 자동 우산 빗물제거기 (오피스·스타트업·회의실 · c08_b04) — Brushed-steel office entrance automatic wet-umbrella wrapper/dryer dispenser with clear sleeves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "로비 자동 우산 빗물제거기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-mailroom-cubbies",
+      "name": "사내 우편함·택배 보관 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사내 우편함·택배 보관 사물함 (오피스·스타트업·회의실 · c08_b04) — Corporate office mailroom sorting cabinet with numbered cubbies stuffed with envelopes, parcels, and courier clipboards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 우편함·택배 보관 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-security-desk-lb",
+      "name": "빌딩 보안 안내데스크 & CCTV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빌딩 보안 안내데스크 & CCTV (오피스·스타트업·회의실 · c08_b04) — Building lobby security station with twin slim CCTV surveillance monitors, desk intercom, and logbook",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "빌딩 보안 안내데스크 & CCTV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-lobby-planter-lg",
+      "name": "로비 대형 화이트 사각 플랜터",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "로비 대형 화이트 사각 플랜터 (오피스·스타트업·회의실 · c08_b04) — Architectural tall matte-white corporate planter box bursting with lush clustered fiddle-leaf fig foliage",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "로비 대형 화이트 사각 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-copier-mfp-lg",
+      "name": "대형 업소용 컬러 레이저 복합기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 업소용 컬러 레이저 복합기 (오피스·스타트업·회의실 · c08_b05) — Commercial white-and-charcoal office multifunction copier/printer with top document feeder, tilted touch panel, and 4 paper trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "대형 업소용 컬러 레이저 복합기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-shredder-comm",
+      "name": "대용량 오피스 문서 세단기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "대용량 오피스 문서 세단기 (오피스·스타트업·회의실 · c08_b05) — Heavy-duty grey corporate paper shredder with document feeding into top slot and translucent window showing white strips",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "대용량 오피스 문서 세단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-plotter-printer",
+      "name": "건축·디자인 대형 도면 플로터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "건축·디자인 대형 도면 플로터 (오피스·스타트업·회의실 · c08_b05) — Wide-format architectural blueprint plotter printer on wheeled legs with printed cyan-and-white roll sheet emerging",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "건축·디자인 대형 도면 플로터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-file-cabinet-4d",
+      "name": "4단 철제 서류 화일 캐비닛",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "4단 철제 서류 화일 캐비닛 (오피스·스타트업·회의실 · c08_b05) — Tall classic light-grey steel 4-drawer vertical filing cabinet with label slots and slightly open folder drawer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "4단 철제 서류 화일 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-file-cabinet-wide",
+      "name": "3단 와이드 횡형 서류 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "3단 와이드 횡형 서류 캐비닛 (오피스·스타트업·회의실 · c08_b05) — Wide matte-white lateral office filing cabinet topped with labeled ring binders, inbox tray, and small potted succulent",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "3단 와이드 횡형 서류 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-supply-cabinet",
+      "name": "사무용품 보관 유리문 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사무용품 보관 유리문 캐비닛 (오피스·스타트업·회의실 · c08_b05) — Tall office stationery cupboard with sliding glass doors revealing reams of A4 paper, color binders, and tape boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사무용품 보관 유리문 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-print-station-tbl",
+      "name": "OA 출력·제본 작업 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "OA 출력·제본 작업 테이블 (오피스·스타트업·회의실 · c08_b05) — Office print-room prep table holding paper guillotine trimmer, spiral binding machine, A4 reams, and stapler",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "OA 출력·제본 작업 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-archive-box-rack",
+      "name": "회계·문서보관함 앵글 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "회계·문서보관함 앵글 선반 (오피스·스타트업·회의실 · c08_b05) — Steel office archive shelving loaded with neat numbered white-and-kraft banker document storage boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "회계·문서보관함 앵글 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-paper-recycle-bin",
+      "name": "사무실 문서보안 파기함 & 재활용통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사무실 문서보안 파기함 & 재활용통 (오피스·스타트업·회의실 · c08_b05) — Pair of clean corporate recycling & locked confidential paper-shred bins with blue/green sorting icons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사무실 문서보안 파기함 & 재활용통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-mail-trolley-off",
+      "name": "사내 우편·서류 배달 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사내 우편·서류 배달 카트 (오피스·스타트업·회의실 · c08_b05) — Rolling chrome 2-tier office mailroom cart loaded with hanging file folders, kraft courier envelopes, and packages",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 우편·서류 배달 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-server-rack-42u",
+      "name": "42U 데이터센터 서버 랙 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "42U 데이터센터 서버 랙 캐비닛 (오피스·스타트업·회의실 · c08_b06) — Tall matte-black perforated 42U IT server rack glowing with crisp rows of green, cyan, and amber status LEDs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "42U 데이터센터 서버 랙 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-server-rack-open",
+      "name": "오픈 패치패널 네트워크 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오픈 패치패널 네트워크 랙 (오피스·스타트업·회의실 · c08_b06) — Open-frame IT network switch rack neatly bundled with bright blue and yellow Cat6 Ethernet patch cables",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오픈 패치패널 네트워크 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-soc-monitor-wall",
+      "name": "보안관제센터(SOC) 6분할 월",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "보안관제센터(SOC) 6분할 월 (오피스·스타트업·회의실 · c08_b06) — Dark cyber-operations control wall mounting a sleek 3x2 grid of slim live network-map and server-metric displays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "보안관제센터(SOC) 6분할 월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-ops-console-desk",
+      "name": "관제실 오퍼레이터 콘솔 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "관제실 오퍼레이터 콘솔 데스크 (오피스·스타트업·회의실 · c08_b06) — Curved-front dark technical command console desk fitted with 3 slim status monitors, headset, and alert button panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "관제실 오퍼레이터 콘솔 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-ups-battery-cab",
+      "name": "무정전 전원장치(UPS) 배터리함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "무정전 전원장치(UPS) 배터리함 (오피스·스타트업·회의실 · c08_b06) — Industrial charcoal server-room UPS power cabinet with glowing blue LCD load meter and ventilation louvers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "무정전 전원장치(UPS) 배터리함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-crac-cooling-unit",
+      "name": "서버실 항온항습기 공조유닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "서버실 항온항습기 공조유닛 (오피스·스타트업·회의실 · c08_b06) — Tall light-grey data-center precision air-cooling unit with intake grille, temperature readout, and chilled air vent",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "서버실 항온항습기 공조유닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-crash-cart-it",
+      "name": "서버실 이동식 KVM 점검 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "서버실 이동식 KVM 점검 카트 (오피스·스타트업·회의실 · c08_b06) — Rolling metal IT crash cart carrying an open diagnostic laptop, coiled network cables, and tool pouch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "서버실 이동식 KVM 점검 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-server-worktable",
+      "name": "하드웨어 조립·수리 정전기방지대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하드웨어 조립·수리 정전기방지대 (오피스·스타트업·회의실 · c08_b06) — ESD blue-mat IT workbench holding an open PC tower chassis, spare GPU/RAM modules, and precision screwdrivers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "하드웨어 조립·수리 정전기방지대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-cable-spool-rack",
+      "name": "광케이블·랜선 릴 보관 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광케이블·랜선 릴 보관 랙 (오피스·스타트업·회의실 · c08_b06) — Metal IT workshop reel stand holding bright cyan, yellow, and orange network/fiber cable spools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "광케이블·랜선 릴 보관 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-biometric-door-pd",
+      "name": "서버실 지문·홍채 보안 출입기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "서버실 지문·홍채 보안 출입기 (오피스·스타트업·회의실 · c08_b06) — Wall-mounted high-security server-room biometric keypad & cyan optical scanner panel beside emergency break-glass",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "서버실 지문·홍채 보안 출입기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-phone-booth-1p",
+      "name": "1인용 방음 화상통화 폰부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "1인용 방음 화상통화 폰부스 (오피스·스타트업·회의실 · c08_b07) — Modern acoustic oak-and-glass solo office phone booth with glass front door, small wall ledge, stool, and warm ceiling LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "1인용 방음 화상통화 폰부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-focus-pod-2p",
+      "name": "2인용 방음 미팅 포드 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "2인용 방음 미팅 포드 부스 (오피스·스타트업·회의실 · c08_b07) — Soundproof charcoal-and-oak coworking meeting pod housing facing sage-green bench seats and a central laptop table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "2인용 방음 미팅 포드 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-cowork-high-bar",
+      "name": "공유오피스 노트북 하이바 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공유오피스 노트북 하이바 테이블 (오피스·스타트업·회의실 · c08_b07) — Long warm-oak coworking bar desk with overhead brass strip lamp, power outlets, laptops, and 3 high stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "공유오피스 노트북 하이바 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-acoustic-sofa-hi",
+      "name": "하이백 흡음 미팅 부스 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하이백 흡음 미팅 부스 소파 (오피스·스타트업·회의실 · c08_b07) — High-walled mustard-and-grey acoustic privacy lounge sofa alcove with compact round laptop pedestal table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "하이백 흡음 미팅 부스 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-beanbag-lounge",
+      "name": "스타트업 빈백 휴게 존",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스타트업 빈백 휴게 존 (오피스·스타트업·회의실 · c08_b07) — Relaxed startup lounge corner pairing two plump teal & terracotta beanbag chairs around a low plywood coffee table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 빈백 휴게 존"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-nap-capsule-off",
+      "name": "오피스 리프레시 낮잠 캡슐",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오피스 리프레시 낮잠 캡슐 (오피스·스타트업·회의실 · c08_b07) — Sleek white-and-navy ergonomic office power-nap recliner pod with curved privacy visor and reading light",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오피스 리프레시 낮잠 캡슐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-hotdesk-lockers",
+      "name": "자율좌석제 개인 스마트 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자율좌석제 개인 스마트 사물함 (오피스·스타트업·회의실 · c08_b07) — Grid of pastel-wood and white hot-desk office personal lockers with digital RFID handles and potted plants on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "자율좌석제 개인 스마트 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-step-bleacher-st",
+      "name": "타운홀 계단식 라운지 스탠드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "타운홀 계단식 라운지 스탠드 (오피스·스타트업·회의실 · c08_b07) — Three-tier birch-plywood startup amphitheater seating steps scattered with colorful cushions for all-hands talks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "타운홀 계단식 라운지 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-foosball-startup",
+      "name": "스타트업 라운지 테이블축구대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스타트업 라운지 테이블축구대 (오피스·스타트업·회의실 · c08_b07) — Classic wood-cabinet office foosball table with green pitch, red/blue miniature player rods, and score counters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 라운지 테이블축구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-cowork-shelf-div",
+      "name": "오픈오피스 식물·책장 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오픈오피스 식물·책장 파티션 (오피스·스타트업·회의실 · c08_b07) — Airy matte-black steel grid bookshelf divider decorated with trailing pothos vines, design books, and trophies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오픈오피스 식물·책장 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-pantry-counter",
+      "name": "오피스 탕비실 싱크·커피 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오피스 탕비실 싱크·커피 카운터 (오피스·스타트업·회의실 · c08_b08) — Sleek corporate breakroom counter with sink, automatic bean-to-cup coffee machine, mug rack, and tea tins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오피스 탕비실 싱크·커피 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-water-purifier-st",
+      "name": "사무실 스탠드 냉온얼음정수기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "사무실 스탠드 냉온얼음정수기 (오피스·스타트업·회의실 · c08_b08) — Slim white-and-silver office floor-standing hot/cold water dispenser with glowing blue/red taps and paper cup holder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사무실 스탠드 냉온얼음정수기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-office-snack-wall",
+      "name": "스타트업 무제한 스낵바 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스타트업 무제한 스낵바 진열장 (오피스·스타트업·회의실 · c08_b08) — Generous wooden startup pantry rack stocked with colorful cereal dispensers, snack bars, cup noodles, and fruit basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 무제한 스낵바 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-office-fridge-gl",
+      "name": "탕비실 유리문 음료 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "탕비실 유리문 음료 냉장고 (오피스·스타트업·회의실 · c08_b08) — Illuminated single-door glass breakroom beverage cooler stocked with cold brew cans, sparkling water, and milk",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "탕비실 유리문 음료 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-capsule-coffee-st",
+      "name": "캡슐커피·티백 오피스 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캡슐커피·티백 오피스 스테이션 (오피스·스타트업·회의실 · c08_b08) — Compact breakroom cabinet topped with a sleek capsule espresso maker, rainbow capsule carousel, and paper cups",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "캡슐커피·티백 오피스 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-kombucha-tap-off",
+      "name": "스타트업 콜드브루·콤부차 탭바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스타트업 콜드브루·콤부차 탭바 (오피스·스타트업·회의실 · c08_b08) — Trendy tech-office kegerator counter featuring twin brass taps pouring iced cold brew and kombucha",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 콜드브루·콤부차 탭바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-break-table-4p",
+      "name": "사내 카페테리아 4인 식사테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사내 카페테리아 4인 식사테이블 (오피스·스타트업·회의실 · c08_b08) — Clean white-and-birch office cafeteria table with 4 modern chairs, lunchboxes, iced coffees, and napkin dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 카페테리아 4인 식사테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-micro-cabinet-of",
+      "name": "탕비실 전자레인지 2대 수납장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "탕비실 전자레인지 2대 수납장 (오피스·스타트업·회의실 · c08_b08) — Breakroom cabinet holding twin stainless microwaves, bowl stacks, and a pull-out waste bin below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "탕비실 전자레인지 2대 수납장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-vending-snack-of",
+      "name": "사내 휴게실 멀티 스낵자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사내 휴게실 멀티 스낵자판기 (오피스·스타트업·회의실 · c08_b08) — Matte-black illuminated office vending machine displaying spiral rows of chips, candy bars, and bottled drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 휴게실 멀티 스낵자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-dish-return-off",
+      "name": "사내 카페 텀블러 세척·분리수거대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사내 카페 텀블러 세척·분리수거대 (오피스·스타트업·회의실 · c08_b08) — Tidy corporate breakroom cabinet with cup-liquid pour slot, plastic/can recycling holes, and tray shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 카페 텀블러 세척·분리수거대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-moodboard-wall",
+      "name": "디자인팀 컬러·소재 무드보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "디자인팀 컬러·소재 무드보드 (오피스·스타트업·회의실 · c08_b09) — Large office pinboard covered in pinned UI wireframes, fabric swatches, photography prints, and red yarn links",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "디자인팀 컬러·소재 무드보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-3d-printer-bench",
+      "name": "하드웨어 스타트업 3D프린터 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하드웨어 스타트업 3D프린터 작업대 (오피스·스타트업·회의실 · c08_b09) — Maker-office bench holding two enclosed glowing 3D printers, colorful filament spools, and prototype figurines",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "하드웨어 스타트업 3D프린터 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-sample-material",
+      "name": "건축·인테리어 자재 샘플 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "건축·인테리어 자재 샘플 선반 (오피스·스타트업·회의실 · c08_b09) — Design studio shelving organized with marble tiles, wood planks, textile binders, and architectural scale models",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "건축·인테리어 자재 샘플 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-arch-model-table",
+      "name": "건축사무소 도시 모형 전시테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "건축사무소 도시 모형 전시테이블 (오피스·스타트업·회의실 · c08_b09) — Minimalist white pedestal table displaying a detailed miniature white-foam architectural city block scale model",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "건축사무소 도시 모형 전시테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-ux-usability-lab",
+      "name": "UX 리서치 디바이스 테스트 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "UX 리서치 디바이스 테스트 바 (오피스·스타트업·회의실 · c08_b09) — Tech-team testing counter lined with charging docks holding smartphones, tablets, VR headset, and test laptop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "UX 리서치 디바이스 테스트 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-kpi-dashboard-tv",
+      "name": "스타트업 실시간 KPI 대시보드 TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스타트업 실시간 KPI 대시보드 TV (오피스·스타트업·회의실 · c08_b09) — Wall-mounted ultra-slim office status screen glowing with upward green growth curves, DAU counters, and map dots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "스타트업 실시간 KPI 대시보드 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-whiteboard-cube",
+      "name": "원형 스탠드업 스크럼 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 스탠드업 스크럼 테이블 (오피스·스타트업·회의실 · c08_b09) — High circular stand-up meeting table holding scattered notebooks, coffee cups, and colorful dry-erase markers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "원형 스탠드업 스크럼 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-studio-book-cart",
+      "name": "디자인 레퍼런스 이동식 북카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "디자인 레퍼런스 이동식 북카트 (오피스·스타트업·회의실 · c08_b09) — Mustard-yellow wheeled steel studio book trolley packed with art monographs, typography books, and sketchbooks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "디자인 레퍼런스 이동식 북카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-light-table-des",
+      "name": "일러스트·만화 라이트박스 데스크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일러스트·만화 라이트박스 데스크 (오피스·스타트업·회의실 · c08_b09) — Brightly backlit tilted illustrator light table with inked storyboard sheets, marker cups, and ruler",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "일러스트·만화 라이트박스 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-award-trophy-shf",
+      "name": "사내 수상 트로피·특허패 진열장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사내 수상 트로피·특허패 진열장 (오피스·스타트업·회의실 · c08_b09) — Illuminated oak-and-glass office display case showcasing golden design trophies, patent plaques, and press clippings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 수상 트로피·특허패 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-air-purifier-off",
+      "name": "대형 오피스 타워 공기청정기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 오피스 타워 공기청정기 (오피스·스타트업·회의실 · c08_b10) — Tall sleek white commercial office air purifier tower with circular intake grille and glowing green air-quality ring",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "대형 오피스 타워 공기청정기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-ac-standing-off",
+      "name": "사무실 대형 스탠드 에어컨",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사무실 대형 스탠드 에어컨 (오피스·스타트업·회의실 · c08_b10) — Modern slim white commercial floor-standing air conditioner with twin louvers and subtle cyan temperature display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사무실 대형 스탠드 에어컨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-clock-world-wall",
+      "name": "글로벌 오피스 세계시계 3구",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "글로벌 오피스 세계시계 3구 (오피스·스타트업·회의실 · c08_b10) — Row of 3 crisp wall-mounted corporate world-time clocks labeled for Seoul, London, and New York",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "글로벌 오피스 세계시계 3구"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-aed-wall-cabinet",
+      "name": "사옥 벽걸이 심장제세동기(AED)함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "사옥 벽걸이 심장제세동기(AED)함 (오피스·스타트업·회의실 · c08_b10) — Green-and-white wall-mounted emergency AED defibrillator cabinet with heart-bolt icon and glass door",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사옥 벽걸이 심장제세동기(AED)함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-fire-ext-stand",
+      "name": "사무실 소화기 스탠드 & 비상함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "사무실 소화기 스탠드 & 비상함 (오피스·스타트업·회의실 · c08_b10) — Clean white office safety stand holding a bright crimson fire extinguisher and wall safety placard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사무실 소화기 스탠드 & 비상함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-notice-board-off",
+      "name": "사내 공지·식단표 게시판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사내 공지·식단표 게시판 (오피스·스타트업·회의실 · c08_b10) — Glass-enclosed corporate corridor bulletin board pinned with weekly cafeteria menus, club flyers, and memos",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "사내 공지·식단표 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-desk-vignette-cl",
+      "name": "서류더미·노트북 야근 책상소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "서류더미·노트북 야근 책상소품 (오피스·스타트업·회의실 · c08_b10) — Overtime office desk clutter vignette: open laptop, tall stacks of stamped folders, energy drink can, and desk lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "서류더미·노트북 야근 책상소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-cable-box-power",
+      "name": "회의실 바닥 멀티탭·충전 스테이션",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "회의실 바닥 멀티탭·충전 스테이션 (오피스·스타트업·회의실 · c08_b10) — Compact matte-black tabletop/floor multi-device USB-C & AC power charging tower with subtle green power LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "회의실 바닥 멀티탭·충전 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-plant-snake-off",
+      "name": "오피스 산세베리아 원형 화분",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "오피스 산세베리아 원형 화분 (오피스·스타트업·회의실 · c08_b10) — Modern matte-terracotta cylindrical office floor planter holding upright sword-shaped green snake-plant leaves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오피스 산세베리아 원형 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c08-moving-box-off",
+      "name": "오피스 퇴사·이사 서류박스 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오피스 퇴사·이사 서류박스 묶음 (오피스·스타트업·회의실 · c08_b10) — Stacked open cardboard office moving boxes overflowing with folders, a desk mug, keyboard, and small cactus",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c08_office_cowork",
+        "업무",
+        "오피스",
+        "회의실",
+        "스타트업",
+        "오피스 퇴사·이사 서류박스 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -36,6 +36,7 @@ import { createEmptyToolProject } from "@/editor/tools/emptyProject";
 import { isolateTimers } from "./mergedTeardown";
 import { defaultOutdoorTilesetId } from "@/project/defaults/outdoorTileset";
 import { isRetiredEasyRpgTileset } from "@/project/retiredEasyRpgTilesets";
+import { isRetiredObject } from "@/project/retiredObjects";
 
 describe("previewHouse", () => {
   isolateTimers();
@@ -738,12 +739,14 @@ describe("retiredEasyRpgTilesets", () => {
       expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === "modern_campus")).toBe(false);
       expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === "jp_city")).toBe(true);
       expect(beodeulPool.entries.some((entry) => entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID)).toBe(true);
+      expect(beodeulPool.entries.some((entry) => isRetiredObject(entry.sourceTilesetId, entry.kitId))).toBe(false);
 
       const monsterOverworld = createMonsterKitTileset("tex_monster_overworld");
       const monsterPool = querySharedPrefabsForTileset(monsterOverworld, { theme: "all" });
       expect(monsterPool.total).toBeGreaterThan(100);
       expect(monsterPool.entries.every((entry) => entry.artStyle === "monster")).toBe(true);
       expect(monsterPool.entries.some((entry) => entry.sourceTilesetId.startsWith("emerald_monster_"))).toBe(false);
+      expect(monsterPool.entries.some((entry) => isRetiredObject(entry.sourceTilesetId, entry.kitId))).toBe(false);
     }, 120_000);
 
     it("installs one representative prefab from every source sheet in both art styles without out-of-bounds tiles", () => {
