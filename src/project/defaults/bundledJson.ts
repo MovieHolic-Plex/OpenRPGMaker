@@ -100,6 +100,7 @@ const TEXTURE_KEYS: Readonly<Record<string, BundledJsonKey>> = {
   tex_steampunk_city: "steampunkCityTileset",
   tex_cyberpunk_city: "cyberpunkCityTileset",
   tex_farm_valley: "farmValleyTileset",
+  tex_wild_frontier: "wildFrontierTileset",
   tex_hunter_gate: "hunterGateTileset",
   tex_occult_zombie: "occultZombieTileset",
   tex_snow_north: "snowNorthTileset",

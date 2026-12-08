@@ -709,7 +709,7 @@ describe("retiredEasyRpgTilesets", () => {
       bundled = defaultTilesets();
     });
 
-    it("classifies all 54 bundled tilesets into beodeul(33), monster(17), and non-field(4)", () => {
+    it("classifies all 55 bundled tilesets into beodeul(34), monster(17), and non-field(4)", () => {
       const beodeul: string[] = [];
       const monster: string[] = [];
       const excluded: string[] = [];
@@ -721,7 +721,7 @@ describe("retiredEasyRpgTilesets", () => {
         else excluded.push(id);
       }
 
-      expect(beodeul).toHaveLength(33);
+      expect(beodeul).toHaveLength(34);
       expect(monster).toHaveLength(17);
       expect(excluded.sort()).toEqual(
         ["atlas_cartography", "beodeul_wave_places", "worldmap_authoring", "worldmap_selected"]

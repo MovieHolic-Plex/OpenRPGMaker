@@ -108,7 +108,7 @@
     "count": 19438
   },
   "jp_city": {
-    "digest": "a9e6edcd3671f2e8483751344d7224c0717b2fc28706294fdb12951576932e8a",
+    "digest": "b6fe75f2f1fbe37d402640e310acf36509264bac45b743a47fd117a98b6fa6d2",
     "count": 40717
   },
   "modern_campus": {
@@ -202,6 +202,10 @@
   "wasteland_ruins": {
     "digest": "99b9987201dfd4094bf81e4a192ba891589222f63b0de08bb4a65c9c6c17c146",
     "count": 5253
+  },
+  "wild_frontier": {
+    "digest": "e13a8fe2407a0d1d357cc810fe8c0e546408954b46f6615d7f2a9ed24d7078f9",
+    "count": 882
   },
   "wizarding_world": {
     "digest": "288f4ebb5bdf397467fc3b0037295cbc4c4e8aeea2e421345095b5a68b9c3aa8",
