@@ -33,6 +33,7 @@
 | `battle-backdrop` | 측면 전투 배경 (맵 캡처 → 생성형 → 도트화) | 장르 무관 | `harness-data/battle-backdrop/seed.json` | `openwiki/harnesses/battle-backdrop.md` |
 | `interactive-props` | 상호작용 오브젝트 멀티프레임 PNG (100종) | 장르 무관 | `harness-data/interactive-props/seed.json` | `openwiki/harnesses/interactive-props.md` |
 | `object-gen-v2` | Carbon Medium 1-Pass 3/4 오브젝트 대량 제작 (서브레포) | 장르 무관 | `harness-data/object-gen-v2/seed.json` | `openwiki/harnesses/object-gen-v2.md` |
+| `video-vqa` | 10초 분할 MP4 직접 시청 게임플레이 VQA | 장르 무관 | `harness-data/video-vqa/seed.json` | `openwiki/harnesses/video-vqa.md` |
 
 ## monster-collect-species — 몬스터 수집 종 스프라이트
 
@@ -643,5 +644,22 @@ RPG 메이커 네이티브 2-Layer(lower 벽/지붕 + upper 투명 창/간판/�
 - `ledger` — 이력 원장 갱신: seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다.
 - `test` — 자체 시험: 서브레포(harness/object-gen-v2/tests) 파이썬 파이프라인 단위 시험을 실행한다.
 - `sync` — 서브레포 동기화: harness/object-gen-v2/ 와 개별 저장소 MovieHolic-Plex/object-gen-v2 의 바이트 동기화(status|export|import)를 실행한다.
+
+**들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
+
+## video-vqa — 10초 분할 MP4 직접 시청 게임플레이 VQA
+
+패키지 플레이어에서 실제 플레이를 Chromium으로 녹화해 10초 단위 MP4 클립과 SHA-256 매니페스트를 만들고, 멀티모달 에이전트가 모든 MP4 클립을 직접 시청해 해시 결박 채점표와 HTML 리포트를 남긴다.
+
+**이럴 때 쓴다:**
+- 완성·수정된 게임의 실제 플레이를 10초 단위 동영상(MP4)으로 녹화해 직접 시청하며 적대적 QA·VQA 채점을 수행할 때
+- 여러 게임 라운드(JRPG·연애·공포 등)의 Before/After 동영상 VQA 점수와 시각 리포트를 비교할 때
+
+**단계** (`npm run harness -- video-vqa <단계>`):
+- `list` — 규격·채점 기준 조회: 시드 규격(10초 분할 MP4 직접 시청 계약)과 100점 4축 채점 기준을 출력한다.
+- `record` — 10초 MP4 녹화·분할: Chromium으로 타이틀→오프닝→맵1→대화→맵2→ESC 메뉴→전투를 녹화하고 10초 MP4 클립과 SHA-256 매니페스트를 생성한다.
+- `verdict` — MP4 해시 결박 판정 저장: 모든 10초 MP4 클립을 직접 시청(watchedMode: "direct-mp4")하고 클립별 SHA-256·타임스탬프 소견을 포함한 verdict.json을 검증·저장한다.
+- `status` — 라운드 진행·채점 현황: 라운드 폴더의 게임별 MP4 클립 수, 직접 시청 판정 여부, 점수, 블로커를 표로 출력한다.
+- `report` — 이미지 리치 HTML 리포트: 라운드 결과(또는 Before→After 비교)를 html_render용 자체완결 HTML 카드로 굽는다.
 
 **들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
