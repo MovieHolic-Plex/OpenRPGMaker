@@ -493,13 +493,16 @@ function programBuilding(tilesetId: string, program: string | undefined): string
   return byBuilding[program] ? program : Object.entries(byBuilding).find(([, maps]) => maps.some((m) => m.map === program))?.[0];
 }
 
-/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
+/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION + 범용 themed 폴백) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
 function programVariation(tilesetId: string, req: LayoutRequest): { v: ModernProgramVariation; k: number; flip: boolean; palette?: Readonly<Record<string, readonly [string, string]>> } | undefined {
   const building = programBuilding(tilesetId, req.program);
   const v = (req.program ? MODERN_PROGRAM_VARIATION[tilesetId]?.[req.program] : undefined)
     ?? (building ? MODERN_PROGRAM_VARIATION[tilesetId]?.[building] : undefined);
-  if (!v) return undefined;
   const k = Math.max(0, Math.floor(req.seed ?? 1) - 1);
+  if (!v) {
+    if (!req.program || k <= 0) return undefined;
+    return { v: { palettes: [] }, k, flip: k % 2 === 1 };
+  }
   const p = k % (v.palettes.length + 1);
   return { v, k, flip: k % 2 === 1, ...(p ? { palette: v.palettes[p - 1] } : {}) };
 }
@@ -985,19 +988,27 @@ function buildCandidatesForVariant(
   return (rowCand ? [rowCand, ...ranked.filter((c) => c !== rowCand)] : ranked).slice(0, limit);
 }
 
-/** 배치 후보를 점수 순으로(낮을수록 좋다). count>1 이고 styleVariant 미지정이면 A/B/C/D 구조·색감 변형을 차례로 담는다. */
+const ALL_STYLE_VARIANTS: readonly InteriorStyleVariant[] = ["A", "B", "C", "D"];
+
+/** 배치 후보를 점수 순으로(낮을수록 좋다). count>1 이고 styleVariant 미지정이면 seed 에 따라 A/B/C/D 순서를 회전해 변형을 담는다. */
 export function layoutCandidates(tilesetId: string, req: LayoutRequest, S: HandInteriorSpec, count = 3): LayoutCandidate[] {
+  const seedNum = typeof req.seed === "number" && Number.isFinite(req.seed) ? Math.floor(req.seed) : 1;
+  const shift = !req.styleVariant && seedNum > 1
+    ? (((seedNum - 1) % ALL_STYLE_VARIANTS.length) + ALL_STYLE_VARIANTS.length) % ALL_STYLE_VARIANTS.length
+    : 0;
+  const variants: readonly InteriorStyleVariant[] = shift === 0
+    ? ALL_STYLE_VARIANTS
+    : [...ALL_STYLE_VARIANTS.slice(shift), ...ALL_STYLE_VARIANTS.slice(0, shift)];
   if (req.styleVariant || count <= 1) {
-    return buildCandidatesForVariant(tilesetId, req, S, req.styleVariant ?? "A", count);
+    return buildCandidatesForVariant(tilesetId, req, S, req.styleVariant ?? variants[0]!, count);
   }
-  const variants: readonly InteriorStyleVariant[] = ["A", "B", "C", "D"];
   const out: LayoutCandidate[] = [];
   for (const sv of variants) {
     const cands = buildCandidatesForVariant(tilesetId, req, S, sv, 2);
     if (cands[0]) out.push(cands[0]);
   }
   if (out.length < count) {
-    for (const extra of buildCandidatesForVariant(tilesetId, req, S, "A", count)) {
+    for (const extra of buildCandidatesForVariant(tilesetId, req, S, variants[0]!, count)) {
       if (out.length >= count) break;
       if (!out.includes(extra)) out.push(extra);
     }

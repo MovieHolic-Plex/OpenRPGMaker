@@ -577,6 +577,7 @@ class ManorBoard {
 
 function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
   const { W, H } = b;
+  const flip = rng() < 0.5;
   const cx = Math.floor(W / 2); // 25 on 50x40
   const gateX = cx - 3; // 22..27 (open carriageway at 24..25)
   const gateY = H - 6; // 34..37 on H=40
@@ -604,34 +605,42 @@ function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
   b.reserve({ x: cx - 2, y: 12, w: 4, h: 5 });
   // East-West Carriage Drive
   b.paintTerrain({ x: westX + 4, y: driveY, w: eastX - westX - 7, h: 3 }, "cobble-dark", true);
-  // Expanded Victorian Hearse Carriage Bay on SE plaza shoulder
-  b.paintTerrain({ x: cx + 4, y: driveY, w: 11, h: 5 }, "cobble-dark", false);
+  // Expanded Victorian Hearse Carriage Bay (SE or SW plaza shoulder by seed)
+  b.paintTerrain({ x: flip ? cx - 14 : cx + 4, y: driveY, w: 11, h: 5 }, "cobble-dark", false);
   // Subtle graveyard soil garden beds under rose parterres & cursed well yard
   b.paintTerrain({ x: westX + 4, y: 29, w: 12, h: 6 }, "graveyard-soil", false);
   b.paintTerrain({ x: eastX - 13, y: 29, w: 10, h: 6 }, "graveyard-soil", false);
-  b.paintTerrain({ x: westX + 8, y: 29, w: 5, h: 4 }, "cobble-dark", false);
+  b.paintTerrain({ x: flip ? eastX - 11 : westX + 8, y: 29, w: 5, h: 4 }, "cobble-dark", false);
 
   // 2. Sealed Pier-to-Pier Stone-Iron Perimeter Enclosure + Open 2-Tile Wrought-Iron Carriageway Gate
   b.stampSealedEstatePerimeter(westX, eastX, gateX, gateY);
 
-  // 3. Grand Estate Buildings (building-gen rose manor centerpiece first, legacy wing fallback)
+  // 3. Grand Estate Buildings (building-gen rose manor centerpiece first, legacy wing fallback; seed swaps side wings)
   const placedManor = b.placeBuildingChoice(["gm-bgen-vampire-rose-manor"], cx - 8, 3, 16, "cobble-dark");
   if (!placedManor) {
     b.placeBuilding("gm-w12-manor-main-wing", cx - 5, 4, 16, "cobble-dark");
-    b.placeBuilding("gm-w12-clock-belltower", cx - 12, 3, 15, "cobble-dark");
-    b.paintTerrain({ x: cx - 11, y: 14, w: 5, h: 3 }, "cobble-dark", true);
-    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", cx + 8, 5, 15, "cobble-dark");
-    b.paintTerrain({ x: cx + 6, y: 14, w: 5, h: 3 }, "cobble-dark", true);
+    b.placeBuilding("gm-w12-clock-belltower", flip ? cx + 7 : cx - 12, 3, 15, "cobble-dark");
+    b.paintTerrain({ x: flip ? cx + 6 : cx - 11, y: 14, w: 5, h: 3 }, "cobble-dark", true);
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", flip ? cx - 12 : cx + 8, 5, 15, "cobble-dark");
+    b.paintTerrain({ x: flip ? cx - 11 : cx + 6, y: 14, w: 5, h: 3 }, "cobble-dark", true);
   } else {
-    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", cx + 10, 5, 15, "cobble-dark");
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", flip ? westX + 3 : cx + 10, 5, 15, "cobble-dark");
   }
-  b.placeBuildingChoice(["gm-bgen-wrought-crypt-cloister", "gm-w12-conservatory-glass"], westX + 3, 14, driveY, "cobble-dark");
-  b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 15, driveY, "cobble-dark");
+  const altWing = rng() < 0.5
+    ? ["gm-w12-conservatory-glass", "gm-bgen-wrought-crypt-cloister"]
+    : ["gm-bgen-wrought-crypt-cloister", "gm-w12-conservatory-glass"];
+  if (flip) {
+    b.placeBuilding("gm-w12-caretaker-lodge", westX + 3, 15, driveY, "cobble-dark");
+    b.placeBuildingChoice(altWing, eastX - 11, 14, driveY, "cobble-dark");
+  } else {
+    b.placeBuildingChoice(altWing, westX + 3, 14, driveY, "cobble-dark");
+    b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 15, driveY, "cobble-dark");
+  }
 
   // 4. Centerpiece Fountain, Parked Victorian Hearse Carriage, Cursed Well & Symmetrical Props
   b.placeProp("gm-w12-gargoyle-fountain", cx - 2, plazaTop + 3, { ignoreRoadReserve: true });
-  b.placeProp("gm-w12-hearse-carriage", cx + 5, driveY + 2, { ignoreRoadReserve: true });
-  b.placeProp("gm-w12-courtyard-well-cursed", westX + 9, 29, { ignoreRoadReserve: true });
+  b.placeProp("gm-w12-hearse-carriage", flip ? cx - 11 : cx + 5, driveY + 2, { ignoreRoadReserve: true });
+  b.placeProp("gm-w12-courtyard-well-cursed", flip ? eastX - 10 : westX + 9, 29, { ignoreRoadReserve: true });
 
   // Gargoyle sentinel plinths flanking the south entrance avenue & upper forecourt
   b.placeProp("gm-w12-gargoyle-plinth", gateX - 2, gateY - 4, { ignoreRoadReserve: true });
@@ -693,6 +702,9 @@ function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
 
 function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicManorCell {
   const { W, H } = b;
+  const flip = rng() < 0.5;
+  const altPlot = rng() < 0.5;
+  const altSanctuary = rng() < 0.5;
   const gateX = Math.floor(W / 2) - 3; // 21..26 on W=48 (open carriageway at 23..24)
   const gateY = H - 6; // 32..35 on H=38
   const fenceSouthY = gateY + 2; // 34..35
@@ -702,7 +714,7 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   const eastX = gateX + 6 + halfFence; // 45 on W=48
 
   // 1. Processional Dark Cobble Nave Walk & Sanctuary Cross-Avenues
-  const upperCrossY = 13;
+  const upperCrossY = altSanctuary ? 14 : 13;
   const lowerCrossY = 23;
   b.paintTerrain({ x: gateX + 1, y: 12, w: 4, h: H - 12 }, "cobble-dark", true);
   b.paintTerrain({ x: westX + 5, y: upperCrossY, w: eastX - westX - 9, h: 3 }, "cobble-dark", true);
@@ -717,8 +729,10 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   // 2. Sealed Pier-to-Pier Stone-Iron Perimeter Enclosure + Open 2-Tile Cemetery Gate
   b.stampSealedEstatePerimeter(westX, eastX, gateX, gateY);
 
-  // 3. Crimson Chapel / Gargoyle Belfry Abbey, Aristocratic Family Mausoleums & Caretaker Lodge
-  const placedAbbey = b.placeBuildingChoice(["gm-bgen-gargoyle-belfry-abbey"], gateX - 4, 2, upperCrossY, "cobble-dark");
+  // 3. Crimson Chapel / Gargoyle Belfry Abbey, Aristocratic Family Mausoleums & Caretaker Lodge (seed varies abbey/chapel & side wings)
+  const placedAbbey = !altSanctuary
+    ? b.placeBuildingChoice(["gm-bgen-gargoyle-belfry-abbey"], gateX - 4, 2, upperCrossY, "cobble-dark")
+    : undefined;
   if (!placedAbbey) {
     b.placeBuilding("gm-w12-crimson-chapel", gateX - 1, 3, upperCrossY, "cobble-dark");
     b.placeBuilding("gm-w12-family-mausoleum", westX + 7, 6, upperCrossY, "cobble-dark");
@@ -727,8 +741,13 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
     b.placeBuilding("gm-w12-family-mausoleum", westX + 5, 5, upperCrossY, "cobble-dark");
     b.placeBuilding("gm-w12-family-mausoleum", eastX - 10, 5, upperCrossY, "cobble-dark");
   }
-  b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", westX + 4, 16, lowerCrossY, "cobble-dark");
-  b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 16, lowerCrossY, "cobble-dark");
+  if (flip) {
+    b.placeBuilding("gm-w12-caretaker-lodge", westX + 4, 16, lowerCrossY, "cobble-dark");
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", eastX - 9, 16, lowerCrossY, "cobble-dark");
+  } else {
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", westX + 4, 16, lowerCrossY, "cobble-dark");
+    b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 16, lowerCrossY, "cobble-dark");
+  }
 
   // 4. Terraced Cemetery Enclosures: Pier-Capped Retaining Fences (ZERO severed bars!), Angels, Open Graves & Clusters
   b.stampCappedHorizontalFence(westX + 5, 25, 2); // 4w pier-to-pier at x=7..10
@@ -736,26 +755,39 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   b.stampCappedHorizontalFence(gateX + 8, 25, 2); // 4w pier-to-pier at x=29..32
   b.stampCappedHorizontalFence(gateX + 16, 25, 2); // 4w pier-to-pier at x=37..40
 
-  // Upper-West Terrace: Weeping Angel Tomb (3x4) + Tombstone Cluster (4x2)
-  b.placeProp("gm-w12-weeping-angel-tomb", westX + 12, 16, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-tombstone-cluster", westX + 11, 21, { ignoreRoadReserve: false });
+  // Upper-West & Upper-East Terraces (swapped/varied by seed)
+  if (flip) {
+    b.placeProp("gm-w12-open-grave-coffin", westX + 11, 18, { ignoreRoadReserve: false });
+    b.placeProp("gm-wheelbarrow", westX + 15, 20, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-weeping-angel-tomb", gateX + 10, 16, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", gateX + 9, 21, { ignoreRoadReserve: false });
+  } else {
+    b.placeProp("gm-w12-weeping-angel-tomb", westX + 12, 16, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", westX + 11, 21, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-weeping-angel-tomb", gateX + 11, 16, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-open-grave-coffin", gateX + 7, 19, { ignoreRoadReserve: false });
+    b.placeProp("gm-wheelbarrow", gateX + 11, 21, { ignoreRoadReserve: false });
+  }
 
-  // Upper-East Terrace: Weeping Angel Tomb (3x4) + Excavated Open Grave with Coffin (3x3)
-  b.placeProp("gm-w12-weeping-angel-tomb", gateX + 11, 16, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-open-grave-coffin", gateX + 7, 19, { ignoreRoadReserve: false });
-  b.placeProp("gm-wheelbarrow", gateX + 11, 21, { ignoreRoadReserve: false });
-
-  // Lower-West Burial Plot: Tombstone Clusters + Excavated Open Grave
-  b.placeProp("gm-w12-tombstone-cluster", westX + 5, 28, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-open-grave-coffin", westX + 10, 28, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-tombstone-cluster", westX + 13, 31, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-withered-bench-urn", westX + 6, 31, { ignoreRoadReserve: false });
-
-  // Lower-East Burial Plot: Weeping Angel Tomb + Tombstone Clusters + Benches
-  b.placeProp("gm-w12-tombstone-cluster", gateX + 8, 28, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-weeping-angel-tomb", gateX + 13, 28, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-tombstone-cluster", gateX + 16, 28, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-withered-bench-urn", gateX + 9, 31, { ignoreRoadReserve: false });
+  // Lower Burial Plots (swapped/varied by seed)
+  if (altPlot) {
+    b.placeProp("gm-w12-weeping-angel-tomb", westX + 6, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", westX + 11, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-withered-bench-urn", westX + 12, 31, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-open-grave-coffin", gateX + 8, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", gateX + 13, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", gateX + 15, 31, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-withered-bench-urn", gateX + 8, 31, { ignoreRoadReserve: false });
+  } else {
+    b.placeProp("gm-w12-tombstone-cluster", westX + 5, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-open-grave-coffin", westX + 10, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", westX + 13, 31, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-withered-bench-urn", westX + 6, 31, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", gateX + 8, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-weeping-angel-tomb", gateX + 13, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-tombstone-cluster", gateX + 16, 28, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-withered-bench-urn", gateX + 9, 31, { ignoreRoadReserve: false });
+  }
 
   // Thorny rose hedges flanking the Chapel apse inside the North fence
   b.placeProp("gm-w12-thorny-rose-hedge", gateX - 5, 4, { ignoreRoadReserve: false });
@@ -791,18 +823,22 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
     b.placeProp("gm-w12-dead-oak-ravens", ox, oy, { ignoreRoadReserve: false });
   }
 
-  if (rng() >= 0) {
+  if (rng() < 0.5) {
     b.placeProp("gm-tomb-cross", westX + 2, 11, { margin: 0 });
     b.placeProp("gm-tomb-cross", eastX - 2, 11, { margin: 0 });
     b.placeProp("gm-ogv2-weeping-angel-grave-monument", westX + 16, 17, { ignoreRoadReserve: false });
     b.placeProp("gm-ogv2-celtic-cross-tombstone-trio", gateX + 7, 16, { ignoreRoadReserve: false });
+  } else {
+    b.placeProp("gm-ogv2-celtic-cross-tombstone-trio", westX + 11, 16, { ignoreRoadReserve: false });
+    b.placeProp("gm-ogv2-weeping-angel-grave-monument", gateX + 14, 17, { ignoreRoadReserve: false });
+    b.placeProp("gm-w12-courtyard-well-cursed", westX + 2, 11, { ignoreRoadReserve: false });
   }
 
   b.notes.push("crimson_chapel_graveyard: 개방형 주철 정문·밀봉 석조 철책·핏빛 예배당·쌍둥이 귀족 영묘·천사상·파헤친 무덤 배치 완료");
   return { x: gateX + 2, y: H - 2 };
 }
 
-function buildDetectiveManorInterior(b: ManorBoard, _rng: () => number): GothicManorCell {
+function buildDetectiveManorInterior(b: ManorBoard, rng: () => number): GothicManorCell {
   const { W, H, pal } = b;
   const tNw = pal.tile("gm-wm-nw") >= 0 ? pal.tile("gm-wm-nw") : 930;
   const tW = pal.tile("gm-wm-w") >= 0 ? pal.tile("gm-wm-w") : 931;
@@ -926,28 +962,31 @@ function buildDetectiveManorInterior(b: ManorBoard, _rng: () => number): GothicM
   // 6. Room 4 (NE): Grand Banquet Hall — Wall-Hung Triptych + Portrait on North Wainscot (y=0..1),
   //    Floor-Standing Harpsichord, Suit of Armor Pair, Pipe-Organ Altar & Long Banquet Table!
   const bx0 = eastDivX + 1; // 27 on W=44
-  b.hangOnWall("gm-ogv2-gallery-triptych", bx0 + 4, 0);
-  b.hangOnWall("gm-paint-portrait", bx0 + 7, 0);
-  b.placeProp("gm-w12-in-suit-of-armor-pair", bx0 + 1, 3, { ignoreRoadReserve: false });
-  b.placeProp("gm-ogv2-harpsichord-candelabra", bx0 + 5, 3, { ignoreRoadReserve: false });
-  b.placeProp("gm-ogv2-pipe-organ-altar", bx0 + 9, 3, { ignoreRoadReserve: false });
-  b.placeProp("gm-c-candelabra", bx0 + 13, 3, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-in-long-banquet-table", bx0 + 5, 8, { ignoreRoadReserve: false });
-  b.placeProp("gm-ogv2-blood-chalice-sideboard", bx0 + 11, 12, { ignoreRoadReserve: false });
-  b.placeProp("gm-c-candelabra", bx0 + 1, 11, { ignoreRoadReserve: false });
+  const flipBanquet = rng() < 0.5;
+  b.hangOnWall(flipBanquet ? "gm-paint-portrait" : "gm-ogv2-gallery-triptych", bx0 + 4, 0);
+  b.hangOnWall(flipBanquet ? "gm-ogv2-gallery-triptych" : "gm-paint-portrait", bx0 + 7, 0);
+  b.placeProp("gm-w12-in-suit-of-armor-pair", flipBanquet ? bx0 + 12 : bx0 + 1, 3, { ignoreRoadReserve: false });
+  b.placeProp("gm-ogv2-harpsichord-candelabra", flipBanquet ? bx0 + 8 : bx0 + 5, 3, { ignoreRoadReserve: false });
+  b.placeProp("gm-ogv2-pipe-organ-altar", flipBanquet ? bx0 + 2 : bx0 + 9, 3, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", flipBanquet ? bx0 + 1 : bx0 + 13, 3, { ignoreRoadReserve: false });
+  b.placeProp("gm-w12-in-long-banquet-table", bx0 + (flipBanquet ? 3 : 5), 8, { ignoreRoadReserve: false });
+  b.placeProp("gm-ogv2-blood-chalice-sideboard", bx0 + (flipBanquet ? 2 : 11), 12, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", bx0 + (flipBanquet ? 13 : 1), 11, { ignoreRoadReserve: false });
 
   // 7. Room 5a (SE-West): Master Bedroom — Crimson Canopy Four-Poster Bed & Cursed Mirror Vanity
-  b.placeProp("gm-w12-in-canopy-fourposter", bx0, parlorTop, { ignoreRoadReserve: false });
-  b.placeProp("gm-c-wardrobe", bx0 + 6, parlorTop, { ignoreRoadReserve: false });
-  b.placeProp("gm-c-rug-persian", bx0 + 4, parlorTop + 5, { ignoreRoadReserve: true });
-  b.placeProp("gm-w12-in-cursed-mirror-vanity", bx0 + 1, H - 6, { ignoreRoadReserve: false });
-  b.placeProp("gm-c-candelabra", bx0 + 5, H - 5, { ignoreRoadReserve: false });
+  const flipBed = rng() < 0.5;
+  b.placeProp("gm-w12-in-canopy-fourposter", flipBed ? bx0 + 3 : bx0, parlorTop, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-wardrobe", flipBed ? bx0 : bx0 + 6, parlorTop, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-rug-persian", bx0 + (flipBed ? 2 : 4), parlorTop + 5, { ignoreRoadReserve: true });
+  b.placeProp("gm-w12-in-cursed-mirror-vanity", bx0 + (flipBed ? 5 : 1), H - 6, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", bx0 + (flipBed ? 1 : 5), H - 5, { ignoreRoadReserve: false });
 
   // 8. Room 5b (SE-East): Secret Vampire Crypt & Alchemy Autopsy Lab
   const cx0 = cryptDivX + 1; // 36 on W=44
-  b.placeProp("gm-w12-in-vampire-sarcophagus", cx0 + 1, parlorTop, { ignoreRoadReserve: false });
-  b.placeProp("gm-ogv2-iron-maiden-reliquary", W - 4, parlorTop + 4, { ignoreRoadReserve: false });
-  b.placeProp("gm-w12-in-alchemy-autopsy-table", cx0 + 1, H - 5, { ignoreRoadReserve: false });
+  const flipCrypt = rng() < 0.5;
+  b.placeProp("gm-w12-in-vampire-sarcophagus", cx0 + 1, flipCrypt ? H - 6 : parlorTop, { ignoreRoadReserve: false });
+  b.placeProp("gm-ogv2-iron-maiden-reliquary", W - 4, parlorTop + (flipCrypt ? 1 : 4), { ignoreRoadReserve: false });
+  b.placeProp("gm-w12-in-alchemy-autopsy-table", cx0 + 1, flipCrypt ? parlorTop : H - 5, { ignoreRoadReserve: false });
   b.placeProp("gm-ov-ritual", cx0 + 1, parlorTop + 4, { ignoreRoadReserve: false });
 
   b.notes.push(

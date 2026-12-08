@@ -54,7 +54,7 @@ import { genId } from "@/util/id";
 import { assignCreatedMapBgm } from "./mapTools";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { venueScaleBrief } from "@/editor/handInterior/venueScale";
-import { handInteriorCompositionLint } from "@/editor/handInterior/compositionLint";
+import { handInteriorCompositionLint, modernInteriorCompositionLint } from "@/editor/handInterior/compositionLint";
 
 // 바닥·벽면·천장 id 를 enum 으로 연다 — 자유 문자열이면 모델이 wood·stone·brick 처럼 그럴듯한 이름을 지어
 // 「바닥 "wood" 이 없다」로 거부된 뒤 다시 부른다(2026-10-05 헤드리스 스트레스 13판 중 4판).
@@ -1145,10 +1145,12 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       map.locations = (map.locations ?? []).filter((l) => !(l.tags ?? []).includes(HAND_LAYOUT_ROOM_TAG));
       for (const a of blueprint.areas) addMapLocation(map, { name: a.name, x: a.x, y: a.y, w: a.w, h: a.h, note: "청사진으로 짠 구역", tags: [HAND_LAYOUT_ROOM_TAG, COMPOSED_LAYOUT_TAG] });
     }
-    // 1배 화면 구성 검사(빈 바닥·걸이 반복·평면 속 허공·돌 바닥 가족·빈 단·앞 턱 없는 돌 단) — compositionLint.ts. 손 도트 v5 만(다른 역할표 칩셋은 가구 사전이 다르다).
+    // 1배 화면 구성 검사 — 손 도트 v5 는 전체 검사, modern_city 는 Law 3(창밖 시간대)·Law 9(하단 문설주)·Law 11(현관 턱 돌출) 검사를 적용한다.
     const composition = tilesetId === HAND_INTERIOR_TILESET_ID
       ? handInteriorCompositionLint({ ...draft, maps: { ...draft.maps, [mapId]: map } } as Project, map, input, spec, { composed: !!picked || !!blueprint })
-      : { errors: [] as string[], warnings: [] as string[] };
+      : tilesetId === "modern_city"
+        ? modernInteriorCompositionLint(input, spec, { composed: !!picked || !!blueprint })
+        : { errors: [] as string[], warnings: [] as string[] };
     if (composition.errors.length) throw new ToolError(`실내를 짓지 않았다 — 오류 ${composition.errors.length}건: ${composition.errors.slice(0, 6).join(" / ")}`, { code: "composition-error" });
     // 현대 실내(캠퍼스·도시·일본 도시)를 새로 지을 때 BGM 이 비면 맵 이름으로 곡을 고른다 — 연애·학원물 실내가 무음으로 남던 구멍(2026-10-16 실제 Argon 시험).
     // 다시 짓는 맵(replace)은 저작자가 정했을 수 있으니 건드리지 않는다. 환상 실내(손 도트 v5 등)는 그대로 둔다.

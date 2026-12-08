@@ -1,0 +1,55 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-int-exp-2026-12-08 (object-gen-v2 interior expansion, 10 items).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-window-rain-night.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_int_exp/mci-window-rain-night"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-window-sunset.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_int_exp/mci-window-sunset"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-window-day-park.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_int_exp/mci-window-day-park"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-window-sakura.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_int_exp/mci-window-sakura"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-window-snow-night.png",
+      "kind": "wall_mounted",
+      "label": "modern_city/ogv2_int_exp/mci-window-snow-night"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-gondola-snacks.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_int_exp/mci-gondola-snacks"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-gondola-bento.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_int_exp/mci-gondola-bento"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-whiskey-bar-counter.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_int_exp/mci-whiskey-bar-counter"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-jazz-turntable-rack.png",
+      "kind": "tall_furniture",
+      "label": "modern_city/ogv2_int_exp/mci-jazz-turntable-rack"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-interior-expansion/pieces/mci-bedroom-bench.png",
+      "kind": "low_furniture",
+      "label": "modern_city/ogv2_int_exp/mci-bedroom-bench"
+    }
+  ]
+}

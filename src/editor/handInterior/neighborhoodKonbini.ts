@@ -27,9 +27,9 @@ export const neighborhoodKonbiniTemplates = [
   room(SALES, 12, 10, "mci-vinyl-store", "mci-wall-store", [
     fixture("mci-cooler", 0, 2), fixture("mci-cooler", 2, 2), fixture("mci-cooler", 4, 2),
     fixture("mci-magazine", 7, 2), fixture("mci-fridge", 10, 2),
-    fixture("mart-gondola-snack", 1, 4), fixture("mci-gondola", 3, 4),
-    fixture("mci-gondola", 7, 4), fixture("mart-gondola-tea", 9, 4),
-    fixture("mci-gondola", 1, 6), fixture("mart-gondola-tea", 3, 6),
+    fixture("mart-gondola-snack", 1, 4), fixture("mci-gondola-bento", 3, 4),
+    fixture("mci-gondola-snacks", 7, 4), fixture("mart-gondola-tea", 9, 4),
+    fixture("mci-gondola-snacks", 1, 6), fixture("mart-gondola-tea", 3, 6),
     fixture("mart-gondola-snack", 7, 6), fixture("mci-gondola", 9, 6),
     fixture("mci-freezer", 1, 8), fixture("mci-counter-register", 8, 8),
     fixture("mci-basket-stack", 4, 9),

@@ -2289,7 +2289,12 @@ function joseonCanvasCatalog(ts: TilesetDef): string {
 
   return [
     "# Joseon Village Canvas Catalog (chipset joseon_baram, 16px cells)",
-    "Design a genuinely distinct village matching the user's theme — DO NOT default to a generic green-grass + rectangular-grid crossroads! Mix terrains, curved paths, ellipses, L/U/courtyard hanok, multi-story inns, fortress walls, rocky cliffs, dark forests, ponds, docks or markets to fit the story.",
+    "Design a genuinely distinct Joseon map matching the user's theme — NEVER copy a static reference snapshot (`joseon-v20-64x56` / `gungnae-96x96`) unless the user explicitly requested that preset. Mix terrains, curved paths, ellipses, L/U/courtyard hanok, multi-story inns, fortress walls, rocky cliffs, dark forests, ponds, docks or markets to fit the story.",
+    "",
+    "## 0. Reference Composition Patterns (Inspiration Only — Adapt Density & Layout, Never Clone)",
+    "- Rural / Riverside Village (ref: 조선 마을 20호): 48x38..60x48, curving dirt lane (`paths` w:3) + meandering stream/pond (`조선 강·연못`) crossed by `jb-bridge`, 8–14 thatch/giwa houses grouped into 3–4 yards (`조선 마당`) framed by `jb-toldam`/fences, rice paddies (`조선 모 논`/`조선 밭이랑`) & `jb-waterwheel` along the outer edge, `jb-zelkova_*`/`jb-pine_*` forest border (`scatter`).",
+    "- Walled Capital / Market Street (ref: 국내성): 54x44..68x52, outer `wallRings` (style:`fort`|`palace`) + `jb-gungnae_gate_great_8`, stone avenue (`국내성 석판 길`) T/crossroads, `jb-gwanah_7` / `jb-gn_g2_inn_6` / `jb-gn_l_giwa_6` + market cluster (`jb-market_stall*` + `jb-well`) + moat/lotus pond (`국내성 해자·못 (푸른 물)`).",
+    "- Port / Mountain Temple / Hunting Wilds (ref: 조선 사냥터): port (`jb-ogv2-port-sailship`·`jb-ogv2-port-pier`·`jb-dock` on water), temple (`jb-ogv2-tpl-iljumun` → `jb-ogv2-tpl-pagoda5` → `jb-ogv2-tpl-buddha-shrine`), hunting wilds (`사냥터 숲 바닥(낙엽)` + `사냥터 짐승길` + `사냥터 바위산 윗면` + `jb-fld_cave_a`·`jb-fld_boulder_mass`, or 47-Blob snow/haunted/volcano/dragon-palace biomes).",
     "",
     "## 1. Ground & Autotile Materials (exact strings for surfaces[].material / baseMaterial)",
     "- Rural/Village: `조선 풀` (bright grass) · `조선 흙길 (4변형)` (dirt road) · `조선 마당 (4변형)` (courtyard dirt, blends w/ road) · `조선 모 논` (green rice paddy) · `조선 빈 논` (fallow paddy) · `조선 밭이랑` (tilled crops)",

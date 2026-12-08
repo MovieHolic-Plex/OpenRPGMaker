@@ -44,11 +44,31 @@ export interface SkyCell { readonly x: number; readonly y: number }
 export interface SkyBuilding { readonly name: string; readonly kit: string; readonly rect: { x: number; y: number; w: number; h: number }; readonly doors: SkyCell[]; readonly access: SkyCell[] }
 export interface SkyBridge { readonly kind: "rope" | "stone" | "rope-v" | "pier"; readonly from: SkyCell; readonly to: SkyCell }
 
+export type SkyRoomShape = "bay" | "l-shape" | "two-room" | "split-wing" | "stepped" | "rect";
+export type SkyRoomFloor = "floor-wood" | "floor-stone" | "floor-deck" | "floor-mosaic";
+
+export interface SkyRoomFurnishSpec {
+  /** 방 평면 구조 (bay 돌출 관측 베이 · l-shape L자형 · two-room 남북 2방 분할 · split-wing 좌우 쌍둥이 방 · stepped 팔각 계단식 · rect 사각형) */
+  readonly shape?: SkyRoomShape;
+  /** 벽면 재질 재지정 (star | stone | plaster | wood) */
+  readonly wall?: "star" | "stone" | "plaster" | "wood";
+  /** 바닥 재질 재지정 (floor-wood | floor-stone | floor-deck | floor-mosaic) */
+  readonly floor?: SkyRoomFloor;
+  /** 방의 주인공(중앙 북측) 기물 id 또는 한국어·영어 낱말 */
+  readonly anchor?: string;
+  /** LLM이 고른 내부 기물 id 또는 한국어·영어 낱말 목록 */
+  readonly props?: readonly string[];
+  /** 선택적 아키타입 이름 (classic · chartroom · workshop · sanctum 등) */
+  readonly layout?: string;
+}
+
 export interface SkySpec {
   readonly width: number;
   readonly height: number;
   readonly style: SkyComposeStyle;
   readonly seed?: number;
+  /** (실내 room-* 전용) LLM이 지정하는 벽·바닥·주인공 기물·배치 소품 명세 */
+  readonly furnish?: SkyRoomFurnishSpec;
 }
 
 export interface SkyResult {
@@ -580,6 +600,46 @@ class Board {
     }
     return seen;
   }
+  /** Place an indoor prop only if it overlaps nothing, keeps targets reachable, and traps zero walkable floor pockets. */
+  safeRoomProp(
+    id: string,
+    x: number,
+    y: number,
+    start: SkyCell,
+    margin = 0,
+    ground: readonly Use[] = ["floor"],
+    body: readonly Use[] = ["floor", "wall"],
+  ): boolean {
+    const kit = this.pal.kit(id);
+    if (!kit || !this.canPlace(kit, x, y, margin, ground, body)) return false;
+    const savedLo: [number, number][] = [];
+    const savedUp: [number, number][] = [];
+    for (let r = 0; r < kit.height; r++) {
+      const row = kit.rows[r]!;
+      for (let c = 0; c < kit.width; c++) {
+        const X = x + c, Y = y + r;
+        if (!this.in(X, Y)) continue;
+        const idx = this.k(X, Y);
+        const lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+        if (lo < 0 && up < 0) continue;
+        if (lo >= 0) { savedLo.push([idx, this.lower[idx]!]); this.lower[idx] = lo; }
+        if (up >= 0) { savedUp.push([idx, this.upper[idx]!]); this.upper[idx] = up; }
+      }
+    }
+    const seen = this.reach(start);
+    let ok = seen.size > 0 && this.targets.every((t) => seen.has(this.k(t.x, t.y)));
+    if (ok) {
+      for (let yy = 0; yy < this.H && ok; yy++) {
+        for (let xx = 0; xx < this.W; xx++) {
+          if (this.walk(xx, yy) && !seen.has(this.k(xx, yy))) { ok = false; break; }
+        }
+      }
+    }
+    for (const [idx, v] of savedLo) this.lower[idx] = v;
+    for (const [idx, v] of savedUp) this.upper[idx] = v;
+    if (!ok) return false;
+    return this.prop(id, x, y, margin, ground, body);
+  }
 }
 
 // ═══════════════════════ 섬 모양 ═══════════════════════
@@ -928,101 +988,850 @@ function composeArchipelago(b: Board, rng: () => number): SkyCell {
   return { x: A.x + 3, y: rab };
 }
 
-// ═══════════════════════ 실내 방 ═══════════════════════
-type Furn = (b: Board, x0: number, y0: number, w: number, h: number, rng: () => number) => void;
+// ═══════════════════════ 실내 방 (Hybrid Declarative + Guardrailed Zone Solver) ═══════════════════════
 const F: readonly Use[] = ["floor"], FW: readonly Use[] = ["floor", "wall"];
-const ROOM: Readonly<Record<SkyRoomStyle, { w: number; h: number; floor: string; wall: string; win: [string, string | null][]; furn: Furn }>> = {
-  cottage: {
-    // QA D33·D34: 난로는 벽에 붙이고(벽 아랫줄과 겹침), 방을 줄여 부엌·식탁 구역을 둔다.
-    w: 9, h: 7, floor: "floor-wood", wall: "plaster", win: [["wall-plaster-win", "wall-plaster-low-win"], ["wall-plaster-win", "wall-plaster-low-win"]],
-    furn: (b, x0, y0, w, h, rng) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-hearth", cx - 1, y0 - 1, 0, F, FW);
-      b.prop("si-rug", cx - 1, y0 + 1, 0, F, F);
-      b.prop("si-bed", x0, y0 - 1, 0, F, FW) || b.prop("si-bed", x0, y0, 0, F, FW);
-      b.prop("si-cupboard", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-wardrobe", x0 + w - 2, y0 - 1, 0, F, FW);
-      const east = rng() < 0.5;
-      b.prop("si-table", east ? x0 + w - 3 : x0 + 1, y0 + 3, 0, F, F);
-      b.prop("si-chair", east ? x0 + w - 4 : x0 + 3, y0 + 3, 0, F); b.prop("si-chair", east ? x0 + w - 1 : x0, y0 + 3, 0, F);
-      b.prop("si-basin", east ? x0 : x0 + w - 1, y0 + h - 2, 0, F); b.prop("si-chest", east ? x0 : x0 + w - 1, y0 + 2, 0, F);
-      b.prop("si-plant", east ? x0 + w - 1 : x0, y0 + h - 1, 0, F);
-    },
-  },
-  shrine: {
-    w: 11, h: 10, floor: "floor-stone", wall: "stone", win: [["wall-stone-arch", null], ["banner-wall", null], ["wall-stone-arch", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-altar", cx - 1, y0 - 1, 0, F, FW);
-      // 긴 깔개는 공물 앞에서 출구 바로 위까지 끊김 없이(조수 r1 지적) — 출구 통로 예약 칸도 걷는 깔개는 덮어도 된다.
-      const rug = b.kitOf("si-rug-long");
-      for (let y = y0 + 2; y + 1 <= y0 + h - 1; y += 2) { b.stamp(rug, cx, y, "floor"); b.props.push({ kit: "si-rug-long", x: cx, y }); b.reserve({ x: cx, y, w: 1, h: 2 }); }
-      b.prop("si-offering", cx, y0 + 1, 0, ["floor", "deck"]);
-      b.prop("si-cushion", cx - 2, y0 + 2, 0, F); b.prop("si-cushion", cx + 2, y0 + 2, 0, F);
-      b.prop("si-incense", cx - 3, y0, 0, F); b.prop("si-incense", cx + 3, y0, 0, F);
-      for (const y of [y0 + 3, y0 + 6]) { b.prop("si-lantern-floor", cx - 3, y, 0, F, F); b.prop("si-lantern-floor", cx + 3, y, 0, F, F); }
-      b.prop("si-plant", x0, y0 + h - 1, 0, F); b.prop("si-plant", x0 + w - 1, y0 + h - 1, 0, F);
-      b.prop("si-statue", x0, y0 - 1, 0, F, FW); b.prop("si-statue", x0 + w - 1, y0 - 1, 0, F, FW);
-      b.prop("si-bookshelf", x0 + 1, y0 - 1, 0, F, FW); b.prop("si-chest", x0 + w - 2, y0, 0, F);
-    },
-  },
-  cabin: {
-    // QA D35·D36: 타륜은 앞벽 창 아래, 해도 탁자는 옆, 해먹 대신 벽 침상, 짐은 구석에 무더기.
-    w: 9, h: 6, floor: "floor-deck", wall: "wood", win: [["wall-wood-port", null], ["wall-wood-port", null], ["wall-wood-port", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-helm", cx, y0 - 1, 0, F, FW);
-      b.prop("si-chart-table", cx + 2, y0 + 1, 0, F);
-      b.prop("si-bed", x0, y0 - 1, 0, F, FW); b.prop("si-bed", x0, y0 + 2, 0, F);
-      b.prop("si-lamp", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-chest", x0 + w - 1, y0, 0, F);
-      b.prop("si-barrel", x0 + w - 1, y0 + h - 1, 0, F); b.prop("si-crate", x0 + w - 2, y0 + h - 1, 0, F); b.prop("si-barrel", x0 + w - 1, y0 + h - 2, 0, F);
-      b.prop("si-stool", cx + 1, y0 + 2, 0, F);
-    },
-  },
-  observatory: {
-    // QA D37·D38: 바닥은 별 벽과 다른 나무, 망원경은 가운데 앞벽, 책상·지구본은 벽 쪽.
-    w: 11, h: 8, floor: "floor-wood", wall: "star", win: [["wall-star-sky", null], ["wall-star-sky", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-telescope", cx - 1, y0 - 1, 0, F, FW);
-      b.prop("si-bookshelf", x0, y0 - 1, 0, F, FW); b.prop("si-bookshelf", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-globe", x0 + 2, y0, 0, F);
-      b.prop("si-orrery", x0 + w - 2, y0 - 1, 0, F, FW); b.prop("si-ladder", x0 + w - 1, y0 - 1, 0, F, FW);
-      b.prop("si-desk", x0 + w - 2, y0 + 3, 0, F); b.prop("si-chair", x0 + w - 3, y0 + 3, 0, F);
-      b.prop("si-rug", cx - 1, y0 + 3, 0, F, F);
-      b.prop("si-lamp", x0, y0 + 3, 0, F, F); b.prop("si-chest", x0, y0 + h - 1, 0, F); b.prop("si-plant", x0 + w - 1, y0 + h - 1, 0, F);
-    },
-  },
+
+export type SkyRoomSlot = "anchor" | "north" | "side" | "center" | "corner" | "rug";
+export interface SkyRoomCatalogEntry {
+  readonly id: string;
+  readonly slot: SkyRoomSlot;
+  readonly keywords: readonly string[];
+  readonly pair?: string;
+}
+
+/**
+ * Curated catalog of sky_island indoor kits (classic `si-*` + high-detail `si-f18-in-*`).
+ * LLM can pick any entry by kit id or Korean/English semantic keyword via `furnish: { anchor, props }`,
+ * and the guardrailed semantic zone solver places it with zero overlap and 100% BFS reachability.
+ */
+export const SKY_ROOM_CATALOG: readonly SkyRoomCatalogEntry[] = [
+  // Observatory / Study / Arcane
+  { id: "si-telescope", slot: "anchor", keywords: ["telescope", "망원경", "천체망원경", "관측"] },
+  { id: "si-f18-in-observatory-lens-cradle", slot: "anchor", keywords: ["lens", "cradle", "렌즈", "연마", "대물렌즈", "사파이어"] },
+  { id: "si-f18-in-star-chart-table", slot: "anchor", keywords: ["star-chart", "chart-table", "성도", "별자리탁자", "항해탁자", "성도탁자"] },
+  { id: "si-f18-in-brass-orrery-stand", slot: "anchor", keywords: ["brass-orrery", "orrery-stand", "오러리", "태엽천구의", "천구의단상"] },
+  { id: "si-f18-in-scroll-bookshelf", slot: "north", keywords: ["scroll-bookshelf", "scroll", "두루마리", "서가", "아치서가", "대형책장"] },
+  { id: "si-f18-in-alchemist-crystal-bench", slot: "side", keywords: ["alchemist", "crystal-bench", "연금", "세공", "결정작업대", "실험대"] },
+  { id: "si-f18-in-parchment-drafting-desk", slot: "side", keywords: ["drafting", "parchment", "제도", "설계책상", "양피지"] },
+  { id: "si-f18-in-aether-core-reactor", slot: "north", keywords: ["reactor", "aether-core", "코어", "반응로", "에테르코어", "동력"] },
+  { id: "si-f18-in-relic-display-pedestal", slot: "side", keywords: ["relic", "pedestal", "display", "유물", "전시대", "유리돔"] },
+  { id: "si-f18-in-treasure-sky-chest", slot: "corner", keywords: ["treasure", "sky-chest", "금고", "보물상자", "칠보금고"] },
+  { id: "si-orrery", slot: "north", keywords: ["orrery", "천구의", "천체모형"] },
+  { id: "si-bookshelf", slot: "north", keywords: ["bookshelf", "bookcase", "책장", "서재"] },
+  { id: "si-globe", slot: "side", keywords: ["globe", "지구본", "천구"] },
+  { id: "si-desk", slot: "side", keywords: ["desk", "책상", "별자리책상"], pair: "si-chair" },
+  { id: "si-ladder", slot: "north", keywords: ["ladder", "사다리"] },
+  { id: "si-clock", slot: "north", keywords: ["clock", "시계", "괘종시계"] },
+  // Shrine / Sanctum
+  { id: "si-f18-in-sanctum-high-altar", slot: "anchor", keywords: ["high-altar", "sanctum-altar", "대제단", "성소제단"] },
+  { id: "si-f18-in-wind-organ-pipes", slot: "north", keywords: ["organ", "pipe", "오르간", "풍금", "파이프"] },
+  { id: "si-seal-altar", slot: "anchor", keywords: ["seal-altar", "seal", "봉인", "봉인제단"] },
+  { id: "si-altar", slot: "anchor", keywords: ["altar", "제단", "신전제단"] },
+  { id: "si-offering", slot: "center", keywords: ["offering", "헌금", "공물"] },
+  { id: "si-statue", slot: "north", keywords: ["statue", "석상", "조각상"] },
+  { id: "si-lantern-floor", slot: "side", keywords: ["lantern", "등롱", "신전등롱"] },
+  { id: "si-incense", slot: "corner", keywords: ["incense", "향로"] },
+  { id: "si-cushion", slot: "center", keywords: ["cushion", "방석"] },
+  // Airship Cabin / Guild / Tavern
+  { id: "si-f18-in-airship-helm-console", slot: "anchor", keywords: ["helm-console", "console", "조타륜", "함교", "나침반콘솔"] },
+  { id: "si-f18-in-crew-hammock-bunk", slot: "side", keywords: ["bunk", "hammock-bunk", "이층침대", "선원침대"] },
+  { id: "si-f18-in-guild-reception-desk", slot: "north", keywords: ["reception", "guild-desk", "접수대", "길드카운터"] },
+  { id: "si-f18-in-tavern-bar-counter", slot: "north", keywords: ["bar", "tavern-bar", "바카운터", "주점"] },
+  { id: "si-f18-in-tavern-round-table", slot: "side", keywords: ["round-table", "원형식탁", "식탁"] },
+  { id: "si-f18-in-aether-forge-anvil", slot: "side", keywords: ["forge", "anvil", "모루", "대장간", "화로"] },
+  { id: "si-helm", slot: "anchor", keywords: ["helm", "타륜", "비공정키"] },
+  { id: "si-chart-table", slot: "side", keywords: ["chart", "해도", "해도탁자"] },
+  // Cottage / Domestic
+  { id: "si-f18-in-aether-hearth-stove", slot: "anchor", keywords: ["hearth-stove", "stove", "에테르난로", "백석난로"] },
+  { id: "si-f18-in-cloud-canopy-bed", slot: "side", keywords: ["canopy-bed", "천개침대", "실크침대"] },
+  { id: "si-f18-in-skyfarer-wardrobe", slot: "north", keywords: ["skyfarer-wardrobe", "양문옷장", "항해사옷장"] },
+  { id: "si-f18-in-silk-weaver-loom", slot: "side", keywords: ["loom", "weaver", "베틀", "구름비단"] },
+  { id: "si-hearth", slot: "anchor", keywords: ["hearth", "fireplace", "난로", "벽난로"] },
+  { id: "si-bed", slot: "north", keywords: ["bed", "침대"] },
+  { id: "si-cupboard", slot: "north", keywords: ["cupboard", "찬장"] },
+  { id: "si-wardrobe", slot: "north", keywords: ["wardrobe", "옷장"] },
+  { id: "si-table", slot: "side", keywords: ["table", "탁자"], pair: "si-chair" },
+  { id: "si-table-round", slot: "side", keywords: ["small-table", "둥근탁자"] },
+  { id: "si-chair", slot: "side", keywords: ["chair", "의자"] },
+  { id: "si-stool", slot: "side", keywords: ["stool", "걸상", "스툴"] },
+  { id: "si-counter", slot: "north", keywords: ["counter", "카운터"] },
+  { id: "si-basin", slot: "corner", keywords: ["basin", "세숫대"] },
+  // Shared accents / rugs / overhead
+  { id: "si-lamp", slot: "corner", keywords: ["lamp", "스탠드", "선등", "조명"] },
+  { id: "si-chest", slot: "corner", keywords: ["chest", "궤짝", "상자"] },
+  { id: "si-plant", slot: "corner", keywords: ["plant", "화분", "식물"] },
+  { id: "si-barrel", slot: "corner", keywords: ["barrel", "나무통", "통"] },
+  { id: "si-crate", slot: "corner", keywords: ["crate", "나무상자"] },
+  { id: "si-rug", slot: "rug", keywords: ["rug", "carpet", "깔개", "러그", "융단"] },
+  { id: "si-f18-in-hanging-aether-chandelier", slot: "rug", keywords: ["chandelier", "샹들리에"] },
+];
+
+const SKY_CATALOG_BY_ID = new Map(SKY_ROOM_CATALOG.map((e) => [e.id, e]));
+
+/** Resolve an LLM-provided kit id or Korean/English keyword to a real sky_island kit entry. */
+export function resolveSkyRoomKit(query: string, pal: SkyPalette): SkyRoomCatalogEntry | undefined {
+  const raw = query.trim().toLowerCase();
+  if (!raw) return undefined;
+  const directId = raw.startsWith("si-") ? raw : `si-${raw}`;
+  const exact = SKY_CATALOG_BY_ID.get(raw) ?? SKY_CATALOG_BY_ID.get(directId);
+  if (exact && pal.kit(exact.id)) return exact;
+  if (pal.kit(directId)) return { id: directId, slot: "side", keywords: [raw] };
+
+  const compact = raw.replace(/[\s_-]+/gu, "");
+  let best: { entry: SkyRoomCatalogEntry; score: number } | undefined;
+  for (const entry of SKY_ROOM_CATALOG) {
+    if (!pal.kit(entry.id)) continue;
+    let score = 0;
+    const idNorm = entry.id.replace(/^si-(?:f18-in-)?/u, "").replace(/[-_]+/gu, "");
+    if (compact === idNorm) score = Math.max(score, 100);
+    else if (idNorm.includes(compact) && compact.length >= 3) score = Math.max(score, 60 + compact.length);
+    for (const kw of entry.keywords) {
+      const kn = kw.toLowerCase().replace(/[\s_-]+/gu, "");
+      if (compact === kn) score = Math.max(score, 95);
+      else if (compact.includes(kn) || (kn.includes(compact) && compact.length >= 2)) score = Math.max(score, 40 + kn.length);
+    }
+    if (score > (best?.score ?? 0)) best = { entry, score };
+  }
+  return best?.entry;
+}
+
+const WALL_WINDOWS: Readonly<Record<"star" | "stone" | "plaster" | "wood", [string, string | null][]>> = {
+  star: [["wall-star-sky", null], ["wall-star-sky", null]],
+  stone: [["wall-stone-arch", null], ["banner-wall", null], ["wall-stone-arch", null]],
+  plaster: [["wall-plaster-win", "wall-plaster-low-win"], ["wall-plaster-win", "wall-plaster-low-win"]],
+  wood: [["wall-wood-port", null], ["wall-wood-port", null], ["wall-wood-port", null]],
 };
 
-function composeRoom(b: Board, style: SkyRoomStyle, rng: () => number): { start: SkyCell; exits: SkyCell[] } {
-  const R = ROOM[style];
-  const w = R.w, h = R.h;
-  // 방 바닥 사각형(x0..x0+w-1, y0..y0+h-1), 북벽 두 줄 y0-2·y0-1, 남벽 윗면 y0+h, 옆 테 x0-1·x0+w
-  const x0 = Math.floor((b.W - w) / 2), y0 = Math.max(3, Math.floor((b.H - h - 3) / 2) + 2);
-  const wallUp = `wall-${R.wall}`, wallLo = `wall-${R.wall}-low`;
-  const winX = R.win.length === 2 ? [x0 + 2, x0 + w - 3] : [x0 + 2, x0 + Math.floor(w / 2), x0 + w - 3];
-  for (let x = x0; x < x0 + w; x++) {
-    const wi = winX.indexOf(x);
-    const [up, lo] = wi >= 0 ? R.win[wi]! : [wallUp, null];
-    const upIsWall = up.startsWith("wall-");
-    b.setLower(x, y0 - 2, upIsWall ? up : wallUp, "wall");
-    if (!upIsWall) { const kit = b.pal.kit(`si-${up}`); if (kit) b.stamp(kit, x, y0 - 2, "wall"); }
-    b.setLower(x, y0 - 1, lo ?? wallLo, "wall");
-    for (let y = y0; y < y0 + h; y++) b.setLower(x, y, R.floor, "floor");
-    b.setLower(x, y0 + h, "void-s", "void");
+interface SkyRoomArchetype {
+  readonly id: string;
+  readonly shape: SkyRoomShape;
+  readonly wall: "star" | "stone" | "plaster" | "wood";
+  readonly floor: SkyRoomFloor;
+  readonly accentFloor?: SkyRoomFloor;
+  readonly anchor: string;
+  readonly north: readonly string[];
+  readonly sides: readonly string[];
+  readonly corners: readonly string[];
+  readonly rug?: "si-rug" | "si-rug-long";
+  readonly chandelier?: boolean;
+}
+
+export const SKY_ROOM_ARCHETYPES: Readonly<Record<SkyRoomStyle, readonly SkyRoomArchetype[]>> = {
+  observatory: [
+    {
+      id: "classic",
+      shape: "bay",
+      wall: "star", floor: "floor-wood", accentFloor: "floor-mosaic",
+      anchor: "si-telescope",
+      north: ["si-f18-in-scroll-bookshelf", "si-orrery", "si-ladder"],
+      sides: ["si-desk", "si-globe", "si-lamp", "si-bookshelf"],
+      corners: ["si-chest", "si-plant"],
+      rug: "si-rug",
+    },
+    {
+      id: "chartroom",
+      shape: "l-shape",
+      wall: "star", floor: "floor-deck", accentFloor: "floor-mosaic",
+      anchor: "si-f18-in-star-chart-table",
+      north: ["si-telescope", "si-f18-in-scroll-bookshelf", "si-clock"],
+      sides: ["si-f18-in-parchment-drafting-desk", "si-globe", "si-bookshelf", "si-desk"],
+      corners: ["si-lamp", "si-plant"],
+      rug: "si-rug",
+      chandelier: true,
+    },
+    {
+      id: "workshop",
+      shape: "two-room",
+      wall: "stone", floor: "floor-wood", accentFloor: "floor-stone",
+      anchor: "si-f18-in-observatory-lens-cradle",
+      north: ["si-telescope", "si-f18-in-aether-core-reactor", "si-ladder"],
+      sides: ["si-f18-in-alchemist-crystal-bench", "si-f18-in-parchment-drafting-desk", "si-desk"],
+      corners: ["si-f18-in-treasure-sky-chest", "si-lamp", "si-plant"],
+      rug: "si-rug",
+    },
+    {
+      id: "sanctum",
+      shape: "stepped",
+      wall: "star", floor: "floor-stone", accentFloor: "floor-mosaic",
+      anchor: "si-f18-in-brass-orrery-stand",
+      north: ["si-seal-altar", "si-f18-in-relic-display-pedestal", "si-statue"],
+      sides: ["si-bookshelf", "si-lantern-floor", "si-lantern-floor"],
+      corners: ["si-incense", "si-plant"],
+      rug: "si-rug",
+      chandelier: true,
+    },
+    {
+      id: "twin-academy",
+      shape: "split-wing",
+      wall: "star", floor: "floor-wood", accentFloor: "floor-stone",
+      anchor: "si-telescope",
+      north: ["si-f18-in-scroll-bookshelf", "si-f18-in-brass-orrery-stand", "si-clock"],
+      sides: ["si-f18-in-star-chart-table", "si-f18-in-relic-display-pedestal", "si-desk", "si-globe"],
+      corners: ["si-lamp", "si-f18-in-treasure-sky-chest", "si-plant"],
+      rug: "si-rug",
+    },
+  ],
+  cottage: [
+    {
+      id: "hearth-home",
+      shape: "l-shape",
+      wall: "plaster", floor: "floor-wood", accentFloor: "floor-mosaic",
+      anchor: "si-hearth",
+      north: ["si-bed", "si-cupboard", "si-wardrobe"],
+      sides: ["si-table", "si-chest", "si-bookshelf"],
+      corners: ["si-basin", "si-plant"],
+      rug: "si-rug",
+    },
+    {
+      id: "weaver-cottage",
+      shape: "two-room",
+      wall: "plaster", floor: "floor-wood", accentFloor: "floor-deck",
+      anchor: "si-f18-in-aether-hearth-stove",
+      north: ["si-f18-in-cloud-canopy-bed", "si-cupboard"],
+      sides: ["si-f18-in-silk-weaver-loom", "si-table-round", "si-desk"],
+      corners: ["si-lamp", "si-plant"],
+      rug: "si-rug",
+    },
+    {
+      id: "skyfarer-lodge",
+      shape: "bay",
+      wall: "wood", floor: "floor-wood", accentFloor: "floor-deck",
+      anchor: "si-hearth",
+      north: ["si-f18-in-skyfarer-wardrobe", "si-clock", "si-bed"],
+      sides: ["si-f18-in-tavern-round-table", "si-bookshelf"],
+      corners: ["si-chest", "si-plant"],
+      rug: "si-rug",
+    },
+  ],
+  shrine: [
+    {
+      id: "celestial-altar",
+      shape: "bay",
+      wall: "stone", floor: "floor-stone", accentFloor: "floor-mosaic",
+      anchor: "si-altar",
+      north: ["si-statue", "si-statue", "si-bookshelf"],
+      sides: ["si-lantern-floor", "si-lantern-floor", "si-incense", "si-incense"],
+      corners: ["si-plant", "si-plant"],
+      rug: "si-rug-long",
+    },
+    {
+      id: "organ-sanctum",
+      shape: "stepped",
+      wall: "stone", floor: "floor-stone", accentFloor: "floor-mosaic",
+      anchor: "si-f18-in-sanctum-high-altar",
+      north: ["si-f18-in-wind-organ-pipes", "si-statue"],
+      sides: ["si-lantern-floor", "si-lantern-floor", "si-f18-in-relic-display-pedestal"],
+      corners: ["si-incense", "si-plant"],
+      rug: "si-rug-long",
+      chandelier: true,
+    },
+    {
+      id: "seal-vault",
+      shape: "two-room",
+      wall: "star", floor: "floor-stone", accentFloor: "floor-mosaic",
+      anchor: "si-seal-altar",
+      north: ["si-f18-in-scroll-bookshelf", "si-statue", "si-statue"],
+      sides: ["si-f18-in-relic-display-pedestal", "si-lantern-floor", "si-lantern-floor"],
+      corners: ["si-f18-in-treasure-sky-chest", "si-incense"],
+      rug: "si-rug-long",
+    },
+  ],
+  cabin: [
+    {
+      id: "helm-bridge",
+      shape: "bay",
+      wall: "wood", floor: "floor-deck", accentFloor: "floor-wood",
+      anchor: "si-helm",
+      north: ["si-bed", "si-lamp", "si-chest"],
+      sides: ["si-chart-table", "si-stool", "si-bed"],
+      corners: ["si-barrel", "si-crate"],
+    },
+    {
+      id: "command-deck",
+      shape: "two-room",
+      wall: "wood", floor: "floor-deck", accentFloor: "floor-wood",
+      anchor: "si-f18-in-airship-helm-console",
+      north: ["si-f18-in-crew-hammock-bunk", "si-clock"],
+      sides: ["si-f18-in-star-chart-table", "si-lamp"],
+      corners: ["si-f18-in-treasure-sky-chest", "si-barrel"],
+    },
+    {
+      id: "engine-quarters",
+      shape: "split-wing",
+      wall: "wood", floor: "floor-deck", accentFloor: "floor-stone",
+      anchor: "si-f18-in-aether-core-reactor",
+      north: ["si-helm", "si-bed"],
+      sides: ["si-f18-in-parchment-drafting-desk", "si-f18-in-crew-hammock-bunk"],
+      corners: ["si-barrel", "si-crate"],
+    },
+  ],
+};
+
+/** Whether row 0 of `kit` can safely overlap the north wall strip `y0 - 1` without making wall cells walkable. */
+function canOverlapNorthWall(pal: SkyPalette, kit: SkyKit): boolean {
+  const r0 = kit.rows[0];
+  if (!r0) return false;
+  for (let c = 0; c < kit.width; c++) {
+    const up = r0.upperTiles?.[c] ?? -1;
+    if (up >= 0 && pal.pass(up) === "walk") return false;
+    const lo = r0.tiles[c] ?? -1;
+    if (lo >= 0 && pal.pass(lo) === "walk") return false;
   }
-  for (let y = y0 - 2; y < y0 + h; y++) { b.setLower(x0 - 1, y, "void-w", "void"); b.setLower(x0 + w, y, "void-e", "void"); }
-  b.setLower(x0 - 1, y0 + h, "void-sw", "void"); b.setLower(x0 + w, y0 + h, "void-se", "void");
-  const ex = x0 + Math.floor(w / 2);
-  b.setLower(ex, y0 + h, "exit-mat", "floor");
-  // 나가는 길(문 깔개에서 북쪽 두 칸)은 비운다
-  b.reserve({ x: ex, y: y0 + h - 2, w: 1, h: 3 });
-  R.furn(b, x0, y0, w, h, rng);
-  b.zones.push({ name: `${style} 방`, use: "room", rect: { x: x0, y: y0, w, h } });
-  b.targets.push({ x: ex, y: y0 + h });
-  return { start: { x: ex, y: y0 + h - 1 }, exits: [{ x: ex, y: y0 + h }] };
+  return true;
+}
+
+function tryPlaceInBand(
+  b: Board,
+  id: string,
+  xs: readonly number[],
+  ys: readonly number[],
+  start: SkyCell,
+): { x: number; y: number } | null {
+  const kit = b.pal.kit(id);
+  if (!kit) return null;
+  const allowWall = canOverlapNorthWall(b.pal, kit);
+  const body = allowWall ? FW : F;
+  for (const y of ys) {
+    if (!allowWall && y < 0) continue;
+    for (const x of xs) {
+      if (b.safeRoomProp(id, x, y, start, 0, F, body)) return { x, y };
+    }
+  }
+  return null;
+}
+
+interface RoomZone {
+  readonly id: string;
+  readonly rect: Rect;
+}
+
+interface BuiltRoomPlan {
+  readonly shape: SkyRoomShape;
+  readonly floorGrid: (SkyRoomFloor | null)[];
+  readonly rooms: readonly RoomZone[];
+  readonly exit: SkyCell;
+  readonly passages: readonly Rect[];
+}
+
+function buildSkyRoomPlan(
+  W: number,
+  H: number,
+  requestedShape: SkyRoomShape,
+  mainFloor: SkyRoomFloor,
+  accentFloor: SkyRoomFloor,
+  flip: boolean,
+): BuiltRoomPlan {
+  const floorGrid = new Array<SkyRoomFloor | null>(W * H).fill(null);
+  const paintRect = (x: number, y: number, w: number, h: number, fl: SkyRoomFloor) => {
+    for (let yy = y; yy < y + h; yy++) {
+      if (yy < 2 || yy >= H - 1) continue;
+      for (let xx = x; xx < x + w; xx++) {
+        if (xx < 1 || xx >= W - 1) continue;
+        floorGrid[yy * W + xx] = fl;
+      }
+    }
+  };
+  const clearRect = (x: number, y: number, w: number, h: number) => {
+    for (let yy = y; yy < y + h; yy++) {
+      if (yy < 0 || yy >= H) continue;
+      for (let xx = x; xx < x + w; xx++) {
+        if (xx < 0 || xx >= W) continue;
+        floorGrid[yy * W + xx] = null;
+      }
+    }
+  };
+
+  // Pick a shape that fits cleanly inside W x H without cramping
+  let shape: SkyRoomShape = requestedShape;
+  if (shape === "two-room" && H < 15) shape = "bay";
+  if (shape === "split-wing" && W < 18) shape = "l-shape";
+  if (shape === "bay" && (W < 13 || H < 12)) shape = "stepped";
+
+  const cx = Math.floor(W / 2);
+
+  if (shape === "two-room") {
+    // North inner chamber + 3-row architectural partition wall (void-s / wall-up / wall-low) with 2-tile mosaic doorway + South entrance hall
+    const topY = 3;
+    const availH = H - topY - 2; // leave bottom void + 1 margin
+    const northH = Math.max(4, Math.floor((availH - 3) / 2));
+    const divY = topY + northH; // 3-row partition at divY, divY+1, divY+2
+    const southY = divY + 3;
+    const southH = Math.max(4, availH - northH - 3);
+    const northW = Math.min(W - 4, Math.max(11, W - 6));
+    const southW = Math.min(W - 2, Math.max(13, W - 4));
+    const nx0 = Math.floor((W - northW) / 2);
+    const sx0 = Math.floor((W - southW) / 2);
+
+    paintRect(nx0, topY, northW, northH, accentFloor);
+    paintRect(sx0, southY, southW, southH, mainFloor);
+
+    // 2-tile doorway connecting North Chamber & South Hall
+    const doorOffset = flip ? -2 : 2;
+    const doorX = Math.max(nx0 + 2, Math.min(nx0 + northW - 4, cx - 1 + (northW >= 13 ? doorOffset : 0)));
+    paintRect(doorX, divY, 2, 3, "floor-mosaic");
+
+    const exitX = Math.max(sx0 + 2, Math.min(sx0 + southW - 3, cx));
+    return {
+      shape,
+      floorGrid,
+      rooms: [
+        { id: "inner-sanctum", rect: { x: nx0, y: topY, w: northW, h: northH } },
+        { id: "entrance-hall", rect: { x: sx0, y: southY, w: southW, h: southH } },
+      ],
+      exit: { x: exitX, y: southY + southH },
+      passages: [
+        { x: doorX - 1, y: divY - 1, w: 4, h: 5 },
+      ],
+    };
+  }
+
+  if (shape === "split-wing") {
+    // Two side-by-side rooms separated by a 2-column vertical wall spine + 2-tile-tall mosaic archway corridor
+    const wingW = Math.min(9, Math.floor((W - 6) / 2));
+    const wingH = Math.min(11, H - 5);
+    const totalW = wingW * 2 + 2;
+    const x0 = Math.floor((W - totalW) / 2);
+    const y0 = Math.max(3, Math.floor((H - wingH - 1) / 2));
+    const divX = x0 + wingW;
+    const eastX = divX + 2;
+
+    const westFloor = flip ? accentFloor : mainFloor;
+    const eastFloor = flip ? mainFloor : accentFloor;
+    paintRect(x0, y0, wingW, wingH, westFloor);
+    paintRect(eastX, y0, wingW, wingH, eastFloor);
+
+    // 2-tile-tall connecting archway hallway (leave 2 rows above for wall-up + wall-low!)
+    const doorY = Math.max(y0 + 2, y0 + Math.floor(wingH / 2) - 1);
+    paintRect(divX, doorY, 2, 2, "floor-mosaic");
+
+    // Entrance at south of entry wing; hero anchor in opposite wing!
+    const westRect: Rect = { x: x0, y: y0, w: wingW, h: wingH };
+    const eastRect: Rect = { x: eastX, y: y0, w: wingW, h: wingH };
+    const heroZone: RoomZone = flip ? { id: "west-sanctum", rect: westRect } : { id: "east-sanctum", rect: eastRect };
+    const entryZone: RoomZone = flip ? { id: "east-entry", rect: eastRect } : { id: "west-entry", rect: westRect };
+    const exitX = entryZone.rect.x + Math.floor(entryZone.rect.w / 2);
+
+    return {
+      shape,
+      floorGrid,
+      rooms: [heroZone, entryZone],
+      exit: { x: exitX, y: y0 + wingH },
+      passages: [
+        { x: divX - 1, y: doorY - 1, w: 4, h: 4 },
+      ],
+    };
+  }
+
+  if (shape === "bay") {
+    // Protruding North Observation Bay (mosaic dais) + Wide Main Hall + Narrow South Entry Foyer (cruciform/T silhouette!)
+    const hallW = Math.min(W - 2, Math.max(11, W - 4));
+    const totalH = Math.min(H - 4, 13);
+    const bayH = totalH >= 10 ? 3 : 2;
+    const foyerH = totalH >= 11 ? 2 : 1;
+    const hallH = Math.max(4, totalH - bayH - foyerH);
+    const topY = Math.max(3, Math.floor((H - totalH - 1) / 2));
+
+    const bayW = Math.max(5, Math.min(9, hallW - 4));
+    const foyerW = Math.max(5, Math.min(7, hallW - 6));
+    const hallX = Math.floor((W - hallW) / 2);
+    const bayX = Math.floor((W - bayW) / 2);
+    const foyerX = Math.floor((W - foyerW) / 2);
+    const hallY = topY + bayH;
+    const foyerY = hallY + hallH;
+
+    paintRect(hallX, hallY, hallW, hallH, mainFloor);
+    paintRect(bayX, topY, bayW, bayH + 1, accentFloor); // mosaic dais overlaps 1 row into main hall
+    paintRect(foyerX, foyerY, foyerW, foyerH, mainFloor === "floor-stone" ? "floor-wood" : "floor-stone");
+
+    return {
+      shape,
+      floorGrid,
+      rooms: [
+        { id: "north-bay", rect: { x: bayX, y: topY, w: bayW, h: bayH + 1 } },
+        { id: "main-hall", rect: { x: hallX, y: hallY, w: hallW, h: hallH } },
+      ],
+      exit: { x: cx, y: foyerY + foyerH },
+      passages: [
+        { x: cx - 1, y: hallY - 1, w: 3, h: 2 },
+        { x: cx - 1, y: foyerY - 1, w: 3, h: foyerH + 1 },
+      ],
+    };
+  }
+
+  if (shape === "l-shape") {
+    // Dramatic L-shaped floorplan: tall observation wing + wide annex wing with stepped corner cutout!
+    const w = Math.min(W - 2, Math.max(11, W - 4));
+    const h = Math.min(H - 4, Math.max(8, H - 5));
+    const x0 = Math.floor((W - w) / 2);
+    const y0 = Math.max(3, Math.floor((H - h - 1) / 2));
+    const cutW = Math.max(3, Math.floor(w * 0.4));
+    const cutH = Math.max(3, Math.floor(h * 0.42));
+
+    paintRect(x0, y0, w, h, mainFloor);
+    const tallX = flip ? x0 : x0 + cutW;
+    const tallW = w - cutW;
+    if (flip) {
+      // Cut NE corner -> tall wing on West, wide study below
+      clearRect(x0 + tallW, y0, cutW, cutH);
+      paintRect(x0, y0, tallW, cutH + 1, accentFloor);
+    } else {
+      // Cut NW corner -> tall wing on East, wide study below
+      clearRect(x0, y0, cutW, cutH);
+      paintRect(tallX, y0, tallW, cutH + 1, accentFloor);
+    }
+
+    const lowerY = y0 + cutH;
+    const lowerH = h - cutH;
+    const exitX = flip ? x0 + Math.floor(w * 0.62) : x0 + Math.floor(w * 0.38);
+    return {
+      shape,
+      floorGrid,
+      rooms: [
+        { id: "alcove-wing", rect: { x: tallX, y: y0, w: tallW, h: cutH + 1 } },
+        { id: "lower-hall", rect: { x: x0, y: lowerY, w, h: lowerH } },
+      ],
+      exit: { x: exitX, y: y0 + h },
+      passages: [
+        { x: tallX + Math.floor(tallW / 2) - 1, y: lowerY - 1, w: 3, h: 3 },
+      ],
+    };
+  }
+
+  if (shape === "stepped") {
+    // Cruciform / octagonal observatory rotunda: all 4 corners stepped inward + central mosaic sanctuary pad!
+    const w = Math.min(W - 2, Math.max(11, W - 4));
+    const h = Math.min(H - 4, Math.max(8, H - 5));
+    const x0 = Math.floor((W - w) / 2);
+    const y0 = Math.max(3, Math.floor((H - h - 1) / 2));
+    const cw = w >= 15 ? 3 : 2;
+    const ch = h >= 10 ? 2 : 1;
+
+    paintRect(x0, y0, w, h, mainFloor);
+    clearRect(x0, y0, cw, ch);
+    clearRect(x0 + w - cw, y0, cw, ch);
+    clearRect(x0, y0 + h - ch, cw, ch);
+    clearRect(x0 + w - cw, y0 + h - ch, cw, ch);
+    // Central inlaid mosaic rotunda medallion floor
+    const mw = Math.max(5, w - cw * 2);
+    const mh = Math.max(4, h - ch * 2);
+    paintRect(x0 + cw, y0 + ch, mw, mh, accentFloor);
+
+    return {
+      shape,
+      floorGrid,
+      rooms: [
+        { id: "rotunda-north", rect: { x: x0 + cw, y: y0, w: w - cw * 2, h: Math.max(4, Math.floor(h / 2)) } },
+        { id: "rotunda-band", rect: { x: x0, y: y0 + ch, w, h: h - ch * 2 } },
+      ],
+      exit: { x: x0 + Math.floor(w / 2), y: y0 + h },
+      passages: [],
+    };
+  }
+
+  // Classic rect fallback
+  const w = Math.min(W - 2, Math.max(11, W - 4));
+  const h = Math.min(H - 4, Math.max(8, H - 5));
+  const x0 = Math.floor((W - w) / 2);
+  const y0 = Math.max(3, Math.floor((H - h - 1) / 2));
+  paintRect(x0, y0, w, h, mainFloor);
+  return {
+    shape: "rect",
+    floorGrid,
+    rooms: [{ id: "main", rect: { x: x0, y: y0, w, h } }],
+    exit: { x: x0 + Math.floor(w / 2), y: y0 + h },
+    passages: [],
+  };
+}
+
+/** Paint any 2D floor mask onto Board with 2-row north walls, auto-spaced windows, and crisp void-w/e/s/sw/se trim caps. */
+function renderFloorMaskToBoard(
+  b: Board,
+  plan: BuiltRoomPlan,
+  wallStyle: "star" | "stone" | "plaster" | "wood",
+): void {
+  const { W, H } = b;
+  const isFloor = (x: number, y: number): boolean =>
+    x >= 0 && y >= 0 && x < W && y < H && plan.floorGrid[y * W + x] !== null;
+
+  const wallLo = new Uint8Array(W * H);
+  const wallUp = new Uint8Array(W * H);
+
+  // 1. Floor tiles
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const fl = plan.floorGrid[y * W + x];
+      if (fl) b.setLower(x, y, fl, "floor");
+    }
+  }
+
+  // 2. Identify 2-row north walls strictly above floor cells
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (isFloor(x, y)) continue;
+      if (isFloor(x, y + 1)) wallLo[y * W + x] = 1;
+    }
+  }
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (isFloor(x, y) || wallLo[y * W + x]) continue;
+      if (y + 1 < H && wallLo[(y + 1) * W + x]) wallUp[y * W + x] = 1;
+    }
+  }
+
+  // Stamp walls + windows on every horizontal wall-up run
+  const wallUpTile = `wall-${wallStyle}`;
+  const wallLoTile = `wall-${wallStyle}-low`;
+  const win = WALL_WINDOWS[wallStyle];
+  for (let y = 0; y < H; y++) {
+    let x = 0;
+    while (x < W) {
+      if (!wallUp[y * W + x]) { x++; continue; }
+      const runStart = x;
+      while (x < W && wallUp[y * W + x]) x++;
+      const runLen = x - runStart;
+      // Only exterior north walls get sky windows; interior partition walls (with another room directly north) stay solid or hang a banner.
+      let isInteriorPartition = false;
+      for (let cx = runStart; cx < runStart + runLen; cx++) {
+        if (isFloor(cx, y - 2) || isFloor(cx, y - 3)) { isInteriorPartition = true; break; }
+      }
+      const winCols = new Map<number, [string, string | null]>();
+      if (isInteriorPartition) {
+        if (wallStyle === "stone" && runLen >= 4) {
+          winCols.set(runStart + Math.floor(runLen / 2), ["banner-wall", null]);
+        }
+      } else if (runLen >= 5) {
+        const spots = win.length === 2 || runLen < 9
+          ? [runStart + 2, runStart + runLen - 3]
+          : [runStart + 2, runStart + Math.floor(runLen / 2), runStart + runLen - 3];
+        spots.forEach((wx, idx) => {
+          const spec = win[idx % win.length]!;
+          if (wx > runStart && wx < runStart + runLen - 1) winCols.set(wx, spec);
+        });
+      } else if (runLen >= 3) {
+        winCols.set(runStart + Math.floor(runLen / 2), win[0]!);
+      }
+      for (let cx = runStart; cx < runStart + runLen; cx++) {
+        const wSpec = winCols.get(cx);
+        const [up, lo] = wSpec ?? [wallUpTile, null];
+        const upIsWall = up.startsWith("wall-");
+        b.setLower(cx, y, upIsWall ? up : wallUpTile, "wall");
+        if (!upIsWall) {
+          const kit = b.pal.kit(`si-${up}`);
+          if (kit) b.stamp(kit, cx, y, "wall");
+        }
+        b.setLower(cx, y + 1, lo ?? wallLoTile, "wall");
+      }
+    }
+  }
+  // Catch any wallLo cell whose y-1 wasn't wallUp (e.g. tight 1-row gap)
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (wallLo[y * W + x] && b.u(x, y) !== "wall") b.setLower(x, y, wallLoTile, "wall");
+    }
+  }
+
+  // 3. Crisp void perimeter trim caps (void-s, void-w, void-e, void-sw, void-se)
+  const isRoom = (x: number, y: number): boolean =>
+    x >= 0 && y >= 0 && x < W && y < H && (isFloor(x, y) || wallLo[y * W + x] === 1 || wallUp[y * W + x] === 1);
+
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (isRoom(x, y)) continue;
+      const floorAbove = isFloor(x, y - 1);
+      const roomRight = isRoom(x + 1, y);
+      const roomLeft = isRoom(x - 1, y);
+      const roomBelow = isRoom(x, y + 1);
+      const floorUpRight = isFloor(x + 1, y - 1);
+      const floorUpLeft = isFloor(x - 1, y - 1);
+      if (floorAbove) {
+        b.setLower(x, y, "void-s", "void");
+      } else if (roomRight && !roomLeft) {
+        b.setLower(x, y, "void-w", "void");
+      } else if (roomLeft && !roomRight) {
+        b.setLower(x, y, "void-e", "void");
+      } else if (floorUpRight && !floorUpLeft) {
+        b.setLower(x, y, roomBelow ? "void-w" : "void-sw", "void");
+      } else if (floorUpLeft && !floorUpRight) {
+        b.setLower(x, y, roomBelow ? "void-e" : "void-se", "void");
+      }
+    }
+  }
+}
+
+function composeRoom(
+  b: Board,
+  style: SkyRoomStyle,
+  rng: () => number,
+  furnish?: SkyRoomFurnishSpec,
+): { start: SkyCell; exits: SkyCell[] } {
+  const archetypes = SKY_ROOM_ARCHETYPES[style];
+  const wantedLayout = furnish?.layout?.trim().toLowerCase();
+  const arch = (wantedLayout ? archetypes.find((a) => a.id === wantedLayout) : undefined)
+    ?? archetypes[b.seed % archetypes.length]!;
+
+  const wallStyle = furnish?.wall ?? arch.wall;
+  const floorStyle = furnish?.floor ?? arch.floor;
+  const accentFloor = arch.accentFloor ?? (floorStyle === "floor-mosaic" ? "floor-wood" : "floor-mosaic");
+  const requestedShape: SkyRoomShape = furnish?.shape ?? arch.shape;
+  const flip = rng() < 0.5;
+
+  const plan = buildSkyRoomPlan(b.W, b.H, requestedShape, floorStyle, accentFloor, flip);
+  renderFloorMaskToBoard(b, plan, wallStyle);
+
+  // Exit mat & reserved entry/doorway corridors
+  const ex = plan.exit.x;
+  const ey = plan.exit.y;
+  b.setLower(ex, ey, "exit-mat", "floor");
+  const start: SkyCell = { x: ex, y: ey - 1 };
+  const exits: SkyCell[] = [{ x: ex, y: ey }];
+  b.targets.push({ x: ex, y: ey });
+  b.reserve({ x: ex, y: ey - 2, w: 1, h: 3 });
+  for (const p of plan.passages) b.reserve(p);
+
+  // Build ordered furniture plan: explicit LLM furnish choices take priority over archetype defaults
+  const explicitAnchor = furnish?.anchor ? resolveSkyRoomKit(furnish.anchor, b.pal) : undefined;
+  const explicitProps = (furnish?.props ?? [])
+    .map((q) => resolveSkyRoomKit(q, b.pal))
+    .filter((e): e is SkyRoomCatalogEntry => Boolean(e));
+  const hasExplicitPlan = Boolean(explicitAnchor || explicitProps.length > 0);
+  if (hasExplicitPlan) {
+    const names = [explicitAnchor?.id, ...explicitProps.map((e) => e.id)].filter(Boolean);
+    b.notes.push(`평면 ${plan.shape} · LLM 지정 기물(${names.length}): ${names.join(", ")}`);
+  } else {
+    b.notes.push(`평면 ${plan.shape} · 실내 아키타입: ${arch.id}`);
+  }
+
+  const heroRoom = plan.rooms[0]!;
+  const allRooms = plan.rooms;
+
+  // 1. Central Hero Anchor inside heroRoom (North Bay / Inner Sanctum / Hero Wing)
+  const anchorId = explicitAnchor?.id ?? arch.anchor;
+  const anchorKit = b.pal.kit(anchorId);
+  if (anchorKit) {
+    const hr = heroRoom.rect;
+    const hcx = hr.x + Math.floor((hr.w - anchorKit.width) / 2);
+    const northYs = canOverlapNorthWall(b.pal, anchorKit) ? [hr.y - 1, hr.y] : [hr.y, hr.y + 1];
+    tryPlaceInBand(b, anchorId, [hcx, hcx - 1, hcx + 1, hcx - 2, hcx + 2, hr.x + 1], northYs, start);
+  }
+
+  // 2. Walkable Rug (long runner for shrine, center medallion rug for main hall)
+  const rugRoom = allRooms[allRooms.length - 1] ?? heroRoom;
+  if (arch.rug === "si-rug-long" && !hasExplicitPlan) {
+    const rug = b.pal.kit("si-rug-long");
+    if (rug) {
+      const rx = rugRoom.rect.x + Math.floor(rugRoom.rect.w / 2);
+      for (let y = rugRoom.rect.y + 1; y + 1 <= rugRoom.rect.y + rugRoom.rect.h - 1; y += 2) {
+        if (b.canPlace(rug, rx, y, 0, F, F)) {
+          b.stamp(rug, rx, y, "floor");
+          b.props.push({ kit: "si-rug-long", x: rx, y });
+          b.reserve({ x: rx, y, w: 1, h: 2 });
+        }
+      }
+    }
+  } else if (arch.rug === "si-rug" || explicitProps.some((e) => e.id === "si-rug")) {
+    const rr = rugRoom.rect;
+    const rcx = rr.x + Math.floor(rr.w / 2) - 1;
+    const rcy = rr.y + Math.max(1, Math.floor(rr.h / 2) - 1);
+    tryPlaceInBand(b, "si-rug", [rcx, rcx - 1, rcx + 1], [rcy, rcy + 1, rcy - 1], start);
+  }
+
+  // Zone-aware semantic placement across ALL rooms in the plan (so both wings/rooms are richly furnished!)
+  let roomCursor = 0;
+  let sideTurn = 0;
+  let cornerTurn = 0;
+
+  const tryPlaceInZone = (id: string, zone: RoomZone, slot: SkyRoomSlot): { x: number; y: number } | null => {
+    const kit = b.pal.kit(id);
+    if (!kit) return null;
+    const r = zone.rect;
+    const allowWall = canOverlapNorthWall(b.pal, kit);
+    const northYs = allowWall ? [r.y - 1, r.y] : [r.y, r.y + 1];
+    const maxY = Math.max(r.y, r.y + r.h - kit.height);
+    const midY0 = Math.min(maxY, r.y + Math.max(1, Math.floor(r.h * 0.4)));
+    const midYs = [midY0, midY0 + 1, midY0 - 1, r.y + 1, r.y + 2, r.y + 3, maxY]
+      .filter((y, i, a) => y >= (allowWall ? r.y - 1 : r.y) && y + kit.height <= r.y + r.h && a.indexOf(y) === i);
+    const maxX = r.x + r.w - kit.width;
+    if (maxX < r.x) return null;
+    const westToEast = Array.from({ length: maxX - r.x + 1 }, (_, i) => r.x + i);
+    const eastToWest = [...westToEast].reverse();
+    const primary = (sideTurn % 2 === 0) !== flip ? eastToWest : westToEast;
+    const secondary = (sideTurn % 2 === 0) !== flip ? westToEast : eastToWest;
+
+    if (slot === "north" || slot === "anchor") {
+      return tryPlaceInBand(b, id, primary, northYs, start)
+        ?? tryPlaceInBand(b, id, secondary, midYs, start);
+    }
+    if (slot === "corner") {
+      const cornersX = (cornerTurn % 2 === 0) !== flip ? [maxX, r.x, maxX - 1, r.x + 1] : [r.x, maxX, r.x + 1, maxX - 1];
+      const validCornersX = cornersX.filter((x, i, a) => x >= r.x && x <= maxX && a.indexOf(x) === i);
+      return tryPlaceInBand(b, id, validCornersX, [maxY, Math.max(r.y, maxY - 1), r.y], start);
+    }
+    if (slot === "rug") {
+      const cx0 = r.x + Math.max(0, Math.floor((r.w - kit.width) / 2));
+      const cy0 = r.y + Math.max(0, Math.floor((r.h - kit.height) / 2));
+      return tryPlaceInBand(b, id, [cx0], [cy0], start);
+    }
+    // side / center
+    const edgeFirst = [primary[0]!, primary[1] ?? primary[0]!, secondary[0]!, ...primary]
+      .filter((x, i, a) => x >= r.x && x <= maxX && a.indexOf(x) === i);
+    return tryPlaceInBand(b, id, edgeFirst, midYs, start)
+      ?? tryPlaceInBand(b, id, edgeFirst, northYs, start);
+  };
+
+  const placeSemantic = (id: string, forcedSlot?: SkyRoomSlot): boolean => {
+    if (id === "si-rug") return true;
+    const kit = b.pal.kit(id);
+    if (!kit) return false;
+    const entry = SKY_CATALOG_BY_ID.get(id);
+    const slot = forcedSlot ?? entry?.slot ?? "side";
+
+    // Order rooms so props spread naturally across hero room & secondary room/wing
+    const startIdx = roomCursor % allRooms.length;
+    roomCursor++;
+    sideTurn++;
+    if (slot === "corner") cornerTurn++;
+
+    const orderedZones = [...allRooms.slice(startIdx), ...allRooms.slice(0, startIdx)];
+    let placed: { x: number; y: number } | null = null;
+    for (const z of orderedZones) {
+      placed = tryPlaceInZone(id, z, slot);
+      if (placed) break;
+    }
+
+    if (placed && entry?.pair) {
+      const pKit = b.pal.kit(entry.pair);
+      if (pKit) {
+        tryPlaceInBand(
+          b,
+          entry.pair,
+          [placed.x + kit.width, placed.x - pKit.width, placed.x],
+          [placed.y, placed.y + kit.height],
+          start,
+        );
+      }
+    }
+    return Boolean(placed);
+  };
+
+  if (hasExplicitPlan) {
+    for (const entry of explicitProps) {
+      if (entry.id === anchorId) continue;
+      placeSemantic(entry.id);
+    }
+    if (b.props.length < 4) {
+      for (const cid of arch.corners) placeSemantic(cid, "corner");
+    }
+  } else {
+    for (const nid of arch.north) placeSemantic(nid, "north");
+    for (const sid of arch.sides) placeSemantic(sid, "side");
+    for (const cid of arch.corners) placeSemantic(cid, "corner");
+    if (arch.chandelier) placeSemantic("si-f18-in-hanging-aether-chandelier", "rug");
+  }
+
+  for (const z of allRooms) {
+    b.zones.push({ name: `${style} · ${z.id}`, use: "room", rect: z.rect });
+  }
+  return { start, exits };
 }
 
 /** 한 장을 짠다. 칸이 모자라면 Error(호출자가 ToolError 로 바꾼다). */
@@ -1035,7 +1844,7 @@ export function composeSkyIsland(spec: SkySpec, pal: SkyPalette): SkyResult {
   const rng = mulberry(seed * 7919 + spec.style.length * 131 + 17);
   const b = new Board(spec.width, spec.height, pal, seed, room ? "void" : "sky", room ? "void" : "sky");
   let start: SkyCell, exits: SkyCell[] = [];
-  if (room) { const r = composeRoom(b, room, rng); start = r.start; exits = r.exits; }
+  if (room) { const r = composeRoom(b, room, rng, spec.furnish); start = r.start; exits = r.exits; }
   else {
     start = spec.style === "village" ? composeVillage(b, rng) : spec.style === "shrine" ? composeShrine(b, rng) : spec.style === "dock" ? composeDock(b, rng) : composeArchipelago(b, rng);
     b.skyDecor(rng);

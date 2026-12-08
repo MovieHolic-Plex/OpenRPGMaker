@@ -172,6 +172,19 @@ export function installSessionHooks(c: VerbContext) {
           untyped.push(name);
           continue;
         }
+        // 정적 야외 스냅샷 복붙 배제(조선 등 staticOutdoor 세계): 야외 장소는 고정 .oprn.json 스냅샷을 자동으로 복붙하지 않고
+        // LLM 이 make_place(spec.villageCanvas) 로 주제에 맞게 직접 설계한다. 실내 방은 바깥 야외 맵이 선 뒤 문에 자동 연결된다.
+        if (world?.staticOutdoor && kind && !kind.indoor) {
+          const styleId = world.id === "joseon_baram" ? "joseon" : world.id;
+          notes.push(`「${name}」은 정적 야외 스냅샷 복붙이 비활성화되어 자동으로 깔지 않았다 — make_place({spec:{type:"village", name:"${name}", style:"${styleId}"}}) 로 카탈로그를 받고 spec.villageCanvas 로 직접 설계한 뒤 build_places 를 다시 불러 실내를 문에 잇는다.`);
+          untyped.push(name);
+          continue;
+        }
+        if (world?.staticOutdoor && kind?.indoor && !fromMap && !outdoors.length) {
+          notes.push(`「${name}」 실내는 바깥 야외 맵을 spec.villageCanvas 로 먼저 지은 뒤 build_places 를 다시 부르면 건물 문에 자동 연결된다.`);
+          untyped.push(name);
+          continue;
+        }
         // 세계 구성기 방은 구성기가 짠다.
         const designedAuto = composed ? { spec: spec0, notes: [] as string[] } : await designMissingRooms(env, spec0, `청사진 장소 「${name}」 자동 짓기`);
         let spec = designedAuto.spec;

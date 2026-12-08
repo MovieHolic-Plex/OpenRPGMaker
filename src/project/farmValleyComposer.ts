@@ -191,6 +191,7 @@ class FarmBoard {
   readonly buildings: FarmValleyPlacedBuilding[] = [];
   readonly props: { readonly kit: string; readonly x: number; readonly y: number }[] = [];
   readonly notes: string[] = [];
+  readonly flipX: boolean;
 
   constructor(
     readonly W: number,
@@ -198,7 +199,9 @@ class FarmBoard {
     readonly pal: FarmValleyPalette,
     readonly rng: () => number,
     defaultMat: GroundMat,
+    flipX = false,
   ) {
+    this.flipX = flipX;
     this.lower = new Array(W * H).fill(-1);
     this.upper = new Array(W * H).fill(-1);
     this.groundMat = new Array(W * H).fill(defaultMat);
@@ -206,13 +209,22 @@ class FarmBoard {
     this.reserved = new Array(W * H).fill(false);
   }
 
+  private mx(x: number, w = 1): number {
+    return this.flipX ? this.W - x - w : x;
+  }
+
+  mapCell(c: FarmValleyCell): FarmValleyCell {
+    return { x: this.mx(c.x, 1), y: c.y };
+  }
+
   inBounds(x: number, y: number): boolean {
     return x >= 0 && y >= 0 && x < this.W && y < this.H;
   }
 
   paintRect(r: FarmValleyRect, mat: GroundMat): void {
+    const x0 = this.mx(r.x, r.w);
     for (let y = r.y; y < r.y + r.h; y++) {
-      for (let x = r.x; x < r.x + r.w; x++) {
+      for (let x = x0; x < x0 + r.w; x++) {
         if (!this.inBounds(x, y)) continue;
         this.groundMat[y * this.W + x] = mat;
       }
@@ -231,7 +243,7 @@ class FarmBoard {
     this.paintRect({ x, y: ya, w: thickness, h: yb - ya + 1 }, mat);
   }
 
-  reserve(r: FarmValleyRect): void {
+  private reserveRaw(r: FarmValleyRect): void {
     for (let y = r.y; y < r.y + r.h; y++) {
       for (let x = r.x; x < r.x + r.w; x++) {
         if (this.inBounds(x, y)) {
@@ -239,6 +251,10 @@ class FarmBoard {
         }
       }
     }
+  }
+
+  reserve(r: FarmValleyRect): void {
+    this.reserveRaw({ ...r, x: this.mx(r.x, r.w) });
   }
 
   private phaseTile(kitId: string, x: number, y: number, fallback = 1): number {
@@ -375,15 +391,16 @@ class FarmBoard {
   placeBuilding(kitId: string, x: number, y: number): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
+    const bx = this.mx(x, kit.width);
     if (
-      !this.canPlaceKit(kitId, x, y, {
+      !this.canPlaceKit(kitId, bx, y, {
         allowMats: ["grass", "dirt", "cobble", "soil"],
         ignoreReserved: true,
       })
     ) {
       return false;
     }
-    this.writeKitCells(kit, x, y);
+    this.writeKitCells(kit, bx, y);
 
     const ent = (kit.parts ?? []).find((p) => p.kind === "entrance") as
       | { readonly dx?: number; readonly dy?: number; readonly w?: number }
@@ -395,19 +412,19 @@ class FarmBoard {
     const doors: FarmValleyCell[] = [];
     const access: FarmValleyCell[] = [];
     for (let i = 0; i < doorW; i++) {
-      const dx = x + doorDx + i;
+      const dx = bx + doorDx + i;
       const dy = y + doorDy;
       doors.push({ x: dx, y: dy });
       if (this.inBounds(dx, dy + 1)) {
         access.push({ x: dx, y: dy + 1 });
-        this.reserve({ x: dx, y: dy + 1, w: 1, h: Math.max(2, y + kit.height - dy + 1) });
+        this.reserveRaw({ x: dx, y: dy + 1, w: 1, h: Math.max(2, y + kit.height - dy + 1) });
       }
     }
 
     this.buildings.push({
       kit: kit.id,
       name: BUILDING_LABELS[kit.id] ?? kit.name ?? kit.id,
-      rect: { x, y, w: kit.width, h: kit.height },
+      rect: { x: bx, y, w: kit.width, h: kit.height },
       doors,
       access,
     });
@@ -440,9 +457,10 @@ class FarmBoard {
   ): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
+    const px = this.mx(x, kit.width);
     const defaultAllow: readonly GroundMat[] = ["grass", "dirt", "cobble", "soil", "pine"];
     if (
-      !this.canPlaceKit(kitId, x, y, {
+      !this.canPlaceKit(kitId, px, y, {
         margin: opts?.margin ?? 0,
         allowMats: opts?.allowMats ?? defaultAllow,
         ignoreReserved: opts?.ignoreReserved ?? false,
@@ -450,27 +468,28 @@ class FarmBoard {
     ) {
       return false;
     }
-    this.writeKitCells(kit, x, y);
-    this.props.push({ kit: kit.id, x, y });
+    this.writeKitCells(kit, px, y);
+    this.props.push({ kit: kit.id, x: px, y });
     return true;
   }
 
   placeBridge(kitId: string, x: number, y: number): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
+    const bx = this.mx(x, kit.width);
     if (
-      !this.canPlaceKit(kitId, x, y, {
+      !this.canPlaceKit(kitId, bx, y, {
         allowMats: ["grass", "dirt", "cobble", "water"],
         ignoreReserved: true,
       })
     ) {
       return false;
     }
-    this.writeKitCells(kit, x, y);
-    this.props.push({ kit: kit.id, x, y });
+    this.writeKitCells(kit, bx, y);
+    this.props.push({ kit: kit.id, x: bx, y });
     // Reserve west and east walkway approaches at middle row (y + 1)
-    this.reserve({ x: x - 1, y: y + 1, w: 1, h: 1 });
-    this.reserve({ x: x + kit.width, y: y + 1, w: 1, h: 1 });
+    this.reserveRaw({ x: bx - 1, y: y + 1, w: 1, h: 1 });
+    this.reserveRaw({ x: bx + kit.width, y: y + 1, w: 1, h: 1 });
     return true;
   }
 
@@ -481,13 +500,14 @@ class FarmBoard {
   placeSolidFenceColumn(x: number, yTop: number, yBot: number): boolean {
     const kit = this.pal.kit("fm-fence-wood-v");
     if (!kit || kit.height < 4) return false;
-    if (x < 0 || x >= this.W || yTop < 0 || yBot >= this.H || yTop > yBot) return false;
+    const fx = this.mx(x, 1);
+    if (fx < 0 || fx >= this.W || yTop < 0 || yBot >= this.H || yTop > yBot) return false;
     for (let cy = yTop; cy <= yBot; cy++) {
-      const idx = cy * this.W + x;
+      const idx = cy * this.W + fx;
       if (this.occupied[idx] || this.upper[idx]! >= 0) return false;
     }
     for (let cy = yTop; cy <= yBot; cy++) {
-      const idx = cy * this.W + x;
+      const idx = cy * this.W + fx;
       const ry = cy === yBot ? 3 : (cy - yTop) % 2 === 0 ? 2 : 1;
       const row = kit.rows[ry]!;
       this.occupied[idx] = true;
@@ -496,7 +516,7 @@ class FarmBoard {
       if (lo >= 0) this.lower[idx] = lo;
       if (up >= 0) this.upper[idx] = up;
     }
-    this.props.push({ kit: kit.id, x, y: yTop });
+    this.props.push({ kit: kit.id, x: fx, y: yTop });
     return true;
   }
 }
@@ -506,8 +526,19 @@ function buildHomesteadFarm(
   H: number,
   pal: FarmValleyPalette,
   rng: () => number,
+  seed: number,
 ): FarmValleyResult {
-  const b = new FarmBoard(W, H, pal, rng, "grass");
+  const flipX = seed !== 1 && rng() < 0.5;
+  const b = new FarmBoard(W, H, pal, rng, "grass", flipX);
+  const cropRot = seed === 1 ? 0 : Math.floor(rng() * 4);
+  const shortCrops = ["fm-crop-golden-wheat", "fm-crop-strawberry-rows", "fm-crop-tomato-trellis", "fm-crop-pumpkin-patch"] as const;
+  const crop = (idx: number) => shortCrops[(idx + cropRot) % shortCrops.length]!;
+  const swapTall = seed !== 1 && rng() < 0.5;
+  const tallA = swapTall ? "fm-crop-sunflower-bed" : "fm-crop-corn-stalks";
+  const tallB = swapTall ? "fm-crop-corn-stalks" : "fm-crop-sunflower-bed";
+  const swapTrees = seed !== 1 && rng() < 0.5;
+  const treeA = swapTrees ? "fm-tree-peach-blossom" : "fm-tree-apple-orchard";
+  const treeB = swapTrees ? "fm-tree-apple-orchard" : "fm-tree-peach-blossom";
 
   //Scale-adaptive anchor coordinates (authored natively for 50x40, adapts cleanly to >=44x36)
   const creekX = W - 10; // x=40..42 on W=50 (leaves x=43..49 east blossom meadow!)
@@ -606,33 +637,33 @@ function buildHomesteadFarm(
 
   // 7. Irrigated Tilled Crop Plots (strictly on `soil`!) + Scarecrow & Brass Sprinklers
   // Plot NW (soil x=4..10, y=16..21 -> crops at x=5..10, y=17..20)
-  b.placeProp("fm-crop-golden-wheat", 5, 17, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-golden-wheat", 8, 17, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-strawberry-rows", 5, 19, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-strawberry-rows", 8, 19, { allowMats: ["soil"] });
+  b.placeProp(crop(0), 5, 17, { allowMats: ["soil"] });
+  b.placeProp(crop(0), 8, 17, { allowMats: ["soil"] });
+  b.placeProp(crop(1), 5, 19, { allowMats: ["soil"] });
+  b.placeProp(crop(1), 8, 19, { allowMats: ["soil"] });
 
   // Plot NE (soil x=12..18, y=16..21 -> crops at x=13..18, y=17..20)
-  b.placeProp("fm-crop-tomato-trellis", 13, 17, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-tomato-trellis", 16, 17, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-pumpkin-patch", 13, 19, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-pumpkin-patch", 16, 19, { allowMats: ["soil"] });
+  b.placeProp(crop(2), 13, 17, { allowMats: ["soil"] });
+  b.placeProp(crop(2), 16, 17, { allowMats: ["soil"] });
+  b.placeProp(crop(3), 13, 19, { allowMats: ["soil"] });
+  b.placeProp(crop(3), 16, 19, { allowMats: ["soil"] });
 
   // Central Irrigation & Scarecrow Spine between upper and lower plots (y=22..23)
   b.placeProp("fm-prop-sprinkler-rig", 6, 22);
   b.placeProp("fm-prop-scarecrow", 10, 21);
   b.placeProp("fm-prop-sprinkler-rig", 15, 22);
 
-  // Plot SW (soil x=4..10, y=24..31 -> corn 3x3 + pumpkin/strawberry 3x2)
-  b.placeProp("fm-crop-corn-stalks", 5, 25, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-corn-stalks", 8, 25, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-pumpkin-patch", 5, 29, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-golden-wheat", 8, 29, { allowMats: ["soil"] });
+  // Plot SW (soil x=4..10, y=24..31 -> tallA 3x3 + short 3x2)
+  b.placeProp(tallA, 5, 25, { allowMats: ["soil"] });
+  b.placeProp(tallA, 8, 25, { allowMats: ["soil"] });
+  b.placeProp(crop(3), 5, 29, { allowMats: ["soil"] });
+  b.placeProp(crop(0), 8, 29, { allowMats: ["soil"] });
 
-  // Plot SE (soil x=12..18, y=24..31 -> sunflower 3x3 + tomato/strawberry 3x2)
-  b.placeProp("fm-crop-sunflower-bed", 13, 25, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-sunflower-bed", 16, 25, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-strawberry-rows", 13, 29, { allowMats: ["soil"] });
-  b.placeProp("fm-crop-tomato-trellis", 16, 29, { allowMats: ["soil"] });
+  // Plot SE (soil x=12..18, y=24..31 -> tallB 3x3 + short 3x2)
+  b.placeProp(tallB, 13, 25, { allowMats: ["soil"] });
+  b.placeProp(tallB, 16, 25, { allowMats: ["soil"] });
+  b.placeProp(crop(1), 13, 29, { allowMats: ["soil"] });
+  b.placeProp(crop(2), 16, 29, { allowMats: ["soil"] });
 
   // 8. Farmhouse Courtyard, Barnyard Vehicles & Props
   b.placeProp("fm-prop-firewood-shed", 3, 5);
@@ -646,24 +677,24 @@ function buildHomesteadFarm(
   b.placeProp("fm-prop-hay-bale-stack", 34, 7);
 
   // South Roadside Welcome Vignette & Orchard Shade Trees
-  b.placeProp("fm-tree-peach-blossom", 2, 1);
-  b.placeProp("fm-tree-apple-orchard", 15, 1);
-  b.placeProp("fm-tree-apple-orchard", 37, 1);
+  b.placeProp(treeB, 2, 1);
+  b.placeProp(treeA, 15, 1);
+  b.placeProp(treeA, 37, 1);
   b.placeProp("fm-prop-produce-stand", 14, H - 4);
   b.placeProp("fm-prop-beehive-pair", 9, H - 3);
-  b.placeProp("fm-tree-apple-orchard", 3, H - 4);
-  b.placeProp("fm-tree-peach-blossom", 23, H - 5);
+  b.placeProp(treeA, 3, H - 4);
+  b.placeProp(treeB, 23, H - 5);
 
   // 9. East Creekside Blossom & Honeybee Meadow (across the wood bridge!)
   if (creekX + 7 <= W) {
     const ex = creekX + 4;
-    b.placeProp("fm-tree-apple-orchard", ex + 1, 2);
-    b.placeProp("fm-tree-peach-blossom", ex + 1, 7);
+    b.placeProp(treeA, ex + 1, 2);
+    b.placeProp(treeB, ex + 1, 7);
     b.placeProp("fm-prop-beehive-pair", ex + 2, 12);
-    b.placeProp("fm-crop-sunflower-bed", creekX + 6, 19, { allowMats: ["soil", "grass"] });
+    b.placeProp(tallB, creekX + 6, 19, { allowMats: ["soil", "grass"] });
     b.placeProp("fm-prop-beehive-pair", ex + 2, 24);
-    b.placeProp("fm-tree-apple-orchard", ex + 1, 28);
-    b.placeProp("fm-tree-peach-blossom", ex + 1, 33);
+    b.placeProp(treeA, ex + 1, 28);
+    b.placeProp(treeB, ex + 1, 33);
   }
 
   return {
@@ -672,11 +703,11 @@ function buildHomesteadFarm(
     lower: b.lower,
     upper: b.upper,
     buildings: b.buildings,
-    start,
+    start: b.mapCell(start),
     exits: [
-      { x: mainRoadX, y: H - 1 },
-      { x: mainRoadX + 1, y: H - 1 },
-      { x: mainRoadX + 2, y: H - 1 },
+      b.mapCell({ x: mainRoadX, y: H - 1 }),
+      b.mapCell({ x: mainRoadX + 1, y: H - 1 }),
+      b.mapCell({ x: mainRoadX + 2, y: H - 1 }),
     ],
     props: b.props,
     notes: ["homestead_farm: 본가 농가·붉은 외양간·사일로·목책 방목장·관개 경작지·개울 목조 다리 완비"],
@@ -688,8 +719,9 @@ function buildOrchardWineryMarket(
   H: number,
   pal: FarmValleyPalette,
   rng: () => number,
+  seed: number,
 ): FarmValleyResult {
-  const b = new FarmBoard(W, H, pal, rng, "grass");
+  const b = new FarmBoard(W, H, pal, rng, "grass", seed !== 1 && rng() < 0.5);
 
   const plazaX = 17;
   const plazaW = 15; // x=17..31 central cobblestone market plaza
@@ -816,11 +848,11 @@ function buildOrchardWineryMarket(
     lower: b.lower,
     upper: b.upper,
     buildings: b.buildings,
-    start,
+    start: b.mapCell(start),
     exits: [
-      { x: 23, y: H - 1 },
-      { x: 24, y: H - 1 },
-      { x: 25, y: H - 1 },
+      b.mapCell({ x: 23, y: H - 1 }),
+      b.mapCell({ x: 24, y: H - 1 }),
+      b.mapCell({ x: 25, y: H - 1 }),
     ],
     props: b.props,
     notes: ["orchard_winery_market: 네 날개 풍차·유리 온실·양조장·직판장·사과/복숭아 과수원·포도 퍼걸러·픽업트럭 장터 완비"],
@@ -832,8 +864,9 @@ function buildCozyFarmhouseInterior(
   H: number,
   pal: FarmValleyPalette,
   rng: () => number,
+  seed: number,
 ): FarmValleyResult {
-  const b = new FarmBoard(W, H, pal, rng, "void");
+  const b = new FarmBoard(W, H, pal, rng, "void", seed !== 1 && rng() < 0.5);
 
   // Multi-room architectural cutaway floorplan (authored for 42x32, adapts cleanly):
   //   - Upper-West Room (x=1..12, y=1..14): Cozy Quilt Bedroom & Ledger Study (12w = 3 x 4w cottage wall)
@@ -949,10 +982,10 @@ function buildCozyFarmhouseInterior(
     lower: b.lower,
     upper: b.upper,
     buildings: [],
-    start,
+    start: b.mapCell(start),
     exits: [
-      { x: 21, y: H - 1 },
-      { x: 22, y: H - 1 },
+      b.mapCell({ x: 21, y: H - 1 }),
+      b.mapCell({ x: 22, y: H - 1 }),
     ],
     props: b.props,
     notes: ["cozy_farmhouse_interior: 농가 주방·식당 + 벽난로 거실·퀼트 침실 + 연결 외양간 방직·발효·원예 공방 완비"],
@@ -985,10 +1018,10 @@ export function composeFarmValley(
 
   switch (style) {
     case "homestead_farm":
-      return buildHomesteadFarm(W, H, pal, rng);
+      return buildHomesteadFarm(W, H, pal, rng, seed);
     case "orchard_winery_market":
-      return buildOrchardWineryMarket(W, H, pal, rng);
+      return buildOrchardWineryMarket(W, H, pal, rng, seed);
     case "cozy_farmhouse_interior":
-      return buildCozyFarmhouseInterior(W, H, pal, rng);
+      return buildCozyFarmhouseInterior(W, H, pal, rng, seed);
   }
 }

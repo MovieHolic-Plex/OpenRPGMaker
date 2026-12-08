@@ -148,8 +148,12 @@ export function placeVerbs(c: VerbContext) {
         if (asked?.type === "world") {
           if (asked.mapId) return text({ ok: false, summary: `A world map is a new map. make_place type world does not rebuild ${asked.mapId} in place — omit mapId.` });
           const name = asked.name?.trim() || "세계";
+          const rawSeed = (asked.hints as { seed?: unknown } | undefined)?.seed;
+          const worldSeed = typeof rawSeed === "number" && Number.isFinite(rawSeed) && rawSeed > 0
+            ? Math.floor(rawSeed)
+            : 1 + Math.floor(Math.random() * 8999);
           try {
-            const made = authorWorldMap(run.ctx.project, { name });
+            const made = authorWorldMap(run.ctx.project, { name, seed: worldSeed });
             const spec: PlaceSpec = { ...asked, type: "world", name };
             return finishPlace(id, "make_place", params, spec, "world-map", {
               ok: true, mapIds: [made.worldMapId, made.townMapId, made.dungeonMapId],
@@ -168,7 +172,8 @@ export function placeVerbs(c: VerbContext) {
         const world = worldOf(env.ctx.project);
         const styled = parseWorldStyle(asked?.style);
         const directOutdoorCanvas = hasVillageCanvas(asked) || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
-        if (!directOutdoorCanvas && isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
+        const explicitRoomFurnish = Boolean(styled?.kind.indoor && (asked?.features?.length || asked?.zones?.some((z) => z.anchors?.length || z.vignettes?.length)));
+        if (!directOutdoorCanvas && !explicitRoomFurnish && isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
           if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]} or author a new outdoor place directly with make_place + spec.villageCanvas.` });
           const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";
           const danger = styled ? !!styled.kind.danger : asked.type === "dungeon" || asked.type === "cave";
@@ -206,7 +211,16 @@ export function placeVerbs(c: VerbContext) {
           const kind = named ?? (want.indoor && fits.length ? fits.find((k) => k.home) ?? [...fits].sort((x, y) => area(x) - area(y))[0]! : spareKind(world, [...session.places.values()].flatMap((r) => parseWorldStyle(r.spec.style)?.kind.id ?? []), want));
           const others = fits.filter((k) => k !== kind).map((k) => `"world:${world.id}:${k.id}" (${k.about})`).join(", ");
           // 모델이 적은 «다른 맵으로 나가는 변» 은 그대로 넘긴다 — 구성기가 그 가장자리까지 길을 낸다(전에는 버려져 섬·항구에 나가는 길이 없었다).
-          const spec: PlaceSpec = { ...worldPlaceSpec(world, kind, asked.name), salt: Math.floor(Math.random() * 1_000_000), variety: placeVariety(env, task), ...(!kind.indoor && asked.exits?.length ? { exits: asked.exits } : {}) };
+          const spec: PlaceSpec = {
+            ...worldPlaceSpec(world, kind, asked.name),
+            salt: Math.floor(Math.random() * 1_000_000),
+            variety: placeVariety(env, task),
+            ...(!kind.indoor && asked.exits?.length ? { exits: asked.exits } : {}),
+            ...(asked.features?.length ? { features: asked.features } : {}),
+            ...(asked.zones?.length ? { zones: asked.zones } : {}),
+            ...(asked.preset ? { preset: asked.preset } : {}),
+            ...(asked.theme ? { theme: asked.theme } : {}),
+          };
           const builder = builderFor(spec);
           if (builder) {
             env.emit({ type: "execution_status", name: "v2.build", ok: true, summary: `${spec.name} 짓는 중(${builder.id} — ${world.id}:${kind.id})` });
@@ -321,21 +335,23 @@ export function placeVerbs(c: VerbContext) {
           });
       }
       // 전 야외 칩셋 탈빌더 캔버스(Track C): 정적 스냅샷·단일 스켈레톤 구성기 대신 모델이 spec.villageCanvas 로 직접 설계하게 한다.
-      // 전용 레거시 빌더가 없는 야외 세계 화풍(snow_north·desert_east·farm_valley 등)은 항상 카탈로그를 주고,
-      // 레거시 프리셋 빌더가 있는 화풍(joseon·steampunk·cyberpunk·wizarding·jp-modern·kr-modern)은 라이브 턴(contextEpoch)에서
-      // preset 을 명시하지 않았을 때 1회 카탈로그를 돌려준다.
+      // 전용 레거시 빌더가 없는 야외 세계 화풍(snow_north·desert_east·farm_valley 등)과 정적 스냅샷만 있는 조선(joseon_baram)은
+      // preset 을 명시하지 않은 한 항상 spec.villageCanvas 직접 설계를 요구한다(라이브 턴에서 정적 복붙 차단).
+      // 그 밖의 레거시 구성기 화풍(steampunk·cyberpunk·wizarding·jp-modern·kr-modern)은 라이브 턴에서 1회 카탈로그를 돌려준다.
       {
         const canvasTid = wantsOutdoorCanvas(spec, run.ctx.project, env.ctx.currentMapId);
         const noLegacyBuilder = !builderFor(spec);
+        const requireBespokeCanvas = noLegacyBuilder || (Boolean(env.contextEpoch) && canvasTid === "joseon_baram");
         const bounceKey = `outdoor-canvas:${canvasTid}:${spec.name}`;
-        if (canvasTid && !(spec.mapId && session.places.has(spec.mapId)) && (noLegacyBuilder || (env.contextEpoch && !layoutSession(session).cards.has(bounceKey)))) {
+        if (canvasTid && !(spec.mapId && session.places.has(spec.mapId)) && (requireBespokeCanvas || (env.contextEpoch && !layoutSession(session).cards.has(bounceKey)))) {
+          const alreadyShown = layoutSession(session).cards.has(bounceKey);
           layoutSession(session).cards.add(bounceKey);
           const ts = run.ctx.project.tilesets[canvasTid];
-          const catalog = ts ? villageCanvasCatalog(ts) : "";
+          const catalog = !alreadyShown && ts ? villageCanvasCatalog(ts) : "";
           const head = {
             ok: false,
             notFailure: true,
-            summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas on chipset "${canvasTid}" instead of copying a static single-skeleton composer layout. Call make_place again with style:${JSON.stringify(spec.style ?? canvasTid)} and spec.villageCanvas (tilesetId:"${canvasTid}", width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Vary road topology, terrain mix, plazas and building clusters so this map is genuinely unique.${noLegacyBuilder ? "" : " Pass spec.preset ONLY if the user explicitly asked for a built-in static reference map."}`,
+            summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas on chipset "${canvasTid}" instead of copying a static reference map.${alreadyShown ? " Static outdoor snapshot copying is disabled unless the user explicitly requested a built-in preset." : ""} Call make_place again with style:${JSON.stringify(spec.style ?? canvasTid)} and spec.villageCanvas (tilesetId:"${canvasTid}", width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Vary road topology, terrain mix, plazas and building clusters so this map is genuinely unique.${noLegacyBuilder ? "" : " Pass spec.preset ONLY if the user explicitly asked for a built-in static reference map."}`,
           };
           return catalog ? withSpecText(head, catalog) : text(head);
         }

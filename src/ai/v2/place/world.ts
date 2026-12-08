@@ -113,6 +113,12 @@ export interface WorldSetting {
   readonly kinds: readonly WorldKind[];
   /** 이 세계 사람들의 옷을 가리키는 칩 꼬리표 — 그 꼬리표의 칩은 이 세계에서 그냥 주민으로 선다(place/people). */
   readonly dress?: string;
+  /**
+   * 이 세계의 야외 구성기가 정적 스냅샷 복붙(`import_region_reference`)뿐이라,
+   * `build_places`가 야외 장소를 자동 복붙하지 않고 모델이 `make_place` + `spec.villageCanvas`로
+   * 직접 설계하게 요구하는 세계(예: `joseon_baram`). 정적 스냅샷은 참고 패턴·명시적 `preset` 요청 전용이다.
+   */
+  readonly staticOutdoor?: true;
 }
 
 const out = (id: string, ko: string, about: string, size: readonly [number, number], flags: { danger?: true; value?: string } = {}): WorldKind =>
@@ -206,10 +212,10 @@ export const WORLDS: readonly WorldSetting[] = [
       out("dock", "비공정 부두", "airship dock", [52, 30]),
       out("archipelago", "섬 사슬", "chain of small islands and bridges", [54, 42]),
       out("shrine", "신전 섬", "shrine island", [46, 40], { danger: true }),
-      room("cottage", "오두막", "cottage interior", [11, 11], ["cottage"], { value: "room-cottage" }),
-      room("cabin", "비공정 선실", "airship cabin", [11, 10], ["dockhouse", "lighthouse"], { value: "room-cabin" }),
-      room("observatory", "천문대", "observatory room", [13, 12], ["observatory"], { value: "room-observatory" }),
-      room("shrine-hall", "신전 안", "inner hall of the shrine", [13, 14], ["shrine"], { value: "room-shrine", danger: true }),
+      room("cottage", "오두막", "cottage interior", [19, 16], ["cottage"], { value: "room-cottage" }),
+      room("cabin", "비공정 선실", "airship cabin", [20, 15], ["dockhouse", "lighthouse"], { value: "room-cabin" }),
+      room("observatory", "천문대", "observatory room (non-rectangular bay/L/two-room/split-wing/stepped; pass spec.features or zones[].anchors to pick furniture)", [22, 18], ["observatory"], { value: "room-observatory" }),
+      room("shrine-hall", "신전 안", "inner hall of the shrine", [21, 19], ["shrine"], { value: "room-shrine", danger: true }),
     ],
   },
   {
@@ -352,6 +358,7 @@ export const WORLDS: readonly WorldSetting[] = [
     id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: worldNamed("joseon_baram"),
     pitch: "Thatched and tiled hanok villages, a walled capital, taverns, magistrates and mountain hunting grounds; secret royal inspectors, conspiracies and tiger passes.",
     composer: { tool: "import_region_reference", param: "id", newMap: true },
+    staticOutdoor: true,
     kinds: [
       out("village", "조선 마을", "hanok village of twenty thatched and tiled households", [64, 56], { value: "joseon-v20-64x56" }),
       out("capital", "성곽 도성", "walled fortress capital with gates, shrines and magistrate", [96, 96], { value: "gungnae-96x96" }),
@@ -600,8 +607,15 @@ export function worldCard(world: WorldSetting): string {
     "(★ = fits fights and a boss — code puts visible enemies and a treasure chest in every ★ place; put the battle steps there.)",
     `- Size: a new game is a first playable version (scale:"mvp", the default) — ${MVP_PLACES.min} to ${MVP_PLACES.max} places, one core loop, 5-10 minutes to the last step and no ending event; the user grows it later («다음 지역 만들어 줘» → build_places{add}). Only when the user explicitly asks for a big, long or full game send scale:"full" and list ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 places.`,
     `- In write_blueprint list places:[{name, kind, from?}] — ${MVP_PLACES.min} to ${MVP_PLACES.max} places (mvp) or ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 (full), at least ${Math.min(MVP_PLACES.min, minDistinct)} (mvp) or ${minDistinct} (full) different kinds, no kind more than ${MAX_SAME_KIND} times. The first place is where the game starts; each later place is entered from «from» (default: the place listed before it); an indoor place hangs off a door of its «from» place. Spread the steps over at least ${MVP_PLACES.min} places (mvp) or ${MIN_STEP_PLACES} (full).`,
-    `- For unique, prompt-tailored outdoor maps in this world (recommended — avoids repetitive fixed templates): call make_place({spec:{type:"village"|"street", name, style:"${world.id}"}}) to receive this chipset's exact terrain/kit catalog, then call make_place again with spec.villageCanvas to author your own curved roads, water, plazas, walls and buildings directly!`,
-    `- Or call build_places once to scaffold remaining blueprint places and auto-link doors/roads${world.composer ? " (any outdoor place you already authored with make_place + spec.villageCanvas is kept as-is, and indoor rooms hang off its doors)" : " (to design a village, dungeon or interior yourself, call make_place with the same name first — build_places builds whatever is still missing)"}. To add a place later: build_places{add:[{name, kind, from}]} or make_place with style:"${world.id}" + spec.villageCanvas.`,
+    ...(world.staticOutdoor
+      ? [
+        `- Outdoor maps in ${world.name} MUST be authored uniquely (static outdoor snapshots are disabled for build_places so every Joseon game gets a distinct map): for each outdoor place in places[], call make_place({spec:{type:"village"|"street", name, style:"joseon"}}) first to receive the 28-autotile / 580-kit catalog & reference layout patterns, then call make_place again with spec.villageCanvas to build your own curved roads, rivers, walls, hanok clusters, ports, temples, or hunting grounds.`,
+        `- After your outdoor maps stand, call build_places once to create and auto-link the indoor rooms (${indoor.map((k) => k.id).join(" · ")}) onto the doors of your authored outdoor maps. Use a static spec.preset ONLY if the user explicitly asks to load that exact reference map (e.g. Gungnae-seong).`,
+      ]
+      : [
+        `- For unique, prompt-tailored outdoor maps in this world (recommended — avoids repetitive fixed templates): call make_place({spec:{type:"village"|"street", name, style:"${world.id}"}}) to receive this chipset's exact terrain/kit catalog, then call make_place again with spec.villageCanvas to author your own curved roads, water, plazas, walls and buildings directly!`,
+        `- Or call build_places once to scaffold remaining blueprint places and auto-link doors/roads${world.composer ? " (any outdoor place you already authored with make_place + spec.villageCanvas is kept as-is, and indoor rooms hang off its doors)" : " (to design a village, dungeon or interior yourself, call make_place with the same name first — build_places builds whatever is still missing)"}. To add a place later: build_places{add:[{name, kind, from}]} or make_place with style:"${world.id}" + spec.villageCanvas.`,
+      ]),
     "- After build_places: build_blueprint_path with steps:[{id, lines…}] (the words of every talk, choice and battle step), then more people and events per place (add_people, add_event…).",
   ].join("\n");
 }

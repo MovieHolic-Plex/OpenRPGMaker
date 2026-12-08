@@ -8,7 +8,7 @@ import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
 import { extractTreeNode, insertTreeNode } from "@/project/mapTree";
-import { SKY_MIN_SIZE, composeSkyIsland, skyPaletteFromTileset, type SkyComposeStyle } from "@/project/skyIslandComposer";
+import { SKY_MIN_SIZE, composeSkyIsland, skyPaletteFromTileset, type SkyComposeStyle, type SkyRoomFurnishSpec } from "@/project/skyIslandComposer";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
@@ -23,7 +23,7 @@ const STYLE_KO: Readonly<Record<SkyComposeStyle, string>> = {
 /** 빈 맵을 자동으로 늘리는 크기(최소 크기보다 조금 넉넉하게). 방은 방 크기 그대로. */
 const AUTO_SIZE: Readonly<Record<SkyComposeStyle, { w: number; h: number }>> = {
   village: { w: 50, h: 34 }, shrine: { w: 46, h: 40 }, dock: { w: 52, h: 30 }, archipelago: { w: 54, h: 42 },
-  "room-cottage": SKY_MIN_SIZE["room-cottage"], "room-shrine": SKY_MIN_SIZE["room-shrine"], "room-cabin": SKY_MIN_SIZE["room-cabin"], "room-observatory": SKY_MIN_SIZE["room-observatory"],
+  "room-cottage": { w: 19, h: 16 }, "room-shrine": { w: 21, h: 19 }, "room-cabin": { w: 20, h: 15 }, "room-observatory": { w: 22, h: 18 },
 };
 
 const inside = (map: GameMap, c: Cell): boolean => c.x >= 0 && c.y >= 0 && c.x < map.width && c.y < map.height;
@@ -69,7 +69,20 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
     properties: {
       mapId: { type: "string", description: "대상 맵 id(생략하면 지금 보는 맵). 칩셋이 sky_island 여야 한다" },
       style: { type: "string", enum: [...STYLES], description: "village 마을 | shrine 신전 섬 | dock 비공정 부두 | archipelago 섬 사슬 | room-cottage | room-shrine | room-cabin | room-observatory" },
-      seed: { type: "integer", minimum: 0, description: "배치 씨앗(생략 0). 바꾸면 섬 모양·건물 순서·나무·소품 자리가 달라진다" },
+      seed: { type: "integer", minimum: 0, description: "배치 씨앗(생략 0). 바꾸면 섬 모양·건물 순서·나무·소품·실내 아키타입이 달라진다" },
+      furnish: {
+        type: "object",
+        description: "(실내 room-* 선택) LLM이 평면 구조·내부 기물·분위기를 직접 지정할 때 쓴다. 생략하면 시드별 비정형 아키타입으로 자동 배치한다.",
+        properties: {
+          shape: { type: "string", enum: ["bay", "l-shape", "two-room", "split-wing", "stepped", "rect"], description: "평면 구조 (bay 돌출 관측 베이 · l-shape L자형 · two-room 남북 2방 분할 · split-wing 좌우 쌍둥이 방 · stepped 팔각 계단식 · rect 사각형)" },
+          wall: { type: "string", enum: ["star", "stone", "plaster", "wood"], description: "벽 재질 (star 별벽 · stone 돌벽 · plaster 회벽 · wood 목벽)" },
+          floor: { type: "string", enum: ["floor-wood", "floor-stone", "floor-deck", "floor-mosaic"], description: "바닥 재질" },
+          anchor: { type: "string", description: "방의 중앙 주인공 기물 id 또는 낱말(예: si-telescope, 사파이어 렌즈, 성도 탁자, 봉인 제단, 천구의)" },
+          props: { type: "array", items: { type: "string" }, description: "방에 배치할 기물 id 또는 한국어·영어 낱말 목록(예: 연금 작업대, 두루마리 서가, 유물 전시대, 에테르 코어, 금고 상자)" },
+          layout: { type: "string", description: "실내 아키타입 이름(observatory: classic·chartroom·workshop·sanctum·twin-academy)" },
+        },
+        additionalProperties: false,
+      },
       replace: { type: "boolean", description: "이미 칠한 맵을 지우고 다시 깐다" },
     },
     required: ["style"],
@@ -89,15 +102,26 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
     const min = SKY_MIN_SIZE[style];
     const room = style.startsWith("room-");
     let W = map.width, H = map.height;
-    const resize = untouched && (map.width < min.w || map.height < min.h || (room && (map.width > min.w + 6 || map.height > min.h + 6)));
+    const resize = untouched && (map.width < min.w || map.height < min.h || (room && (map.width > AUTO_SIZE[style].w + 6 || map.height > AUTO_SIZE[style].h + 6)));
     if (resize) { W = AUTO_SIZE[style].w; H = AUTO_SIZE[style].h; }
     if (W < min.w || H < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 한 뒤 부른다`, { code: "map-too-small", mapId });
     const outEvents = (map.events ?? []).filter((e) => e.x >= W || e.y >= H);
     if (outEvents.length) throw new ToolError(`맵을 ${W}×${H} 로 맞추면 이벤트 ${outEvents.length}개가 밖으로 나간다 — 먼저 옮긴다`, { code: "events-out-of-bounds", mapId });
     const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
+    const rawFurnish = args.furnish && typeof args.furnish === "object" ? (args.furnish as Record<string, unknown>) : undefined;
+    const furnish: SkyRoomFurnishSpec | undefined = rawFurnish
+      ? {
+        ...(rawFurnish.shape === "bay" || rawFurnish.shape === "l-shape" || rawFurnish.shape === "two-room" || rawFurnish.shape === "split-wing" || rawFurnish.shape === "stepped" || rawFurnish.shape === "rect" ? { shape: rawFurnish.shape } : {}),
+        ...(rawFurnish.wall === "star" || rawFurnish.wall === "stone" || rawFurnish.wall === "plaster" || rawFurnish.wall === "wood" ? { wall: rawFurnish.wall } : {}),
+        ...(rawFurnish.floor === "floor-wood" || rawFurnish.floor === "floor-stone" || rawFurnish.floor === "floor-deck" || rawFurnish.floor === "floor-mosaic" ? { floor: rawFurnish.floor } : {}),
+        ...(typeof rawFurnish.anchor === "string" && rawFurnish.anchor.trim() ? { anchor: rawFurnish.anchor.trim() } : {}),
+        ...(Array.isArray(rawFurnish.props) ? { props: rawFurnish.props.filter((x): x is string => typeof x === "string" && x.trim().length > 0) } : {}),
+        ...(typeof rawFurnish.layout === "string" && rawFurnish.layout.trim() ? { layout: rawFurnish.layout.trim() } : {}),
+      }
+      : undefined;
     const pal = skyPaletteFromTileset(tileset!);
     let r;
-    try { r = composeSkyIsland({ width: W, height: H, style, seed }, pal); }
+    try { r = composeSkyIsland({ width: W, height: H, style, seed, ...(furnish ? { furnish } : {}) }, pal); }
     catch (e) { throw new ToolError(`${STYLE_KO[style]} 한 장을 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }
 
     const next = structuredClone(draft);

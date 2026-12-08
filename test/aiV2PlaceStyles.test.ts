@@ -5,6 +5,8 @@ import type { PlaceSpec } from "@/ai/v2/shared/types";
 import { DEFAULT_PLACE_STYLE, PLACE_STYLE_IDS, placeStyleCard, placeStyleOf, presetOf, unknownPlaceStyle, unknownPreset } from "@/ai/v2/place/placeStyles";
 import { builderFor } from "@/ai/v2/place/builders";
 import { JOSEON_BUILDER, JOSEON_OUTDOOR_PRESETS, JOSEON_ROOM_PRESETS, joseonPlaceFor } from "@/ai/v2/place/builders/joseon";
+import { joseonSeededVillageCanvas } from "@/ai/v2/place/builders/joseonSeededCanvas";
+import { worldById, worldCard } from "@/ai/v2/place/world";
 import { WIZARDING_BUILDER, WIZARDING_OUTDOOR_PRESETS, WIZARDING_ROOM_PRESETS } from "@/ai/v2/place/builders/wizarding";
 import { MODERN_KR_BUILDER } from "@/ai/v2/place/builders/modernCity";
 import { JP_CITY_BUILDER } from "@/ai/v2/place/builders/jpCity";
@@ -80,5 +82,13 @@ describe("joseon preset", () => {
   it("lists room and outdoor presets for wizarding", () => {
     expect(WIZARDING_ROOM_PRESETS.map((p) => p.id)).toContain("great-hall");
     expect(WIZARDING_OUTDOOR_PRESETS.map((p) => p.id)).toEqual(expect.arrayContaining(["courtyard", "hogsmeade", "quidditch"]));
+  });
+
+  it("marks joseon_baram as staticOutdoor and varies pool canvas archetypes by seed", () => {
+    const joseon = worldById("joseon_baram")!;
+    expect(joseon.staticOutdoor).toBe(true);
+    expect(worldCard(joseon)).toContain("spec.villageCanvas");
+    const archetypes = new Set([0, 1, 2, 3].map((seed) => joseonSeededVillageCanvas(seed).archetype));
+    expect(archetypes.size).toBe(4);
   });
 });

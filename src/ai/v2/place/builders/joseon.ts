@@ -195,7 +195,12 @@ function buildFromCanvas(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord)
     ...(sameTsReuse ? { mapId: sameTsReuse } : reuseId ?? where.newId ? { id: reuseId ?? where.newId } : {}),
   });
   if (spare && run.ctx.project.maps[spare]) run.call("remove_map", { mapId: spare });
-  const data = (res.data ?? {}) as { mapId?: string; entrance?: { x: number; y: number } | null; stats?: { buildingsCount?: number; doorsReachable?: number; doorsTotal?: number; bareGrassPct?: number } };
+  const data = (res.data ?? {}) as {
+    mapId?: string;
+    entrance?: { x: number; y: number } | null;
+    doors?: readonly { piece: string; name: string; door: readonly [number, number]; step: readonly [number, number]; front: readonly [number, number] }[];
+    stats?: { buildingsCount?: number; doorsReachable?: number; doorsTotal?: number; bareGrassPct?: number };
+  };
   const mapId = data.mapId;
   if (!res.ok || !mapId || !run.ctx.project.maps[mapId]) {
     return { ok: false, mapIds: [], summary: `조선 마을 캔버스 시공 실패: ${String(res.summary ?? "").slice(0, 300)}`, warnings, missingArt: [], calls: run.calls.slice(first) };
@@ -210,21 +215,36 @@ function buildFromCanvas(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord)
   const extraIds: string[] = [];
   const linked = linkJoseonZoneDoors(run, spec, mapId, extraIds, warnings);
   const entrance = project.startMapId === mapId && project.startPos ? { mapId, x: project.startPos.x, y: project.startPos.y } : { mapId, x: ent.x, y: ent.y };
+  // build_places(실내 문 자동 연결)와 hints.door 가 이 맵의 건물 문을 읽을 수 있게 state.doors 를 남긴다.
+  const rawDoors = data.doors?.length
+    ? data.doors
+    : joseonDoorsOfMap(map).map((d) => ({ piece: d.piece, name: d.name, door: d.door, step: d.step, front: d.step }));
+  const doors = rawDoors.map((d) => ({
+    x: d.front[0],
+    y: d.front[1],
+    door: d.door,
+    front: d.front,
+    kit: `${d.piece} ${d.name}`.trim(),
+    label: d.name,
+  }));
+  const doorSummary = doors.length
+    ? ` — 건물 문: ${doors.slice(0, 8).map((d) => `${d.label} door(${d.door[0]},${d.door[1]}) front(${d.front[0]},${d.front[1]})`).join(", ")}${doors.length > 8 ? ` 외 ${doors.length - 8}곳` : ""}`
+    : "";
   const s = data.stats ?? {};
   return {
     ok: true,
     mapIds: [mapId, ...extraIds],
     entrance,
-    summary: `${spec.name}: 조선 칩셋(joseon_baram) 직접 설계 캔버스 (${map.width}×${map.height}, 건물 ${s.buildingsCount ?? 0}채, 문 도달 ${s.doorsReachable ?? 0}/${s.doorsTotal ?? 0}, 빈풀 ${s.bareGrassPct ?? 0}%)${linked.length ? ` + 들어갈 수 있는 집 ${linked.join(", ")}` : ""}`,
+    summary: `${spec.name}: 조선 칩셋(joseon_baram) 직접 설계 캔버스 (${map.width}×${map.height}, 건물 ${s.buildingsCount ?? 0}채, 문 도달 ${s.doorsReachable ?? 0}/${s.doorsTotal ?? 0}, 빈풀 ${s.bareGrassPct ?? 0}%)${doorSummary}${linked.length ? ` + 들어갈 수 있는 집 ${linked.join(", ")}` : ""}`,
     warnings,
     missingArt: [],
     calls: run.calls.slice(first),
-    state: { canvas: true, tilesetId: JOSEON_TILESET_ID },
+    state: { canvas: true, tilesetId: JOSEON_TILESET_ID, doors },
   };
 }
 
 function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
-  if ((spec.type === "village" || spec.type === "street") && hasVillageCanvas(spec)) {
+  if ((spec.type === "village" || spec.type === "street" || spec.type === "cave" || spec.type === "dungeon") && hasVillageCanvas(spec)) {
     return buildFromCanvas(run, spec, previous);
   }
   const first = run.calls.length;
@@ -310,7 +330,7 @@ export const JOSEON_BUILDER: PlaceBuilder = {
   prepare: async (spec) => {
     const rooms = spec.type === "interior" ? (spec.zones ?? []).slice(1).map((z) => (roomFor(z.kind) ?? HOUSE).id)
       : spec.type === "village" || spec.type === "street" ? (spec.zones ?? []).flatMap((z) => roomFor(z.kind)?.id ?? []) : [];
-    const base = (spec.type === "village" || spec.type === "street") && (hasVillageCanvas(spec) || wantsJoseonCanvas(spec)) ? [] : [joseonPlaceFor(spec).id];
+    const base = hasVillageCanvas(spec) || wantsJoseonCanvas(spec) ? [] : [joseonPlaceFor(spec).id];
     const ids = new Set([...base, ...rooms]);
     await Promise.all([...ids].map((id) => prepareTool("import_region_reference", { id })));
   },
@@ -318,6 +338,6 @@ export const JOSEON_BUILDER: PlaceBuilder = {
 };
 
 export const JOSEON_CARD = "[Joseon style:joseon] Put style:\"joseon\" for any Joseon / Hanyang / historical-drama / Goryeo place — the code does not read names for this. " +
-  "For village/street: DO NOT pick a static preset by default — omit spec.preset and author a unique map yourself in spec.villageCanvas (your full 19-terrain + 359-kit catalog is included below / returned on first call; use curved paths, ellipses, L/U/courtyard hanok, multi-story inns, rocky cliffs, dark forests, docks, waterwheels, or fortress walls to match the theme). " +
-  `Built-in reference snapshots (use spec.preset ONLY when the user explicitly asks for that preset): ${presetLine(JOSEON_OUTDOOR_PRESETS)}; zones[].kind = a room preset id makes a building enterable (linked automatically to a door). ` +
-  `interior presets (first room; extra rooms = zones[1..].kind): ${presetLine(JOSEON_ROOM_PRESETS)} (no preset = house). cave/dungeon presets: ${presetLine(JOSEON_WILD_PRESETS)}.`;
+  "For ALL outdoor Joseon maps (village, street, port, temple, market, hunting ground): static outdoor snapshot copying is DISABLED by default — omit spec.preset and author a unique map yourself in spec.villageCanvas (your 28-autotile + 580-kit catalog and reference composition patterns follow below / on first call; vary terrain, curved roads, rivers, bridges, wallRings, L/U hanok, multi-story inns, markets, docks, temples, or hunting wilds to fit the story). " +
+  `Static reference snapshots (use spec.preset ONLY if the user explicitly asks to load that exact reference map): ${presetLine(JOSEON_OUTDOOR_PRESETS)}; zones[].kind = a room preset id makes a building enterable (linked automatically to a door). ` +
+  `interior presets (first room; extra rooms = zones[1..].kind): ${presetLine(JOSEON_ROOM_PRESETS)} (no preset = house). cave/dungeon presets: ${presetLine(JOSEON_WILD_PRESETS)} (or author custom wilds/cave entrance in spec.villageCanvas).`;

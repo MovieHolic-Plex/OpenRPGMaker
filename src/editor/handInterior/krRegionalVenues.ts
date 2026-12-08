@@ -464,7 +464,7 @@ export const KR_REGIONAL_FACILITIES: readonly FacilityVenue[] = [
     open: [["hl-veranda", "hl-living"]],
     rooms: [
       R("hl-veranda", 12, 7, F.small, W.tile, {
-        hang: ["m:window-city", "m:window-city", "m:window-city"],
+        hang: ["m:window-day-park", "m:window-day-park", "m:window-day-park"],
         at: [
           ["home-washing-machine", 1, 2], ["home-monstera", 9, 2],
           ["home-drying-rack", 4, 4], ["m:planter", 10, 4],
