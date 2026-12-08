@@ -1139,15 +1139,17 @@ export function createDialogueUI(
           if (tallFull) {
             styleBehindPortrait(faceEl, logicalHostHeight(host), face, isDualFullbodyVeil);
             behindPortraits.push(faceEl);
-          if (isDualFullbodyVeil) {
-            veilFaceEl = renderVeilSpeakerFace(face);
-            if (veilFaceEl) {
-              box.classList.add("has-veil-speaker-face");
-              content.classList.add("has-veil-speaker-face");
-              content.prepend(veilFaceEl);
+          } else {
+            box.append(faceEl);
+            if (isDualFullbodyVeil) {
+              veilFaceEl = renderVeilSpeakerFace(face);
+              if (veilFaceEl) {
+                box.classList.add("has-veil-speaker-face");
+                content.classList.add("has-veil-speaker-face");
+                content.prepend(veilFaceEl);
+              }
             }
           }
-          } else box.append(faceEl);
           if (listenerPortrait) {
             const side: FaceGraphic["position"] = face.position === "right" ? "left" : "right";
             const other = renderFace({ ...listenerPortrait.face, position: side });
@@ -2154,7 +2156,7 @@ function placeBalloonNode(
   const width = node.offsetWidth;
   const height = node.offsetHeight;
   const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
-  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 10 : 0);
+  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
   const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
@@ -2481,7 +2483,10 @@ function applyDialogueLook(overlay: HTMLElement, box: HTMLElement, look: Dialogu
   if (look.context !== "speech") box.dataset.dialogueContext = look.context;
   // 외침은 감정 흔들림과 같은 규칙을 탄다 — 움직임 줄이기 안전망도 그대로 받는다.
   if (look.shake) box.dataset.dialogueShake = "1";
-  if (look.font) box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  // 픽셀 격자 대화창에서는 픽셀 글꼴(galmuri9·galmuri11·neodgm) 지정만 덮어써서 부드러운 벡터 고딕(rounded)이 픽셀 맵 위에서 mixel 슬롭을 만들지 않게 한다(rom5-23).
+  if (look.font && (look.font === "galmuri9" || look.font === "galmuri11" || look.font === "neodgm" || look.style === "glass")) {
+    box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  }
 }
 
 const vnVarNames = new WeakMap<HTMLElement, readonly string[]>();
