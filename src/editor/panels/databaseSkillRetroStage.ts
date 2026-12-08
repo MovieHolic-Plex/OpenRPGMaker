@@ -292,24 +292,43 @@ function groupSkillIds(project: Project, group: string): ReadonlySet<string> {
 
 export interface RetroSkillClassFilter { readonly id: string; readonly label: string; readonly group?: string }
 
+const classFiltersCache = new WeakMap<object, WeakMap<object, readonly RetroSkillClassFilter[]>>();
+
 /** 직업 필터 칩 전체(계열 무관, 평평한 목록). 프로젝트에 그 직업도 계약 스킬도 없으면 빠진다. */
 export function retroSkillClassFilters(project: Project): readonly RetroSkillClassFilter[] {
   const skills = project.database.skills;
+  const classesList = project.database.classes;
+  let byClasses = classFiltersCache.get(skills);
+  const cached = byClasses?.get(classesList);
+  if (cached) return cached;
+
+  const classById = new Map(classesList.map((entry) => [entry.id, entry]));
   const withContract = new Set<string>();
-  for (const skill of skills) { const classId = retroClassSkill(skill.id)?.classId; if (classId) withContract.add(classId); }
+  let hasMonsterSkill = false;
+  for (const skill of skills) {
+    const classId = retroClassSkill(skill.id)?.classId;
+    if (classId) withContract.add(classId);
+    if (!hasMonsterSkill && isMonsterSkillId(skill.id)) hasMonsterSkill = true;
+  }
   const base = RETRO_SKILL_CLASS_FILTERS.flatMap((entry) => {
-    const record = project.database.classes.find((candidate) => candidate.id === entry.id);
+    const record = classById.get(entry.id);
     return record || withContract.has(entry.id) ? [{ id: entry.id, label: record?.name || entry.label, group: "base" }] : [];
   });
   const roster = RETRO_ROSTER.filter((row) => !BASE_CLASS_IDS.has(row.classId)).flatMap((row) => {
-    const record = project.database.classes.find((candidate) => candidate.id === row.classId);
+    const record = classById.get(row.classId);
     return record || withContract.has(row.classId) ? [{ id: row.classId, label: record?.name || row.name, group: retroSkillClassGroupOf(row.classId) }] : [];
   });
   const classes = [...base, ...roster];
   // 몬스터 칩은 늘 보인다 — 레코드(skill_mon_*)가 아직 없으면 빈 칩(0개)이고, 고르면 계약 둘러보기가 뜬다.
-  return classes.length > 0 || skills.some((skill) => isMonsterSkillId(skill.id))
+  const result = classes.length > 0 || hasMonsterSkill
     ? [...classes, { id: RETRO_MONSTER_FILTER_ID, label: "몬스터" }]
     : classes;
+  if (!byClasses) {
+    byClasses = new WeakMap();
+    classFiltersCache.set(skills, byClasses);
+  }
+  byClasses.set(classesList, result);
+  return result;
 }
 
 /** 1단 계열 칩: 직업이 하나라도 있는 계열만. */

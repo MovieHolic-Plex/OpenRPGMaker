@@ -126,6 +126,17 @@ export const SPATIAL_THEME_SPECS: readonly SpatialThemeSpec[] = [
     matchTileset: starts("farm_valley"),
   },
   {
+    id: "wild_frontier",
+    name: "야생의 대지 · 오픈월드 판타지",
+    subtitle: "45° 고원 절벽 · 시커 사당·타워 · 하이랄 마구간 · 대요정의 샘 · 코록 퍼즐",
+    description: "다단 석회암 고원 절벽과 폭포·동굴, 시커 사당·전망 타워·폐가디언, 하이랄 마구간과 아칼라 단풍숲·몬스터 해골 요새·코록 퍼즐을 담은 오픈월드 판타지 Carbon 팩입니다.",
+    category: "fantasy",
+    tags: ["야생", "오픈월드", "판타지", "고원", "절벽", "사당", "타워", "마구간", "코록", "유적"],
+    primaryTilesetId: "wild_frontier",
+    aiPromptHint: "야생의 대지 오픈월드 판타지(wild_frontier) 테마로",
+    matchTileset: starts("wild_frontier"),
+  },
+  {
     id: "hunter_gate",
     name: "헌터 · 현대 던전 게이트",
     subtitle: "S급 레드게이트 · 헌터협회 · 길드 타워 · 각성실 · 보스 레이드",

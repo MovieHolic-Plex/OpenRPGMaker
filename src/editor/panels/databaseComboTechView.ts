@@ -120,11 +120,19 @@ function techCard(project: Project, skill: SkillRecord, rerender: () => void): H
   });
   const elements = [{ id: NONE, name: "(없음)" }, ...(project.database.elements ?? []).map((element) => ({ id: element.id, name: element.name }))];
   const hits = skill.hitSequence?.length ?? 1;
+  const descField = textField("설명(전투 도움말 창)", `db-combo-description-${skill.id}`, skill.description, (value) => updateDatabaseRecord("skills", skill.id, { description: value }));
+  descField.style.gridColumn = "1 / -1";
+  descField.style.flex = "1 1 100%";
+  const descInput = descField.querySelector<HTMLInputElement>("input");
+  if (descInput) {
+    descInput.style.minWidth = "260px";
+    descInput.style.width = "100%";
+  }
   const body = el("div", {
     class: "db-combo-fields",
     children: [
       textField("이름", `db-combo-name-${skill.id}`, skill.name, (value) => updateDatabaseRecord("skills", skill.id, { name: value })),
-      textField("설명(전투 도움말 창)", `db-combo-description-${skill.id}`, skill.description, (value) => updateDatabaseRecord("skills", skill.id, { description: value })),
+      descField,
       selectField("대상", `db-combo-scope-${skill.id}`, skill.scope, SCOPES, (value) => { updateDatabaseRecord("skills", skill.id, { scope: value as SkillRecord["scope"] }); rerender(); }),
       selectField("속성", `db-combo-element-${skill.id}`, skill.elementId ?? NONE, elements, (value) => { updateDatabaseRecord("skills", skill.id, { elementId: value || undefined }); rerender(); }),
       numberField("위력", `db-combo-power-${skill.id}`, skill.power, (value) => updateDatabaseRecord("skills", skill.id, { power: Math.trunc(value) }), { min: 0, max: 999 }),
@@ -183,9 +191,10 @@ function techCard(project: Project, skill: SkillRecord, rerender: () => void): H
     })
     : null;
 
-  return sectionCard({
+  const actorCount = skill.comboActorIds?.length ?? 2;
+  const card = sectionCard({
     title: skill.name,
-    hint: skill.id,
+    hint: `${actorCount}인 연계기 · ${help.cost}`,
     testid: `db-combo-tech-${skill.id}`,
     children: [
       preview,
@@ -196,6 +205,8 @@ function techCard(project: Project, skill: SkillRecord, rerender: () => void): H
       choreography,
     ],
   });
+  card.dataset.skillId = skill.id;
+  return card;
 }
 
 export function renderComboTechTab(host: HTMLElement, rerender: () => void): void {

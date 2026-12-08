@@ -1,0 +1,917 @@
+{
+  "category": "c19_vehicles_garage",
+  "nameKo": "차량·모빌리티·정비소",
+  "total": 100,
+  "batches": {
+    "c19_b01": {
+      "title": "현대 세단·SUV·전기차 측면 표준(car-side 4×2) 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-sedan-white-s",
+          "nameKo": "화이트 현대 세단 승용차(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 (64x32, body 58px) crisp pearl-white modern Korean sedan facing right with 3/4 roof deck, tinted diagonal-glint windows, alloy rims, and cast shadow"
+        },
+        {
+          "id": "mo2k-c19-sedan-black-s",
+          "nameKo": "블랙 대형 임원 세단(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 sleek charcoal-black executive luxury sedan facing right with chrome window trim, subtle 3/4 roof highlight, and twin alloy wheels"
+        },
+        {
+          "id": "mo2k-c19-sedan-navy-s",
+          "nameKo": "네이비 중형 패밀리 세단(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 deep-navy commuter family sedan facing left with crisp 3/4 roof slab, clear headlight/taillight lenses, and clean wheel arches"
+        },
+        {
+          "id": "mo2k-c19-suv-silver-s",
+          "nameKo": "실버 도심형 SUV(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 metallic-silver modern compact SUV facing right with higher boxy roofline, black roof rails, wheel cladding, and 3/4 roof plane"
+        },
+        {
+          "id": "mo2k-c19-suv-olive-s",
+          "nameKo": "올리브그린 캠핑 오프로드 SUV(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 rugged olive-green boxy adventure SUV facing right topped with a matte-black roof cargo rack, spare wheel hint, and chunky tires"
+        },
+        {
+          "id": "mo2k-c19-ev-mint-s",
+          "nameKo": "민트·화이트 전기 크로스오버 EV(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 futuristic pastel-mint and black-roof Korean electric crossover EV (Ioniq-inspired) with pixel LED light bar and aero wheels"
+        },
+        {
+          "id": "mo2k-c19-hatch-red-s",
+          "nameKo": "레드 스포티 해치백 경차(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 snappy crimson-red city hatchback compact car facing left with short overhang, sleek rear spoiler, and glossy 3/4 roof top"
+        },
+        {
+          "id": "mo2k-c19-kei-box-cream-s",
+          "nameKo": "크림색 경형 박스카(레이형 측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 adorable pastel-cream Korean tall kei box-car (Ray-style) with sliding side door seam, flat wide 3/4 roof, and petite wheels"
+        },
+        {
+          "id": "mo2k-c19-coupe-yellow-s",
+          "nameKo": "옐로 스포츠 쿠페(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 low-slung racing-yellow sports coupe facing right with sculpted rear wing, dark cabin glass, and red brake-caliper glint"
+        },
+        {
+          "id": "mo2k-c19-wagon-teal-s",
+          "nameKo": "청록 패밀리 스테이션 왜건(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 stylish teal-blue modern station wagon facing left with elongated 3/4 roof deck, third side window, and crisp alloy rims"
+        }
+      ]
+    },
+    "c19_b02": {
+      "title": "현대 승용·택시·경찰·SUV 정면/후면 주차(car-nose 2×3) 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-sedan-white-n",
+          "nameKo": "화이트 세단 정면 주차(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 (32x48, body width 26-28px) pearl-white modern sedan parked facing down showing deep 3/4 roof, angled windshield, hood, grille, glowing headlights, and Korean white plate"
+        },
+        {
+          "id": "mo2k-c19-sedan-black-b",
+          "nameKo": "블랙 세단 후면 주차(후면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 charcoal-black executive sedan parked facing away showing 3/4 roof, rear glass, trunk deck, crimson LED tail light bar, and license plate"
+        },
+        {
+          "id": "mo2k-c19-taxi-orange-n",
+          "nameKo": "서울 오렌지 중형택시(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 iconic Seoul vivid-orange municipal taxi parked facing down with glowing rooftop 'TAXI' cap, checkered side hint, and yellow license plate"
+        },
+        {
+          "id": "mo2k-c19-taxi-black-n",
+          "nameKo": "서울 블랙·골드 모범택시(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 upscale matte-black Korean deluxe Mobeom taxi parked facing down with gleaming gold side stripe and amber roof taxi light"
+        },
+        {
+          "id": "mo2k-c19-police-kr-n",
+          "nameKo": "한국 경찰 순찰차(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 authentic white-and-navy Korean Police patrol cruiser facing down with blue/red roof siren lightbar and yellow hood stripe"
+        },
+        {
+          "id": "mo2k-c19-suv-silver-n",
+          "nameKo": "실버 도심형 SUV(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 metallic-silver SUV parked facing down with roof rack rails, wide black grille, LED daytime running lights, and crisp ground shadow"
+        },
+        {
+          "id": "mo2k-c19-ev-mint-n",
+          "nameKo": "민트 전기차 EV(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 modern pastel-mint electric car parked facing down with smooth closed aero nose, blue Korean EV license plate, and pixel headlights"
+        },
+        {
+          "id": "mo2k-c19-hatch-red-n",
+          "nameKo": "레드 해치백 경차(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 cheerful crimson compact hatchback facing down with crisp 3/4 roof deck, rounded headlights, and black side mirrors"
+        },
+        {
+          "id": "mo2k-c19-coupe-yellow-b",
+          "nameKo": "옐로 스포츠 쿠페 후면(후면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 vibrant yellow sports car parked facing away showing dark rear wing spoiler, glowing red circular taillights, and dual exhaust tips"
+        },
+        {
+          "id": "mo2k-c19-kei-box-cream-n",
+          "nameKo": "크림색 박스카 레이(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Urban standard 2x3 boxy pastel-cream Korean kei mini-MPV parked facing down with upright flat roof, charming square headlights, and compact grille"
+        }
+      ]
+    },
+    "c19_b03": {
+      "title": "택시·긴급차량(경찰·구급·소방·견인) 측면 표준 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-taxi-orange-s",
+          "nameKo": "서울 오렌지 중형택시(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 iconic Seoul bright-orange taxi facing right with glowing white roof taxi sign, crisp white door accent, and 3/4 roof plane"
+        },
+        {
+          "id": "mo2k-c19-taxi-silver-s",
+          "nameKo": "실버·블루 일반 개인택시(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 classic Korean silver-grey taxi facing left with cobalt-blue roof cap, side stripe, and clean 3/4 top cabin"
+        },
+        {
+          "id": "mo2k-c19-taxi-black-s",
+          "nameKo": "블랙·골드 모범택시(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 sleek black Korean deluxe taxi facing right with refined gold waist stripe and illuminated yellow roof beacon"
+        },
+        {
+          "id": "mo2k-c19-police-kr-s",
+          "nameKo": "한국 경찰 순찰차(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 authentic white-and-navy Korean Police patrol sedan facing right with blue/red siren bar, yellow diagonal door flash, and crisp rims"
+        },
+        {
+          "id": "mo2k-c19-police-suv-s",
+          "nameKo": "경찰 고속도로 순찰 SUV(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 white-and-navy police interceptor SUV facing left with glowing red/blue roof lightbar and high-vis yellow bumper stripe"
+        },
+        {
+          "id": "mo2k-c19-ambulance-119-s",
+          "nameKo": "119 구급차 앰뷸런스(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 (80x32) Korean 119 emergency rescue ambulance van facing right in crisp white and vivid crimson stripe, red flashing roof beacons, and medical cross"
+        },
+        {
+          "id": "mo2k-c19-ambulance-119-n",
+          "nameKo": "119 구급차 앰뷸런스(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "truck-nose",
+          "brief": "Urban standard 2x3 (32x48) Korean 119 ambulance parked facing down showing wide white box roof, bright red/blue siren bar, crimson hood stripe, and headlights"
+        },
+        {
+          "id": "mo2k-c19-firetruck-119-s",
+          "nameKo": "119 대형 펌프 소방차(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 (96x32) bold crimson-red Korean 119 fire engine pumper truck facing right with roof-mounted silver extension ladder, chrome shutter doors, and red sirens"
+        },
+        {
+          "id": "mo2k-c19-tow-truck-yl-s",
+          "nameKo": "노란 도로 견인차 렉카(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 safety-yellow urban roadside recovery tow truck facing right with amber roof lightbar, black steel hydraulic boom arm, and tow hook"
+        },
+        {
+          "id": "mo2k-c19-armored-bank-s",
+          "nameKo": "은행 현금수송 장갑 밴(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 heavy navy-and-silver armored bank cash-transit security van facing left with reinforced armored windows and amber roof strobe"
+        }
+      ]
+    },
+    "c19_b04": {
+      "title": "1톤 포터·택배탑차·승합밴·푸드트럭(truck-side 5×2 & nose 2×3) 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-porter-blue-s",
+          "nameKo": "파란 1톤 포터 화물트럭(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 iconic Korean royal-blue 1-ton Porter cab-over cargo truck facing right with flatbed loaded neatly with taped cardboard boxes and green tarp"
+        },
+        {
+          "id": "mo2k-c19-porter-white-n",
+          "nameKo": "화이트 1톤 포터 화물트럭(정면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "truck-nose",
+          "brief": "Urban standard 2x3 white Korean 1-ton Porter cab-over truck parked facing down showing flat cab roof, cargo bed wood slats behind, and commercial yellow plate"
+        },
+        {
+          "id": "mo2k-c19-courier-box-tr-s",
+          "nameKo": "택배 1톤 화물 탑차(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 modern Korean parcel-delivery enclosed box truck facing right with crisp white cab, teal-and-orange branded cargo box, and roll-up rear door"
+        },
+        {
+          "id": "mo2k-c19-courier-box-tr-n",
+          "nameKo": "택배 1톤 탑차 후면 개방(후면 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "truck-nose",
+          "brief": "Urban standard 2x3 parcel-delivery box truck parked facing away showing high white box roof, crisp rear doors, and red/amber taillights"
+        },
+        {
+          "id": "mo2k-c19-school-van-yl-s",
+          "nameKo": "노란 어린이 통학버스 승합밴(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 cheerful bright-yellow Korean kindergarten shuttle minivan (Staria/Starex style) facing right with dark-tinted windows and flashing top hazard light"
+        },
+        {
+          "id": "mo2k-c19-cargo-van-white-s",
+          "nameKo": "화이트 상용 밴 스타리아(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 sleek pearl-white modern urban utility cargo van facing left with futuristic sloped windshield, sliding side door rail, and steel wheels"
+        },
+        {
+          "id": "mo2k-c19-foodtruck-taco-s",
+          "nameKo": "야시장 민트·우드 푸드트럭(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 charming pastel-mint street food truck facing right with lifted side serving hatch, warm glowing interior menu, and striped awning rim"
+        },
+        {
+          "id": "mo2k-c19-foodtruck-caf-s",
+          "nameKo": "이동식 옐로 커피·핫도그 푸드트럭(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 vibrant mustard-yellow mobile espresso & hotdog truck facing left with rooftop coffee-cup emblem and glowing serving counter window"
+        },
+        {
+          "id": "mo2k-c19-camper-van-rv-s",
+          "nameKo": "화이트·우드 캠핑카 RV 밴(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 adventure white-and-terracotta camper RV van facing right with roof pop-top sleeper pod, solar panel strip, and side awning box"
+        },
+        {
+          "id": "mo2k-c19-garbage-truck-s",
+          "nameKo": "초록색 도시 환경미화 청소차(측면 5×2)",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "truck-side",
+          "brief": "Urban standard 5x2 municipal emerald-green and white city sanitation garbage compactor truck facing right with angled rear hopper and amber beacon"
+        }
+      ]
+    },
+    "c19_b05": {
+      "title": "시내버스·마을버스·고속버스·중장비 트럭(bus-side 6×2/7×3 & bus-nose 2×4) 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-bus-seoul-blue-s",
+          "nameKo": "서울 파란 간선 시내버스(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 (96x32) iconic Seoul royal-blue and silver trunk city bus facing right with wide panoramic windows, twin folding doors, roof AC pod, and glowing amber route LED"
+        },
+        {
+          "id": "mo2k-c19-bus-seoul-grn-s",
+          "nameKo": "서울 초록 지선·마을버스(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 iconic Seoul emerald-green neighborhood feeder city bus facing left with crisp white roof AC unit, wide passenger glass, and orange LED number display"
+        },
+        {
+          "id": "mo2k-c19-bus-red-expr-s",
+          "nameKo": "광역 빨간 직행 좌석버스(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 sleek crimson-red metropolitan express commuter coach facing right with high-deck tinted windows, underfloor luggage bays, and glowing route LED"
+        },
+        {
+          "id": "mo2k-c19-bus-seoul-blue-n",
+          "nameKo": "서울 파란 시내버스 정면(정면 2×4)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "urbanClass": "bus-nose",
+          "brief": "Urban standard 2x4 (32x64) Seoul royal-blue city bus parked facing down showing long 3/4 roof deck with white AC unit, big windshield, glowing '472' LED route sign, and side mirrors"
+        },
+        {
+          "id": "mo2k-c19-bus-tour-2fl-s",
+          "nameKo": "시티투어 2층 빨간 관광버스(측면 7×3)",
+          "w": 7,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 7x3 (112x48) bold crimson double-decker city sightseeing tour bus facing right with open-top upper passenger deck seats, dual-level glass, and crisp rims"
+        },
+        {
+          "id": "mo2k-c19-bus-airport-lm-s",
+          "nameKo": "인천공항 골드 리무진 버스(측면 7×3)",
+          "w": 7,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 7x3 luxury champagne-gold and navy airport limousine highway coach facing left with sleek high-deck glass, luggage bay doors, and roof spoiler"
+        },
+        {
+          "id": "mo2k-c19-truck-dump-yl-s",
+          "nameKo": "건설현장 대형 덤프트럭(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 rugged bright-yellow heavy construction dump truck facing right with ribbed steel tipper bed heaped with grey crushed gravel and twin rear axles"
+        },
+        {
+          "id": "mo2k-c19-truck-mixer-cm-s",
+          "nameKo": "공사장 레미콘 콘크리트 믹서트럭(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 heavy construction transit concrete mixer truck facing right with white cab and rotating blue-and-white spiral striped cement drum"
+        },
+        {
+          "id": "mo2k-c19-truck-semi-ct-s",
+          "nameKo": "항만 대형 컨테이너 트레일러(측면 7×3)",
+          "w": 7,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 7x3 massive highway tractor-trailer rig facing right hauling a corrugated crimson 40ft intermodal shipping container over multi-axle wheels"
+        },
+        {
+          "id": "mo2k-c19-truck-wingbody-s",
+          "nameKo": "물류 대형 5톤 화이트 윙바디 트럭(측면 6×2)",
+          "w": 6,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "bus-side",
+          "brief": "Urban standard 6x2 silver-and-white commercial logistics wing-body box truck facing left with sleek cab wind-deflector fairing and crisp panel seams"
+        }
+      ]
+    },
+    "c19_b06": {
+      "title": "오토바이·배달스쿠터·자전거·킥보드(bike-side 2×2 & bike-nose 1×2) 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-moto-delivery-s",
+          "nameKo": "배달통 장착 스쿠터(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 (32x32) quintessential Seoul silver/black delivery scooter facing right fitted with a mint insulated rear food-delivery box and windscreen"
+        },
+        {
+          "id": "mo2k-c19-moto-delivery-n",
+          "nameKo": "배달 스쿠터 정면 주차(정면 1×2)",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-nose",
+          "brief": "Urban standard 1x2 (16x32) Korean delivery scooter parked facing down showing clear tall windscreen, glowing headlight, handlebars, and mint cargo box behind"
+        },
+        {
+          "id": "mo2k-c19-vespa-pastel-s",
+          "nameKo": "클래식 레트로 베스파 스쿠터(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 stylish pastel-cream and tan-seat vintage Italian Vespa scooter facing right with round chrome headlight and whitewall tires"
+        },
+        {
+          "id": "mo2k-c19-sportbike-red-s",
+          "nameKo": "레드 슈퍼스포츠 바이크(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 aggressive crimson-and-black sport motorcycle facing right with aerodynamic fairing, gold forks, and angled exhaust pipe"
+        },
+        {
+          "id": "mo2k-c19-cruiser-moto-s",
+          "nameKo": "블랙·크롬 클래식 크루저 바이크(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 classic black-and-chrome cruiser motorcycle facing left with teardrop fuel tank, wide handlebars, and twin gleaming exhaust pipes"
+        },
+        {
+          "id": "mo2k-c19-bicycle-city-s",
+          "nameKo": "민트 바구니 시티 자전거(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 charming mint-green commuter city bicycle facing right with woven brown front basket, tan saddle, and crisp spoked wheels"
+        },
+        {
+          "id": "mo2k-c19-bicycle-road-s",
+          "nameKo": "카본 로드 사이클 자전거(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 sleek charcoal-and-orange racing road bicycle facing left with drop handlebars, slim frame, and water bottle cage"
+        },
+        {
+          "id": "mo2k-c19-escooter-share-n",
+          "nameKo": "공유 전동킥보드 2대 주차(정면 1×2)",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-nose",
+          "brief": "Urban standard 1x2 sleek lime-yellow shared urban electric kick-scooter parked upright on its kickstand with QR stem collar and tiny headlight"
+        },
+        {
+          "id": "mo2k-c19-ebike-cargo-s",
+          "nameKo": "팻타이어 전기 자전거(측면 2×2)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "urbanClass": "bike-side",
+          "brief": "Urban standard 2x2 trendy matte-navy fat-tire urban e-bike facing right with thick frame battery pack, round retro LED headlamp, and leather seat"
+        },
+        {
+          "id": "mo2k-c19-golf-cart-park-s",
+          "nameKo": "공원·리조트 전동 카트(측면 3×2)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact crisp white-and-emerald open-sided 4-seat electric resort/park shuttle golf cart facing right with canopy roof and bench seats"
+        }
+      ]
+    },
+    "c19_b07": {
+      "title": "자동차 정비소(카센터) 리프트·타이어·엔진 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-car-lift-2post",
+          "nameKo": "카센터 2주식 유압 자동차 리프트",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy commercial cobalt-blue two-post hydraulic auto-repair shop vehicle lift with overhead crossbar, yellow swing arms, and control box"
+        },
+        {
+          "id": "mo2k-c19-tire-changer-mc",
+          "nameKo": "타이어숍 자동 타이어 탈착기 & 밸런서",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-and-charcoal automotive tire-changing machine clamping a gleaming alloy rim beside a digital spin wheel-balancer with protective hood"
+        },
+        {
+          "id": "mo2k-c19-tire-rack-stack",
+          "nameKo": "카센터 신품 타이어 2단 적재 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-and-black steel garage tire storage rack tightly stacked with two rows of treaded black rubber car tires and white size stickers"
+        },
+        {
+          "id": "mo2k-c19-engine-hoist-cr",
+          "nameKo": "정비소 유압 엔진 크레인 & V6 엔진",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bright-red wheeled hydraulic folding auto-shop engine hoist suspending a detailed metallic-silver V6 car engine block on steel chains"
+        },
+        {
+          "id": "mo2k-c19-oil-drain-cart",
+          "nameKo": "정비소 폐오일 드레인 탱크 & 오일통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling red waste-oil catch funnel tank standing beside golden synthetic motor-oil jugs and an oil-filter wrench tray"
+        },
+        {
+          "id": "mo2k-c19-obd-diag-cart",
+          "nameKo": "카센터 전자 진단 스캐너(OBD) 트롤리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern auto-shop rolling diagnostic computer cart displaying a glowing engine-telemetry waveform screen and coiled OBD cable"
+        },
+        {
+          "id": "mo2k-c19-paint-booth-gun",
+          "nameKo": "판금·도색공장 열처리 적외선 건조 램프",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Auto body-shop wheeled telescoping triple-bank infrared paint-curing lamp radiating warm crimson-orange heat glow"
+        },
+        {
+          "id": "mo2k-c19-garage-workbench",
+          "nameKo": "정비소 철제 작업대·에어임팩트·부품세척기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Gritty mechanic's red steel garage workbench topped with a red parts-washer tub, pneumatic impact gun, spark plugs, and coiled yellow air hose"
+        },
+        {
+          "id": "mo2k-c19-car-battery-chg",
+          "nameKo": "카센터 대용량 배터리 점프스타터 & 충전기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled heavy red automotive battery charger unit with analog amp gauge and thick red-and-black alligator jumper clamps"
+        },
+        {
+          "id": "mo2k-c19-exhaust-muffler-r",
+          "nameKo": "튜닝숍 머플러·브레이크디스크·휠 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek custom car-tuning shop display wall showcasing gleaming sport alloy wheels, slotted brake rotors with red calipers, and chrome exhaust tips"
+        }
+      ]
+    },
+    "c19_b08": {
+      "title": "주유소·셀프세차장·전기차충전 라운지 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-gas-island-twin",
+          "nameKo": "주유소 2연식 셀프 주유기 아일랜드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern self-service gas-station concrete curb island mounting twin yellow/green/blue fuel dispensers, receipt screens, and overhead grade signs"
+        },
+        {
+          "id": "mo2k-c19-gas-price-pylon",
+          "nameKo": "주유소 대형 휘발유·경유 유가 전광판 탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Tall modern gas-station roadside LED fuel-price pylon totem glowing bright green and amber digital liter prices"
+        },
+        {
+          "id": "mo2k-c19-self-wash-bay",
+          "nameKo": "셀프세차장 고압건·폼건 코인 제어함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stainless-steel coin-op self car-wash bay control kiosk with glowing mode buttons, hanging high-pressure spray wand, and blue foam brush"
+        },
+        {
+          "id": "mo2k-c19-carwash-vac-stn",
+          "nameKo": "세차장 드라잉존 진공청소기 & 에어건",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright blue-and-silver self car-wash drying-zone vacuum & air-blower pedestal with long coiled black suction hose and mat clips"
+        },
+        {
+          "id": "mo2k-c19-ev-hub-canopy",
+          "nameKo": "초급속 전기차 충전소 아일랜드(350kW)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Futuristic white-and-cyan ultra-fast 350kW EV charging station island with twin slim charger towers, glowing charge rings, and overhead cable booms"
+        },
+        {
+          "id": "mo2k-c19-mat-washer-mach",
+          "nameKo": "셀프세차장 자동차 매트 자동 세척기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact stainless-and-orange self car-wash rubber floor-mat automatic roller washer machine with horizontal feed slot"
+        },
+        {
+          "id": "mo2k-c19-wash-bucket-kit",
+          "nameKo": "디테일링 세차용품 버킷·워시미트·타월",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Car-detailing enthusiast floor kit: foamy sudsy wash bucket, plush microfiber towels, wheel brush, and colorful car-wax spray bottles"
+        },
+        {
+          "id": "mo2k-c19-lpg-dispenser-kr",
+          "nameKo": "한국 LPG 가스 충전소 전용 충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Distinctive cobalt-blue and white Korean LPG autogas station dispenser unit with heavy brass coupler nozzle and safety bollards"
+        },
+        {
+          "id": "mo2k-c19-tire-shine-vend",
+          "nameKo": "세차장 세차타월·워셔액·코팅제 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crisp blue-and-yellow car-wash vending kiosk stocked with blue windshield washer-fluid jugs, drying towels, and air fresheners"
+        },
+        {
+          "id": "mo2k-c19-gas-window-sqg",
+          "nameKo": "주유소 유리닦이 스퀴지·종이타월 함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact black gas-station island windshield-washer squeegee bucket combined with a paper-towel dispenser and waste slot"
+        }
+      ]
+    },
+    "c19_b09": {
+      "title": "주차타워·자동차전시장·렌터카·도로시설 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-showroom-turntbl",
+          "nameKo": "자동차 전시장 신차 회전 턴테이블 & 스펙판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek dealership glossy white circular LED-rimmed vehicle display turntable platform beside an angled glass spec stand"
+        },
+        {
+          "id": "mo2k-c19-dealer-color-wl",
+          "nameKo": "자동차 대리점 외장컬러·가죽시트 샘플월",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Upscale auto showroom wall displaying gleaming curved car-paint color frog chips, leather upholstery swatches, and alloy wheel samples"
+        },
+        {
+          "id": "mo2k-c19-mech-park-door",
+          "nameKo": "도심 빌딩 기계식 주차타워 입출고 게이트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Urban Korean mechanical elevator parking-tower steel sliding gate flanked by glowing green 'IN/OUT' arrow LEDs and steel turntable edge"
+        },
+        {
+          "id": "mo2k-c19-garage-charge-wl",
+          "nameKo": "지하주차장 벽부형 완속 전기차 충전기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white-and-emerald apartment underground-garage wallbox AC EV charger with coiled black J1772 cable and glowing green ring"
+        },
+        {
+          "id": "mo2k-c19-bike-locker-box",
+          "nameKo": "아파트·역사 공용 자전거 보관함 캐비닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weatherproof brushed-steel and green municipal bicycle security locker box with numbered doors and bike pictogram"
+        },
+        {
+          "id": "mo2k-c19-scooter-dock-ch",
+          "nameKo": "도심 전동킥보드 무선충전 스테이션 3구",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern charcoal-and-lime shared micro-mobility docking rail charging two docked electric kick-scooters with glowing green status LEDs"
+        },
+        {
+          "id": "mo2k-c19-car-cover-parked",
+          "nameKo": "실버 방수 커버 씌운 주차 차량(측면 4×2)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "urbanClass": "car-side",
+          "brief": "Urban standard 4x2 parked sedan draped neatly in a soft pleated metallic-silver waterproof fabric car cover revealing wheels below"
+        },
+        {
+          "id": "mo2k-c19-rentacar-desk",
+          "nameKo": "공항·역사 렌터카 예약·키반납 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright orange-and-white rental-car counter displaying miniature model cars, 'RENT A CAR' header, key drop box, and terminal"
+        },
+        {
+          "id": "mo2k-c19-drive-thru-menu",
+          "nameKo": "드라이브스루(DT) 주문 스피커 & 메뉴보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Illuminated outdoor drive-thru lane digital menu display board paired with a sleek order intercom speaker post and rain canopy"
+        },
+        {
+          "id": "mo2k-c19-traffic-mirror-p",
+          "nameKo": "주차장 차량번호인식(LPR) 카메라 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Modern parking-gate dark-grey LPR license-plate-recognition camera totem with glowing LED plate readout and barrier pivot box"
+        }
+      ]
+    },
+    "c19_b10": {
+      "title": "차량 정비·모빌리티 소품 비네트 10종",
+      "items": [
+        {
+          "id": "mo2k-c19-floor-jack-stands",
+          "nameKo": "정비소 유압 플로어잭(작키) & 안전말목",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Classic crimson hydraulic rolling garage floor jack with long lever handle paired with two blue steel axle jack stands"
+        },
+        {
+          "id": "mo2k-c19-tire-stack-3",
+          "nameKo": "차고 바닥 예비 타이어 3단 적재 & 휠",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of three chunky rubber car tires resting beside a gleaming silver five-spoke alloy rim and cross lug wrench"
+        },
+        {
+          "id": "mo2k-c19-mechanic-creeper",
+          "nameKo": "정비사 바닥 누워타는 크리퍼 보드 & 랜턴",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Padded red wheeled mechanic's under-car creeper board beside a glowing yellow LED magnetic work light and oil rag"
+        },
+        {
+          "id": "mo2k-c19-motor-oil-shelf",
+          "nameKo": "카센터 엔진오일·부동액 컬러 진열 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact workshop steel display rack lined with vivid golden, royal-blue, and crimson synthetic motor-oil jugs and coolant bottles"
+        },
+        {
+          "id": "mo2k-c19-bike-helmet-lock",
+          "nameKo": "라이더 바이크 헬멧·장갑·체인락 비네트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Motorcyclist bench vignette: glossy crimson full-face riding helmet with tinted visor, leather gloves, and heavy U-lock"
+        },
+        {
+          "id": "mo2k-c19-warning-triangle",
+          "nameKo": "도로 비상 삼각대 & 불꽃신호기 세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Roadside breakdown safety kit: reflective red folding hazard warning triangle standing upright beside a neon vest and flare"
+        },
+        {
+          "id": "mo2k-c19-car-roof-box-st",
+          "nameKo": "차고 자동차 루프박스 & 자전거 캐리어 거치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek aerodynamic glossy-black rooftop car cargo carrier box resting on garage sawhorses beside aluminum roof crossbars"
+        },
+        {
+          "id": "mo2k-c19-license-plates-w",
+          "nameKo": "개러지 빈티지 번호판·정비 간판 벽장식",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cool garage-cafe wall collage of colorful vintage metal license plates, round enamel oil sign, and crossed chrome spanners"
+        },
+        {
+          "id": "mo2k-c19-car-seat-tuning",
+          "nameKo": "튜닝숍 레드 레이싱 버킷시트 & 스티어링휠",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sporty crimson suede racing bucket seat with black harness slots mounted on a showroom display base beside a sport steering wheel"
+        },
+        {
+          "id": "mo2k-c19-tire-pump-comp",
+          "nameKo": "휴대용 디지털 공기압 주입기 & 점프팩",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact roadside emergency gear cluster: yellow digital portable tire inflator, black lithium jump-starter pack, and coiled cable"
+        }
+      ]
+    }
+  }
+}

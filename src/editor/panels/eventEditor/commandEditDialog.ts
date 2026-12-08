@@ -2,6 +2,7 @@ import { newCommand } from "@/editor/eventActions";
 import { m2CommandById } from "@/project/eventCommands/m2Catalog";
 import { isContainerInsideCommand, moveCommandBetweenLists, resolveRootCommandBranchList } from "@/editor/eventCommandPaths";
 import type { Command, Condition, GameEvent, MapId } from "@/project/types";
+import { battleTroopError } from "@/project/battleAdmission";
 import { validateEventDraftBody } from "@/editor/eventDraftValidator";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
 import { store } from "@/project/store";
@@ -53,8 +54,16 @@ export function openEventCommandEditDialog(request: EventCommandEditDialogReques
       });
       const previewSimState: PreviewSimState = createPreviewSimState();
       const renderPreview = () => {
-        ok.disabled = stagedCommand.kind === "fork" && hasUnselectedSwitch(stagedCommand.condition);
-        ok.setAttribute("aria-disabled", String(ok.disabled));
+        const project = store.getCurrent();
+        const current = stagedCommand;
+        const forkMissing = current.kind === "fork" && hasUnselectedSwitch(current.condition);
+        const battleMissing = current.kind === "battleProcessing"
+          && (current.troopSource === "variable"
+            ? !project.variables.some((variable) => variable.id === current.troopVariableId)
+            : Boolean(battleTroopError(project, current.troopId)));
+        const requiredMissing = forkMissing || battleMissing || commandRequiredProblems(current).length > 0;
+        ok.disabled = forkMissing;
+        ok.setAttribute("aria-disabled", String(requiredMissing));
         if (requiredShown) syncRequired();
         clearChildren(previewHost);
         // 새 애니메이션 표시면은 편집 본문이 재생기를 직접 갖는다. 여기서 한 번 더 그리면
@@ -279,6 +288,8 @@ const M2_ACTOR_TARGET_REQUIRED = new Set([
 const M2_SOUND_REQUIRED = new Set(["m2-061-play-bgm", "m2-065-play-se"]);
 
 function silentBlankProblem(command: Command): string | null {
+  if (command.kind === "showPicture" && !String(command.resourceId ?? "").trim()) return "표시할 그림을 고르세요.";
+  if ((command.kind === "changeActorHp" || command.kind === "changeActorMp") && !String(command.actorId ?? "").trim()) return "주인공이 아직 선택되지 않았어요.";
   if (command.kind === "playAudio" && !String(command.resourceId ?? "").trim()) return "재생할 소리를 고르세요.";
   if (command.kind === "floatingText" && !String(command.text ?? "").trim()) return "표시할 문구를 적으세요.";
   if (command.kind === "setStringVariable" && !String(command.stringVariableId ?? "").trim()) return "문자열 변수 ID를 적으세요.";
@@ -293,6 +304,13 @@ function silentBlankProblem(command: Command): string | null {
   if (command.kind === "scrollingText" && !String(command.body ?? "").trim()) return "스크롤 본문을 적으세요.";
   if (command.kind !== "m2Command") return null;
   const field = (key: string): string => String(command.fields[key] ?? "").trim();
+  if (command.commandId === "m2-019-change-state") {
+    if (!field("value")) return "상태가 아직 선택되지 않았어요.";
+    const targetRaw = command.fields.target;
+    if (targetRaw !== undefined && String(targetRaw).trim() !== "party" && !String(targetRaw).trim()) {
+      return "주인공이 아직 선택되지 않았어요.";
+    }
+  }
   if (M2_ACTOR_TARGET_REQUIRED.has(command.commandId) && !field("target")) return "바꿀 주인공을 고르세요.";
   if (command.commandId === "m2-091-change-actor-class" && !field("value")) return "바꿀 직업을 고르세요.";
   if (M2_SOUND_REQUIRED.has(command.commandId) && !field("resourceId")) return "재생할 소리를 고르세요.";

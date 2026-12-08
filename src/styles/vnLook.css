@@ -7,9 +7,13 @@
 /* ── 글자 ── */
 .dialogue-overlay[data-vn-look][data-vn-look] {
   --runtime-dialogue-text: var(--vn-text);
-  /* 양쪽 전신 무대(1024×768)에서 dialogue.ts 가 거는 --dialogue-ui-scale 을 여기서도 곱한다 — 빠뜨리면 넓은 창에 9px 한 줄(VQA hud#106). */
-  --runtime-dialogue-font-size: calc(var(--runtime-font-size-9) * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1));
-  --vn-name-h: calc(var(--runtime-dialogue-font-size) * 1.9);
+  /* Galmuri9 네이티브 10px 정수 격자 — 양쪽 전신 무대(1024×768)에서도 --dialogue-ui-scale 로 정수 배율 유지. */
+  --runtime-dialogue-font: var(--runtime-pixel-font);
+  --runtime-dialogue-font-size: calc(10px * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1));
+  --vn-name-h: calc(var(--runtime-dialogue-font-size) * 1.8);
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
 }
 
 .dialogue-overlay[data-vn-look][data-vn-look] .dialogue-box .body {
@@ -269,7 +273,7 @@
   border: 0;
   box-shadow: none;
   color: rgb(255, 236, 190);
-  font-size: calc(9px * var(--dialogue-ui-scale, 1));
+  font-size: calc(10px * var(--dialogue-ui-scale, 1));
   height: auto;
   left: calc(16px * var(--dialogue-ui-scale, 1));
   line-height: 1.1;

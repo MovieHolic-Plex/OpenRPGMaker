@@ -78,6 +78,13 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
       { group: "fm-at-cobble-on-grass", material: "농장 돌포석 마당 오토타일 (목초지 잔디 위)" },
     ],
   },
+  wild_frontier: {
+    road: { tags: ["길", "흙길", "포석", "석재", "하이랄 흙길 오토타일 (초원 위)", "고대 사당 석재 바닥 오토타일"] },
+    lay: [
+      { group: "wf-at-trail-on-steppe", material: "하이랄 흙길 오토타일 (초원 위)" },
+      { group: "wf-at-shrine-floor", material: "고대 사당 석재 바닥 오토타일" },
+    ],
+  },
   hunter_gate: {
     road: { tags: ["길", "도로", "광장", "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)", "심연 던전 현무암 길 오토타일 (마정석 암반 위)", "도심 통제 구역 아스팔트 도로", "헌터 협회 광장 화강석 바닥", "차원 던전 내부 암회색 현무암 판석"] },
     lay: [

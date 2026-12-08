@@ -1,7 +1,7 @@
 import { spatialProjectKey, patchSpatialSession, selectSpatialDesign, spatialSession, type SpatialAuthoringSession } from "@/editor/panels/spatialAuthoringSession";
 import { visibleAuthoringProject } from "@/editor/panels/spatialAuthoringAccess";
 import { listSpatialGalleryCards, type SpatialGalleryCard } from "@/editor/panels/spatialCatalog";
-import { deferredSpatialCardThumb } from "@/editor/panels/spatialCardThumbs";
+import { deferredSpatialCardThumb, softenPendingCanvas } from "@/editor/panels/spatialCardThumbs";
 import { objectThumbCacheKey, renderSpatialCardThumb } from "@/editor/panels/spatialGallery";
 import { renderSpatialInspector, renderSpatialChrome, renderSpatialSourceChips } from "@/editor/panels/spatialStage";
 import { tilesetListThumb } from "@/editor/panels/tilesetListThumb";
@@ -92,15 +92,27 @@ export function renderSpatialAssetBrowser(session: SpatialAuthoringSession, sele
   const project = visibleAuthoringProject();
   const cards = ownFirst(listSpatialGalleryCards(session));
   const railCounts = countsByTileset(cards);
+  let activeSelected = selected;
+  // 처음 열 때 선택된 기본 항목이 현재 프로젝트에 타일셋이 없는 카탈로그 스텁(예: 퇴역 실내 시트)이면
+  // 실제로 그림과 속성이 있는 첫 가시 카드를 골라 오른쪽 상세가 비어 보이지 않게 한다.
+  if (!state.selection && (!activeSelected || (!activeSelected.tilesetId && !activeSelected.sharedObjectId))) {
+    const visibleMatches = filterSpatialBrowserCards(cards, state.query, state.tilesetId);
+    const backed = visibleMatches.find(card => Boolean(card.tilesetId || card.sharedObjectId))
+      ?? cards.find(card => Boolean(card.tilesetId || card.sharedObjectId));
+    if (backed) {
+      activeSelected = backed;
+      selectSpatialDesign(backed.id);
+    }
+  }
   if (state.preserveFilter) {
     state.preserveFilter = false;
-    state.selection = selected?.id;
-  } else if (selected && state.selection !== selected.id) {
-    state.selection = selected.id;
-    if (!filterSpatialBrowserCards(cards, state.query, state.tilesetId).some(card => card.id === selected.id)) {
+    state.selection = activeSelected?.id;
+  } else if (activeSelected && state.selection !== activeSelected.id) {
+    state.selection = activeSelected.id;
+    if (!filterSpatialBrowserCards(cards, state.query, state.tilesetId).some(card => card.id === activeSelected.id)) {
       state.query = ""; state.tilesetId = null;
     }
-    const index = filterSpatialBrowserCards(cards, state.query, state.tilesetId).findIndex(card => card.id === selected.id);
+    const index = filterSpatialBrowserCards(cards, state.query, state.tilesetId).findIndex(card => card.id === activeSelected.id);
     state.page = Math.max(0, Math.floor(index / PAGE_SIZE));
   }
   if (state.page !== pageBeforeSelection) state.resultsScrollTop = 0;
@@ -111,7 +123,7 @@ export function renderSpatialAssetBrowser(session: SpatialAuthoringSession, sele
   ] });
   const renderChrome = (): HTMLElement => renderSpatialChrome(spatialSession(), rerender, { browser: true, onAdd: () => addBlankObject(rerender, state.tilesetId ?? undefined) });
   let chrome = renderChrome();
-  let selectedId = selected?.id;
+  let selectedId = activeSelected?.id;
   const results = el("div", { class: "asset-browser-results", dataset: { testid: "spatial-browser-results" } });
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
   const count = el("span", { class: "asset-browser-count", attrs: { role: "status", "aria-live": "polite" } });
@@ -168,7 +180,7 @@ export function renderSpatialAssetBrowser(session: SpatialAuthoringSession, sele
       // 검색 입력·카드 선택마다 이 목록이 통째로 다시 그려진다 — 썸네일은 보일 때 굽는다.
       const art = el("div", {
         class: "asset-browser-card-art",
-        children: [deferredSpatialCardThumb(card, () => renderSpatialCardThumb(card), objectThumbCacheKey(card))],
+        children: [deferredSpatialCardThumb(card, () => softenPendingCanvas(renderSpatialCardThumb(card)), objectThumbCacheKey(card))],
       });
       grid.append(el("button", {
         class: `asset-browser-card${selectedId === card.id ? " is-selected" : ""}`,
@@ -200,7 +212,7 @@ export function renderSpatialAssetBrowser(session: SpatialAuthoringSession, sele
     }), count,
   ] });
   const detail = el("section", { class: "asset-browser-detail", attrs: { "aria-label": `${noun} 편집` } });
-  detail.append(renderSpatialInspector(selected, true, rerender));
+  detail.append(renderSpatialInspector(activeSelected, true, rerender));
   /**
    * 카드 선택은 셀을 다시 짓지 않는다(qa1124 실측: 클릭마다 233~3,754ms·새 캔버스 46~74개).
    * 바뀌는 것은 선택 표시, 오른쪽 상세, 선택에 따라 달라지는 머리줄 동작(복제·삭제)뿐이다.

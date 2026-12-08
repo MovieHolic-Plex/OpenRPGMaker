@@ -510,8 +510,8 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       delete command.text;
       textFixes.push("text 의 중복 text 필드를 정리했습니다(정본은 body).");
     }
-    // 말풍선/화자 앵커 별칭(speakerEventId·target·actor·actorId·eventId·balloonTarget·speakerTarget)을 정본 speakerActor 로 옮긴다.
-    const SPEAKER_ACTOR_ALIASES = ["speakerEventId", "target", "actor", "actorId", "eventId", "balloonTarget", "speakerTarget"] as const;
+    // 말풍선/화자 앵커 별칭(speakerEventId·target·actor·actorId·eventId·balloonTarget·speakerTarget·targetEventId·bubbleTarget)을 정본 speakerActor 로 옮긴다.
+    const SPEAKER_ACTOR_ALIASES = ["speakerEventId", "target", "actor", "actorId", "eventId", "balloonTarget", "speakerTarget", "targetEventId", "bubbleTarget"] as const;
     for (const alias of SPEAKER_ACTOR_ALIASES) {
       if (typeof command[alias] === "string" && (command[alias] as string).trim()) {
         if (typeof command.speakerActor !== "string" || !command.speakerActor.trim()) {
@@ -689,21 +689,87 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     delete command.sources;
     return "setLighting 의 미지원 sources 필드를 정리했습니다(맵 광원은 set_map_lighting 사용).";
   }
-  if (command.kind === "stopAudio" && "ms" in command) {
-    if (command.fadeOutMs === undefined && typeof command.ms === "number" && Number.isFinite(command.ms)) {
-      command.fadeOutMs = Math.max(0, Math.round(command.ms));
+  if (command.kind === "stopAudio" && ("ms" in command || "fadeMs" in command)) {
+    const rawMs = typeof command.ms === "number" ? command.ms : typeof command.fadeMs === "number" ? command.fadeMs : undefined;
+    if (command.fadeOutMs === undefined && rawMs !== undefined && Number.isFinite(rawMs)) {
+      command.fadeOutMs = Math.max(0, Math.round(rawMs));
     }
     delete command.ms;
-    return "stopAudio.ms 를 fadeOutMs 로 옮겼습니다.";
+    delete command.fadeMs;
+    return "stopAudio.ms/fadeMs 를 fadeOutMs 로 옮겼습니다.";
   }
-  if (command.kind === "showPicture" && ("width" in command || "height" in command)) {
-    const dropped = (["width", "height"] as const).filter((k) => k in command);
+  if (command.kind === "showPicture") {
+    const picFixes: string[] = [];
+    const dropped = (["width", "height", "fit"] as const).filter((k) => k in command);
     for (const k of dropped) delete command[k];
-    return `showPicture 의 미지원 ${dropped.join("·")} 필드를 정리했습니다(크기는 scale 사용).`;
+    if (dropped.length > 0) picFixes.push(`미지원 ${dropped.join("·")} 제거`);
+    // showPicture.scale 은 백분율(기본 100 = 1.0배)이다 — 모델이 배율 1(또는 0.5~4)로 보내 CG가 14×8px 점으로 쪼그라드는 사고 방지(rom4-22).
+    if (typeof command.scale === "number" && Number.isFinite(command.scale) && command.scale > 0 && command.scale <= 4) {
+      const prev = command.scale;
+      command.scale = Math.round(prev * 100);
+      picFixes.push(`scale ${prev}→${command.scale}%`);
+    }
+    if (picFixes.length > 0) return `showPicture 의 ${picFixes.join(" · ")} 를 정리했습니다.`;
   }
-  if (command.kind === "flash") {
-    command.kind = "flashScreen";
-    return "flash 명령을 정본 kind:\"flashScreen\" 으로 옮겼습니다.";
+  if (command.kind === "text" && "anchor" in command) {
+    delete command.anchor;
+    return "text 의 미지원 anchor 필드를 정리했습니다(말풍선 화자는 bubbleTarget 사용).";
+  }
+  if (command.kind === "choices" && "cancelIndex" in command) {
+    delete command.cancelIndex;
+    return "choices 의 미지원 cancelIndex 필드를 정리했습니다.";
+  }
+  if (command.kind === "inn" && "cost" in command) {
+    if (command.price === undefined && typeof command.cost === "number") command.price = command.cost;
+    delete command.cost;
+    return "inn.cost 를 정본 price 로 옮겼습니다.";
+  }
+  if ((command.kind === "changeActorHp" || command.kind === "battleProcessing") && "allowDeath" in command) {
+    if (command.kind === "changeActorHp" && command.allowKnockout === undefined && typeof command.allowDeath === "boolean") {
+      command.allowKnockout = command.allowDeath;
+    }
+    delete command.allowDeath;
+    return `${String(command.kind)} 의 미지원 allowDeath 필드를 정리했습니다.`;
+  }
+  if (command.kind === "moveEvent" && Array.isArray(command.moves) && (command.route === undefined || command.route === null)) {
+    // moveEvent 의 평면 moves 배열을 정본 route:{moves} 로 감싼다(rom4-23).
+    command.route = {
+      moves: command.moves,
+      ...(typeof command.repeat === "boolean" ? { repeat: command.repeat } : {}),
+      ...(typeof command.skippable === "boolean" ? { skippable: command.skippable } : {}),
+    };
+    delete command.moves;
+    delete command.repeat;
+    delete command.skippable;
+    return "moveEvent.moves 를 정본 route:{moves} 로 옮겼습니다.";
+  }
+  if (command.kind === "flash" || command.kind === "flashScreen") {
+    const flFixes: string[] = [];
+    if (command.kind === "flash") {
+      command.kind = "flashScreen";
+      flFixes.push('kind:"flash"→"flashScreen"');
+    }
+    if (command.flashColor !== undefined) {
+      if (command.color === undefined && typeof command.flashColor === "string" && command.flashColor.trim()) {
+        command.color = command.flashColor.trim();
+        flFixes.push("flashColor→color");
+      }
+      delete command.flashColor;
+      if (!flFixes.includes("flashColor→color")) flFixes.push("strip flashColor");
+    }
+    if (flFixes.length > 0) return `flashScreen 필드 정리(${flFixes.join("·")}).`;
+  }
+  if (command.kind === "fadeScreen" && typeof command.mode !== "string") {
+    const raw = (["direction", "fade", "type"] as const).map((k) => command[k]).find((v) => typeof v === "string" && v.trim()) as string | undefined;
+    if (raw) {
+      command.mode = /in|밝|열|복귀/iu.test(raw) ? "in" : "out";
+      delete command.direction; delete command.fade; delete command.type;
+      return `fadeScreen.mode 를 "${String(command.mode)}" 로 정리했습니다.`;
+    }
+    if (typeof command.mode === "number" || typeof command.mode === "boolean") {
+      command.mode = command.mode ? "out" : "in";
+      return `fadeScreen.mode 를 문자열 "${String(command.mode)}" 로 정리했습니다.`;
+    }
   }
   if (command.kind === "changeFace") {
     const cfFixes: string[] = [];
@@ -716,6 +782,11 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       }
       delete command[alias];
       cfFixes.push(`${alias}→resourceId`);
+    }
+    // appearanceId 와 resourceId 를 동시에 보내면 resourceId 가 외형 초상을 가려 말풍선 아바타가 빠진다(rom5-22).
+    if (typeof command.appearanceId === "string" && command.appearanceId.trim() && typeof command.resourceId === "string" && command.resourceId.trim()) {
+      delete command.resourceId;
+      cfFixes.push("appearanceId 우선(중복 resourceId 정리)");
     }
     if ("slot" in command) {
       const slotVal = typeof command.slot === "string" ? command.slot.trim() : "";

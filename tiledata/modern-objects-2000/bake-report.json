@@ -1,0 +1,27 @@
+{
+  "dry": false,
+  "gate": {
+    "bundle_open": 2000,
+    "owner_waiver": {
+      "batch": "owner-mo2k-2026-12-07",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 2000
+    }
+  },
+  "kits_before": 4022,
+  "kits_after": 6022,
+  "kits_added": 2000,
+  "tileGroups_added": 20,
+  "tiles_before": 34248,
+  "tiles_after": 45353,
+  "cells_baked": 11105,
+  "sheet_size_before": [
+    768,
+    11424
+  ],
+  "sheet_size_after": [
+    768,
+    15120
+  ],
+  "prior_tiles_changed": 0
+}

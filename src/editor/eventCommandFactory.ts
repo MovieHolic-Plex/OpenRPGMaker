@@ -252,7 +252,7 @@ export function newCommand(kind: Command["kind"]): Command {
         style: "danger",
       };
     case "showPicture":
-      return { kind: "showPicture", pictureId: "pic1", resourceId: "tex_tiles_default", x: 0, y: 0 };
+      return { kind: "showPicture", pictureId: "pic1", resourceId: "", x: 0, y: 0 };
     case "erasePicture":
       return { kind: "erasePicture", pictureId: "pic1" };
     case "playAudio":

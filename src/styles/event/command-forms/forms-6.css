@@ -109,7 +109,7 @@
 
 .page3-tint-preview[data-tint="white"] { background: #fff; }
 
-.page3-tint-preview[data-tint="neutral"] { background: var(--text-2); }
+.page3-tint-preview[data-tint="neutral"] { background: transparent; }
 
 /* ---- Page 3 form controls + native preview stages ---- */
 .page3-slider-row,
@@ -122,6 +122,33 @@
   gap: 8px;
   min-width: 0;
   width: 100%;
+}
+
+.page3-labeled-input {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.page3-labeled-input > span {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.event-command-edit-body .actor-m2-presets.page3-pos-presets {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+}
+
+.event-command-edit-body .actor-m2-presets.page3-pos-presets > .actor-m2-chip {
+  min-inline-size: 0;
+  padding-inline: 6px;
+  text-align: center;
 }
 
 .page3-more-fields {

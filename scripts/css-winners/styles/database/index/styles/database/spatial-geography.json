@@ -66,7 +66,7 @@
   "e82367d491c9": "[database] none",
   "e924e03f0906": "[database] visible",
   "ea2ea92d1b4c": "[database] 500 12px/1.3 inherit",
-  "eb2e627bae16": "[database] linear-gradient(180deg, rgba(255, 252, 245, 0.45), transparent 38%), var(--db-studio-well)",
+  "eb2e627bae16": "[database] linear-gradient(180deg, color-mix(in srgb, var(--db-studio-surface) 35%, transparent), transparent 38%), var(--db-studio-well)",
   "ecc4357c47a5": "[database] var(--space-2, 8px)",
   "ed498cd7d16e": "[database] 0",
   "f25764796355": "[database] var(--db-studio-text-1)",

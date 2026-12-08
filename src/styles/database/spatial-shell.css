@@ -1,8 +1,21 @@
 /* Spatial authoring shell — cream studio tokens, large thumbs, little prose. */
 .database-modal-body {
-  /* 투명 체커보드 크림 격자 — 썸네일·보드·종류 미리보기가 공유한다. */
-  --spatial-checker-a: var(--bg-inset);
-  --spatial-checker-b: #f7f1e3;
+  /* 투명 체커보드 중립 격자 — 썸네일·보드·종류 미리보기가 공유하며 다크 모드에서도 차분하게 적응한다. */
+  --spatial-checker-a: var(--bg-well);
+  --spatial-checker-b: color-mix(in srgb, var(--bg-well) 90%, var(--text-1) 10%);
+}
+
+.database-modal-backdrop .db-map-context-nav .btn.small,
+.database-modal-body .spatial-shell .btn.small {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  color: var(--text-1);
+  font-size: 12px;
+}
+.database-modal-backdrop .db-map-context-nav .btn.small:hover,
+.database-modal-body .spatial-shell .btn.small:hover {
+  background: var(--bg-hover);
+  border-color: var(--db-studio-border-strong);
 }
 .database-modal-backdrop .db-map-content:has(> .spatial-shell) {
   overflow: hidden;
@@ -373,8 +386,16 @@
 .database-modal-body .spatial-gallery-grid > .spatial-card-cell.is-selected {
   grid-column: span 2;
 }
+.database-modal-body .spatial-gallery-grid > .spatial-card-cell.is-selected > .spatial-card {
+  grid-template-rows: 168px auto;
+  background: color-mix(in srgb, var(--db-studio-surface) 90%, var(--db-studio-accent) 10%);
+}
 .database-modal-body .spatial-gallery-grid > .spatial-card-cell.is-selected .spatial-card-thumb {
   height: 168px;
+}
+.database-modal-body .spatial-gallery-grid > .spatial-card-cell.is-selected .spatial-card-thumb canvas,
+.database-modal-body .spatial-gallery-grid > .spatial-card-cell.is-selected .spatial-card-thumb img {
+  max-height: 156px;
 }
 .database-modal-body .spatial-cell-actions {
   display: flex;
@@ -431,7 +452,7 @@
   border-radius: 5px;
   background: var(--db-studio-well);
   color: var(--db-studio-text-2);
-  font: 650 10.5px/1.5 inherit;
+  font: 650 11px/1.5 inherit;
   white-space: nowrap;
 }
 .database-modal-body .spatial-usage-origin.is-ai {
@@ -480,7 +501,11 @@
   height: 84px;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.9), rgba(241, 245, 249, 0.95)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--db-studio-surface) 42%, transparent),
+      color-mix(in srgb, var(--db-studio-inset) 64%, transparent)
+    ),
     repeating-conic-gradient(from 90deg, var(--spatial-checker-a) 0% 25%, var(--spatial-checker-b) 0% 50%) 0 0 / 16px 16px;
 }
 
@@ -565,9 +590,21 @@
 .database-modal-body .spatial-card-badge {
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--db-studio-well, #EEF2F6);
-  color: var(--db-studio-text-2, var(--text-2));
-  font: 600 10px/1.4 inherit;
+  background: var(--db-studio-well);
+  color: var(--db-studio-text-2);
+  font: 600 11px/1.4 inherit;
+}
+
+.database-modal-body .spatial-card > div:not(.spatial-card-thumb):not(.spatial-card-caption) {
+  padding: 0 9px 8px;
+  align-self: end;
+  align-items: start;
+}
+
+.database-modal-body .spatial-card > div:not(.spatial-card-thumb):not(.spatial-card-caption) > span {
+  font-size: 11px;
+  line-height: 1.4;
+  align-self: start;
 }
 
 .database-modal-body .spatial-card-badge.is-missing {
@@ -587,8 +624,8 @@
   min-height: 0;
   overflow: auto;
   background:
-    radial-gradient(1200px 400px at 20% 0%, rgba(255, 248, 230, 0.7), transparent 60%),
-    var(--db-studio-canvas, #F7F8F8);
+    radial-gradient(1200px 400px at 20% 0%, color-mix(in srgb, var(--db-studio-surface) 45%, transparent), transparent 60%),
+    var(--db-studio-canvas);
 }
 
 .database-modal-body .spatial-canvas-camera {
@@ -844,7 +881,11 @@
   border-radius: 10px;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.9), rgba(241, 245, 249, 0.95)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--db-studio-surface) 42%, transparent),
+      color-mix(in srgb, var(--db-studio-inset) 64%, transparent)
+    ),
     repeating-conic-gradient(from 90deg, var(--spatial-checker-a) 0% 25%, var(--spatial-checker-b) 0% 50%) 0 0 / 16px 16px;
 }
 .database-modal-body .spatial-space-kind-thumb canvas {
@@ -958,7 +999,11 @@
   margin: 8px 0 12px;
   border-radius: 10px;
   background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.9), rgba(241, 245, 249, 0.95)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--db-studio-surface) 42%, transparent),
+      color-mix(in srgb, var(--db-studio-inset) 64%, transparent)
+    ),
     repeating-conic-gradient(from 90deg, var(--spatial-checker-a) 0% 25%, var(--spatial-checker-b) 0% 50%) 0 0 / 16px 16px;
 }
 
@@ -1122,6 +1167,10 @@
   color: var(--text-1);
   box-shadow: var(--shadow-pop);
   overflow: hidden;
+}
+body:not(:has(.spatial-card.is-zoomable:hover)) .spatial-place-hover,
+body:has(.spatial-card.is-zoomable.is-selected:hover) .spatial-place-hover {
+  display: none;
 }
 .spatial-place-hover-copy {
   display: grid;

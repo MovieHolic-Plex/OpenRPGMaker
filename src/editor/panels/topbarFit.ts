@@ -16,7 +16,15 @@ export function installTopbarFit(bar: HTMLElement): () => void {
   if (typeof ResizeObserver === "undefined" || typeof requestAnimationFrame === "undefined") return () => {};
   const boxes = [bar, bar.querySelector(".studio-bar-lead"), bar.querySelector(".studio-bar-center"), bar.querySelector(".editor-topbar-trailing")]
     .filter((node): node is HTMLElement => node instanceof HTMLElement);
-  const overflows = (): boolean => boxes.some((box) => box.scrollWidth > box.clientWidth + 1);
+  const overflows = (): boolean => {
+    if (boxes.some((box) => box.scrollWidth > box.clientWidth + 1)) return true;
+    // 저장 상태 글자가 flex 축소로 "Not ..." / "未..." 수준까지 찌그러지면 넘침으로 간주한다.
+    const saveLabel = bar.querySelector<HTMLElement>(".studio-save-label");
+    if (saveLabel && saveLabel.clientWidth > 0 && saveLabel.scrollWidth > saveLabel.clientWidth + 1 && saveLabel.clientWidth < 52) {
+      return true;
+    }
+    return false;
+  };
 
   let frame = 0;
   // 매번 접지 않은 상태에서 다시 잰다 — 넓어졌을 때 펼치는 경로도 같은 계산이다.

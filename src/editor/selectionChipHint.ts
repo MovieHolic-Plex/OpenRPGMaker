@@ -5,7 +5,7 @@ import { editorState } from "@/editor/editorState";
 import { toast } from "@/util/toast";
 
 export const SELECTION_CHIP_HINT_KEY = "oprn:hint-selection-chips-v1";
-export const SELECTION_CHIP_HINT_TEXT = "영역을 드래그해 잡으면 그 옆에 AI 지시 줄과 복사·붙여넣기·지우기가 나타나요.";
+export const SELECTION_CHIP_HINT_TEXT = "영역을 드래그해 잡으면 아래 지시 바에 AI 지시 줄과 복사·붙여넣기·지우기가 나타나요.";
 
 let installed = false;
 let lastTool: string | null = null;

@@ -368,12 +368,19 @@
 }
 
 .move-route-editor .move-route-target-row,
-.coordinate-move-command-body .move-route-target-row,
-.move-route-editor .move-route-options {
+.coordinate-move-command-body .move-route-target-row {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
+}
+
+.move-route-editor .move-route-options {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   min-width: 0;
 }
 
@@ -495,6 +502,10 @@
   white-space: nowrap;
 }
 
+.move-route-editor .move-route-option input[type="checkbox"] {
+  margin: 0;
+}
+
 .move-route-editor .move-route-parameters {
   display: grid;
   gap: 8px;
@@ -546,7 +557,7 @@
 
 .move-route-editor .move-route-list-panel {
   /* 제목 / 목록 / 액션 / 제목 / 미리보기 / 숨김 요약 */
-  grid-template-rows: auto minmax(100px, 1fr) auto auto minmax(120px, auto) 0;
+  grid-template-rows: auto minmax(100px, 1fr) auto auto auto 0;
 }
 
 .move-route-editor .move-route-controls-panel {
@@ -567,7 +578,8 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-height: 120px;
+  max-height: 140px;
+  min-height: 88px;
   overflow: auto;
   padding: 4px;
 }
@@ -602,9 +614,9 @@
   background: color-mix(in srgb, var(--bg-raised) 70%, var(--accent));
   border: 1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent));
   border-radius: 6px;
-  max-height: 220px;
+  max-height: none;
   min-height: 96px;
-  overflow: auto;
+  overflow: hidden;
   padding: 6px;
 }
 
@@ -632,13 +644,16 @@
 }
 
 .move-route-editor .move-route-controls {
+  align-content: start;
   display: grid;
-  gap: 6px;
+  gap: 5px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-height: min(420px, 48vh);
+  max-height: min(360px, 45vh);
   min-width: 0;
-  overflow: auto;
-  padding-right: 2px;
+  overflow-y: auto;
+  padding: 2px 4px 10px 2px;
+  padding-right: 4px;
+  scroll-padding-bottom: 10px;
 }
 
 .move-route-editor .move-route-help {

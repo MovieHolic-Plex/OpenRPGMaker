@@ -992,7 +992,52 @@
 }
 
 .event-subdialog-window.wide:has(.event-command-text-editor) {
+  max-height: calc(100vh - 32px);
   width: min(940px, calc(100vw - 24px));
+}
+
+.event-subdialog-window.wide:has(.event-command-text-editor) .event-subdialog-body,
+.event-subdialog-window.wide:has(.page3-command-body) .event-subdialog-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.event-subdialog-window.wide:has(.event-command-text-editor) .event-command-edit-dialog,
+.event-subdialog-window.wide:has(.page3-command-body) .event-command-edit-dialog {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.event-subdialog-window.wide:has(.event-command-text-editor) .event-command-edit-columns,
+.event-subdialog-window.wide:has(.page3-command-body) .event-command-edit-columns {
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.event-subdialog-backdrop .event-subdialog-window.wide:has(.event-command-text-editor) .event-command-edit-columns > .event-command-edit-body,
+.event-subdialog-backdrop .event-subdialog-window.wide:has(.page3-command-body) .event-command-edit-columns > .event-command-edit-body {
+  max-height: none;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.event-subdialog-window.wide:has(.event-command-text-editor) .event-command-edit-actions,
+.event-subdialog-window.wide:has(.page3-command-body) .event-command-edit-actions {
+  bottom: auto;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  position: static;
+}
+
+.event-subdialog-window.wide:has(.page3-command-body) {
+  max-height: calc(100vh - 32px);
 }
 
 /* ---- [중간-4] 모달 깊이: 겹친 서브다이얼로그의 블러 중첩 완화 ---- */

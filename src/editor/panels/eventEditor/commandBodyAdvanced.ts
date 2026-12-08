@@ -1307,7 +1307,7 @@ function callCommonEventBody(
       ceSel,
       el("div", {
         class: "empty-hint",
-        text: "공통 이벤트가 없습니다. 먼저 공통 이벤트를 만드세요.",
+        text: "불러올 다른 이벤트(공통 이벤트)가 없습니다. 데이터베이스에서 먼저 만들어 주세요.",
       }),
     ],
   });

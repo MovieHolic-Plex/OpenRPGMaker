@@ -3198,7 +3198,15 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     // 사람이 고르지 않는다(2026-11-05 오너: 「이제 사람이 고르지 않아. AI 가 해야함」). 이어 짓기가 다 끝난 뒤라 이름·삭제가 확정됐고,
     // 마지막 체크포인트 전이라 연결이 함께 발행된다. 팀 구성원은 리드가 맡는다. 두 번 실패한 레코드는 대신 쓴 그림으로 남긴다.
     const iconMapScoped = request.scopeStrict !== false && request.mapIds.length > 0;
-    if (!isLeadOrchestrator && options.generateOpeningImage && !options.subscribeTeamMessages && !iconMapScoped && !(scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem)
+    const postTurnSoftBudgetMs = (() => {
+      const raw = typeof process !== "undefined" ? Number(process.env?.OPRN_V2_TURN_BUDGET_MS ?? 630_000) : 630_000;
+      return Number.isFinite(raw) && raw > 0 ? raw : 630_000;
+    })();
+    const overPostTurnArtBudget = Date.now() - started >= postTurnSoftBudgetMs;
+    if (overPostTurnArtBudget && !isLeadOrchestrator && !fatal && !rejected && !isReadOnly && !options.signal?.aborted) {
+      emit({ type: "execution_status", name: "v2.budget.skip_post_art", ok: true, summary: `턴 시간 예산(${Math.round((Date.now() - started) / 1000)}초) 도달 — 후처리 아이콘·캐릭터 자동 생성과 대사 윤문을 건너뛰고 정상 마감` });
+    }
+    if (!overPostTurnArtBudget && !isLeadOrchestrator && options.generateOpeningImage && !options.subscribeTeamMessages && !iconMapScoped && !(scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem)
       && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted) {
       const pending = livePlaceholderIcons(ctx.project).filter(entry => entry.mark.attempts < ITEM_ICON_MAX_ATTEMPTS).slice(0, ITEM_ICON_RUN_BUDGET);
       if (pending.length) {
@@ -3206,7 +3214,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         say(`이름에 맞는 아이콘이 없어 대신 쓴 그림 ${pending.length}개를 새로 그립니다: ${pending.map(entry => iconRecordOf(ctx.project, entry.collection, entry.id)?.name ?? entry.id).join(', ')}`);
         // The run budget (12) is larger than one model call's limit (8) — passing the default threw here and the run ended with no done event (2026-11-16 VM theme rewrite: 12 renamed states).
         const targets = prepareItemIconTargets(ctx.project, { targets: pending.map(({ collection, id }) => ({ collection, id })) }, ITEM_ICON_RUN_BUDGET);
-        const outcomes = await drawItemIcons(targets, { ctx, generate: options.generateOpeningImage, runTool: (c, n, a) => runTool(c, n, a), progress: say, ...(options.signal ? { signal: options.signal } : {}), deadline: Date.now() + ITEM_ICON_AUTO_WALL_MS });
+        const iconDeadline = Math.min(Date.now() + ITEM_ICON_AUTO_WALL_MS, started + postTurnSoftBudgetMs + 45_000);
+        const outcomes = await drawItemIcons(targets, { ctx, generate: options.generateOpeningImage, runTool: (c, n, a) => runTool(c, n, a), progress: say, ...(options.signal ? { signal: options.signal } : {}), deadline: iconDeadline });
         emit({ type: 'execution_status', name: 'item.icon.auto', ok: outcomes.every(o => o.ok), summary: itemIconSummary(outcomes), data: { made: outcomes.filter(o => o.ok).length, failed: outcomes.filter(o => !o.ok).length } });
       }
       // 역할과 맞지 않는 번들 칩으로 선 이름 붙은 사람(「무기점 주인」이 여관 앞치마 칩)을 만든다 — 걷기 칩은 공방 작업, 얼굴은 생성 브로커.
@@ -3214,9 +3223,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       const misfits = misfitCharacters(ctx.project, runBase).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
       const chipsLeft = Math.max(0, WALK_CHIP_RUN_BUDGET - walkChipStarts);
       const faceless = facelessNewAppearances(ctx.project, runBase, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
-      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, runBase).length) {
+      if (Date.now() - started < postTurnSoftBudgetMs && (misfits.length || faceless.length || facelessFitCharacters(ctx.project, runBase).length)) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'character.make.progress', ok: true, summary });
-        const deadline = Date.now() + CHARACTER_MAKE_WALL_MS;
+        const deadline = Math.min(Date.now() + CHARACTER_MAKE_WALL_MS, started + postTurnSoftBudgetMs + 45_000);
         const deps = {
           ctx, runTool: (c: ToolContext, n: string, a: Record<string, unknown>) => runTool(c, n, a), progress: say, deadline,
           drawFace: (args: Record<string, unknown>, signal?: AbortSignal) => {
@@ -3282,7 +3291,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     // 완성 뒤 대사 윤문 고리(src/ai/piAgent/dialoguePolishHook.ts) — 다른 완료 검사·고치기가 다 끝난 맨 끝에서 돈다(그 단계들도 글을 쓴다).
     // 드래그 선택 영역 직행(lockRegion)은 명시 요청(request.dialoguePolish === true)이 없는 한 별도 대사 윤문 라운드를 돌리지 않는다.
-    if (!isLeadOrchestrator && !fatal && !rejected && !options.signal?.aborted && (!lockRegion || request.dialoguePolish === true) && dialoguePolishHookEnabled({
+    if (!overPostTurnArtBudget && Date.now() - started < postTurnSoftBudgetMs && !isLeadOrchestrator && !fatal && !rejected && !options.signal?.aborted && (!lockRegion || request.dialoguePolish === true) && dialoguePolishHookEnabled({
       requested: request.dialoguePolish, readOnly: isReadOnly, teamMember: !!options.subscribeTeamMessages,
       featurePolish: !!polish, env: process.env.OPRN_DIALOGUE_POLISH_HOOK,
     })) {

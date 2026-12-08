@@ -4,15 +4,16 @@
 .name-entry-overlay {
   position: absolute;
   inset: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   /* 한글 문자표는 14줄이라 320 높이 화면보다 길다 — 가운데 정렬이면 제목·이름 칸·확정 단추가 화면 밖으로 밀렸다(2026-10-25).
-     제목·이름·탭·단추는 늘 보이고 문자표만 그 사이에서 스크롤한다. */
+     제목·이름·탭·단추는 늘 보이고 문자표만 그 사이에서 정수 행 단위로 스크롤한다. */
   justify-content: flex-start;
   overflow: hidden;
-  gap: 10px;
-  padding: 16px;
+  gap: 6px;
+  padding: 10px 12px;
   background: rgba(4, 8, 24, 0.72);
   z-index: 40;
   font-family: inherit;
@@ -41,7 +42,7 @@
 .name-entry-bar {
   display: flex;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 4px 10px;
   background: var(--runtime-window-fill-fallback);
   border: 1px solid var(--runtime-glass-hairline);
   border-radius: var(--runtime-glass-radius-small);
@@ -52,7 +53,7 @@
   align-items: center;
   justify-content: center;
   min-width: 22px;
-  height: 28px;
+  height: 24px;
   padding: 0 4px;
   color: var(--runtime-window-text);
   font-size: var(--runtime-font-size-18);
@@ -103,14 +104,17 @@
 }
 
 .name-entry-grid {
+  box-sizing: border-box;
   display: flex;
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 6px;
   scrollbar-width: thin;
   flex-direction: column;
-  gap: 3px;
-  padding: 8px;
+  gap: 2px;
+  padding: 6px;
   background: var(--runtime-window-fill-fallback);
   border: 1px solid var(--runtime-glass-hairline);
   border-radius: var(--runtime-glass-radius-small);
@@ -118,13 +122,15 @@
 
 .name-entry-row {
   display: flex;
-  gap: 3px;
+  flex: 0 0 auto;
+  gap: 2px;
   justify-content: center;
+  scroll-snap-align: start;
 }
 
 .name-entry-key {
-  min-width: 30px;
-  height: 30px;
+  min-width: 26px;
+  height: 24px;
   color: var(--runtime-window-text);
   background: transparent;
   border: 1px solid #2c3868;
@@ -149,7 +155,7 @@
 }
 
 .name-entry-action {
-  padding: 6px 20px;
+  padding: 5px 18px;
   border: 1px solid var(--runtime-glass-hairline);
   border-radius: var(--runtime-glass-radius-small);
   cursor: default;
@@ -314,6 +320,6 @@
 
 /* 쇼케이스는 왼쪽 34% 를 무대가 쓰므로 문자표 칸을 조금 줄여 열 칸이 다 들어가게 한다. */
 .name-entry-showcase .name-entry-key {
-  min-width: 26px;
-  height: 26px;
+  min-width: 24px;
+  height: 22px;
 }

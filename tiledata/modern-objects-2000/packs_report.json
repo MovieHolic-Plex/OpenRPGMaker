@@ -1,0 +1,288 @@
+{
+  "schema": "oprn-store-pack/1",
+  "totalPacks": 20,
+  "totalSprites": 2000,
+  "totalTiles": 11105,
+  "packs": [
+    {
+      "category": "c01_living_dining",
+      "packId": "mo2k-c01-living-dining",
+      "nameKo": "현대 거실·다이닝",
+      "sprites": 100,
+      "tiles": 418,
+      "sheetSize": [
+        384,
+        288
+      ],
+      "sheetSha256": "04081d960caeda1b7400eb35147e4a8643885a0de9ccf13a058153e5c01aa6ad",
+      "previewSha256": "b6e61e87f3b4ecff302c9bb5f5db0370ac91acdf2440cd3d4683cfedf187b8b2",
+      "distDir": "tiledata/modern-objects-2000/c01_living_dining/dist-pack"
+    },
+    {
+      "category": "c02_kitchen_utility",
+      "packId": "mo2k-c02-kitchen-utility",
+      "nameKo": "현대 주방·다용도실",
+      "sprites": 100,
+      "tiles": 322,
+      "sheetSize": [
+        384,
+        224
+      ],
+      "sheetSha256": "34b2816b29b239ac9768012618ac81ca644a617afb01feec8b52825ff85992a9",
+      "previewSha256": "7e5a93c0490288d23012f08bb8b35d4447e31fed34d62ae36701bca78e65be67",
+      "distDir": "tiledata/modern-objects-2000/c02_kitchen_utility/dist-pack"
+    },
+    {
+      "category": "c03_bedroom_study",
+      "packId": "mo2k-c03-bedroom-study",
+      "nameKo": "침실·서재·원룸",
+      "sprites": 100,
+      "tiles": 370,
+      "sheetSize": [
+        384,
+        256
+      ],
+      "sheetSha256": "50e01eaef5df586615bfb100f4daa7710264d37b6889be35dc329a4d6852457c",
+      "previewSha256": "131ccc3eca10cac32d140b804f006ffe8e06e890b8ae2f486d896e5571baabab",
+      "distDir": "tiledata/modern-objects-2000/c03_bedroom_study/dist-pack"
+    },
+    {
+      "category": "c04_bath_spa",
+      "packId": "mo2k-c04-bath-spa",
+      "nameKo": "욕실·세면·스파·사우나",
+      "sprites": 100,
+      "tiles": 309,
+      "sheetSize": [
+        384,
+        208
+      ],
+      "sheetSha256": "124e9cc2163d3e0ad09c313f4d9dade5ad137d5890aeb4fa8c925c30b7cc5d16",
+      "previewSha256": "151f45456fe85b12a41dc3ac28ce0412ce01be2b98cd4a91bd76148fdae1d28e",
+      "distDir": "tiledata/modern-objects-2000/c04_bath_spa/dist-pack"
+    },
+    {
+      "category": "c05_cafe_bakery",
+      "packId": "mo2k-c05-cafe-bakery",
+      "nameKo": "카페·베이커리·디저트",
+      "sprites": 100,
+      "tiles": 393,
+      "sheetSize": [
+        384,
+        272
+      ],
+      "sheetSha256": "274da90d45c7572c5617a529f1e3a93b675fe2c1827fe67e97e8ecc6b6683e2c",
+      "previewSha256": "b14ff5c7f369cef20fb7f4d65378149c5991a1495a0bada864d90eabdfbbd048",
+      "distDir": "tiledata/modern-objects-2000/c05_cafe_bakery/dist-pack"
+    },
+    {
+      "category": "c06_dining_bar",
+      "packId": "mo2k-c06-dining-bar",
+      "nameKo": "레스토랑·주점·포차",
+      "sprites": 100,
+      "tiles": 454,
+      "sheetSize": [
+        384,
+        304
+      ],
+      "sheetSha256": "2ee88ffacf384d11c60cd76a2c0d8b2fa61e10eb4c1b92a116f7724c1d217b68",
+      "previewSha256": "dec4c7d4ac516b48eeb8fa55138052f05aa0537e5e1f36d5e90e6918a3235377",
+      "distDir": "tiledata/modern-objects-2000/c06_dining_bar/dist-pack"
+    },
+    {
+      "category": "c07_retail_mart",
+      "packId": "mo2k-c07-retail-mart",
+      "nameKo": "편의점·마트·백화점",
+      "sprites": 100,
+      "tiles": 575,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "sheetSha256": "2c296cc4249c289659930ed4367bfe305f8475444a4bcd2455d319cd4dee0a49",
+      "previewSha256": "1dddc67875ea0021804e6568a76d7649c2ccd22bd5c83107222bf2edc55bd624",
+      "distDir": "tiledata/modern-objects-2000/c07_retail_mart/dist-pack"
+    },
+    {
+      "category": "c08_office_cowork",
+      "packId": "mo2k-c08-office-cowork",
+      "nameKo": "오피스·스타트업·회의실",
+      "sprites": 100,
+      "tiles": 579,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "sheetSha256": "39aa9c22338344bd59c8b4a12d863df9ae9ebd222b40e531a315601af83f20f5",
+      "previewSha256": "d02b44be99089c626b2f85dbbc3bc3a51920f14839310a90d70bcf6e70675512",
+      "distDir": "tiledata/modern-objects-2000/c08_office_cowork/dist-pack"
+    },
+    {
+      "category": "c09_school_lab",
+      "packId": "mo2k-c09-school-lab",
+      "nameKo": "학교·캠퍼스·도서관·랩",
+      "sprites": 100,
+      "tiles": 605,
+      "sheetSize": [
+        384,
+        416
+      ],
+      "sheetSha256": "e69749f2a965acd0e3d40f7bbafe41e71de9a880f30ea17f439870cb0184b1bd",
+      "previewSha256": "1f0e1b8d20cfd70844d33335c7a87fbe1b1dad5dfef6385490941c9be91ffa14",
+      "distDir": "tiledata/modern-objects-2000/c09_school_lab/dist-pack"
+    },
+    {
+      "category": "c10_hospital_clinic",
+      "packId": "mo2k-c10-hospital-clinic",
+      "nameKo": "병원·약국·클리닉",
+      "sprites": 100,
+      "tiles": 548,
+      "sheetSize": [
+        384,
+        368
+      ],
+      "sheetSha256": "0fe340ee9eea42e0fac69c3f6c859f92f98858dbaf447e2f87408a2b8155c71b",
+      "previewSha256": "4e831bce24f647bd6b52970a0369667e893cf451153fa01d14a61f42e42cfc6f",
+      "distDir": "tiledata/modern-objects-2000/c10_hospital_clinic/dist-pack"
+    },
+    {
+      "category": "c11_civic_police",
+      "packId": "mo2k-c11-civic-police",
+      "nameKo": "경찰·소방·법원·은행",
+      "sprites": 100,
+      "tiles": 640,
+      "sheetSize": [
+        384,
+        432
+      ],
+      "sheetSha256": "c1d2705540a7f8100fc7b664fb0fd3008bf6f5c08f0b54ec48bc342ba451a987",
+      "previewSha256": "f04e5f5d8da1f8610840197f6204ab35524df95995e74d93602d1da4ab58528e",
+      "distDir": "tiledata/modern-objects-2000/c11_civic_police/dist-pack"
+    },
+    {
+      "category": "c12_transit_airport",
+      "packId": "mo2k-c12-transit-airport",
+      "nameKo": "지하철·기차역·공항",
+      "sprites": 100,
+      "tiles": 663,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "sheetSha256": "f5e9541aaead1b81a661f03dfca4d653bad98eba5abf3158328db498587e7581",
+      "previewSha256": "5b0a1acb034b8dd703b06ecc5e622c3125bbd7ccb857c3c0e5f208a07cc1c090",
+      "distDir": "tiledata/modern-objects-2000/c12_transit_airport/dist-pack"
+    },
+    {
+      "category": "c13_street_infra",
+      "packId": "mo2k-c13-street-infra",
+      "nameKo": "거리 인프라·도로 시설",
+      "sprites": 100,
+      "tiles": 534,
+      "sheetSize": [
+        384,
+        368
+      ],
+      "sheetSha256": "dcf5b18a20ac3de126190e5a8ae7588ff1191916e60a6230ac86a9503081ee7c",
+      "previewSha256": "e778f654d53c13251902b598fdd8e083e02b4e95b4bb833f883926e708bcdf9c",
+      "distDir": "tiledata/modern-objects-2000/c13_street_infra/dist-pack"
+    },
+    {
+      "category": "c14_park_camping",
+      "packId": "mo2k-c14-park-camping",
+      "nameKo": "공원·놀이터·캠핑·해변",
+      "sprites": 100,
+      "tiles": 634,
+      "sheetSize": [
+        384,
+        432
+      ],
+      "sheetSha256": "22d4e6bd277202728b6232ba6840a516afb30f11c24ae4066d7407be710daa51",
+      "previewSha256": "1058e0c15891ec708b894816d254ab7346b0d0207231a9091ed53460216e86b5",
+      "distDir": "tiledata/modern-objects-2000/c14_park_camping/dist-pack"
+    },
+    {
+      "category": "c15_gym_entertain",
+      "packId": "mo2k-c15-gym-entertain",
+      "nameKo": "피트니스·스포츠·오락실",
+      "sprites": 100,
+      "tiles": 678,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "sheetSha256": "d959405e0f0ef081e449916b9920956a5913747e9478c7e47692c3c018d4c50a",
+      "previewSha256": "1e9559ec9d86f987fb4665ff694cdb0cc3fe9997292dfc6c9a351cb8078d6f8c",
+      "distDir": "tiledata/modern-objects-2000/c15_gym_entertain/dist-pack"
+    },
+    {
+      "category": "c16_hotel_gallery",
+      "packId": "mo2k-c16-hotel-gallery",
+      "nameKo": "호텔·웨딩·미술관·전시",
+      "sprites": 100,
+      "tiles": 662,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "sheetSha256": "e4de565eae23ea88783b06843877c87f236dcfe1314ab594781702290520d018",
+      "previewSha256": "6387504d5e34d23e3959b852774c3c8ad7b8f557c2b85aa68c5499667c46c603",
+      "distDir": "tiledata/modern-objects-2000/c16_hotel_gallery/dist-pack"
+    },
+    {
+      "category": "c17_salon_studio",
+      "packId": "mo2k-c17-salon-studio",
+      "nameKo": "미용·방송·녹음·공방",
+      "sprites": 100,
+      "tiles": 667,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "sheetSha256": "e9a49a9e69318452bf31f15b88b3ddcf8eddc4318f98c7035e96761611ee2d9b",
+      "previewSha256": "8e143079f34ac3b42894e2af4e048133443674f336d9f2eb8e0899a44c6f69aa",
+      "distDir": "tiledata/modern-objects-2000/c17_salon_studio/dist-pack"
+    },
+    {
+      "category": "c18_industrial_port",
+      "packId": "mo2k-c18-industrial-port",
+      "nameKo": "공장·창고·항만·공사장",
+      "sprites": 100,
+      "tiles": 677,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "sheetSha256": "74662a2a6060d9bdf20c7372a3924500f69ac31a4b3ee5aa46cb06fd2966557b",
+      "previewSha256": "55cdd226b9e177bab5ce270c7b64b46e011e13985318b70f1abd8ce3a7547b22",
+      "distDir": "tiledata/modern-objects-2000/c18_industrial_port/dist-pack"
+    },
+    {
+      "category": "c19_vehicles_garage",
+      "packId": "mo2k-c19-vehicles-garage",
+      "nameKo": "차량·모빌리티·정비소",
+      "sprites": 100,
+      "tiles": 742,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "e8b038f5c3217f8975c3e57e3e3d4e6c0d8751e9a257a33d06139e70e351bbb5",
+      "previewSha256": "937a6482de582d947eefb4070d5da4a6693452e3d788fd14bb591b6b3e8bba9e",
+      "distDir": "tiledata/modern-objects-2000/c19_vehicles_garage/dist-pack"
+    },
+    {
+      "category": "c20_urban_nature_life",
+      "packId": "mo2k-c20-urban-nature-life",
+      "nameKo": "도시 조경·계절·축제·생활",
+      "sprites": 100,
+      "tiles": 635,
+      "sheetSize": [
+        384,
+        432
+      ],
+      "sheetSha256": "e32d291ede59f0d4e1bf8d9648db79934d3a702841938c3ec50ae92810068787",
+      "previewSha256": "2c31bef47359c931df052db5413f99387e4cc91996fe86b14897e768bf731b77",
+      "distDir": "tiledata/modern-objects-2000/c20_urban_nature_life/dist-pack"
+    }
+  ]
+}

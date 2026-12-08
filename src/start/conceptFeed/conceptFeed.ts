@@ -282,6 +282,7 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
           )] : []),
         ] }),
       ] })] : []),
+      el("div", { class: "fr-builtin-head", children: [el("h2", { class: "fr-builtin-title", text: "예제 게임" })] }),
       el("div", { class: "fr-builtin-row", dataset: { testid: CONCEPT_FEED_TESTIDS.builtinDemos }, children: BUILTIN_GAMES.map((game) => el("button", {
         class: "fr-bcard", attrs: { type: "button", "aria-label": `${game.title} — 편집기에서 열기` },
         dataset: { testid: `builtin-demo-open-${game.id}` },
@@ -333,12 +334,23 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
   };
 
   const thumbImage = (concept: GameConcept, size: "full" | "card", className: string): HTMLImageElement => {
-    const image = el("img", { class: className, attrs: { alt: "", decoding: "async", loading: size === "card" ? "lazy" : "eager", draggable: "false" } });
+    const image = el("img", { class: `${className} is-loading`, attrs: { alt: "", decoding: "async", loading: size === "card" ? "lazy" : "eager", draggable: "false" } });
+    const markReady = (): void => { image.classList.remove("is-loading"); };
+    image.addEventListener("load", markReady, { once: true });
     image.addEventListener("error", () => {
       const fallback = CONCEPT_FALLBACK_THUMB[concept.presetId];
-      if (fallback && !image.src.endsWith(fallback)) image.src = fallback;
+      if (fallback && !image.src.endsWith(fallback)) {
+        image.addEventListener("load", markReady, { once: true });
+        image.addEventListener("error", markReady, { once: true });
+        image.src = fallback;
+      } else {
+        markReady();
+      }
     }, { once: true });
-    void source.thumbUrl(concept, size).then((url) => { image.src = url; });
+    void source.thumbUrl(concept, size).then((url) => {
+      image.src = url;
+      if (image.complete && image.naturalWidth > 0) markReady();
+    });
     return image;
   };
 

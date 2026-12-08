@@ -257,7 +257,7 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     const keySpeakers = [...speakerLines.entries()]
       .filter(([, count]) => count >= 2)
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 2)
+      .slice(0, 1)
       .map(([name]) => name);
     const speakerHasCustomBust = (speakerName: string): boolean => {
       if (appearances.some((a) => hasUploadedAppearancePortrait(a) && (a.name.trim() === speakerName || a.name.includes(speakerName) || speakerName.includes(a.name.trim())))) {

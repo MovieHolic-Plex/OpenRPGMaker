@@ -36,6 +36,7 @@
   inset: 0;
   overflow: hidden;
   position: absolute;
+  z-index: 32;
 }
 
 .battle-playback-status {

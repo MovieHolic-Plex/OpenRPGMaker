@@ -4,8 +4,8 @@
   --runtime-dialogue-shadow: var(--runtime-dialogue-glass-shadow);
   --runtime-dialogue-text: var(--runtime-window-text);
   --runtime-dialogue-muted: var(--runtime-window-muted);
-  --runtime-dialogue-font: var(--runtime-ui-font);
-  --runtime-dialogue-font-size: var(--runtime-font-size-9);
+  --runtime-dialogue-font: var(--runtime-pixel-font);
+  --runtime-dialogue-font-size: 10px;
   --runtime-dialogue-panel-height: 29%;
   --runtime-choice-panel-height: 34%;
   --runtime-dialogue-face-size: 48px;
@@ -54,12 +54,15 @@
   bottom: 0;
   display: flex;
   flex-direction: column;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   gap: 6px;
   left: 0;
   padding: 0 10px 8px;
   pointer-events: none;
   position: absolute;
   right: 0;
+  text-rendering: optimizeSpeed;
   z-index: 39;
 }
 
@@ -451,7 +454,7 @@
   background-size: contain;
   bottom: 0;
   height: calc(48px * var(--dialogue-ui-scale, 1));
-  image-rendering: auto;
+  image-rendering: pixelated;
   left: calc(4px * var(--dialogue-ui-scale, 1));
   pointer-events: none;
   position: absolute;

@@ -28,20 +28,28 @@ export function renderTilesetProperties(tileset: TilesetDef, rerender: () => voi
         children: [
           el("legend", { text: "타일셋 그래픽" }),
           el("div", {
-            class: "oprn-tileset-graphic-value",
-            text: chipsetDisplayName(tileset.image.id),
-            attrs: { title: tileset.image.id },
-          }),
-          el("button", {
-            class: "database-footer-button oprn-browse-button",
-            text: "설정...",
-            attrs: { type: "button", title: "타일셋 그래픽 고르기" },
-            dataset: { testid: "tileset-oprn-graphic-browse" },
-            on: { click: () => openTilesetGraphicPicker(tileset, rerender) },
+            class: "oprn-tileset-graphic-row",
+            children: [
+              el("div", {
+                class: "oprn-tileset-graphic-value",
+                text: chipsetDisplayName(tileset.image.id),
+                attrs: { title: tileset.image.id },
+              }),
+              el("button", {
+                class: "database-footer-button oprn-browse-button",
+                text: "설정...",
+                attrs: { type: "button", title: "타일셋 그래픽 고르기" },
+                dataset: { testid: "tileset-oprn-graphic-browse" },
+                on: { click: () => openTilesetGraphicPicker(tileset, rerender) },
+              }),
+            ],
           }),
         ],
       }),
-      el("p", { text: `${tileset.tileSize}×${tileset.tileSize}px · ${tileset.tilesPerRow}열 · ${tileset.count}타일` }),
+      el("p", {
+        class: "oprn-tileset-geometry-summary",
+        text: `${tileset.tileSize}×${tileset.tileSize}px · ${tileset.tilesPerRow}열 · ${tileset.count}타일`,
+      }),
       renderTransparentColorField(tileset, rerender),
     ],
   });

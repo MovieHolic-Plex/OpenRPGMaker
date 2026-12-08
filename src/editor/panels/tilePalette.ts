@@ -325,8 +325,12 @@ export function renderTilePalette(container: HTMLElement): void {
     root.classList.add("has-tile-head");
     const renderEvents = (): void => {
       renderEventEditor(root);
+      sanitizeUnnamedEventSummary(root);
       if (map) offerNewEventInEmptyList(root, map);
     };
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(() => sanitizeUnnamedEventSummary(root)).observe(root, { childList: true, subtree: true });
+    }
     // The event list builds every row and graphic. Give large maps a visible
     // pane before doing that work when the user switches into the event layer.
     const openingLargeList = (map?.events.length ?? 0) >= 100
@@ -752,6 +756,17 @@ function attachPaletteFilters(head: HTMLElement, label: string): HTMLElement {
   }
   head.append(toggle);
   return body;
+}
+
+/** 이벤트 요약 카드가 이름 없는 이벤트에 원시 UUID(ev_…)를 그대로 노출하지 않도록 보정한다. */
+function sanitizeUnnamedEventSummary(root: HTMLElement): void {
+  const launch = root.querySelector<HTMLElement>('[data-testid="event-editor-launch"]');
+  if (!launch) return;
+  const title = launch.querySelector<HTMLElement>(".event-editor-launch-title");
+  const eventId = launch.dataset.eventId ?? "";
+  if (title && eventId && title.textContent?.trim() === eventId) {
+    title.textContent = "이름 없는 이벤트";
+  }
 }
 
 /** 빈 이벤트 목록에는 안내 글만 두지 않고 바로 만드는 단추를 둔다(맵 가운데에서 가장 가까운 빈 칸). */
@@ -1290,7 +1305,9 @@ export function syncMountedSmartPaletteSelection(): boolean {
   if (!root || root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event" || isObjectEditMode(state)) return false;
-  if (!root.querySelector('[data-testid="palette-smart"]')) return false;
+  const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
+  if (!smart) return false;
+  if (smart.dataset.paletteLayer && smart.dataset.paletteLayer !== state.layer) return false;
   const rendered = renderedPaletteInputs.get(root);
   const nextInputs = rendered && rendered.shell.parentElement === root ? paletteRenderInputs() : null;
   if (rendered && nextInputs && nextInputs.length === rendered.inputs.length && nextInputs.every((v, i) => v === rendered.inputs[i])) {

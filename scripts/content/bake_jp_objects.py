@@ -1,0 +1,537 @@
+#!/usr/bin/env python3
+"""Japanese Rural/Urban Objects (J01..J03, extensible to J30):
+  1) `pack [j01 ...]`     — Compile category `oprn-store-pack/1` folders (`tiledata/jp-objects/<cat>/dist-pack/`).
+  2) `manifest [j01 ...]` — Write `object-gate owner-waive` manifest (`tiledata/jp-objects/waiver-manifest.json`).
+  3) `gate [j01 ...]`     — Verify all sprites pass `object_gate` bundle exit.
+  4) `bake [j01 ...] [--dry]` — Strict append-only bake into `jp_city` (`public/assets/jp-city/jp-city-chipset.png`,
+                                `src/assets/jpCityTileset.json`, `src/assets/jpCitySheet.json`, `tiledata/jp-city/pins.json`).
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "src" / "harnesses" / "_core"))
+sys.path.insert(0, str(ROOT / "harness" / "object-gen-v2"))
+
+import object_gate as OG  # noqa: E402
+from objectgen_v2.pack import build_store_pack  # noqa: E402
+
+T = 16
+JP_OBJ_DIR = ROOT / "tiledata" / "jp-objects"
+PALETTE_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
+MANIFEST_PATH = JP_OBJ_DIR / "waiver-manifest.json"
+BAKED_PINS_PATH = JP_OBJ_DIR / "baked_pins.json"
+PACKS_REPORT_PATH = JP_OBJ_DIR / "packs_report.json"
+BAKE_REPORT_PATH = JP_OBJ_DIR / "bake-report.json"
+
+PNG_PATH = ROOT / "public" / "assets" / "jp-city" / "jp-city-chipset.png"
+TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
+SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
+PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
+
+WAIVER_BATCH_ID = "owner-jp-objects-j01-j03-2026-12-08"
+PASS = {"up": True, "down": True, "left": True, "right": True}
+SOLID = {"up": False, "down": False, "left": False, "right": False}
+
+DECAL_IDS: set[str] = {
+    "jp-j02-fumikiri-planks",
+    "jp-j02-asphalt-puddle-lf",
+    "jp-j02-roadside-weeds-fl",
+    "jp-j03-gravel-rake-pat",
+    "jp-j03-dropped-omikuji",
+}
+
+CAT_TAGS: dict[str, list[str]] = {
+    "j01_inaka_farm": ["일본", "시골", "이나카", "농업", "논밭", "허수아비"],
+    "j02_inaka_road_bus": ["일본", "시골", "도로", "건널목", "폐버스", "정류장"],
+    "j03_shrine_temple_jizo": ["일본", "신사", "절", "도리이", "지장보살", "오컬트"],
+}
+
+
+def discover_categories(filter_codes: list[str] | None = None) -> list[dict]:
+    cats = []
+    for cat_dir in sorted(JP_OBJ_DIR.iterdir()):
+        if not cat_dir.is_dir() or not cat_dir.name.startswith("j"):
+            continue
+        cat_json = cat_dir / "catalog.json"
+        if not cat_json.exists():
+            continue
+        code = cat_dir.name.split("_")[0]
+        if filter_codes and code not in filter_codes and cat_dir.name not in filter_codes:
+            continue
+        data = json.loads(cat_json.read_text(encoding="utf-8"))
+        items = []
+        for bid in sorted(data.get("batches", {}).keys()):
+            bobj = data["batches"][bid]
+            for it in bobj.get("items", []):
+                sid = it["id"]
+                png = cat_dir / bid / "pieces" / f"{sid}.png"
+                if not png.exists():
+                    raise SystemExit(f"Missing PNG: {png}")
+                items.append({
+                    "id": sid,
+                    "nameKo": it["nameKo"],
+                    "w": int(it["w"]),
+                    "h": int(it["h"]),
+                    "formClass": it.get("formClass", "A"),
+                    "urbanClass": it.get("urbanClass"),
+                    "brief": it.get("brief", ""),
+                    "batch": bid,
+                    "png": png,
+                    "category": cat_dir.name,
+                    "categoryKo": data.get("nameKo", cat_dir.name),
+                })
+        cats.append({
+            "slug": cat_dir.name,
+            "code": code,
+            "nameKo": data.get("nameKo", cat_dir.name),
+            "dir": cat_dir,
+            "items": items,
+        })
+    return cats
+
+
+def solid_cells_for(it: dict) -> list[list[int]]:
+    w, h = it["w"], it["h"]
+    if it["id"] in DECAL_IDS:
+        return []
+    uc = it.get("urbanClass")
+    if uc in ("car-side", "truck-side", "bus-side"):
+        return [[x, y] for y in range(h) for x in range(w)]
+    if uc in ("car-nose", "truck-nose", "bus-nose"):
+        return [[x, y] for y in range(max(0, h - 2), h) for x in range(w)]
+    if uc in ("tree-boulevard", "tree-sidewalk"):
+        return [[w // 2, h - 1]]
+    # Torii / arches allow walking through center!
+    if "torii-" in it["id"] or "chinowa-ring" in it["id"] or "lantern-string-arch" in it["id"]:
+        return [[0, h - 1], [w - 1, h - 1]]
+    return [[x, h - 1] for x in range(w)]
+
+
+def cmd_pack(filter_codes: list[str]) -> None:
+    cats = discover_categories(filter_codes or None)
+    reports = []
+    stage_root = Path(tempfile.mkdtemp(prefix="jp-obj-pack-"))
+    try:
+        for cat in cats:
+            slug = cat["slug"]
+            pack_id = f"jp-{slug.replace('_', '-')}"
+            cat_tags = CAT_TAGS.get(slug, ["일본", "시골"])
+            stage_cat = stage_root / slug
+            stage_pieces = stage_cat / "pieces"
+            stage_pieces.mkdir(parents=True, exist_ok=True)
+            spec_items = []
+            for it in cat["items"]:
+                os.symlink(it["png"].resolve(), stage_pieces / f"{it['id']}.png")
+                item_spec = {
+                    "id": it["id"],
+                    "name": it["nameKo"],
+                    "w": it["w"],
+                    "h": it["h"],
+                    "type": "prop",
+                    "description": f"{it['nameKo']} ({cat['nameKo']} · {it['batch']}) — {it['brief']}",
+                    "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+                    "tags": ["jp-city", "jp-objects", slug, *cat_tags, it["nameKo"]],
+                    "block": solid_cells_for(it),
+                }
+                if it["id"] in DECAL_IDS:
+                    item_spec["place"] = "decal"
+                if it.get("urbanClass"):
+                    item_spec["urbanClass"] = it["urbanClass"]
+                spec_items.append(item_spec)
+
+            spec = {
+                "packId": pack_id,
+                "title": f"일본 오브젝트 {cat['code'].upper()} — {cat['nameKo']} ({len(spec_items)}종)",
+                "summary": f"Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects ({cat['nameKo']}, {len(spec_items)} sprites, fable-city locked)",
+                "description": f"Japanese Objects {cat['code'].upper()} ({cat['nameKo']}), {len(spec_items)} blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+                "tags": ["jp-city", "japan", cat["code"], "3/4", "object-gen-v2", *cat_tags][:12],
+                "model": "gemini-4-carbon (thought_level: medium)",
+                "license": "CC0",
+                "palette": str(PALETTE_PATH.resolve()),
+                "piecesDir": "pieces",
+                "items": spec_items,
+            }
+            canonical = dict(spec)
+            canonical["palette"] = "../../../harness/object-gen-v2/palettes/fable-city.json"
+            canonical["piecesDir"] = "jXX_bYY/pieces (batched)"
+            (cat["dir"] / "spec.json").write_text(json.dumps(canonical, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            st_spec = stage_cat / "spec.json"
+            st_spec.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            dist_dir = cat["dir"] / "dist-pack"
+            if dist_dir.exists():
+                shutil.rmtree(dist_dir)
+            build_store_pack(st_spec, dist_dir, tiles_per_row=24, palette_override=PALETTE_PATH)
+
+            mf = json.loads((dist_dir / "manifest.json").read_text(encoding="utf-8"))
+            ts_id = next(iter(mf["content"]["tilesets"]))
+            asset_id = next(iter(mf["content"]["assets"]))
+            ts_meta = mf["content"]["tilesets"][ts_id]
+            asset_meta = mf["content"]["assets"][asset_id]["meta"]
+            reports.append({
+                "category": slug,
+                "packId": pack_id,
+                "nameKo": cat["nameKo"],
+                "sprites": len(ts_meta["structureKits"]),
+                "tiles": ts_meta["count"],
+                "sheetSize": [asset_meta["width"], asset_meta["height"]],
+                "sheetSha256": mf["content"]["assets"][asset_id]["blob"],
+                "previewSha256": mf["previews"][0],
+                "distDir": str(dist_dir.relative_to(ROOT)),
+            })
+            print(f"[PACK OK] {pack_id}: {len(ts_meta['structureKits'])} kits, {ts_meta['count']} tiles, {asset_meta['width']}x{asset_meta['height']}px")
+    finally:
+        shutil.rmtree(stage_root, ignore_errors=True)
+
+    PACKS_REPORT_PATH.write_text(json.dumps({
+        "schema": "oprn-store-pack/1",
+        "totalPacks": len(reports),
+        "totalSprites": sum(r["sprites"] for r in reports),
+        "totalTiles": sum(r["tiles"] for r in reports),
+        "packs": reports,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def cmd_manifest(filter_codes: list[str]) -> None:
+    cats = discover_categories(filter_codes or None)
+    items = []
+    for cat in cats:
+        for it in cat["items"]:
+            items.append({
+                "png": str(it["png"].relative_to(ROOT)),
+                "kind": "other",
+                "chipset": "jp_city",
+                "label": f"jp_city/jp_objects/{cat['slug']}/{it['id']}",
+            })
+    MANIFEST_PATH.write_text(json.dumps({
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} ({len(items)} Carbon Medium 1-pass Japanese rural/shrine sprites).",
+        "items": items,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote waiver manifest ({len(items)} items) -> {MANIFEST_PATH}")
+
+
+def _load_waiver_index() -> dict[str, dict]:
+    index: dict[str, dict] = {}
+    folder = OG.GATE_DATA / "waivers"
+    if not folder.exists():
+        return index
+    for path in sorted(folder.glob("*.json")):
+        batch = json.loads(path.read_text(encoding="utf-8"))
+        if batch.get("schema") != "oprn-object-gate-owner-waiver/1" or not isinstance(batch.get("items"), list):
+            continue
+        header = {k: batch.get(k) for k in ("schema", "id", "owner", "decidedAt", "recordedBy", "contexts", "extensions")}
+        for item in batch["items"]:
+            sha = item.get("pixelSha256")
+            if sha and sha not in index:
+                index[sha] = {"batch": header, "item": item}
+    return index
+
+
+def check_gate(cats: list[dict]) -> tuple[int, list[tuple[str, str]], dict[str, Image.Image]]:
+    waiver_idx = _load_waiver_index()
+    cal_final = OG.calibrated_final_profiles()
+    opened = 0
+    blocked: list[tuple[str, str]] = []
+    images: dict[str, Image.Image] = {}
+    flat = [(cat, it) for cat in cats for it in cat["items"]]
+    for _cat, spot in (flat[0], flat[-1]):
+        im_s = Image.open(spot["png"]).convert("RGBA")
+        im_s.load()
+        why_s = OG.refusal(im_s, kind="other", context="bundle")
+        if why_s is not None:
+            blocked.append((spot["id"], why_s))
+    for _cat, it in flat:
+        im = Image.open(it["png"]).convert("RGBA")
+        im.load()
+        assert im.size == (it["w"] * T, it["h"] * T), f"Size mismatch {it['id']}: {im.size}"
+        sha = OG.pixel_sha256(im)
+        final = OG.read_final(sha)
+        if final and final.get("profileHash") in cal_final and OG.final_applies(final, sha):
+            why = OG.refusal(im, kind="other", context="bundle")
+        else:
+            waiver = waiver_idx.get(sha)
+            if OG.owner_waiver_applies(waiver, sha, "other", "bundle"):
+                held = OG.read_hold_decision(sha)
+                if held and OG.human_decision(held, {"pixelSha256": sha, "kind": held.get("kind")}) == "reject":
+                    why = f"사람이 검토 화면에서 거절했다({held.get('decidedBy')})"
+                else:
+                    why = None
+            else:
+                why = "오너 면제 묶음 미일치 또는 3/4 영수증 없음"
+        if why is None:
+            opened += 1
+            images[it["id"]] = im
+        else:
+            blocked.append((it["id"], why))
+    return opened, blocked, images
+
+
+def cmd_gate(filter_codes: list[str]) -> None:
+    cats = discover_categories(filter_codes or None)
+    opened, blocked, _ = check_gate(cats)
+    print(f"object-gate jp_city bundle check: open={opened}, blocked={len(blocked)}")
+    if blocked:
+        for sid, why in blocked[:10]:
+            print(f"  BLOCKED {sid}: {why}")
+        raise SystemExit(1)
+
+
+def cmd_bake(filter_codes: list[str], dry: bool = False) -> None:
+    cats = discover_categories(filter_codes or None)
+    opened, blocked, images = check_gate(cats)
+    if blocked:
+        raise SystemExit(f"3/4 관문 출구 막힘 {len(blocked)}건:\n" + "\n".join(f"  {s}: {w}" for s, w in blocked[:10]))
+
+    sheet = Image.open(PNG_PATH).convert("RGBA")
+    ts = json.loads(TS_PATH.read_text(encoding="utf-8"))
+    pins = json.loads(PINS_PATH.read_text(encoding="utf-8"))
+    own = json.loads(BAKED_PINS_PATH.read_text(encoding="utf-8")) if BAKED_PINS_PATH.exists() else {"version": 1, "cells": {}}
+
+    cols = int(ts["tilesPerRow"])
+    assert cols == 96, f"Expected jp_city tilesPerRow=96, got {cols}"
+    count0 = int(ts["count"])
+    count = max(
+        [count0]
+        + [int(v) + 1 for v in pins.get("cells", {}).values()]
+        + [int(v) + 1 for v in own.get("cells", {}).values()]
+    )
+
+    waiver_note = f"3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID})."
+    mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
+    new_kits: list[dict] = []
+    new_groups: list[dict] = []
+
+    def alloc_slot(pin_key: str, cell_im: Image.Image, pass_obj: dict, prio: str, meta_obj: dict) -> int:
+        nonlocal count
+        if pin_key in own["cells"]:
+            tid = int(own["cells"][pin_key])
+        elif pin_key in pins["cells"]:
+            tid = int(pins["cells"][pin_key])
+            own["cells"][pin_key] = tid
+        else:
+            tid = count
+            count += 1
+            own["cells"][pin_key] = tid
+            pins["cells"][pin_key] = tid
+        mine[tid] = (cell_im, pass_obj, prio, meta_obj)
+        return tid
+
+    existing_kits = ts.get("structureKits", [])
+    existing_names = {k.get("name") for k in existing_kits}
+
+    for cat in cats:
+        slug = cat["slug"]
+        code = cat["code"]
+        cat_tags = CAT_TAGS.get(slug, ["일본", "시골"])
+        cat_tids: list[int] = []
+
+        for it in cat["items"]:
+            sid = it["id"]
+            ko = it["nameKo"]
+            if ko in existing_names:
+                ko = f"{ko} ({code.upper()})"
+            w, h = it["w"], it["h"]
+            im = images[sid]
+            decal = sid in DECAL_IDS
+            solid_set = {(c[0], c[1]) for c in solid_cells_for(it)}
+
+            krows = []
+            for ry in range(h):
+                lows, ups = [], []
+                for rx in range(w):
+                    cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                    if not np.asarray(cell)[:, :, 3].any():
+                        lows.append(-1)
+                        ups.append(-1)
+                        continue
+                    is_solid = (rx, ry) in solid_set
+                    if decal:
+                        prio, pass_obj, passage, home = "lower", PASS, "walkable", "lower"
+                    elif is_solid:
+                        prio, pass_obj, passage, home = "lower", SOLID, "blocked", "upper"
+                    else:
+                        prio, pass_obj, passage, home = "upper", PASS, "overhead", "upper"
+
+                    tid = alloc_slot(
+                        f"jpobj:{sid}:{rx},{ry}",
+                        cell,
+                        dict(pass_obj),
+                        prio,
+                        {
+                            "label": f"{ko} ({rx + 1},{ry + 1})",
+                            "description": f"{ko} ({cat['nameKo']}) — 키트 {sid}로 찍는다(낱칸 분할 금지). {waiver_note}",
+                            "role": "prop",
+                            "passage": passage,
+                            "defaultLayer": home,
+                            "tags": ["jp-city", "jp-objects", code, *cat_tags, sid],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                            "layerBacking": "none",
+                        },
+                    )
+                    cat_tids.append(tid)
+                    if decal:
+                        lows.append(tid)
+                        ups.append(-1)
+                    else:
+                        lows.append(-1)
+                        ups.append(tid)
+                krows.append({"tiles": lows, "upperTiles": ups})
+
+            tags = list(dict.fromkeys(["jp-city", "jp-objects", "Carbon 그림", code, *cat_tags, ko]))
+            if it.get("urbanClass"):
+                tags.append(f"urban:{it['urbanClass']}")
+
+            new_kits.append({
+                "id": sid,
+                "kind": "section",
+                "name": ko,
+                "width": w,
+                "height": h,
+                "tileSize": T,
+                "rows": krows,
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{ko} ({cat['nameKo']}) — Carbon Medium(object-gen-v2) 1-Pass. {waiver_note}",
+                    "placementRules": "키트 단위로 위층에 배치. 낱칸으로 칠하지 않는다." if not decal else "바닥 아래층 데칼로 배치.",
+                    "tags": tags,
+                    "role": "prop",
+                    "repeatability": "fixed",
+                    "layerHome": "lower" if decal else "upper",
+                    "themes": ["일본 도시", cat["nameKo"]],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "snap": "floor",
+                    "anchor": {"dx": w // 2, "dy": h - 1},
+                },
+            })
+
+        new_groups.append({
+            "id": f"jp:obj-{code}",
+            "name": f"일본 오브젝트 {code.upper()} — {cat['nameKo']} ({len(cat['items'])}종)",
+            "role": "prop",
+            "defaultLayer": "upper",
+            "tileIds": sorted(cat_tids),
+            "description": f"Japanese Objects {cat['nameKo']} ({len(cat['items'])}종) Carbon Medium 1-Pass. {waiver_note}",
+            "placementRules": "키트째 위층에 찍는다. 낱칸으로 칠하지 않는다.",
+            "source": "bundled-default",
+            "confidence": "high",
+            "layerHome": "upper",
+        })
+
+    by_new = {k["id"]: k for k in new_kits}
+    updated_kits = [by_new[k["id"]] if k.get("id") in by_new else k for k in existing_kits]
+    existing_ids = {k.get("id") for k in existing_kits}
+    for k in new_kits:
+        if k["id"] not in existing_ids:
+            updated_kits.append(k)
+
+    rows_n = math.ceil(count / cols)
+    new_h = max(sheet.height, rows_n * T)
+    assert new_h <= 8192, f"jp_city sheet height {new_h} exceeds 8192px WebGL ceiling!"
+    out_sheet = Image.new("RGBA", (cols * T, new_h), (0, 0, 0, 0))
+    out_sheet.paste(sheet, (0, 0))
+    for tid, (cell_im, *_rest) in mine.items():
+        px_x, px_y = (tid % cols) * T, (tid // cols) * T
+        out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
+        out_sheet.paste(cell_im, (px_x, px_y))
+
+    # Strict append-only check
+    a0 = np.asarray(sheet)
+    a1 = np.asarray(out_sheet)[: sheet.height]
+    prior_slots = min(count0, (sheet.height // T) * cols)
+    changed = [
+        t for t in range(prior_slots)
+        if t not in mine and not np.array_equal(
+            a0[(t // cols) * T : (t // cols) * T + T, (t % cols) * T : (t % cols) * T + T],
+            a1[(t // cols) * T : (t // cols) * T + T, (t % cols) * T : (t % cols) * T + T],
+        )
+    ]
+    assert not changed, f"Prior jp_city tiles mutated: {changed[:10]}"
+
+    while len(ts["passability"]) < count:
+        ts["passability"].append(dict(PASS))
+    while len(ts["priority"]) < count:
+        ts["priority"].append("lower")
+    while len(ts["terrain"]) < count:
+        ts["terrain"].append(0)
+    while len(ts["tileMeta"]) < count:
+        ts["tileMeta"].append(None)
+
+    for tid, (_im, p_obj, prio, m_obj) in mine.items():
+        ts["passability"][tid] = p_obj
+        ts["priority"][tid] = prio
+        ts["terrain"][tid] = 0
+        ts["tileMeta"][tid] = m_obj
+
+    ts["count"] = count
+    if ts.get("libraryEnd") is not None:
+        ts["libraryEnd"] = count
+    ts["structureKits"] = updated_kits
+    new_gids = {g["id"] for g in new_groups}
+    ts["tileGroups"] = [g for g in ts.get("tileGroups", []) if g.get("id") not in new_gids] + new_groups
+    pins["count"] = count
+
+    report = {
+        "dry": dry,
+        "categories": [c["slug"] for c in cats],
+        "gate": {
+            "bundle_open": opened,
+            "owner_waiver": {
+                "batch": WAIVER_BATCH_ID,
+                "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+                "count": opened,
+            },
+        },
+        "kits_before": len(existing_kits),
+        "kits_after": len(updated_kits),
+        "kits_added": len(new_kits),
+        "tileGroups_added": len(new_groups),
+        "tiles_before": count0,
+        "tiles_after": count,
+        "cells_baked": len(mine),
+        "sheet_size_before": list(sheet.size),
+        "sheet_size_after": list(out_sheet.size),
+        "prior_tiles_changed": 0,
+    }
+
+    if dry:
+        print("DRY OK:", json.dumps(report, ensure_ascii=False, indent=2))
+        return
+
+    out_sheet.save(PNG_PATH, optimize=True)
+    TS_PATH.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    SH_PATH.write_text(f'{{"count": {count},"tilesPerRow": {cols}}}\n', encoding="utf-8")
+    PINS_PATH.write_text(json.dumps(pins, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    BAKED_PINS_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    BAKE_REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("BAKED JP OBJECTS OK:", json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "pack"
+    args = [a for a in sys.argv[2:] if not a.startswith("--")]
+    dry = "--dry" in sys.argv[2:]
+    if cmd == "pack":
+        cmd_pack(args)
+    elif cmd == "manifest":
+        cmd_manifest(args)
+    elif cmd == "gate":
+        cmd_gate(args)
+    elif cmd == "bake":
+        cmd_bake(args, dry=dry)
+    else:
+        raise SystemExit(f"Unknown cmd: {cmd}")

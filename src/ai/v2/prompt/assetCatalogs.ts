@@ -208,6 +208,7 @@ const TILESET_ERA: Readonly<Record<string, string>> = {
   pirate_isles: "fantasy",
   sky_island: "fantasy",
   farm_valley: "fantasy",
+  wild_frontier: "fantasy",
 };
 
 function mapEraOf(project: Project, currentMapId?: string): string | undefined {

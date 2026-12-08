@@ -433,9 +433,18 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-composer-spend,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-composer-model,
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-composer-effort-select,
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-composer .ai-composer-effort-select,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-conversation-outcome {
   display: none;
+}
+
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-chat-settings .ai-composer-effort-select {
+  height: auto;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-s);
+  background: var(--bg-inset);
+  color: var(--text-1);
+  font-size: 13px;
 }
 
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-composer-actions {

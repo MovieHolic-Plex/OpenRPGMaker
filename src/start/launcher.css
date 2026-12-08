@@ -45,7 +45,7 @@
 .ln-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .ln-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .ln-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
-.ln-page { width: 100%; max-width: 1080px; margin: 0 auto; padding: var(--space-3) var(--space-6) var(--space-6); }
+.ln-page { width: 100%; max-width: 1080px; margin: 0 auto; padding: var(--space-3) var(--space-6) 72px; }
 .ln-note { margin: var(--space-4) 0 0; color: var(--text-3); font-size: var(--font-13); }
 .ln-loading { margin: 0; color: var(--text-3); }
 
@@ -112,7 +112,7 @@
 .hm-bcov:hover { border-color: var(--border-default); }
 .hm-bcov img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .hm-badge {
-  position: absolute; top: var(--space-2); left: var(--space-2); padding: 1px var(--space-2); border: var(--stroke-1) solid var(--border-subtle); border-radius: var(--radius-1);
+  position: absolute; top: auto; left: auto; right: var(--space-2); bottom: var(--space-2); padding: 1px var(--space-2); border: var(--stroke-1) solid var(--border-subtle); border-radius: var(--radius-1);
   background: var(--bg-glass); color: var(--text-1); font-size: var(--font-12); font-weight: var(--font-weight-medium); white-space: nowrap;
 }
 .hm-bside { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-3) 2px 0; }
@@ -168,15 +168,22 @@
 .ln-team b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--font-13); font-weight: var(--font-weight-medium); }
 .ln-team small { color: var(--text-3); font-size: var(--font-12); }
 
-/* 오류는 본문 위 아래쪽에 띄운다. */
+/* 오류는 본문 위 아래쪽에 띄운다. 닫기 단추를 두고 목록 하단 여백과 겹치지 않게 한다. */
 .ln-error {
-  position: fixed; left: 50%; bottom: var(--space-5); z-index: var(--z-toast); max-width: min(720px, 92vw); margin: 0; padding: var(--space-3) var(--space-4); transform: translateX(-50%);
+  position: fixed; right: var(--space-5); bottom: var(--space-4); z-index: var(--z-toast); display: inline-flex; align-items: center; gap: var(--space-2); max-width: min(560px, calc(100vw - 32px)); margin: 0; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
   border: var(--stroke-1) solid var(--border-default); border-radius: var(--radius-3); background: var(--bg-overlay); color: var(--danger); font-size: var(--font-13); box-shadow: var(--shadow-pop);
 }
 .ln-error[hidden] { display: none; }
+.ln-error-text { min-width: 0; }
+.ln-error-dismiss {
+  display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-2);
+  background: transparent; color: var(--text-3); cursor: pointer;
+}
+.ln-error-dismiss:hover { background: var(--bg-hover); color: var(--text-1); }
+.ln-error-dismiss-icon, .ln-error-dismiss-icon svg { display: block; width: 12px; height: 12px; }
 
 /* ── 본문의 컨셉 피드 ─────────────────────────────────────────────────── */
-.ln-root .cf-root.cf-launcher .cf-feed { max-width: 1080px; margin: 0 auto; padding: var(--space-5) var(--space-6) var(--space-6); }
+.ln-root .cf-root.cf-launcher .cf-feed { max-width: 1080px; margin: 0 auto; padding: var(--space-5) var(--space-6) 72px; }
 .ln-root .cf-root.cf-launcher .cf-chips { padding: 0 0 var(--space-4); }
 .ln-root .cf-root.cf-launcher .cf-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
 .ln-root .cf-detail { max-width: 1080px; margin: 0 auto; padding: var(--space-5) var(--space-6) var(--space-6); }
@@ -185,7 +192,9 @@
 .ln-root .cf-thumb-ill {
   position: absolute; right: var(--space-2); bottom: var(--space-2); width: 34%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   border: var(--stroke-2) solid var(--bg-base); border-radius: var(--radius-1); box-shadow: var(--shadow-pop); image-rendering: auto; pointer-events: none;
+  transition: opacity 180ms ease;
 }
+.ln-root .cf-thumb-ill.is-loading { opacity: 0; }
 .ln-root .cf-thumb:has(.cf-thumb-ill) .cf-badge { right: auto; left: var(--space-2); }
 .ln-root .cf-feed-head-right { display: flex; gap: var(--space-4); margin-left: auto; }
 .ln-root .cf-head-link { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: var(--font-13); white-space: nowrap; cursor: pointer; }

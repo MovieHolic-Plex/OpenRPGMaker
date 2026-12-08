@@ -57,6 +57,25 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
       stamp(env);
     },
     skipAppliedCall: (env, name, args) => {
+      // 턴 시간 예산 가드: 모델이 9.5~11.5분 넘게 장식 도트·이미지 생성·반복 테스트를 계속 호출해 15분 타임아웃에 빠지는 사고 방지(rom5-03·rom5-23·rom5-26).
+      const softBudgetMs = (() => {
+        const raw = typeof process !== "undefined" ? Number(process.env?.OPRN_V2_TURN_BUDGET_MS ?? 630_000) : 630_000;
+        return Number.isFinite(raw) && raw > 0 ? raw : 630_000;
+      })();
+      const elapsed = Date.now() - turn.started;
+      const OPTIONAL_HEAVY_TOOLS = new Set([
+        "author_pixel_art", "generate_art", "generate_character_appearance", "generate_battle_backdrop",
+        "generate_game_over_image", "generate_walk_chip", "run_scene_test", "inspect",
+        "simulate_battle", "stamp_tileset_object", "store_search", "store_install",
+      ]);
+      if (elapsed >= Math.max(360_000, softBudgetMs + 30_000) && OPTIONAL_HEAVY_TOOLS.has(name)) {
+        env.emit({ type: "execution_status", name: "v2.budget.skip_heavy", ok: true, summary: `턴 시간 예산(${Math.round(elapsed / 1000)}초) — 선택 장식/검사 도구(${name}) 생략하고 마감 유도` });
+        return `[Turn time budget notice: ${Math.round(elapsed / 1000)}s elapsed] Skip optional decorative/heavy tool "${name}" now. Finish any essential story/ending wiring immediately and end your turn with a concise summary so autoBuild can finalize cleanly before the timeout.`;
+      }
+      if (elapsed >= softBudgetMs + 120_000 && name !== "todo") {
+        env.emit({ type: "execution_status", name: "v2.budget.wrap", ok: true, summary: `턴 마감 임박(${Math.round(elapsed / 1000)}초) — 추가 도구(${name}) 중단하고 즉시 마감` });
+        return `[Turn time budget reached: ${Math.round(elapsed / 1000)}s elapsed] Stop calling tools now and reply with your concise completion summary immediately so deterministic finalization runs before the turn deadline.`;
+      }
       if (!state.resumeSkip.size || !state.resumeSkip.delete(appliedCallKey(name, args))) return undefined;
       env.emit({ type: "execution_status", name: "v2.resume.skip", ok: true, summary: `이어 하기 — ${name} 는 앞 실행에서 이미 적용돼 다시 하지 않음` });
       return `Already applied: the run interrupted by the app restart made this exact ${name} call and its result is in the project now, so it was not run again. Check the project and move on to the next open item.`;

@@ -53,6 +53,7 @@
   "37465df0f8f6": "[database] center",
   "37bea3cc9802": "[database] flex !important",
   "37c5964aadd6": "[database] 0 !important",
+  "38497f68a27f": "[database] \"非表示タブを表示 (\"",
   "38db1dd536f5": "[database] var(--db-studio-shadow-pop) !important",
   "391f9efaad8d": "[database] var(--db-studio-border-subtle)",
   "3b12e2fe83f8": "[database] var(--shadow-pop)",
@@ -62,6 +63,7 @@
   "3d524a654653": "[database] 8px",
   "41e7a5e773fb": "[database] var(--db-studio-danger-muted, rgba(185, 28, 28, 0.10))",
   "422662d1aaef": "[database] visible !important",
+  "43ba62664966": "[database] \"Show hidden tabs (\"",
   "44707cfb6460": "[database] column !important",
   "456c42fd2db5": "[database] start !important",
   "45785eccfbac": "[database] none !important",
@@ -72,6 +74,7 @@
   "47b4879b916f": "[database] transparent !important",
   "48e8758b942e": "[database] 8px 16px",
   "4b2c0f40f342": "[database] var(--db-studio-surface)",
+  "4c1218f19294": "[database] \"Show empty tabs (\"",
   "4c49393e8430": "[database] var(--db-studio-text-3) !important",
   "4cd004f2cfbf": "[database] auto",
   "4d737a4191d7": "[database] transparent",
@@ -224,6 +227,7 @@
   "fafb9874459d": "[database] var(--accent-hover)",
   "fb6537084d5f": "[database] var(--db-studio-text-1) !important",
   "fd35821ffa3b": "[database] #92400E",
+  "fdda89c4d255": "[database] \"空のタブを表示 (\"",
   "fee12f8dcb79": "[database] var(--db-studio-text-3) !important",
   "ff7d7f4528b9": "[database] 10px !important"
  }

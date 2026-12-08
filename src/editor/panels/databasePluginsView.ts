@@ -30,8 +30,25 @@ const CATEGORY_LABELS: Record<GalleryCategory, string> = {
   field: "필드·생존",
   battle: "전투",
   meta: "메타·UI",
-  editor: "에디터(P4)",
+  editor: "에디터 확장",
 };
+
+function formatPluginCapabilityBadge(phases: string): string {
+  const normalized = phases.toLowerCase();
+  const hasEditor = normalized.includes("4");
+  const hasRuntime = normalized.includes("1") || normalized.includes("2");
+  if (hasEditor && hasRuntime) return "런타임 · 에디터";
+  if (hasEditor) return "에디터 도구";
+  return "런타임 · HUD";
+}
+
+function cleanMilestoneCopy(text: string): string {
+  return text
+    .replace(/\bPhase\s*\d+(?:\s*\+\s*\d+)*\s*/gi, "")
+    .replace(/\s*\(P\d+\)/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 
 let selectedPluginId: string | null = null;
 let activeDetailView: DetailView = "params";
@@ -207,7 +224,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
   const titleBox = el("div");
   titleBox.append(
     styled(el("h3", { text: "플러그인 매니저 (QuickJS 샌드박스)" }), { margin: "0", fontSize: "15px" }),
-    styled(el("div", { text: "런타임 훅 · 이벤트 명령 · 선언형 HUD/메뉴 · Phase 4 에디터 확장을 안전하게 관리합니다." }), {
+    styled(el("div", { text: "런타임 훅 · 이벤트 명령 · 선언형 HUD/메뉴 · 에디터 확장을 안전하게 관리합니다." }), {
       fontSize: "11.5px",
       opacity: "0.75",
     }),
@@ -219,7 +236,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
   const tplSelect = el("select", { dataset: { testid: "plugin-template-select" } }) as HTMLSelectElement;
   tplSelect.append(el("option", { text: "+ 스타터 플러그인 선택…", attrs: { value: "" } }));
   for (const tpl of PLUGIN_STARTER_TEMPLATES) {
-    tplSelect.append(el("option", { text: `[${tpl.phases}] ${tpl.title}`, attrs: { value: tpl.id } }));
+    tplSelect.append(el("option", { text: `[${CATEGORY_LABELS[tpl.category]}] ${tpl.title}`, attrs: { value: tpl.id } }));
   }
   tplSelect.addEventListener("change", () => {
     const picked = PLUGIN_STARTER_TEMPLATES.find((t) => t.id === tplSelect.value);
@@ -414,18 +431,18 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
       const metaRow = styled(el("div"), { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "4px", marginBottom: "3px" });
       metaRow.append(
         styled(el("span", { text: CATEGORY_LABELS[tpl.category] }), {
-          fontSize: "10px",
+          fontSize: "11px",
           padding: "1px 6px",
           borderRadius: "999px",
           border: "1px solid rgba(148,163,184,0.35)",
           opacity: "0.85",
         }),
-        styled(el("span", { text: tpl.phases }), { fontSize: "10px", opacity: "0.7" }),
+        styled(el("span", { text: formatPluginCapabilityBadge(tpl.phases) }), { fontSize: "11px", opacity: "0.7" }),
       );
       cardTop.append(
         metaRow,
         styled(el("div", { text: tpl.title }), { fontWeight: "700", fontSize: "12px" }),
-        styled(el("div", { text: tpl.summary }), { fontSize: "11px", opacity: "0.78", marginTop: "2px", lineHeight: "1.35" }),
+        styled(el("div", { text: cleanMilestoneCopy(tpl.summary) }), { fontSize: "11px", opacity: "0.78", marginTop: "2px", lineHeight: "1.35" }),
       );
 
       const installBtn = styled(
@@ -552,7 +569,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
 
       const moveBtns = styled(el("div"), { display: "flex", gap: "3px" });
       const makeOrderBtn = (label: string, delta: number, disabled: boolean) => {
-        const b = styled(el("button", { text: label, attrs: { type: "button" } }), { padding: "1px 5px", fontSize: "10px", cursor: disabled ? "default" : "pointer" }) as HTMLButtonElement;
+        const b = styled(el("button", { text: label, attrs: { type: "button" } }), { padding: "1px 5px", fontSize: "11px", cursor: disabled ? "default" : "pointer" }) as HTMLButtonElement;
         b.disabled = disabled;
         b.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -578,7 +595,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
       head.append(left, moveBtns);
 
       const metaLine = styled(el("div", { text: `${p.id} · v${p.manifest.version} · 권한 ${p.manifest.permissions.length}개` }), {
-        fontSize: "10.5px",
+        fontSize: "11px",
         opacity: "0.7",
       });
 
@@ -651,7 +668,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
   for (const perm of plugin.manifest.permissions) {
     const info = PLUGIN_PERMISSION_META[perm];
     const chip = styled(el("span", { text: `${info.labelKo} (${perm})` }), {
-      fontSize: "10.5px",
+      fontSize: "11px",
       padding: "2px 7px",
       borderRadius: "999px",
       border: `1px solid ${info.risk === "high" ? "#f87171" : info.risk === "medium" ? "#fbbf24" : "rgba(148,163,184,0.45)"}`,
@@ -664,7 +681,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
   const subBar = styled(el("div"), { display: "flex", gap: "6px", borderBottom: "1px solid rgba(148,163,184,0.28)", paddingBottom: "8px" });
   const subTabs: Array<{ id: DetailView; label: string }> = [
     { id: "params", label: "파라미터 · 정보" },
-    { id: "editor", label: "에디터 도구 (Phase 4)" },
+    { id: "editor", label: "에디터 도구" },
     { id: "code", label: "TypeScript 코드" },
   ];
   for (const tab of subTabs) {
@@ -729,7 +746,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
   if (activeDetailView === "editor") {
     const ed = plugin.manifest.editor;
     if (!ed) {
-      host.append(styled(el("p", { text: "이 플러그인은 Phase 4 에디터 확장(액션·커스텀 탭·린트)을 선언하지 않았습니다." }), { fontSize: "12px", opacity: "0.75" }));
+      host.append(styled(el("p", { text: "이 플러그인은 에디터 확장(액션·커스텀 탭·린트)을 선언하지 않았습니다." }), { fontSize: "12px", opacity: "0.75" }));
       return;
     }
     if (!plugin.enabled) {

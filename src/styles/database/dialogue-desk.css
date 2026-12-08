@@ -180,7 +180,7 @@
 .database-modal-backdrop .db-script-scene.is-active { box-shadow: -10px 0 0 -7px var(--db-studio-accent); }
 .database-modal-backdrop .db-script-scene-head { display: flex; align-items: baseline; gap: 10px; }
 .database-modal-backdrop .db-script-ref {
-  font: 700 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--db-studio-accent);
+  font: 700 12px/1.25 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--db-studio-accent);
   border: 1px solid var(--db-studio-accent-border); border-radius: 6px; padding: 3px 6px; flex: none;
 }
 .database-modal-backdrop .db-script-ref.is-side { color: var(--db-studio-text-3); border-color: var(--db-studio-border-subtle); }
@@ -195,7 +195,7 @@
 .database-modal-backdrop .db-script-summary { display: flex; align-items: baseline; gap: 8px; margin-left: 44px; font-size: 12.5px; color: var(--db-studio-text-2); }
 .database-modal-backdrop .db-script-summary.is-auto .db-script-summary-text { color: var(--db-studio-text-3); }
 .database-modal-backdrop .db-script-summary-label {
-  flex: none; font-size: 10.5px; font-weight: 700; color: var(--db-studio-text-3);
+  flex: none; font-size: 11px; font-weight: 700; color: var(--db-studio-text-3);
   border: 1px solid var(--db-studio-border-subtle); border-radius: 4px; padding: 0 5px;
 }
 .database-modal-backdrop .db-script-summary-input {

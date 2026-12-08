@@ -40,14 +40,17 @@
 .rm-title-screen .rm-title-press-start {
   animation: rm-title-press-in 500ms ease-out both, rm-title-press-blink var(--title-press-start-blink, 1000ms) steps(1, end) infinite;
   color: #fff6d0;
-  font-family: var(--runtime-ui-font);
-  font-size: 11px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   left: 0;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   pointer-events: none;
   position: absolute;
   right: 0;
   text-align: center;
+  text-rendering: optimizeSpeed;
   text-shadow: 1px 1px 0 #1a1630, -1px 0 0 #1a1630, 0 -1px 0 #1a1630, 0 0 6px rgba(255, 214, 120, 0.7);
   transform: translateY(-50%);
   z-index: 3;
@@ -85,15 +88,18 @@
 .player-layout.system-shell .rm-title-kicker {
   color: rgba(226, 232, 240, 0.72);
   display: block;
-  font-family: var(--runtime-ui-font);
-  font-size: 7px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   /* 400 고정 — 픽셀 글꼴은 400 페이스 하나만 등록돼 있어서, 그보다 굵게 요구하면
      브라우저가 합성 볼드로 격자를 뭉갠다. 위계는 크기·색·자간이 담당한다. */
   font-weight: 400;
   left: 10%;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   line-height: 1.2;
   position: absolute;
+  text-rendering: optimizeSpeed;
   top: 12%;
   z-index: 3;
 }
@@ -102,13 +108,16 @@
   color: rgba(248, 250, 252, 0.94);
   text-shadow: 1px 0 0 rgba(0, 0, 0, 0.85), -1px 0 0 rgba(0, 0, 0, 0.85), 0 1px 0 rgba(0, 0, 0, 0.85), 0 -1px 0 rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.7);
   display: block;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
   font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   font-weight: 400;
   left: 10%;
   line-height: 1.3;
   margin-top: 0;
   position: absolute;
+  text-rendering: optimizeSpeed;
   top: 34%;
   word-break: keep-all;
   z-index: 3;
@@ -257,10 +266,13 @@
 }
 
 .player-layout.system-shell .rm-title-screen.rm-title-screen-editorial .rm-title-screen-title {
-  font-family: var(--runtime-ui-font);
-  font-size: 18px;
+  font-family: var(--font-pixel-title);
+  font-size: 24px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeSpeed;
   /* 1.05 는 18px 픽셀 글꼴에서 상하 2px 을 잘라먹었다(scrollHeight 21 vs clientHeight 19, 실측). */
   line-height: 1.2;
   /* 제목 왼쪽 끝(--title-left)에서 오른쪽 가장자리까지만 쓴다 — 긴 제목이 화면 밖으로 잘리지 않고 줄을 바꾼다(romance-real-2 R05). */
@@ -323,7 +335,11 @@
   border: 0;
   color: var(--runtime-window-muted);
   cursor: pointer;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
   /* titleScreen.menuFontPx 가 있으면 그 크기(titleScreen.ts renderMenu). */
   font-size: var(--rm-title-menu-font, 11px);
   font-weight: 400;
@@ -356,10 +372,12 @@
   bottom: 10px;
   box-shadow: none;
   color: rgba(248, 250, 252, 0.8);
-  font-family: var(--runtime-ui-font);
-  font-size: 8px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
   font-weight: 400;
-  line-height: 1.4;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  line-height: 1.2;
   min-width: 0;
   padding: 4px 6px;
   right: 10px;
@@ -573,11 +591,13 @@
   --oprn-logo-fill: linear-gradient(180deg, #ffffff 0%, #f1f4f8 45%, #cfd8e3 56%, #ffffff 100%);
   --oprn-logo-edge: rgb(6 10 20 / 92%);
   --oprn-logo-glow: rgb(0 0 0 / 80%);
-  font-family: var(--font-title-display);
-  font-size: 27px;
+  font-family: var(--font-pixel-title);
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.1;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
   width: max-content;
   max-width: min(88%, calc(100% - var(--title-left, 0%) - 16px));
   overflow-wrap: break-word;
@@ -630,9 +650,12 @@
 .rm-title-screen .rm-title-logo-subtitle {
   position: absolute;
   z-index: 3;
-  font-family: var(--font-title-display);
-  font-size: 8px;
-  letter-spacing: 0.32em;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.14em;
+  text-rendering: optimizeSpeed;
   text-transform: uppercase;
   color: rgb(244 246 250);
   /* 부제는 가는 8px 글씨라 흐린 그늘만으로는 밝은 벽난로·산비탈·빗줄기에 묻혔다(장부 assembly #11·#21·#25·#28) — 또렷한 1px 테두리 + 넓은 그늘. */
@@ -668,8 +691,12 @@
   background: none;
   box-shadow: none;
   color: rgb(226 232 240 / 78%);
-  font-family: var(--font-title-menu);
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   letter-spacing: 0.08em;
+  text-rendering: optimizeSpeed;
   padding: 1px 4px 1px 12px;
   position: relative;
   /* 1px 검은 테두리 + 넓은 그늘 — 밝은 키아트·빗줄기 위에서도 글자 획이 떨어져 보인다(장부 assembly #19·#21·#25). */

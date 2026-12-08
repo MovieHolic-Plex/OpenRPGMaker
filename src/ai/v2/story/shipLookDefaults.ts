@@ -256,6 +256,7 @@ export function pickChip(
   avoid: ReadonlySet<string>,
   overrides: Project["charsetLabels"],
   project?: Pick<Project, "assets" | "database"> & Partial<Pick<Project, "maps">>,
+  actorText?: string,
 ): ChipPick | undefined {
   const hasUploaded = Boolean(
     overrides?.some((o) => o.spriteType === "uploaded")
@@ -277,15 +278,25 @@ export function pickChip(
   const modernPremise = !hasHistoricalOrFantasyTileset && (hasModernTileset || explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text)));
   const joseonPremise = !hasModernTileset && /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
   const nonHumanHero = /(고양이로\s*변한|고양이\s*탐정|고양이\s*주인공|슬라임이\s*된|슬라임이\s*되어|언데드\s*주인공|좀비\s*주인공|해골\s*주인공|몬스터\s*주인공|괴물\s*주인공)/iu.test(text);
-  const wantFemale = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|princess|girl|woman|female)/iu.test(text);
-  const wantMale = !wantFemale && /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|prince|boy|man|male)/iu.test(text);
+  const FEMALE_RE = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|성녀|무녀|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|서현|수빈|연화|클라라|클레어|노바|엘레나|리나|princess|girl|woman|female)/iu;
+  const MALE_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|prince|boy|man|male)/iu;
+  // 배우 본인 이름·직업(actorText)에서 성별을 먼저 판정한다 — 전체 premise 안의 동료 이름(클라라·엘레나) 때문에
+  // 남성 주인공(마르코·카시안)이 공주 칩(people3#3)으로 배정되던 JRPG R1 결함 방지.
+  const own = (actorText ?? "").trim();
+  const ownFemale = own ? FEMALE_RE.test(own) : false;
+  const ownMale = own ? (!ownFemale && MALE_RE.test(own)) : false;
+  const wantFemale = ownFemale || (!ownMale && FEMALE_RE.test(text));
+  const wantMale = ownMale || (!wantFemale && MALE_RE.test(text));
+  const piratePremise = /(해적|선장|항해|갑판|선원|범선|pirate|captain)/iu.test(text);
   const eraQueries = modernPremise
     ? (wantFemale ? ["현대 소녀", "현대 여성", "현대 학생", "citizens", "modern"] : ["현대 학생", "현대 청년", "현대 여성", "회사원", "시민", "modern"])
     : joseonPremise
-      ? (wantFemale ? ["여성", "소녀", "아가씨", "무희", "협녀", "조선"] : ["조선", "선비", "무사", "협객", "상인"])
+      ? (wantFemale ? ["여협", "무협 여성", "한복 여성", "무희", "협녀", "조선", "여성"] : ["무협", "조선", "선비", "무사", "협객", "상인"])
       : wantFemale
         ? ["공주", "왕녀", "소녀", "젊은 여성", "마법사"]
-        : [];
+        : wantMale
+          ? (piratePremise ? ["해적", "선장", "선원", "모험가", "검사", "청년 남성"] : ["기사", "검사", "모험가", "청년 남성", "용사"])
+          : [];
   const textQueries = trimmed ? [...new Set([...eraQueries, trimmed, ...specificTokens, ...genericTokens])] : [...eraQueries];
   const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean, allowFacelessEra = false): ChipPick | undefined => {
     for (const query of queries) {
@@ -378,14 +389,22 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     if (resId && typeof g?.pattern === "number") used.add(`${resId}#${decodeCharsetFrameIndex(g.pattern).characterIndex}`);
   }
   const out: string[] = [];
+  const MALE_HERO_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|prince|boy|man|male)/iu;
   for (const actor of party) {
     const fa = fActors.get(actor.id);
     if (!fa) continue;
-    const lookDefault = fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0);
-    const faceDefault = !!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId;
+    const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
+    const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
+    const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
+    const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
+      && (actor.characterIndex ?? 0) === 3
+      && MALE_HERO_RE.test(actorOwn);
+    const lookDefault = (fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
+      || isStalePrincessOnMale;
+    const faceDefault = (!!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
+      || (isStalePrincessOnMale && actor.faceResourceId === "easyrpg-faceset-people2-03");
     if (lookDefault) {
-      const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
-      const pick = pickChip(`${actor.name} ${nickname} ${premise}`, used, project.charsetLabels, project);
+      const pick = pickChip(`${actorOwn} ${premise}`, used, project.charsetLabels, project, actorOwn);
       if (pick) {
         actor.characterResourceId = pick.resourceId;
         actor.characterIndex = pick.index;

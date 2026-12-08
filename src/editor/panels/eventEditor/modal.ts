@@ -272,6 +272,11 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     unregisterModal(backdrop);
     disposeFocusTrap();
     document.body.classList.remove("event-editor-modal-open");
+    const toastStack = document.querySelector<HTMLElement>(".toast-stack");
+    if (toastStack) {
+      toastStack.style.top = "";
+      toastStack.style.bottom = "";
+    }
     document.body.append(restoreChip);
     restoreChip.focus({ preventScroll: true });
   };
@@ -662,6 +667,11 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     restoreChip.remove();
     // A discard decision can settle after its document was detached or replaced.
     ownerDocument.body.classList.remove("event-editor-modal-open");
+    const toastStack = ownerDocument.querySelector<HTMLElement>(".toast-stack");
+    if (toastStack) {
+      toastStack.style.top = "";
+      toastStack.style.bottom = "";
+    }
     clearEventCommandNavigation();
     const saved = event instanceof CustomEvent && event.detail?.saved === true;
     disposeWindowFullscreen();
@@ -817,7 +827,7 @@ function renderModalHeader(
       type: "text",
       // 이름을 아직 짓지 않은 옛 저작물은 빌려 쓰는 페이지 이름을 placeholder 로 보인다 — 맵이 부르는 이름이
       // 상자에 있어야 「이 상자가 그 이름을 정한다」가 읽힌다. 새 이벤트는 예시로 용도를 말한다.
-      placeholder: "이벤트 이름 (예: 촌장 할아버지)",
+      placeholder: "이벤트 이름 (예: 촌장)",
       "aria-label": "이벤트 이름",
       title: authoredName || borrowedName,
     },

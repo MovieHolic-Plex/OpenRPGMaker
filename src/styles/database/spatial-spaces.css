@@ -49,8 +49,8 @@
   min-height: 144px;
   outline: none;
   background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.7), transparent 40%),
-    var(--db-studio-well, #EEF2F6);
+    linear-gradient(180deg, color-mix(in srgb, var(--db-studio-surface) 35%, transparent), transparent 40%),
+    var(--db-studio-well);
   box-shadow: var(--db-studio-shadow, 0 1px 3px rgba(15, 23, 42, 0.08));
 }
 

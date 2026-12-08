@@ -1,4 +1,10 @@
 import "@/styles/database/left-props-pane.css";
+import {
+  BEODEUL_OBJECT_TILE_SIZE,
+  beodeulObjectImageUrl,
+  type BeodeulPlaceableObject,
+} from "@/assets/beodeulPlaceableObjects";
+import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { editorState } from "@/editor/editorState";
 import { renderTileCellsToCanvas } from "@/editor/harnessSuggestion/kitRender";
 import { filterProps, groupProps, propRecommendationContext, recommendProps, type PropChoice, type PropRecommendation } from "@/editor/propRecommendations";
@@ -15,6 +21,82 @@ const PAGE_SIZE = 6;
 const INTERACTIVE_GROUP = "interactive";
 /** 카드 한 줄 높이(그림 76 + 이름·여백) 근사 — 첫 페이지를 패널 높이만큼 채우는 데만 쓴다. */
 const CARD_ROW_PX = 132;
+const BEODEUL_THUMB_IMAGE_CACHE_LIMIT = 512;
+const beodeulThumbImages = new Map<string, HTMLImageElement>();
+
+function getBeodeulThumbImage(url: string): HTMLImageElement {
+  const cached = beodeulThumbImages.get(url);
+  if (cached) {
+    beodeulThumbImages.delete(url);
+    beodeulThumbImages.set(url, cached);
+    return cached;
+  }
+  const image = new Image();
+  image.decoding = "async";
+  image.src = url;
+  if (beodeulThumbImages.size >= BEODEUL_THUMB_IMAGE_CACHE_LIMIT) {
+    const oldest = beodeulThumbImages.keys().next().value;
+    if (oldest !== undefined) beodeulThumbImages.delete(oldest);
+  }
+  beodeulThumbImages.set(url, image);
+  return image;
+}
+
+/**
+ * `bd-object:*` 기물은 개별 PNG(`/assets/beodeul-objects/<id>.png`)가 원본이며, 타일셋 시트에는
+ * 수천 장 이식 베이크가 끝난 뒤에야 들어간다. 카드를 펼칠 때 베이크를 기다리면 빈 흰 칸이 되므로
+ * 개별 PNG 를 직접 로드해 로드 완료 즉시 캔버스에 그린다.
+ */
+function renderBeodeulObjectCanvas(
+  beodeul: BeodeulPlaceableObject,
+  widthTiles: number,
+  heightTiles: number,
+  scale: number,
+): HTMLCanvasElement {
+  const cellPx = BEODEUL_OBJECT_TILE_SIZE * scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(widthTiles * cellPx));
+  canvas.height = Math.max(1, Math.round(heightTiles * cellPx));
+  const context = canvas.getContext("2d");
+  if (!context) return canvas;
+  context.imageSmoothingEnabled = false;
+  const url = withInlineAsset(beodeulObjectImageUrl(beodeul));
+  const paint = (image: HTMLImageElement): void => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.imageSmoothingEnabled = false;
+    const drawW = image.naturalWidth > 0 ? Math.min(canvas.width, Math.max(1, Math.round(image.naturalWidth * scale))) : canvas.width;
+    const drawH = image.naturalHeight > 0 ? Math.min(canvas.height, Math.max(1, Math.round(image.naturalHeight * scale))) : canvas.height;
+    context.drawImage(image, 0, 0, drawW, drawH);
+    canvas.dataset.previewState = "ready";
+  };
+  const image = getBeodeulThumbImage(url);
+  if (image.complete && image.naturalWidth > 0) {
+    paint(image);
+  } else {
+    canvas.dataset.previewState = "pending";
+    image.addEventListener("load", () => paint(image), { once: true });
+    image.addEventListener("error", () => {
+      if (beodeulThumbImages.get(url) === image) beodeulThumbImages.delete(url);
+      canvas.dataset.previewState = "error";
+    }, { once: true });
+  }
+  return canvas;
+}
+
+function renderPropPreviewCanvas(choice: PropChoice, sourceTileset: TilesetDef, scale: number): HTMLCanvasElement {
+  if (choice.beodeul) {
+    return renderBeodeulObjectCanvas(choice.beodeul, choice.stamp.width, choice.stamp.height, scale);
+  }
+  return renderTileCellsToCanvas({
+    tileset: sourceTileset,
+    widthTiles: choice.stamp.width,
+    heightTiles: choice.stamp.height,
+    cells: choice.stamp.cells,
+    scale,
+    backgroundTile: null,
+    transparentBackground: true,
+  });
+}
 
 /** 첫 페이지 크기: 6장 고정 대신 패널이 보이는 높이를 채우는 만큼(두 줄 격자). */
 function pageSizeFor(pane: HTMLElement): number {
@@ -105,7 +187,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     const stamp = editorState.get().activePaletteStamp;
     const next = current();
     if (stamp?.source.tilesetId && (stamp.source.tilesetId !== next.tileset?.id
-      || stamp.source.tileSize !== next.map?.tileSize || stamp.source.tileSize !== next.tileset?.tileSize)) {
+      || (stamp.source.tileSize !== undefined && (stamp.source.tileSize !== next.map?.tileSize || stamp.source.tileSize !== next.tileset?.tileSize)))) {
       editorState.set({ activePaletteStamp: null });
     }
   }
@@ -135,11 +217,11 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     const { choice } = entry;
     const stamp = choice.stamp;
     const sourceTileset = tileset!;
-    const preview = renderTileCellsToCanvas({
-      tileset: sourceTileset, widthTiles: stamp.width, heightTiles: stamp.height, cells: stamp.cells,
-      scale: Math.min(3, 72 / (16 * Math.max(stamp.width, stamp.height))),
-      backgroundTile: null, transparentBackground: true,
-    });
+    const preview = renderPropPreviewCanvas(
+      choice,
+      sourceTileset,
+      Math.min(3, 72 / (16 * Math.max(stamp.width, stamp.height))),
+    );
     preview.setAttribute("aria-hidden", "true");
     return el("button", {
       class: "left-props-card",
@@ -156,7 +238,11 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
         // A stale button must never select a stamp from a different map's chipset.
         if (current().tileset !== sourceTileset) return;
         if (selected(choice)) {
-          editorState.set({ activePaletteStamp: null });
+          const curTool = editorState.get().tool;
+          editorState.set({
+            activePaletteStamp: null,
+            ...(curTool === "pan" ? { tool: "paint" } : {}),
+          });
           return;
         }
         if (editorState.get().layer === "event") editorState.set({ layer: stamp.cells[0]!.layer });
@@ -188,11 +274,11 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
       thumbsPainted = true;
       thumbs.append(...entries.slice(0, 3).map(({ choice }) => {
         const stamp = choice.stamp;
-        return renderTileCellsToCanvas({
-          tileset: sourceTileset, widthTiles: stamp.width, heightTiles: stamp.height, cells: stamp.cells,
-          scale: Math.min(1.5, 26 / (16 * Math.max(stamp.width, stamp.height))),
-          backgroundTile: null, transparentBackground: true,
-        });
+        return renderPropPreviewCanvas(
+          choice,
+          sourceTileset,
+          Math.min(1.5, 26 / (16 * Math.max(stamp.width, stamp.height))),
+        );
       }));
     };
     const details = el("details", {
@@ -372,6 +458,18 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
     else queueMicrotask(run);
   }
+  root.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const state = editorState.get();
+    if (state.activePaletteStamp === null && state.activeInteractivePropId === null) return;
+    if (event.target instanceof HTMLInputElement && event.target.value.length > 0) return;
+    event.preventDefault();
+    editorState.set({
+      activePaletteStamp: null,
+      activeInteractivePropId: null,
+      ...(state.tool === "pan" ? { tool: "paint" } : {}),
+    });
+  });
   let lastObservedEditor = editorState.get();
   const unsubscribeEditor = editorState.subscribe((state) => {
     const prev = lastObservedEditor;
@@ -379,10 +477,12 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     if (state.currentMapId !== prev.currentMapId || state.activePaletteStamp !== prev.activePaletteStamp) {
       clearForeignStamp();
     }
+    const stampChanged = state.activePaletteStamp !== prev.activePaletteStamp
+      || state.activeInteractivePropId !== prev.activeInteractivePropId;
+    if (stampChanged) syncSelection();
     if (
       state.currentMapId === prev.currentMapId
-      && state.activePaletteStamp === prev.activePaletteStamp
-      && state.activeInteractivePropId === prev.activeInteractivePropId
+      && !stampChanged
       && state.layer === prev.layer
     ) return;
     schedule();

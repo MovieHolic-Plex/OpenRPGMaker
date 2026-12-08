@@ -198,7 +198,7 @@
 .spatial-themes-chip.is-active {
   background: var(--db-studio-accent);
   border-color: var(--db-studio-accent);
-  color: var(--db-studio-surface);
+  color: var(--db-studio-on-accent);
   font-weight: 700;
 }
 
@@ -245,10 +245,11 @@
   border-color: var(--db-studio-accent);
 }
 
-/* 카드 상단 비주얼 커버 */
+/* 카드 상단 비주얼 커버 — 상단 30px 은 배지 전용 띠로 분리해 건물 픽셀아트 모서리를 가리지 않는다. */
 .spatial-theme-cover {
   position: relative;
-  height: 148px;
+  box-sizing: border-box;
+  height: 170px;
   background: repeating-conic-gradient(var(--spatial-checker-a) 0% 25%, var(--spatial-checker-b) 0% 50%) 0 0 / 16px 16px;
   border-bottom: 1px solid var(--db-studio-border-subtle);
   overflow: hidden;
@@ -256,13 +257,13 @@
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
   gap: 2px;
-  padding: 4px;
+  padding: 32px 4px 4px;
 }
 
 .spatial-theme-cover.has-scene {
   grid-template-columns: 1.45fr 1fr;
   grid-template-rows: repeat(2, 1fr);
-  padding: 0;
+  padding: 32px 0 0;
   gap: 2px;
 }
 
@@ -335,32 +336,36 @@
 
 .spatial-theme-badges {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  padding: 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  background: var(--db-studio-surface);
+  border-bottom: 1px solid var(--db-studio-border-subtle);
   pointer-events: none;
 }
 
 .spatial-theme-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 11px;
+  line-height: 1.35;
   font-weight: 700;
-  backdrop-filter: blur(6px);
-  background: rgba(15, 18, 26, 0.78);
-  color: #f4f6fb;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-2);
+  border: 1px solid var(--db-studio-border-default);
 }
 
 .spatial-theme-badge.is-used {
   background: var(--db-studio-accent);
-  color: var(--db-studio-surface);
+  color: var(--db-studio-on-accent);
   border-color: transparent;
 }
 
@@ -523,7 +528,7 @@
 .spatial-theme-btn.is-primary {
   background: var(--db-studio-accent);
   border-color: var(--db-studio-accent);
-  color: var(--db-studio-surface);
+  color: var(--db-studio-on-accent);
   font-weight: 700;
 }
 
@@ -601,7 +606,7 @@
 .spatial-theme-place-actions button.is-primary {
   background: var(--db-studio-accent);
   border-color: var(--db-studio-accent);
-  color: var(--db-studio-surface);
+  color: var(--db-studio-on-accent);
 }
 
 /* 대표 건물·소품 큐레이션 그리드 */
@@ -666,7 +671,7 @@
 
 .spatial-theme-obj-card small {
   padding: 2px 10px 0;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--db-studio-text-3);
 }
 
@@ -754,13 +759,17 @@
 }
 
 .spatial-theme-tileset-chip img,
-.spatial-theme-tileset-chip canvas {
+.spatial-theme-tileset-chip canvas,
+.spatial-theme-tileset-chip .tileset-list-thumb {
+  display: block;
+  flex: none;
   width: 24px;
   height: 24px;
   border-radius: 4px;
   object-fit: cover;
   object-position: top left;
   image-rendering: pixelated;
+  background: var(--db-studio-inset);
 }
 
 .spatial-theme-tileset-chip small {

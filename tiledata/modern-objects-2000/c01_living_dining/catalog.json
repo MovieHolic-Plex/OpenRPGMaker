@@ -1,0 +1,857 @@
+{
+  "category": "c01_living_dining",
+  "nameKo": "현대 거실·다이닝",
+  "total": 100,
+  "batches": {
+    "c01_b01": {
+      "title": "소파·리클라이너 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-sofa-fabric-3s",
+          "nameKo": "패브릭 3인 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oatmeal/beige 3-seat modern fabric sofa with plump seat cushions, low wooden legs, 2 accent throw pillows"
+        },
+        {
+          "id": "mo2k-c01-sofa-leather-3s",
+          "nameKo": "브라운 가죽 3인 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rich cognac brown tufted leather 3-seat sofa with rolled armrests and crisp specular highlights"
+        },
+        {
+          "id": "mo2k-c01-sofa-velvet-2s",
+          "nameKo": "에메랄드 벨벳 2인 소파",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep teal-emerald velvet loveseat with brass hairpin legs and scalloped stitched backrest"
+        },
+        {
+          "id": "mo2k-c01-sofa-sectional-l",
+          "nameKo": "L자 카우치 소파",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern charcoal-grey L-shaped sectional sofa with right-side chaise lounge and warm terracotta cushion"
+        },
+        {
+          "id": "mo2k-c01-sofa-modular-1s",
+          "nameKo": "모듈형 1인 암체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky cream boucle 1-seat lounge armchair with wide cushioned armrests and thick seat depth"
+        },
+        {
+          "id": "mo2k-c01-recliner-leather",
+          "nameKo": "가죽 리클라이너 체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush dark espresso leather recliner chair with thick headrest pillow and side lever"
+        },
+        {
+          "id": "mo2k-c01-ottoman-round",
+          "nameKo": "원형 패브릭 오토만",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Round tufted mustard-ochre fabric footstool ottoman with elliptical 3/4 top cushion and short wood feet"
+        },
+        {
+          "id": "mo2k-c01-ottoman-storage",
+          "nameKo": "수납형 직사각 오토만",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Rectangular navy-blue stitched leather storage ottoman bench with hinged padded top"
+        },
+        {
+          "id": "mo2k-c01-daybed-modern",
+          "nameKo": "모던 데이베드 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mid-century oak-frame daybed with sage mattress cushion and cylindrical bolster pillows on both ends"
+        },
+        {
+          "id": "mo2k-c01-beanbag-lounge",
+          "nameKo": "대형 빈백 라운지 체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slouchy warm-terracotta canvas beanbag lounge chair with soft cloth folds and grounded shadow"
+        }
+      ]
+    },
+    "c01_b02": {
+      "title": "TV장·미디어 콘솔·오디오 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-tv-stand-oak",
+          "nameKo": "원목 슬라이딩 TV장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mid-century warm oak lowboard TV console with slatted wood sliding doors, deep 6px top, tapered legs"
+        },
+        {
+          "id": "mo2k-c01-tv-oled-65",
+          "nameKo": "65인치 OLED TV & 장식장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Low matte-slate media console (deep 6px top + soundbar) topped with a SLIM 1-2px thin-bezel 65-inch glowing OLED TV"
+        },
+        {
+          "id": "mo2k-c01-tv-easel-stand",
+          "nameKo": "이젤 스탠드 프레임 TV",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Gallery-style thin flatscreen art TV displaying sunset painting on a wooden tripod easel stand (Class B slim screen)"
+        },
+        {
+          "id": "mo2k-c01-turntable-console",
+          "nameKo": "LP 턴테이블 오디오장",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Walnut vinyl record cabinet storing colorful LP spines below, topped with open dust-cover turntable spinning a black vinyl"
+        },
+        {
+          "id": "mo2k-c01-hifi-tower-spk",
+          "nameKo": "하이파이 톨보이 스피커",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek walnut-and-black floorstanding Hi-Fi tower speaker with dual gold-ring drivers and clean 4px top"
+        },
+        {
+          "id": "mo2k-c01-soundbar-sub",
+          "nameKo": "사운드바 & 우퍼 세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Matte-black Dolby soundbar paired beside a compact cube wireless subwoofer with subtle LED indicator"
+        },
+        {
+          "id": "mo2k-c01-console-gaming-tv",
+          "nameKo": "콘솔 게임기 TV 셋업",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern white-and-wood TV unit with next-gen white vertical game console, two controllers on top, slim thin-bezel TV showing RPG UI"
+        },
+        {
+          "id": "mo2k-c01-cd-vinyl-rack",
+          "nameKo": "LP·CD 수직 진열 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall 4-tier walnut record shelf packed with tilted vinyl sleeves, headphones hanging on side hook"
+        },
+        {
+          "id": "mo2k-c01-projector-table",
+          "nameKo": "미니 빔프로젝터 테이블",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact tripod side table holding a crisp white mini home-cinema projector with glowing glass lens"
+        },
+        {
+          "id": "mo2k-c01-retro-amp-stack",
+          "nameKo": "빈티지 진공관 앰프장",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brushed-silver vintage audio receiver with warm glowing VU meters & orange vacuum tubes atop a dark walnut rack"
+        }
+      ]
+    },
+    "c01_b03": {
+      "title": "커피테이블·사이드테이블·콘솔 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-coffee-tbl-wood",
+          "nameKo": "원목 거실 커피테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm walnut rectangular coffee table with deep 7px tabletop holding art book, ceramic mug, remote control, lower shelf"
+        },
+        {
+          "id": "mo2k-c01-coffee-tbl-glass",
+          "nameKo": "유리 상판 커피테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek chrome-frame tempered glass coffee table showing translucent sky sheen, magazine visible on lower oak shelf"
+        },
+        {
+          "id": "mo2k-c01-coffee-tbl-marble",
+          "nameKo": "대리석 원형 소파테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round cream-veined marble coffee table on matte gold geometric legs with small brass tray and candle"
+        },
+        {
+          "id": "mo2k-c01-coffee-tbl-lift",
+          "nameKo": "리프트업 수납 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern white-and-oak coffee table with raised tray surface holding a laptop and snack bowl"
+        },
+        {
+          "id": "mo2k-c01-side-tbl-round",
+          "nameKo": "원형 원목 협탁",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Small round oak side table with raised lip, teacup, and tripod splayed legs"
+        },
+        {
+          "id": "mo2k-c01-side-tbl-cshape",
+          "nameKo": "C자형 소파 사이드테이블",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim black-metal C-shaped slide-under side table with thin oak top holding smartphone and iced coffee"
+        },
+        {
+          "id": "mo2k-c01-nesting-tables",
+          "nameKo": "네스팅 이중 테이블",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Two overlapping round Scandinavian wood-and-white nesting tables at staggered heights"
+        },
+        {
+          "id": "mo2k-c01-entry-console",
+          "nameKo": "현관 대리석 콘솔테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim hallway console table with white marble top, black steel frame, ceramic vase, key tray, and woven basket below"
+        },
+        {
+          "id": "mo2k-c01-bar-cart-gold",
+          "nameKo": "골드 홈바 트롤리 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "2-tier brass rolling bar cart with crystal whiskey decanter, wine glasses, cocktail shaker, and caster wheels"
+        },
+        {
+          "id": "mo2k-c01-magazine-rack",
+          "nameKo": "원목 잡지 꽂이 스탠드",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "A-frame walnut and canvas sling magazine holder filled with colorful design magazines"
+        }
+      ]
+    },
+    "c01_b04": {
+      "title": "다이닝 테이블·식탁 의자 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-dining-tbl-6p",
+          "nameKo": "6인용 원목 식탁",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Generous 6-seat warm oak dining table with deep tabletop, woven table runner, fruit bowl, and solid square legs"
+        },
+        {
+          "id": "mo2k-c01-dining-tbl-4p",
+          "nameKo": "4인용 화이트 세라믹 식탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean 4-seat white ceramic-top dining table with oak trestle legs, place mats, and ceramic pitcher"
+        },
+        {
+          "id": "mo2k-c01-dining-tbl-round",
+          "nameKo": "원형 카페형 다이닝 식탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round 4-seat walnut pedestal dining table with small flower vase at center"
+        },
+        {
+          "id": "mo2k-c01-dining-chair-oak",
+          "nameKo": "원목 다이닝 체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Scandinavian curved-back oak dining chair with padded cream seat cushion and clean 3/4 legs"
+        },
+        {
+          "id": "mo2k-c01-dining-chair-uphol",
+          "nameKo": "패브릭 식탁 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern sage-green upholstered dining chair with slim black steel legs"
+        },
+        {
+          "id": "mo2k-c01-dining-bench",
+          "nameKo": "원목 다이닝 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Long solid-oak dining bench with 5px top plank, chamfered edge, and splayed wooden legs"
+        },
+        {
+          "id": "mo2k-c01-high-chair-baby",
+          "nameKo": "유아용 원목 하이체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Nordic wooden baby high chair with small white feeding tray, footrest, and splayed A-frame legs"
+        },
+        {
+          "id": "mo2k-c01-dining-set-4p",
+          "nameKo": "4인 식탁 풀세트(상차림)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Complete 4-seat dining table set with neatly tucked chairs, steaming stew pot, plates, and chopsticks on top"
+        },
+        {
+          "id": "mo2k-c01-breakfast-nook",
+          "nameKo": "미니 2인 브런치 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy 2-seat square bistro oak dining table with pancakes, orange juice, and warm sunlight highlight"
+        },
+        {
+          "id": "mo2k-c01-sideboard-buffet",
+          "nameKo": "다이닝 뷔페 사이드보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide walnut dining credenza with 3 cabinet doors, deep top displaying coffee pot, fruit basket, and framed print"
+        }
+      ]
+    },
+    "c01_b05": {
+      "title": "장식장·책장·벽난로·수납장 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-bookcase-tall",
+          "nameKo": "원목 5단 거실 책장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall 5-shelf warm oak bookcase packed with colorful books, bookends, and small trailing ivy plant"
+        },
+        {
+          "id": "mo2k-c01-display-vitrine",
+          "nameKo": "유리 피규어 장식장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall glass-door collector display cabinet with warm LED downlight illuminating miniature models and trophies"
+        },
+        {
+          "id": "mo2k-c01-china-cabinet",
+          "nameKo": "식기 유리 찬장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic cream-painted upper glass hutch cabinet displaying blue-and-white porcelain plates and tea sets"
+        },
+        {
+          "id": "mo2k-c01-modular-cube-3x3",
+          "nameKo": "3×3 모듈 큐브 수납장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern white 3x3 cube shelving unit mixing woven rattan baskets, vinyl records, and decor pieces"
+        },
+        {
+          "id": "mo2k-c01-fireplace-modern",
+          "nameKo": "모던 전기 벽난로장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white-marble-and-slate modern fireplace mantel with glowing orange ember hearth and framed art above"
+        },
+        {
+          "id": "mo2k-c01-wall-shelf-unit",
+          "nameKo": "우드 스틸 랙 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open matte-black steel ladder shelf with 4 oak planks holding plants, speakers, and ceramics"
+        },
+        {
+          "id": "mo2k-c01-chest-living",
+          "nameKo": "미드센추리 6칸 서랍장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm teak 6-drawer living room chest with brass pulls, deep tabletop holding lamp and ceramic bust"
+        },
+        {
+          "id": "mo2k-c01-shoe-cabinet-ent",
+          "nameKo": "현관 신발장 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Entryway slatted-wood shoe storage cabinet with cushioned bench top and umbrella stand beside it"
+        },
+        {
+          "id": "mo2k-c01-umbrella-stand",
+          "nameKo": "세라믹 우산꽂이",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Fluted navy-ceramic entryway umbrella stand holding a clear vinyl umbrella and a red folded umbrella"
+        },
+        {
+          "id": "mo2k-c01-coat-rack-tree",
+          "nameKo": "원목 스탠드 옷걸이",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall turned-wood coat tree stand draped with a beige trench coat, scarf, and tote bag on top hooks"
+        }
+      ]
+    },
+    "c01_b06": {
+      "title": "거실 조명·가전·공조 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-lamp-arc-floor",
+          "nameKo": "아치형 플로어 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic mid-century curved brass arc floor lamp with heavy marble base and glowing warm dome shade"
+        },
+        {
+          "id": "mo2k-c01-lamp-tripod-wood",
+          "nameKo": "삼각대 패브릭 장스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Warm oak tripod floor lamp with cylindrical cream linen shade casting a soft top glow"
+        },
+        {
+          "id": "mo2k-c01-lamp-mushroom",
+          "nameKo": "머쉬룸 테이블 램프",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Glossy amber-orange mid-century glass mushroom lamp on a compact base"
+        },
+        {
+          "id": "mo2k-c01-ac-stand-tower",
+          "nameKo": "스탠드형 타워 에어컨",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek matte-white cylindrical-front Korean tower air conditioner with dual circular air vents and cyan temp LED"
+        },
+        {
+          "id": "mo2k-c01-air-purifier",
+          "nameKo": "원통형 공기청정기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern white perforated cylindrical air purifier with top circular grille and glowing green air-quality ring"
+        },
+        {
+          "id": "mo2k-c01-robot-vac-dock",
+          "nameKo": "로봇청소기 & 클린스테이션",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact white auto-empty docking tower with sleek circular matte-black robot vacuum docked at base"
+        },
+        {
+          "id": "mo2k-c01-humidifier-tower",
+          "nameKo": "타워형 가습기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim white ultrasonic mist humidifier with subtle cool blue water-level window and fine mist top"
+        },
+        {
+          "id": "mo2k-c01-fan-standing",
+          "nameKo": "모던 스탠드 선풍기",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Minimalist matte-white standing circulator fan with slim pole, round caged blades, and weighted round base"
+        },
+        {
+          "id": "mo2k-c01-heater-oil",
+          "nameKo": "라디에이터 전기 히터",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic cream finned oil-filled electric space heater on caster wheels with amber power switch"
+        },
+        {
+          "id": "mo2k-c01-dehumidifier",
+          "nameKo": "이동식 제습기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact boxy white-and-silver portable dehumidifier with top louvre vent, handle, and water tank window"
+        }
+      ]
+    },
+    "c01_b07": {
+      "title": "실내 대형 화분·플랜테리어 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-plant-monstera",
+          "nameKo": "대형 몬스테라 화분",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Lush fenestrated Monstera deliciosa with layered broad tropical leaves in a fluted terracotta pot"
+        },
+        {
+          "id": "mo2k-c01-plant-fiddle-fig",
+          "nameKo": "떡갈고무나무 대형 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall indoor Fiddle-Leaf Fig tree with sculpted broad green leaf clusters in a woven seagrass basket"
+        },
+        {
+          "id": "mo2k-c01-plant-olive-tree",
+          "nameKo": "실내 올리브나무 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Graceful silvery-green indoor olive tree in a cream stoneware pot on a low wooden plant stand"
+        },
+        {
+          "id": "mo2k-c01-plant-palm-areca",
+          "nameKo": "아레카야자 실내 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Feathery arching Areca palm fronds bursting from a matte-white cylindrical planter"
+        },
+        {
+          "id": "mo2k-c01-plant-snake",
+          "nameKo": "산세베리아 화분",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Upright sword-shaped variegated snake plant leaves in a minimalist concrete pot"
+        },
+        {
+          "id": "mo2k-c01-plant-cactus-tall",
+          "nameKo": "대형 선인장 테라코타",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sculptural ribbed columnar cactus with side arm in a warm clay pot topped with white pebbles"
+        },
+        {
+          "id": "mo2k-c01-plant-stand-3tier",
+          "nameKo": "3단 원목 화분 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stepped wooden plant stand holding trailing pothos, succulent pot, and small ceramic watering can"
+        },
+        {
+          "id": "mo2k-c01-plant-terrarium",
+          "nameKo": "대형 유리 테라리움",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glass geometric dome terrarium on walnut stand containing lush moss, ferns, and mini pebbles"
+        },
+        {
+          "id": "mo2k-c01-vase-pampas",
+          "nameKo": "팜파스 대형 바닥 화병",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tall matte-cream ceramic floor vase filled with fluffy warm-beige pampas grass plumes"
+        },
+        {
+          "id": "mo2k-c01-aquarium-living",
+          "nameKo": "대형 수초 어항 수조장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern dark-oak cabinet supporting a bright cyan-lit planted freshwater aquarium with driftwood and tiny neon fish"
+        }
+      ]
+    },
+    "c01_b08": {
+      "title": "거실 벽면 장식·시계·아트·커튼 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-art-frame-large",
+          "nameKo": "대형 추상화 액자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large slim-oak framed modern abstract canvas painting in terracotta, navy, and cream tones"
+        },
+        {
+          "id": "mo2k-c01-art-triptych",
+          "nameKo": "3연작 갤러리 월 액자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three aligned slim-framed botanical and landscape prints forming a curated gallery wall"
+        },
+        {
+          "id": "mo2k-c01-mirror-arch-wall",
+          "nameKo": "아치형 골드 벽거울",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Arched brass-framed living room wall mirror with clean diagonal glass reflection sheen"
+        },
+        {
+          "id": "mo2k-c01-clock-pendulum",
+          "nameKo": "모던 벽걸이 진자시계",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Minimalist walnut-and-brass wall clock with crisp white dial and small brass pendulum"
+        },
+        {
+          "id": "mo2k-c01-clock-round-big",
+          "nameKo": "대형 미니멀 원형 벽시계",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Crisp oversized matte-white round wall clock with bold hands and warm oak rim"
+        },
+        {
+          "id": "mo2k-c01-curtain-sheer",
+          "nameKo": "쉬폰 이중 커튼(좌우)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Floor-to-ceiling pleated warm-linen drape framing airy sunlit sheer curtains on a slim rod"
+        },
+        {
+          "id": "mo2k-c01-blinds-wood",
+          "nameKo": "우드 베네시안 블라인드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm walnut slatted window blinds partially tilted with sunlit horizontal highlight lines"
+        },
+        {
+          "id": "mo2k-c01-wall-shelves-deco",
+          "nameKo": "벽걸이 무지주 선반",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Floating oak wall shelf holding tiny trailing ivy, framed postcard, and ceramic candle"
+        },
+        {
+          "id": "mo2k-c01-tapestry-woven",
+          "nameKo": "마크라메 월 행잉",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Handwoven cream-and-ochre macrame fiber wall hanging suspended from a wooden dowel"
+        },
+        {
+          "id": "mo2k-c01-wall-tv-mount",
+          "nameKo": "벽걸이 75인치 시네마 TV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ultra-thin wall-mounted 75-inch flatscreen OLED TV displaying atmospheric city nightscape"
+        }
+      ]
+    },
+    "c01_b09": {
+      "title": "러그·홈카페·취미·반려동물 거실 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-rug-persian-lg",
+          "nameKo": "빈티지 패턴 거실 러그",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Flat floor-layer warm rust-and-navy woven Persian living room rug with subtle fringed edges"
+        },
+        {
+          "id": "mo2k-c01-rug-checker-mod",
+          "nameKo": "모던 체커보드 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flat floor-layer cream-and-sage plush checkerboard tufted living room rug"
+        },
+        {
+          "id": "mo2k-c01-rug-jute-round",
+          "nameKo": "원형 라탄 황마 러그",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flat floor-layer braided natural-jute circular rug with concentric woven texture"
+        },
+        {
+          "id": "mo2k-c01-piano-upright",
+          "nameKo": "거실 업라이트 피아노",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glossy ebony-black upright piano with sheet music stand, crisp ivory keys, brass pedals, and matching bench"
+        },
+        {
+          "id": "mo2k-c01-guitar-stand-amp",
+          "nameKo": "어쿠스틱 기타 & 미니앰프",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Warm spruce acoustic guitar resting on an A-frame stand beside a vintage tweed practice amp"
+        },
+        {
+          "id": "mo2k-c01-cat-tower-wood",
+          "nameKo": "원목 대형 캣타워",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Multi-level birch wood cat tree with sisal scratching posts, clear acrylic bowl, and cozy top perch"
+        },
+        {
+          "id": "mo2k-c01-dog-bed-plush",
+          "nameKo": "반려견 쿠션 침대",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Bolstered oatmeal-and-navy plush dog bed with small squeaky bone toy tucked inside"
+        },
+        {
+          "id": "mo2k-c01-homecafe-cart",
+          "nameKo": "홈카페 캡슐 머신장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact oak home-cafe sideboard holding espresso capsule machine, ceramic mugs, and syrup bottles"
+        },
+        {
+          "id": "mo2k-c01-wine-cooler-mini",
+          "nameKo": "가정용 미니 와인셀러",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black glass-door wine fridge showing glowing warm-lit wooden racks with wine bottles inside"
+        },
+        {
+          "id": "mo2k-c01-boardgame-table",
+          "nameKo": "보드게임 세팅 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm square wood table set mid-game with colorful board map, wooden meeples, dice, and snack bowls"
+        }
+      ]
+    },
+    "c01_b10": {
+      "title": "거실 생활 소품·쿠션·스툴·파티션 10종",
+      "items": [
+        {
+          "id": "mo2k-c01-folding-screen",
+          "nameKo": "라탄 3단 접이식 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3-panel arched oak-and-cane rattan folding room divider standing in gentle zig-zag depth"
+        },
+        {
+          "id": "mo2k-c01-floor-cushion-set",
+          "nameKo": "좌식 방석 & 미니 소반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low round Korean/Japanese tea table flanked by two plump indigo and mustard floor cushions"
+        },
+        {
+          "id": "mo2k-c01-basket-blanket",
+          "nameKo": "담요 라탄 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Woven seagrass laundry/throw basket overflowing with a folded chunky knit cream blanket"
+        },
+        {
+          "id": "mo2k-c01-stool-wooden",
+          "nameKo": "스태킹 원목 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist round birch 4-legged stool with crisp 4px top seat and angled legs"
+        },
+        {
+          "id": "mo2k-c01-massage-chair",
+          "nameKo": "프리미엄 안마의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted champagne-and-espresso full-body robotic massage chair with footrest and side control panel"
+        },
+        {
+          "id": "mo2k-c01-diffuser-tray",
+          "nameKo": "디퓨저 & 캔들 트레이",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Small oval marble tray holding reed diffuser bottle, lit pillar candle, and miniature ceramic dish"
+        },
+        {
+          "id": "mo2k-c01-globe-stand",
+          "nameKo": "앤틱 스탠드 지구본",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Floor-standing brass-meridian vintage world globe on a turned walnut tripod stand"
+        },
+        {
+          "id": "mo2k-c01-trash-bin-modern",
+          "nameKo": "센서형 스테인리스 휴지통",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sleek brushed-steel rectangular smart trash bin with dark sensor lid"
+        },
+        {
+          "id": "mo2k-c01-wall-intercom",
+          "nameKo": "거실 스마트 월패드",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Flush-mounted modern Korean apartment smart home wallpad screen with glowing home UI"
+        },
+        {
+          "id": "mo2k-c01-tea-set-tray",
+          "nameKo": "다도 티세트 원목 쟁반",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Rectangular walnut serving tray holding ceramic teapot, two matching teacups, and small wagashi plate"
+        }
+      ]
+    }
+  }
+}

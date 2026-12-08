@@ -62,7 +62,7 @@
 .hub-menu .acc { color: var(--hub-accent); }
 .hub-menu .gain { color: var(--hub-gain); }
 .hub-menu .loss, .hub-menu .st { color: var(--hub-loss); }
-.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hub-menu .wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .hub-menu .hand {
   display: inline-block; width: 12px; height: 8px; flex: none; visibility: hidden;
@@ -122,8 +122,9 @@
 .hub-menu .hub-tile-line { display: flex; gap: 2px; align-items: center; }
 .hub-menu .hub-tile-state { display: flex; justify-content: space-between; }
 .hub-menu .hub-sys { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 6px; overflow-y: auto; scrollbar-width: none; }
-.hub-menu .hub-sys .info { display: flex; gap: 8px; min-width: 0; }
-.hub-menu .hub-sys .info .tm { margin-left: auto; }
+.hub-menu .hub-sys .info { display: flex; gap: 8px; min-width: 0; align-items: baseline; }
+.hub-menu .hub-sys .info > :first-child { flex-shrink: 0; white-space: nowrap; }
+.hub-menu .hub-sys .info .tm { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
 .hub-menu .hub-sys .btns { display: flex; flex-wrap: wrap; gap: 2px 3px; }
 .hub-menu .hub-sys .btns button { padding: 1px 3px; box-shadow: inset 0 0 0 1px var(--hub-line); color: var(--hub-dim); }
 .hub-menu .hub-sys .btns button.hub-foc { color: var(--hub-ink); }

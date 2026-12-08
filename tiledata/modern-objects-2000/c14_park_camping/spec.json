@@ -1,0 +1,3167 @@
+{
+  "packId": "mo2k-c14-park-camping",
+  "title": "현대 오브젝트 2000 C14 — 공원·놀이터·캠핑·해변 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (공원·놀이터·캠핑·해변, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C14 (공원·놀이터·캠핑·해변), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c14",
+    "3/4",
+    "object-gen-v2",
+    "야외",
+    "공원",
+    "놀이터",
+    "캠핑"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c14-park-bench-wood",
+      "name": "공원 클래식 원목·주철 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 클래식 원목·주철 벤치 (공원·놀이터·캠핑·해변 · c14_b01) — Classic slatted warm-oak and black scrolled cast-iron park bench with a forgotten newspaper and coffee cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 클래식 원목·주철 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-pergola-vine",
+      "name": "공원 등나무 덩굴 파고라 쉼터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 등나무 덩굴 파고라 쉼터 (공원·놀이터·캠핑·해변 · c14_b01) — Sun-dappled cedar garden pergola arbor draped with lush green vines and purple wisteria blossoms shading a bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 등나무 덩굴 파고라 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-fountain-tier",
+      "name": "공원 광장 2단 석재 분수대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 광장 2단 석재 분수대 (공원·놀이터·캠핑·해변 · c14_b01) — Carved limestone two-tier circular park plaza fountain sparkling with arcing blue water jets and white foam ripples",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 광장 2단 석재 분수대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-gazebo-hex",
+      "name": "호수공원 팔각 목재 정자 쉼터",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "호수공원 팔각 목재 정자 쉼터 (공원·놀이터·캠핑·해변 · c14_b01) — Inviting park wooden pavilion shelter with tiled shingled roof, carved corner posts, and shaded seating railing",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "호수공원 팔각 목재 정자 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-picnic-tbl",
+      "name": "공원 피크닉 테이블 & 도시락 바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 피크닉 테이블 & 도시락 바구니 (공원·놀이터·캠핑·해변 · c14_b01) — Sturdy pine park picnic table with red-checkered cloth runner, woven picnic basket, fruit, and drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 피크닉 테이블 & 도시락 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-lamp-classic",
+      "name": "산책로 클래식 2구 글로브 공원등",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "산책로 클래식 2구 글로브 공원등 (공원·놀이터·캠핑·해변 · c14_b01) — Dark-green cast-iron Victorian park promenade lamp post topped with twin warm-glowing milk-glass globes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "산책로 클래식 2구 글로브 공원등"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-map-board",
+      "name": "공원 산책로 종합안내 지도판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 산책로 종합안내 지도판 (공원·놀이터·캠핑·해변 · c14_b01) — Timber-roofed wooden park trailhead directory board showing green park paths, lake, restrooms, and red marker",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 산책로 종합안내 지도판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-water-fnt",
+      "name": "공원 석재 음수대 & 반려견 급수볼",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 석재 음수대 & 반려견 급수볼 (공원·놀이터·캠핑·해변 · c14_b01) — Natural stone-column park drinking fountain with gleaming chrome spout and low ground-level dog water dish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 석재 음수대 & 반려견 급수볼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-trash-wood",
+      "name": "공원 목재 슬랫 분리수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 목재 슬랫 분리수거함 (공원·놀이터·캠핑·해변 · c14_b01) — Clean cedar-slatted steel municipal park dual recycling & general waste bin blending with nature",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 목재 슬랫 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-birdhouse-p",
+      "name": "공원 나무 새집 기둥 & 모이통",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 나무 새집 기둥 & 모이통 (공원·놀이터·캠핑·해변 · c14_b01) — Charming painted pastel-green wooden park birdhouse & seed feeder mounted atop a rustic timber post",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 나무 새집 기둥 & 모이통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-swing-2seat",
+      "name": "놀이터 2인용 A프레임 그네",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이터 2인용 A프레임 그네 (공원·놀이터·캠핑·해변 · c14_b02) — Playful sky-blue and yellow tubular steel playground A-frame swing set with twin hanging chains and rubber seats",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 2인용 A프레임 그네"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-slide-tower",
+      "name": "놀이터 조합놀이대 미끄럼틀 타워",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이터 조합놀이대 미끄럼틀 타워 (공원·놀이터·캠핑·해변 · c14_b02) — Colorful red, yellow, and blue playground slide tower with ladder steps, lookout platform, and curved yellow chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 조합놀이대 미끄럼틀 타워"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-seesaw-2p",
+      "name": "놀이터 2인용 원색 시소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "놀이터 2인용 원색 시소 (공원·놀이터·캠핑·해변 · c14_b02) — Classic tilted crimson-and-yellow playground seesaw teeter-totter beam with steel handgrips and tire bumpers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 2인용 원색 시소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-spring-ridr",
+      "name": "놀이터 오리·말 스프링 흔들놀이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "놀이터 오리·말 스프링 흔들놀이 (공원·놀이터·캠핑·해변 · c14_b02) — Pair of adorable bright yellow duck and red pony coil-spring playground toddler rocker rides",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 오리·말 스프링 흔들놀이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-sandbox-toy",
+      "name": "놀이터 모래놀이터 & 모래성·버킷",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "놀이터 모래놀이터 & 모래성·버킷 (공원·놀이터·캠핑·해변 · c14_b02) — Timber-framed playground square sandpit featuring a tiny sculpted sandcastle, red plastic bucket, and yellow shovel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 모래놀이터 & 모래성·버킷"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-jungle-gym",
+      "name": "놀이터 무지개 돔 정글짐 클라이머",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이터 무지개 돔 정글짐 클라이머 (공원·놀이터·캠핑·해변 · c14_b02) — Geodesic playground climbing dome frame painted in cheerful primary red, yellow, and teal steel struts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 무지개 돔 정글짐 클라이머"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-merry-go-r",
+      "name": "놀이터 회전무대 뺑뺑이(메리고라운드)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "놀이터 회전무대 뺑뺑이(메리고라운드) (공원·놀이터·캠핑·해변 · c14_b02) — Classic colorful segmented steel playground merry-go-round spinner platform with curved safety grab rails",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 회전무대 뺑뺑이(메리고라운드)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-monkey-bars",
+      "name": "놀이터 구름사다리(몽키바)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이터 구름사다리(몽키바) (공원·놀이터·캠핑·해변 · c14_b02) — Arched green-and-yellow tubular steel playground overhead monkey-bar ladder with side climbing rungs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 구름사다리(몽키바)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-zipline-st",
+      "name": "놀이터 짚라인 출발대 & 밧줄그네",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이터 짚라인 출발대 & 밧줄그네 (공원·놀이터·캠핑·해변 · c14_b02) — Timber-and-steel adventure playground mini-zipline launch post with hanging red disc seat and safety rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이터 짚라인 출발대 & 밧줄그네"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-play-rules-sign",
+      "name": "어린이놀이터 안전수칙 안내판 & 벤치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "어린이놀이터 안전수칙 안내판 & 벤치 (공원·놀이터·캠핑·해변 · c14_b02) — Bright colorful playground entrance safety-rules notice post beside a cheerful pastel parent bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "어린이놀이터 안전수칙 안내판 & 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-outdoor-airwalk",
+      "name": "공원 야외운동기구 하늘걷기(워킹)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 야외운동기구 하늘걷기(워킹) (공원·놀이터·캠핑·해변 · c14_b03) — Iconic Korean neighborhood park bright-blue and yellow outdoor steel air-walker elliptical fitness station",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 야외운동기구 하늘걷기(워킹)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-outdoor-twister",
+      "name": "공원 야외 허리돌리기 & 역기 기구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 야외 허리돌리기 & 역기 기구 (공원·놀이터·캠핑·해변 · c14_b03) — Classic Korean park triple-disc waist-twister rotary outdoor exercise stand in cheerful yellow and forest green",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 야외 허리돌리기 & 역기 기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-outdoor-situp",
+      "name": "공원 야외 윗몸일으키기 & 평행봉",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 야외 윗몸일으키기 & 평행봉 (공원·놀이터·캠핑·해변 · c14_b03) — Sloped outdoor park steel sit-up bench paired with green-and-yellow chest-press dip bars",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 야외 윗몸일으키기 & 평행봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-outdoor-pullup",
+      "name": "공원 철봉·등지압기 세트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 철봉·등지압기 세트 (공원·놀이터·캠핑·해변 · c14_b03) — Outdoor fitness-park steel pull-up frame paired with a wooden-roller back-massage acupressure station",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 철봉·등지압기 세트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-foot-acupressure",
+      "name": "공원 지압 보행로 발마사지 돌길",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 지압 보행로 발마사지 돌길 (공원·놀이터·캠핑·해변 · c14_b03) — Textured pebble-inlaid park barefoot foot-acupressure reflexology walkway bordered by wood handrail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 지압 보행로 발마사지 돌길"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-dogpark-agility",
+      "name": "반려견 놀이터 어질리티 A프레임·허들",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "반려견 놀이터 어질리티 A프레임·허들 (공원·놀이터·캠핑·해변 · c14_b03) — Playful dog-park agility obstacle course featuring a blue-and-yellow A-frame ramp and striped jump hoop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "반려견 놀이터 어질리티 A프레임·허들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-dogpark-waste-st",
+      "name": "공원 반려견 배변봉투함 & 목줄걸이",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 반려견 배변봉투함 & 목줄걸이 (공원·놀이터·캠핑·해변 · c14_b03) — Green municipal dog-park waste bag dispenser & disposal post stamped with white paw icon and leash hook",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 반려견 배변봉투함 & 목줄걸이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-chess-table",
+      "name": "공원 석재 장기·체스 테이블 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 석재 장기·체스 테이블 세트 (공원·놀이터·캠핑·해변 · c14_b03) — Outdoor granite park game table inlaid with a crisp checkered board, tiny pieces, and twin stone stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 석재 장기·체스 테이블 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-air-duster-trail",
+      "name": "등산로 입구 흙먼지털이기 에어건",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "등산로 입구 흙먼지털이기 에어건 (공원·놀이터·캠핑·해변 · c14_b03) — Iconic Korean hiking-trail entrance green compressed-air shoe-dust blower station with twin coiled hoses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "등산로 입구 흙먼지털이기 에어건"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-trail-signpost",
+      "name": "등산로 정상·약수터 목재 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "등산로 정상·약수터 목재 이정표 (공원·놀이터·캠핑·해변 · c14_b03) — Rustic carved timber mountain-trail mileage signpost pointing toward Summit, Spring Water, and Restroom",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "등산로 정상·약수터 목재 이정표"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-dome-tent",
+      "name": "캠핑 4인용 돔 텐트(올리브·탄)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "캠핑 4인용 돔 텐트(올리브·탄) (공원·놀이터·캠핑·해변 · c14_b04) — Cozy olive-green and warm-tan modern 4-person camping dome tent with zipped mesh doorway and glowing interior lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 4인용 돔 텐트(올리브·탄)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-bell-glamp",
+      "name": "감성 글램핑 화이트 면 벨텐트",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "감성 글램핑 화이트 면 벨텐트 (공원·놀이터·캠핑·해변 · c14_b04) — Instagrammable cream-canvas conical glamping bell tent strung with warm fairy lights, entrance rug, and wooden crate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "감성 글램핑 화이트 면 벨텐트"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-aframe-tent",
+      "name": "미니멀 오렌지 백패킹 삼각 텐트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미니멀 오렌지 백패킹 삼각 텐트 (공원·놀이터·캠핑·해변 · c14_b04) — Crisp burnt-orange and navy compact A-frame backpacking tent staked neatly with guy lines and sleeping pad",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "미니멀 오렌지 백패킹 삼각 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-tarp-canopy",
+      "name": "캠핑 대형 렉타 타프 그늘막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "캠핑 대형 렉타 타프 그늘막 (공원·놀이터·캠핑·해변 · c14_b04) — Elevated tan waterproof camping sun tarp canopy pitched on tall steel poles shading a cozy outdoor basecamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 대형 렉타 타프 그늘막"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-hammock-std",
+      "name": "감성 캠핑 스탠드 스트라이프 해먹",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "감성 캠핑 스탠드 스트라이프 해먹 (공원·놀이터·캠핑·해변 · c14_b04) — Freestanding wooden/steel hammock frame suspending a colorful woven terracotta-and-teal striped cotton hammock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "감성 캠핑 스탠드 스트라이프 해먹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-folding-set",
+      "name": "캠핑 롤테이블 & 릴렉스체어 2개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 롤테이블 & 릴렉스체어 2개 (공원·놀이터·캠핑·해변 · c14_b04) — Slatted wooden roll-top camping table flanked by two khaki canvas folding camp chairs, enamel mugs, and lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 롤테이블 & 릴렉스체어 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-cot-sleeping",
+      "name": "캠핑 야전침대 & 침낭·랜턴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 야전침대 & 침낭·랜턴 (공원·놀이터·캠핑·해변 · c14_b04) — Elevated khaki folding camp cot topped with a puffy mustard-and-navy down sleeping bag and travel pillow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 야전침대 & 침낭·랜턴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-car-awning",
+      "name": "차박용 감성 루프 어닝 & 폴딩박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차박용 감성 루프 어닝 & 폴딩박스 (공원·놀이터·캠핑·해변 · c14_b04) — Organized car-camping gear stack of olive-green folding cargo boxes with wood tabletop, coffee dripper, and mat",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "차박용 감성 루프 어닝 & 폴딩박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-garland-pl",
+      "name": "캠핑장 감성 알전구·삼각가랜드 폴",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "캠핑장 감성 알전구·삼각가랜드 폴 (공원·놀이터·캠핑·해변 · c14_b04) — Pair of slim black camp lantern poles stringing warm glowing Edison string bulbs and colorful cloth pennants",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑장 감성 알전구·삼각가랜드 폴"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-shower-tent",
+      "name": "캠핑장 팝업 간이 샤워·탈의 텐트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "캠핑장 팝업 간이 샤워·탈의 텐트 (공원·놀이터·캠핑·해변 · c14_b04) — Tall slender teal-and-grey vertical pop-up outdoor camping privacy changing/shower tent with rolled door flap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑장 팝업 간이 샤워·탈의 텐트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-firepit-log",
+      "name": "불멍 스틸 화로대 & 활활 타는 장작",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불멍 스틸 화로대 & 활활 타는 장작 (공원·놀이터·캠핑·해변 · c14_b05) — Black cast-iron tripod camping firepit blazing with bright orange-gold flames, glowing embers, and stacked firewood",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "불멍 스틸 화로대 & 활활 타는 장작"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-bbq-weber",
+      "name": "원형 숯불 바비큐 그릴(고기·소시지)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 숯불 바비큐 그릴(고기·소시지) (공원·놀이터·캠핑·해변 · c14_b05) — Classic glossy-black kettle charcoal BBQ grill with open lid revealing sizzling steaks, sausages, corn, and smoke",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "원형 숯불 바비큐 그릴(고기·소시지)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-kitchen-tbl",
+      "name": "캠핑 투버너 키친테이블 & 조리도구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 투버너 키친테이블 & 조리도구 (공원·놀이터·캠핑·해변 · c14_b05) — Folding outdoor camping kitchen unit with dual-burner gas stove, cast-iron skillet, hanging ladle rack, and wash basin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 투버너 키친테이블 & 조리도구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-cooler-ice",
+      "name": "캠핑 대용량 하드 아이스박스 & 워터저그",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 대용량 하드 아이스박스 & 워터저그 (공원·놀이터·캠핑·해변 · c14_b05) — Rugged tan heavy-duty rotomolded camp cooler chest paired with a classic stainless-and-teal insulated water jug",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 대용량 하드 아이스박스 & 워터저그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-wood-stack",
+      "name": "캠핑장 장작 보관 랙 & 손도끼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑장 장작 보관 랙 & 손도끼 (공원·놀이터·캠핑·해변 · c14_b05) — Neat steel rack stacked high with split birch & oak firewood logs beside a chopping stump with embedded hatchet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑장 장작 보관 랙 & 손도끼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-wagon-cart",
+      "name": "캠핑 접이식 만능 웨건 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 접이식 만능 웨건 카트 (공원·놀이터·캠핑·해변 · c14_b05) — All-terrain khaki-and-black folding camping utility wagon piled high with rolled sleeping bags, lantern, and cooler",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 접이식 만능 웨건 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-lantern-std",
+      "name": "감성 캠핑 랜턴 스탠드 & 가스랜턴",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "감성 캠핑 랜턴 스탠드 & 가스랜턴 (공원·놀이터·캠핑·해변 · c14_b05) — Slender tripod camp lantern hanger suspending a warm glowing brass-and-glass vintage camping lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "감성 캠핑 랜턴 스탠드 & 가스랜턴"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-dutch-oven",
+      "name": "삼각대 모닥불 더치오븐 솥 요리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "삼각대 모닥불 더치오븐 솥 요리 (공원·놀이터·캠핑·해변 · c14_b05) — Black iron camping tripod suspending a steaming cast-iron Dutch oven pot over glowing wood coals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "삼각대 모닥불 더치오븐 솥 요리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-gear-shelf",
+      "name": "캠핑 우드 3단 선반(코펠·버너·머그)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 우드 3단 선반(코펠·버너·머그) (공원·놀이터·캠핑·해변 · c14_b05) — Folding wooden X-frame camp rack neatly displaying stacked titanium mugs, kettle, spice jars, and camp speaker",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 우드 3단 선반(코펠·버너·머그)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-site-sign",
+      "name": "캠핑장 사이트 번호판 & 배전함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑장 사이트 번호판 & 배전함 (공원·놀이터·캠핑·해변 · c14_b05) — Rustic wooden campsite pitch marker 'SITE A-04' paired with a weatherproof green campground electrical outlet post",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑장 사이트 번호판 & 배전함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-parasol-st",
+      "name": "해변 스트라이프 파라솔 & 비치타월",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "해변 스트라이프 파라솔 & 비치타월 (공원·놀이터·캠핑·해변 · c14_b06) — Cheerful cobalt-blue and white striped beach umbrella shading a bright striped towel, sunglasses, and cooler bag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 스트라이프 파라솔 & 비치타월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-lounger-2",
+      "name": "리조트 해변 선베드 2인 & 사이드테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "리조트 해변 선베드 2인 & 사이드테이블 (공원·놀이터·캠핑·해변 · c14_b06) — Pair of crisp white-and-turquoise resort beach sun loungers with rolled towels and tropical cocktail side table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "리조트 해변 선베드 2인 & 사이드테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-lifeguard",
+      "name": "해수욕장 인명구조대 망루 의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "해수욕장 인명구조대 망루 의자 (공원·놀이터·캠핑·해변 · c14_b06) — Iconic elevated white wooden beach lifeguard tower chair draped with a bright red rescue buoy and megaphone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해수욕장 인명구조대 망루 의자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-surf-rack",
+      "name": "서핑숍 해변 서핑보드 4개 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "서핑숍 해변 서핑보드 4개 거치대 (공원·놀이터·캠핑·해변 · c14_b06) — Sun-bleached driftwood beach surf rack holding 4 vibrant retro-striped longboards and shortboards in teal/coral/yellow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "서핑숍 해변 서핑보드 4개 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-cabana-bed",
+      "name": "비치 클럽 화이트 커튼 카바나 베드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비치 클럽 화이트 커튼 카바나 베드 (공원·놀이터·캠핑·해변 · c14_b06) — Breezy resort beach timber daybed cabana draped in airy white linen curtains with turquoise throw pillows",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "비치 클럽 화이트 커튼 카바나 베드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-shower-out",
+      "name": "해변 야외 모래털이 발세척 샤워기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "해변 야외 모래털이 발세척 샤워기 (공원·놀이터·캠핑·해변 · c14_b06) — Slatted timber-and-chrome outdoor beach rinse shower pole spraying cool blue water over a duckboard deck",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 야외 모래털이 발세척 샤워기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-tube-float",
+      "name": "해변 튜브·비치볼·스노클 물놀이 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해변 튜브·비치볼·스노클 물놀이 세트 (공원·놀이터·캠핑·해변 · c14_b06) — Sunny beach-day cluster: pink flamingo/striped swim ring tube, primary-color beach ball, flip-flops, and snorkel fins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 튜브·비치볼·스노클 물놀이 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-volleyball",
+      "name": "해변 비치발리볼 네트 & 공",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "해변 비치발리볼 네트 & 공 (공원·놀이터·캠핑·해변 · c14_b06) — Taut white-tape beach volleyball court net stretched between yellow timber posts with a colorful volleyball below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 비치발리볼 네트 & 공"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-sandcastle",
+      "name": "해변 대형 모래성 & 소라껍데기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해변 대형 모래성 & 소라껍데기 (공원·놀이터·캠핑·해변 · c14_b06) — Elaborate golden-sand beach castle crowned with a tiny red pennant flag beside starfish and plastic shovel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 대형 모래성 & 소라껍데기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beach-tiki-bar",
+      "name": "해변 야자수 지붕 비치 칵테일 바",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "해변 야자수 지붕 비치 칵테일 바 (공원·놀이터·캠핑·해변 · c14_b06) — Festive thatched-roof bamboo beach tiki drink bar counter lined with pineapples, colorful cocktails, and barstools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "해변 야자수 지붕 비치 칵테일 바"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-hangang-mat-set",
+      "name": "한강공원 피크닉 돗자리·치킨·텐트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "한강공원 피크닉 돗자리·치킨·텐트 (공원·놀이터·캠핑·해변 · c14_b07) — Iconic Seoul Han-River park picnic blanket laid with fried chicken box, cups, guitar, and a mini pastel shade tent",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "한강공원 피크닉 돗자리·치킨·텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-duck-boat-pedal",
+      "name": "호수공원 귀여운 흰 오리 페달보트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호수공원 귀여운 흰 오리 페달보트 (공원·놀이터·캠핑·해변 · c14_b07) — Nostalgic white-and-orange sculpted swan/duck park lake pedal boat with twin canopy seats",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "호수공원 귀여운 흰 오리 페달보트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-kayak-rack-lake",
+      "name": "강변 카약·패들보드 2대 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강변 카약·패들보드 2대 거치대 (공원·놀이터·캠핑·해변 · c14_b07) — Timber lakeside boathouse rack holding bright yellow & turquoise recreational kayaks and crossed double-blade paddles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "강변 카약·패들보드 2대 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-fishing-spot-kit",
+      "name": "강변 낚시 좌대·낚시대·태클박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강변 낚시 좌대·낚시대·태클박스 (공원·놀이터·캠핑·해변 · c14_b07) — Peaceful angler setup: folding fishing chair, propped carbon rod, open tackle box, landing net, and white fish bucket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "강변 낚시 좌대·낚시대·태클박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-wood-pier-post",
+      "name": "호수 목재 데크 난간 & 밧줄 기둥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호수 목재 데크 난간 & 밧줄 기둥 (공원·놀이터·캠핑·해변 · c14_b07) — Weathered timber lakeside boardwalk railing posts connected by heavy draped marine hemp rope and lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "호수 목재 데크 난간 & 밧줄 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-observatory-deck",
+      "name": "강변·산 정상 전망대 망원경 & 표지판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강변·산 정상 전망대 망원경 & 표지판 (공원·놀이터·캠핑·해변 · c14_b07) — Scenic overlook brass panoramic mountain-range plaque beside a gleaming twin-barrel observation telescope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "강변·산 정상 전망대 망원경 & 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-stage-busk",
+      "name": "한강·공원 버스킹 앰프·마이크·기타",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "한강·공원 버스킹 앰프·마이크·기타 (공원·놀이터·캠핑·해변 · c14_b07) — Lively outdoor park busking corner: portable PA speaker amp, mic stand, acoustic guitar, and open tip-filled guitar case",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "한강·공원 버스킹 앰프·마이크·기타"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-bike-rental-booth",
+      "name": "한강공원 자전거 대여소 안내부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "한강공원 자전거 대여소 안내부스 (공원·놀이터·캠핑·해변 · c14_b07) — Cheerful mint-and-wood riverside bicycle rental hut with bike icon awning, helmets, and tandem price sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "한강공원 자전거 대여소 안내부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-stone-bridge-mini",
+      "name": "공원 연못 아치형 목재 소교량",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 연못 아치형 목재 소교량 (공원·놀이터·캠핑·해변 · c14_b07) — Charming gently arched garden timber footbridge with slatted handrails spanning a small park stream",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 연못 아치형 목재 소교량"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-koi-pond-rock",
+      "name": "공원 연못 바위·수련·비단잉어",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 연못 바위·수련·비단잉어 (공원·놀이터·캠핑·해변 · c14_b07) — Tranquil rock-rimmed park garden pond sparkling with emerald lily pads, pink lotus blooms, and bright orange koi fish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 연못 바위·수련·비단잉어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-greenhouse-mini",
+      "name": "정원 유리 미니 온실 & 모종선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 유리 미니 온실 & 모종선반 (공원·놀이터·캠핑·해변 · c14_b08) — Charming Victorian-modern white-framed glass garden greenhouse packed inside with blooming terracotta pots and ferns",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "정원 유리 미니 온실 & 모종선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-raised-veggie-bed",
+      "name": "주말농장 목재 텃밭 상자(토마토·상추)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주말농장 목재 텃밭 상자(토마토·상추) (공원·놀이터·캠핑·해변 · c14_b08) — Raised cedar community-garden planter box thriving with staked red cherry tomatoes, leafy lettuce, and marigolds",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "주말농장 목재 텃밭 상자(토마토·상추)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-potting-bench-gd",
+      "name": "정원사 분갈이 작업대 & 물뿌리개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원사 분갈이 작업대 & 물뿌리개 (공원·놀이터·캠핑·해변 · c14_b08) — Rustic wooden garden potting bench topped with stacked terracotta pots, potting-soil bag, trowel, and green watering can",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "정원사 분갈이 작업대 & 물뿌리개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-botanical-cactus",
+      "name": "식물원 대형 선인장·다육 암석화단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "식물원 대형 선인장·다육 암석화단 (공원·놀이터·캠핑·해변 · c14_b08) — Sculptural botanical-garden arid rock bed bursting with tall saguaro/columnar cacti, golden barrels, and blue agave",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "식물원 대형 선인장·다육 암석화단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-rose-arch-trellis",
+      "name": "장미공원 붉은 장미 아치 트렐리스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "장미공원 붉은 장미 아치 트렐리스 (공원·놀이터·캠핑·해변 · c14_b08) — Romantic white wrought-iron botanical garden archway heavily garlanded with deep-crimson and pink climbing roses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "장미공원 붉은 장미 아치 트렐리스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-garden-wheelbar",
+      "name": "정원 관리 외발 손수레 & 삽·갈퀴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 관리 외발 손수레 & 삽·갈퀴 (공원·놀이터·캠핑·해변 · c14_b08) — Classic forest-green metal garden wheelbarrow filled with rich soil and fresh saplings beside a rake and spade",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "정원 관리 외발 손수레 & 삽·갈퀴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-garden-hose-reel",
+      "name": "정원 벽걸이·스탠드 호스릴 & 수도꼭지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 벽걸이·스탠드 호스릴 & 수도꼭지 (공원·놀이터·캠핑·해변 · c14_b08) — Compact garden faucet post paired with a rolling bright-yellow coiled garden hose reel and brass spray nozzle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "정원 벽걸이·스탠드 호스릴 & 수도꼭지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-beehive-box-eco",
+      "name": "도시 생태공원 목재 양봉 벌통 2개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도시 생태공원 목재 양봉 벌통 2개 (공원·놀이터·캠핑·해변 · c14_b08) — Pair of pastel-cream and mint stacked wooden eco-park Langstroth beehives with pitched tin roofs and tiny wildflowers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "도시 생태공원 목재 양봉 벌통 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-compost-rainbar",
+      "name": "친환경 빗물저금통 & 퇴비함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "친환경 빗물저금통 & 퇴비함 (공원·놀이터·캠핑·해변 · c14_b08) — Eco-garden rain-harvesting oak/green barrel with brass spigot beside a ventilated slatted wooden compost bin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "친환경 빗물저금통 & 퇴비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-garden-statue-top",
+      "name": "식물원 토피어리 정원수 & 석재화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "식물원 토피어리 정원수 & 석재화분 (공원·놀이터·캠핑·해변 · c14_b08) — Manicured sculpted spiral/double-tier evergreen boxwood topiary tree set in an ornate stone garden urn",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "식물원 토피어리 정원수 & 석재화분"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-ticket-booth-pk",
+      "name": "놀이공원·동물원 줄무늬 매표소 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "놀이공원·동물원 줄무늬 매표소 부스 (공원·놀이터·캠핑·해변 · c14_b09) — Festive red-and-cream striped theme-park ticket booth crowned with warm marquee bulbs and 'TICKETS' banner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "놀이공원·동물원 줄무늬 매표소 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-balloon-cart-pk",
+      "name": "유원지 헬륨풍선·바람개비 판매카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유원지 헬륨풍선·바람개비 판매카트 (공원·놀이터·캠핑·해변 · c14_b09) — Cheerful striped amusement-park vendor cart tethered with a buoyant bouquet of colorful star & round helium balloons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "유원지 헬륨풍선·바람개비 판매카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-photo-cutout-pk",
+      "name": "관광지 얼굴넣기 포토존 보드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "관광지 얼굴넣기 포토존 보드 (공원·놀이터·캠핑·해변 · c14_b09) — Whimsical wooden tourist-spot painted face-in-hole photo standee depicting a cute bear & explorer scene",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "관광지 얼굴넣기 포토존 보드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-zoo-sign-fence",
+      "name": "동물원 관람 울타리 & 동물 설명판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동물원 관람 울타리 & 동물 설명판 (공원·놀이터·캠핑·해변 · c14_b09) — Natural timber-and-mesh zoo enclosure viewing rail mounted with an illustrated animal-fact educational plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "동물원 관람 울타리 & 동물 설명판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-souvenir-cart-pk",
+      "name": "테마파크 머리띠·인형 노점 카트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "테마파크 머리띠·인형 노점 카트 (공원·놀이터·캠핑·해변 · c14_b09) — Vibrant canopy theme-park merchandise kiosk packed with cute animal-ear headbands, plushies, and bubble wands",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "테마파크 머리띠·인형 노점 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-ringtoss-booth",
+      "name": "유원지 링던지기·풍선다트 게임부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유원지 링던지기·풍선다트 게임부스 (공원·놀이터·캠핑·해변 · c14_b09) — Carnival striped-awning midway game booth stocked with colorful bottle targets, hanging plush prizes, and fairy lights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "유원지 링던지기·풍선다트 게임부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-stroller-wagon-p",
+      "name": "동물원·놀이공원 유모차 대여소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동물원·놀이공원 유모차 대여소 (공원·놀이터·캠핑·해변 · c14_b09) — Neat row of 2 colorful theme-park rental kids' buggies parked under a cheerful blue 'STROLLERS' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "동물원·놀이공원 유모차 대여소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-bench-character",
+      "name": "공원 하트 포토존 벤치 & 꽃아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 하트 포토존 벤치 & 꽃아치 (공원·놀이터·캠핑·해변 · c14_b09) — Romantic park photo-spot white bench framed by a glowing pastel-pink heart-shaped floral arch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 하트 포토존 벤치 & 꽃아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-penny-press-pk",
+      "name": "관광지 기념주화 압인기 & 스탬프대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "관광지 기념주화 압인기 & 스탬프대 (공원·놀이터·캠핑·해변 · c14_b09) — Tourist-landmark wooden stamp-rally desk beside a gleaming brass hand-crank souvenir pressed-penny machine",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "관광지 기념주화 압인기 & 스탬프대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-carousel-horse",
+      "name": "유원지 포토존 회전목마 목마 장식",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유원지 포토존 회전목마 목마 장식 (공원·놀이터·캠핑·해변 · c14_b09) — Ornate white-and-gold painted vintage carousel horse figure mounted on a twisted brass pole and red pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "유원지 포토존 회전목마 목마 장식"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-ski-rack-lodge",
+      "name": "스키장 목재 스키·스노보드 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스키장 목재 스키·스노보드 거치대 (공원·놀이터·캠핑·해변 · c14_b10) — Timber alpine ski-lodge outdoor rack lined with colorful racing skis, poles, and graphic snowboards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "스키장 목재 스키·스노보드 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-snowman-scarf",
+      "name": "공원 빨간목도리 눈사람 & 썰매",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 빨간목도리 눈사람 & 썰매 (공원·놀이터·캠핑·해변 · c14_b10) — Jolly plump winter snowman wearing a crimson knit scarf, carrot nose, and bucket hat beside a wooden sled",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 빨간목도리 눈사람 & 썰매"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-fire-brazier-sk",
+      "name": "겨울 광장 야외 가스 히터 우산난로",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "겨울 광장 야외 가스 히터 우산난로 (공원·놀이터·캠핑·해변 · c14_b10) — Tall stainless-steel outdoor winter cafe/plaza mushroom propane patio heater radiating warm amber flame glow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "겨울 광장 야외 가스 히터 우산난로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-kite-frisbee-set",
+      "name": "잔디밭 연·배드민턴·돗자리 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "잔디밭 연·배드민턴·돗자리 소품 (공원·놀이터·캠핑·해변 · c14_b10) — Sunny park lawn leisure grouping: diamond kite with ribbon tail, twin badminton rackets, shuttlecock, and frisbee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "잔디밭 연·배드민턴·돗자리 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-rock-bench",
+      "name": "자연석 화강암 공원 바위 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자연석 화강암 공원 바위 벤치 (공원·놀이터·캠핑·해변 · c14_b10) — Sculpted mossy natural granite park boulder seating block accented with wildflowers and small fern tuft",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "자연석 화강암 공원 바위 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-stepping-stones",
+      "name": "정원 화강암 디딤돌 4종 & 이끼",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "정원 화강암 디딤돌 4종 & 이끼 (공원·놀이터·캠핑·해변 · c14_b10) — Organic sequence of flat pale-stone garden stepping stones nestled with tiny emerald moss tufts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "정원 화강암 디딤돌 4종 & 이끼"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-outdoor-grill-pk",
+      "name": "공원 공공 벽돌 고정식 바비큐 그릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 공공 벽돌 고정식 바비큐 그릴 (공원·놀이터·캠핑·해변 · c14_b10) — Sturdy red-brick public park permanent charcoal barbecue pit topped with a blackened iron grate and glowing coals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 공공 벽돌 고정식 바비큐 그릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-camp-telescope",
+      "name": "캠핑 별관측 쌍안경·별자리판·의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠핑 별관측 쌍안경·별자리판·의자 (공원·놀이터·캠핑·해변 · c14_b10) — Stargazing night-camp corner with tripod spotting scope, star-chart board, red-light lantern, and folding stool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "캠핑 별관측 쌍안경·별자리판·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-log-bench-camp",
+      "name": "숲속 캠핑 통나무 벤치 2개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 캠핑 통나무 벤치 2개 (공원·놀이터·캠핑·해변 · c14_b10) — Rustic half-split bark-edged forest log bench sitting naturally beside a small stump side table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "숲속 캠핑 통나무 벤치 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c14-park-flower-box",
+      "name": "공원 입구 사계절 원목 플라워박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 입구 사계절 원목 플라워박스 (공원·놀이터·캠핑·해변 · c14_b10) — Lush cedar park-entrance planter overflowing with cheerful yellow marigolds, lavender spikes, and cascading ivy",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c14_park_camping",
+        "야외",
+        "공원",
+        "놀이터",
+        "캠핑",
+        "공원 입구 사계절 원목 플라워박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

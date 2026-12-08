@@ -1096,7 +1096,7 @@ function page3M2SummaryParts(
     case "Show Screen":
       return commandLine(labelOf("화면 표시"), valuePart(hideShowFadeLabel(str("value") || str("transition"), "페이드 인")));
     case "Tint Screen": {
-      const color = str("value") || str("color") || "기본";
+      const color = str("value") || str("color") || "neutral";
       const duration = tintDurationMs(cmd.fields);
       // 채도·흑백·세피아가 중립이 아니면 요약에 덧붙인다. 옛 명령(필드 없음)의 요약은 그대로다.
       const filter = screenFilterFromFields(cmd.fields);
@@ -1107,7 +1107,7 @@ function page3M2SummaryParts(
       ].filter(Boolean);
       return commandLine(
         labelOf("화면 색조 변경"),
-        valuePart(color),
+        valuePart(m2ScreenColorLabel(color)),
         plainPart(" · "), valuePart(duration > 0 ? `${duration}ms` : "즉시 전환"),
         ...(filterParts.length > 0 ? [plainPart(" · "), valuePart(filterParts.join(" "))] : [])
       );

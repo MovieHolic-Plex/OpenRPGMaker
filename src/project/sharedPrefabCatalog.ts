@@ -23,6 +23,7 @@ import { installBeodeulObjectKit } from "./defaults/beodeulPlaceableObjects";
 import { bundledJson, bundledJsonLoaded, preloadBundledJson } from "./defaults/bundledJson";
 import { bundledTilesetById, bundledTilesetDefinitionReady, preloadBundledTilesetDefinitions } from "./defaults/defaultAssets";
 import { translateTiles } from "./objectStamp";
+import { isRetiredObject } from "./retiredObjects";
 import {
   tilesetArtStyleGroup,
   type ArtStyleGroupId,
@@ -163,6 +164,7 @@ function allEntriesByStyle(): Readonly<Record<ArtStyleGroupId, readonly SharedPr
     const [sheetIdx, kitId, title, use, width, height, thumbCols, thumbTiles, thumbOverlays, searchTags] = tuple;
     const sheet = raw.sheets[sheetIdx];
     if (!sheet) continue;
+    if (isRetiredObject(sheet.id, kitId)) continue;
     const baseUrl = bundledTextureUrlMap.get(sheet.textureKey);
     if (!baseUrl) continue;
     const installedKitId = sharedInstalledKitId(sheet.id, kitId);

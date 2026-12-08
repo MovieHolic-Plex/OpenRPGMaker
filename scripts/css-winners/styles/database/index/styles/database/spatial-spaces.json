@@ -40,7 +40,7 @@
   "586a796a20a8": "[database] 56px",
   "5c270b8af890": "[database] pixelated",
   "5d02b991571c": "[database] relative",
-  "5e132dd4dabb": "[database] linear-gradient(180deg, rgba(255, 252, 245, 0.7), transparent 40%), var(--db-studio-well, #EEF2F6)",
+  "5e132dd4dabb": "[database] linear-gradient(180deg, color-mix(in srgb, var(--db-studio-surface) 35%, transparent), transparent 40%), var(--db-studio-well)",
   "67c2b0c6d27a": "[database] 2px solid var(--db-studio-accent, var(--accent))",
   "78ce162e5ad5": "[database] grid",
   "8103ee2a743e": "[database] 2px",

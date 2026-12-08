@@ -11,6 +11,11 @@ import { sharedCharacterSemantics } from '@/project/sharedCharacters';
 import { HEROES_CHARSET_SEMANTICS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/fantasyPeopleCharsets";
 import { MODERN_CHARSET_SEMANTICS } from "@/assets/modernCharsets";
+import { MODERN_SCHOOL_CHARSET_SEMANTICS } from "@/assets/modernSchoolCharsets";
+import { MODERN_CITY_CHARSET_SEMANTICS } from "@/assets/modernCityCharsets";
+import { FANTASY_CROWD_CHARSET_SEMANTICS } from "@/assets/fantasyCrowdCharsets";
+import { FANTASY_REALMS_CHARSET_SEMANTICS } from "@/assets/fantasyRealmsCharsets";
+import { THEME_CROWD_CHARSET_SEMANTICS } from "@/assets/themeCrowdCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/scarloxyPeopleCharsets";
 import { UNDEAD_CHARSET_SEMANTICS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_SEMANTICS } from "@/assets/wizardingCharsets";
@@ -323,7 +328,7 @@ function withAppearance(entry: CharsetSemanticEntry): CharsetSemanticEntry {
   return { ...entry, appearance };
 }
 
-export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...JOSEON_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...UNDEAD_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS, ...ACTOR_POSES_CHARSET_SEMANTICS].map(withAppearance);
+export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...JOSEON_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...MODERN_SCHOOL_CHARSET_SEMANTICS, ...MODERN_CITY_CHARSET_SEMANTICS, ...FANTASY_CROWD_CHARSET_SEMANTICS, ...FANTASY_REALMS_CHARSET_SEMANTICS, ...THEME_CROWD_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...UNDEAD_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS, ...ACTOR_POSES_CHARSET_SEMANTICS].map(withAppearance);
 
 export function findCharsetSemantic(textureKey: string, characterIndex: number): CharsetSemanticEntry | undefined {
   return [...CHARSET_SEMANTICS, ...sharedCharacterSemantics()].find((entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex);

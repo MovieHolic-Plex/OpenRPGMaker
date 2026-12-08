@@ -75,7 +75,7 @@
   "1e5905dafb14": "[map] #fff",
   "1ed9e76c4339": "[map] 700",
   "1f0864d533e2": "[map] repeat(6, var(--chipset-cell)) !important",
-  "1f4ac1b9d23a": "[map] 220px",
+  "1f4ac1b9d23a": "[map] 150px",
   "20991f721499": "[map] none",
   "21bafa78d54b": "[map] 24px",
   "2355bb8c72e3": "[map] 999px",

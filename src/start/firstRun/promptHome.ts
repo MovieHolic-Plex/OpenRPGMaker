@@ -652,7 +652,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
 
   function syncStageBackdrop(): void {
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
-    const matched = BLADE_PLACES.find((p) => p.label === slotValues[0].trim());
+    const currentPlace = slotValues[0].trim();
+    const matched = BLADE_PLACES.find((p) => p.label === currentPlace || t(p.label) === currentPlace);
     const image = sheetOpen ? (hoveredStageImage ?? matched?.stageImage ?? findPlaceStageImage(slotValues[0])) : undefined;
     const pillMeta = hoveredStageMeta ?? (matched ? { label: matched.label, worldTag: matched.worldTag } : null);
     const reaction = pendingReaction;
@@ -688,7 +689,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
     const genrePlaces = getGenrePlaces(blade.id);
     const currentPlace = slotValues[0].trim();
-    if (stageStripScope === "genre" && currentPlace && !genrePlaces.some((p) => p.label === currentPlace) && BLADE_PLACES.some((p) => p.label === currentPlace)) {
+    const matchesPlace = (label: string): boolean => label === currentPlace || t(label) === currentPlace;
+    if (stageStripScope === "genre" && currentPlace && !genrePlaces.some((p) => matchesPlace(p.label)) && BLADE_PLACES.some((p) => matchesPlace(p.label))) {
       stageStripScope = "all";
     }
     const places = stageStripScope === "all" ? BLADE_PLACES : genrePlaces;
@@ -703,7 +705,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
 
     let activeCard: HTMLButtonElement | null = null;
     stageStrip.replaceChildren(...places.map((place) => {
-      const selected = place.label === currentPlace;
+      const selected = matchesPlace(place.label);
       const card = el("button", {
         class: `fr-stage-card${selected ? " is-selected" : ""}`,
         attrs: { type: "button", "aria-pressed": String(selected), title: place.label },
@@ -795,7 +797,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       const locked = slotLocks[idx] === true;
       const slotInput = el("input", {
         class: "fr-slot-input",
-        value: slotValues[idx] ?? "",
+        value: t(slotValues[idx] ?? ""),
         attrs: { type: "text", maxlength: "40", placeholder: t(role.label), "aria-label": role.label, spellcheck: "false" },
         dataset: { testid: `${PROMPT_HOME_TESTIDS.slotInput}-${role.id}` },
       });
@@ -1069,6 +1071,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const locale = getLocale();
     localeLabel.textContent = LOCALE_NATIVE_NAMES[locale];
     localeLabel.lang = locale;
+    if (sheetOpen) renderSlots([], false);
   };
   syncLocale();
 

@@ -1,0 +1,857 @@
+{
+  "category": "c08_office_cowork",
+  "nameKo": "오피스·스타트업·회의실",
+  "total": 100,
+  "batches": {
+    "c08_b01": {
+      "title": "오피스 워크스테이션·파티션·책상 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-desk-dual-mon",
+          "nameKo": "듀얼모니터 오피스 워크스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white modern office desk with slim dual monitors displaying code/charts, keyboard, coffee mug, and rolling mesh chair"
+        },
+        {
+          "id": "mo2k-c08-desk-cubicle-4",
+          "nameKo": "4인 파티션 오픈 오피스 데스크",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Four-seat modern startup bench desk divided by low fabric acoustic screens with slim laptops, monitors, and office chairs"
+        },
+        {
+          "id": "mo2k-c08-desk-lshape-dev",
+          "nameKo": "L자형 개발자 코너 워크스테이션",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "L-shaped walnut-and-black developer desk with ultrawide monitor, vertical code display, mechanical keyboard, and desk plant"
+        },
+        {
+          "id": "mo2k-c08-desk-standing-adj",
+          "nameKo": "전동 스탠딩 모션데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Elevated height-adjustable motorized oak standing desk with slim laptop on riser, monitor, and anti-fatigue floor mat"
+        },
+        {
+          "id": "mo2k-c08-desk-cubicle-part",
+          "nameKo": "하이파티션 1인 오피스 큐비클",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic grey-fabric corporate office cubicle partition enclosing a compact computer desk, sticky notes, and file tray"
+        },
+        {
+          "id": "mo2k-c08-desk-architect",
+          "nameKo": "디자이너·건축가 대형 도면책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide pale-wood studio drafting table spread with architectural blueprints, Pantone swatch book, stylus tablet, and swing lamp"
+        },
+        {
+          "id": "mo2k-c08-desk-trading-4m",
+          "nameKo": "금융 트레이딩 4모니터 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark finance-office desk topped with a crisp 2x2 quad array of slim stock-chart monitors glowing green and red"
+        },
+        {
+          "id": "mo2k-c08-chair-ergo-mesh",
+          "nameKo": "인체공학 메쉬 오피스 체어",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "High-back charcoal ergonomic mesh office swivel chair with headrest, armrests, and 5-star chrome caster base"
+        },
+        {
+          "id": "mo2k-c08-pedestal-drawer",
+          "nameKo": "이동식 3단 오피스 서랍통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact matte-white steel under-desk 3-drawer rolling filing pedestal with key lock and top tray"
+        },
+        {
+          "id": "mo2k-c08-partition-screen",
+          "nameKo": "흡음 펠트 이동식 오피스 파티션",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Freestanding sage-and-slate acoustic felt room divider screen on slim steel T-feet for open-plan offices"
+        }
+      ]
+    },
+    "c08_b02": {
+      "title": "회의실·컨퍼런스·화이트보드·프레젠테이션 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-conf-table-long",
+          "nameKo": "8인용 대형 컨퍼런스 회의테이블",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Long walnut corporate boardroom table with center power-hub strip, spider conference phone, notebooks, and 6 chairs"
+        },
+        {
+          "id": "mo2k-c08-conf-table-round",
+          "nameKo": "4인 원형 미팅룸 테이블 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright round Scandinavian meeting table surrounded by 4 sage-teal molded chairs with open laptop and water carafe"
+        },
+        {
+          "id": "mo2k-c08-whiteboard-roll",
+          "nameKo": "이동식 대형 화이트보드(마커·포스트잇)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Slim rolling aluminum-frame office whiteboard covered with flowcharts, colorful sticky notes, and marker tray"
+        },
+        {
+          "id": "mo2k-c08-glass-kanban-brd",
+          "nameKo": "스타트업 칸반 유리보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted frosted glass agile sprint board organized into 3 neat columns of yellow, pink, and blue sticky notes"
+        },
+        {
+          "id": "mo2k-c08-smart-tv-cart",
+          "nameKo": "이동식 회의용 대형 스마트TV 스탠드",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ultra-slim conference presentation display mounted on a rolling matte-black A-frame cart with webcam bar and pie chart"
+        },
+        {
+          "id": "mo2k-c08-proj-screen-wall",
+          "nameKo": "회의실 전동 프로젝터 스크린",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pulled-down matte-white corporate projection screen showing a crisp bar-graph slide deck in a dark top casing"
+        },
+        {
+          "id": "mo2k-c08-podium-lecture",
+          "nameKo": "세미나·타운홀 발표 연단",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern oak-and-steel presentation lectern with gooseneck microphone, open laptop, and glass of water"
+        },
+        {
+          "id": "mo2k-c08-flipchart-easel",
+          "nameKo": "브레인스토밍 플립차트 이젤",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tripod office presentation easel holding a large paper flipchart pad sketched with mind-map diagrams"
+        },
+        {
+          "id": "mo2k-c08-video-conf-bar",
+          "nameKo": "화상회의 테이블 콘솔 & 스피커폰",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact glass-top huddle desk holding a slim video-call display, wide-angle camera bar, and touch controller puck"
+        },
+        {
+          "id": "mo2k-c08-room-tablet-sign",
+          "nameKo": "회의실 예약 현황 벽걸이 태블릿",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted sleek meeting-room booking tablet glowing green/red LED strip beside room name plaque"
+        }
+      ]
+    },
+    "c08_b03": {
+      "title": "임원실·대표이사 집무실·접견실 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-exec-desk-ceo",
+          "nameKo": "대표이사 중역용 대형 원목책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Prestigious dark mahogany executive CEO desk with leather blotter, slim ultrawide display, brass nameplate, and lamp"
+        },
+        {
+          "id": "mo2k-c08-exec-chair-leath",
+          "nameKo": "임원용 블랙 가죽 중역의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Plush high-back tufted charcoal-leather executive swivel armchair with polished aluminum armrests and base"
+        },
+        {
+          "id": "mo2k-c08-exec-credenza",
+          "nameKo": "임원실 고급 사이드보드 & 트로피장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low walnut executive credenza cabinet displaying gold company awards, framed diploma, and brass table lamp"
+        },
+        {
+          "id": "mo2k-c08-exec-sofa-set",
+          "nameKo": "접견실 블랙 가죽 소파 & 유리탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Formal dark-leather 3-seat executive reception sofa paired with a smoked-glass coffee table and tea service"
+        },
+        {
+          "id": "mo2k-c08-exec-bookcase",
+          "nameKo": "임원실 원목 법률·경영 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-walnut executive glass-front bookcase filled with leather-bound reference volumes, globe, and folders"
+        },
+        {
+          "id": "mo2k-c08-office-safe-box",
+          "nameKo": "대표실 디지털 대형 내화금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy slate-steel corporate fireproof safe with digital keypad, brushed handle wheel, and bolted base"
+        },
+        {
+          "id": "mo2k-c08-flag-stand-corp",
+          "nameKo": "임원실 국기·사기 실내 게양대",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Polished brass indoor corporate flagpole stand draping a deep navy company banner with gold finial"
+        },
+        {
+          "id": "mo2k-c08-golf-putt-mat",
+          "nameKo": "임원실 실내 골프 퍼팅 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Roll-out emerald indoor office golf putting green with ball-return cup, white golf balls, and leaning putter"
+        },
+        {
+          "id": "mo2k-c08-coat-rack-exec",
+          "nameKo": "임원실 원목 수트·코트 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Refined walnut valet coat rack holding a tailored navy suit jacket, striped tie, and leather briefcase at base"
+        },
+        {
+          "id": "mo2k-c08-art-frame-office",
+          "nameKo": "임원실 대형 추상화 액자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bold mid-century modern framed geometric abstract canvas painting in warm ochre, navy, and cream tones"
+        }
+      ]
+    },
+    "c08_b04": {
+      "title": "로비 리셉션·출입게이트·안내데스크 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-reception-desk",
+          "nameKo": "사옥 로비 대리석 리셉션 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek white-marble and warm-wood corporate lobby reception counter with slim dual monitors, orchid pot, and badge tray"
+        },
+        {
+          "id": "mo2k-c08-speedgate-turn",
+          "nameKo": "사옥 출입카드 스피드게이트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Brushed stainless corporate lobby security flap turnstile with glowing green RFID badge reader and clear glass wings"
+        },
+        {
+          "id": "mo2k-c08-visitor-kiosk",
+          "nameKo": "방문자 무인 출입증 발급 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern standing white-and-black lobby visitor registration kiosk with slim tablet screen and badge printer slot"
+        },
+        {
+          "id": "mo2k-c08-lobby-logo-wall",
+          "nameKo": "사옥 로비 회사 로고 아트월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Architectural wood-slat corporate lobby feature wall with backlit glowing geometric emblem and clean typography bar"
+        },
+        {
+          "id": "mo2k-c08-lobby-bench-mod",
+          "nameKo": "로비 모듈형 원형 라운지 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Contemporary tufted stone-grey modular lobby waiting bench with built-in walnut side shelf and magazines"
+        },
+        {
+          "id": "mo2k-c08-tenant-dir-board",
+          "nameKo": "빌딩 로비 입주사 층별 안내판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Freestanding dark-bronze and glass office building directory board listing floor numbers and tenant bars"
+        },
+        {
+          "id": "mo2k-c08-umbrella-dryer",
+          "nameKo": "로비 자동 우산 빗물제거기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed-steel office entrance automatic wet-umbrella wrapper/dryer dispenser with clear sleeves"
+        },
+        {
+          "id": "mo2k-c08-mailroom-cubbies",
+          "nameKo": "사내 우편함·택배 보관 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corporate office mailroom sorting cabinet with numbered cubbies stuffed with envelopes, parcels, and courier clipboards"
+        },
+        {
+          "id": "mo2k-c08-security-desk-lb",
+          "nameKo": "빌딩 보안 안내데스크 & CCTV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Building lobby security station with twin slim CCTV surveillance monitors, desk intercom, and logbook"
+        },
+        {
+          "id": "mo2k-c08-lobby-planter-lg",
+          "nameKo": "로비 대형 화이트 사각 플랜터",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Architectural tall matte-white corporate planter box bursting with lush clustered fiddle-leaf fig foliage"
+        }
+      ]
+    },
+    "c08_b05": {
+      "title": "OA 복합기·문서파쇄기·캐비닛·우편 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-copier-mfp-lg",
+          "nameKo": "대형 업소용 컬러 레이저 복합기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial white-and-charcoal office multifunction copier/printer with top document feeder, tilted touch panel, and 4 paper trays"
+        },
+        {
+          "id": "mo2k-c08-shredder-comm",
+          "nameKo": "대용량 오피스 문서 세단기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy-duty grey corporate paper shredder with document feeding into top slot and translucent window showing white strips"
+        },
+        {
+          "id": "mo2k-c08-plotter-printer",
+          "nameKo": "건축·디자인 대형 도면 플로터",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wide-format architectural blueprint plotter printer on wheeled legs with printed cyan-and-white roll sheet emerging"
+        },
+        {
+          "id": "mo2k-c08-file-cabinet-4d",
+          "nameKo": "4단 철제 서류 화일 캐비닛",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall classic light-grey steel 4-drawer vertical filing cabinet with label slots and slightly open folder drawer"
+        },
+        {
+          "id": "mo2k-c08-file-cabinet-wide",
+          "nameKo": "3단 와이드 횡형 서류 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide matte-white lateral office filing cabinet topped with labeled ring binders, inbox tray, and small potted succulent"
+        },
+        {
+          "id": "mo2k-c08-supply-cabinet",
+          "nameKo": "사무용품 보관 유리문 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall office stationery cupboard with sliding glass doors revealing reams of A4 paper, color binders, and tape boxes"
+        },
+        {
+          "id": "mo2k-c08-print-station-tbl",
+          "nameKo": "OA 출력·제본 작업 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Office print-room prep table holding paper guillotine trimmer, spiral binding machine, A4 reams, and stapler"
+        },
+        {
+          "id": "mo2k-c08-archive-box-rack",
+          "nameKo": "회계·문서보관함 앵글 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Steel office archive shelving loaded with neat numbered white-and-kraft banker document storage boxes"
+        },
+        {
+          "id": "mo2k-c08-paper-recycle-bin",
+          "nameKo": "사무실 문서보안 파기함 & 재활용통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of clean corporate recycling & locked confidential paper-shred bins with blue/green sorting icons"
+        },
+        {
+          "id": "mo2k-c08-mail-trolley-off",
+          "nameKo": "사내 우편·서류 배달 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling chrome 2-tier office mailroom cart loaded with hanging file folders, kraft courier envelopes, and packages"
+        }
+      ]
+    },
+    "c08_b06": {
+      "title": "서버실·IDC·네트워크·보안 관제 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-server-rack-42u",
+          "nameKo": "42U 데이터센터 서버 랙 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall matte-black perforated 42U IT server rack glowing with crisp rows of green, cyan, and amber status LEDs"
+        },
+        {
+          "id": "mo2k-c08-server-rack-open",
+          "nameKo": "오픈 패치패널 네트워크 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open-frame IT network switch rack neatly bundled with bright blue and yellow Cat6 Ethernet patch cables"
+        },
+        {
+          "id": "mo2k-c08-soc-monitor-wall",
+          "nameKo": "보안관제센터(SOC) 6분할 월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dark cyber-operations control wall mounting a sleek 3x2 grid of slim live network-map and server-metric displays"
+        },
+        {
+          "id": "mo2k-c08-ops-console-desk",
+          "nameKo": "관제실 오퍼레이터 콘솔 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved-front dark technical command console desk fitted with 3 slim status monitors, headset, and alert button panel"
+        },
+        {
+          "id": "mo2k-c08-ups-battery-cab",
+          "nameKo": "무정전 전원장치(UPS) 배터리함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial charcoal server-room UPS power cabinet with glowing blue LCD load meter and ventilation louvers"
+        },
+        {
+          "id": "mo2k-c08-crac-cooling-unit",
+          "nameKo": "서버실 항온항습기 공조유닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall light-grey data-center precision air-cooling unit with intake grille, temperature readout, and chilled air vent"
+        },
+        {
+          "id": "mo2k-c08-crash-cart-it",
+          "nameKo": "서버실 이동식 KVM 점검 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling metal IT crash cart carrying an open diagnostic laptop, coiled network cables, and tool pouch"
+        },
+        {
+          "id": "mo2k-c08-server-worktable",
+          "nameKo": "하드웨어 조립·수리 정전기방지대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "ESD blue-mat IT workbench holding an open PC tower chassis, spare GPU/RAM modules, and precision screwdrivers"
+        },
+        {
+          "id": "mo2k-c08-cable-spool-rack",
+          "nameKo": "광케이블·랜선 릴 보관 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Metal IT workshop reel stand holding bright cyan, yellow, and orange network/fiber cable spools"
+        },
+        {
+          "id": "mo2k-c08-biometric-door-pd",
+          "nameKo": "서버실 지문·홍채 보안 출입기",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted high-security server-room biometric keypad & cyan optical scanner panel beside emergency break-glass"
+        }
+      ]
+    },
+    "c08_b07": {
+      "title": "공유오피스·폰부스·스타트업 라운지 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-phone-booth-1p",
+          "nameKo": "1인용 방음 화상통화 폰부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern acoustic oak-and-glass solo office phone booth with glass front door, small wall ledge, stool, and warm ceiling LED"
+        },
+        {
+          "id": "mo2k-c08-focus-pod-2p",
+          "nameKo": "2인용 방음 미팅 포드 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Soundproof charcoal-and-oak coworking meeting pod housing facing sage-green bench seats and a central laptop table"
+        },
+        {
+          "id": "mo2k-c08-cowork-high-bar",
+          "nameKo": "공유오피스 노트북 하이바 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long warm-oak coworking bar desk with overhead brass strip lamp, power outlets, laptops, and 3 high stools"
+        },
+        {
+          "id": "mo2k-c08-acoustic-sofa-hi",
+          "nameKo": "하이백 흡음 미팅 부스 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-walled mustard-and-grey acoustic privacy lounge sofa alcove with compact round laptop pedestal table"
+        },
+        {
+          "id": "mo2k-c08-beanbag-lounge",
+          "nameKo": "스타트업 빈백 휴게 존",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Relaxed startup lounge corner pairing two plump teal & terracotta beanbag chairs around a low plywood coffee table"
+        },
+        {
+          "id": "mo2k-c08-nap-capsule-off",
+          "nameKo": "오피스 리프레시 낮잠 캡슐",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white-and-navy ergonomic office power-nap recliner pod with curved privacy visor and reading light"
+        },
+        {
+          "id": "mo2k-c08-hotdesk-lockers",
+          "nameKo": "자율좌석제 개인 스마트 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of pastel-wood and white hot-desk office personal lockers with digital RFID handles and potted plants on top"
+        },
+        {
+          "id": "mo2k-c08-step-bleacher-st",
+          "nameKo": "타운홀 계단식 라운지 스탠드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three-tier birch-plywood startup amphitheater seating steps scattered with colorful cushions for all-hands talks"
+        },
+        {
+          "id": "mo2k-c08-foosball-startup",
+          "nameKo": "스타트업 라운지 테이블축구대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic wood-cabinet office foosball table with green pitch, red/blue miniature player rods, and score counters"
+        },
+        {
+          "id": "mo2k-c08-cowork-shelf-div",
+          "nameKo": "오픈오피스 식물·책장 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Airy matte-black steel grid bookshelf divider decorated with trailing pothos vines, design books, and trophies"
+        }
+      ]
+    },
+    "c08_b08": {
+      "title": "사내 탕비실·오피스 카페·스낵바 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-pantry-counter",
+          "nameKo": "오피스 탕비실 싱크·커피 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek corporate breakroom counter with sink, automatic bean-to-cup coffee machine, mug rack, and tea tins"
+        },
+        {
+          "id": "mo2k-c08-water-purifier-st",
+          "nameKo": "사무실 스탠드 냉온얼음정수기",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim white-and-silver office floor-standing hot/cold water dispenser with glowing blue/red taps and paper cup holder"
+        },
+        {
+          "id": "mo2k-c08-office-snack-wall",
+          "nameKo": "스타트업 무제한 스낵바 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Generous wooden startup pantry rack stocked with colorful cereal dispensers, snack bars, cup noodles, and fruit basket"
+        },
+        {
+          "id": "mo2k-c08-office-fridge-gl",
+          "nameKo": "탕비실 유리문 음료 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated single-door glass breakroom beverage cooler stocked with cold brew cans, sparkling water, and milk"
+        },
+        {
+          "id": "mo2k-c08-capsule-coffee-st",
+          "nameKo": "캡슐커피·티백 오피스 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact breakroom cabinet topped with a sleek capsule espresso maker, rainbow capsule carousel, and paper cups"
+        },
+        {
+          "id": "mo2k-c08-kombucha-tap-off",
+          "nameKo": "스타트업 콜드브루·콤부차 탭바",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trendy tech-office kegerator counter featuring twin brass taps pouring iced cold brew and kombucha"
+        },
+        {
+          "id": "mo2k-c08-break-table-4p",
+          "nameKo": "사내 카페테리아 4인 식사테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white-and-birch office cafeteria table with 4 modern chairs, lunchboxes, iced coffees, and napkin dispenser"
+        },
+        {
+          "id": "mo2k-c08-micro-cabinet-of",
+          "nameKo": "탕비실 전자레인지 2대 수납장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Breakroom cabinet holding twin stainless microwaves, bowl stacks, and a pull-out waste bin below"
+        },
+        {
+          "id": "mo2k-c08-vending-snack-of",
+          "nameKo": "사내 휴게실 멀티 스낵자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matte-black illuminated office vending machine displaying spiral rows of chips, candy bars, and bottled drinks"
+        },
+        {
+          "id": "mo2k-c08-dish-return-off",
+          "nameKo": "사내 카페 텀블러 세척·분리수거대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy corporate breakroom cabinet with cup-liquid pour slot, plastic/can recycling holes, and tray shelf"
+        }
+      ]
+    },
+    "c08_b09": {
+      "title": "크리에이티브·디자인·스타트업 보드·장비 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-moodboard-wall",
+          "nameKo": "디자인팀 컬러·소재 무드보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large office pinboard covered in pinned UI wireframes, fabric swatches, photography prints, and red yarn links"
+        },
+        {
+          "id": "mo2k-c08-3d-printer-bench",
+          "nameKo": "하드웨어 스타트업 3D프린터 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Maker-office bench holding two enclosed glowing 3D printers, colorful filament spools, and prototype figurines"
+        },
+        {
+          "id": "mo2k-c08-sample-material",
+          "nameKo": "건축·인테리어 자재 샘플 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Design studio shelving organized with marble tiles, wood planks, textile binders, and architectural scale models"
+        },
+        {
+          "id": "mo2k-c08-arch-model-table",
+          "nameKo": "건축사무소 도시 모형 전시테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist white pedestal table displaying a detailed miniature white-foam architectural city block scale model"
+        },
+        {
+          "id": "mo2k-c08-ux-usability-lab",
+          "nameKo": "UX 리서치 디바이스 테스트 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tech-team testing counter lined with charging docks holding smartphones, tablets, VR headset, and test laptop"
+        },
+        {
+          "id": "mo2k-c08-kpi-dashboard-tv",
+          "nameKo": "스타트업 실시간 KPI 대시보드 TV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted ultra-slim office status screen glowing with upward green growth curves, DAU counters, and map dots"
+        },
+        {
+          "id": "mo2k-c08-whiteboard-cube",
+          "nameKo": "원형 스탠드업 스크럼 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High circular stand-up meeting table holding scattered notebooks, coffee cups, and colorful dry-erase markers"
+        },
+        {
+          "id": "mo2k-c08-studio-book-cart",
+          "nameKo": "디자인 레퍼런스 이동식 북카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Mustard-yellow wheeled steel studio book trolley packed with art monographs, typography books, and sketchbooks"
+        },
+        {
+          "id": "mo2k-c08-light-table-des",
+          "nameKo": "일러스트·만화 라이트박스 데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brightly backlit tilted illustrator light table with inked storyboard sheets, marker cups, and ruler"
+        },
+        {
+          "id": "mo2k-c08-award-trophy-shf",
+          "nameKo": "사내 수상 트로피·특허패 진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated oak-and-glass office display case showcasing golden design trophies, patent plaques, and press clippings"
+        }
+      ]
+    },
+    "c08_b10": {
+      "title": "오피스 공조·안전·보관·생활 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c08-air-purifier-off",
+          "nameKo": "대형 오피스 타워 공기청정기",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall sleek white commercial office air purifier tower with circular intake grille and glowing green air-quality ring"
+        },
+        {
+          "id": "mo2k-c08-ac-standing-off",
+          "nameKo": "사무실 대형 스탠드 에어컨",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern slim white commercial floor-standing air conditioner with twin louvers and subtle cyan temperature display"
+        },
+        {
+          "id": "mo2k-c08-clock-world-wall",
+          "nameKo": "글로벌 오피스 세계시계 3구",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Row of 3 crisp wall-mounted corporate world-time clocks labeled for Seoul, London, and New York"
+        },
+        {
+          "id": "mo2k-c08-aed-wall-cabinet",
+          "nameKo": "사옥 벽걸이 심장제세동기(AED)함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Green-and-white wall-mounted emergency AED defibrillator cabinet with heart-bolt icon and glass door"
+        },
+        {
+          "id": "mo2k-c08-fire-ext-stand",
+          "nameKo": "사무실 소화기 스탠드 & 비상함",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean white office safety stand holding a bright crimson fire extinguisher and wall safety placard"
+        },
+        {
+          "id": "mo2k-c08-notice-board-off",
+          "nameKo": "사내 공지·식단표 게시판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glass-enclosed corporate corridor bulletin board pinned with weekly cafeteria menus, club flyers, and memos"
+        },
+        {
+          "id": "mo2k-c08-desk-vignette-cl",
+          "nameKo": "서류더미·노트북 야근 책상소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Overtime office desk clutter vignette: open laptop, tall stacks of stamped folders, energy drink can, and desk lamp"
+        },
+        {
+          "id": "mo2k-c08-cable-box-power",
+          "nameKo": "회의실 바닥 멀티탭·충전 스테이션",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact matte-black tabletop/floor multi-device USB-C & AC power charging tower with subtle green power LED"
+        },
+        {
+          "id": "mo2k-c08-plant-snake-off",
+          "nameKo": "오피스 산세베리아 원형 화분",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern matte-terracotta cylindrical office floor planter holding upright sword-shaped green snake-plant leaves"
+        },
+        {
+          "id": "mo2k-c08-moving-box-off",
+          "nameKo": "오피스 퇴사·이사 서류박스 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked open cardboard office moving boxes overflowing with folders, a desk mug, keyboard, and small cactus"
+        }
+      ]
+    }
+  }
+}

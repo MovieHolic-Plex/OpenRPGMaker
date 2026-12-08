@@ -2,6 +2,7 @@
 // 첫 사용자 사선 블레이드 5종과 3키워드(무대 · 주인공 · 사건) 자유 조합 풀.
 // 원작/외부 게임 이름은 쓰지 않는다. 세 축은 호환 필터 없이 자유롭게 섞인다.
 import type { GamePresetId } from "@/project/gameDesignBrief";
+import { t } from "@/i18n";
 
 export type FirstRunBladeId = "rpg" | "monster" | "story" | "souls" | "horror";
 
@@ -274,12 +275,12 @@ export function rollGenreKeywordSlots(
 
 export function findPlaceTilesetHint(placeText: string): BladePlace["tilesetHint"] | undefined {
   const trimmed = placeText.trim();
-  return BLADE_PLACES.find((place) => place.label === trimmed)?.tilesetHint;
+  return BLADE_PLACES.find((place) => place.label === trimmed || t(place.label) === trimmed)?.tilesetHint;
 }
 
 export function findPlaceStageImage(placeText: string): string | undefined {
   const trimmed = placeText.trim();
-  return BLADE_PLACES.find((place) => place.label === trimmed)?.stageImage;
+  return BLADE_PLACES.find((place) => place.label === trimmed || t(place.label) === trimmed)?.stageImage;
 }
 
 export function composeBladeSentence(blade: FirstRunBlade, keywords: readonly [string, string, string]): string {

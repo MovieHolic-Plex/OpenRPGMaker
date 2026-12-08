@@ -49,7 +49,9 @@
 .cf-card { cursor: pointer; border-radius: var(--radius-3); outline: none; }
 .cf-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: var(--stroke-1) solid var(--border-subtle); border-radius: var(--radius-3); background: var(--bg-inset); }
 .cf-card:hover .cf-thumb { border-color: var(--border-default); box-shadow: var(--shadow-pop); }
-.cf-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.cf-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; transition: opacity 180ms ease; }
+.cf-thumb-img.is-loading { opacity: 0; }
+.cf-thumb:has(.cf-thumb-img.is-loading) { animation: cf-pulse 1.2s ease-in-out infinite alternate; }
 .cf-badge {
   position: absolute; left: var(--space-2); top: var(--space-2); padding: 1px var(--space-2); border: var(--stroke-1) solid var(--border-subtle); border-radius: var(--radius-1);
   background: var(--bg-glass); color: var(--text-1); font-size: var(--font-12); font-weight: var(--font-weight-medium);
@@ -118,10 +120,12 @@
 .cf-root.cf-launcher .cf-detail-main { position: relative; }
 .cf-root.cf-launcher .cf-detail-main > .cf-hero { margin-right: 0; margin-left: 0; }
 .cf-root.cf-launcher .cf-back {
-  position: absolute; top: calc(var(--space-3) + 44px); right: var(--space-3); z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin: 0;
+  position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin: 0;
   border: var(--stroke-1) solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--bg-glass); color: var(--text-1); cursor: pointer; text-decoration: none;
 }
-.cf-root.cf-launcher .cf-hero { margin-top: 48px; border: 0; border-radius: 0; }
+.cf-root.cf-launcher .cf-hero { margin-top: 0; border: 0; border-radius: 0; }
+body.has-window-chrome .cf-root.cf-launcher .cf-back { top: calc(var(--space-3) + 44px); }
+body.has-window-chrome .cf-root.cf-launcher .cf-hero { margin-top: 48px; }
 .cf-root.cf-launcher .cf-detail-main > :not(.cf-hero):not(.cf-back) { margin-right: var(--space-5); margin-left: var(--space-5); }
 .cf-root.cf-launcher .cf-detail-title { font-size: var(--font-18); }
 .cf-root.cf-launcher .cf-detail-hook { font-size: var(--font-14); color: var(--text-2); }
@@ -141,6 +145,15 @@
 .cf-root.cf-overlay .cf-feed { padding: 0; }
 .cf-root.cf-overlay .fr-composer-foot { justify-content: flex-end; }
 .cf-root.cf-overlay .fr-games-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cf-root.cf-overlay .fr-gcard-name,
+.cf-root.cf-overlay .fr-gcard-meta {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3;
+}
+.cf-browse > .fr-builtin-head { margin-top: var(--space-4); }
 .cf-browse > summary { margin-bottom: 0; padding: var(--space-2) 0; cursor: pointer; list-style: none; }
 .cf-browse > summary::-webkit-details-marker { display: none; }
 .cf-browse > summary::after { content: "▾"; color: var(--text-3); }

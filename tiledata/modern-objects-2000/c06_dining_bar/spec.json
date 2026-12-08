@@ -1,0 +1,3031 @@
+{
+  "packId": "mo2k-c06-dining-bar",
+  "title": "현대 오브젝트 2000 C06 — 레스토랑·주점·포차 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (레스토랑·주점·포차, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C06 (레스토랑·주점·포차), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c06",
+    "3/4",
+    "object-gen-v2",
+    "상업",
+    "식당",
+    "주점",
+    "포차"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c06-wok-station-2b",
+      "name": "중식 2구 화력 웍 화구대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "중식 2구 화력 웍 화구대 (레스토랑·주점·포차 · c06_b01) — Heavy commercial stainless Chinese wok stove with roaring orange flames, seasoned black carbon wok, and water faucet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "중식 2구 화력 웍 화구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-teppan-grill-lg",
+      "name": "철판요리 데판야키 그릴대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철판요리 데판야키 그릴대 (레스토랑·주점·포차 · c06_b01) — Polished steel commercial teppanyaki flat-top griddle sizzling with steak, shrimp, and garlic chips + metal spatulas",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "철판요리 데판야키 그릴대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-deep-fryer-dbl",
+      "name": "업소용 2조 튀김기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 2조 튀김기 (레스토랑·주점·포차 · c06_b01) — Commercial stainless steel dual-basket deep fryer with golden fries/tonkatsu draining in raised wire baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 2조 튀김기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-ramen-boiler-6",
+      "name": "라멘 6구 면 삶는 보일러",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "라멘 6구 면 삶는 보일러 (레스토랑·주점·포차 · c06_b01) — Japanese ramen-shop steaming stainless noodle boiler fitted with 6 wooden-handled mesh noodle baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "라멘 6구 면 삶는 보일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-yakitori-grill",
+      "name": "숯불 야키토리·꼬치 그릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숯불 야키토리·꼬치 그릴 (레스토랑·주점·포차 · c06_b01) — Long narrow tabletop/counter binchotan charcoal yakitori grill lined with sizzling glazed chicken skewers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "숯불 야키토리·꼬치 그릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-steamer-dimsum",
+      "name": "대나무 딤섬·만두 대형 찜기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 딤섬·만두 대형 찜기 (레스토랑·주점·포차 · c06_b01) — Commercial stainless steamer station stacked high with steaming woven bamboo dim-sum baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "대나무 딤섬·만두 대형 찜기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pizza-oven-brick",
+      "name": "이탈리안 화덕 피자 오븐",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이탈리안 화덕 피자 오븐 (레스토랑·주점·포차 · c06_b01) — Tiled dome wood-fired pizzeria brick oven with glowing fiery mouth, stacked firewood below, and long wooden peel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "이탈리안 화덕 피자 오븐"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-soup-kettle-com",
+      "name": "대형 육수 솥·곰탕 화구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 육수 솥·곰탕 화구 (레스토랑·주점·포차 · c06_b01) — Deep commercial stainless stockpot simmering milky bone broth over a heavy low gas burner with huge ladle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "대형 육수 솥·곰탕 화구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-salamander-grill",
+      "name": "오픈 주방 살라만더 오븐",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오픈 주방 살라만더 오븐 (레스토랑·주점·포차 · c06_b01) — Brushed stainless upper infrared restaurant broiler/salamander glowing bright orange over gratin dishes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "오픈 주방 살라만더 오븐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pass-heatlamp",
+      "name": "주방 배식대 & 보온 램프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주방 배식대 & 보온 램프 (레스토랑·주점·포차 · c06_b01) — Stainless restaurant kitchen pass counter under dual hanging copper heat lamps holding plated gourmet dishes & order tickets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "주방 배식대 & 보온 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-sushi-neta-case",
+      "name": "초밥집 유리 네타 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초밥집 유리 네타 쇼케이스 (레스토랑·주점·포차 · c06_b02) — Hinoki-wood sushi counter topped with chilled glass neta display case showing crimson tuna, salmon, and tamago",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "초밥집 유리 네타 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-sushi-conveyor-s",
+      "name": "회전초밥 레일 카운터(직선)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "회전초밥 레일 카운터(직선) (레스토랑·주점·포차 · c06_b02) — Modern kaiten-zushi conveyor belt counter carrying colorful ceramic sushi plates, green tea tap, and ginger jar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "회전초밥 레일 카운터(직선)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-ramen-counter-2p",
+      "name": "라멘집 1인 칸막이 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "라멘집 1인 칸막이 바 (레스토랑·주점·포차 · c06_b02) — Ichiran-style wooden ramen counter booth with divider partitions, steaming tonkotsu bowl, water tap, and chopstick box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "라멘집 1인 칸막이 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-omakase-hinoki",
+      "name": "오마카세 편백 셰프 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오마카세 편백 셰프 카운터 (레스토랑·주점·포차 · c06_b02) — Refined pale-hinoki omakase sushi counter with black ceramic geta plates, sake carafe, and sculpted sashimi knife",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "오마카세 편백 셰프 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-izakaya-counter",
+      "name": "이자카야 오픈 주방 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이자카야 오픈 주방 바 (레스토랑·주점·포차 · c06_b02) — Warm dark-wood Japanese izakaya bar counter lined with glowing shochu bottles, small appetizer bowls, and frosted beer mug",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "이자카야 오픈 주방 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-oden-pot-counter",
+      "name": "오뎅·어묵 탕 전골 카운터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오뎅·어묵 탕 전골 카운터 (레스토랑·주점·포차 · c06_b02) — Warm wooden counter built around a steaming 6-compartment brass oden pot with daikon, konjac, and fishcake skewers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "오뎅·어묵 탕 전골 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-noren-curtain-jp",
+      "name": "식당 입구 노렌 천 커튼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 입구 노렌 천 커튼 (레스토랑·주점·포차 · c06_b02) — Indigo-dyed split Japanese restaurant fabric noren curtain hanging on a bamboo pole with crisp white crest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당 입구 노렌 천 커튼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-chochin-lanterns",
+      "name": "이자카야 붉은 제등 3연등",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "이자카야 붉은 제등 3연등 (레스토랑·주점·포차 · c06_b02) — Three glowing warm vermilion-red paper izakaya chochin lanterns strung neatly under an eave",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "이자카야 붉은 제등 3연등"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-sake-barrel-deco",
+      "name": "장식용 사케 짚통(코모다루)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장식용 사케 짚통(코모다루) (레스토랑·주점·포차 · c06_b02) — Traditional decorative straw-wrapped sake cask barrel with crisp red-and-blue emblem on wooden stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "장식용 사케 짚통(코모다루)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-ticket-vend-jp",
+      "name": "라멘·식권 자동 발매기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "라멘·식권 자동 발매기 (레스토랑·주점·포차 · c06_b02) — Classic Japanese restaurant meal-ticket vending machine covered in colorful photo buttons, coin slot, and ticket tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "라멘·식권 자동 발매기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-kbbq-table-hood",
+      "name": "고깃집 불판 테이블 & 후드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고깃집 불판 테이블 & 후드 (레스토랑·주점·포차 · c06_b03) — Korean BBQ stainless table with sizzling pork belly on round charcoal grill, side banchan dishes, and overhead copper exhaust duct",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "고깃집 불판 테이블 & 후드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pocha-round-tbl",
+      "name": "포장마차 드럼통 원형 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "포장마차 드럼통 원형 테이블 (레스토랑·주점·포차 · c06_b03) — Iconic Korean round stainless pocha drum table set with green soju bottles, beer glasses, and spicy stir-fry pan",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "포장마차 드럼통 원형 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pocha-plastic-ch",
+      "name": "포차 빨간·파란 플라스틱 의자",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "포차 빨간·파란 플라스틱 의자 (레스토랑·주점·포차 · c06_b03) — Stack of iconic red and blue Korean outdoor pocha round plastic stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "포차 빨간·파란 플라스틱 의자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-bunsik-tteok-pan",
+      "name": "분식집 떡볶이·어묵 철판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분식집 떡볶이·어묵 철판대 (레스토랑·주점·포차 · c06_b03) — Vibrant Korean street bunsik counter with bubbling crimson tteokbokki pan, crispy tempura tray, and steaming fishcake skewers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "분식집 떡볶이·어묵 철판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-banchan-selfbar",
+      "name": "한식당 반찬·쌈채소 셀프바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "한식당 반찬·쌈채소 셀프바 (레스토랑·주점·포차 · c06_b03) — Chilled stainless Korean restaurant self-serve banchan bar with 6 metal trays of kimchi, lettuce, garlic, and ssamjang",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "한식당 반찬·쌈채소 셀프바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-soju-fridge-kr",
+      "name": "식당 업소용 주류 유리냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "식당 업소용 주류 유리냉장고 (레스토랑·주점·포차 · c06_b03) — Commercial tall glass-door Korean restaurant beverage cooler packed with emerald green soju and amber beer bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당 업소용 주류 유리냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-rice-warmer-com",
+      "name": "업소용 대형 보온 밥통대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 대형 보온 밥통대 (레스토랑·주점·포차 · c06_b03) — Commercial stainless restaurant giant thermal rice warmer on steel table with stack of silver Korean rice bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 대형 보온 밥통대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-kimbap-roll-bar",
+      "name": "김밥·분식 조리 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "김밥·분식 조리 진열대 (레스토랑·주점·포차 · c06_b03) — Clean glass-shielded kimbap prep counter lined with colorful trays of pickled radish, spinach, egg strips, and rolled kimbap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "김밥·분식 조리 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pocha-orange-tent",
+      "name": "주황 포장마차 천막 & 카트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주황 포장마차 천막 & 카트 (레스토랑·주점·포차 · c06_b03) — Iconic glowing Korean orange-tarpaulin street pojangmacha stall with hanging bulb, steam, and counter stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "주황 포장마차 천막 & 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-delivery-box-moto",
+      "name": "배달 보온탑박스 & 헬멧",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배달 보온탑박스 & 헬멧 (레스토랑·주점·포차 · c06_b03) — Commercial insulated restaurant delivery thermal box sitting beside a scooter helmet and stacked food containers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "배달 보온탑박스 & 헬멧"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-bar-counter-mahog",
+      "name": "클래식 마호가니 칵테일 바",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "클래식 마호가니 칵테일 바 (레스토랑·주점·포차 · c06_b04) — Polished dark-mahogany cocktail bar counter with brass footrail, shaker, martini glass, and glowing under-bar LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "클래식 마호가니 칵테일 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-liquor-backbar-lg",
+      "name": "조명 리쿼 백바 진열장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "조명 리쿼 백바 진열장 (레스토랑·주점·포차 · c06_b04) — Backlit stepped dark-wood cocktail backbar glittering with jewel-toned whiskey, gin, and liqueur bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "조명 리쿼 백바 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-beer-tap-tower-4",
+      "name": "수제맥주 4구 드래프트 탭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수제맥주 4구 드래프트 탭 (레스토랑·주점·포차 · c06_b04) — Polished brass 4-handle craft-beer draft tower mounted on stainless drip tray beside a frothy golden IPA pint",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "수제맥주 4구 드래프트 탭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-wine-cellar-wall",
+      "name": "와인바 대형 유리 셀러장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "와인바 대형 유리 셀러장 (레스토랑·주점·포차 · c06_b04) — Tall climate-controlled black-frame glass wine wall displaying angled rows of vintage Bordeaux and Champagne bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "와인바 대형 유리 셀러장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-wine-barrel-table",
+      "name": "오크 와인배럴 하이 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오크 와인배럴 하이 테이블 (레스토랑·주점·포차 · c06_b04) — Rustic iron-banded oak wine barrel topped with round tabletop holding red wine bottle, two glasses, and cheese board",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "오크 와인배럴 하이 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-bar-stool-leather",
+      "name": "가죽 브라스 바 스툴",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 브라스 바 스툴 (레스토랑·주점·포차 · c06_b04) — Swivel cognac-leather high barstool with curved low backrest and circular brass footrest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "가죽 브라스 바 스툴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-cocktail-shaker-s",
+      "name": "바텐더 셰이커·가니시 스테이션",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "바텐더 셰이커·가니시 스테이션 (레스토랑·주점·포차 · c06_b04) — Stainless bar-top garnish caddy with sliced lime/olives, Boston shaker, jigger, and strainer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "바텐더 셰이커·가니시 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-neon-bar-open",
+      "name": "펍·바 네온 칵테일 사인",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "펍·바 네온 칵테일 사인 (레스토랑·주점·포차 · c06_b04) — Glowing neon magenta-and-cyan martini glass & 'BAR' wall sign on dark backing (Class B slim)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "펍·바 네온 칵테일 사인"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pub-dart-board",
+      "name": "펍 전자·브리스틀 다트보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "펍 전자·브리스틀 다트보드 (레스토랑·주점·포차 · c06_b04) — Classic wooden cabinet pub dartboard open with scoreboard, colorful darts, and warm spotlight above",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "펍 전자·브리스틀 다트보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-keg-barrel-stack",
+      "name": "생맥주 스텐 케그 & 탄산통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생맥주 스텐 케그 & 탄산통 (레스토랑·주점·포차 · c06_b04) — Pair of brushed stainless commercial beer kegs beside a tall green CO2 gas regulator cylinder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "생맥주 스텐 케그 & 탄산통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-burger-order-cnt",
+      "name": "버거·패스트푸드 주문 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "버거·패스트푸드 주문 카운터 (레스토랑·주점·포차 · c06_b05) — Bright modern burger-shop front counter with dual slim POS screens, burger trays, and drink cup dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "버거·패스트푸드 주문 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-soda-fountain-8",
+      "name": "탄산음료 8구 셀프 디스펜서",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "탄산음료 8구 셀프 디스펜서 (레스토랑·주점·포차 · c06_b05) — Commercial self-serve stainless soda & ice fountain machine with 8 colorful flavor levers and ice chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "탄산음료 8구 셀프 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-fries-warmer-bin",
+      "name": "감자튀김 보온 덤프 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "감자튀김 보온 덤프 스테이션 (레스토랑·주점·포차 · c06_b05) — Stainless commercial fry-warming station glowing warm orange over a golden mountain of French fries and scoop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "감자튀김 보온 덤프 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-softserve-machine",
+      "name": "소프트 아이스크림 머신",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소프트 아이스크림 머신 (레스토랑·주점·포차 · c06_b05) — Stainless twin-twist soft-serve ice cream dispenser with 3 pull handles and crisp waffle cones beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "소프트 아이스크림 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pizza-warmer-case",
+      "name": "조각피자 회전 보온 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조각피자 회전 보온 진열대 (레스토랑·주점·포차 · c06_b05) — Warm-lit glass counter pizza warmer showing rotating tiers of pepperoni and cheese slices",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "조각피자 회전 보온 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-foodcourt-table",
+      "name": "푸드코트 4인 일체형 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "푸드코트 4인 일체형 테이블 (레스토랑·주점·포차 · c06_b05) — Modern bright food-court 4-seat laminate table with trays of burgers, fries, and soft drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "푸드코트 4인 일체형 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-diner-booth-red",
+      "name": "아메리칸 다이너 레드 부스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아메리칸 다이너 레드 부스 (레스토랑·주점·포차 · c06_b05) — Retro ribbed crimson-vinyl diner booth sofa paired with chrome-rimmed checkered table and milkshake",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "아메리칸 다이너 레드 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-trash-tray-ff",
+      "name": "패스트푸드 트레이 정리함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "패스트푸드 트레이 정리함 (레스토랑·주점·포차 · c06_b05) — Swinging-flap commercial food-court trash cabinet topped with neatly stacked dark plastic meal trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "패스트푸드 트레이 정리함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-menu-screen-3x",
+      "name": "상단 디지털 메뉴보드 3연동",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상단 디지털 메뉴보드 3연동 (레스토랑·주점·포차 · c06_b05) — Three slim ceiling-mounted illuminated digital fast-food menu screens showing burgers, combos, and prices",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "상단 디지털 메뉴보드 3연동"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-order-pickup-mon",
+      "name": "주문번호 호출 모니터",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "주문번호 호출 모니터 (레스토랑·주점·포차 · c06_b05) — Slim matte-black wall-mounted pickup-number display screen glowing green 'READY' order numbers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "주문번호 호출 모니터"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-finedining-tbl-2",
+      "name": "파인다이닝 화이트 2인 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파인다이닝 화이트 2인 테이블 (레스토랑·주점·포차 · c06_b06) — Crisp floor-length white-linen fine-dining table set with wine glasses, silver cutlery, candle, and single rose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "파인다이닝 화이트 2인 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-finedining-tbl-4",
+      "name": "파인다이닝 4인 만찬 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파인다이닝 4인 만찬 테이블 (레스토랑·주점·포차 · c06_b06) — Elegant white-tablecloth 4-seat restaurant table with champagne bucket, bread basket, and glowing taper candles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "파인다이닝 4인 만찬 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-buffet-chafing-2",
+      "name": "호텔 뷔페 보온 체이핑디시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 뷔페 보온 체이핑디시 (레스토랑·주점·포차 · c06_b06) — Marble buffet counter holding two gleaming stainless roll-top chafing dishes revealing pasta and roast dishes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "호텔 뷔페 보온 체이핑디시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-salad-bar-island",
+      "name": "샐러드바 냉장 아일랜드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "샐러드바 냉장 아일랜드 (레스토랑·주점·포차 · c06_b06) — Sneeze-guarded buffet salad-bar island bursting with crisp greens, cherry tomatoes, dressings, and ceramic bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "샐러드바 냉장 아일랜드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-host-podium-rest",
+      "name": "레스토랑 입구 예약 안내대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "레스토랑 입구 예약 안내대 (레스토랑·주점·포차 · c06_b06) — Polished walnut restaurant host stand holding open reservation ledger, leather menus, and warm mini lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "레스토랑 입구 예약 안내대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-serving-cart-lux",
+      "name": "호텔 룸서비스 서빙 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 룸서비스 서빙 트롤리 (레스토랑·주점·포차 · c06_b06) — Brass-and-walnut wheeled restaurant serving trolley holding silver cloche dome, wine bottle, and plates",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "호텔 룸서비스 서빙 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-champagne-stand",
+      "name": "스탠딩 샴페인 아이스버킷",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스탠딩 샴페인 아이스버킷 (레스토랑·주점·포차 · c06_b06) — Chrome floor stand holding a chilled silver ice bucket with foil-necked champagne bottle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "스탠딩 샴페인 아이스버킷"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-waiter-station",
+      "name": "홀 서빙 스테이션 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홀 서빙 스테이션 캐비닛 (레스토랑·주점·포차 · c06_b06) — Dark-wood restaurant service credenza stocked with folded linen napkins, water carafes, cutlery bins, and POS",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "홀 서빙 스테이션 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-wine-trolley-bar",
+      "name": "소믈리에 와인·치즈 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소믈리에 와인·치즈 트롤리 (레스토랑·주점·포차 · c06_b06) — Rolling walnut sommelier cart displaying vintage wine bottles, decanter, and wheel of artisanal cheese",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "소믈리에 와인·치즈 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-menu-easel-rest",
+      "name": "입구 조명 메뉴판 이젤",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "입구 조명 메뉴판 이젤 (레스토랑·주점·포차 · c06_b06) — Upscale brass-framed illuminated restaurant menu board standing on a slim wooden floor easel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "입구 조명 메뉴판 이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-foodtruck-counter",
+      "name": "푸드트럭 서빙 창구 모듈",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "푸드트럭 서빙 창구 모듈 (레스토랑·주점·포차 · c06_b07) — Vibrant mint-and-cream food-truck side serving counter with flip-up awning, menu chalkboard, and condiment bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "푸드트럭 서빙 창구 모듈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-churro-crepe-cart",
+      "name": "크레페·츄러스 스트리트 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "크레페·츄러스 스트리트 카트 (레스토랑·주점·포차 · c06_b07) — Charming striped-awning street dessert cart with round crepe griddle, nutella jars, and golden churros",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "크레페·츄러스 스트리트 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-bbq-smoker-drum",
+      "name": "드럼통 바비큐 훈연 스모커",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 바비큐 훈연 스모커 (레스토랑·주점·포차 · c06_b07) — Matte-black horizontal steel barrel BBQ smoker grill with chimney pipe, temp gauge, and fragrant smoke wisps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "드럼통 바비큐 훈연 스모커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-kebab-doner-mach",
+      "name": "케밥 회전 그릴 머신",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "케밥 회전 그릴 머신 (레스토랑·주점·포차 · c06_b07) — Stainless vertical rotating doner kebab broiler with golden seasoned meat cone and carving tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "케밥 회전 그릴 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-taco-prep-bar",
+      "name": "타코·부리또 토핑 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타코·부리또 토핑 카운터 (레스토랑·주점·포차 · c06_b07) — Colorful Mexican street-food prep bar with stainless pans of salsa, guacamole, lime wedges, and warm tortillas",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "타코·부리또 토핑 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-hotdog-steamer",
+      "name": "뉴욕 핫도그 스트리트 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뉴욕 핫도그 스트리트 카트 (레스토랑·주점·포차 · c06_b07) — Classic yellow-and-blue umbrella street hot-dog pushcart with stainless bun warmer, mustard & ketchup bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "뉴욕 핫도그 스트리트 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-cotton-candy-cart",
+      "name": "솜사탕·팝콘 축제 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "솜사탕·팝콘 축제 카트 (레스토랑·주점·포차 · c06_b07) — Festive red-and-gold wheeled street carnival cart with spinning pink cotton candy dome and popcorn kettle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "솜사탕·팝콘 축제 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-shaved-ice-stall",
+      "name": "여름 야시장 팥빙수·슬러시",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여름 야시장 팥빙수·슬러시 (레스토랑·주점·포차 · c06_b07) — Bright blue-awning street stall with twin swirling cherry/blue-raspberry slushie tanks and syrup bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "여름 야시장 팥빙수·슬러시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-folding-market-t",
+      "name": "야시장 접이식 식사 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야시장 접이식 식사 테이블 (레스토랑·주점·포차 · c06_b07) — Simple folding outdoor night-market plastic table with beer cups, skewers, and portable lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "야시장 접이식 식사 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-propane-tank-pair",
+      "name": "업소용 LPG 가스통 2구",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 LPG 가스통 2구 (레스토랑·주점·포차 · c06_b07) — Pair of weathered grey-and-red commercial steel LPG propane tanks with brass valve regulators",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 LPG 가스통 2구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-fridge-com-4door",
+      "name": "업소용 4도어 스텐 냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "업소용 4도어 스텐 냉장고 (레스토랑·주점·포차 · c06_b08) — Tall heavy-duty brushed stainless steel 4-door commercial kitchen reach-in refrigerator with digital temp LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 4도어 스텐 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-prep-table-steel",
+      "name": "업소용 스텐 조리 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 스텐 조리 작업대 (레스토랑·주점·포차 · c06_b08) — Commercial stainless steel kitchen prep worktable with thick cutting board, cambro bins, and lower pan shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 스텐 조리 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-sink-com-3comp",
+      "name": "업소용 3조 세척 싱크대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 3조 세척 싱크대 (레스토랑·주점·포차 · c06_b08) — Commercial restaurant 3-compartment stainless wash sink with high spring pre-rinse sprayer and draining racks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 3조 세척 싱크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dishwash-hood-com",
+      "name": "업소용 도어타입 식기세척기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "업소용 도어타입 식기세척기 (레스토랑·주점·포차 · c06_b08) — Tall stainless pass-through commercial restaurant hood dishwasher with pull-down handle and steam wisps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 도어타입 식기세척기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-metro-rack-kitchen",
+      "name": "업소용 5단 식자재 스텐 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "업소용 5단 식자재 스텐 선반 (레스토랑·주점·포차 · c06_b08) — Commercial chrome wire pantry rack stocked with giant oil tins, soy sauce jugs, flour sacks, and hotel pans",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 5단 식자재 스텐 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-grease-hood-wall",
+      "name": "업소용 대형 주방 배기 후드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 대형 주방 배기 후드 (레스토랑·주점·포차 · c06_b08) — Wide commercial stainless steel baffled kitchen exhaust canopy hood mounted over cooking line",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 대형 주방 배기 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-handwash-sink-com",
+      "name": "주방 위생 손세정대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "주방 위생 손세정대 (레스토랑·주점·포차 · c06_b08) — Compact wall-hung stainless kitchen hand-washing sink with soap dispenser and paper-towel box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "주방 위생 손세정대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-ingredient-bins",
+      "name": "바퀴달린 밀가루·쌀 대용량통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바퀴달린 밀가루·쌀 대용량통 (레스토랑·주점·포차 · c06_b08) — Pair of commercial white rolling slanted-lid kitchen bulk flour and rice storage bins with scoop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "바퀴달린 밀가루·쌀 대용량통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-pot-rack-hanging",
+      "name": "벽걸이 냄비·프라이팬 랙",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "벽걸이 냄비·프라이팬 랙 (레스토랑·주점·포차 · c06_b08) — Heavy stainless restaurant wall rail hung neatly with gleaming copper pans, skillets, and giant ladles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "벽걸이 냄비·프라이팬 랙"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-ice-bin-rolling",
+      "name": "업소용 이동식 아이스 캐디",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 이동식 아이스 캐디 (레스토랑·주점·포차 · c06_b08) — Insulated slate-grey wheeled commercial bar ice transport bin with sliding top hatch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "업소용 이동식 아이스 캐디"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-ramen-set",
+      "name": "돈코츠 라멘 & 교자 한상",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "돈코츠 라멘 & 교자 한상 (레스토랑·주점·포차 · c06_b09) — Black tray holding steaming chashu ramen bowl with soft-boiled egg beside crisp gyoza dumplings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "돈코츠 라멘 & 교자 한상"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-sushi-boat",
+      "name": "특선 모둠 초밥 나무배",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "특선 모둠 초밥 나무배 (레스토랑·주점·포차 · c06_b09) — Wooden sushi geta boat loaded with vibrant tuna, salmon, shrimp nigiri, and wasabi",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "특선 모둠 초밥 나무배"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-steak-wine",
+      "name": "스테이크 & 레드와인 디너",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "스테이크 & 레드와인 디너 (레스토랑·주점·포차 · c06_b09) — Sizzling dark skillet ribeye steak with herb butter, mashed potatoes, and glass of crimson wine",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "스테이크 & 레드와인 디너"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-kbbq-platter",
+      "name": "삼겹살·소주·쌈 한상",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "삼겹살·소주·쌈 한상 (레스토랑·주점·포차 · c06_b09) — Sizzling pork belly platter beside emerald soju bottle, shot glasses, and fresh green ssam leaves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "삼겹살·소주·쌈 한상"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-pizza-whole",
+      "name": "화덕 페퍼로니 피자 한판",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "화덕 페퍼로니 피자 한판 (레스토랑·주점·포차 · c06_b09) — Round wooden pizza peel holding hot melted cheese and pepperoni pizza with fresh basil leaves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "화덕 페퍼로니 피자 한판"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-burger-meal",
+      "name": "수제버거·감튀·콜라 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "수제버거·감튀·콜라 세트 (레스토랑·주점·포차 · c06_b09) — Red diner basket holding towering cheeseburger, golden fries, and striped soda cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "수제버거·감튀·콜라 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-chimaek-set",
+      "name": "치킨 & 생맥주 치맥 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "치킨 & 생맥주 치맥 세트 (레스토랑·주점·포차 · c06_b09) — Golden crispy fried chicken platter paired with two frothy amber draft beer mugs and pickled radish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "치킨 & 생맥주 치맥 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-jjigae-kr",
+      "name": "뚝배기 김치찌개 백반 한상",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "뚝배기 김치찌개 백반 한상 (레스토랑·주점·포차 · c06_b09) — Bubbling black earthen ttukbaegi red stew beside silver rice bowl and three tiny banchan dishes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "뚝배기 김치찌개 백반 한상"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-pasta-salad",
+      "name": "크림파스타 & 샐러드 플레이트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "크림파스타 & 샐러드 플레이트 (레스토랑·주점·포차 · c06_b09) — Wide white ceramic bowl of creamy truffle pasta beside fresh tomato caprese and breadsticks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "크림파스타 & 샐러드 플레이트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-dish-cocktail-fl",
+      "name": "시그니처 칵테일 3종 트레이",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "시그니처 칵테일 3종 트레이 (레스토랑·주점·포차 · c06_b09) — Sleek black bar tray holding ruby Negroni, emerald Mojito, and amber Old Fashioned with citrus garnish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "시그니처 칵테일 3종 트레이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-waiting-bench-rst",
+      "name": "식당 입구 대기 벤치 & 명부",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 입구 대기 벤치 & 명부 (레스토랑·주점·포차 · c06_b10) — Warm timber restaurant waiting bench beside a small clipboard podium for customer waitlist",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당 입구 대기 벤치 & 명부"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-booth-divider-wd",
+      "name": "식당 목재 살대 파티션",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "식당 목재 살대 파티션 (레스토랑·주점·포차 · c06_b10) — Japanese/Korean vertical oak-slat restaurant booth privacy divider with warm subtle glow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당 목재 살대 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-condiment-caddy",
+      "name": "테이블 양념·수저통 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "테이블 양념·수저통 세트 (레스토랑·주점·포차 · c06_b10) — Compact wooden table caddy holding soy sauce, vinegar, chili flakes, toothpicks, and napkin holder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "테이블 양념·수저통 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-water-pitcher-set",
+      "name": "식당 보리차 물병 & 컵 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "식당 보리차 물병 & 컵 세트 (레스토랑·주점·포차 · c06_b10) — Chilled condensation-beaded polycarbonate water pitcher beside a neat stack of stainless Korean cups",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당 보리차 물병 & 컵 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-highchair-rest",
+      "name": "식당용 적층 아기 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "식당용 적층 아기 의자 (레스토랑·주점·포차 · c06_b10) — Classic wooden restaurant toddler booster highchair with safety strap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "식당용 적층 아기 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-wine-cork-jar",
+      "name": "와인 코르크 대형 유리병",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "와인 코르크 대형 유리병 (레스토랑·주점·포차 · c06_b10) — Tall decorative glass apothecary cylinder packed full of vintage stamped wine corks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "와인 코르크 대형 유리병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-chalk-special-bd",
+      "name": "오늘의 특선 셰프 칠판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오늘의 특선 셰프 칠판 (레스토랑·주점·포차 · c06_b10) — Rustic wooden framed wall chalkboard displaying 'TODAY SPECIAL' dish sketch and prices (Class B)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "오늘의 특선 셰프 칠판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-coat-stand-bistro",
+      "name": "비스트로 브라스 코트 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "비스트로 브라스 코트 스탠드 (레스토랑·주점·포차 · c06_b10) — Classic curved brass bistro coat-and-hat tree stand near restaurant entrance",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "비스트로 브라스 코트 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-hanging-lamps-bar",
+      "name": "바 카운터 산업용 펜던트등",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바 카운터 산업용 펜던트등 (레스토랑·주점·포차 · c06_b10) — Three matte-black enamel dome industrial pendant lamps casting warm golden pools over a bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "바 카운터 산업용 펜던트등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c06-cashier-tip-mint",
+      "name": "계산대 박하사탕·이쑤시개",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "계산대 박하사탕·이쑤시개 (레스토랑·주점·포차 · c06_b10) — Tiny restaurant checkout tray with crystal bowl of green mints, business card holder, and toothpick box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c06_dining_bar",
+        "상업",
+        "식당",
+        "주점",
+        "포차",
+        "계산대 박하사탕·이쑤시개"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

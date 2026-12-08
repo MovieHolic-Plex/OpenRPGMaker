@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:12:03.419Z",
+  "generatedAt": "2026-12-08T05:25:15.678Z",
   "counts": {
     "tokens": {
       "important": 0,
@@ -1167,7 +1167,6 @@
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.ai-settings-window .ai-background-opacity-range|ai-settings-window",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body > .map-sidebar-section|map-sidebar-section",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body.has-event-pane:not(.has-fixed-split) > .map-sidebar-section|map-sidebar-section",
-    "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body.has-fixed-split > .left-panel.ai-chat-sidebar-tools|left-panel",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|.left-column-body.has-fixed-split > .map-sidebar-section|map-sidebar-section",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|html:is(:not([data-ai-render]), [data-ai-render=\"light\"], [data-ai-render=\"off\"]) :is( .ai-chat-panel.chat-dock-float:not(.is-studio):not(.is-history-open):not(.is-collapsed) .ai-deck, .ai-chat-panel.chat-dock-float.is-collapsed > .ai-collapsed-restore, .ai-work-strip-toggle, .ai-work-card, .ai-ghost-phase-chip, .selection-action-chips, .ai-deck > .ai-lock-scrim, .ai-chat-body > .ai-lock-scrim )|ai-collapsed-restore",
     "R2|database/tabs-b-assistant-panel/18-assistant-deck.css|html:is(:not([data-ai-render]), [data-ai-render=\"light\"], [data-ai-render=\"off\"]) :is( .ai-chat-panel.chat-dock-float:not(.is-studio):not(.is-history-open):not(.is-collapsed) .ai-deck, .ai-chat-panel.chat-dock-float.is-collapsed > .ai-collapsed-restore, .ai-work-strip-toggle, .ai-work-card, .ai-ghost-phase-chip, .selection-action-chips, .ai-deck > .ai-lock-scrim, .ai-chat-body > .ai-lock-scrim )|ai-ghost-phase-chip",
@@ -3106,8 +3105,8 @@
     "R4|vnLook.css|.dialogue-overlay[data-vn-choice=\"bubble\"][data-vn-look].choices-active .choice-list .choice-btn|--vn-border",
     "R4|vnLook.css|.dialogue-overlay[data-vn-choice=\"card\"][data-vn-look].choices-active .choice-list .choice-btn|--vn-bg-strong",
     "R4|vnLook.css|.dialogue-overlay[data-vn-choice=\"card\"][data-vn-look].choices-active .choice-list .choice-btn|--vn-border",
-    "R4|vnLook.css|.dialogue-overlay[data-vn-layout=\"bubble\"][data-vn-look] .dialogue-box:not(.choices):not(.transparent)::after|--vn-bg-strong",
-    "R4|vnLook.css|.dialogue-overlay[data-vn-layout=\"bubble\"][data-vn-look].position-top .dialogue-box:not(.choices):not(.transparent)::after|--vn-bg-strong",
+    "R4|vnLook.css|.dialogue-overlay[data-vn-layout=\"bubble\"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after|--vn-bg-strong",
+    "R4|vnLook.css|.dialogue-overlay[data-vn-layout=\"bubble\"][data-vn-look]:not(.balloon-active).position-top .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after|--vn-bg-strong",
     "R4|vnLook.css|.dialogue-overlay[data-vn-look=\"paper-note\"][data-vn-look] .dialogue-box:not(.transparent):not(.choices-prompt)|--vn-bg",
     "R4|vnLook.css|.dialogue-overlay[data-vn-look][data-vn-look] .dialogue-box .body|--vn-text",
     "R4|vnLook.css|.dialogue-overlay[data-vn-look][data-vn-look] .dialogue-box .speaker.speaker-nameplate|--vn-name-bg",

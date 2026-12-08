@@ -118,7 +118,7 @@
   cursor: pointer;
   display: inline-flex;
   flex-shrink: 0;
-  font: 600 12px/1 var(--font-ui);
+  font: 600 12px/1.25 var(--font-ui);
   gap: 6px;
   height: 30px;
   padding: 0 10px 0 8px;
@@ -193,7 +193,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-more {
-  font: 700 16px/1 var(--font-ui);
+  font: 700 16px/1.25 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-more-menu {
@@ -286,7 +286,7 @@
   color: var(--db-studio-text-1);
   cursor: pointer;
   display: inline-flex;
-  font: 600 12.5px/1 var(--font-ui);
+  font: 600 12.5px/1.25 var(--font-ui);
   height: var(--db2-control-h);
   justify-content: center;
   min-width: 72px;
@@ -511,7 +511,7 @@
   color: var(--db-studio-text-2);
   cursor: pointer;
   display: inline-flex;
-  font: 600 14px/1 var(--font-ui);
+  font: 600 14px/1.25 var(--font-ui);
   justify-content: center;
   list-style: none;
   min-height: 32px;
@@ -596,7 +596,7 @@
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
-  font: 600 12.5px/1 var(--font-ui);
+  font: 600 12.5px/1.25 var(--font-ui);
   gap: 4px;
   min-height: 32px;
   padding: 0 12px;
@@ -719,7 +719,7 @@
   border: 1px solid var(--db-studio-border-default);
   border-radius: 999px;
   color: var(--db-studio-text-2);
-  font: 500 11.5px/1 var(--font-ui);
+  font: 500 11.5px/1.25 var(--font-ui);
   min-height: 24px;
   padding: 0 9px;
 }

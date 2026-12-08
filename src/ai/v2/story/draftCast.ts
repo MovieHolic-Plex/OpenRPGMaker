@@ -181,7 +181,11 @@ export function applyDraftCast(project: Project, request = ""): string[] {
   const people = [hero, ...companions];
   const skillIds = people.map((person, i) => skillTemplate && !("actorId" in person && person.actorId) ? ensureSkill(project, `skill_${DRAFT_ID}_${i}`, person.skill?.trim() || `${person.name}의 일격`, person.name, skillTemplate, out) : undefined);
   if (heroActor && classTemplate && (!heroClass || isPresetDatabaseRecord("classes", heroClass))) {
-    heroActor.classId = ensureClass(project, `class_${DRAFT_ID}_0`, roleOf(hero, blueprint?.genre ? `${blueprint.genre} 주인공` : "주인공"), classTemplate, skillIds[0], out);
+    // 청사진 genre 에 «턴제 JRPG» 같은 메타 장르가 들어올 때 직업 이름이 «턴제 JRPG 주인공» 으로 새지 않게 한다(jrpg1-06).
+    const rawGenre = (blueprint?.genre ?? "").trim();
+    const isMetaGenre = /(?:턴제|JRPG|RPG|게임|시뮬|비주얼|노벨|어드벤처|액션|플랫포머|전투)/iu.test(rawGenre);
+    const defaultHeroClass = fights ? "모험가" : (!rawGenre || isMetaGenre ? "주인공" : `${rawGenre} 주인공`);
+    heroActor.classId = ensureClass(project, `class_${DRAFT_ID}_0`, roleOf(hero, defaultHeroClass), classTemplate, skillIds[0], out);
   }
   if (heroActor && skillIds[0] && !heroActor.learnedSkills.some((l) => l.skillId === skillIds[0])) heroActor.learnedSkills = [{ level: 1, skillId: skillIds[0] }, ...heroActor.learnedSkills];
 

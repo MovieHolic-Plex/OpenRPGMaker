@@ -1,0 +1,356 @@
+{
+  "r01_cp_med": {
+    "tilesetId": "cyberpunk_city",
+    "items": [
+      {
+        "newId": "cp-ogv2-in-surgical-cyber-chair",
+        "replaces": "cp-v1-in-surgical-cyber-chair",
+        "name": "사이버웨어 시술 로봇 체어",
+        "w": 2,
+        "h": 3,
+        "role": "prop",
+        "desc": "리퍼닥 클리닉의 3/4 탑다운 사이버웨어 수술용 전동 리클라이닝 체어, 크롬 기계팔·청록 네온 바이저 조명·가죽 시트·바닥 케이블"
+      },
+      {
+        "newId": "cp-ogv2-in-cyberarm-display-case",
+        "replaces": "cp-v1-in-cyberarm-display-case",
+        "name": "크롬 사이버암 조명 진열장",
+        "w": 3,
+        "h": 3,
+        "role": "prop",
+        "desc": "유리 3/4 쇼케이스 내부에 빛나는 크롬 의수(사이버암) 2종이 전시된 네온 스포트라이트 진열장, 금속 받침대·사선 유리 반사광"
+      },
+      {
+        "newId": "cp-ogv2-in-biomonitor-console",
+        "replaces": "cp-v1-in-biomonitor-console",
+        "name": "생체신호 바이탈 모니터 콘솔",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "경사진 3/4 의료용 콘솔 상판 키보드 + 녹색/시안 심전도 파형 듀얼 디스플레이 + 스테인리스 카트"
+      },
+      {
+        "newId": "cp-ogv2-in-prototype-cyber-stasis-vat",
+        "replaces": "cp-v1-in-prototype-cyber-stasis-vat",
+        "name": "프로토타입 사이버체 배양 배트",
+        "w": 2,
+        "h": 3,
+        "role": "prop",
+        "desc": "원통형 유리 배양 탱크 안에 발광 시안 배양액과 거품, 상/하단 굵은 금속 캡·압력 파이프·게이지가 달린 3/4 탑다운 스테이시스 배트"
+      },
+      {
+        "newId": "cp-ogv2-in-smart-glass-partition",
+        "replaces": "cp-v1-in-smart-glass-partition",
+        "name": "스마트 프로스트 글래스 파티션",
+        "w": 3,
+        "h": 2,
+        "role": "prop",
+        "desc": "다크 스틸 프레임 + 반투명 느낌의 사선 광택 서리유리 패널 3칸 + 시안 LED 엣지 라인이 들어간 3/4 오피스 파티션"
+      }
+    ]
+  },
+  "r02_cp_club_exec": {
+    "tilesetId": "cyberpunk_city",
+    "items": [
+      {
+        "newId": "cp-ogv2-in-club-speaker-stack",
+        "replaces": "cp-v1-in-club-speaker-stack",
+        "name": "대형 클럽 서브우퍼 스피커 스택",
+        "w": 2,
+        "h": 3,
+        "role": "prop",
+        "desc": "2단 적층 대형 3/4 검은 금속 스피커 캐비닛, 둥근 우퍼 콘·트위터·마젠타/시안 네온 림 라이트·상판 윗면 깊이"
+      },
+      {
+        "newId": "cp-ogv2-in-triple-monitor-rig",
+        "replaces": "cp-v1-in-triple-monitor-rig",
+        "name": "커브드 트리플 모니터 사이버덱 리그",
+        "w": 3,
+        "h": 2,
+        "role": "prop",
+        "desc": "넓은 3/4 다크 데스크 위 3분할 커브드 와이드 모니터(코드·네트워크 그래프 표시), 발광 키보드·사이버덱 본체·케이블"
+      },
+      {
+        "newId": "cp-ogv2-in-netrunner-recliner",
+        "replaces": "cp-v1-in-netrunner-recliner",
+        "name": "뉴럴잭 해커 리클라이너 체어",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "헤드셋/뉴럴 인터페이스 암이 달린 3/4 인체공학 해커 리클라이너 의자, 다크 가죽 쿠션·시안 LED 트림·회전 받침"
+      },
+      {
+        "newId": "cp-ogv2-in-exec-leather-desk",
+        "replaces": "cp-v1-in-exec-leather-desk",
+        "name": "중역실 다크월넛·블랙레더 데스크",
+        "w": 3,
+        "h": 2,
+        "role": "prop",
+        "desc": "메가코프 중역실용 고급 3/4 월넛 목재+블랙 가죽 상판 대형 데스크, 홀로그램 태블릿·스탠드 조명·황동 트림"
+      }
+    ]
+  },
+  "r03_jp_street_hero": {
+    "tilesetId": "jp_city",
+    "items": [
+      {
+        "newId": "jp-ogv2-st-yatai-tako",
+        "replaces": "jp-st-yatai-tako--alley",
+        "name": "다코야키 노점(야타이)",
+        "w": 3,
+        "h": 3,
+        "role": "prop",
+        "desc": "3/4 탑다운 일본 축제/거리 다코야키 포장마차, 붉은 천막 지붕+노렌·따뜻한 빨간 제등·철판 위 다코야키와 소스병·나무 카운터"
+      },
+      {
+        "newId": "jp-ogv2-st-gacha",
+        "replaces": "jp-st-gacha--alley",
+        "name": "캡슐 뽑기(가챠폰) 기계",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "상하 2단 3/4 투명 창 안에 알록달록한 캡슐이 가득 찬 일본 가챠폰 머신, 크롬 회전 손잡이·하단 배출구"
+      },
+      {
+        "newId": "jp-ogv2-st-menucase",
+        "replaces": "jp-st-menucase--alley",
+        "name": "일본 식당 음식 견본 진열장",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 식당 입구 3/4 유리 쇼케이스, 2단 선반에 라멘·돈카츠·파르페 식품 샘플 모형과 따뜻한 내부 조명"
+      },
+      {
+        "newId": "jp-ogv2-st-signbox",
+        "replaces": "jp-st-signbox--alley",
+        "name": "불 켜진 일본 상가 입간판(간판 상자)",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 골목길 3/4 직립 조명 스탠드 간판, 금속 프레임·따뜻하게 발광하는 크림색 아크릴 면·붉은 강조 띠·받침 다리"
+      },
+      {
+        "newId": "jp-ogv2-st-swing-sm",
+        "replaces": "jp-st-swing--alley",
+        "name": "소형 동네 공원 그네",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 동네 놀이터 3/4 A자형 파랑/청록 금속 프레임 1인용 그네, 체인·나무 안장·부드러운 접지 그림자"
+      },
+      {
+        "newId": "jp-ogv2-prop-utility-pole",
+        "replaces": "jp-prop-utility-pole2",
+        "name": "일본 콘크리트 전봇대(변압기·완금)",
+        "w": 2,
+        "h": 5,
+        "role": "prop",
+        "desc": "일본 주택가 3/4 원통형 콘크리트 전신주, 상단 가로 철제 완금 2단·애자·회색 원통 변압기·노랑-검정 안전띠"
+      },
+      {
+        "newId": "jp-ogv2-prop-mirror2",
+        "replaces": "jp-mirror2",
+        "name": "일본 도로 양면 주황 커브미러",
+        "w": 2,
+        "h": 3,
+        "role": "prop",
+        "desc": "교차로용 3/4 주황색 갓이 씌워진 둥근 볼록 거울 2개 + 흰/노랑 줄무늬 금속 기둥 + 유리 하이라이트 반사"
+      }
+    ]
+  },
+  "r04_jp_street_infra": {
+    "tilesetId": "jp_city",
+    "items": [
+      {
+        "newId": "jp-ogv2-st-guard-mid",
+        "replaces": "jp-st-guard-mid",
+        "name": "일본 흰색 도로 가드레일",
+        "w": 1,
+        "h": 1,
+        "role": "prop",
+        "desc": "일본 보도 경계용 3/4 흰색 금속 파이프 가드레일 1칸 모듈, 둥근 상단 파이프 윗면 음영·지주·접지 그림자"
+      },
+      {
+        "newId": "jp-ogv2-st-net-g",
+        "replaces": "jp-st-net-g",
+        "name": "초록 철망 울타리",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "학교/공원 경계용 3/4 짙은 녹색 강관 프레임+격자 철망 펜스 1칸 모듈, 하단 콘크리트 연석·윗면 프레임 깊이"
+      },
+      {
+        "newId": "jp-ogv2-st-barrier",
+        "replaces": "jp-st-barrier--alley",
+        "name": "코인주차장 자동 차단기",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "3/4 노랑/회색 금속 제어 박스(윗면+LED 표시등) + 빨강/흰색 줄무늬 차단 바가 달린 일본 주차장 차단기"
+      },
+      {
+        "newId": "jp-ogv2-st-cage",
+        "replaces": "jp-st-cage--pave",
+        "name": "일본 동네 쓰레기 수거 망",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 주택가 접이식 3/4 청록/노랑 금속 메쉬 쓰레기 집하장 박스, 안에 반투명/흰색 묶은 쓰레기봉투 3개·윗뚜껑"
+      },
+      {
+        "newId": "jp-ogv2-st-cones",
+        "replaces": "jp-st-cones--alley",
+        "name": "빨간 안전 고깔(라바콘)",
+        "w": 1,
+        "h": 1,
+        "role": "prop",
+        "desc": "3/4 원뿔형 빨간색 공사 안전 콘(흰색 반사 띠) + 사각 받침판 + 우하단 그림자"
+      },
+      {
+        "newId": "jp-ogv2-st-heater",
+        "replaces": "jp-st-heater--alley",
+        "name": "외벽 가스 급탕기(보일러)",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 주택 외벽 부착형 3/4 아이보리 금속 가스 급탕기 본체, 배기구 그릴·하단 구리/회색 배관 3가닥"
+      },
+      {
+        "newId": "jp-ogv2-prop-swing-lg",
+        "replaces": "jp-prop-swing",
+        "name": "공원 2인용 그네",
+        "w": 3,
+        "h": 3,
+        "role": "prop",
+        "desc": "일본 공원 3/4 A자 강관 프레임 2인용 그네(빨강/노랑 안장 2개), 상단 가로대 깊이·체인·모래 위 그림자"
+      }
+    ]
+  },
+  "r05_jp_in_home_office": {
+    "tilesetId": "jp_city",
+    "items": [
+      {
+        "newId": "jp-ogv2-in-kamidana",
+        "replaces": "jp-in-kamidana",
+        "name": "카미다나(神棚) 가정용 신단",
+        "w": 2,
+        "h": 1,
+        "role": "prop",
+        "desc": "일본 가정/상점 벽걸이 3/4 편백나무(히노키) 미니 신사 신단, 흰 종이 시데(紙垂)·금줄(시메나와)·사카키 잎 화병 2개"
+      },
+      {
+        "newId": "jp-ogv2-in-ikebana",
+        "replaces": "jp-in-ikebana",
+        "name": "일본 전통 꽃꽂이(生け花)",
+        "w": 1,
+        "h": 1,
+        "role": "prop",
+        "desc": "도코노마 장식용 3/4 청자/흑도기 화병에 비대칭 나뭇가지와 분홍/빨강 동백꽃이 꽂힌 우아한 이케바나"
+      },
+      {
+        "newId": "jp-ogv2-in-tv-old",
+        "replaces": "jp-in-tv-old",
+        "name": "레트로 브라운관(CRT) TV",
+        "w": 1,
+        "h": 1,
+        "role": "prop",
+        "desc": "쇼와/헤이세이풍 3/4 두툼한 뒤통수가 보이는 브라운관 TV, 곡면 유리 화면 광택·우측 채널 다이얼·상단 V자 안테나"
+      },
+      {
+        "newId": "jp-ogv2-in-h2-irori",
+        "replaces": "jp-in-h2-irori",
+        "name": "일본 전통 화덕 이로리(囲炉裏)",
+        "w": 1,
+        "h": 1,
+        "role": "prop",
+        "desc": "다다미방 바닥 매립형 3/4 어두운 나무 테두리 사각 화로, 밝은 재 위 붉게 타오르는 숯불과 무쇠 찻주전자"
+      },
+      {
+        "newId": "jp-ogv2-in-fd-water-jug",
+        "replaces": "jp-in-fd-water-jug",
+        "name": "정수기 물병 스탠드",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "3/4 흰색 직립 정수기 본체 위에 반짝이는 하늘색 대형 생수통이 얹힌 워터 디스펜서, 냉온수 코크·물받이"
+      },
+      {
+        "newId": "jp-ogv2-in-ox-shredder",
+        "replaces": "jp-in-ox-shredder",
+        "name": "사무실 문서 파쇄기",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 오피스용 3/4 쿨화이트/그레이 전동 문서 세단기, 상단 투입구에 흰 서류 용지가 반쯤 들어가는 디테일·하단 투명 창"
+      },
+      {
+        "newId": "jp-ogv2-in-ox-water-boiler",
+        "replaces": "jp-in-ox-water-boiler",
+        "name": "탕비실 벽걸이 전기 온수기",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "사무실 탕비실용 3/4 스테인리스/화이트 벽부착 전기 온수기, 수위 창·빨강/파랑 버튼·하단 배수 컵받이"
+      }
+    ]
+  },
+  "r06_jp_in_shop_med": {
+    "tilesetId": "jp_city",
+    "items": [
+      {
+        "newId": "jp-ogv2-in-fr-soup-bar",
+        "replaces": "jp-in-fr-soup-bar",
+        "name": "패밀리레스토랑 수프 바",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "3/4 목재/스테인리스 카운터 상판에 매립된 대형 수프 보온 냄비(국자 꽂힘) + 쌓인 흰 수프 컵 + 위쪽 유리 스니즈가드"
+      },
+      {
+        "newId": "jp-ogv2-in-fr-gyu-pot",
+        "replaces": "jp-in-fr-gyu-pot",
+        "name": "규동 전문점 대형 소고기 냄비대",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 규동집 주방 3/4 스테인리스 화구대 위에 얹힌 커다란 원형 냄비, 진한 간장빛 소고기·양파 조림과 피어오르는 김"
+      },
+      {
+        "newId": "jp-ogv2-in-hs-ultrasound",
+        "replaces": "jp-in-hs-ultrasound",
+        "name": "병원 초음파 진단기 카트",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "바퀴 달린 3/4 흰색 의료 장비 카트, 상단 기울어진 모니터(어두운 초음파 영상)·트랙볼 콘솔·측면 프로브 거치대"
+      },
+      {
+        "newId": "jp-ogv2-in-sx-xylophone",
+        "replaces": "jp-in-sx-xylophone",
+        "name": "음악실 스탠드 실로폰(목금)",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "학교 음악실 3/4 사다리꼴 붉은 장미목 건반 배열 실로폰, 하단 금속 공명관 파이프·바퀴 스탠드·말렛 채 2개"
+      },
+      {
+        "newId": "jp-ogv2-in-wh-shop-window",
+        "replaces": "jp-in-wh-shop-window",
+        "name": "상점 유리 진열창(어두운 쇼윈도)",
+        "w": 2,
+        "h": 2,
+        "role": "prop",
+        "desc": "3/4 다크 우드/브론즈 프레임 대형 쇼윈도, 짙은 남색 유리 위 선명한 대각선 반사광과 내부 실루엣 마네킹/상품 받침"
+      },
+      {
+        "newId": "jp-ogv2-in-cs-scaffold",
+        "replaces": "jp-in-cs-scaffold",
+        "name": "공사장 강관 틀 비계 한 칸",
+        "w": 1,
+        "h": 2,
+        "role": "prop",
+        "desc": "일본 건설현장 3/4 아연도금 회색 강관 H프레임 + X자 대각선 가새 + 상단 타공 철제 작업 발판"
+      }
+    ]
+  }
+}

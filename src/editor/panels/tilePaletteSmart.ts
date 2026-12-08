@@ -30,9 +30,26 @@ import {
   recentTilesView,
   toggleFavoriteTile,
 } from "@/editor/panels/tileBrushTools";
+import {
+  beodeulObjectImageUrl,
+  beodeulPlaceableObjectForKit,
+  resolveBeodeulObjectUrl,
+  type BeodeulPlaceableObject,
+} from "@/assets/beodeulPlaceableObjects";
+import {
+  ASSET_TILESET,
+  BUNDLED_EASYRPG_CHIPSET_ASSETS,
+  BUNDLED_REFERENCE_CHIPSET_ASSETS,
+  TEX_TILESET,
+} from "@/assets/bundled";
+import { bundledChipsetTileSize, bundledChipsetTilesPerRow } from "@/assets/bundledChipsetGeometry";
+import { withInlineAsset } from "@/assets/inlineAssetStore";
+import { activeTileGrafts, hasActiveTileGrafts, uploadedGraftGeometryIn } from "@/assets/tileGrafts";
 import { clearSharedTilesetBitmapCache, readySharedTilesetBitmap } from "@/editor/decodedTilesetBitmap";
-import { tilesetImageUrl, tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
+import { tileVisibleOnLayer } from "@/editor/tileLayerClassification";
+import { tilesetBaseImageUrl, tilesetImageUrl, tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
+import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import {
   ensureSharedPrefabCatalogReady,
   installSharedPrefabOnTileset,
@@ -51,8 +68,9 @@ import {
   type ArtStyleGroupId,
   type SharedThemeGroupId,
 } from "@/project/tilesetArtStyleGroup";
-import type { SectionStructureKitDef, TilesetDef } from "@/project/types";
+import type { SectionStructureKitDef, TileGraft, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
+import { getLocale, type SupportedLocale } from "@/i18n";
 import { setBrushSettingsOpen } from "@/editor/panels/brushSettingsDisclosure";
 import { toast } from "@/util/toast";
 
@@ -104,6 +122,7 @@ export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
   clearSharedTilesetBitmapCache();
   brushThumbnailCache.clear();
+  beodeulBrushImages.clear();
   clearBrushScenePaintQueue();
   useChip = "all";
   styleScope = "map";
@@ -140,20 +159,39 @@ export function preparePaletteTileReveal(tileset: TilesetDef): void {
   rawSheetOpen = true;
 }
 
+function activeSmartLayer(): "lower" | "upper" {
+  return editorState.get().layer === "upper" ? "upper" : "lower";
+}
+
+function brushCardMatchesActiveLayer(card: BrushCard, layer: "lower" | "upper"): boolean {
+  if (layer !== "upper") return true;
+  if (card.terrain) return card.terrain.layer === "upper";
+  if (card.prefab) {
+    return card.prefab.kit.ai?.layerHome === "upper"
+      || card.prefab.kit.rows.some((row) => (row.upperTiles ?? []).some((tile) => tile >= 0));
+  }
+  return false;
+}
+
+function brushCardsForActiveLayer(tileset: TilesetDef): readonly BrushCard[] {
+  const layer = activeSmartLayer();
+  const cards = paletteBrushCards(tileset);
+  return layer === "upper" ? cards.filter((card) => brushCardMatchesActiveLayer(card, layer)) : cards;
+}
+
 /** refreshTilePalette 가 같은 화면을 다시 그리지 않게 하는 토큰. */
 export function smartPaletteInputToken(tileset: TilesetDef): string {
   if (paletteBrushCards(tileset).length === 0 && !tilesetArtStyleGroup(tileset)) return "raw";
   const open = [...expandedUses].sort().join(",");
   return [
+    activeSmartLayer(),
     currentPaletteView(tileset),
     useChip,
     styleScope,
     sharedPrefabCatalogReady() ? "sharedReady" : "",
     catalogQuery,
-    searchOpen ? "search" : "",
     filterOpen ? "filter" : "",
     favoritesManage ? "manage" : "",
-    menuOpen ? "menu" : "",
     rawSheetOpen ? "raw" : "",
     activeTerrainId ?? "",
     open,
@@ -184,6 +222,24 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     dataset: { testid: "palette-more-menu" },
   });
   menu.hidden = !menuOpen;
+  let headRef: HTMLElement | null = null;
+  const syncMenuOpen = (next: boolean): void => {
+    menuOpen = next;
+    menu.hidden = !next;
+    more.classList.toggle("is-active", next);
+    more.setAttribute("aria-expanded", String(next));
+    clearMenuDismiss();
+    if (next && typeof document !== "undefined") {
+      dismissMenu = (event: Event): void => {
+        const target = event.target;
+        if (target instanceof Node && headRef?.contains(target)) return;
+        syncMenuOpen(false);
+      };
+      queueMicrotask(() => {
+        if (dismissMenu) document.addEventListener("pointerdown", dismissMenu);
+      });
+    }
+  };
   const item = (testId: string, label: string, onClick: () => void, pressed?: boolean): HTMLButtonElement => el("button", {
     class: "palette-more-item" + (pressed ? " is-active" : ""),
     text: label,
@@ -196,7 +252,7 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     dataset: { testid: testId },
     on: {
       click: () => {
-        menuOpen = false;
+        syncMenuOpen(false);
         onClick();
       },
     },
@@ -237,10 +293,14 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     children: [searchIcon()],
     on: {
       click: () => {
-        searchOpen = Boolean(search.hidden);
-        menuOpen = false;
-        onRerender();
-        if (searchOpen) requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[data-testid="palette-catalog-search"]')?.focus());
+        const nextOpen = Boolean(search.hidden);
+        searchOpen = nextOpen;
+        syncMenuOpen(false);
+        search.hidden = !nextOpen && catalogQuery.trim().length === 0;
+        const expanded = !search.hidden;
+        searchButton.classList.toggle("is-active", expanded);
+        searchButton.setAttribute("aria-expanded", String(expanded));
+        if (expanded) requestAnimationFrame(() => search.querySelector<HTMLInputElement>('[data-testid="palette-catalog-search"]')?.focus());
       },
     },
   });
@@ -252,30 +312,22 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     on: {
       click: (event) => {
         event.stopPropagation();
-        menuOpen = !menuOpen;
-        onRerender();
+        syncMenuOpen(!menuOpen);
       },
     },
   });
+  const headChildren: HTMLElement[] = view === "tiles"
+    ? [el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: `${paletteHeadTitle()} · 낱장` }), searchButton, more, menu]
+    : [searchButton, more, menu];
   const head = el("div", {
     class: "palette-context-head",
     dataset: { testid: "palette-context-head" },
-    children: [searchButton, more, menu],
+    children: headChildren,
   });
+  headRef = head;
   const chrome = el("div", { class: "palette-context-chrome", dataset: { testid: "palette-context-chrome" }, children: [head, search] });
-  clearMenuDismiss();
-  if (menuOpen && typeof document !== "undefined") {
-    dismissMenu = (event: Event): void => {
-      const target = event.target;
-        if (target instanceof Node && head.contains(target)) return;
-      clearMenuDismiss();
-      menuOpen = false;
-      onRerender();
-    };
-    queueMicrotask(() => {
-      if (dismissMenu) document.addEventListener("pointerdown", dismissMenu);
-    });
-  }
+  if (menuOpen) syncMenuOpen(true);
+  else clearMenuDismiss();
   return chrome;
 }
 
@@ -358,6 +410,57 @@ function resolveEffectiveStyleScope(
     : ownCount > 0 ? "map" : "all";
 }
 
+const LOCALIZED_THEME_CHIP_LABELS: Readonly<Record<Exclude<SupportedLocale, "ko">, Readonly<Record<SharedThemeGroupId, string>>>> = {
+  en: {
+    beodeul: "Harbor & Town",
+    interior: "Interior",
+    modern: "Modern",
+    campus: "Campus",
+    jp: "Japan City",
+    joseon: "Joseon",
+    east: "Eastern & Desert",
+    fantasy: "Fantasy",
+    scifi: "Sci-Fi & Steam",
+    "monster-outdoor": "Outdoor",
+    "monster-indoor": "Indoor & Gym",
+    "monster-emerald": "Emerald Tone",
+  },
+  ja: {
+    beodeul: "港・町",
+    interior: "室内・家具",
+    modern: "現代・車両",
+    campus: "学園",
+    jp: "日本の街",
+    joseon: "朝鮮",
+    east: "東洋・砂漠",
+    fantasy: "ファンタジー",
+    scifi: "SF・蒸気",
+    "monster-outdoor": "野外",
+    "monster-indoor": "室内・ジム",
+    "monster-emerald": "エメラルド",
+  },
+  zh: {
+    beodeul: "港镇・村庄",
+    interior: "室内・家具",
+    modern: "现代・车辆",
+    campus: "校园",
+    jp: "日式都市",
+    joseon: "朝鲜",
+    east: "东方・沙漠",
+    fantasy: "奇幻・自然",
+    scifi: "科幻・蒸汽",
+    "monster-outdoor": "野外",
+    "monster-indoor": "室内・道馆",
+    "monster-emerald": "翡翠色调",
+  },
+};
+
+function localizedThemeChipLabel(id: SharedThemeGroupId, fallbackKo: string): string {
+  const locale = getLocale();
+  if (locale === "ko") return fallbackKo;
+  return LOCALIZED_THEME_CHIP_LABELS[locale]?.[id] ?? fallbackKo;
+}
+
 function makeStyleScopeChips(
   style: ArtStyleGroupId,
   effectiveScope: PaletteStyleScope,
@@ -369,12 +472,18 @@ function makeStyleScopeChips(
     attrs: { role: "toolbar", "aria-label": "화풍 테마 범위" },
     dataset: { testid: "palette-style-scope-chips" },
   });
-  const addChip = (id: PaletteStyleScope, label: string, title = label): void => {
+  const localized = getLocale() !== "ko";
+  const addChip = (id: PaletteStyleScope, label: string, title = label, preLocalized = false): void => {
     const selected = effectiveScope === id;
     row.append(el("button", {
       class: "palette-smart-chip" + (selected ? " is-active" : ""),
       text: label,
-      attrs: { type: "button", "aria-pressed": selected ? "true" : "false", title },
+      attrs: {
+        type: "button",
+        "aria-pressed": selected ? "true" : "false",
+        title,
+        ...(preLocalized ? { translate: "no" } : {}),
+      },
       dataset: { testid: `palette-scope-${id}`, paletteScope: id },
       on: {
         click: () => {
@@ -388,7 +497,8 @@ function makeStyleScopeChips(
   if (ownCount > 0) addChip("map", "이 맵", "현재 맵");
   addChip("all", "전체", `${artStyleGroupLabel(style)} 전체`);
   for (const chip of sharedThemeChipsForStyle(style)) {
-    addChip(chip.id, chip.label);
+    const label = localizedThemeChipLabel(chip.id, chip.label);
+    addChip(chip.id, label, label, localized);
   }
   return row;
 }
@@ -403,11 +513,12 @@ export function makePaletteSmartBody(
   onSelectTile: (index: number) => void,
   onSelectionSync?: () => boolean,
 ): HTMLElement {
+  const activeLayer = activeSmartLayer();
   const shell = el("div", {
     class: "palette-smart",
-    dataset: { testid: "palette-smart", paletteView: "brush" },
+    dataset: { testid: "palette-smart", paletteView: "brush", paletteLayer: activeLayer },
   });
-  const ownAllCards = paletteBrushCards(tileset);
+  const ownAllCards = brushCardsForActiveLayer(tileset);
   const style = tilesetArtStyleGroup(tileset);
   const effectiveScope = resolveEffectiveStyleScope(style, ownAllCards.length);
   // 방향 C(2026-11-30): 머리 줄은 「바닥 타일」 제목 + 검색·⋯ 다(시안 mock-C). 자주 쓰는 타일 줄은 ⋯ 메뉴 맨 위로 옮겼다.
@@ -444,8 +555,11 @@ export function makePaletteSmartBody(
     dataset: { testid: "palette-smart-body" },
   });
   const ownCards = ownAllCards.filter((card) => brushMatchesUse(card, useChip));
+  const emptyBrushText = activeLayer === "upper" && ownAllCards.length === 0
+    ? "이 맵에는 상위 레이어용 브러시가 아직 없습니다. ⋯ 메뉴의 「낱장 타일 보기」나 「기물」 모드를 사용해 보세요."
+    : "이 분류에 해당하는 브러시가 없습니다.";
   if (effectiveScope === "map") {
-    mountCardWindow(body, ownCards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender, onSelectionSync), "이 분류에 해당하는 브러시가 없습니다.");
+    mountCardWindow(body, ownCards, BRUSH_COLUMNS, BRUSH_CARD_ROW_PX, (card) => makeBrushCard(tileset, card, onRerender, onSelectionSync), emptyBrushText);
   } else if (!ensureSharedPrefabCatalogReady(onRerender)) {
     body.append(el("p", {
       class: "palette-smart-note",
@@ -494,6 +608,7 @@ export function makePaletteAdvancedBrowser(
     attrs: { id: PALETTE_SMART_PANEL_ID, role: "tabpanel" },
     dataset: { testid: "palette-advanced-body" },
   });
+  const activeLayer = activeSmartLayer();
   const groups = paletteTilesByUse(tileset);
   ensureDefaultExpanded(groups);
   const tokens = catalogQuery.trim().toLowerCase().split(/\s+/u).filter((token) => token.length > 0);
@@ -501,15 +616,17 @@ export function makePaletteAdvancedBrowser(
   for (const chip of PALETTE_USE_CHIPS) {
     if (chip.id === "all") continue;
     if (useChip !== "all" && useChip !== chip.id) continue;
-    const materials = representativeMaterials(tileset, chip.id).filter((item) => {
-      if (tokens.length === 0) return true;
-      const described = [item.index, ...item.variants].map((index) => {
-        const meta = tileset.tileMeta?.[index];
-        return `${tileShortLabel(tileset, index)} ${index} ${(meta?.tags ?? []).join(" ")}`;
-      }).join(" ");
-      const blob = described.toLowerCase();
-      return tokens.every((token) => blob.includes(token));
-    });
+    const materials = representativeMaterials(tileset, chip.id)
+      .filter((item) => activeLayer !== "upper" || tileVisibleOnLayer(tileset, item.index, "upper"))
+      .filter((item) => {
+        if (tokens.length === 0) return true;
+        const described = [item.index, ...item.variants].map((index) => {
+          const meta = tileset.tileMeta?.[index];
+          return `${tileShortLabel(tileset, index)} ${index} ${(meta?.tags ?? []).join(" ")}`;
+        }).join(" ");
+        const blob = described.toLowerCase();
+        return tokens.every((token) => blob.includes(token));
+      });
     if (materials.length === 0) continue;
     any = true;
     const open = useChip !== "all" || expandedUses.has(chip.id);
@@ -523,11 +640,17 @@ export function makePaletteAdvancedBrowser(
     for (const item of materials) grid.append(makeAdvancedTile(tileset, item.index, onSelectTile, item.label));
     if (variantUses.has(chip.id)) {
       for (const item of materials) {
-        for (const index of item.variants) grid.append(makeAdvancedTile(tileset, index, onSelectTile));
+        for (const index of item.variants) {
+          if (activeLayer === "upper" && !tileVisibleOnLayer(tileset, index, "upper")) continue;
+          grid.append(makeAdvancedTile(tileset, index, onSelectTile));
+        }
       }
     }
     body.append(grid);
-    const variantCount = materials.reduce((sum, item) => sum + item.variants.length, 0);
+    const variantCount = materials.reduce(
+      (sum, item) => sum + item.variants.filter((index) => activeLayer !== "upper" || tileVisibleOnLayer(tileset, index, "upper")).length,
+      0,
+    );
     if (variantCount > 0) {
       const showing = variantUses.has(chip.id);
       body.append(el("button", {
@@ -716,7 +839,7 @@ function fillFrequentTiles(
   onRerender: () => void,
 ): void {
   const list = frequentTiles(tileset);
-  const sig = `${tileset.id}|${favoritesManage ? "1" : "0"}|${list.map((index) => `${index}${isFavoriteTile(index) ? "*" : ""}`).join(",")}`;
+  const sig = `${tileset.id}|${activeSmartLayer()}|${favoritesManage ? "1" : "0"}|${list.map((index) => `${index}${isFavoriteTile(index) ? "*" : ""}`).join(",")}`;
   if (container.dataset.frequentSig === sig) {
     const state = editorState.get();
     for (const mini of container.querySelectorAll<HTMLElement>(".palette-recent-tile")) {
@@ -771,10 +894,12 @@ function paletteHeadTitle(): string {
 }
 
 function frequentTiles(tileset: TilesetDef): number[] {
+  const layer = activeSmartLayer();
   const out: number[] = [];
   const seen = new Set<number>();
   const push = (index: number): void => {
     if (index < 0 || index >= tileset.count || seen.has(index) || out.length >= RECENT_ROW) return;
+    if (layer === "upper" && !tileVisibleOnLayer(tileset, index, "upper")) return;
     seen.add(index);
     out.push(index);
   };
@@ -784,12 +909,16 @@ function frequentTiles(tileset: TilesetDef): number[] {
 }
 
 function recentTilesOrDefaults(tileset: TilesetDef): number[] {
-  const recent = recentTilesView().filter((index) => index >= 0 && index < tileset.count).slice(0, RECENT_ROW);
+  const layer = activeSmartLayer();
+  const recent = recentTilesView()
+    .filter((index) => index >= 0 && index < tileset.count && (layer !== "upper" || tileVisibleOnLayer(tileset, index, "upper")))
+    .slice(0, RECENT_ROW);
   if (recent.length > 0) return [...recent];
   const picked: number[] = [];
   const seen = new Set<number>();
-  for (const card of paletteBrushCards(tileset)) {
+  for (const card of brushCardsForActiveLayer(tileset)) {
     if (card.paintTile < 0 || seen.has(card.paintTile)) continue;
+    if (layer === "upper" && !tileVisibleOnLayer(tileset, card.paintTile, "upper")) continue;
     seen.add(card.paintTile);
     picked.push(card.paintTile);
     if (picked.length >= 6) break;
@@ -831,7 +960,8 @@ function makeUseChips(
     attrs: { role: "toolbar", "aria-label": "타일 용도" },
     dataset: { testid: "palette-use-chips" },
   });
-  const brush = view === "brush" ? paletteBrushCards(tileset) : null;
+  const activeLayer = activeSmartLayer();
+  const brush = view === "brush" ? brushCardsForActiveLayer(tileset) : null;
   const sharedByUse = view === "brush" && effectiveScope !== "map" && sharedPrefabCatalogReady()
     ? querySharedPrefabsForTileset(tileset, { theme: effectiveScope === "all" ? "all" : effectiveScope }).entries
     : null;
@@ -839,7 +969,8 @@ function makeUseChips(
     if (chip.id !== "all") {
       const ownCount = brush
         ? brush.filter((card) => card.use === chip.id).length
-        : representativeMaterials(tileset, chip.id).length;
+        : representativeMaterials(tileset, chip.id)
+          .filter((item) => activeLayer !== "upper" || tileVisibleOnLayer(tileset, item.index, "upper")).length;
       const sharedCount = sharedByUse ? sharedByUse.filter((entry) => entry.use === chip.id).length : 0;
       if (ownCount + sharedCount === 0) continue;
     }
@@ -867,7 +998,30 @@ function makeSearchResults(
   onSelectTile: (index: number) => void,
   effectiveScope: PaletteStyleScope = "map",
 ): HTMLElement {
-  const result = searchPaletteCatalog(tileset, query);
+  const activeLayer = activeSmartLayer();
+  const rawResult = searchPaletteCatalog(tileset, query);
+  const layerCards = brushCardsForActiveLayer(tileset);
+  const allowedPrefabIds = activeLayer === "upper"
+    ? new Set(layerCards.flatMap((card) => card.prefab ? [card.prefab.id] : []))
+    : null;
+  const result: CatalogSearchResult = activeLayer !== "upper"
+    ? rawResult
+    : (() => {
+        const terrain = rawResult.terrain.filter((hit) => hit.kind === "terrain" && hit.card.layer === "upper");
+        const groups = rawResult.groups.filter((hit) => hit.kind === "group" && tileVisibleOnLayer(tileset, hit.card.paintTile, "upper"));
+        const prefabs = rawResult.prefabs.filter((hit) => hit.kind === "prefab" && allowedPrefabIds?.has(hit.card.id));
+        const tiles = rawResult.tiles.filter((hit) => hit.kind === "tile" && tileVisibleOnLayer(tileset, hit.index, "upper"));
+        return {
+          terrain,
+          groups,
+          prefabs,
+          tiles,
+          terrainTotal: terrain.length,
+          groupTotal: groups.length,
+          prefabTotal: prefabs.length,
+          tileTotal: tiles.length,
+        };
+      })();
   const style = tilesetArtStyleGroup(tileset);
   const sharedReady = style ? ensureSharedPrefabCatalogReady(onRerender) : false;
   const shared = style && sharedReady
@@ -1027,6 +1181,7 @@ function makeBrushCard(
         const after = editorState.get();
         const canSyncInPlace = before.layer !== "event"
           && after.layer !== "event"
+          && before.layer === after.layer
           && before.upperEditUnit === after.upperEditUnit
           && before.tool === after.tool
           && after.tool !== "relief"
@@ -1039,7 +1194,11 @@ function makeBrushCard(
       },
     },
   });
-  const preview = brushScene(tileset, brushPreviewMosaic(tileset, card));
+  const mosaic = brushPreviewMosaic(tileset, card);
+  const beodeul = card.prefab ? beodeulPlaceableObjectForKit(card.prefab.id) : undefined;
+  const preview = beodeul
+    ? brushSceneWithBeodeulOverlay(tileset, mosaic, beodeul)
+    : brushScene(tileset, mosaic);
   button.append(preview, el("span", { class: "palette-card-name", text: card.title }));
   return button;
 }
@@ -1110,8 +1269,9 @@ function activateSharedPrefabStamp(tilesetId: string, entry: SharedPrefabEntry):
   }
   dismissLocationDrawModeForTool("paint");
   activeTerrainId = null;
+  const tilesetTileSize = store.getCurrent().tilesets[tilesetId]?.tileSize;
   editorState.set({
-    activePaletteStamp: paletteStampFromKit(installed, tilesetId),
+    activePaletteStamp: paletteStampFromKit(installed, tilesetId, tilesetTileSize),
     activeInteractivePropId: null,
     tool: "paint",
     paintShape: "pen",
@@ -1212,7 +1372,7 @@ function selectPrefabCard(tileset: TilesetDef, card: BrushCard): void {
   dismissLocationDrawModeForTool("paint");
   recordRecentTile(prefab.paintTile);
   editorState.set({
-    activePaletteStamp: paletteStampFromKit(prefab.kit, tileset.id),
+    activePaletteStamp: paletteStampFromKit(prefab.kit, tileset.id, tileset.tileSize),
     activeInteractivePropId: null,
     tool: "paint",
     paintShape: "pen",
@@ -1393,9 +1553,378 @@ function fitBrushCanvasBatch(container: HTMLElement): void {
   for (const pair of pairs) applyBrushCanvasSize(pair.canvas, pair.box);
 }
 
+type BrushMosaicInput = {
+  readonly columns: number;
+  readonly tiles: readonly number[];
+  readonly overlays?: readonly number[];
+  readonly stacks?: readonly (readonly number[])[];
+};
+
+const BEODEUL_BRUSH_IMAGE_CACHE_LIMIT = 512;
+const beodeulBrushImages = new Map<string, HTMLImageElement>();
+
+function getBeodeulBrushImage(url: string): HTMLImageElement {
+  const cached = beodeulBrushImages.get(url);
+  if (cached) {
+    beodeulBrushImages.delete(url);
+    beodeulBrushImages.set(url, cached);
+    return cached;
+  }
+  const image = new Image();
+  image.decoding = "async";
+  image.src = url;
+  if (beodeulBrushImages.size >= BEODEUL_BRUSH_IMAGE_CACHE_LIMIT) {
+    const oldest = beodeulBrushImages.keys().next().value;
+    if (oldest !== undefined) beodeulBrushImages.delete(oldest);
+  }
+  beodeulBrushImages.set(url, image);
+  return image;
+}
+
+const BUNDLED_CHIPSET_PATH_BY_KEY: ReadonlyMap<string, string> = new Map(
+  [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => [asset.textureKey, asset.path]),
+);
+
+const graftMapByTilesetGrafts = new WeakMap<readonly TileGraft[], { readonly length: number; readonly map: ReadonlyMap<number, TileGraft> }>();
+
+function graftByTargetFor(tileset: TilesetDef): ReadonlyMap<number, TileGraft> | null {
+  const source = tileset.tileGrafts;
+  if (!source || source.length === 0) return null;
+  const cached = graftMapByTilesetGrafts.get(source);
+  if (cached && cached.length === source.length) return cached.map;
+  const map = new Map<number, TileGraft>();
+  for (const graft of activeTileGrafts(tileset)) map.set(graft.targetTile, graft);
+  graftMapByTilesetGrafts.set(source, { length: source.length, map });
+  return map;
+}
+
+function resolveGraftSourceUrl(sourceChipset: string): string | null {
+  const uploaded = store.getCurrent().assets.uploaded[sourceChipset];
+  const uploadedUrl = uploaded ? uploadedAssetUrl(uploaded) : "";
+  if (uploadedUrl) return withInlineAsset(uploadedUrl);
+  const beodeulUrl = resolveBeodeulObjectUrl(sourceChipset);
+  if (beodeulUrl) return withInlineAsset(beodeulUrl);
+  const bundledPath = sourceChipset === TEX_TILESET ? ASSET_TILESET : BUNDLED_CHIPSET_PATH_BY_KEY.get(sourceChipset);
+  return bundledPath ? withInlineAsset(`/${bundledPath}`) : null;
+}
+
+function collectMosaicTileIds(mosaic: BrushMosaicInput): number[] {
+  const ids: number[] = [];
+  for (const tile of mosaic.tiles) if (tile >= 0) ids.push(tile);
+  for (const stack of mosaic.stacks ?? []) {
+    for (const tile of stack) if (tile >= 0) ids.push(tile);
+  }
+  for (const tile of mosaic.overlays ?? []) if (tile >= 0) ids.push(tile);
+  return ids;
+}
+
+function drawBeodeulOverlay(
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  width: number,
+  height: number,
+): void {
+  const natW = image.naturalWidth;
+  const natH = image.naturalHeight;
+  if (natW <= 0 || natH <= 0) return;
+  let drawW = natW;
+  let drawH = natH;
+  if (natW > width || natH > height) {
+    const scale = Math.min(width / natW, height / natH);
+    drawW = Math.max(1, Math.round(natW * scale));
+    drawH = Math.max(1, Math.round(natH * scale));
+  } else if (natW <= 24 && natH <= 24 && natW * 2 <= width && natH * 2 <= height) {
+    drawW = natW * 2;
+    drawH = natH * 2;
+  }
+  const dx = Math.floor((width - drawW) / 2);
+  const dy = Math.floor((height - drawH) / 2);
+  context.imageSmoothingEnabled = false;
+  context.drawImage(image, dx, dy, drawW, drawH);
+}
+
+/**
+ * `bd-object:*` 상위 프리팹은 개별 PNG(`/assets/beodeul-objects/<id>.png`)가 원본이다.
+ * 첫 부팅 직후 수천 장 이식 아틀라스 베이크가 끝나기 전에도 빈 초록 잔디 칸 대신
+ * 바탕 타일 위에 개별 PNG 를 직접 얹어 즉시 렌더하고 로드 완료 시 다시 칠한다.
+ */
+function brushSceneWithBeodeulOverlay(
+  tileset: TilesetDef,
+  mosaic: BrushMosaicInput,
+  beodeul: BeodeulPlaceableObject,
+): HTMLElement {
+  const baseUrl = tilesetBaseImageUrl(tileset);
+  const beodeulUrl = withInlineAsset(beodeulObjectImageUrl(beodeul));
+  const columns = Math.max(1, mosaic.columns);
+  const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
+  const source = Math.max(1, tileset.tileSize || 16);
+  const safePerRow = Math.max(1, tileset.tilesPerRow || 1);
+  let draw = source;
+  while (Math.max(columns, rows) * draw > 64 && draw % 2 === 0) draw /= 2;
+  const width = columns * draw;
+  const height = rows * draw;
+  const canvas = document.createElement("canvas");
+  canvas.className = "palette-brush-scene";
+  canvas.width = width;
+  canvas.height = height;
+  canvas.setAttribute("aria-hidden", "true");
+  const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
+  frame.append(canvas);
+  observeBrushPreviewFrame(frame, canvas);
+  const cacheKey = `${mosaicCacheKey(baseUrl, source, safePerRow, draw, columns, { tiles: mosaic.tiles })}|beodeul:${beodeulUrl}`;
+  const paintFromCache = (cached: HTMLCanvasElement): void => {
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(cached, 0, 0);
+    repaintUnfinishedCanvas.delete(canvas);
+  };
+  const cachedThumb = getCachedBrushThumbnail(cacheKey);
+  if (cachedThumb) {
+    paintFromCache(cachedThumb);
+    return frame;
+  }
+  let awaitingBeodeul = false;
+  const drawBackgroundTiles = (context: CanvasRenderingContext2D, baseImage: CanvasImageSource): void => {
+    context.imageSmoothingEnabled = false;
+    mosaic.tiles.forEach((tile, index) => {
+      if (tile < 0) return;
+      const sx = (tile % safePerRow) * source;
+      const sy = Math.floor(tile / safePerRow) * source;
+      const dx = (index % columns) * draw;
+      const dy = Math.floor(index / columns) * draw;
+      context.drawImage(baseImage, sx, sy, source, source, dx, dy, draw, draw);
+    });
+  };
+  const paint = (baseImage: CanvasImageSource, requireConnected = true): void => {
+    if (requireConnected && !canvas.isConnected) return;
+    const existing = getCachedBrushThumbnail(cacheKey);
+    if (existing) {
+      paintFromCache(existing);
+      return;
+    }
+    const beodeulImg = getBeodeulBrushImage(beodeulUrl);
+    if (beodeulImg.complete && beodeulImg.naturalWidth > 0) {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = width;
+      offscreen.height = height;
+      const offCtx = offscreen.getContext("2d");
+      const targetCtx = canvas.getContext("2d");
+      const context = offCtx ?? targetCtx;
+      if (!context) return;
+      drawBackgroundTiles(context, baseImage);
+      drawBeodeulOverlay(context, beodeulImg, width, height);
+      if (offCtx && targetCtx) {
+        setCachedBrushThumbnail(cacheKey, offscreen);
+        targetCtx.clearRect(0, 0, width, height);
+        targetCtx.imageSmoothingEnabled = false;
+        targetCtx.drawImage(offscreen, 0, 0);
+      }
+      repaintUnfinishedCanvas.delete(canvas);
+      return;
+    }
+    const targetCtx = canvas.getContext("2d");
+    if (targetCtx) drawBackgroundTiles(targetCtx, baseImage);
+    if (beodeulImg.complete && beodeulImg.naturalWidth === 0) {
+      if (beodeulBrushImages.get(beodeulUrl) === beodeulImg) beodeulBrushImages.delete(beodeulUrl);
+      repaintUnfinishedCanvas.delete(canvas);
+      return;
+    }
+    if (!awaitingBeodeul) {
+      awaitingBeodeul = true;
+      beodeulImg.addEventListener("load", () => {
+        awaitingBeodeul = false;
+        if (canvas.isConnected) enqueueBrushScenePaint(() => paint(baseImage, true));
+      }, { once: true });
+      beodeulImg.addEventListener("error", () => {
+        awaitingBeodeul = false;
+        if (beodeulBrushImages.get(beodeulUrl) === beodeulImg) beodeulBrushImages.delete(beodeulUrl);
+      }, { once: true });
+    }
+  };
+  const triggerPaint = (): void => {
+    // 개별 PNG 로드를 즉시 시작해 바탕 타일 디코딩과 병렬로 받는다(테스트 DOM 제외).
+    const isTestDom = typeof navigator !== "undefined" && /happy-?dom|jsdom/i.test(navigator.userAgent);
+    if (!isTestDom && typeof Image === "function") getBeodeulBrushImage(beodeulUrl);
+    const ready = readyTilesetSource(baseUrl);
+    if (ready instanceof Promise) {
+      void ready.then((sourceImg) => {
+        if (sourceImg && canvas.isConnected) enqueueBrushScenePaint(() => paint(sourceImg, true));
+      });
+    } else if (typeof requestAnimationFrame !== "function") {
+      paint(ready, false);
+    } else {
+      enqueueBrushScenePaint(() => paint(ready, true));
+    }
+  };
+  repaintUnfinishedCanvas.set(canvas, triggerPaint);
+  triggerPaint();
+  return frame;
+}
+
+/** 이식 아틀라스 베이크 전에도 이식 원본 시트(1~2장)에서 해당 칸만 직접 블릿해 빈 초록 썸네일을 막는다. */
+function brushSceneWithDirectGrafts(
+  tileset: TilesetDef,
+  baseUrl: string,
+  mosaic: BrushMosaicInput,
+  graftMap: ReadonlyMap<number, TileGraft>,
+): HTMLElement {
+  const columns = Math.max(1, mosaic.columns);
+  const rows = Math.max(1, Math.ceil(mosaic.tiles.length / columns));
+  const source = Math.max(1, tileset.tileSize || 16);
+  const safePerRow = Math.max(1, tileset.tilesPerRow || 1);
+  let draw = source;
+  while (Math.max(columns, rows) * draw > 64 && draw % 2 === 0) draw /= 2;
+  const width = columns * draw;
+  const height = rows * draw;
+  const canvas = document.createElement("canvas");
+  canvas.className = "palette-brush-scene";
+  canvas.width = width;
+  canvas.height = height;
+  canvas.setAttribute("aria-hidden", "true");
+  const frame = el("span", { class: "palette-brush-preview", attrs: { "aria-hidden": "true" } });
+  frame.append(canvas);
+  observeBrushPreviewFrame(frame, canvas);
+
+  const sourceInfos = new Map<string, { readonly url: string; readonly tileSize: number; readonly tilesPerRow: number }>();
+  for (const tile of collectMosaicTileIds(mosaic)) {
+    const graft = graftMap.get(tile);
+    if (!graft || sourceInfos.has(graft.sourceChipset)) continue;
+    const url = resolveGraftSourceUrl(graft.sourceChipset);
+    if (!url) continue;
+    const isUploaded = Boolean(store.getCurrent().assets.uploaded[graft.sourceChipset]);
+    const uploadedGeom = isUploaded ? uploadedGraftGeometryIn(store.getCurrent().tilesets, graft.sourceChipset) : null;
+    sourceInfos.set(graft.sourceChipset, {
+      url,
+      tileSize: Math.max(1, graft.sourceTileSize || uploadedGeom?.tileSize || bundledChipsetTileSize(graft.sourceChipset) || source),
+      tilesPerRow: Math.max(1, graft.sourceTilesPerRow || uploadedGeom?.tilesPerRow || bundledChipsetTilesPerRow(graft.sourceChipset) || 1),
+    });
+  }
+  const graftSig = [...sourceInfos.entries()].map(([k, v]) => `${k}:${v.url}`).sort().join(",");
+  const cacheKey = `${mosaicCacheKey(baseUrl, source, safePerRow, draw, columns, mosaic)}|direct-graft:${graftSig}`;
+  const paintFromCache = (cached: HTMLCanvasElement): void => {
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(cached, 0, 0);
+    repaintUnfinishedCanvas.delete(canvas);
+  };
+  const cachedThumb = getCachedBrushThumbnail(cacheKey);
+  if (cachedThumb) {
+    paintFromCache(cachedThumb);
+    return frame;
+  }
+
+  const paint = (
+    baseImage: CanvasImageSource,
+    resolvedSources: ReadonlyMap<string, CanvasImageSource>,
+    allReady: boolean,
+    requireConnected = true,
+  ): void => {
+    if (requireConnected && !canvas.isConnected) return;
+    const existing = getCachedBrushThumbnail(cacheKey);
+    if (existing) {
+      paintFromCache(existing);
+      return;
+    }
+    const offscreen = allReady ? document.createElement("canvas") : null;
+    if (offscreen) {
+      offscreen.width = width;
+      offscreen.height = height;
+    }
+    const offCtx = offscreen?.getContext("2d") ?? null;
+    const targetCtx = canvas.getContext("2d");
+    const context = offCtx ?? targetCtx;
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    const drawTile = (tile: number, dx: number, dy: number): void => {
+      if (tile < 0) return;
+      const graft = graftMap.get(tile);
+      if (graft) {
+        const info = sourceInfos.get(graft.sourceChipset);
+        const srcImg = resolvedSources.get(graft.sourceChipset);
+        if (info && srcImg) {
+          const sx = (graft.sourceTile % info.tilesPerRow) * info.tileSize;
+          const sy = Math.floor(graft.sourceTile / info.tilesPerRow) * info.tileSize;
+          context.drawImage(srcImg, sx, sy, info.tileSize, info.tileSize, dx, dy, draw, draw);
+          return;
+        }
+      }
+      const sx = (tile % safePerRow) * source;
+      const sy = Math.floor(tile / safePerRow) * source;
+      context.drawImage(baseImage, sx, sy, source, source, dx, dy, draw, draw);
+    };
+    mosaic.tiles.forEach((tile, index) => {
+      const dx = (index % columns) * draw;
+      const dy = Math.floor(index / columns) * draw;
+      drawTile(tile, dx, dy);
+      for (const extra of mosaic.stacks?.[index] ?? []) drawTile(extra, dx, dy);
+      drawTile(mosaic.overlays?.[index] ?? -1, dx, dy);
+    });
+    if (offscreen && offCtx && targetCtx) {
+      setCachedBrushThumbnail(cacheKey, offscreen);
+      targetCtx.clearRect(0, 0, width, height);
+      targetCtx.imageSmoothingEnabled = false;
+      targetCtx.drawImage(offscreen, 0, 0);
+    }
+    if (allReady) repaintUnfinishedCanvas.delete(canvas);
+  };
+
+  const triggerPaint = (): void => {
+    const resolvedSources = new Map<string, CanvasImageSource>();
+    const pendingPromises: Promise<void>[] = [];
+    for (const [chipKey, info] of sourceInfos.entries()) {
+      const ready = readyTilesetSource(info.url);
+      if (ready instanceof Promise) {
+        pendingPromises.push(ready.then((img) => {
+          if (img) resolvedSources.set(chipKey, img);
+        }));
+      } else {
+        resolvedSources.set(chipKey, ready);
+      }
+    }
+    const baseReady = readyTilesetSource(baseUrl);
+    const finish = (baseImg: CanvasImageSource, requireConnected: boolean): void => {
+      if (pendingPromises.length === 0) {
+        if (!requireConnected) paint(baseImg, resolvedSources, true, false);
+        else enqueueBrushScenePaint(() => paint(baseImg, resolvedSources, true, true));
+        return;
+      }
+      if (!requireConnected) paint(baseImg, resolvedSources, false, false);
+      else enqueueBrushScenePaint(() => paint(baseImg, resolvedSources, false, true));
+      void Promise.all(pendingPromises).then(() => {
+        if (canvas.isConnected) {
+          const complete = resolvedSources.size >= sourceInfos.size;
+          enqueueBrushScenePaint(() => paint(baseImg, resolvedSources, complete, true));
+        }
+      });
+    };
+    if (baseReady instanceof Promise) {
+      void baseReady.then((baseImg) => {
+        if (baseImg && canvas.isConnected) finish(baseImg, true);
+      });
+    } else if (typeof requestAnimationFrame !== "function") {
+      finish(baseReady, false);
+    } else {
+      finish(baseReady, true);
+    }
+  };
+  repaintUnfinishedCanvas.set(canvas, triggerPaint);
+  triggerPaint();
+  return frame;
+}
+
 /** 브러시 미리보기는 칸을 CSS 격자로 늘리지 않는다. 정수 화소로 한 장에 그린 뒤 픽셀 배율로 키운다. */
-function brushScene(tileset: TilesetDef, mosaic: { readonly columns: number; readonly tiles: readonly number[]; readonly overlays?: readonly number[]; readonly stacks?: readonly (readonly number[])[] }): HTMLElement {
-  return brushSceneFromImageUrl(tilesetImageUrl(tileset), Math.max(1, tileset.tileSize || 16), tileset.tilesPerRow, mosaic);
+function brushScene(tileset: TilesetDef, mosaic: BrushMosaicInput): HTMLElement {
+  const imageUrl = tilesetImageUrl(tileset);
+  const baseUrl = tilesetBaseImageUrl(tileset);
+  if (imageUrl === baseUrl && hasActiveTileGrafts(tileset)) {
+    const graftMap = graftByTargetFor(tileset);
+    if (graftMap && collectMosaicTileIds(mosaic).some((tile) => graftMap.has(tile))) {
+      return brushSceneWithDirectGrafts(tileset, baseUrl, mosaic, graftMap);
+    }
+  }
+  return brushSceneFromImageUrl(imageUrl, Math.max(1, tileset.tileSize || 16), tileset.tilesPerRow, mosaic);
 }
 
 function brushSceneFromImageUrl(

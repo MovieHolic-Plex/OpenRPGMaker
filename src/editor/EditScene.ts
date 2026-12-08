@@ -2111,6 +2111,22 @@ export class EditScene extends PhaserRuntime.Scene {
     this.syncStructureObjectOverlay();
   }
 
+  /** 기물 구성 칸(바닥·상위)을 현재 맵 범위(0 <= x < width, 0 <= y < height) 안으로만 잘라 반환한다. */
+  private clippedStructureComposition(
+    map: GameMap,
+    tileset: Project["tilesets"][string] | undefined,
+    placement: NonNullable<ReturnType<typeof selectedStructurePlacement>>,
+    kit: ReturnType<typeof findStructureKit>,
+  ) {
+    const raw = structureObjectComposition(tileset, placement, kit);
+    const inBounds = (cell: { readonly x: number; readonly y: number }): boolean =>
+      cell.x >= 0 && cell.y >= 0 && cell.x < map.width && cell.y < map.height;
+    return {
+      lower: raw.lower.filter(inBounds),
+      upper: raw.upper.filter(inBounds),
+    };
+  }
+
   /** 기물 단위 편집: 고른 기물의 테두리·막힌 칸을 그린다. 기물 모드가 아니거나 고른 것이 없으면 비운다. */
   private syncStructureObjectOverlay(): void {
     const layer = this.structureObjectLayer;
@@ -2129,7 +2145,7 @@ export class EditScene extends PhaserRuntime.Scene {
     drawStructureObjectSelection(this, layer, {
       placement,
       blocked: structureObjectBlockedCells(project, map, placement, kit),
-      composition: structureObjectComposition(project.tilesets[map.tilesetId], placement, kit),
+      composition: this.clippedStructureComposition(map, project.tilesets[map.tilesetId], placement, kit),
       tileSize: this.activeTileSize(),
       ...(this.structureDragOffset ? { offset: this.structureDragOffset } : {}),
     });
@@ -2158,7 +2174,7 @@ export class EditScene extends PhaserRuntime.Scene {
       { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
       this.activeTileSize(),
     );
-    const composition = structureObjectComposition(project.tilesets[map.tilesetId], placement, kit);
+    const composition = this.clippedStructureComposition(map, project.tilesets[map.tilesetId], placement, kit);
     const toScreen = (entry: { x: number; y: number; w: number; h: number }) => {
       const r = tileRectToScreenRect(
         { x: entry.x, y: entry.y, width: entry.w, height: entry.h },
@@ -2249,14 +2265,35 @@ export class EditScene extends PhaserRuntime.Scene {
     if (result.message) toast(result.message, "ok");
   }
 
-  /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 고르기 해제. 처리했으면 true. */
+  /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 도장 해제/고르기 해제. 처리했으면 true. */
   private handleStructureObjectKey(event: KeyboardEvent): boolean {
     // 같은 키 이벤트가 두 번 들어와도(편집 씬이 둘 살아 있는 순간 등) 한 번만 — Ctrl+D 한 번에 복제가 둘 생겼다(실측).
     if (handledStructureKeyEvents.has(event)) return true;
     const state = editorState.get();
-    if (!isObjectEditMode(state) || !state.selectedStructureId) return false;
+    if (!isObjectEditMode(state)) return false;
     const key = keyboardEventKey(event);
     const mod = event.ctrlKey || event.metaKey;
+    if (!state.selectedStructureId) {
+      if (
+        !mod
+        && key === "Escape"
+        && (state.activePaletteStamp !== null || state.activeInteractivePropId !== null)
+        && !isRegionTaskModalOpen()
+        && !hasOpenModalLayer()
+        && !escapeOwnedByTransientSurface()
+      ) {
+        event.preventDefault();
+        handledStructureKeyEvents.add(event);
+        editorState.set({
+          activePaletteStamp: null,
+          activeInteractivePropId: null,
+          ...(state.tool === "pan" ? { tool: "paint" } : {}),
+        });
+        this.clearHoverPreviewLayer();
+        return true;
+      }
+      return false;
+    }
     if (!mod && (key === "Delete" || key === "Backspace")) {
       event.preventDefault();
       handledStructureKeyEvents.add(event);
@@ -2271,6 +2308,8 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     if (!mod && key === "Escape") {
       // 끄는 중이면 그 이동도 취소한다 — 손을 떼도 옮기지 않는다.
+      event.preventDefault();
+      handledStructureKeyEvents.add(event);
       this.dragOperationHandler?.clear();
       editorState.set({ selectedStructureId: null });
       return true;

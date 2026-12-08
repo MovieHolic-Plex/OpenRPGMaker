@@ -21,16 +21,35 @@ export type OpeningPresetGalleryOptions = {
   readonly setStatus: (message: string) => void;
 };
 
+function textPreviewExcerpt(preset: OpeningPreset): string {
+  const raw = preset.scenes[0]?.narration ?? preset.name;
+  const firstLine = raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.length > 0) ?? preset.name;
+  return firstLine.length > 26 ? `${firstLine.slice(0, 25)}…` : firstLine;
+}
+
 function presetCard(preset: OpeningPreset, onPick: () => void): HTMLElement {
   const coverId = openingPresetCoverResourceId(preset);
   const coverUrl = coverId ? resolveAssetResourceUrl(coverId, { project: store.getCurrent() }) : null;
-  const cover = el("span", { class: "db-cinematic-preset-cover" });
+  const cover = el("span", {
+    class: coverUrl ? "db-cinematic-preset-cover" : "db-cinematic-preset-cover is-text-preview",
+  });
   if (coverUrl) {
     // 장식 이미지다 — 카드 이름이 이미 접근 가능한 이름을 준다.
     // 카드가 점프하지 않게: 커버 칸이 aspect-ratio 로 높이를 먼저 확보하고, 그림은 eager 로 바로 채운다.
     const image = el("img", { attrs: { alt: "", draggable: "false", loading: "eager", decoding: "async" } });
     image.src = coverUrl;
     cover.append(image);
+  } else {
+    // 글·서문 중심 프리셋은 빈 회색 칸 대신 미니어처 암전 명조 카드 미리보기를 보여 준다.
+    cover.setAttribute("aria-hidden", "true");
+    cover.append(
+      el("span", { class: "db-cinematic-preset-letter-rule" }),
+      el("span", { class: "db-cinematic-preset-letter-quote", text: textPreviewExcerpt(preset) }),
+      el("span", { class: "db-cinematic-preset-letter-rule" }),
+    );
   }
   return el("button", {
     class: "db-cinematic-preset-card",

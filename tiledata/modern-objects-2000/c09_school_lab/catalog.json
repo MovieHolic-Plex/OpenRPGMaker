@@ -1,0 +1,857 @@
+{
+  "category": "c09_school_lab",
+  "nameKo": "학교·캠퍼스·도서관·랩",
+  "total": 100,
+  "batches": {
+    "c09_b01": {
+      "title": "교실 책걸상·칠판·교탁·사물함 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-student-desk-set",
+          "nameKo": "학교 학생용 책상 & 의자 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic Korean/Japanese school student wood-top steel-frame desk with hanging side bookbag, open textbook, and matching chair"
+        },
+        {
+          "id": "mo2k-c09-student-desk-pair",
+          "nameKo": "짝꿍 2인 교실 책걸상 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Side-by-side pair of wooden classroom student desks and chairs with colorful pencil cases, notebooks, and backpacks"
+        },
+        {
+          "id": "mo2k-c09-chalkboard-green",
+          "nameKo": "교실 대형 녹색 칠판 & 분필받이",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide classic dark-green classroom chalkboard with light-oak frame, chalk math formulas, felt eraser, and chalk tray"
+        },
+        {
+          "id": "mo2k-c09-teacher-podium-cls",
+          "nameKo": "교실 교탁 & 교사용 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm-oak classroom teacher's podium/desk stacked with attendance register, red grading pen, pointer stick, and chalk box"
+        },
+        {
+          "id": "mo2k-c09-classroom-lockers",
+          "nameKo": "교실 뒤편 학생 사물함 6칸",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Row of light-blue and cream school classroom cubby lockers with number plates, slightly ajar door, and textbooks on top"
+        },
+        {
+          "id": "mo2k-c09-shoe-cubby-hall",
+          "nameKo": "현관 실내화 신발장 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "School entrance shoe-locker cabinet neatly filled with white indoor sneakers, name strips, and top trophy shelf"
+        },
+        {
+          "id": "mo2k-c09-cleaning-closet",
+          "nameKo": "교실 청소도구함(빗자루·밀대)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden classroom janitor cabinet with slightly open door showing broom, mop, blue bucket, and chalkboard dusters"
+        },
+        {
+          "id": "mo2k-c09-class-bulletin-brd",
+          "nameKo": "교실 뒤편 학급 게시판·시간표",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cork classroom wall bulletin board pinned with weekly timetable, student drawings, duty chart, and exam calendar"
+        },
+        {
+          "id": "mo2k-c09-classroom-tv-wall",
+          "nameKo": "교실 전면 대형 전자칠판·TV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern slim smart classroom display board showing a glowing world-geography slide with stylus ledge"
+        },
+        {
+          "id": "mo2k-c09-hallway-water-fnt",
+          "nameKo": "학교 복도 스텐 음수대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic brushed stainless-steel school hallway twin drinking fountain basin with arched chrome bubblers"
+        }
+      ]
+    },
+    "c09_b02": {
+      "title": "대학교 강의실·교무실·강당·학생회 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-lecture-bench-row",
+          "nameKo": "대학교 계단강의실 3인 장책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Continuous university lecture-hall birch desk bench with 3 attached fold-down seats, open laptop, and iced coffee"
+        },
+        {
+          "id": "mo2k-c09-lecture-desk-prof",
+          "nameKo": "대학 강의실 교수용 멀티미디어 교탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern university smart lectern desk with recessed slim monitor, gooseneck mic, document camera, and laser pointer"
+        },
+        {
+          "id": "mo2k-c09-faculty-desk-clut",
+          "nameKo": "교무실 선생님 책상(시험지 더미)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Busy school faculty-room grey desk piled high with graded exam stacks, textbooks, slim PC monitor, and red pen cup"
+        },
+        {
+          "id": "mo2k-c09-auditorium-seats",
+          "nameKo": "대강당 접이식 레드 객석 4연좌",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of 4 crimson plush-upholstered university auditorium/theater folding chairs with wooden armrests"
+        },
+        {
+          "id": "mo2k-c09-trophy-case-sch",
+          "nameKo": "학교 복도 우승컵·교기 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated wood-and-glass school corridor trophy display case bursting with gold cups, plaques, and signed balls"
+        },
+        {
+          "id": "mo2k-c09-campus-notice-ksk",
+          "nameKo": "캠퍼스 동아리 대자보 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Outdoor/hallway university student club poster board layered with colorful festival flyers, band posters, and sign-up sheets"
+        },
+        {
+          "id": "mo2k-c09-student-council-t",
+          "nameKo": "학생회실·동아리방 회의 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lively club-room wooden table cluttered with festival banners, megaphone, scissors, notebooks, and snack bags"
+        },
+        {
+          "id": "mo2k-c09-school-bell-pa",
+          "nameKo": "방송실 교내 방송 앰프 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "School broadcast-room PA audio rack cabinet with zone switches, cassette/CD deck, and glowing green VU meters"
+        },
+        {
+          "id": "mo2k-c09-exam-clock-banner",
+          "nameKo": "교실 급훈 액자 & 아날로그 시계",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Classic school front-wall pairing of a round classroom clock beside a framed calligraphy motto plaque"
+        },
+        {
+          "id": "mo2k-c09-campus-cert-kiosk",
+          "nameKo": "대학 무인 증명서 발급기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "University admin hall automated transcript & student-ID certificate dispenser kiosk with slim touchscreen"
+        }
+      ]
+    },
+    "c09_b03": {
+      "title": "도서관 서가·열람실·대출데스크 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-lib-bookshelf-tall",
+          "nameKo": "도서관 대형 5단 양면 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall warm-oak public/campus library bookshelf packed with color-sorted Dewey-labeled books and steel endplate sign"
+        },
+        {
+          "id": "mo2k-c09-lib-reading-table",
+          "nameKo": "도서관 4인 열람실 스탠드 책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic library oak study table with center divider, twin green banker lamps, open reference books, and 4 wooden chairs"
+        },
+        {
+          "id": "mo2k-c09-lib-carrel-booth",
+          "nameKo": "독서실·도서관 1인 칸막이 열람석",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Enclosed birch study carrel booth with top book hutch, warm LED strip light, open workbook, and tumbler"
+        },
+        {
+          "id": "mo2k-c09-lib-circulation-d",
+          "nameKo": "도서관 사서 대출·반납 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welcoming oak library circulation desk with slim librarian monitor, barcode scanner, stacked returned books, and sign"
+        },
+        {
+          "id": "mo2k-c09-lib-self-checkout",
+          "nameKo": "도서관 무인 자가대출반납기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek white-and-oak RFID library self-checkout kiosk with flatbed book scanner pad, slim screen, and receipt slot"
+        },
+        {
+          "id": "mo2k-c09-lib-book-cart",
+          "nameKo": "도서관 사서용 이동식 북트럭",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling forest-green steel 3-tier library book-return cart filled with neatly tilted hardcovers ready for reshelving"
+        },
+        {
+          "id": "mo2k-c09-lib-book-drop",
+          "nameKo": "도서관 무인 도서 반납함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy navy-blue steel library book-return drop box with brushed-chrome deposit slot and book icon badge"
+        },
+        {
+          "id": "mo2k-c09-lib-periodical-rk",
+          "nameKo": "도서관 정기간행물·신문 열람대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slanted oak periodical library rack displaying academic journals, colorful magazines, and wooden newspaper rods"
+        },
+        {
+          "id": "mo2k-c09-lib-opac-terminal",
+          "nameKo": "도서관 도서검색 전용 데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Standing oak library catalog search station with twin slim OPAC search monitors and call-number memo slips"
+        },
+        {
+          "id": "mo2k-c09-lib-microfilm-rd",
+          "nameKo": "도서관 희귀자료·지도 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide wooden flat-file archival map drawer cabinet topped with a brass library globe and unrolled historic map"
+        }
+      ]
+    },
+    "c09_b04": {
+      "title": "과학실·화학 실험실·생물실 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-chem-lab-bench",
+          "nameKo": "과학실 검은 상판 화학 실험대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy black-epoxy school chemistry lab bench fitted with brass gas taps, glassware flasks, blue/amber beakers, and burner"
+        },
+        {
+          "id": "mo2k-c09-fume-hood-lab",
+          "nameKo": "화학실 대형 흄후드 배기챔버",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-charcoal laboratory chemical fume hood with glowing interior sash window, bubbling green flask, and gauge panel"
+        },
+        {
+          "id": "mo2k-c09-reagent-cabinet",
+          "nameKo": "과학실 유리문 시약병 보관장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall safety reagent storage cabinet behind glass doors lined with amber/blue chemical bottles and hazard diamonds"
+        },
+        {
+          "id": "mo2k-c09-microscope-bench",
+          "nameKo": "생물실 현미경·슬라이드 실험대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean laboratory bench holding twin brass-and-white optical microscopes, petri dishes, specimen jars, and lab notebook"
+        },
+        {
+          "id": "mo2k-c09-skeleton-stand",
+          "nameKo": "과학실 인체 해골 모형 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic school biology-room full-height cream anatomical skeleton model suspended on a rolling chrome stand"
+        },
+        {
+          "id": "mo2k-c09-torso-anatomy",
+          "nameKo": "생물실 인체 장기 모형 & 표본대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lab side cabinet displaying a colorful removable-organ human torso model alongside preserved botanical glass jars"
+        },
+        {
+          "id": "mo2k-c09-periodic-table",
+          "nameKo": "화학실 대형 원소주기율표 차트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp color-coded wall-mounted Periodic Table of Elements educational chart in clean aluminum frame"
+        },
+        {
+          "id": "mo2k-c09-eyewash-shower",
+          "nameKo": "실험실 비상 샤워 & 세안기",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bright yellow-and-green laboratory safety emergency drench shower and eyewash bowl pole"
+        },
+        {
+          "id": "mo2k-c09-centrifuge-incu",
+          "nameKo": "바이오랩 원심분리기·배양기 대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "University bio-lab counter equipped with a white tabletop centrifuge, digital incubator oven, and pipette rack"
+        },
+        {
+          "id": "mo2k-c09-lab-stool-pair",
+          "nameKo": "실험실 원형 스툴 2개 & 가운걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of classic round steel-and-oak science lab stools beside a hook holding a crisp white lab coat and goggles"
+        }
+      ]
+    },
+    "c09_b05": {
+      "title": "전자공학·로보틱스·컴퓨터실 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-electronics-bench",
+          "nameKo": "전자공학 오실로스코프 납땜 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Engineering lab workbench with glowing green-waveform oscilloscope, bench power supply, soldering iron, and circuit boards"
+        },
+        {
+          "id": "mo2k-c09-robot-arm-cell",
+          "nameKo": "로보틱스랩 소형 협동 로봇팔 대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "University robotics workbench mounting an orange-and-white articulated 6-axis educational robotic arm over a test grid"
+        },
+        {
+          "id": "mo2k-c09-comp-lab-row3",
+          "nameKo": "학교 컴퓨터실 3인 PC 실습대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "School computer-lab row with 3 slim desktop monitors showing code/diagrams, keyboards, headsets, and blue chairs"
+        },
+        {
+          "id": "mo2k-c09-laser-cutter-lab",
+          "nameKo": "메이커스페이스 레이저 커터기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Enclosed white-and-orange university FabLab desktop laser cutter with clear top lid revealing plywood sheet inside"
+        },
+        {
+          "id": "mo2k-c09-parts-drawer-wall",
+          "nameKo": "전자부품·저항·센서 멀티 서랍장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall blue-steel engineering lab cabinet with dozens of tiny translucent component drawers for resistors, LEDs, and ICs"
+        },
+        {
+          "id": "mo2k-c09-charging-cart-tab",
+          "nameKo": "학교 스마트패드·노트북 충전함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling white school IT charging cart with ventilated front slots and green charging-status LEDs for 20 tablets"
+        },
+        {
+          "id": "mo2k-c09-telescope-astro",
+          "nameKo": "과학동 천체관측 굴절망원경",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic white-tube astronomical refractor telescope mounted on a sturdy wooden/steel equatorial tripod"
+        },
+        {
+          "id": "mo2k-c09-solar-system-orr",
+          "nameKo": "지구과학 행성 모형 & 천구의 대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden science-room display pedestal holding a brass solar-system orrery model and glowing earth globe"
+        },
+        {
+          "id": "mo2k-c09-wind-tunnel-mini",
+          "nameKo": "물리랩 반데그라프·역학 실험기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Physics lab table holding a gleaming silver Van de Graaff static generator sphere beside a Newton's cradle and prism"
+        },
+        {
+          "id": "mo2k-c09-vr-dev-station",
+          "nameKo": "미디어랩 VR·모션캡처 체험대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "University digital-media lab stand displaying a VR headset on mannequin mount, twin controllers, and slim PC monitor"
+        }
+      ]
+    },
+    "c09_b06": {
+      "title": "음악실·미술실·공예실 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-grand-piano-mus",
+          "nameKo": "음악실 블랙 그랜드 피아노",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glossy dark-charcoal grand piano with propped open lid showing golden harp strings, crisp ivory keys, and bench"
+        },
+        {
+          "id": "mo2k-c09-upright-piano",
+          "nameKo": "연습실 원목 업라이트 피아노",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm walnut upright practice piano with sheet music open on rack, crisp black-and-white keyboard, and cushioned bench"
+        },
+        {
+          "id": "mo2k-c09-drum-kit-band",
+          "nameKo": "밴드부 동아리방 풀 드럼세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Crimson-red acoustic 5-piece rock drum kit with kick drum, snare, toms, gleaming brass cymbals, and drum throne"
+        },
+        {
+          "id": "mo2k-c09-music-stand-orch",
+          "nameKo": "오케스트라 보면대 & 첼로/기타",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Matte-black folding music stand holding open orchestral sheet music beside a warm-wood cello/acoustic guitar on stand"
+        },
+        {
+          "id": "mo2k-c09-art-easel-canvas",
+          "nameKo": "미술실 원목 이젤 & 유화 캔버스",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall studio wooden A-frame easel holding a vibrant half-painted landscape canvas with palette and brush jar"
+        },
+        {
+          "id": "mo2k-c09-plaster-bust-std",
+          "nameKo": "미술실 아그리파·비너스 석고상",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "White classical plaster sculpture bust set atop a paint-splattered wooden art-room pedestal with draped cloth"
+        },
+        {
+          "id": "mo2k-c09-art-supply-table",
+          "nameKo": "미술실 물감·붓·화지 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Paint-speckled wooden art-room worktable cluttered with rainbow paint tubes, water jars, sketch pads, and wooden stools"
+        },
+        {
+          "id": "mo2k-c09-drying-rack-art",
+          "nameKo": "미술실 작품 건조 랙(다단)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Multi-shelf wire art-studio drying rack layered with colorful watercolor paintings and poster boards"
+        },
+        {
+          "id": "mo2k-c09-pottery-wheel-sch",
+          "nameKo": "도예실 전기 물레 & 흙 반죽",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Studio ceramic pottery wheel with wet clay vase being thrown on spinning head, sponge bowl, and wooden stool"
+        },
+        {
+          "id": "mo2k-c09-composer-portraits",
+          "nameKo": "음악실 클래식 작곡가 초상 액자열",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Nostalgic row of 3 gold-framed school music-room classical composer portrait plaques (Beethoven/Mozart/Bach vibe)"
+        }
+      ]
+    },
+    "c09_b07": {
+      "title": "보건실·급식실·학생식당·매점 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-infirmary-bed",
+          "nameKo": "학교 보건실 침대 & 커튼 칸막이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white school-nurse infirmary cot with pale-blue blanket, crisp pillow, and light-mint privacy curtain rail"
+        },
+        {
+          "id": "mo2k-c09-height-weight-sc",
+          "nameKo": "보건실 신장계·체중계 측정기",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic white school infirmary stadiometer height-and-weight scale with sliding head bar and digital platform"
+        },
+        {
+          "id": "mo2k-c09-eye-chart-medcab",
+          "nameKo": "보건실 시력검사표 & 구급약품장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White medical-supply wall cabinet with red-cross emblem beside a wall-mounted glowing vision-test eye chart"
+        },
+        {
+          "id": "mo2k-c09-cafeteria-serve",
+          "nameKo": "학교 급식실 스텐 배식대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless school-cafeteria serving line with sneeze guard, steam pans of curry/kimchi/soup, and metal trays"
+        },
+        {
+          "id": "mo2k-c09-cafeteria-bench",
+          "nameKo": "급식실·학식 6인 일체형 식탁",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long bright school-cafeteria dining table with attached blue stools and stainless 5-compartment lunch trays"
+        },
+        {
+          "id": "mo2k-c09-tray-return-sch",
+          "nameKo": "급식실 식판 반납 & 잔반 처리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless school-cafeteria tray-return station with stacked silver lunch trays, utensil soak tub, and food-waste chute"
+        },
+        {
+          "id": "mo2k-c09-canteen-snack-cnt",
+          "nameKo": "학교 매점 빵·우유·과자 판매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Nostalgic school tuck-shop counter piled with packaged melon/cream breads, triangle milk packs, and snacks"
+        },
+        {
+          "id": "mo2k-c09-milk-crate-stack",
+          "nameKo": "교실 앞 우유급식 박스 스택",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked blue plastic school-milk crates packed with tiny white-and-sky-blue 200ml milk cartons"
+        },
+        {
+          "id": "mo2k-c09-cafeteria-menu-b",
+          "nameKo": "학식 오늘의 메뉴 샘플 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "University cafeteria glass display case exhibiting 3 realistic plastic meal samples (tonkatsu, ramen, bibimbap) with prices"
+        },
+        {
+          "id": "mo2k-c09-uv-cup-steril",
+          "nameKo": "급식실 자외선 컵 소독기 & 정수기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stainless cafeteria UV sanitizing cabinet glowing violet-blue through glass doors filled with neat metal drinking cups"
+        }
+      ]
+    },
+    "c09_b08": {
+      "title": "체육관·운동장·강당 스포츠 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-basketball-hoop",
+          "nameKo": "학교 체육관 이동식 농구골대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Indoor gym portable basketball hoop with clear acrylic backboard, orange rim, white net, and padded blue base"
+        },
+        {
+          "id": "mo2k-c09-ball-cage-gym",
+          "nameKo": "체육관 농구공·배구공 보관 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling metal wire school-gym ball cage overflowing with orange basketballs, white-yellow volleyballs, and soccer balls"
+        },
+        {
+          "id": "mo2k-c09-vaulting-box-gym",
+          "nameKo": "체육관 뜀틀 & 파란 착지매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic stacked wooden school-gym gymnastics vaulting horse with cream leather top beside a thick blue safety mat"
+        },
+        {
+          "id": "mo2k-c09-gym-bleachers",
+          "nameKo": "체육관 접이식 관람석 스탠드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three-tier varnished maple gymnasium spectator bleachers with clean steel frame and safety side rail"
+        },
+        {
+          "id": "mo2k-c09-scoreboard-gym",
+          "nameKo": "체육관 벽걸이 디지털 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark wall-mounted indoor sports LED scoreboard glowing crisp amber clock and red/green HOME vs GUEST scores"
+        },
+        {
+          "id": "mo2k-c09-soccer-goal-sch",
+          "nameKo": "학교 운동장 축구 골대",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Crisp white tubular schoolyard soccer goal frame strung with diagonal diamond mesh netting"
+        },
+        {
+          "id": "mo2k-c09-pullup-bar-yard",
+          "nameKo": "운동장 3단 철봉 기구",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic school playground triple-height outdoor steel horizontal pull-up bars in weathered blue/yellow paint"
+        },
+        {
+          "id": "mo2k-c09-school-podium-yd",
+          "nameKo": "운동장 조회대·구령대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Concrete-and-wood schoolyard morning-assembly rostrum platform with side steps, railing, and microphone stand"
+        },
+        {
+          "id": "mo2k-c09-hurdle-cones-set",
+          "nameKo": "육상 허들·라바콘·라인기 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Track-and-field PE equipment grouping: striped hurdle, orange agility cones, and white chalk field-line roller"
+        },
+        {
+          "id": "mo2k-c09-archery-target-cl",
+          "nameKo": "동아리 양궁 과녁판 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Wooden tripod archery range stand holding a crisp concentric yellow-red-blue-white straw target butt with arrows"
+        }
+      ]
+    },
+    "c09_b09": {
+      "title": "캠퍼스 야외·교문·자전거·동상·벤치 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-school-gate-post",
+          "nameKo": "학교 정문 교명석·현판 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red-brick and granite school entrance gate pillar inlaid with a polished bronze school-name plaque and lamp topper"
+        },
+        {
+          "id": "mo2k-c09-campus-map-sign",
+          "nameKo": "대학교 캠퍼스 건물 안내 지도판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Freestanding navy-and-steel university campus wayfinding map kiosk showing color-coded buildings and 'YOU ARE HERE'"
+        },
+        {
+          "id": "mo2k-c09-bike-rack-campus",
+          "nameKo": "학교 자전거 거치대(자전거 3대)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Galvanized campus bicycle parking rack holding 3 colorful commuter bikes in red, teal, and cream"
+        },
+        {
+          "id": "mo2k-c09-campus-clock-twr",
+          "nameKo": "캠퍼스 광장 시계탑 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic red-brick and limestone university quad landmark clock pillar with brass clock face and lantern cap"
+        },
+        {
+          "id": "mo2k-c09-statue-founder",
+          "nameKo": "교정 독서 소녀·설립자 동상",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Verdigris-bronze campus memorial statue of a seated reading figure atop a clean tiered granite plinth"
+        },
+        {
+          "id": "mo2k-c09-flagpole-trio",
+          "nameKo": "학교 운동장 국기게양대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "White campus flagpole on stepped concrete base flying colorful school and national pennants in the breeze"
+        },
+        {
+          "id": "mo2k-c09-campus-bench-tbl",
+          "nameKo": "캠퍼스 잔디밭 야외 피크닉 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm cedar campus lawn picnic table with attached benches, scattered college textbooks, and iced-coffee cups"
+        },
+        {
+          "id": "mo2k-c09-incinerator-shed",
+          "nameKo": "학교 뒤뜰 체육창고 공구·매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered outdoor schoolyard utility locker/box storing garden hoses, rakes, chalk bags, and watering cans"
+        },
+        {
+          "id": "mo2k-c09-campus-banner-st",
+          "nameKo": "대학 축제·입학식 현수막 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive blue-and-yellow university festival welcome truss arch strung with pennant flags and bold banner"
+        },
+        {
+          "id": "mo2k-c09-flowerbed-school",
+          "nameKo": "교정 벽돌 화단(튤립·수국)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Low red-brick schoolyard garden planter bursting with blooming spring tulips, green foliage, and wooden plant tags"
+        }
+      ]
+    },
+    "c09_b10": {
+      "title": "기숙사·동아리·학용품·교정 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c09-dorm-bunk-desk",
+          "nameKo": "대학 기숙사 벙커침대·책상 일체형",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact university dorm oak loft bed with ladder, cozy striped duvet on top, and integrated study desk & shelf underneath"
+        },
+        {
+          "id": "mo2k-c09-dorm-wardrobe-2p",
+          "nameKo": "기숙사 2인용 옷장 & 신발함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dual-door birch dormitory wardrobe closet with school hoodie hanging on side hook and laundry hamper beside it"
+        },
+        {
+          "id": "mo2k-c09-study-lamp-stack",
+          "nameKo": "전공서적 탑·독서대·스탠드 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Student exam-week vignette: tilted wooden bookstand, thick colorful textbook stacks, highlighter pens, and warm lamp"
+        },
+        {
+          "id": "mo2k-c09-backpack-pile",
+          "nameKo": "학생 백팩·실내화주머니·우산 묶음",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Cluster of colorful student backpacks, gym drawstring bag, and rolled poster tubes resting neatly by a wall"
+        },
+        {
+          "id": "mo2k-c09-recycle-bin-sch",
+          "nameKo": "학교 복도 3구 분리수거함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Color-coded school hallway 3-compartment recycling station (Paper blue, Plastic yellow, Cans green) with clear icons"
+        },
+        {
+          "id": "mo2k-c09-grad-cap-scroll",
+          "nameKo": "졸업식 포토존·꽃다발·학사모 대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Celebratory graduation display table holding a black mortarboard cap, rolled red-ribbon diploma, and flower bouquet"
+        },
+        {
+          "id": "mo2k-c09-globe-atlas-stand",
+          "nameKo": "지리실 대형 스탠드 지구본 & 지도통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Floor-standing brass-meridian illuminated school globe beside a wooden bin holding rolled wall maps"
+        },
+        {
+          "id": "mo2k-c09-vending-school",
+          "nameKo": "캠퍼스 복도 음료·두유 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic sky-blue and white campus hallway canned-drink vending machine glowing with colorful cans and coin slot"
+        },
+        {
+          "id": "mo2k-c09-copy-kiosk-campus",
+          "nameKo": "대학 복사실 카드결제 복사기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Campus self-serve card-reader photocopier beside a neat stack of bound lecture course-packs"
+        },
+        {
+          "id": "mo2k-c09-lost-found-box",
+          "nameKo": "학교 분실물 보관함(우산·체육복)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open wooden school lost-and-found crate overflowing with umbrellas, a baseball cap, water bottle, and spectacles"
+        }
+      ]
+    }
+  }
+}
