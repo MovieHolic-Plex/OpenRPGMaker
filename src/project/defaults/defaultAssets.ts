@@ -297,6 +297,7 @@ const SELF_NORMALIZED_PENDING_DEFAULT_TILESET_IDS = new Set<string>([
   bundledEasyRpgTilesetId(DESERT_EAST_TEXTURE),
   bundledEasyRpgTilesetId(SNOW_NORTH_TEXTURE),
   bundledEasyRpgTilesetId(WASTELAND_RUINS_TEXTURE),
+  bundledEasyRpgTilesetId(WILD_FRONTIER_TEXTURE),
   bundledEasyRpgTilesetId(ATLAS_BIOME_INTERIOR_TEXTURE),
 ]);
 
