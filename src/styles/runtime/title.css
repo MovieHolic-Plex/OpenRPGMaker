@@ -341,7 +341,7 @@
   -webkit-font-smoothing: none;
   text-rendering: optimizeSpeed;
   /* titleScreen.menuFontPx 가 있으면 그 크기(titleScreen.ts renderMenu). */
-  font-size: var(--rm-title-menu-font, 11px);
+  font-size: var(--rm-title-menu-font, 10px);
   font-weight: 400;
   line-height: 1.2;
   min-height: 16px;
@@ -407,7 +407,10 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  font: 700 var(--runtime-font-size-11)/1.25 var(--runtime-ui-font);
+  font: 400 10px/1.25 var(--font-pixel-small);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
   gap: 4px;
   max-height: calc(100% - 28px);
   padding: 2px 4px;

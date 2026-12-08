@@ -229,7 +229,10 @@ interface PersonGraphic {
   readonly wanted?: string;
 }
 
-const MODERN_TILESET_TOKENS = ["jp_", "modern", "city_modern", "campus", "school", "office"] as const;
+const MODERN_TILESET_TOKENS = ["jp_", "modern", "city_modern", "campus", "school", "office", "cyberpunk", "sf_", "scifi", "hunter_gate", "occult_zombie"] as const;
+const EASTERN_TILESET_TOKENS = ["joseon", "murim", "sengoku", "edo"] as const;
+const EASTERN_CHAR_RE = /동방|한복|조선|선비|도사|무녀|낭인|무사|약초|다관|산파|승려|스님|주막|가희|포졸|관료|노사부|부적|영술/u;
+const NON_EASTERN_CHAR_RE = /스팀펑크|기계|증기|탐정|해적|선장|산호|잠수|우주|사이버|기사|성기사|팔라딘|요정|엘프|드워프|수인|마녀|마법학회|고블린/u;
 
 export function familyFits(map: GameMap, textureKey: string, hostile = false, project?: Pick<Project, "assets">): boolean {
   if (isPoseSheet(textureKey)) return false;
@@ -329,9 +332,15 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
     const uploadedBonus = isUploadedCharset(e) ? -500 : 0;
     const fam = charsetFamilyOf(project, e.textureKey);
     const familyRank = fam === "fantasy-people" ? 0 : fam === "rtp-people" ? 20 : 10;
+    const isEasternMap = EASTERN_TILESET_TOKENS.some((tok) => map.tilesetId.toLowerCase().includes(tok));
+    const entryMeta = `${e.label} ${(e.tags ?? []).join(" ")}`;
+    const eraAdjust = isEasternMap
+      ? (EASTERN_CHAR_RE.test(entryMeta) ? -45 : NON_EASTERN_CHAR_RE.test(entryMeta) ? 140 : 0)
+      : 0;
     const score = rank
       + uploadedBonus
       + familyRank
+      + eraAdjust
       + (bust ? 0 : face ? 150 : 250)
       + (ownFace ? (held ? 6000 + 15 * Math.min(mine, 3) : 0) : mine ? 15 * Math.min(mine, 4) : usedElsewhere.has(key) ? 8 : 0)
       + (heroTwin ? 96000 : 0);
