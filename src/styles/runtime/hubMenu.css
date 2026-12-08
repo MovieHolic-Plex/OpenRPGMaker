@@ -62,7 +62,7 @@
 .hub-menu .acc { color: var(--hub-accent); }
 .hub-menu .gain { color: var(--hub-gain); }
 .hub-menu .loss, .hub-menu .st { color: var(--hub-loss); }
-.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hub-menu .wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .hub-menu .hand {
   display: inline-block; width: 12px; height: 8px; flex: none; visibility: hidden;

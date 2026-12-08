@@ -98,8 +98,8 @@ function positionObjectiveCard(element: HTMLElement, host: HTMLElement): void {
   const cardHeight = element.offsetHeight || 28;
   const cardLeft = Math.max(margin, rightEdge - cardWidth - margin);
   let targetTop = baseTop;
-  // 오른쪽 위 고정 HUD 위젯 + 상단 중앙 지역 배너(.zone-feedback-banner)와 겹치지 않게 아래로 내린다(rom5-08·rom5-23).
-  for (const obstacle of host.querySelectorAll<HTMLElement>(":scope > .field-hud .hud-widget:not([hidden]), :scope > .zone-feedback > .zone-feedback-banner:not([hidden])")) {
+  // 오른쪽 위 고정 HUD 위젯 + 상단 중앙 지역 배너(.zone-feedback-banner) + 컷신 건너뛰기 힌트와 겹치지 않게 아래로 내린다(rom5-08·rom5-23·jrpg1-02).
+  for (const obstacle of host.querySelectorAll<HTMLElement>(":scope > .field-hud .hud-widget:not([hidden]), :scope > .zone-feedback > .zone-feedback-banner:not([hidden]), :scope > [data-testid='cutscene-skip-hint']:not([hidden])")) {
     const r = obstacle.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
     const hx = r.left - stageRect.left;

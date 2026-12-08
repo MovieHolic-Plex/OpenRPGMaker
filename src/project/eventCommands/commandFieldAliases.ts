@@ -719,6 +719,18 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     delete command.cancelIndex;
     return "choices 의 미지원 cancelIndex 필드를 정리했습니다.";
   }
+  if (command.kind === "inn" && "cost" in command) {
+    if (command.price === undefined && typeof command.cost === "number") command.price = command.cost;
+    delete command.cost;
+    return "inn.cost 를 정본 price 로 옮겼습니다.";
+  }
+  if ((command.kind === "changeActorHp" || command.kind === "battleProcessing") && "allowDeath" in command) {
+    if (command.kind === "changeActorHp" && command.allowKnockout === undefined && typeof command.allowDeath === "boolean") {
+      command.allowKnockout = command.allowDeath;
+    }
+    delete command.allowDeath;
+    return `${String(command.kind)} 의 미지원 allowDeath 필드를 정리했습니다.`;
+  }
   if (command.kind === "moveEvent" && Array.isArray(command.moves) && (command.route === undefined || command.route === null)) {
     // moveEvent 의 평면 moves 배열을 정본 route:{moves} 로 감싼다(rom4-23).
     command.route = {
