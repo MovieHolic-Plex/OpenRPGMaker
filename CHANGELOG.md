@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.548.1 — 2026-12-08
+
+### 주요 변경
+
+- **ci** — refresh CSS winners baselines after #5814 (#5815) (`0d99754`)
+- **jrpg** — battle/letterbox clipping, pixel typography, hero gender sprite & turn budget guards (#5814) (`789a915`)
+
+### 수정
+
+- **ci** — refresh CSS winners baselines after #5814 (#5815) (`0d99754`)
+- **jrpg** — battle/letterbox clipping, pixel typography, hero gender sprite & turn budget guards (#5814) (`789a915`)
+
 ## 0.548.0 — 2026-12-08
 
 ### 주요 변경
