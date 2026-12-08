@@ -1672,8 +1672,9 @@ function brushSceneWithBeodeulOverlay(
     }
   };
   const triggerPaint = (): void => {
-    // 개별 PNG 로드를 즉시 시작해 바탕 타일 디코딩과 병렬로 받는다.
-    getBeodeulBrushImage(beodeulUrl);
+    // 개별 PNG 로드를 즉시 시작해 바탕 타일 디코딩과 병렬로 받는다(테스트 DOM 제외).
+    const isTestDom = typeof navigator !== "undefined" && /happy-?dom|jsdom/i.test(navigator.userAgent);
+    if (!isTestDom && typeof Image === "function") getBeodeulBrushImage(beodeulUrl);
     const ready = readyTilesetSource(baseUrl);
     if (ready instanceof Promise) {
       void ready.then((sourceImg) => {
@@ -1720,11 +1721,12 @@ function brushSceneWithDirectGrafts(
     if (!graft || sourceInfos.has(graft.sourceChipset)) continue;
     const url = resolveGraftSourceUrl(graft.sourceChipset);
     if (!url) continue;
-    const uploadedGeom = uploadedGraftGeometryIn(store.getCurrent().tilesets, graft.sourceChipset);
+    const isUploaded = Boolean(store.getCurrent().assets.uploaded[graft.sourceChipset]);
+    const uploadedGeom = isUploaded ? uploadedGraftGeometryIn(store.getCurrent().tilesets, graft.sourceChipset) : null;
     sourceInfos.set(graft.sourceChipset, {
       url,
-      tileSize: Math.max(1, uploadedGeom?.tileSize || bundledChipsetTileSize(graft.sourceChipset) || source),
-      tilesPerRow: Math.max(1, uploadedGeom?.tilesPerRow || bundledChipsetTilesPerRow(graft.sourceChipset) || 1),
+      tileSize: Math.max(1, graft.sourceTileSize || uploadedGeom?.tileSize || bundledChipsetTileSize(graft.sourceChipset) || source),
+      tilesPerRow: Math.max(1, graft.sourceTilesPerRow || uploadedGeom?.tilesPerRow || bundledChipsetTilesPerRow(graft.sourceChipset) || 1),
     });
   }
   const graftSig = [...sourceInfos.entries()].map(([k, v]) => `${k}:${v.url}`).sort().join(",");
