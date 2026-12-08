@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.557.0 — 2026-12-08
+
+### 주요 변경
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+### 기능
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J10–J12 (300 sprites, 3 store packs, strict append-only bake) (#5835) (`4131720`)
+
+</details>
+
 ## 0.556.0 — 2026-12-08
 
 ### 주요 변경
