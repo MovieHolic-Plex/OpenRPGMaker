@@ -5,7 +5,13 @@ import { openingStillPackUrl } from "@/assets/openingStillPackCdn";
 import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET, unusedGraftSourceTextureKeys } from "@/assets/bundled";
 import { isKnownRetiredResource, resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { FIELD_BATTLE_BACKGROUND_ID } from "@/project/databaseEnemyTroopRecordModel";
-import { sharedPortraitExpressionSiblings } from "@/assets/sharedPortraitAssets";
+import {
+  findSharedPortrait,
+  sharedExpressionSetIdOf,
+  sharedPortraitExpressionSiblings,
+  sharedPortraitId,
+} from "@/assets/sharedPortraitAssets";
+import { isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
 import { comboBustResourceId, comboMemberActorIds } from "@/project/comboBust";
 import { resolveBattleStaging } from "@/project/battleStaging";
 import { DEFAULT_GAME_OVER_BACKGROUND_RESOURCE_ID } from "./cinematicSettings";
@@ -77,6 +83,24 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // 연계기 「얼굴 교차」 컷인은 런타임이 배우의 결의 흉상을 고른다 — 데이터에 이름이 없으니 같이 싣는다(project/comboBust.ts).
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);
+  }
+  // 양쪽 전신(dual-fullbody-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
+  // (dialogue.ts promoteFaceToFullPortrait / resolveVeilCornerFaceResourceId).
+  if (isDualFullbodyVeilStyle(project)) {
+    for (const id of [...ids]) {
+      const setId = sharedExpressionSetIdOf(id);
+      if (setId) {
+        const baseExpr = findSharedPortrait(id)?.expression ?? "base";
+        const fullId = sharedPortraitId(setId, "full", baseExpr);
+        const bustId = sharedPortraitId(setId, "bust", baseExpr);
+        if (findSharedPortrait(fullId)) ids.add(fullId);
+        if (findSharedPortrait(bustId)) ids.add(bustId);
+      } else if (id === "generated-face-actor1-bust") {
+        ids.add("generated-face-actor1-full");
+      } else if (id === "generated-face-actor1-full") {
+        ids.add("generated-face-actor1-bust");
+      }
+    }
   }
   // 공용 흉상·전신은 대사의 표정에 따라 런타임이 같은 모양의 다른 표정 그림으로 바꾼다 — 참조된 모양의 5표정을 같이 싣는다.
   for (const id of [...ids]) for (const sibling of sharedPortraitExpressionSiblings(id)) ids.add(sibling);
