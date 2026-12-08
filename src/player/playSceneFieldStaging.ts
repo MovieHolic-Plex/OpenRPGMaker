@@ -670,7 +670,8 @@ function syncLetterboxInset(host: HTMLElement, percent: number): void {
 
 function syncLetterbox(scene: PlaySceneContext): void {
   const screen = scene.session.m2Runtime?.screen;
-  const percent = normalizeLetterboxPercent(screen?.letterbox);
+  // 전투가 열린 동안에는 필드 컷신 레터박스가 전투 창(.battle-stage) 위/아래를 자르지 않게 즉시 걷는다(jrpg1-02·03).
+  const percent = scene.battleAbortController ? 0 : normalizeLetterboxPercent(screen?.letterbox);
   const host = screenOverlayHost(scene);
   if (!host) return;
   syncLetterboxInset(host, percent);

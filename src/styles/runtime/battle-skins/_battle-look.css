@@ -973,6 +973,11 @@
   top: 206px;
   width: 156px;
 }
+/* 16:9 와이드 무대(854px): left:290px 는 왼쪽 적(170~340px) 위에 걸친다 — 중앙 빈 레인(44%)으로 옮겨 적·아군을 모두 비켜 선다(jrpg1-02·06). */
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-stage-wide="true"][data-look-command="actor"] .battle-command-host {
+  left: 44%;
+  top: 184px;
+}
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-command="actor"] .battle-command-text strong,
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-command="actor"] .battle-command-menu.battle-standard-root .battle-command-text strong {
   font-size: 17px;
@@ -987,6 +992,15 @@
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"]:is([data-look-command="actor"], [data-look-command="keys"], [data-look-command="fan"]):has(.battle-command-menu > .battle-submenu-header) .battle-command-host {
   left: 84px;
   width: 372px;
+}
+/* 와이드 무대·대상 선택(targetSelect): left:84px 는 왼쪽 적 스프라이트와 HP 막대를 정면으로 가렸다(jrpg1-05) — 중앙 오른쪽으로 비켜 적을 온전히 보인다. */
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-stage-wide="true"]:is([data-look-command="actor"], [data-look-command="keys"], [data-look-command="fan"]):has(.battle-command-menu > .battle-submenu-header) .battle-command-host {
+  left: 42%;
+  width: 340px;
+}
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-phase="targetSelect"]:is([data-look-command="actor"], [data-look-command="keys"], [data-look-command="fan"]) .battle-command-host {
+  left: 44%;
+  width: 260px;
 }
 
 /* 위쪽 가로 */

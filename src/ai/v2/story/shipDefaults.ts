@@ -28,6 +28,7 @@ export function applyShipDefaults(project: Project, _task = project.gameBlueprin
   const applied = applyLookDefaults(project, _task, lookSeed);
   if (offArtEntrances(project).length) applied.push(...moveEntrancesOntoArt(project));
   applied.push(...promoteBlockedTransfers(project));
+  applied.push(...unblockDefeatedBossEvents(project));
   if (repeatingStartObjectives(project).length) applied.push(...moveRepeatingStartObjective(project));
   if (lateStartObjective(project)) applied.push(...pullBackStartObjective(project));
   applied.push(...fillStaleObjectives(project));
@@ -659,6 +660,39 @@ function promoteBlockedTransfers(project: Project): string[] {
         }
       }
       if (promoted) out.push(`막힌 칸 출구 「${ev.name || ev.id}」(${map.name || map.id} ${ev.x},${ev.y}) → 부딪혀 열림 보정`);
+    }
+  }
+  return out;
+}
+
+/**
+ * 보스·적 이벤트가 전투 승리 후 전환되는 뒷페이지에서 priority:"same" 를 유지하면
+ * 1칸 통로·콘솔 앞을 영구히 막아 진행 불능(softlock)을 일으킨다(jrpg1-05 sp_kronos_event).
+ * 앞 페이지에 battleProcessing 이 있고, 뒤의 조건부 비전투 페이지가 투명하거나 상호작용 명령이 없으면 priority:"below" 로 내려 통로를 연다.
+ */
+function unblockDefeatedBossEvents(project: Project): string[] {
+  const out: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      const pages = ev.pages ?? [];
+      if (pages.length < 2) continue;
+      let sawBattle = false;
+      let fixed = false;
+      for (const page of pages) {
+        const hasBattle = JSON.stringify(page.commands ?? []).includes('"kind":"battleProcessing"');
+        if (hasBattle) { sawBattle = true; continue; }
+        if (!sawBattle) continue;
+        const hasCondition = (page.conditions?.length ?? 0) > 0;
+        if (!hasCondition || page.priority !== "same") continue;
+        const graphic = page.graphic as { transparent?: boolean; sprite?: unknown; appearanceId?: string; characterResourceId?: string } | undefined;
+        const isInvisible = !graphic || graphic.transparent === true || (!graphic.sprite && !graphic.appearanceId && !graphic.characterResourceId);
+        const isEmpty = (page.commands?.length ?? 0) === 0;
+        if (isInvisible || isEmpty) {
+          page.priority = "below";
+          fixed = true;
+        }
+      }
+      if (fixed) out.push(`처치 후 통로 막힘 해제: 「${ev.name || ev.id}」(${map.name || map.id} ${ev.x},${ev.y}) → priority:below`);
     }
   }
   return out;
