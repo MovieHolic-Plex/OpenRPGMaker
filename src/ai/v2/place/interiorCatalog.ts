@@ -7,6 +7,7 @@ import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder
 import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
 import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
 import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
 import type { Project, TilesetDef } from "@/project/types";
 import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
@@ -21,7 +22,8 @@ export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec
   if (!base) return undefined;
   const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
   const kits = indoorKitHandObjects(tileset, normBase);
-  return { ...base, objects: { ...kits, ...normBase } as HandInteriorSpec["objects"] };
+  const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
+  return { ...base, objects: merged as HandInteriorSpec["objects"] };
 }
 
 const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };
@@ -41,7 +43,7 @@ function roomKindsFor(S: HandInteriorSpec, text: string): string[] {
   }).map(([k]) => k);
 }
 
-/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) → 낱말 검색. 최대 max 개. */
+/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) + 신규/ogv2 태그 일치 기물 → 낱말 검색. 최대 max 개. */
 function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""): { kinds: string[]; ids: string[]; sized: string[] } {
   const kinds = roomKindsFor(S, text);
   const used = new Map<string, number>(); const sized = new Set<string>();
@@ -53,6 +55,35 @@ function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""):
   for (const [id] of [...used].sort((a, b) => (key.trim() ? mix(a[0]) - mix(b[0]) : 0) || b[1] - a[1])) {
     const m = /^([a-z-]+) (\d+)x(\d+)$/u.exec(id);
     if (S.objects[id]) ids.push(id); else if (m && S.tables[m[1]!]) sized.add(id);
+  }
+  // 신규 굽기/ogv2 기물 자동 노출: rooms.examples 에 아직 안 적힌 새 실내 기물(또는 examples 가 비어 있는 칩셋)도
+  // 태그·설명·카테고리가 요청 낱말·방 종류와 맞으면 추천 상단에 보장 슬롯으로 자동 합류시킨다.
+  const queryTokens = [
+    ...kinds.flatMap((k) => {
+      const kd = S.rooms?.kinds?.[k];
+      return [k.replaceAll("_", " "), ...(kd?.ko ? [kd.ko] : []), ...(kd?.alias ?? [])];
+    }),
+    ...text.toLowerCase().split(/[\s,./()·\-_]+/u),
+  ].filter((t) => t.length >= 2);
+  if (queryTokens.length) {
+    const freshHits: { id: string; score: number }[] = [];
+    for (const [id, obj] of Object.entries(S.objects)) {
+      if (used.has(id) || obj.kind === "door" || obj.kind === "sidedoor") continue;
+      const hay = `${id} ${obj.ko ?? ""} ${obj.category ?? ""} ${obj.category_ko ?? ""} ${(obj.tags ?? []).join(" ")} ${obj.desc ?? ""} ${obj.place ?? ""}`.toLowerCase();
+      let score = 0;
+      for (const tok of queryTokens) if (hay.includes(tok)) score += tok.length >= 3 ? 3 : 1;
+      if (score > 0) {
+        if (id.includes("-ogv2-") || id.includes("-c-")) score += 2;
+        freshHits.push({ id, score });
+      }
+    }
+    freshHits.sort((a, b) => b.score - a.score || (key.trim() ? mix(a.id) - mix(b.id) : a.id.localeCompare(b.id)));
+    const reserve = Math.min(12, Math.max(4, Math.floor(max / 5)));
+    if (ids.length > max - reserve && freshHits.length) ids.length = Math.max(0, max - Math.min(reserve, freshHits.length));
+    for (const h of freshHits) {
+      if (ids.length >= max) break;
+      if (!ids.includes(h.id)) ids.push(h.id);
+    }
   }
   if (text.trim()) {
     const r = searchParts(text, "", S);

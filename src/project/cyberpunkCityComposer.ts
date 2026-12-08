@@ -7,6 +7,7 @@ import {
   type RecordedStampCell,
 } from "./composerPlacements";
 import type { AutotileGroup, StructureKitDef, StructurePlacement, TilesetDef } from "./types";
+import { discoverComposerKits, resolveLatestKit, type DiscoverKitsFilter } from "./kitAutoResolve";
 
 export const CYBERPUNK_OUTDOOR_STYLES = [
   "neon_avenue",
@@ -79,6 +80,7 @@ export interface CyberpunkPalette {
   readonly base4x4?: Readonly<Record<string, readonly number[]>>;
   readonly autotiles?: Readonly<Record<string, CyberpunkAutotilePalette>>;
   readonly kit: (id: string) => StructureKitDef | undefined;
+  readonly discover?: (filter: DiscoverKitsFilter) => string[];
 }
 
 export function cyberpunkPaletteFromTileset(
@@ -111,7 +113,13 @@ export function cyberpunkPaletteFromTileset(
   for (const k of ts.structureKits ?? []) {
     kits.set(k.id, k);
   }
-  return { ground, base4x4, autotiles, kit: (id) => kits.get(id) };
+  return {
+    ground,
+    base4x4,
+    autotiles,
+    kit: (id) => resolveLatestKit(ts, id) ?? kits.get(id),
+    discover: (filter) => discoverComposerKits(ts, filter).map((k) => k.id),
+  };
 }
 
 function mulberry(seed: number): () => number {
@@ -1024,7 +1032,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
   // Reserve compact player spawn pocket at (cx, H - 2)
   b.reserve({ x: cx - 2, y: H - 3, w: 5, h: 3 });
 
-  const SHOP_INFILL = [
+  const baseInfill = [
     "cp-v1-bld-03",
     "cp-v1-bld-05",
     "cp-v1-bld-07",
@@ -1035,8 +1043,19 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     "cp-v1-bld-04",
     "cp-v1-bld-06",
   ];
+  const extraCyberBlds = pal.discover?.({
+    role: "building",
+    requireEntrance: true,
+    exclude: /실내|indoor|interior|-in-|-iwall-/iu,
+    minWidth: 3,
+    maxWidth: 7,
+    maxHeight: 9,
+    excludeIds: new Set([...baseInfill, ...UNIQUE_HERO_BUILDINGS]),
+  }) ?? [];
+  const SHOP_INFILL = [...rotatePool(extraCyberBlds, seed).slice(0, 3), ...baseInfill];
 
   const KOWLOON_INFILL = [
+    ...rotatePool(extraCyberBlds, seed + 2).slice(0, 2),
     "cp-v1-bld-01",
     "cp-v1-bld-02",
     "cp-v1-bld-04",
@@ -1701,6 +1720,26 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       0,
     );
     b.decorateStreetHardwareAndReflections(6, 12, ["plaza", "pavement"]);
+  }
+
+  // 신규 굽기 야외 사이버펑크 기물 자동 반영: 컴포저 고정 목록에 없는 신규 야외 소품·차량을 시드별로 안전하게 합류시킨다.
+  const placedProps = new Set(b.props.map((p) => p.kit));
+  const extraOutdoorProps = pal.discover?.({
+    role: "prop",
+    forbidEntrance: true,
+    exclude: /실내|indoor|interior|-in-|-iwall-|-over-|-decal-|-sign-|-bay-|-win-|-door-|-roof-|arch|gantry|fence-v|canal|bridge|manhole/iu,
+    minWidth: 1,
+    maxWidth: 4,
+    minHeight: 1,
+    maxHeight: 3,
+    excludeIds: placedProps,
+  }) ?? [];
+  if (extraOutdoorProps.length) {
+    const picked = rotatePool(extraOutdoorProps, seed * 3 + style.length).slice(0, 6);
+    const allowAuto: readonly Use[] = style === "megacorp_plaza" || style === "cyber_mall"
+      ? ["plaza", "pavement", "sidewalk"]
+      : ["sidewalk", "alley", "plaza", "pavement", "tarmac"];
+    b.scatterProps(picked, Math.min(6, picked.length * 2), allowAuto, 0);
   }
 
   const baseLower = b.finalizeGround();

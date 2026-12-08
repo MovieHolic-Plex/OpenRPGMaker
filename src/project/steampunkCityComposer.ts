@@ -17,7 +17,8 @@ import {
   type DeferredPlacementRecorder,
   type RecordedStampCell,
 } from "./composerPlacements";
-import type { StructurePlacement } from "./types";
+import type { StructureKitDef, StructurePlacement } from "./types";
+import { discoverComposerKits, resolveLatestKitId, type DiscoverKitsFilter } from "./kitAutoResolve";
 
 export type SteampunkOutdoorStyle = "street" | "industrial" | "dock";
 export type SteampunkRoomStyle = "boiler-room" | "engine-room" | "workshop" | "lab" | "inn" | "tavern";
@@ -51,6 +52,8 @@ export interface SteampunkPalette {
   readonly base4x4?: Readonly<Record<string, readonly number[]>>;
   /** Carbon v2 47-블롭 오토타일(`sp-v2-at-*`). */
   readonly autotiles?: Readonly<Record<string, SteampunkAutotilePalette>>;
+  /** 칩셋에 새로 구워진 활성 킷을 역할·크기·태그로 동적 발견한다. */
+  discover?(filter: DiscoverKitsFilter): string[];
 }
 
 export interface SteampunkCell { readonly x: number; readonly y: number }
@@ -1923,10 +1926,19 @@ function composeSteampunkV2Outdoor(
     } else {
       stationPlaced = b.placeBuilding(defaultStationId, 1, Math.max(0, upperRoadY - 7), upperRoadY - 1, "cobbleCinder", allowStreet, true, true);
     }
+    const extraStreetBlds = pal.discover?.({
+      role: "building",
+      requireEntrance: true,
+      exclude: /실내|indoor|interior|-in-|-iwall-|industrial|foundry|depot|mooring/iu,
+      minWidth: 3,
+      maxWidth: 7,
+      maxHeight: 9,
+      excludeIds: new Set(["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-ogv2-v3-bld-crimson-tavern", "sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"]),
+    }) ?? [];
     const upperTownPools: readonly (readonly string[])[] = [
-      ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-v2-house-31", "sp-v2-house-23"],
-      ["sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
-      ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-14"],
+      ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", ...extraStreetBlds.slice(0, 2), "sp-v2-house-31", "sp-v2-house-23"],
+      ["sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", ...extraStreetBlds.slice(1, 3), "sp-v2-house-33"],
+      ["sp-ogv2-v3-bld-crimson-tavern", ...extraStreetBlds.slice(0, 1), "sp-v2-house-14"],
       ["sp-ogv2-v3-bld-royal-apothecary", "sp-v4-brick-annex-5w"],
       ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"],
       ["sp-v4-rowhouse-narrow-4w", "sp-v2-house-04"],
@@ -2076,6 +2088,7 @@ function composeSteampunkV2Outdoor(
       ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-v2-prop-gaslight-single"],
       seed,
     );
+    sprinkleDiscoveredV2Props(b, allowStreet, "street", seed);
 
     return closeV2NorthRowBack(b);
   }
@@ -2318,6 +2331,7 @@ function composeSteampunkV2Outdoor(
       ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-v2-prop-brass-hydrant-meter"],
       seed,
     );
+    sprinkleDiscoveredV2Props(b, allowInd, "industrial", seed);
 
     return closeV2NorthRowBack(b);
   }
@@ -2467,8 +2481,54 @@ function composeSteampunkV2Outdoor(
     ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w"],
     seed,
   );
+  sprinkleDiscoveredV2Props(b, allowDock, "dock", seed);
 
   return closeV2NorthRowBack(b);
+}
+
+const SP_OUTDOOR_AUTO_EXCLUDE_RE = /실내|indoor|interior|응접실|서재|객실|주점|카운터|침실|소파|축음기|연금|증류기|천체구의|차분연산기|자동인형|공압배관|망원경|보일러 기관|발전코일|-in-|-iwall-|chair|nightstand|wardrobe|bed|desk|cabinet|bookshelf|stool|sofa|crate-in|bar-counter|inn-counter|lathe|workbench|curio|furnace|anvil|drill-press|barge|boat|ship|airship|locomotive|tender|coach|tram|rail|viaduct|arch-gate|pipe-arch|stairs|fence|wall|decal|story|great-heart|hatch|room-door|ledger|lever/iu;
+
+function sprinkleDiscoveredV2Props(
+  b: V2Board,
+  allow: readonly V2Use[],
+  style: SteampunkOutdoorStyle,
+  seed: number,
+): void {
+  const placed = new Set(b.props.map((p) => p.kit));
+  const includeRe = style === "industrial"
+    ? /ogv2|광차|석탄|수레|화물|화덕|기계|통|상자|가판|우체통|벤치|차량|트럭|삼륜|kiosk|cart|wagon|hopper|bench|crate/iu
+    : style === "dock"
+      ? /ogv2|수레|가판|키오스크|차량|마차|테라스|벤치|통|상자|삼륜|옴니버스|쿠페|kiosk|carriage|terrace|tricycle|omnibus|coupe|bench/iu
+      : /ogv2|키오스크|가판|테라스|마차|쿠페|삼륜|옴니버스|벤치|우체통|가로등|kiosk|terrace|carriage|coupe|tricycle|omnibus|bench|postbox/iu;
+  const discovered = b.pal.discover?.({
+    role: "prop",
+    forbidEntrance: true,
+    include: includeRe,
+    exclude: SP_OUTDOOR_AUTO_EXCLUDE_RE,
+    minWidth: 1,
+    maxWidth: 6,
+    minHeight: 1,
+    maxHeight: 3,
+    excludeIds: placed,
+  }) ?? [];
+  if (!discovered.length) return;
+  const rng = mulberry(seed * 4871 + style.length * 919);
+  const picks = shuffle(rng, discovered);
+  const anchors: [number, number][] = [];
+  for (let y = 8; y < b.H - 4; y += 3) {
+    for (let x = 2; x < b.W - 4; x += 5) {
+      anchors.push([x, y]);
+    }
+  }
+  const shuffledAnchors = shuffle(rng, anchors);
+  let added = 0;
+  for (const kitId of picks) {
+    if (added >= 3) break;
+    const spots = shuffledAnchors.slice(added * 8, added * 8 + 14);
+    if (spots.length && b.placePropNearSafe(kitId, spots, allow, 1)) {
+      added++;
+    }
+  }
 }
 
 /** 한 장을 짠다. 칸이 모자라면 Error(호출자가 ToolError 로 바꾼다). */
@@ -2552,6 +2612,8 @@ export function steampunkPaletteFromTileset(def: {
       door: part ? { dx: part.dx, ...(typeof part.dy === "number" ? { dy: part.dy } : {}), w: part.w } : undefined,
     });
   }
+  const rawKits = (def.structureKits ?? []) as readonly StructureKitDef[];
+  const kitsLike = { structureKits: rawKits };
   const pass = def.passability ?? [];
   return {
     tile: (piece) => {
@@ -2564,9 +2626,10 @@ export function steampunkPaletteFromTileset(def: {
       if (clean === "water") return base4x4["sp-v2-ter-canal-water"]?.[0] ?? -1;
       return -1;
     },
-    kit: (id) => kits.get(id),
+    kit: (id) => kits.get(resolveLatestKitId(kitsLike, id)) ?? kits.get(id),
     pass: (t) => t >= 0 && !!pass[t]?.up,
     base4x4,
     autotiles,
+    discover: (filter) => discoverComposerKits(kitsLike, filter).map((k) => k.id),
   };
 }

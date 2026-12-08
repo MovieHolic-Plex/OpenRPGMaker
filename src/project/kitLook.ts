@@ -11,6 +11,7 @@
 import { houseSetTableFor } from "@/assets/houseSets";
 import { tilesetStandTableFor } from "@/assets/tilesetStands";
 import { houseSetKit } from "./houseSetKit";
+import { resolveLatestKit } from "./kitAutoResolve";
 import { standVariantKit } from "./standKit";
 import type { StructureKitDef, TilesetDef, TilesetLook } from "./types";
 
@@ -169,14 +170,15 @@ export function lookKit(tileset: Pick<TilesetDef, "structureKits"> | TilesetDef 
     const swapped = stand ? standVariantKit(tileset, kit, stand, activeTreePick ?? lookHash(`tree|${key}|${kit.id}|${site ?? ""}`)) : undefined;
     if (swapped) return swapped;
   }
-  const variants = kitVariants(tileset, kit.id);
-  if (!variants.length) return kit;
-  const options = [kit, ...variants];
+  const upgraded = resolveLatestKit(tileset, kit.id) ?? kit;
+  const variants = kitVariants(tileset, upgraded.id);
+  if (!variants.length) return upgraded;
+  const options = [upgraded, ...variants];
   const named = !variants[0]!.ai?.variantOf;
   // ai.variantOf 가족은 게임 전체에서 한 모습(열쇠 + 원본). 같은 이름 가족은 자리마다 갈릴 수 있게 자리를 씨에 넣는다.
   // 함께 바뀌는 가족(변형의 ai.lookWith = 으뜸 원본)은 으뜸의 이름으로 뽑는다 — 벽면과 창 난 벽면이 한 게임에서 같은 순번이 된다.
   const seed = named
-    ? `look|${key}|${kit.id}|${site ?? ""}`
-    : `look|${key}|${variants[0]!.ai?.lookWith ?? kit.id}`;
+    ? `look|${key}|${upgraded.id}|${site ?? ""}`
+    : `look|${key}|${variants[0]!.ai?.lookWith ?? upgraded.id}`;
   return options[lookHash(seed) % options.length]!;
 }

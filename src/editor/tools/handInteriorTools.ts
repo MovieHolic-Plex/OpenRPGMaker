@@ -24,6 +24,7 @@ import { createModernCityTileset, ensureModernCityTileset } from "@/project/defa
 import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/defaults/modernCampus";
 import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
 import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
 import { applyInteriorAtmosphere } from "@/editor/handInterior/interiorAtmosphere";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -220,7 +221,8 @@ function specFor(project: Project, tilesetId: string): HandInteriorSpec {
   const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
   const kits = indoorKitHandObjects(tileset, normBase);
   const workshop = workshopHandObjects(tileset);
-  return { ...base, objects: { ...kits, ...normBase, ...workshop } as HandInteriorSpec["objects"] };
+  const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
+  return { ...base, objects: { ...merged, ...workshop } as HandInteriorSpec["objects"] };
 }
 const PAIR = { type: "object", properties: { a: { type: "string" }, b: { type: "string" } }, required: ["a", "b"], additionalProperties: false } as const;
 const XY = { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], additionalProperties: false } as const;
