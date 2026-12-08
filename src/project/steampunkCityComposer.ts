@@ -1015,26 +1015,26 @@ function canonMask8(m: number): number {
 }
 
 const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
-  inn: ["sp-bgen-victorian-pub-hotel", "sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21", "sp-v2-house-25"],
-  tavern: ["sp-bgen-victorian-pub-hotel", "sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-30"],
-  "shop-gears": ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02", "sp-v2-house-03"],
-  "shop-apoth": ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-37"],
-  "shop-bakery": ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-05", "sp-v2-house-10"],
-  "row-3": ["sp-v4-rowhouse-terrace-a", "sp-v2-house-11", "sp-v2-house-14"],
-  "row-flush-3": ["sp-v4-rowhouse-terrace-a", "sp-v4-rowhouse-terrace-b", "sp-v2-house-14"],
-  "row-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-12", "sp-v2-house-15"],
-  "row-soot-3": ["sp-v4-rowhouse-terrace-a", "sp-v2-house-13", "sp-v2-house-09"],
-  "row-soot-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-16", "sp-v2-house-13"],
-  "guild-hall": ["sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-27", "sp-v2-house-40"],
-  "clock-tower": ["sp-bgen-clockwork-parliament-spire", "sp-v2-house-31", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
-  factory: ["sp-bgen-boiler-foundry-courtyard", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v4-sub-boiler-shed", "sp-v2-house-24"],
+  inn: ["sp-bgen-victorian-pub-hotel", "sp-bgen-gaslamp-tavern", "sp-ogv2-v3-bld-crimson-tavern"],
+  tavern: ["sp-bgen-gaslamp-tavern", "sp-bgen-victorian-pub-hotel", "sp-ogv2-v3-bld-crimson-tavern"],
+  "shop-gears": ["sp-bgen-brass-gear-shop", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-bgen-clockwork-workshop"],
+  "shop-apoth": ["sp-bgen-royal-apothecary", "sp-ogv2-v3-bld-royal-apothecary", "sp-bgen-terrace-cottage"],
+  "shop-bakery": ["sp-bgen-steam-bakery", "sp-ogv2-v3-bld-bathstone-bakery", "sp-bgen-brass-gear-shop"],
+  "row-3": ["sp-bgen-town-rowhouse", "sp-v4-rowhouse-terrace-a", "sp-bgen-terrace-cottage"],
+  "row-flush-3": ["sp-bgen-town-rowhouse", "sp-v4-rowhouse-terrace-a", "sp-v4-rowhouse-terrace-b"],
+  "row-4": ["sp-bgen-terrace-cottage", "sp-v4-rowhouse-terrace-b", "sp-bgen-town-rowhouse"],
+  "row-soot-3": ["sp-bgen-terrace-cottage", "sp-v4-rowhouse-terrace-a", "sp-bgen-town-rowhouse"],
+  "row-soot-4": ["sp-bgen-town-rowhouse", "sp-v4-rowhouse-terrace-b", "sp-bgen-terrace-cottage"],
+  "guild-hall": ["sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-bgen-clockwork-parliament-spire"],
+  "clock-tower": ["sp-bgen-clockwork-parliament-spire", "sp-bgen-clockwork-workshop", "sp-ogv2-v3-bld-cobalt-telegraph"],
+  factory: ["sp-bgen-boiler-foundry-courtyard", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v4-sub-boiler-shed"],
   "boiler-house": ["sp-v4-grand-copper-boiler", "sp-bgen-boiler-foundry-courtyard", "sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall"],
-  warehouse: ["sp-v2-house-26", "sp-v2-house-20", "sp-v2-house-34"],
-  "dock-warehouse": ["sp-bgen-airship-gantry-skybridge", "sp-ogv2-bld-airship-mooring", "sp-v2-house-26", "sp-v2-house-21"],
-  station: ["sp-bgen-steam-station-arcade", "sp-v4-viaduct-station", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
-  workshop: ["sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"],
-  lab: ["sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-38"],
-  "pump-house": ["sp-v4-steam-pumpworks", "sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
+  warehouse: ["sp-bgen-canal-warehouse", "sp-bgen-boiler-foundry-courtyard", "sp-v4-sub-boiler-shed"],
+  "dock-warehouse": ["sp-bgen-canal-warehouse", "sp-bgen-airship-gantry-skybridge", "sp-ogv2-bld-airship-mooring"],
+  station: ["sp-bgen-steam-station-arcade", "sp-v4-viaduct-station", "sp-ogv2-bld-locomotive-depot"],
+  workshop: ["sp-bgen-clockwork-workshop", "sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall"],
+  lab: ["sp-bgen-royal-apothecary", "sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-cobalt-telegraph"],
+  "pump-house": ["sp-v4-steam-pumpworks", "sp-bgen-canal-warehouse", "sp-v4-sub-boiler-shed"],
 };
 
 function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number, maxHeight?: number): string | undefined {
@@ -1470,17 +1470,19 @@ class V2Board {
 }
 
 const FLUSH_INFILL_BUILDINGS: readonly string[] = [
+  "sp-bgen-town-rowhouse",
+  "sp-bgen-terrace-cottage",
+  "sp-bgen-brass-gear-shop",
+  "sp-bgen-steam-bakery",
+  "sp-bgen-royal-apothecary",
+  "sp-bgen-clockwork-workshop",
+  "sp-bgen-gaslamp-tavern",
   "sp-v4-brick-annex-5w",
   "sp-v4-rowhouse-narrow-4w",
-  "sp-v2-house-14",
-  "sp-v2-house-02",
-  "sp-v2-house-04",
-  "sp-v2-house-05",
   "sp-ogv2-v3-bld-prussian-haberdasher",
   "sp-ogv2-v3-bld-bathstone-bakery",
   "sp-ogv2-v3-bld-crimson-tavern",
   "sp-ogv2-v3-bld-royal-apothecary",
-  "sp-v2-house-01",
 ];
 
 function packBuildingRow(
@@ -1936,12 +1938,12 @@ function composeSteampunkV2Outdoor(
       excludeIds: new Set(["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-ogv2-v3-bld-crimson-tavern", "sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"]),
     }) ?? [];
     const upperTownPools: readonly (readonly string[])[] = [
-      ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", ...extraStreetBlds.slice(0, 2), "sp-v2-house-31", "sp-v2-house-23"],
-      ["sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", ...extraStreetBlds.slice(1, 3), "sp-v2-house-33"],
-      ["sp-ogv2-v3-bld-crimson-tavern", ...extraStreetBlds.slice(0, 1), "sp-v2-house-14"],
-      ["sp-ogv2-v3-bld-royal-apothecary", "sp-v4-brick-annex-5w"],
-      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"],
-      ["sp-v4-rowhouse-narrow-4w", "sp-v2-house-04"],
+      ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-gaslamp-tavern", ...extraStreetBlds.slice(0, 2)],
+      ["sp-bgen-steam-station-arcade", "sp-bgen-clockwork-workshop", "sp-ogv2-v3-bld-cobalt-telegraph", ...extraStreetBlds.slice(1, 3)],
+      ["sp-bgen-brass-gear-shop", "sp-ogv2-v3-bld-crimson-tavern", ...extraStreetBlds.slice(0, 1)],
+      ["sp-bgen-royal-apothecary", "sp-ogv2-v3-bld-royal-apothecary", "sp-v4-brick-annex-5w"],
+      ["sp-bgen-steam-bakery", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"],
+      ["sp-bgen-town-rowhouse", "sp-bgen-terrace-cottage", "sp-v4-rowhouse-narrow-4w"],
     ];
     packBuildingRow(b, 11, W - 1, upperRoadY - 2, upperRoadY - 1, "cobbleCinder", allowStreet, wantQueue, upperTownPools, seed, true);
 
@@ -1967,8 +1969,8 @@ function composeSteampunkV2Outdoor(
     }
     if (!placedPump) {
       const lowerEastPools: readonly (readonly string[])[] = [
-        ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-35"],
-        ["sp-ogv2-v3-bld-crimson-tavern", "sp-v4-brick-annex-5w"],
+        ["sp-bgen-canal-warehouse", "sp-ogv2-v3-bld-copper-foundry-hall"],
+        ["sp-bgen-gaslamp-tavern", "sp-ogv2-v3-bld-crimson-tavern", "sp-v4-brick-annex-5w"],
       ];
       packBuildingRow(b, archPassX + 8, W - 1, rowFaceY, forecourtRoadY, "cobbleCinder", allowStreet, wantQueue, lowerEastPools, seed + 7, true);
     }
@@ -2486,7 +2488,7 @@ function composeSteampunkV2Outdoor(
   return closeV2NorthRowBack(b);
 }
 
-const SP_OUTDOOR_AUTO_EXCLUDE_RE = /실내|indoor|interior|응접실|서재|객실|주점|카운터|침실|소파|축음기|연금|증류기|천체구의|차분연산기|자동인형|공압배관|망원경|보일러 기관|발전코일|-in-|-iwall-|chair|nightstand|wardrobe|bed|desk|cabinet|bookshelf|stool|sofa|crate-in|bar-counter|inn-counter|lathe|workbench|curio|furnace|anvil|drill-press|barge|boat|ship|airship|locomotive|tender|coach|tram|rail|viaduct|arch-gate|pipe-arch|stairs|fence|wall|decal|story|great-heart|hatch|room-door|ledger|lever/iu;
+const SP_OUTDOOR_AUTO_EXCLUDE_RE = /실내|indoor|interior|모듈 부품|modular-part|bgen-part|응접실|서재|객실|주점|카운터|침실|소파|축음기|연금|증류기|천체구의|차분연산기|자동인형|공압배관|망원경|보일러 기관|발전코일|-in-|-iwall-|chair|nightstand|wardrobe|bed|desk|cabinet|bookshelf|stool|sofa|crate-in|bar-counter|inn-counter|lathe|workbench|curio|furnace|anvil|drill-press|barge|boat|ship|airship|locomotive|tender|coach|tram|rail|viaduct|arch-gate|pipe-arch|stairs|fence|wall|decal|story|great-heart|hatch|room-door|ledger|lever/iu;
 
 function sprinkleDiscoveredV2Props(
   b: V2Board,
