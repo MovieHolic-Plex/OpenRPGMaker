@@ -39,51 +39,51 @@ const NO_BACKDROP = { backdrop: undefined, still: undefined, wantedBackdrop: und
  */
 const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indoor?: ThemeEntry; readonly kinds?: Readonly<Record<string, ThemeEntry>> }>> = {
   snow_north: {
-    base: { backdrop: B.snow, foes: ["wolf_grey", "bear_brown", "goat_mountain", "wolf_dire", "bird_hawk"], bosses: ["lich_frost", "golem_crystal", "wraith_dark"] },
+    base: { backdrop: B.snow, foes: ["yeti_frost", "wolf_grey", "bear_brown", "wolf_dire", "bird_hawk"], bosses: ["lich_sovereign", "yeti_frost", "golem_crystal", "fallen_commander"] },
     indoor: { wantedBackdrop: "log hall interior" },
-    kinds: { "ice-cave": { still: "ice-cave", wantedBackdrop: "ice cave interior", foes: ["bat_cave", "wisp_blue", "slime_blue", "golem_crystal"] } },
+    kinds: { "ice-cave": { still: "ice-cave", wantedBackdrop: "ice cave interior", foes: ["yeti_frost", "wisp_blue", "bat_cave", "golem_crystal", "spirit_water"] } },
   },
   desert_east: {
-    base: { backdrop: B.desert, foes: ["scorpion_sand", "worm_sand", "snake_viper", "beetle_horn", "bandit_mask"], bosses: ["golem_clay", "mummy_bandage", "totem_cursed"] },
+    base: { backdrop: B.desert, foes: ["mummy_priest", "basilisk", "scorpion_sand", "snake_viper", "bandit_archer"], bosses: ["mummy_priest", "basilisk", "gargoyle_sentinel", "golem_clay"] },
     indoor: { wantedBackdrop: "adobe room interior" },
-    kinds: { tomb: { still: "tomb", wantedBackdrop: "stone burial chamber", foes: ["mummy_bandage", "skeleton_bone", "bonepile_crawler", "ghost_pale", "bat_cave", "spider_cave"], bosses: ["mummy_bandage", "wraith_dark", "golem_stone"] } },
+    kinds: { tomb: { still: "tomb", wantedBackdrop: "stone burial chamber", foes: ["mummy_priest", "bone_archer", "grave_ghoul", "ghost_pale", "spider_cave"], bosses: ["mummy_priest", "lich_sovereign", "golem_stone"] } },
   },
   pirate_isles: {
-    base: { still: "beach", wantedBackdrop: "tropical beach and sea", foes: ["crab_rock", "snake_viper", "bandit_mask", "lizardman_spear"], bosses: ["squid_deep", "shark_land", "skeleton_knight", "eel_electric", "spirit_water"] },
+    base: { still: "beach", wantedBackdrop: "tropical beach and sea", foes: ["bandit_archer", "bandit_mask", "crab_rock", "jelly_lantern", "assassin"], bosses: ["kraken", "fallen_commander", "wraith_dark", "eel_electric"] },
     indoor: { wantedBackdrop: "ship deck / tavern interior" },
     kinds: {
       harbor: { ...NO_BACKDROP, wantedBackdrop: "harbor piers and plank houses" },
       field: { ...NO_BACKDROP, backdrop: B.plains },
       fort: { ...NO_BACKDROP, wantedBackdrop: "stone fort with cannons" },
-      wreck: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "shipwreck on a reef", foes: ["skeleton_bone", "ghost_pale", "crab_rock", "eel_electric"] },
-      cave: { backdrop: B.cave, foes: ["bat_cave", "crab_rock", "skeleton_bone", "spider_cave"] },
+      wreck: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "shipwreck on a reef", foes: ["bone_archer", "grave_ghoul", "ghost_pale", "crab_rock", "jelly_lantern"] },
+      cave: { backdrop: B.cave, foes: ["bat_cave", "crab_rock", "bone_archer", "well_olm", "spider_cave"] },
     },
   },
   sky_island: {
-    base: { still: "cloud-sea", wantedBackdrop: "sky above a sea of clouds", foes: ["bird_hawk", "harpy_cliff", "sylph_air", "spirit_wind", "bee_giant", "moth_dust"], bosses: ["griffin_sky", "roc_giant", "gargoyle_stone", "dragon_blue", "golem_crystal"] },
-    indoor: { wantedBackdrop: "cottage / cabin interior", foes: ["wisp_blue", "spirit_light", "spirit_wind", "eye_floating"] },
+    base: { still: "cloud-sea", wantedBackdrop: "sky above a sea of clouds", foes: ["bird_hawk", "gargoyle_sentinel", "wisp_blue", "jelly_lantern", "moth_dust"], bosses: ["dragon_blue", "gargoyle_sentinel", "golem_crystal", "archdemon"] },
+    indoor: { wantedBackdrop: "cottage / cabin interior", foes: ["wisp_blue", "battle_mage", "eye_floating", "gargoyle_sentinel"] },
     kinds: { "shrine-hall": { still: "sky-shrine", wantedBackdrop: "shrine inner hall" } },
   },
   steampunk_city: {
-    base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["rat_giant", "puppet_string", "sword_flying", "armor_living", "bandit_mask", "hound_hell"], bosses: ["golem_iron", "armor_living"] },
-    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["spirit_fire", "puppet_string", "armor_living", "golem_clay"] },
+    base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["clockwork_soldier", "bandit_archer", "assassin", "golem_iron", "eye_floating"], bosses: ["steam_golem", "clockwork_soldier", "golem_iron"] },
+    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
     kinds: {
-      "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior" },
-      "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior" },
+      "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "centipede_fire", "golem_iron"] },
+      "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
     },
   },
   prehistoric: {
-    base: { wantedBackdrop: "tribal village / fossil valley", foes: ["snake_viper", "lizardman_spear", "boar_tusk", "tiger_saber", "beetle_horn", "mantis_blade"], bosses: ["behemoth_horn", "tiger_saber", "dragon_whelp", "wolf_dire", "spirit_fire"], wantedFoes: "dinosaurs (raptor, triceratops)" },
-    indoor: { wantedBackdrop: "hide hut interior", foes: ["bat_cave", "bear_brown", "tiger_saber", "spider_cave"] },
+    base: { wantedBackdrop: "tribal village / fossil valley", foes: ["triceratops", "basilisk", "snake_viper", "boar_tusk", "beetle_horn", "mantis_blade"], bosses: ["triceratops", "basilisk", "dragon_whelp", "wolf_dire", "spirit_fire"], wantedFoes: "dinosaurs (raptor, triceratops)" },
+    indoor: { wantedBackdrop: "hide hut interior", foes: ["bat_cave", "bear_brown", "basilisk", "spider_cave"] },
     kinds: {
-      swamp: { still: "swamp", wantedBackdrop: "primeval reed swamp" },
-      volcano: { still: "volcano", wantedBackdrop: "lava field at a volcano", foes: ["salamander_flame", "centipede_fire", "spirit_fire", "hound_hell", "golem_clay"] },
+      swamp: { still: "swamp", wantedBackdrop: "primeval reed swamp", foes: ["well_olm", "basilisk", "snake_viper", "plant_carnivore"] },
+      volcano: { still: "volcano", wantedBackdrop: "lava field at a volcano", foes: ["centipede_fire", "spirit_fire", "hound_hell", "golem_clay"] },
       "cave-dwelling": { backdrop: B.cave },
       "cave-gallery": { backdrop: B.cave },
     },
   },
   sengoku_edo: {
-    base: { still: "edo-town", wantedBackdrop: "castle yard / Edo town", foes: ["bandit_mask", "cat_shadow", "ghost_pale", "armor_living", "wisp_blue"], bosses: ["ogre_club", "knight_fallen", "wraith_dark"], wantedFoes: "samurai, ninja, yokai" },
+    base: { still: "edo-town", wantedBackdrop: "castle yard / Edo town", foes: ["baram_bandit", "assassin", "baram_ghost", "baram_dokkaebi", "wisp_blue"], bosses: ["fallen_commander", "dokkaebi_club", "gumiho", "wraith_dark"], wantedFoes: "samurai, ninja, yokai" },
     indoor: { wantedBackdrop: "tatami room interior" },
     kinds: {
       village: { ...NO_BACKDROP, backdrop: B.plains },
@@ -91,15 +91,15 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   sf_station: {
-    base: { still: "station", wantedBackdrop: "station corridor", foes: ["slime_metal", "eye_floating", "sword_flying", "golem_iron"], bosses: ["golem_iron", "eye_floating"], wantedFoes: "security robots, drones, aliens" },
+    base: { still: "station", wantedBackdrop: "station corridor", foes: ["security_bot", "clockwork_soldier", "eye_floating", "golem_iron"], bosses: ["security_bot", "steam_golem", "golem_iron"], wantedFoes: "security robots, drones, aliens" },
     kinds: {
       street: { ...NO_BACKDROP, wantedBackdrop: "neon city street" },
       moonbase: { ...NO_BACKDROP, wantedBackdrop: "moon surface base" },
     },
   },
   cyberpunk_city: {
-    base: { wantedBackdrop: "rain-slicked cyberpunk neon street", foes: ["slime_metal", "eye_floating", "bandit_mask", "hound_hell", "armor_living"], bosses: ["golem_iron", "eye_floating"], wantedFoes: "cyber-gangs, security drones, combat cyborgs" },
-    indoor: { wantedBackdrop: "neon cyberpunk club / netrunner bunker / ripperdoc clinic", foes: ["slime_metal", "eye_floating", "bandit_mask", "sword_flying"] },
+    base: { wantedBackdrop: "rain-slicked cyberpunk neon street", foes: ["security_bot", "assassin", "clockwork_soldier", "eye_floating", "hound_hell"], bosses: ["security_bot", "steam_golem", "golem_iron", "eye_floating"], wantedFoes: "cyber-gangs, security drones, combat cyborgs" },
+    indoor: { wantedBackdrop: "neon cyberpunk club / netrunner bunker / ripperdoc clinic", foes: ["security_bot", "assassin", "clockwork_soldier", "eye_floating"] },
     kinds: {
       "kowloon-alley": { ...NO_BACKDROP, wantedBackdrop: "crowded Kowloon back-alley under neon cables" },
       "megacorp-plaza": { ...NO_BACKDROP, wantedBackdrop: "sleek megacorp headquarters plaza" },
@@ -107,58 +107,58 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   wasteland: {
-    base: { wantedBackdrop: "ruined city under dust", foes: ["zombie_rot", "ghoul_grave", "rat_giant", "hound_hell", "bandit_mask", "snake_viper"], bosses: ["behemoth_horn", "ogre_club", "golem_iron", "wolf_dire"] },
+    base: { wantedBackdrop: "ruined city under dust", foes: ["grave_ghoul", "bandit_archer", "clockwork_soldier", "hound_hell", "basilisk"], bosses: ["steam_golem", "troll_cave", "golem_iron", "wolf_dire"] },
   },
   wizarding_world: {
-    base: { backdrop: B.forest, foes: ["bat_cave", "spider_cave", "owl_night", "wisp_blue", "sword_flying", "armor_living"], bosses: ["wraith_dark", "golem_stone", "dragon_whelp", "eye_floating"], wantedFoes: "dark wizards, animated statues, magical beasts" },
-    indoor: { wantedBackdrop: "stone wizard castle hall / classroom", foes: ["wisp_blue", "sword_flying", "armor_living", "eye_floating", "ghost_pale", "spider_cave"] },
+    base: { backdrop: B.forest, foes: ["hex_witch", "battle_mage", "imp_trickster", "gargoyle_sentinel", "wisp_blue"], bosses: ["lich_sovereign", "archdemon", "gargoyle_sentinel", "dragon_whelp"], wantedFoes: "dark wizards, animated statues, magical beasts" },
+    indoor: { wantedBackdrop: "stone wizard castle hall / classroom", foes: ["hex_witch", "battle_mage", "imp_trickster", "eye_floating", "wisp_blue"] },
     kinds: {
-      boathouse: { ...NO_BACKDROP, wantedBackdrop: "black lake boathouse dock", foes: ["eel_electric", "crab_rock", "spirit_water", "wisp_blue"] },
+      boathouse: { ...NO_BACKDROP, wantedBackdrop: "black lake boathouse dock", foes: ["jelly_lantern", "eel_electric", "crab_rock", "spirit_water", "wisp_blue"] },
       quidditch: { ...NO_BACKDROP, backdrop: B.plains },
       "great-hall": { ...NO_BACKDROP, wantedBackdrop: "grand candlelit castle hall" },
       corridor: { ...NO_BACKDROP, wantedBackdrop: "stone castle corridor" },
-      greenhouse: { ...NO_BACKDROP, wantedBackdrop: "magical herbology greenhouse", foes: ["mantis_blade", "beetle_horn", "spider_cave", "slime_green"] },
+      greenhouse: { ...NO_BACKDROP, wantedBackdrop: "magical herbology greenhouse", foes: ["leafling_01", "plant_carnivore", "mantis_blade", "beetle_horn", "spider_cave"] },
     },
   },
   gothic_manor: {
-    base: { wantedBackdrop: "foggy gothic manor grounds / graveyard", foes: ["bat_cave", "ghost_pale", "zombie_rot", "ghoul_grave", "hound_hell", "spider_cave"], bosses: ["wraith_dark", "knight_fallen", "gargoyle_stone", "golem_stone"], wantedFoes: "vampires, gargoyles, haunted portraits" },
-    indoor: { wantedBackdrop: "candlelit gothic manor interior", foes: ["ghost_pale", "armor_living", "sword_flying", "spider_cave", "eye_floating"] },
+    base: { wantedBackdrop: "foggy gothic manor grounds / graveyard", foes: ["grave_ghoul", "bone_archer", "hex_witch", "bat_cave", "ghost_pale", "hound_hell"], bosses: ["lich_sovereign", "gargoyle_sentinel", "archdemon", "fallen_commander"], wantedFoes: "vampires, gargoyles, haunted portraits" },
+    indoor: { wantedBackdrop: "candlelit gothic manor interior", foes: ["ghost_pale", "hex_witch", "gargoyle_sentinel", "spider_cave", "eye_floating"] },
     kinds: {
-      crypt: { backdrop: B.cave, wantedBackdrop: "underground stone crypt", foes: ["skeleton_bone", "zombie_rot", "ghost_pale", "bat_cave", "spider_cave"] },
+      crypt: { backdrop: B.cave, wantedBackdrop: "underground stone crypt", foes: ["bone_archer", "grave_ghoul", "ghost_pale", "bat_cave", "spider_cave"] },
     },
   },
   joseon_baram: {
-    base: { wantedBackdrop: "misty Joseon mountain village / shrine road", foes: ["boar_tusk", "wolf_grey", "bear_brown", "bandit_mask", "snake_viper"], bosses: ["tiger_saber", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "산적, 호랑이, 구미호, 도깨비" },
-    indoor: { wantedBackdrop: "traditional Joseon hanok / palace interior" },
+    base: { wantedBackdrop: "misty Joseon mountain village / shrine road", foes: ["baram_dokkaebi", "baram_ghost", "baram_bandit", "baram_fox", "baram_boar", "baram_snake"], bosses: ["gumiho", "dokkaebi_club", "jiangshi", "baram_bear"], wantedFoes: "산적, 호랑이, 구미호, 도깨비" },
+    indoor: { wantedBackdrop: "traditional Joseon hanok / palace interior", foes: ["baram_ghost", "jiangshi", "baram_dokkaebi", "baram_bandit"] },
     kinds: {
       capital: { ...NO_BACKDROP, wantedBackdrop: "walled Joseon fortress capital street" },
-      cave: { ...NO_BACKDROP, backdrop: B.cave, foes: ["bat_cave", "spider_cave", "centipede_fire", "bear_brown", "ghost_pale"] },
+      cave: { ...NO_BACKDROP, backdrop: B.cave, foes: ["baram_dokkaebi", "baram_bear", "baram_snake", "baram_ghost", "bat_cave"] },
     },
   },
   murim_wuxia: {
-    base: { wantedBackdrop: "misty martial arts mountain path", foes: ["bandit_mask", "wolf_grey", "boar_tusk", "snake_viper", "mantis_blade"], bosses: ["knight_fallen", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "사파 검객, 마교 무사, 산적, 호랑이" },
-    indoor: { wantedBackdrop: "wuxia inn / martial sect hall interior", foes: ["bandit_mask", "armor_living", "sword_flying", "ghost_pale"] },
+    base: { wantedBackdrop: "misty martial arts mountain path", foes: ["baram_bandit", "assassin", "bandit_archer", "baram_fox", "mantis_blade"], bosses: ["fallen_commander", "dokkaebi_club", "jiangshi", "gumiho"], wantedFoes: "사파 검객, 마교 무사, 산적, 호랑이" },
+    indoor: { wantedBackdrop: "wuxia inn / martial sect hall interior", foes: ["baram_bandit", "assassin", "battle_mage", "baram_ghost"] },
     kinds: {
-      "bamboo-hermitage": { ...NO_BACKDROP, backdrop: B.forest, foes: ["snake_viper", "mantis_blade", "wolf_grey", "wisp_blue"] },
-      "demon-sanctum": { ...NO_BACKDROP, wantedBackdrop: "blood cult fortress crag", foes: ["hound_hell", "wisp_blue", "bandit_mask", "centipede_fire"], bosses: ["wraith_dark", "knight_fallen", "spirit_fire"] },
+      "bamboo-hermitage": { ...NO_BACKDROP, backdrop: B.forest, foes: ["baram_snake", "mantis_blade", "baram_fox", "wisp_blue"] },
+      "demon-sanctum": { ...NO_BACKDROP, wantedBackdrop: "blood cult fortress crag", foes: ["assassin", "hex_witch", "baram_dokkaebi", "hound_hell"], bosses: ["archdemon", "fallen_commander", "gumiho"] },
     },
   },
   farm_valley: {
-    base: { backdrop: B.plains, foes: ["boar_tusk", "wolf_grey", "bee_giant", "beetle_horn", "rat_giant"], bosses: ["bear_brown", "wolf_dire", "golem_clay"], wantedFoes: "crop pests, orchard hornets, wild boars" },
-    indoor: { wantedBackdrop: "farmhouse / barn / winery cellar interior", foes: ["rat_giant", "spider_cave", "bat_cave", "slime_green"] },
+    base: { backdrop: B.plains, foes: ["leafling_01", "boar_tusk", "wolf_grey", "bee_giant", "beetle_horn"], bosses: ["bear_brown", "wolf_dire", "golem_clay"], wantedFoes: "crop pests, orchard hornets, wild boars" },
+    indoor: { wantedBackdrop: "farmhouse / barn / winery cellar interior", foes: ["spider_cave", "bat_cave", "beetle_horn", "slime_green"] },
   },
   hunter_gate: {
-    base: { wantedBackdrop: "cordoned urban S-rank dimensional gate plaza", foes: ["hound_hell", "armor_living", "golem_crystal", "eye_floating", "wolf_dire"], bosses: ["knight_fallen", "golem_iron", "wraith_dark", "dragon_blue"], wantedFoes: "dimensional gate beasts, mana golems, raid monarchs" },
-    indoor: { wantedBackdrop: "hunter association / guild atrium interior", foes: ["armor_living", "sword_flying", "eye_floating", "wisp_blue"] },
+    base: { wantedBackdrop: "cordoned urban S-rank dimensional gate plaza", foes: ["orc_warrior", "troll_cave", "gargoyle_sentinel", "hound_hell", "golem_crystal"], bosses: ["archdemon", "fallen_commander", "dragon_blue", "lich_sovereign"], wantedFoes: "dimensional gate beasts, mana golems, raid monarchs" },
+    indoor: { wantedBackdrop: "hunter association / guild atrium interior", foes: ["orc_warrior", "battle_mage", "eye_floating", "gargoyle_sentinel"] },
     kinds: {
       "abyss-raid": { ...NO_BACKDROP, backdrop: B.cave, wantedBackdrop: "abyssal mana-crystal raid cavern" },
     },
   },
   occult_zombie: {
-    base: { wantedBackdrop: "barricaded Korean quarantine street", foes: ["zombie_rot", "ghoul_grave", "ghost_pale", "hound_hell", "rat_giant"], bosses: ["wraith_dark", "totem_cursed", "knight_fallen", "ogre_club"], wantedFoes: "infected zombies, vengeful spirits, cursed jangseung" },
-    indoor: { wantedBackdrop: "abandoned Korean hospital / classroom / shaman shrine interior", foes: ["zombie_rot", "ghost_pale", "spider_cave", "wisp_blue"] },
+    base: { wantedBackdrop: "barricaded Korean quarantine street", foes: ["grave_ghoul", "jiangshi", "baram_ghost", "hex_witch", "hound_hell"], bosses: ["jiangshi", "gumiho", "lich_sovereign", "wraith_dark"], wantedFoes: "infected zombies, vengeful spirits, cursed jangseung" },
+    indoor: { wantedBackdrop: "abandoned Korean hospital / classroom / shaman shrine interior", foes: ["grave_ghoul", "jiangshi", "baram_ghost", "spider_cave"] },
     kinds: {
-      "shaman-village": { ...NO_BACKDROP, backdrop: B.forest, wantedBackdrop: "mountain shaman shrine village under sacred dangsan tree", foes: ["ghost_pale", "wisp_blue", "totem_cursed", "zombie_rot", "snake_viper"] },
+      "shaman-village": { ...NO_BACKDROP, backdrop: B.forest, wantedBackdrop: "mountain shaman shrine village under sacred dangsan tree", foes: ["baram_ghost", "baram_dokkaebi", "jiangshi", "hex_witch", "baram_snake"] },
     },
   },
 };

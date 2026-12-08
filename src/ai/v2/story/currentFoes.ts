@@ -151,17 +151,26 @@ export function settleCurrentArtIn(project: Project): { readonly notes: string[]
 
 /** 보스 그림이 이미 쓰였을 때 대신 설 가까운 종(적 id 의 enemy_ 뺀 꼬리, 앞이 가깝다). */
 const BOSS_KIN: Readonly<Record<string, readonly string[]>> = {
-  dragon_blue: ["dragon_whelp", "spirit_fire", "hound_hell"],
-  wraith_dark: ["eye_floating", "ghost_pale", "hound_hell", "mantis_blade"],
-  golem_iron: ["golem_stone", "golem_crystal", "bandit_mask", "golem_clay"],
-  golem_stone: ["golem_crystal", "golem_iron", "golem_clay", "bear_brown"],
-  golem_crystal: ["golem_stone", "golem_iron", "golem_clay"],
-  spider_cave: ["mantis_blade", "centipede_fire", "bear_brown"],
-  slime_green: ["eel_electric", "crab_rock", "spirit_water"],
-  spirit_water: ["eel_electric", "crab_rock"],
-  goblin_scout: ["bandit_mask", "bear_brown", "wolf_dire"],
-  wolf_dire: ["bear_brown", "hound_hell"],
-  hound_hell: ["wolf_dire", "spirit_fire"],
+  dragon_blue: ["archdemon", "dragon_whelp", "spirit_fire", "basilisk"],
+  archdemon: ["fallen_commander", "lich_sovereign", "dragon_blue", "wraith_dark"],
+  lich_sovereign: ["wraith_dark", "mummy_priest", "hex_witch", "fallen_commander"],
+  wraith_dark: ["lich_sovereign", "jiangshi", "eye_floating", "ghost_pale"],
+  steam_golem: ["clockwork_soldier", "golem_iron", "security_bot", "golem_stone"],
+  security_bot: ["steam_golem", "clockwork_soldier", "golem_iron", "eye_floating"],
+  golem_iron: ["steam_golem", "clockwork_soldier", "golem_stone", "golem_crystal"],
+  golem_stone: ["gargoyle_sentinel", "golem_crystal", "troll_cave", "golem_clay"],
+  golem_crystal: ["golem_stone", "gargoyle_sentinel", "golem_iron", "yeti_frost"],
+  yeti_frost: ["troll_cave", "bear_brown", "wolf_dire", "golem_crystal"],
+  kraken: ["eel_electric", "jelly_lantern", "crab_rock", "spirit_water"],
+  gumiho: ["dokkaebi_club", "jiangshi", "baram_dokkaebi", "hex_witch"],
+  dokkaebi_club: ["baram_dokkaebi", "troll_cave", "orc_warrior", "jiangshi"],
+  fallen_commander: ["archdemon", "dokkaebi_club", "battle_mage", "orc_warrior"],
+  spider_cave: ["basilisk", "mantis_blade", "centipede_fire", "bear_brown"],
+  slime_green: ["jelly_lantern", "leafling_01", "crab_rock", "spirit_water"],
+  spirit_water: ["kraken", "jelly_lantern", "eel_electric", "crab_rock"],
+  goblin_scout: ["orc_warrior", "bandit_archer", "imp_trickster", "bandit_mask"],
+  wolf_dire: ["yeti_frost", "bear_brown", "hound_hell"],
+  hound_hell: ["wolf_dire", "basilisk", "spirit_fire"],
 };
 
 const isBossId = (id: string): boolean => id.endsWith("_boss") || id.includes("_boss_");

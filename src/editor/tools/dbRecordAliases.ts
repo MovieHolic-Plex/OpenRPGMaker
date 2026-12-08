@@ -38,7 +38,8 @@ const MOVES: Readonly<Record<string, Readonly<Record<string, Move>>>> = {
   actor: {
     class: { to: "classId" }, job: { to: "classId" }, jobId: { to: "classId" }, class_id: { to: "classId" },
     level: { to: "initialLevel" }, startLevel: { to: "initialLevel" },
-    face: { to: "faceResourceId" }, faceId: { to: "faceResourceId" },
+    face: { to: "faceResourceId" }, faceId: { to: "faceResourceId" }, portrait: { to: "faceResourceId" },
+    appearance: { to: "appearanceId" },
     charset: { to: "characterResourceId" }, charsetId: { to: "characterResourceId" }, characterId: { to: "characterResourceId" },
     skills: { to: "skillIds" },
   },
@@ -106,6 +107,25 @@ export function repairRecordArgs(label: string, recordKey: string, args: Record<
   const notes: string[] = [];
   for (const key of unknown) {
     const value = nextRecord[key];
+    // upsert_actor 에서 list_npc_graphics 의 selectionId("charset:<sheet>:<slot>")를 그대로 넘긴 경우 자동 분해해 실패 루프를 막는다(JRPG R3).
+    if (label === "actor" && (key === "selectionId" || key === "graphic")) {
+      const rawSel = typeof value === "string"
+        ? value
+        : (value && typeof value === "object" && typeof (value as RecordLike).selectionId === "string" ? String((value as RecordLike).selectionId) : "");
+      const m = /^(?:charset:)?([^:#\s]+)[:#](\d+)$/u.exec(rawSel.trim());
+      if (m) {
+        if (nextRecord.characterResourceId === undefined) nextRecord.characterResourceId = m[1]!;
+        if (nextRecord.characterIndex === undefined) nextRecord.characterIndex = Number(m[2]);
+        delete nextRecord[key];
+        notes.push(`actor.${key}("${rawSel}") 를 characterResourceId="${m[1]!}", characterIndex=${m[2]} 로 분해해 실행했습니다.`);
+        continue;
+      }
+      if (nextRecord.characterResourceId !== undefined) {
+        delete nextRecord[key];
+        notes.push(`actor.${key} 는 characterResourceId 와 중복이라 생략했습니다.`);
+        continue;
+      }
+    }
     const move = MOVES[label]?.[key];
     if (move?.outer && outerSchema.properties?.[move.outer] !== undefined && nextArgs[move.outer] === undefined) {
       nextArgs[move.outer] = value;

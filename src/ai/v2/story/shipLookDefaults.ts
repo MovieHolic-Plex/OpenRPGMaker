@@ -392,16 +392,16 @@ export function fillPartyLooks(project: Project, story: string): string[] {
   const MALE_HERO_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|prince|boy|man|male)/iu;
   for (const actor of party) {
     const fa = fActors.get(actor.id);
-    if (!fa) continue;
     const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
     const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
     const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
     const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
       && (actor.characterIndex ?? 0) === 3
       && MALE_HERO_RE.test(actorOwn);
-    const lookDefault = (fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
+    if (!fa && !isStalePrincessOnMale) continue;
+    const lookDefault = (!!fa && fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
       || isStalePrincessOnMale;
-    const faceDefault = (!!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
+    const faceDefault = (!!fa && !!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
       || (isStalePrincessOnMale && actor.faceResourceId === "easyrpg-faceset-people2-03");
     if (lookDefault) {
       const pick = pickChip(`${actorOwn} ${premise}`, used, project.charsetLabels, project, actorOwn);
@@ -431,7 +431,7 @@ export function fillPartyLooks(project: Project, story: string): string[] {
       const pairedAppearance = findAppearanceForCharset(project, actor.characterResourceId, actor.characterIndex ?? 0);
       const paired = appearancePrimaryPortrait(pairedAppearance, "face")?.resourceId
         ?? sharedFaceForCharset(actor.characterResourceId ?? "", actor.characterIndex ?? 0)?.resourceId;
-      if (paired && paired !== fa.faceResourceId) {
+      if (paired && paired !== fa?.faceResourceId) {
         actor.faceResourceId = paired;
         if (pairedAppearance) actor.appearanceId = pairedAppearance.id;
         out.push(`${actor.name} 얼굴 → 지금 칩의 짝 얼굴 ${paired}`);
