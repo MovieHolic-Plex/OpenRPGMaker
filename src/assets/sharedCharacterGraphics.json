@@ -12043,7 +12043,7 @@
     {
       "textureKey": "tex_oprn_charset_fantasy_realms11",
       "characterIndex": 2,
-      "label": "은행원 금고지기",
+      "label": "은행 출납원",
       "attributes": {
         "kind": "사람",
         "role": "길드·상점·지역 문화 NPC",
@@ -20636,7 +20636,7 @@
     },
     {
       "resourceId": "generated-faceset-missing-fantasy-realms6-02",
-      "label": "은행원 금고지기",
+      "label": "은행 출납원",
       "note": "2026-12-08 FantasyRealms 짝 얼굴·흉상·전신 세트(Codex CLI). 짝 걷기 그림: tex_oprn_charset_fantasy_realms11#2.",
       "attributes": {
         "kind": "사람",

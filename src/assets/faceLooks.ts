@@ -800,7 +800,7 @@ export const FACE_LOOKS: Readonly<Record<string, FaceLook>> = {
   "generated-faceset-missing-fantasy-realms5-15": h("youth", "도구점 소녀 점원. 여성 판타지 NPC 길드·상점·지역 문화 NPC. 꿀금발 양갈래 땋은 머리의 도구점 소녀 점원, 크림 블라우스 위에 호박색 앞치마 원피스와 주머니 차림"),
   "generated-faceset-missing-fantasy-realms6-00": h("youth", "대장장이 제자 청년. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 흰 머리띠를 두른 짙은 갈색 머리 대장장이 제자, 회색 민소매 튜닉 위에 가죽 앞치마와 두꺼운 작업장갑 차림"),
   "generated-faceset-missing-fantasy-realms6-01": h("youth", "마구간 마부. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 낡은 갈색 모자를 쓴 밀짚색 머리 마구간 마부, 황토색 스웨이드 조끼와 붉은 목수건, 승마 부츠 차림"),
-  "generated-faceset-missing-fantasy-realms6-02": h("youth", "은행원 금고지기. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 단정한 회갈색 머리에 안경을 쓴 은행 금고지기, 흰 셔츠와 금빛 조끼 위에 짙은 에메랄드 연미복 차림"),
+  "generated-faceset-missing-fantasy-realms6-02": h("youth", "은행 출납원. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 단정한 회갈색 머리에 안경을 쓴 은행 출납원, 흰 셔츠와 금빛 조끼 위에 짙은 에메랄드 연미복 차림"),
   "generated-faceset-missing-fantasy-realms6-03": h("youth", "점쟁이 집시 여인. 여성 판타지 NPC 길드·상점·지역 문화 NPC. 긴 검은 웨이브 머리에 금화 장식 보라 두건을 쓴 점쟁이 여인, 진홍과 자줏빛 숄 드레스와 금팔찌 차림"),
   "generated-faceset-missing-fantasy-realms6-04": h("middle", "유랑 서커스 단장. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 높은 진홍빛 실크햇 모자와 콧수염의 유랑 서커스 단장, 황금 견장이 달린 빨간 연미복과 흰 셔츠 차림"),
   "generated-faceset-missing-fantasy-realms6-05": h("youth", "사막 술탄 왕자. 남성 판타지 NPC 길드·상점·지역 문화 NPC. 루비 보석이 박힌 흰색과 황금 터번을 쓴 구릿빛 피부 사막 왕자, 청록색과 금장 사막 예복과 붉은 허리띠 차림"),

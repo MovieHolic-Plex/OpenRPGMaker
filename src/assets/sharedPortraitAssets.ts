@@ -871,7 +871,7 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "fr-npc-05", name: "도구점 소녀 점원", faceId: "generated-faceset-missing-fantasy-realms5-15" },
   { stem: "fr-npc-06", name: "대장장이 제자 청년", faceId: "generated-faceset-missing-fantasy-realms6-00" },
   { stem: "fr-npc-07", name: "마구간 마부", faceId: "generated-faceset-missing-fantasy-realms6-01" },
-  { stem: "fr-npc-08", name: "은행원 금고지기", faceId: "generated-faceset-missing-fantasy-realms6-02" },
+  { stem: "fr-npc-08", name: "은행 출납원", faceId: "generated-faceset-missing-fantasy-realms6-02" },
   { stem: "fr-npc-09", name: "점쟁이 집시 여인", faceId: "generated-faceset-missing-fantasy-realms6-03" },
   { stem: "fr-npc-10", name: "유랑 서커스 단장", faceId: "generated-faceset-missing-fantasy-realms6-04" },
   { stem: "fr-npc-11", name: "사막 술탄 왕자", faceId: "generated-faceset-missing-fantasy-realms6-05" },
