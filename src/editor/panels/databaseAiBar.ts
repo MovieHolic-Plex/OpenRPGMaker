@@ -58,6 +58,25 @@ export type DatabaseAiSuggestion = {
   readonly prompt: string;
 };
 
+export interface DatabaseAiQueuedRequest {
+  readonly id: number;
+  readonly text: string;
+  readonly message: string;
+  readonly where: string;
+  readonly tab: DatabaseTab;
+}
+
+interface DatabaseAiHistoryEntry {
+  readonly id: number;
+  readonly text: string;
+  readonly where: string;
+  readonly outcome: "done" | "applied" | "discarded" | "error";
+  readonly statusText: string;
+  readonly answer: string;
+}
+
+const HISTORY_LIMIT = 20;
+
 export type DatabaseAiTurnPhase = "thinking" | "working" | "review" | "done" | "error";
 
 export interface DatabaseAiTurnSummary {
@@ -368,6 +387,16 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
 
   // 자료집의 하나뿐인 AI 입구. 모든 탭 머리줄에 입력줄처럼 보이고, 누르면 오버레이 입력에 포커스가 간다
   // (오너 2026-11-24 「데이터베이스는 AI 에게 거의 맡기는 방향」, ideal-flow-edit 3순위).
+  const toggleHint = el("span", {
+    class: "database-ai-toggle-hint",
+    attrs: { "aria-hidden": "true" },
+    text: "예) 마왕 스킬 3개 추가",
+  });
+  const toggleBadge = el("span", {
+    class: "database-ai-toggle-badge",
+    dataset: { testid: "database-ai-toggle-badge" },
+  });
+  toggleBadge.hidden = true;
   const toggle = el("button", {
     class: "database-ai-toggle",
     attrs: { type: "button", title: "말로 고치기 — 지금 탭과 고른 레코드를 AI 가 함께 봅니다", "aria-label": "말로 고치기", "aria-expanded": "false" },
@@ -375,7 +404,8 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     children: [
       icon("sparkle", "database-modal-icon"),
       el("span", { class: "database-ai-toggle-label", text: "말로 고치기" }),
-      el("span", { class: "database-ai-toggle-hint", attrs: { "aria-hidden": "true" }, text: "예) 마왕 스킬 3개 추가" }),
+      toggleHint,
+      toggleBadge,
     ],
   }) as HTMLButtonElement;
 
@@ -408,6 +438,64 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     attrs: { role: "group", "aria-label": "제안 문장" },
   });
   const contextRow = el("div", { class: "database-ai-context-row", children: [contextChip, suggestions] });
+
+  // ── 대기열(AI 조수 큐 방식): 작업·검토 중에도 요청을 쌓아 두고 차례대로 실행한다 ──
+  const queueCount = el("span", {
+    class: "database-ai-queue-count",
+    dataset: { testid: "database-ai-queue-count" },
+  });
+  const queueHint = el("span", {
+    class: "database-ai-queue-hint",
+    dataset: { testid: "database-ai-queue-hint" },
+  });
+  queueHint.hidden = true;
+  const queueResumeButton = el("button", {
+    class: "database-ai-queue-btn is-resume",
+    attrs: { type: "button", title: "대기열의 다음 요청을 이어서 실행합니다" },
+    dataset: { testid: "database-ai-queue-resume" },
+    text: "다음 실행",
+  }) as HTMLButtonElement;
+  queueResumeButton.hidden = true;
+  const queueClearButton = el("button", {
+    class: "database-ai-queue-btn",
+    attrs: { type: "button", title: "대기 중인 요청을 모두 비웁니다" },
+    dataset: { testid: "database-ai-queue-clear" },
+    text: "비우기",
+  }) as HTMLButtonElement;
+  const queueList = el("ol", {
+    class: "database-ai-queue-list",
+    attrs: { "aria-label": "대기 중인 요청 목록" },
+    dataset: { testid: "database-ai-queue-list" },
+  });
+  const queueHost = el("section", {
+    class: "database-ai-queue",
+    attrs: { "aria-label": "대기열" },
+    dataset: { testid: "database-ai-queue" },
+    children: [
+      el("div", {
+        class: "database-ai-queue-head",
+        children: [queueCount, queueHint, el("span", { class: "database-ai-queue-spacer" }), queueResumeButton, queueClearButton],
+      }),
+      queueList,
+    ],
+  });
+  queueHost.hidden = true;
+
+  // ── 이전 처리 기록(큐가 자동으로 다음 항목으로 넘어갈 때 앞선 결과를 보존) ──
+  const historySummary = el("summary", {
+    class: "database-ai-history-summary",
+    dataset: { testid: "database-ai-history-summary" },
+  });
+  const historyList = el("ul", {
+    class: "database-ai-history-list",
+    dataset: { testid: "database-ai-history-list" },
+  });
+  const historyHost = el("details", {
+    class: "database-ai-history",
+    dataset: { testid: "database-ai-history" },
+    children: [historySummary, historyList],
+  }) as HTMLDetailsElement;
+  historyHost.hidden = true;
 
   // ── 턴 영역: 요청 원문 · 상태줄 · 도구 결과 · 카드 · 답변 · 행동 ──────────
   const request = el("blockquote", { class: "database-ai-turn-request", dataset: { testid: "database-ai-turn-request" } });
@@ -484,6 +572,7 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
       el("span", { class: "database-ai-mark", attrs: { "aria-hidden": "true" }, children: [icon("sparkle")] }),
       // 단추와 같은 이름 — 「말로 고치기」를 눌러 열어 놓고 다른 이름을 마주하게 하지 않는다(V-shell-topbar-36).
       el("span", { class: "database-ai-head-title", text: "말로 고치기" }),
+      el("span", { class: "database-ai-head-sub", text: "보내고 다른 탭을 바로 편집해도 돼요" }),
       el("span", { class: "database-ai-head-spacer" }),
       closeButton,
     ],
@@ -492,7 +581,7 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     class: "database-ai-panel",
     attrs: { role: "dialog", "aria-label": "조수" },
     dataset: { testid: "database-ai-panel" },
-    children: [heading, composer, contextRow, turn],
+    children: [heading, composer, contextRow, queueHost, turn, historyHost],
   });
   const bar = el("section", {
     class: "database-ai-bar",
@@ -507,6 +596,13 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   let dbActiveTurn = 0;
   let dbAbortTimer: ReturnType<typeof setTimeout> | null = null;
   let busy = false;
+  let disposed = false;
+  let queueSeq = 0;
+  const pendingQueue: DatabaseAiQueuedRequest[] = [];
+  const history: DatabaseAiHistoryEntry[] = [];
+  let activeItem: DatabaseAiQueuedRequest | null = null;
+  let lastSummary: DatabaseAiTurnSummary | null = null;
+  let archivedActiveId: number | null = null;
   let lastToolCount = 0;
   let pendingChanges: readonly DatabaseRecordChange[] = [];
   let pendingSummary: string | null = null;
@@ -521,6 +617,140 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   const stopPolling = (): void => {
     cancelPoll?.();
     cancelPoll = null;
+  };
+
+  const syncComposerState = (): void => {
+    const queueing = busy || pendingSummary !== null;
+    // AI 조수와 같은 큐 방식: 실행·검토 중에도 입력과 보내기를 잠그지 않고 대기열에 쌓는다.
+    runButton.disabled = false;
+    runButton.classList.toggle("is-queueing", queueing);
+    runButton.setAttribute("aria-busy", String(busy));
+    const runLabel = runButton.querySelector(".database-ai-run-label");
+    if (runLabel) runLabel.textContent = queueing ? "대기열 추가" : "보내기";
+    runButton.title = queueing ? "보내면 대기열에 들어가요 (Enter)" : "AI에게 전달 (Enter)";
+    runButton.setAttribute("aria-label", queueing ? "대기열에 요청 추가" : "AI에게 요청 전달");
+    bar.classList.toggle("is-busy", busy);
+    bar.classList.toggle("has-queue", pendingQueue.length > 0);
+    bar.classList.toggle("has-review", pendingSummary !== null || !cardsHost.hidden);
+  };
+
+  const syncToggleBadge = (): void => {
+    const queued = pendingQueue.length;
+    if (busy) {
+      toggleBadge.hidden = false;
+      toggleBadge.dataset.state = "busy";
+      toggleBadge.textContent = queued > 0 ? `작업 중 · 대기 ${queued}` : "작업 중";
+    } else if (pendingSummary !== null) {
+      toggleBadge.hidden = false;
+      toggleBadge.dataset.state = "review";
+      toggleBadge.textContent = queued > 0 ? `검토 대기 · 대기 ${queued}` : "검토 대기";
+    } else if (queued > 0) {
+      toggleBadge.hidden = false;
+      toggleBadge.dataset.state = "queued";
+      toggleBadge.textContent = `대기 ${queued}`;
+    } else {
+      toggleBadge.hidden = true;
+      delete toggleBadge.dataset.state;
+      toggleBadge.textContent = "";
+    }
+    toggleHint.hidden = !toggleBadge.hidden;
+  };
+
+  const OUTCOME_LABEL: Readonly<Record<DatabaseAiHistoryEntry["outcome"], string>> = {
+    applied: "적용",
+    done: "완료",
+    discarded: "버림",
+    error: "오류",
+  };
+
+  const renderHistory = (): void => {
+    historyHost.hidden = history.length === 0;
+    if (history.length === 0) {
+      historyList.replaceChildren();
+      return;
+    }
+    historySummary.textContent = `이전 처리 ${history.length}건`;
+    historyList.replaceChildren(
+      ...history.map((entry) => {
+        const snippet = entry.answer ? entry.answer.replace(/\s+/gu, " ").slice(0, 96) : entry.statusText;
+        return el("li", {
+          class: `database-ai-history-item is-${entry.outcome}`,
+          dataset: { testid: "database-ai-history-item", outcome: entry.outcome },
+          children: [
+            el("div", {
+              class: "database-ai-history-item-head",
+              children: [
+                el("span", { class: "database-ai-history-badge", text: OUTCOME_LABEL[entry.outcome] }),
+                el("span", { class: "database-ai-history-where", text: entry.where }),
+                el("span", { class: "database-ai-history-text", text: entry.text }),
+              ],
+            }),
+            ...(snippet ? [el("p", { class: "database-ai-history-note", text: snippet })] : []),
+          ],
+        });
+      }),
+    );
+  };
+
+  const archiveActive = (outcome: DatabaseAiHistoryEntry["outcome"], statusLine: string, answerText: string): void => {
+    if (!activeItem || archivedActiveId === activeItem.id) return;
+    archivedActiveId = activeItem.id;
+    history.unshift({
+      id: activeItem.id,
+      text: activeItem.text,
+      where: activeItem.where,
+      outcome,
+      statusText: statusLine,
+      answer: answerText,
+    });
+    if (history.length > HISTORY_LIMIT) history.length = HISTORY_LIMIT;
+    renderHistory();
+  };
+
+  const renderQueue = (): void => {
+    const count = pendingQueue.length;
+    queueHost.hidden = count === 0;
+    queueCount.textContent = count > 0 ? `기다리는 메시지 ${count}개` : "";
+    const pausedByError = !busy && pendingSummary === null && count > 0;
+    if (pendingSummary !== null && count > 0) {
+      queueHint.textContent = "적용·버리기 후 이어서 실행";
+      queueHint.hidden = false;
+    } else if (pausedByError) {
+      queueHint.textContent = "오류로 일시 멈춤";
+      queueHint.hidden = false;
+    } else {
+      queueHint.textContent = "";
+      queueHint.hidden = true;
+    }
+    queueResumeButton.hidden = !pausedByError;
+    queueList.replaceChildren(
+      ...pendingQueue.map((item, idx) => el("li", {
+        class: "database-ai-queue-item",
+        dataset: { testid: "database-ai-queue-item", queueId: String(item.id) },
+        children: [
+          el("span", { class: "database-ai-queue-index", text: String(idx + 1) }),
+          el("span", { class: "database-ai-queue-where", text: item.where }),
+          el("span", { class: "database-ai-queue-text", text: item.text }),
+          el("button", {
+            class: "database-ai-queue-remove",
+            attrs: { type: "button", title: "대기열에서 빼기", "aria-label": `「${item.text}」 대기열에서 빼기` },
+            dataset: { testid: "database-ai-queue-remove", queueId: String(item.id) },
+            text: "빼기",
+            on: {
+              click: () => {
+                const pos = pendingQueue.findIndex((queued) => queued.id === item.id);
+                if (pos >= 0) pendingQueue.splice(pos, 1);
+                renderQueue();
+                syncComposerState();
+                syncToggleBadge();
+              },
+            },
+          }),
+        ],
+      })),
+    );
+    syncComposerState();
+    syncToggleBadge();
   };
 
   const refreshContext = (): void => {
@@ -681,35 +911,34 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
       if (labelHost) labelHost.textContent = `되돌리기: ${label}`;
       undoButton.title = `방금 AI 가 적용한 「${label}」을 되돌립니다`;
     }
-    composer.hidden = reviewing;
+    // 검토 중에도 다음 요청을 대기열에 쌓을 수 있게 입력줄은 열어 둔다.
+    composer.hidden = false;
     contextRow.hidden = reviewing;
   };
 
   const setBusy = (next: boolean): void => {
     busy = next;
-    runButton.disabled = next;
-    runButton.setAttribute("aria-busy", String(next));
-    bar.classList.toggle("is-busy", next);
+    syncComposerState();
+    syncToggleBadge();
   };
 
-  const runRequest = (): void => {
-    if (busy) return;
-    if (pendingSummary !== null) {
-      toast("검토 중인 변경을 적용하거나 버린 뒤에 다시 요청하세요", "info");
-      return;
-    }
-    const text = input.value.trim();
-    if (!text) {
-      input.focus();
-      return;
-    }
-    const context = options.context();
-    const message = `${text}\n\n${databaseAiContextFooter(context)}`;
+  const drainQueue = (): void => {
+    if (disposed || busy || pendingSummary !== null || pendingQueue.length === 0) return;
+    const next = pendingQueue.shift();
+    if (!next) return;
+    renderQueue();
+    startRequest(next);
+  };
+
+  const startRequest = (item: DatabaseAiQueuedRequest): void => {
+    if (disposed) return;
+    activeItem = item;
+    archivedActiveId = null;
+    lastSummary = null;
     if (typeof window !== "undefined") {
-      window.__oprnDbAiLastRequest = { message, at: new Date().toISOString() };
+      window.__oprnDbAiLastRequest = { message: item.message, at: new Date().toISOString() };
     }
-    input.value = "";
-    request.textContent = text;
+    request.textContent = item.text;
     turn.hidden = false;
     lastToolCount = -1;
     paintCards(null);
@@ -723,10 +952,11 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     const sliceAudit = (entries: readonly AiBridgeAuditEntry[]): readonly AiBridgeAuditEntry[] =>
       entries.slice(Math.min(startIndex, entries.length));
     paintSummary(summarizeDatabaseAiTurn([], { busy: true }));
+    renderQueue();
     let settled = false;
     const poll = (): void => {
       cancelPoll = null;
-      if (settled) return;
+      if (settled || disposed) return;
       const entries = sliceAudit(readAudit());
       // 약속이 살아 있는 동안은 이 턴이 진행 중이다. 패널이 아직 바쁘지 않은데 우리 항목도
       // 없다면 채팅 패널이 앞선 턴이 끝나길 기다리는 중이다(브리지 send 의 waitUntilIdle).
@@ -739,9 +969,9 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
       cancelPoll = schedule(poll, POLL_MS);
     };
     cancelPoll = schedule(poll, POLL_MS);
-    void send(message, { deferApply: true })
+    void send(item.message, { deferApply: true })
       .then((result) => {
-        if (dbActiveTurn !== turnId) return;
+        if (disposed || dbActiveTurn !== turnId) return;
         settled = true;
         if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
         dbAbortTimer = null;
@@ -751,27 +981,85 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
           ? [...entries, { kind: "assistant", text: result.lastAssistantText }]
           : entries;
         paintCards(result.pendingProposal ?? null);
-        paintSummary(summarizeDatabaseAiTurn(withAnswer, {
+        const summary = summarizeDatabaseAiTurn(withAnswer, {
           busy: false,
           ...(result.ok ? {} : { error: result.error || "알 수 없는 오류" }),
           ...(pendingSummary !== null ? { pending: { summary: pendingSummary } } : {}),
           // 이 표면은 항상 deferApply 로 보낸다 — 초안이 없으믄 적용도 없다.
           deferred: { outcome: result.runOutcome, lastStatus: result.status.lastStatus },
-        }));
+        });
+        lastSummary = summary;
+        paintSummary(summary);
         setBusy(false);
+        if (pendingSummary === null && summary.phase === "done" && pendingQueue.length > 0) {
+          archiveActive("done", summary.statusText, summary.answer);
+          drainQueue();
+          return;
+        }
+        renderQueue();
+        if (bar.hidden) {
+          if (summary.phase === "review") toast("AI 수정안이 준비됐어요 — 「말로 고치기」에서 확인하세요", "ok");
+          else if (summary.phase === "done") toast("AI 작업이 끝났어요 — 「말로 고치기」에서 결과를 확인하세요", "info");
+          else if (summary.phase === "error") toast("AI 요청이 실패했어요 — 「말로 고치기」에서 확인하세요", "error");
+        }
       })
       .catch((cause: unknown) => {
-        if (dbActiveTurn !== turnId) return;
+        if (disposed || dbActiveTurn !== turnId) return;
         settled = true;
         if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
         dbAbortTimer = null;
         stopPolling();
         paintCards(null);
-        paintSummary(summarizeDatabaseAiTurn([], { busy: false, error: cause instanceof Error ? cause.message : String(cause) }));
+        const summary = summarizeDatabaseAiTurn([], { busy: false, error: cause instanceof Error ? cause.message : String(cause) });
+        lastSummary = summary;
+        paintSummary(summary);
         setBusy(false);
+        renderQueue();
+        if (bar.hidden) toast("AI 요청이 실패했어요 — 「말로 고치기」에서 확인하세요", "error");
       });
   };
 
+  const runRequest = (): void => {
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+    const context = options.context();
+    const tabLabel = databaseTabLabel(context.tab);
+    const where = context.record ? `${tabLabel} › ${recordName(context.record)}` : tabLabel;
+    const item: DatabaseAiQueuedRequest = {
+      id: ++queueSeq,
+      text,
+      message: `${text}\n\n${databaseAiContextFooter(context)}`,
+      where,
+      tab: context.tab,
+    };
+    input.value = "";
+    if (busy || pendingSummary !== null) {
+      pendingQueue.push(item);
+      renderQueue();
+      input.focus();
+      return;
+    }
+    if (activeItem && lastSummary && (lastSummary.phase === "done" || lastSummary.phase === "error")) {
+      const outcome = lastSummary.phase === "error" ? "error" : lastSummary.applied ? "applied" : "done";
+      archiveActive(outcome, lastSummary.statusText, lastSummary.answer);
+    }
+    startRequest(item);
+  };
+
+  queueResumeButton.addEventListener("click", () => {
+    if (activeItem && lastSummary?.phase === "error") {
+      archiveActive("error", lastSummary.statusText, lastSummary.answer);
+    }
+    drainQueue();
+  });
+  queueClearButton.addEventListener("click", () => {
+    pendingQueue.length = 0;
+    renderQueue();
+    input.focus();
+  });
   runButton.addEventListener("click", runRequest);
   input.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
@@ -789,17 +1077,23 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   });
   input.addEventListener("focus", refreshContext);
   abortButton.addEventListener("click", () => {
+    const dropped = pendingQueue.length;
+    pendingQueue.length = 0;
+    renderQueue();
     abort();
-    statusText.textContent = "중단하는 중…";
+    statusText.textContent = dropped > 0
+      ? `중단하는 중… (대기 중이던 메시지 ${dropped}개 비움)`
+      : "중단하는 중…";
     const watched = dbActiveTurn;
     if (dbAbortTimer !== null) clearTimeout(dbAbortTimer);
     dbAbortTimer = setTimeout(() => {
       dbAbortTimer = null;
-      if (dbActiveTurn !== watched) return;
+      if (disposed || dbActiveTurn !== watched) return;
       dbActiveTurn = 0;
       stopPolling();
       setBusy(false);
       statusText.textContent = "응답이 끝나지 않아 입력을 다시 열었어요.";
+      renderQueue();
     }, COMPOSER_ABORT_GRACE_MS);
   });
   applyButton.addEventListener("click", () => {
@@ -808,6 +1102,7 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     statusText.textContent = "적용하는 중…";
     void Promise.resolve(applyProposal())
       .then((error) => {
+        if (disposed) return;
         applyButton.disabled = false;
         if (error) {
           status.dataset.phase = "error";
@@ -820,23 +1115,36 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
         if (left.length > 0) {
           commitRecords(projectWithRecordStates(readProject(), left, "before"), `AI 변경 ${left.length}건 빼기`, { joinPrevious: true });
         }
+        toast(`AI 변경 ${count}건을 적용했어요`, "ok");
+        if (pendingQueue.length > 0) {
+          const appliedLine = left.length > 0
+            ? `적용됐어요 · 레코드 ${count}건 (뺀 ${left.length}건은 그대로)`
+            : `적용됐어요 · 레코드 ${count}건`;
+          archiveActive("applied", appliedLine, lastSummary?.answer ?? "");
+          paintCards(null);
+          drainQueue();
+          return;
+        }
         const proposal = pendingProposal;
         appliedMode = true;
         paintCards(proposal);
         paintSummary(summarizeDatabaseAiTurn([], { busy: false }));
         status.dataset.phase = "done";
-        statusText.textContent = left.length > 0
+        const doneText = left.length > 0
           ? `적용됐어요 · 레코드 ${count}건 (뺀 ${left.length}건은 그대로) — 카드마다 되돌릴 수 있어요`
           : `적용됐어요 · 레코드 ${count}건 — 카드마다 되돌릴 수 있어요`;
+        statusText.textContent = doneText;
+        lastSummary = { phase: "done", statusText: doneText, tools: [], changed: count, answer: lastSummary?.answer ?? "", applied: true };
         const label = undoLabel();
         undoButton.hidden = !label;
         if (label) {
           const labelHost = undoButton.querySelector(".database-ai-turn-action-label");
           if (labelHost) labelHost.textContent = `되돌리기: ${label}`;
         }
-        toast(`AI 변경 ${count}건을 적용했어요`, "ok");
+        renderQueue();
       })
       .catch((cause: unknown) => {
+        if (disposed) return;
         applyButton.disabled = false;
         status.dataset.phase = "error";
         statusText.textContent = `적용 실패 — ${cause instanceof Error ? cause.message : String(cause)}`;
@@ -845,10 +1153,19 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   discardButton.addEventListener("click", () => {
     const count = pendingChanges.length;
     discardProposal();
+    if (pendingQueue.length > 0) {
+      archiveActive("discarded", `버렸어요 · 레코드 ${count}건`, "");
+      paintCards(null);
+      drainQueue();
+      return;
+    }
     paintCards(null);
     paintSummary(summarizeDatabaseAiTurn([], { busy: false }));
     status.dataset.phase = "done";
-    statusText.textContent = `버렸어요 · 레코드 ${count}건 — 프로젝트는 그대로입니다`;
+    const discardedText = `버렸어요 · 레코드 ${count}건 — 프로젝트는 그대로입니다`;
+    statusText.textContent = discardedText;
+    lastSummary = { phase: "done", statusText: discardedText, tools: [], changed: 0, answer: "", applied: false };
+    renderQueue();
     input.focus();
   });
   undoButton.addEventListener("click", () => {
@@ -873,6 +1190,12 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     tools.replaceChildren();
     answer.replaceChildren();
     paintCards(null);
+    activeItem = null;
+    lastSummary = null;
+    archivedActiveId = null;
+    history.length = 0;
+    renderHistory();
+    renderQueue();
     composer.hidden = false;
     contextRow.hidden = false;
     input.focus();
@@ -913,8 +1236,19 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
   // hidden 은 lib.dom 에서 string | boolean 이다("until-found"). 숨어 있으면 연다.
   toggle.addEventListener("click", () => setOpen(Boolean(bar.hidden)));
   closeButton.addEventListener("click", () => setOpen(false));
+  // 비모달 팝오버: 자료집 본문·다른 탭을 누르면 즉시 팝오버만 접히고 클릭은 그대로 전달된다(대기열은 헤더 배지에서 계속 실행).
+  const closeOnOutside = (event: Event): void => {
+    if (bar.hidden) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (panel.contains(target) || toggle.contains(target)) return;
+    setOpen(false);
+  };
+  document.addEventListener("pointerdown", closeOnOutside);
 
   refreshContext();
+  syncComposerState();
+  syncToggleBadge();
 
   return {
     element: bar,
@@ -922,7 +1256,14 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     setOpen,
     refreshContext,
     dispose: () => {
+      disposed = true;
+      document.removeEventListener("pointerdown", closeOnOutside);
       stopPolling();
+      if (dbAbortTimer !== null) {
+        clearTimeout(dbAbortTimer);
+        dbAbortTimer = null;
+      }
+      pendingQueue.length = 0;
     },
   };
 }

@@ -779,14 +779,19 @@ const editOpening: ToolDefinition = {
       case "update": {
         const sceneId = requireSceneId(args.sceneId);
         const at = sceneIndexById(scenes, sceneId);
-        const raw = { ...(args.scene as Record<string, unknown>) };
+        const prev = scenes[at]!;
+        const patch = args.scene as Record<string, unknown>;
+        const patchKind = patch.kind === undefined ? prev.kind : patch.kind;
+        const raw: Record<string, unknown> = patchKind === prev.kind
+          ? { ...(prev as unknown as Record<string, unknown>), ...patch, kind: prev.kind }
+          : { ...patch };
         if (raw.id === undefined) raw.id = sceneId;
         const scene = normalizeScene(draft, raw, at, isKnown);
         if (scenes.some((entry, entryIndex) => entryIndex !== at && entry.id === scene.id)) {
           throw new ToolError(`이미 쓰고 있는 장면 id 입니다: ${scene.id}`, { code: "duplicate-scene-id" });
         }
         scenes[at] = scene;
-        summary = `장면 ${sceneId}를 ${scene.kind} 장면으로 교체했습니다.`;
+        summary = `장면 ${sceneId}를 ${scene.kind} 장면으로 수정했습니다.`;
         break;
       }
       case "remove": {
@@ -808,6 +813,7 @@ const editOpening: ToolDefinition = {
     }
 
     const sequence = normalizeCinematicSequence({
+      ...(existing?.entry ? { entry: existing.entry } : {}),
       enabled,
       skippable,
       ...(music ? { musicResourceId: music } : {}),

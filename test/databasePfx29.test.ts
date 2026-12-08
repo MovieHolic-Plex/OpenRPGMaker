@@ -232,9 +232,11 @@ describe("databaseAi", () => {
         expect(message.startsWith(`선택한 몬스터를 중반 난이도로 맞춰줘\n\n[컨텍스트] 에디터 전체 요청 · 현재 화면: 데이터베이스 DB 탭 ${databaseTabLabel("enemies")}`)).toBe(true);
         expect(message).toContain("선택 레코드: 슬라임(enemy_slime)");
         expect((window as { __oprnDbAiLastRequest?: { message: string } }).__oprnDbAiLastRequest?.message).toBe(message);
-        // 입력은 비고 보내기는 잠긴다. 요청 원문은 턴 영역이 이어받는다.
+        // 입력은 비고 보내기는 대기열 추가 모드로 열린다. 요청 원문은 턴 영역이 이어받는다.
         expect(input.value).toBe("");
-        expect(run.disabled).toBe(true);
+        expect(run.disabled).toBe(false);
+        expect(run.classList.contains("is-queueing")).toBe(true);
+        expect(handle.toggle.querySelector("[data-testid='database-ai-toggle-badge']")?.textContent).toBe("작업 중");
         const turnRegion = handle.element.querySelector<HTMLElement>("[data-testid='database-ai-turn']")!;
         expect(turnRegion.hidden).toBe(false);
         expect(turnRegion.querySelector("[data-testid='database-ai-turn-request']")?.textContent).toContain("선택한 몬스터를 중반 난이도로 맞춰줘");
@@ -406,11 +408,12 @@ describe("databaseAi", () => {
         expect(handle.element.querySelector("[data-path='stats.maxHp'] .database-ai-card-after")?.textContent).toBe("300");
         expect(handle.element.querySelector("[data-testid='database-ai-card-delta']")?.textContent).toBe("+236");
 
-        // 검토 중에는 결정 단추만 보이고 되돌리기·입력은 숨는다 — 되돌릴 것이 아직 없다.
+        // 검토 중에도 결정 단추가 보이고 되돌리기는 숨는다 — 입력줄은 다음 요청 예약(대기열)을 위해 열어 둔다.
         expect(handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-turn-apply']")!.hidden).toBe(false);
         expect(handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-turn-discard']")!.hidden).toBe(false);
         expect(handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-turn-undo']")!.hidden).toBe(true);
-        expect(handle.element.querySelector<HTMLElement>(".database-ai-composer")!.hidden).toBe(true);
+        expect(handle.element.querySelector<HTMLElement>(".database-ai-composer")!.hidden).toBe(false);
+        expect(handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-run']")!.classList.contains("is-queueing")).toBe(true);
         expect(handle.element.querySelector("[data-testid='database-ai-turn-apply'] .database-ai-turn-action-label")?.textContent).toBe("적용 1건");
       });
 
@@ -529,15 +532,140 @@ describe("databaseAi", () => {
         expect(handle.element.querySelector("[data-testid='database-ai-turn-tools']")?.textContent).toContain("78→300");
       });
 
-      it("검토가 걸려 있는 동안에는 새 요청을 보내지 않는다", async () => {
-        const send = vi.fn((_text: string, _options?: { readonly deferApply?: boolean }) =>
-          Promise.resolve(okResult({ pendingProposal: pendingProposal() })));
-        const handle = mountReview({ send });
-        await runTurn(handle);
+      it("검토가 걸려 있는 동안 새 요청은 즉시 보내지 않고 대기열에 쌓아 적용·버리기 뒤 자동 실행한다", async () => {
+        const turns = [deferred<AiBridgeTurnResult>(), deferred<AiBridgeTurnResult>()];
+        let callIndex = 0;
+        const send = vi.fn((_text: string, _options?: { readonly deferApply?: boolean }) => turns[callIndex++]!.promise);
+        const apply = vi.fn(() => Promise.resolve(null));
+        const handle = mountReview({ send, apply });
+        handle.setOpen(true);
         const input = handle.element.querySelector<HTMLInputElement>("[data-testid='database-ai-input']")!;
+        const run = handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-run']")!;
+        input.value = "임프를 중반 난이도로";
+        run.click();
+        turns[0]!.resolve(okResult({ pendingProposal: pendingProposal() }));
+        for (let i = 0; i < 4; i += 1) await Promise.resolve();
+
         input.value = "하나 더";
-        handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-run']")!.click();
+        run.click();
         expect(send).toHaveBeenCalledTimes(1);
+        expect(input.value).toBe("");
+        expect(handle.element.querySelector("[data-testid='database-ai-queue-count']")?.textContent).toBe("기다리는 메시지 1개");
+        expect(handle.toggle.querySelector("[data-testid='database-ai-toggle-badge']")?.textContent).toBe("검토 대기 · 대기 1");
+
+        // 적용하면 대기열의 다음 요청이 자동으로 시작된다.
+        handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-turn-apply']")!.click();
+        for (let i = 0; i < 4; i += 1) await Promise.resolve();
+        expect(apply).toHaveBeenCalledTimes(1);
+        expect(send).toHaveBeenCalledTimes(2);
+        expect(send.mock.calls[1]?.[0]).toContain("하나 더");
+        expect(handle.element.querySelector("[data-testid='database-ai-turn-request']")?.textContent).toBe("하나 더");
+        expect(handle.element.querySelector<HTMLElement>("[data-testid='database-ai-queue']")!.hidden).toBe(true);
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-history-item']")).toHaveLength(1);
+      });
+
+      it("작업 중 여러 탭에서 요청을 큐에 쌓으면 각 시점의 컨텍스트로 FIFO 순차 실행하고 빼기·중단·오류 일시 멈춤을 처리한다", async () => {
+        let activeTab: "system" | "enemies" | "items" = "system";
+        let activeRecord: { name: string; id: string } | null = null;
+        const turns = [deferred<AiBridgeTurnResult>(), deferred<AiBridgeTurnResult>(), deferred<AiBridgeTurnResult>()];
+        let callIndex = 0;
+        const send = vi.fn(() => turns[callIndex++]!.promise);
+        const abort = vi.fn();
+        const handle = createDatabaseAiBar({
+          context: () => ({ tab: activeTab, record: activeRecord }),
+          deps: {
+            send,
+            abort,
+            status: () => okResult().status,
+            audit: () => [],
+            schedule: () => () => undefined,
+          },
+        });
+        handles.push(handle);
+        document.body.append(handle.toggle, handle.element);
+        handle.setOpen(true);
+
+        const input = handle.element.querySelector<HTMLInputElement>("[data-testid='database-ai-input']")!;
+        const run = handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-run']")!;
+        const badge = handle.toggle.querySelector<HTMLElement>("[data-testid='database-ai-toggle-badge']")!;
+
+        // 1) 오프닝/시스템 탭에서 첫 요청
+        input.value = "오프닝 개선좀";
+        run.click();
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(badge.textContent).toBe("작업 중");
+
+        // 2) 작업 중 몬스터 탭·아이템 탭으로 옮겨 2건 추가 예약
+        activeTab = "enemies";
+        activeRecord = { name: "슬라임", id: "enemy_slime" };
+        input.value = "슬라임 HP 조정";
+        run.click();
+
+        activeTab = "items";
+        activeRecord = null;
+        input.value = "포션 3종 추가";
+        run.click();
+
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-queue-item']")).toHaveLength(2);
+        expect(badge.textContent).toBe("작업 중 · 대기 2");
+
+        // 두 번째 대기 항목(포션)을 개별 빼기
+        const removeButtons = handle.element.querySelectorAll<HTMLButtonElement>("[data-testid='database-ai-queue-remove']");
+        removeButtons[1]!.click();
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-queue-item']")).toHaveLength(1);
+        expect(badge.textContent).toBe("작업 중 · 대기 1");
+
+        // 첫 턴 완료(답변만, 초안 없음) → 자동으로 두 번째 요청이 당시 컨텍스트(몬스터/슬라임)로 시작
+        turns[0]!.resolve(okResult({ lastAssistantText: "오프닝 구성을 점검했어요." }));
+        for (let i = 0; i < 4; i += 1) await Promise.resolve();
+        expect(send).toHaveBeenCalledTimes(2);
+        expect(send.mock.calls[1]?.[0]).toContain("슬라임 HP 조정");
+        expect(send.mock.calls[1]?.[0]).toContain("선택 레코드: 슬라임(enemy_slime)");
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-history-item']")).toHaveLength(1);
+
+        // 두 번째 턴 도중 세 번째 요청을 추가하고, 두 번째 턴이 오류로 끝나면 자동 진행을 멈추고 '다음 실행'을 노출
+        input.value = "장비 가격 정리";
+        run.click();
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-queue-item']")).toHaveLength(1);
+
+        turns[1]!.resolve(okResult({ ok: false, error: "일시적 오류" }));
+        for (let i = 0; i < 4; i += 1) await Promise.resolve();
+        expect(send).toHaveBeenCalledTimes(2);
+        const resumeBtn = handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-queue-resume']")!;
+        expect(resumeBtn.hidden).toBe(false);
+
+        // '다음 실행'을 누르면 세 번째 요청이 시작되고, 중단을 누르면 대기열도 함께 비운다.
+        resumeBtn.click();
+        expect(send).toHaveBeenCalledTimes(3);
+        input.value = "네 번째 예약";
+        run.click();
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-queue-item']")).toHaveLength(1);
+
+        handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-turn-abort']")!.click();
+        expect(abort).toHaveBeenCalledTimes(1);
+        expect(handle.element.querySelectorAll("[data-testid='database-ai-queue-item']")).toHaveLength(0);
+      });
+
+      it("팝오버 바깥을 누르면 팝오버만 접히고 대기열과 헤더 배지는 그대로 유지된다", () => {
+        const turn = deferred<AiBridgeTurnResult>();
+        const handle = mountReview({ send: () => turn.promise });
+        handle.setOpen(true);
+        const input = handle.element.querySelector<HTMLInputElement>("[data-testid='database-ai-input']")!;
+        const run = handle.element.querySelector<HTMLButtonElement>("[data-testid='database-ai-run']")!;
+        input.value = "첫 번째 요청";
+        run.click();
+        input.value = "두 번째 요청";
+        run.click();
+        expect(handle.element.hidden).toBe(false);
+
+        const outside = document.createElement("div");
+        document.body.append(outside);
+        outside.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+        outside.remove();
+
+        expect(handle.element.hidden).toBe(true);
+        expect(handle.toggle.querySelector("[data-testid='database-ai-toggle-badge']")?.textContent).toBe("작업 중 · 대기 1");
       });
 
       it("카드의 「이동」은 navigate 를 부르고 오버레이를 접는다(검토 상태는 유지)", async () => {
@@ -687,6 +815,38 @@ describe("databaseAi", () => {
         expect(row.textContent).not.toContain("skill_");
         expect(describeDatabaseListChange([{ skillId: "skill_slash", level: 1 }], [{ skillId: "skill_slash", level: 1 }, { skillId: "skill_dark_wave", level: 5 }], { before, after })?.added).toEqual(["암흑 파동 (Lv5)"]);
         expect(describeDatabaseListChange(3, 4, { before, after })).toBeNull();
+      });
+
+      it("system.opening 장면 수정·추가·설정 변경도 카드로 diff 하고 개별 되돌리기가 가능하다", () => {
+        const before = structuredClone(BASE);
+        before.system = {
+          ...before.system,
+          opening: {
+            enabled: true,
+            skippable: true,
+            scenes: [{ id: "scene_1", kind: "text", narration: "기존 오프닝", durationMs: 4200 }],
+          },
+        };
+        const after = structuredClone(before);
+        after.system.opening = {
+          enabled: true,
+          skippable: false,
+          scenes: [
+            { id: "scene_1", kind: "text", narration: "개선된 오프닝", durationMs: 5500 },
+            { id: "scene_2", kind: "text", narration: "추가 장면", durationMs: 3000 },
+          ],
+        };
+        const changes = diffDatabaseRecords(before, after);
+        expect(changes.map((c) => `${c.collection}:${c.id}:${c.change}`)).toEqual([
+          "opening:__settings__:changed",
+          "opening:scene_1:changed",
+          "opening:scene_2:added",
+        ]);
+        const list = renderDatabaseChangeCards(changes, { before, after });
+        expect(list.querySelectorAll("[data-testid='database-ai-card']")).toHaveLength(3);
+        const scene1Card = list.querySelector<HTMLElement>("[data-record-id='scene_1']")!;
+        expect(scene1Card.querySelector("[data-path='narration'] .database-ai-card-after")?.textContent).toContain("개선된 오프닝");
+        expect(scene1Card.querySelector("[data-path='durationMs'] [data-testid='database-ai-card-delta']")?.textContent).toBe("+1300");
       });
     });
   });
