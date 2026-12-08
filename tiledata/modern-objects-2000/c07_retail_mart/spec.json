@@ -1,0 +1,3083 @@
+{
+  "packId": "mo2k-c07-retail-mart",
+  "title": "현대 오브젝트 2000 C07 — 편의점·마트·백화점 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (편의점·마트·백화점, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C07 (편의점·마트·백화점), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c07",
+    "3/4",
+    "object-gen-v2",
+    "상업",
+    "편의점",
+    "마트",
+    "쇼핑"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c07-cvs-drink-cooler",
+      "name": "편의점 3도어 음료 냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "편의점 3도어 음료 냉장고 (편의점·마트·백화점 · c07_b01) — Bright glowing 3-glass-door convenience store beverage cooler packed with colorful sodas, teas, milk, and energy drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 3도어 음료 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-bento-open",
+      "name": "편의점 도시락·삼각김밥 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "편의점 도시락·삼각김밥 매대 (편의점·마트·백화점 · c07_b01) — Open-front chilled Korean/Japanese konbini refrigerated case stacked with triangle kimbap, bentos, and sandwiches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 도시락·삼각김밥 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-icecream-frz",
+      "name": "아이스크림 슬라이딩 냉동고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아이스크림 슬라이딩 냉동고 (편의점·마트·백화점 · c07_b01) — Horizontal glass-top sliding convenience-store chest freezer packed with colorful popsicle bars and ice-cream pints",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "아이스크림 슬라이딩 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-ramen-boiler",
+      "name": "한강·편의점 즉석 라면 조리기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "한강·편의점 즉석 라면 조리기 (편의점·마트·백화점 · c07_b01) — Iconic Korean convenience-store instant-ramen induction counter with foil bowls, hot water tap, and chopstick bin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "한강·편의점 즉석 라면 조리기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-hot-steamer",
+      "name": "호빵·군고구마 보온 진열장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호빵·군고구마 보온 진열장 (편의점·마트·백화점 · c07_b01) — Glowing warm countertop convenience-store glass bun steamer holding fluffy white hoppang & roasted sweet potatoes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "호빵·군고구마 보온 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-fried-case",
+      "name": "편의점 치킨·핫바 온장고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 치킨·핫바 온장고 (편의점·마트·백화점 · c07_b01) — Warm-lit glass counter convenience-store hot-food warmer displaying golden fried chicken legs and corn dogs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 치킨·핫바 온장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-coffee-mach",
+      "name": "편의점 원두커피 자판기 머신",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 원두커피 자판기 머신 (편의점·마트·백화점 · c07_b01) — Matte-black convenience-store self-serve automatic bean-to-cup coffee machine with cup stacks and lid holder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 원두커피 자판기 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-icecup-frz",
+      "name": "얼음컵 전용 스탠드 냉동고",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음컵 전용 스탠드 냉동고 (편의점·마트·백화점 · c07_b01) — Slim upright frosted-glass convenience-store freezer packed floor-to-ceiling with clear sealed ice cups",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "얼음컵 전용 스탠드 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-micro-station",
+      "name": "편의점 전자레인지·온수 코너",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 전자레인지·온수 코너 (편의점·마트·백화점 · c07_b01) — Compact convenience-store heating station with stacked white microwaves, hot-water dispenser, and trash chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 전자레인지·온수 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-window-bar",
+      "name": "편의점 창가 취식 바 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 창가 취식 바 테이블 (편의점·마트·백화점 · c07_b01) — Bright white-and-oak convenience-store window eating counter with 2 high stools, cup ramen, and triangle kimbap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 창가 취식 바 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-gondola-snacks",
+      "name": "과자·스낵 양면 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "과자·스낵 양면 진열대 (편의점·마트·백화점 · c07_b02) — Supermarket metal gondola shelving packed with bright colorful potato chip bags, biscuit boxes, and price tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "과자·스낵 양면 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-gondola-ramen",
+      "name": "컵라면·봉지라면 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "컵라면·봉지라면 진열대 (편의점·마트·백화점 · c07_b02) — Tall convenience-store aisle shelf loaded with rows of red/yellow/green cup noodles and multipack ramen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "컵라면·봉지라면 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-gondola-daily",
+      "name": "생활용품·화장지·세제 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생활용품·화장지·세제 매대 (편의점·마트·백화점 · c07_b02) — Mart household-goods shelving stacked with giant toilet-paper packs, shampoo pumps, and blue detergent jugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "생활용품·화장지·세제 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-gondola-liquor",
+      "name": "마트 주류·와인·맥주 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마트 주류·와인·맥주 진열대 (편의점·마트·백화점 · c07_b02) — Supermarket beverage aisle shelf lined with craft-beer 4-packs, wine bottles, and whiskey boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 주류·와인·맥주 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-endcap-promo-1p1",
+      "name": "1+1 행사 엔드캡 프로모션대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "1+1 행사 엔드캡 프로모션대 (편의점·마트·백화점 · c07_b02) — Eye-catching yellow-header promotional endcap rack stacked high with sale snack boxes and bright red price tag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "1+1 행사 엔드캡 프로모션대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-wire-bin-dump",
+      "name": "특가 할인 와이어 덤프 빈",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "특가 할인 와이어 덤프 빈 (편의점·마트·백화점 · c07_b02) — Chrome wire supermarket bargain dump bin piled with assorted discounted snacks and plushies with yellow sale sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "특가 할인 와이어 덤프 빈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-magazine-rack-cvs",
+      "name": "편의점 잡지·만화 스탠드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 잡지·만화 스탠드 (편의점·마트·백화점 · c07_b02) — Classic sloped konbini window magazine rack displaying colorful weekly manga, fashion magazines, and newspapers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 잡지·만화 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-umbrella-bin-cvs",
+      "name": "편의점 비닐우산 스탠드 통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 비닐우산 스탠드 통 (편의점·마트·백화점 · c07_b02) — Clear/wire store-entrance bin bristling with folded clear vinyl umbrellas and yellow 'RAINY DAY' tag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 비닐우산 스탠드 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-candy-checkout-rk",
+      "name": "계산대 앞 껌·초콜릿 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "계산대 앞 껌·초콜릿 진열대 (편의점·마트·백화점 · c07_b02) — Compact stepped impulse-buy rack packed with colorful gum packs, chocolate bars, and mint tins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "계산대 앞 껌·초콜릿 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-parcel-kiosk-cvs",
+      "name": "편의점 택배 접수 무인기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "편의점 택배 접수 무인기 (편의점·마트·백화점 · c07_b02) — Modern convenience-store parcel drop-off kiosk with digital weighing scale platform, slim touchscreen, and label printer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 택배 접수 무인기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cvs-checkout-cnt",
+      "name": "편의점 카운터 & 담배 진열장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 카운터 & 담배 진열장 (편의점·마트·백화점 · c07_b03) — Clean convenience-store checkout counter with slim dual POS monitor, barcode scanner, plastic bags, and glowing counter mat",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 카운터 & 담배 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-mart-checkout-belt",
+      "name": "대형마트 컨베이어 계산대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형마트 컨베이어 계산대 (편의점·마트·백화점 · c07_b03) — Supermarket checkout lane with black rubber conveyor belt, groceries, slim POS touchscreen, and stainless bagging bay",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "대형마트 컨베이어 계산대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-self-checkout-ksk",
+      "name": "마트 무인 셀프계산대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마트 무인 셀프계산대 (편의점·마트·백화점 · c07_b03) — Modern blue-and-white self-checkout kiosk with slim scanner screen, weighing bag area, and glowing green lane beacon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 무인 셀프계산대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-shopping-cart-emp",
+      "name": "마트 쇼핑카트(단독)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마트 쇼핑카트(단독) (편의점·마트·백화점 · c07_b03) — Chrome wire supermarket shopping cart with red plastic handle, folding child seat, and 4 swivel wheels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 쇼핑카트(단독)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-shopping-cart-full",
+      "name": "장바구니 가득 찬 쇼핑카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장바구니 가득 찬 쇼핑카트 (편의점·마트·백화점 · c07_b03) — Chrome shopping cart overflowing with fresh broccoli, baguette, milk carton, cereal box, and apples",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "장바구니 가득 찬 쇼핑카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cart-corral-stack",
+      "name": "겹쳐 쌓인 쇼핑카트 줄(3대)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "겹쳐 쌓인 쇼핑카트 줄(3대) (편의점·마트·백화점 · c07_b03) — Nested row of three stacked chrome-and-red supermarket shopping carts parked neatly together",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "겹쳐 쌓인 쇼핑카트 줄(3대)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-basket-stack-ent",
+      "name": "입구 핸드 장바구니 스택",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "입구 핸드 장바구니 스택 (편의점·마트·백화점 · c07_b03) — Rolling metal stand holding a tall neat stack of bright green plastic supermarket hand baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "입구 핸드 장바구니 스택"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-security-gate-eas",
+      "name": "매장 입구 도난방지 게이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "매장 입구 도난방지 게이트 (편의점·마트·백화점 · c07_b03) — Pair of sleek silver-and-acrylic EAS retail anti-theft sensor pedestals flanking a store exit",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 입구 도난방지 게이트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-packing-table-mart",
+      "name": "마트 자율 포장대(테이프·박스)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마트 자율 포장대(테이프·박스) (편의점·마트·백화점 · c07_b03) — Supermarket self-bagging table stocked with folded cardboard boxes, green packing-tape dispensers, and twine",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 자율 포장대(테이프·박스)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-customer-srv-desk",
+      "name": "마트 고객만족센터 안내데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마트 고객만족센터 안내데스크 (편의점·마트·백화점 · c07_b03) — Clean retail customer-service & refund counter with slim computer monitor, return bin, and overhead sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 고객만족센터 안내데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-produce-island-fr",
+      "name": "청과물 과일 진열 아일랜드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청과물 과일 진열 아일랜드 (편의점·마트·백화점 · c07_b04) — Slanted wooden supermarket produce display bursting with crates of red apples, oranges, yellow bananas, and green grapes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "청과물 과일 진열 아일랜드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-produce-veg-chill",
+      "name": "신선 채소 냉장 오픈 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신선 채소 냉장 오픈 매대 (편의점·마트·백화점 · c07_b04) — Chilled supermarket open misted vegetable display packed with cabbages, carrots, bell peppers, and leafy greens",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "신선 채소 냉장 오픈 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-butcher-case-meat",
+      "name": "정육점·마트 육류 유리쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정육점·마트 육류 유리쇼케이스 (편의점·마트·백화점 · c07_b04) — Illuminated refrigerated butcher display counter showing marbled beef steaks, pork cuts, and sausages on trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "정육점·마트 육류 유리쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-seafood-ice-bed",
+      "name": "수산코너 얼음 생선 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수산코너 얼음 생선 진열대 (편의점·마트·백화점 · c07_b04) — Sloped stainless supermarket fishmonger bed packed with crushed ice displaying silver mackerel, salmon fillets, and shrimp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "수산코너 얼음 생선 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-seafood-live-tank",
+      "name": "횟집·마트 활어 수족관 2단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "횟집·마트 활어 수족관 2단 (편의점·마트·백화점 · c07_b04) — Commercial tiered blue-lit glass live-seafood aquarium tank bubbling with flounder, crabs, and shellfish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "횟집·마트 활어 수족관 2단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-dairy-milk-cooler",
+      "name": "유제품·우유·계란 오픈냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유제품·우유·계란 오픈냉장고 (편의점·마트·백화점 · c07_b04) — Tall chilled supermarket dairy wall stocked with milk cartons, yogurt cups, cheese blocks, and brown egg cartons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "유제품·우유·계란 오픈냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-deli-rotisserie",
+      "name": "마트 즉석구이 로티세리 치킨",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마트 즉석구이 로티세리 치킨 (편의점·마트·백화점 · c07_b04) — Glowing hot-deli counter glass warmer stocked with golden whole roasted chickens in domed containers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 즉석구이 로티세리 치킨"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-produce-scale-hang",
+      "name": "청과 코너 저울 & 비닐롤대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "청과 코너 저울 & 비닐롤대 (편의점·마트·백화점 · c07_b04) — Supermarket produce weighing stand with hanging dial scale and clear plastic roll-bag dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "청과 코너 저울 & 비닐롤대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-rice-sack-pallet",
+      "name": "쌀포대·잡곡 파렛트 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쌀포대·잡곡 파렛트 매대 (편의점·마트·백화점 · c07_b04) — Low blue retail pallet stacked high with plump 20kg cream-and-green Korean rice bags and price placard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "쌀포대·잡곡 파렛트 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-bakery-corner-mart",
+      "name": "마트 인스토어 베이커리 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마트 인스토어 베이커리 매대 (편의점·마트·백화점 · c07_b04) — Warm supermarket bakery self-serve display filled with clear-packed morning rolls, muffins, and sliced loaves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 인스토어 베이커리 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cloth-rack-round",
+      "name": "원형 크롬 의류 행거 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 크롬 의류 행거 랙 (편의점·마트·백화점 · c07_b05) — Circular chrome boutique clothing carousel packed with colorful pastel jackets, blouses, and dresses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "원형 크롬 의류 행거 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cloth-rack-long",
+      "name": "부티크 2단 스틸 행거 레일",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부티크 2단 스틸 행거 레일 (편의점·마트·백화점 · c07_b05) — Minimalist matte-black and brass boutique clothing rack displaying curated coats, knit sweaters, and folded denim",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "부티크 2단 스틸 행거 레일"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cloth-fold-table",
+      "name": "접힌 니트·티셔츠 중앙 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "접힌 니트·티셔츠 중앙 매대 (편의점·마트·백화점 · c07_b05) — Warm oak retail folding display table neatly stacked with rainbow-sorted cotton tees, hoodies, and jeans",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "접힌 니트·티셔츠 중앙 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-mannequin-pair",
+      "name": "쇼윈도 패션 마네킹 2종",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼윈도 패션 마네킹 2종 (편의점·마트·백화점 · c07_b05) — Pair of stylish boutique display mannequins dressed in a camel trench coat and a navy tailored blazer on pedestals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "쇼윈도 패션 마네킹 2종"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-fitting-room-curt",
+      "name": "의류 매장 피팅룸 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "의류 매장 피팅룸 부스 (편의점·마트·백화점 · c07_b05) — Warm wood-framed clothing-store fitting room doorway with sage velvet privacy curtain and 'FITTING' plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "의류 매장 피팅룸 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-shoe-wall-sneaker",
+      "name": "스니커즈·신발 월 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스니커즈·신발 월 진열대 (편의점·마트·백화점 · c07_b05) — Illuminated modern sneaker-boutique wall shelving showcasing crisp colorful high-top trainers and runners",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "스니커즈·신발 월 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-shoe-bench-mirror",
+      "name": "신발 시착 벤치 & 발거울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "신발 시착 벤치 & 발거울 (편의점·마트·백화점 · c07_b05) — Cushioned leather shoe-store try-on bench paired with an angled floor-level shoe mirror and shoehorn",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "신발 시착 벤치 & 발거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-hat-bag-display",
+      "name": "모자·가방·스카프 진열대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "모자·가방·스카프 진열대 (편의점·마트·백화점 · c07_b05) — Boutique tiered display shelf showcasing structured leather handbags, caps, and folded silk scarves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "모자·가방·스카프 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-garment-steamer-st",
+      "name": "매장용 스팀 다리미 & 태그건",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "매장용 스팀 다리미 & 태그건 (편의점·마트·백화점 · c07_b05) — Commercial retail clothing steamer beside a hanging denim jacket ready for the sales floor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장용 스팀 다리미 & 태그건"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-boutique-cashwrap",
+      "name": "편집숍 미니멀 계산 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편집숍 미니멀 계산 카운터 (편의점·마트·백화점 · c07_b05) — Sculptural cream travertine boutique checkout counter with slim tablet POS, paper shopping bags, and vase",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편집숍 미니멀 계산 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-jewelry-glass-cnt",
+      "name": "주얼리·시계 유리 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주얼리·시계 유리 쇼케이스 (편의점·마트·백화점 · c07_b06) — Luxury champagne-gold and velvet glass jewelry counter illuminated with sparkling diamond rings, necklaces, and watches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "주얼리·시계 유리 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-cosmetic-tester-b",
+      "name": "화장품·올리브영 테스터 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화장품·올리브영 테스터 매대 (편의점·마트·백화점 · c07_b06) — Bright glowing beauty-store cosmetics display lined with lipsticks, eyeshadow palettes, skincare pumps, and tiny mirrors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "화장품·올리브영 테스터 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-perfume-pedestal",
+      "name": "니치 향수 대리석 아일랜드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "니치 향수 대리석 아일랜드 (편의점·마트·백화점 · c07_b06) — Stepped white-marble luxury fragrance display podium holding faceted glass perfume bottles and scent blotters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "니치 향수 대리석 아일랜드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-handbag-vitrine",
+      "name": "명품 핸드백 조명 유리장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "명품 핸드백 조명 유리장 (편의점·마트·백화점 · c07_b06) — Tall museum-grade boutique glass pedestal spotlighting a structured crimson designer handbag on brass riser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "명품 핸드백 조명 유리장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-eyewear-display",
+      "name": "안경·선글라스 회전 진열장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "안경·선글라스 회전 진열장 (편의점·마트·백화점 · c07_b06) — Illuminated optical-shop wall/stand display neatly holding rows of tortoiseshell eyeglasses and sunglasses + mirror",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "안경·선글라스 회전 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-drugstore-shelf",
+      "name": "드럭스토어 마스크팩·뷰티 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "드럭스토어 마스크팩·뷰티 매대 (편의점·마트·백화점 · c07_b06) — Colorful Korean beauty-drugstore gondola stocked with sheet-mask boxes, pastel sunscreens, and yellow 'BEST' tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "드럭스토어 마스크팩·뷰티 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-luxury-sofa-vip",
+      "name": "백화점 VIP 라운지 소파세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백화점 VIP 라운지 소파세트 (편의점·마트·백화점 · c07_b06) — Plush cream velvet department-store lounge loveseat with small brass champagne side table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "백화점 VIP 라운지 소파세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-gift-wrap-station",
+      "name": "백화점 선물포장 데스크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "백화점 선물포장 데스크 (편의점·마트·백화점 · c07_b06) — Boutique gift-wrapping counter stocked with rolls of pastel wrapping paper, satin ribbons, and gift boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "백화점 선물포장 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-mall-directory-k",
+      "name": "백화점·쇼핑몰 층별 안내기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "백화점·쇼핑몰 층별 안내기 (편의점·마트·백화점 · c07_b06) — Sleek vertical matte-black mall touch-screen directory kiosk displaying colorful floor map and store list",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "백화점·쇼핑몰 층별 안내기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-velvet-stanchion",
+      "name": "명품관 골드 벨벳 대기 차단봉",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "명품관 골드 벨벳 대기 차단봉 (편의점·마트·백화점 · c07_b06) — Pair of gleaming brass floor stanchion posts linked by a draped crimson velvet queue rope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "명품관 골드 벨벳 대기 차단봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-bookstore-island",
+      "name": "대형서점 신간 평대 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형서점 신간 평대 테이블 (편의점·마트·백화점 · c07_b07) — Generous warm-oak bookstore flat display table neatly tiled with colorful face-up hardcover bestsellers and POP signs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "대형서점 신간 평대 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-bookstore-aisle",
+      "name": "서점 높은 양면 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "서점 높은 양면 서가 (편의점·마트·백화점 · c07_b07) — Tall dark-oak bookstore shelving packed tight with color-coded novels, essays, and glowing section header sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "서점 높은 양면 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-record-shop-bins",
+      "name": "LP 음반숍 디깅 레코드함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "LP 음반숍 디깅 레코드함 (편의점·마트·백화점 · c07_b07) — Classic birch vinyl record-store flip-through browser bins packed with illustrated album covers and genre dividers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "LP 음반숍 디깅 레코드함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-listening-station",
+      "name": "음반매장 헤드폰 청음 부스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "음반매장 헤드폰 청음 부스 (편의점·마트·백화점 · c07_b07) — Modern record-store listening kiosk with slim album display screen and two hanging studio headphones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "음반매장 헤드폰 청음 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-stationery-penwall",
+      "name": "문구점 컬러펜·노트 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "문구점 컬러펜·노트 진열장 (편의점·마트·백화점 · c07_b07) — Rainbow-sorted stationery store wall display packed with pastel fountain pens, markers, notebooks, and washi tape",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "문구점 컬러펜·노트 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-toy-shop-shelf",
+      "name": "완구점 피규어·블록 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "완구점 피규어·블록 진열대 (편의점·마트·백화점 · c07_b07) — Bright toy-store shelf stocked with colorful building-block boxes, robot kits, and plush characters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "완구점 피규어·블록 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-blindbox-display",
+      "name": "아트토이 블라인드박스 매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아트토이 블라인드박스 매대 (편의점·마트·백화점 · c07_b07) — Trendy pop-store display counter stacked with colorful mystery blind-box figurines and acrylic showcase topper",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "아트토이 블라인드박스 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-comic-manga-rack",
+      "name": "만화방·코믹스 전용 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "만화방·코믹스 전용 서가 (편의점·마트·백화점 · c07_b07) — High-density comic-book & manga retail shelf bursting with numbered manga volumes and promotional standee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "만화방·코믹스 전용 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-book-search-pc",
+      "name": "서점 도서검색 전용 PC대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "서점 도서검색 전용 PC대 (편의점·마트·백화점 · c07_b07) — Compact standing bookstore book-finder terminal with slim monitor, keyboard, and receipt-location printer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "서점 도서검색 전용 PC대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-card-gift-rack",
+      "name": "인사카드·스티커 회전 랙",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "인사카드·스티커 회전 랙 (편의점·마트·백화점 · c07_b07) — Tall 4-sided spinning retail greeting-card and sticker display tower bursting with illustrated cards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "인사카드·스티커 회전 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-phone-demo-table",
+      "name": "스마트폰·태블릿 체험 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "스마트폰·태블릿 체험 테이블 (편의점·마트·백화점 · c07_b08) — Apple-store style pale-oak tech showroom table lined with tethered glowing smartphones, tablets, and smartwatches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "스마트폰·태블릿 체험 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-laptop-demo-table",
+      "name": "노트북 체험 전시 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노트북 체험 전시 테이블 (편의점·마트·백화점 · c07_b08) — Clean minimalist electronics-store display table showcasing 3 open glowing sleek silver & black laptops",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "노트북 체험 전시 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-tv-demo-wall",
+      "name": "가전매장 대형 OLED TV 월",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가전매장 대형 OLED TV 월 (편의점·마트·백화점 · c07_b08) — Sleek dark showroom display wall mounting a glowing ultra-thin 4K cinema TV with vibrant nature demo & soundbar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "가전매장 대형 OLED TV 월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-headphone-bar-el",
+      "name": "헤드폰·스피커 청음 체험대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "헤드폰·스피커 청음 체험대 (편의점·마트·백화점 · c07_b08) — Modern audio-shop counter lined with 4 colorful over-ear headphones on stands and Bluetooth speakers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "헤드폰·스피커 청음 체험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-camera-showcase-el",
+      "name": "카메라·렌즈 전자매장 유리장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카메라·렌즈 전자매장 유리장 (편의점·마트·백화점 · c07_b08) — Illuminated glass electronics counter displaying mirrorless cameras, telephoto lenses, and action cams",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "카메라·렌즈 전자매장 유리장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-console-demo-kiosk",
+      "name": "게임콘솔 시연 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "게임콘솔 시연 키오스크 (편의점·마트·백화점 · c07_b08) — Glowing blue-accented video-game store demo kiosk with slim screen and dual tethered controllers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "게임콘솔 시연 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-accessory-pegwall",
+      "name": "폰케이스·충전기 타공 진열벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "폰케이스·충전기 타공 진열벽 (편의점·마트·백화점 · c07_b08) — Clean white electronics retail slatwall hung neatly with colorful phone cases, braided cables, and power banks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "폰케이스·충전기 타공 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-drone-display-ped",
+      "name": "드론·로봇 체험 전시 좌대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드론·로봇 체험 전시 좌대 (편의점·마트·백화점 · c07_b08) — Modern matte-white tech pedestal showcasing a sleek quadcopter camera drone and controller",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "드론·로봇 체험 전시 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-appliance-show-row",
+      "name": "가전매장 냉장고·세탁기 쇼룸",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가전매장 냉장고·세탁기 쇼룸 (편의점·마트·백화점 · c07_b08) — Showroom plinth displaying a pastel Bespoke fridge beside a drum washer with energy-efficiency stickers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "가전매장 냉장고·세탁기 쇼룸"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-tech-repair-bar",
+      "name": "지니어스바·AS 수리 상담대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지니어스바·AS 수리 상담대 (편의점·마트·백화점 · c07_b08) — Clean oak tech-support bar with two stools, diagnostic tablet, precision tool kit, and service queue display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "지니어스바·AS 수리 상담대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-florist-tier-stand",
+      "name": "꽃집 3단 생화 진열 계단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃집 3단 생화 진열 계단 (편의점·마트·백화점 · c07_b09) — Stepped wooden florist display bursting with galvanized zinc buckets of red roses, sunflowers, tulips, and hydrangeas",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "꽃집 3단 생화 진열 계단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-florist-cooler-cab",
+      "name": "꽃집 유리 생화 냉장쇼케이스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "꽃집 유리 생화 냉장쇼케이스 (편의점·마트·백화점 · c07_b09) — Tall glass-door flower-shop floral cooler illuminating fresh wrapped bouquets and orchid pots inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "꽃집 유리 생화 냉장쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-florist-wrap-table",
+      "name": "꽃다발 포장 작업 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃다발 포장 작업 테이블 (편의점·마트·백화점 · c07_b09) — Rustic florist worktable covered with craft wrap rolls, floral shears, ribbons, and a half-tied bouquet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "꽃다발 포장 작업 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-petshop-food-rack",
+      "name": "펫숍 사료·간식 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "펫숍 사료·간식 진열대 (편의점·마트·백화점 · c07_b09) — Bright pet-store shelf stacked with illustrated dog/cat kibble bags, canned treats, and chew bones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "펫숍 사료·간식 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-petshop-toy-bin",
+      "name": "반려동물 장난감·목줄 매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반려동물 장난감·목줄 매대 (편의점·마트·백화점 · c07_b09) — Cheerful pet-boutique display rack hanging colorful leashes, collars, and plush squeaky pet toys",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "반려동물 장난감·목줄 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-daiso-peg-aisle",
+      "name": "생활잡화점 만물 후크 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생활잡화점 만물 후크 진열대 (편의점·마트·백화점 · c07_b09) — Dense Daiso-style white retail gondola packed with kitchen gadgets, storage baskets, and bold price tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "생활잡화점 만물 후크 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-ceramic-shop-tbl",
+      "name": "리빙 편집숍 도자기·식기 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "리빙 편집숍 도자기·식기 매대 (편의점·마트·백화점 · c07_b09) — Curated wooden lifestyle-shop table showcasing handmade stoneware mugs, linen napkins, and ceramic bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "리빙 편집숍 도자기·식기 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-candle-soap-shop",
+      "name": "수제비누·캔들 부티크 매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수제비누·캔들 부티크 매대 (편의점·마트·백화점 · c07_b09) — Artisanal bath-shop wooden display stacked with colorful pastel marbled soap loaves and scented jar candles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "수제비누·캔들 부티크 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-thrift-crate-rack",
+      "name": "빈티지숍 소품·LP 잡화 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빈티지숍 소품·LP 잡화 매대 (편의점·마트·백화점 · c07_b09) — Eclectic vintage-shop wooden table holding retro film cameras, brass lamps, enamel mugs, and old books",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "빈티지숍 소품·LP 잡화 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-shopping-bag-pile",
+      "name": "쇼핑백·기프트백 진열 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼핑백·기프트백 진열 스탠드 (편의점·마트·백화점 · c07_b09) — Neat retail counter rack displaying colorful kraft and boutique ribbon-handle shopping bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "쇼핑백·기프트백 진열 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-sale-banner-stand",
+      "name": "매장 입구 SALE 배너 X배너",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "매장 입구 SALE 배너 X배너 (편의점·마트·백화점 · c07_b10) — Freestanding retail X-banner display sign in bright crimson and yellow reading bold 'SALE' graphics",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 입구 SALE 배너 X배너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-stock-cart-boxes",
+      "name": "매장 진열 보충 박스 핸드카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "매장 진열 보충 박스 핸드카트 (편의점·마트·백화점 · c07_b10) — Blue folding flat-bed retail stocking dolly piled high with taped brown merchandise delivery cartons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 진열 보충 박스 핸드카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-step-ladder-stock",
+      "name": "매장 창고 이동식 스텝 사다리",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "매장 창고 이동식 스텝 사다리 (편의점·마트·백화점 · c07_b10) — Sturdy steel rolling retail stockroom ladder with yellow safety handrails for reaching top shelves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 창고 이동식 스텝 사다리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-price-sign-floor",
+      "name": "할인 특가 플로어 사인 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "할인 특가 플로어 사인 스탠드 (편의점·마트·백화점 · c07_b10) — Chrome telescopic retail sign holder framing a bright yellow-and-red '50% OFF' promo placard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "할인 특가 플로어 사인 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-locker-bag-mart",
+      "name": "마트 입구 무료 물품보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마트 입구 무료 물품보관함 (편의점·마트·백화점 · c07_b10) — Clean blue-and-white 9-door supermarket entrance bag-check coin locker bank with tiny brass keys",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "마트 입구 무료 물품보관함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-atm-cvs-compact",
+      "name": "편의점 내부 소형 ATM 기기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "편의점 내부 소형 ATM 기기 (편의점·마트·백화점 · c07_b10) — Compact blue-and-silver convenience-store indoor ATM terminal with glowing screen, keypad, and cash slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "편의점 내부 소형 ATM 기기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-umbrella-bagger",
+      "name": "매장 입구 우산 비닐포장기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "매장 입구 우산 비닐포장기 (편의점·마트·백화점 · c07_b10) — Brushed stainless steel rainy-day mall entrance wet-umbrella sleeve wrapper with green plastic bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 입구 우산 비닐포장기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-sanitizer-stand",
+      "name": "입구 손소독제·안내 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "입구 손소독제·안내 스탠드 (편의점·마트·백화점 · c07_b10) — Slim white metal entrance pedestal holding an automatic hand-sanitizer dispenser and welcome card",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "입구 손소독제·안내 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-store-mirror-sec",
+      "name": "매장 천장 볼록 방범거울",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "매장 천장 볼록 방범거울 (편의점·마트·백화점 · c07_b10) — Circular convex acrylic retail security dome mirror mounted on slim angled bracket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 천장 볼록 방범거울"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c07-promo-balloon-arch",
+      "name": "매장 오픈 축하 풍선 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "매장 오픈 축하 풍선 기둥 (편의점·마트·백화점 · c07_b10) — Festive retail grand-opening stacked column of glossy crimson, gold, and white helium balloons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c07_retail_mart",
+        "상업",
+        "편의점",
+        "마트",
+        "쇼핑",
+        "매장 오픈 축하 풍선 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

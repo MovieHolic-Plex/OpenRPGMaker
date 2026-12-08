@@ -1,0 +1,2803 @@
+{
+  "packId": "mo2k-c03-bedroom-study",
+  "title": "현대 오브젝트 2000 C03 — 침실·서재·원룸 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (침실·서재·원룸, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C03 (침실·서재·원룸), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c03",
+    "3/4",
+    "object-gen-v2",
+    "실내",
+    "침실",
+    "서재",
+    "원룸"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c03-bed-queen-oak",
+      "name": "원목 퀸 침대(화이트 침구)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 퀸 침대(화이트 침구) (침실·서재·원룸 · c03_b01) — Warm oak modern queen bed with crisp white duvet, terracotta folded throw blanket, and two plump pillows",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 퀸 침대(화이트 침구)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-king-hotel",
+      "name": "호텔식 패브릭 킹 침대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔식 패브릭 킹 침대 (침실·서재·원룸 · c03_b01) — Plush charcoal upholstered headboard king bed with layered hotel pillows, slate runner, and floating side panels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "호텔식 패브릭 킹 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-single-wood",
+      "name": "원룸 원목 싱글 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 원목 싱글 침대 (침실·서재·원룸 · c03_b01) — Cozy birch-wood single bed with sage-green quilted blanket, striped pillow, and under-bed storage drawer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 원목 싱글 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-single-iron",
+      "name": "블랙 철제 싱글 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "블랙 철제 싱글 침대 (침실·서재·원룸 · c03_b01) — Slim matte-black tubular iron-frame single bed with warm mustard plaid comforter and white pillow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "블랙 철제 싱글 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-bunk-wood",
+      "name": "원목 2층 침대(사다리)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "원목 2층 침대(사다리) (침실·서재·원룸 · c03_b01) — Sturdy pine double-decker bunk bed with wooden ladder, safety rail, navy upper bedding and coral lower bedding",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 2층 침대(사다리)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-loft-desk",
+      "name": "로프트 침대 & 하부 책상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "로프트 침대 & 하부 책상 (침실·서재·원룸 · c03_b01) — Modern studio loft bed with elevated single mattress above and compact computer desk + chair tucked underneath",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "로프트 침대 & 하부 책상"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-low-floor",
+      "name": "저상형 원목 퀸 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "저상형 원목 퀸 침대 (침실·서재·원룸 · c03_b01) — Minimalist Japanese/Korean low platform walnut bed with cream linen duvet and reading book on corner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "저상형 원목 퀸 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-futon-floor",
+      "name": "바닥 접이식 요·이불 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 접이식 요·이불 세트 (침실·서재·원룸 · c03_b01) — Flat cozy floor futon mattress with plump folded pastel-blue quilt and soft buckwheat pillow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "바닥 접이식 요·이불 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-canopy-mod",
+      "name": "모던 블랙 캐노피 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모던 블랙 캐노피 침대 (침실·서재·원룸 · c03_b01) — Sleek four-poster matte-black modern canopy queen bed draped with airy sheer cream curtains",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "모던 블랙 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-crib-baby",
+      "name": "원목 아기 침대(모빌)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 아기 침대(모빌) (침실·서재·원룸 · c03_b01) — Slatted natural-beech baby crib with pastel star mobile hanging above and tiny plush bear inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 아기 침대(모빌)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-wardrobe-sliding",
+      "name": "슬라이딩 대형 붙박이장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "슬라이딩 대형 붙박이장 (침실·서재·원룸 · c03_b02) — Modern matte-cream and warm-oak 3-panel sliding wardrobe closet with clean 5px top and vertical recessed pulls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "슬라이딩 대형 붙박이장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-wardrobe-open",
+      "name": "오픈형 드레스룸 행거장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오픈형 드레스룸 행거장 (침실·서재·원룸 · c03_b02) — Walk-in closet system rack hung with neatly color-sorted shirts, coats, folded sweaters, and lower shoe shelves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "오픈형 드레스룸 행거장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-wardrobe-glass",
+      "name": "유리문 부티크 옷장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리문 부티크 옷장 (침실·서재·원룸 · c03_b02) — Luxury dark-walnut glass-door wardrobe with warm interior LED highlighting tailored jackets and handbags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "유리문 부티크 옷장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-dresser-tall-5d",
+      "name": "원목 5단 높은 서랍장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 5단 높은 서랍장 (침실·서재·원룸 · c03_b02) — Tall Scandinavian oak 5-drawer chest with brass knobs, top tray holding perfume bottle and watch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 5단 높은 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-dresser-wide-6d",
+      "name": "화이트 6칸 와이드 서랍장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화이트 6칸 와이드 서랍장 (침실·서재·원룸 · c03_b02) — Clean matte-white 6-drawer wide bedroom dresser topped with framed photo, jewelry box, and small potted succulent",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "화이트 6칸 와이드 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-garment-rack-blk",
+      "name": "스틸 이동식 행거(의류)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스틸 이동식 행거(의류) (침실·서재·원룸 · c03_b02) — Minimalist matte-black steel rolling clothes rack hung with denim jacket, white tee, hoodie, and sneakers below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "스틸 이동식 행거(의류)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-garment-rack-wood",
+      "name": "원목 A형 접이식 행거",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 A형 접이식 행거 (침실·서재·원룸 · c03_b02) — Warm birch A-frame wooden clothing stand draped with linen dresses, tote bag, and woven bottom basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 A형 접이식 행거"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-nightstand-oak",
+      "name": "원목 침대 협탁(스탠드)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 침대 협탁(스탠드) (침실·서재·원룸 · c03_b02) — Compact warm-oak 2-drawer bedside nightstand topped with a warm glowing ceramic lamp and alarm clock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 침대 협탁(스탠드)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-nightstand-float",
+      "name": "화이트 미니 협탁(충전기)",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "화이트 미니 협탁(충전기) (침실·서재·원룸 · c03_b02) — Minimalist white cube bedside table holding smartphone on stand, eyeglasses, and water glass",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "화이트 미니 협탁(충전기)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-blanket-ladder",
+      "name": "원목 사다리 담요 걸이",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 사다리 담요 걸이 (침실·서재·원룸 · c03_b02) — Leaning bamboo blanket ladder draped with chunky mustard, cream, and sage knit throws",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 사다리 담요 걸이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-vanity-hollywood",
+      "name": "LED 전구 화장대 & 스툴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "LED 전구 화장대 & 스툴 (침실·서재·원룸 · c03_b03) — Modern white vanity dressing table with deep cosmetics top (brushes, perfumes) and slim bulb-lit mirror above",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "LED 전구 화장대 & 스툴"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-vanity-wood-round",
+      "name": "원목 라운드 거울 화장대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 라운드 거울 화장대 (침실·서재·원룸 · c03_b03) — Warm oak minimalist vanity desk with round thin-framed mirror, skincare bottles, and velvet pouf stool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 라운드 거울 화장대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-vanity-compact",
+      "name": "원룸 접이식 미니 화장대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 접이식 미니 화장대 (침실·서재·원룸 · c03_b03) — Compact walnut flip-top vanity table with open lid revealing interior mirror and neat makeup organizer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 접이식 미니 화장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-mirror-full-arch",
+      "name": "아치형 원목 전신거울",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "아치형 원목 전신거울 (침실·서재·원룸 · c03_b03) — Tall slim arched-oak floor standing full-length mirror with crisp diagonal glass reflection",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "아치형 원목 전신거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-mirror-full-wave",
+      "name": "물결 프레임 전신거울",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "물결 프레임 전신거울 (침실·서재·원룸 · c03_b03) — Trendy pastel-butter curvy wavy-frame full-length floor mirror leaning with clean sheen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "물결 프레임 전신거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-jewelry-cabinet",
+      "name": "보석·시계 수납 유리장",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "보석·시계 수납 유리장 (침실·서재·원룸 · c03_b03) — Compact walnut tabletop/stand jewelry display chest with velvet-lined watch and necklace compartments",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "보석·시계 수납 유리장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-perfume-tray",
+      "name": "향수·화장품 정리함",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "향수·화장품 정리함 (침실·서재·원룸 · c03_b03) — Acrylic 2-tier skincare and perfume carousel organizer with amber dropper bottles and lipsticks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "향수·화장품 정리함"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-hairdryer-stand",
+      "name": "헤어드라이어 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "헤어드라이어 스탠드 (침실·서재·원룸 · c03_b03) — Sleek modern metallic-pink supersonic hairdryer resting on a slim chrome floor/table stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "헤어드라이어 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-valet-stand",
+      "name": "정장 발렛 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "정장 발렛 스탠드 (침실·서재·원룸 · c03_b03) — Classic mahogany gentleman's suit valet stand holding a navy blazer, crisp shirt, and leather oxfords below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "정장 발렛 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-vanity-stool-velv",
+      "name": "벨벳 골드 화장대 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "벨벳 골드 화장대 스툴 (침실·서재·원룸 · c03_b03) — Round dusty-rose pleated velvet vanity stool with brushed brass base ring",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "벨벳 골드 화장대 스툴"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-gaming-rgb",
+      "name": "RGB 게이밍 듀얼모니터 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "RGB 게이밍 듀얼모니터 책상 (침실·서재·원룸 · c03_b04) — Matte-black carbon gaming desk (deep 6px top with RGB keyboard, mouse, headset) + 2 slim thin-bezel monitors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "RGB 게이밍 듀얼모니터 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-mac-minimal",
+      "name": "미니멀 우드 데스크셋업",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미니멀 우드 데스크셋업 (침실·서재·원룸 · c03_b04) — Warm oak standing desk with wide slim silver 32-inch studio monitor, desk mat, mechanical keyboard, warm monitor lightbar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "미니멀 우드 데스크셋업"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-lshape-pc",
+      "name": "L자형 코너 컴퓨터 책상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "L자형 코너 컴퓨터 책상 (침실·서재·원룸 · c03_b04) — Spacious L-shaped charcoal-and-oak corner PC workstation with thin monitor, glowing glass PC tower, and side drawer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "L자형 코너 컴퓨터 책상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-laptop-study",
+      "name": "원룸 1인 노트북 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 1인 노트북 책상 (침실·서재·원룸 · c03_b04) — Compact birch study desk with open silver laptop, notebook, pen cup, iced americano, and slim desk lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 1인 노트북 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-drafting",
+      "name": "건축·일러스트 제도 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건축·일러스트 제도 책상 (침실·서재·원룸 · c03_b04) — Tilted wooden architect/artist drafting table with pinned blueprint sheet, ruler, and rolling supply caddy",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "건축·일러스트 제도 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-chair-gaming-blk",
+      "name": "블랙·레드 게이밍 체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "블랙·레드 게이밍 체어 (침실·서재·원룸 · c03_b04) — High-back racing-style black gaming chair with crimson bolstering, lumbar pillow, armrests, and 5-star casters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "블랙·레드 게이밍 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-chair-ergo-mesh",
+      "name": "인체공학 메쉬 사무 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "인체공학 메쉬 사무 의자 (침실·서재·원룸 · c03_b04) — Modern grey breathable-mesh ergonomic task chair with headrest, curved lumbar frame, and silver wheel base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "인체공학 메쉬 사무 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-chair-study-wood",
+      "name": "원목 쿠션 스터디 체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 쿠션 스터디 체어 (침실·서재·원룸 · c03_b04) — Warm curved-plywood study desk chair with oatmeal seat pad and slim swivel base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 쿠션 스터디 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-pc-tower-glass",
+      "name": "강화유리 RGB 게이밍 PC",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "강화유리 RGB 게이밍 PC (침실·서재·원룸 · c03_b04) — Mid-tower matte-black PC case with glass front/side showing glowing cyan-and-magenta cooling fans",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "강화유리 RGB 게이밍 PC"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-pedestal-3d",
+      "name": "이동식 3단 책상 서랍통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 3단 책상 서랍통 (침실·서재·원룸 · c03_b04) — Compact matte-white under-desk rolling 3-drawer file pedestal with lock and top tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "이동식 3단 책상 서랍통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bookcase-wall-lg",
+      "name": "대형 서재 벽면 책장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 서재 벽면 책장 (침실·서재·원룸 · c03_b05) — Grand floor-to-ceiling dark-walnut library bookcase packed with color-sorted hardcovers, encyclopedia sets, and rolling rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "대형 서재 벽면 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bookcase-low-oak",
+      "name": "낮은 3단 원목 책장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낮은 3단 원목 책장 (침실·서재·원룸 · c03_b05) — Horizontal 3-tier oak bookcase with deep 6px top displaying potted plant, vinyl record, and alarm clock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "낮은 3단 원목 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bookcase-rotating",
+      "name": "360도 회전 원목 책장",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "360도 회전 원목 책장 (침실·서재·원룸 · c03_b05) — Compact square vertical rotating tower bookshelf packed on all tiers with paperback novels and manga",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "360도 회전 원목 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-book-cart-rolling",
+      "name": "2단 이동식 북 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2단 이동식 북 트롤리 (침실·서재·원룸 · c03_b05) — Pastel-sage rolling metal book cart loaded with tilted textbooks, binders, and notebooks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "2단 이동식 북 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-pegboard-desk-wall",
+      "name": "벽걸이 타공판 데스크 정리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 타공판 데스크 정리 (침실·서재·원룸 · c03_b05) — Matte-white IKEA-style wall pegboard organized with headphones, scissors, sticky notes, mini pot, and controller",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "벽걸이 타공판 데스크 정리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-corkboard-pins",
+      "name": "코르크 메모 보드(사진)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "코르크 메모 보드(사진) (침실·서재·원룸 · c03_b05) — Warm oak-framed cork pinboard covered with polaroid snapshots, pastel sticky notes, and calendar card",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "코르크 메모 보드(사진)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-whiteboard-study",
+      "name": "미니 자석 화이트보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "미니 자석 화이트보드 (침실·서재·원룸 · c03_b05) — Slim aluminum-framed study wall whiteboard with colorful mind-map diagrams and marker tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "미니 자석 화이트보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-books-stack-floor",
+      "name": "바닥에 쌓인 책 더미",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "바닥에 쌓인 책 더미 (침실·서재·원룸 · c03_b05) — Cozy untidy stack of hardcover art books and novels topped with a pair of reading glasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "바닥에 쌓인 책 더미"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-printer-desk-stand",
+      "name": "가정용 잉크젯 프린터장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 잉크젯 프린터장 (침실·서재·원룸 · c03_b05) — Compact oak printer stand holding a sleek white wireless inkjet printer with printed paper emerging",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "가정용 잉크젯 프린터장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-shredder-home",
+      "name": "가정용 미니 문서세단기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "가정용 미니 문서세단기 (침실·서재·원룸 · c03_b05) — Sleek matte-slate compact home paper shredder with white sheet feeding into top slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "가정용 미니 문서세단기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-storage-trolley-3t",
+      "name": "3단 철제 이동식 트롤리",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "3단 철제 이동식 트롤리 (침실·서재·원룸 · c03_b06) — Rolling butter-yellow 3-tier metal utility trolley filled with skincare, snacks, and notebooks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "3단 철제 이동식 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-storage-ottoman-bx",
+      "name": "접이식 패브릭 수납 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "접이식 패브릭 수납 스툴 (침실·서재·원룸 · c03_b06) — Square quilted warm-grey linen storage cube ottoman with cushioned hinged lid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "접이식 패브릭 수납 스툴"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-storage-bins-wood",
+      "name": "원목 장난감·잡화 수납장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 장난감·잡화 수납장 (침실·서재·원룸 · c03_b06) — Angled birch organizer rack holding 6 colorful cream, sage, and terracotta tilted storage bins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 장난감·잡화 수납장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-closet-drawer-pl",
+      "name": "5단 서랍형 리빙 수납장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "5단 서랍형 리빙 수납장 (침실·서재·원룸 · c03_b06) — Clean matte-white 5-tier plastic/wood-top bedroom clothing drawer tower with recessed pulls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "5단 서랍형 리빙 수납장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-suitcase-set",
+      "name": "하드캐리어 여행가방 2종",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하드캐리어 여행가방 2종 (침실·서재·원룸 · c03_b06) — Ribbed champagne-silver large hard-shell rolling suitcase beside a navy carry-on covered in travel stickers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "하드캐리어 여행가방 2종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-backpack-chair",
+      "name": "백팩 & 모자 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "백팩 & 모자 스탠드 (침실·서재·원룸 · c03_b06) — Structured olive-green canvas laptop backpack resting beside a small rack holding baseball caps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "백팩 & 모자 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-shoe-rack-4tier",
+      "name": "4단 오픈 신발 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "4단 오픈 신발 선반 (침실·서재·원룸 · c03_b06) — Slim black-metal and bamboo 4-tier shoe rack neatly displaying colorful sneakers, loafers, and boots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "4단 오픈 신발 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-door-hanger-rack",
+      "name": "문걸이 옷걸이 & 가방",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "문걸이 옷걸이 & 가방 (침실·서재·원룸 · c03_b06) — Slim white over-door hook organizer holding a hoodie, canvas eco-bag, and knitted beanie",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "문걸이 옷걸이 & 가방"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-room-divider-shelf",
+      "name": "원룸 공간분리 오픈 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 공간분리 오픈 책장 (침실·서재·원룸 · c03_b06) — Open-back asymmetrical oak room-divider bookshelf displaying books, plants, and woven boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 공간분리 오픈 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-safe-box-home",
+      "name": "가정용 디지털 금고",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "가정용 디지털 금고 (침실·서재·원룸 · c03_b06) — Heavy matte-charcoal home digital keypad safe box with glowing green lock LED and steel handle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "가정용 디지털 금고"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-lamp-desk-arm",
+      "name": "관절형 스윙암 책상 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "관절형 스윙암 책상 스탠드 (침실·서재·원룸 · c03_b07) — Classic matte-black articulated architect desk lamp with warm glowing conical shade",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "관절형 스윙암 책상 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-lamp-sunset-proj",
+      "name": "선셋 무드 프로젝터 램프",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "선셋 무드 프로젝터 램프 (침실·서재·원룸 · c03_b07) — Trendy slim sunset-glow floor/table projector lamp with warm golden-orange glowing glass lens",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "선셋 무드 프로젝터 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-lamp-bedside-pleat",
+      "name": "플리츠 침실 단스탠드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "플리츠 침실 단스탠드 (침실·서재·원룸 · c03_b07) — Cozy ceramic base table lamp with warm cream pleated fabric shade casting soft amber glow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "플리츠 침실 단스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-lamp-neon-sign",
+      "name": "벽걸이 네온 무드 사인",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벽걸이 네온 무드 사인 (침실·서재·원룸 · c03_b07) — Slim clear acrylic wall neon sign glowing with a warm pink-and-cyan crescent moon and star",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "벽걸이 네온 무드 사인"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-clock-digital-led",
+      "name": "LED 우드 디지털 탁상시계",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "LED 우드 디지털 탁상시계 (침실·서재·원룸 · c03_b07) — Minimalist walnut-block digital alarm clock glowing crisp warm white digits on front",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "LED 우드 디지털 탁상시계"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-clock-flip-retro",
+      "name": "레트로 플립 탁상시계",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "레트로 플립 탁상시계 (침실·서재·원룸 · c03_b07) — Mid-century black-and-white mechanical flip-card desk clock with crisp bold numerals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "레트로 플립 탁상시계"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-fan-desk-mini",
+      "name": "탁상용 미니 서큘레이터",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "탁상용 미니 서큘레이터 (침실·서재·원룸 · c03_b07) — Compact sage-green desktop air circulator fan with circular grille and tilt stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "탁상용 미니 서큘레이터"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-speaker-bluetooth",
+      "name": "레트로 블루투스 스피커",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "레트로 블루투스 스피커 (침실·서재·원룸 · c03_b07) — Marshall-style cream-and-brass vintage Bluetooth bedroom speaker with woven grille and gold knobs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "레트로 블루투스 스피커"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-projector-ceiling",
+      "name": "침실 미니 스마트 빔",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "침실 미니 스마트 빔 (침실·서재·원룸 · c03_b07) — Sleek cylindrical white portable smart projector tilted upward on a mini gimbal stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "침실 미니 스마트 빔"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-charging-station",
+      "name": "멀티 무선충전 도크",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "멀티 무선충전 도크 (침실·서재·원룸 · c03_b07) — Walnut bedside 3-in-1 charging stand holding smartphone, smartwatch, and wireless earbuds",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "멀티 무선충전 도크"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-synth-keyboard-std",
+      "name": "88건반 디지털 피아노",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "88건반 디지털 피아노 (침실·서재·원룸 · c03_b08) — Slim black 88-key digital stage piano on sturdy X-frame stand with sustain pedal and glowing display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "88건반 디지털 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-electric-guitar-r",
+      "name": "일렉기타 & 이펙터 보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일렉기타 & 이펙터 보드 (침실·서재·원룸 · c03_b08) — Glossy sunburst electric guitar on floor stand beside a compact pedalboard and practice amp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "일렉기타 & 이펙터 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-easel-painting",
+      "name": "원목 미술 이젤 & 캔버스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 미술 이젤 & 캔버스 (침실·서재·원룸 · c03_b08) — Tall A-frame wooden artist easel displaying a half-finished coastal landscape painting with palette",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 미술 이젤 & 캔버스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-sewing-desk",
+      "name": "미싱 재봉틀 작업 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "미싱 재봉틀 작업 테이블 (침실·서재·원룸 · c03_b08) — Compact oak craft table holding a classic white sewing machine, colorful thread spools, and folded fabric",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "미싱 재봉틀 작업 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-model-kit-desk",
+      "name": "프라모델·디오라마 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "프라모델·디오라마 작업대 (침실·서재·원룸 · c03_b08) — Hobbyist workbench with green cutting mat, miniature painted mecha figure, paint jars, and magnifying lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "프라모델·디오라마 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-camera-dry-cab",
+      "name": "카메라 제습 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "카메라 제습 보관함 (침실·서재·원룸 · c03_b08) — Matte-black glass-door electronic camera dry cabinet showing DSLR bodies and lenses with blue hygrometer LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "카메라 제습 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-vinyl-crate-floor",
+      "name": "LP 레코드 나무 크레이트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "LP 레코드 나무 크레이트 (침실·서재·원룸 · c03_b08) — Slatted pine crate overflowing with colorful illustrated vinyl record sleeves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "LP 레코드 나무 크레이트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-telescope-tripod",
+      "name": "천체 망원경 & 삼각대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천체 망원경 & 삼각대 (침실·서재·원룸 · c03_b08) — Sleek white refractor astronomical telescope angled upward on a sturdy aluminum tripod",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "천체 망원경 & 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-yoga-mat-corner",
+      "name": "요가매트·폼롤러 홈트 코너",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "요가매트·폼롤러 홈트 코너 (침실·서재·원룸 · c03_b08) — Woven basket holding rolled sage yoga mat, blue foam roller, and two pastel hand dumbbells",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "요가매트·폼롤러 홈트 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-display-shelf-fig",
+      "name": "아크릴 계단식 피규어 선반",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "아크릴 계단식 피규어 선반 (침실·서재·원룸 · c03_b08) — Stepped clear acrylic desktop display riser showcasing cute miniature collectible figurines",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "아크릴 계단식 피규어 선반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-sofabed-compact",
+      "name": "원룸 접이식 소파베드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 접이식 소파베드 (침실·서재·원룸 · c03_b09) — Compact oatmeal-grey armless tufted folding studio sofa-bed with wooden legs and mustard cushion",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 접이식 소파베드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-folding-table-low",
+      "name": "원룸 접이식 좌식 테이블",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "원룸 접이식 좌식 테이블 (침실·서재·원룸 · c03_b09) — Low white folding floor table holding a cup ramen bowl, chopsticks, and smartphone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 접이식 좌식 테이블"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-tray-laptop",
+      "name": "침대용 베드 트레이",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "침대용 베드 트레이 (침실·서재·원룸 · c03_b09) — Compact bamboo folding bed-tray with laptop, warm mug, and croissant",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "침대용 베드 트레이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-mini-fridge-desk",
+      "name": "화장품·음료 미니 냉장고",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "화장품·음료 미니 냉장고 (침실·서재·원룸 · c03_b09) — Pastel-cream rounded personal skincare/beverage mini fridge with chrome handle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "화장품·음료 미니 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-clothes-chair-pile",
+      "name": "옷 쌓인 의자(현실 고증)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "옷 쌓인 의자(현실 고증) (침실·서재·원룸 · c03_b09) — Wooden bedroom chair realistically draped with a piled hoodie, jeans, and tote bag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "옷 쌓인 의자(현실 고증)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-laundry-bag-studio",
+      "name": "원룸 패브릭 빨래 주머니",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 패브릭 빨래 주머니 (침실·서재·원룸 · c03_b09) — Tall cylindrical canvas drawstring laundry hamper bag with striped cuffs and handles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원룸 패브릭 빨래 주머니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-curtain-blackout",
+      "name": "암막 커튼(네이비·그레이)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "암막 커튼(네이비·그레이) (침실·서재·원룸 · c03_b09) — Heavy pleated deep-navy blackout bedroom drapes hanging cleanly from a matte-black rod",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "암막 커튼(네이비·그레이)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-rug-bedside-fluff",
+      "name": "침대 옆 극세사 셔그 러그",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "침대 옆 극세사 셔그 러그 (침실·서재·원룸 · c03_b09) — Flat floor-layer fluffy cream sheepskin-style soft bedside rug with organic curved edge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "침대 옆 극세사 셔그 러그"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-wall-poster-set",
+      "name": "영화·밴드 벽면 포스터 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영화·밴드 벽면 포스터 세트 (침실·서재·원룸 · c03_b09) — Three casually taped indie movie and retro concert posters arranged on a bedroom wall",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "영화·밴드 벽면 포스터 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-plant-window-sill",
+      "name": "창가 미니 다육이 화분 3종",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "창가 미니 다육이 화분 3종 (침실·서재·원룸 · c03_b09) — Three tiny terracotta and pastel ceramic pots holding plump succulents and cactus on a tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "창가 미니 다육이 화분 3종"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-bed-pillow-basket",
+      "name": "쿠션·베개 라탄 바구니",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "쿠션·베개 라탄 바구니 (침실·서재·원룸 · c03_b10) — Wide woven rattan basket neatly holding two rolled pastel decorative cushions",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "쿠션·베개 라탄 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-headphone-stand",
+      "name": "원목 헤드폰 스탠드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 헤드폰 스탠드 (침실·서재·원룸 · c03_b10) — Curved walnut desktop stand holding sleek silver over-ear studio headphones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 헤드폰 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-desk-organizer-set",
+      "name": "데스크 문구 정리함 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "데스크 문구 정리함 세트 (침실·서재·원룸 · c03_b10) — Warm birch desktop organizer caddy packed with colorful pens, sticky notes, scissors, and tape",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "데스크 문구 정리함 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-calendar-desk",
+      "name": "탁상 캘린더 & 다이어리",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "탁상 캘린더 & 다이어리 (침실·서재·원룸 · c03_b10) — Spiral desk calendar next to an open fountain-pen journal and leather bookmark",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "탁상 캘린더 & 다이어리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-tissue-box-wood",
+      "name": "원목 뚜껑 티슈 케이스",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 뚜껑 티슈 케이스 (침실·서재·원룸 · c03_b10) — Minimalist matte-white tissue box with warm oak lid and crisp white tissue peeking up",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "원목 뚜껑 티슈 케이스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-humidifier-mini",
+      "name": "무드등 미니 탁상 가습기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "무드등 미니 탁상 가습기 (침실·서재·원룸 · c03_b10) — Cute rounded cream bedside mini mist humidifier with soft amber nightlight ring",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "무드등 미니 탁상 가습기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-slippers-pair",
+      "name": "침실 거실화 슬리퍼 1켤레",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "침실 거실화 슬리퍼 1켤레 (침실·서재·원룸 · c03_b10) — Flat floor-layer pair of plush oatmeal-beige waffle-knit indoor house slippers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "침실 거실화 슬리퍼 1켤레"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-power-strip-box",
+      "name": "멀티탭 케이블 정리함",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "멀티탭 케이블 정리함 (침실·서재·원룸 · c03_b10) — Clean matte-white and oak cable management box with tidy braided charging cords emerging",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "멀티탭 케이블 정리함"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-diary-lamp-vign",
+      "name": "스탠드·책·찻잔 침실 소품",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "스탠드·책·찻잔 침실 소품 (침실·서재·원룸 · c03_b10) — Tiny bedside vignette of open novel, glowing mini candle, and ceramic mug on coaster",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "스탠드·책·찻잔 침실 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c03-plush-toy-pile",
+      "name": "대형 인형 & 쿠션 코너",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 인형 & 쿠션 코너 (침실·서재·원룸 · c03_b10) — Adorable plump brown teddy bear plush sitting beside a round pastel star cushion",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c03_bedroom_study",
+        "실내",
+        "침실",
+        "서재",
+        "원룸",
+        "대형 인형 & 쿠션 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+{
+  "category": "c12_transit_airport",
+  "nameKo": "지하철·기차역·공항",
+  "total": 100,
+  "batches": {
+    "c12_b01": {
+      "title": "지하철 개찰구·발매기·안내·승강장 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-subway-gate-3",
+          "nameKo": "지하철 자동 개찰구 3레인",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern brushed-stainless Korean/Japanese subway automatic IC-card ticket turnstile gates with glowing green arrows and red flaps"
+        },
+        {
+          "id": "mo2k-c12-subway-ticket-vm",
+          "nameKo": "지하철 1회용 교통카드 발매·충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Navy-and-silver subway station automated transit-card vending & T-money reload kiosk with glowing route map screen"
+        },
+        {
+          "id": "mo2k-c12-subway-route-map",
+          "nameKo": "지하철 대형 노선도 & 요금안내판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Backlit subway concourse wall map displaying vibrant multi-color metro lines (green/blue/orange/red) and interchange dots"
+        },
+        {
+          "id": "mo2k-c12-platform-psd-door",
+          "nameKo": "지하철 승강장 스크린도어(PSD)",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Glass-and-steel metro platform safety screen door unit with green Line-2 stripe, station name band, and safety markings"
+        },
+        {
+          "id": "mo2k-c12-train-arrival-led",
+          "nameKo": "승강장 열차 도착안내 천장 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ceiling-hung double-sided dark LED metro arrival indicator glowing amber/green '2 MIN' train approach icons"
+        },
+        {
+          "id": "mo2k-c12-subway-bench-stl",
+          "nameKo": "지하철 승강장 스테인리스 4인 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean perforated stainless-steel metro platform waiting bench with sculpted armrests and floor bolts"
+        },
+        {
+          "id": "mo2k-c12-subway-coin-lock",
+          "nameKo": "지하철역 대형 스마트 물품보관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-and-charcoal station digital touch-screen coin-locker wall with small, medium, and suitcase-sized doors"
+        },
+        {
+          "id": "mo2k-c12-subway-info-booth",
+          "nameKo": "지하철 역무실 고객안내 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-walled subway concourse station-master assistance booth with 'INFO' canopy, slim monitor, and megaphone"
+        },
+        {
+          "id": "mo2k-c12-subway-exit-sign",
+          "nameKo": "지하철 출구번호(1~4번) 천장 사인",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Illuminated yellow-and-charcoal subway concourse directional exit sign board with bold exit numbers and arrow"
+        },
+        {
+          "id": "mo2k-c12-subway-kiosk-st",
+          "nameKo": "지하철 승강장 미니 매점 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact nostalgic subway concourse kiosk window stacked with gum, drinks, umbrellas, newspapers, and snacks"
+        }
+      ]
+    },
+    "c12_b02": {
+      "title": "지하철 역사 안전·편의·자판기·입구 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-subway-canopy-ent",
+          "nameKo": "지하철 출입구 폴사인 & 난간",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Street-level subway entrance glass railing and tall illuminated station-number totem pole sign (Line 2 green circle)"
+        },
+        {
+          "id": "mo2k-c12-escalator-landing",
+          "nameKo": "역사 에스컬레이터 상단 발판 & 난간",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Stainless-and-glass station escalator entry portal with black moving handrail, yellow comb plate, and green go-arrow"
+        },
+        {
+          "id": "mo2k-c12-elevator-doors-st",
+          "nameKo": "역사·빌딩 엘리베이터 문 & 층표시",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brushed stainless-steel passenger elevator doorway with glowing amber floor indicator above and up/down call buttons"
+        },
+        {
+          "id": "mo2k-c12-subway-vending-2",
+          "nameKo": "지하철 승강장 음료·커피 자판기 2대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Side-by-side white-and-red cold canned beverage vending machine and paper-cup hot coffee vending machine"
+        },
+        {
+          "id": "mo2k-c12-metro-ad-lightbox",
+          "nameKo": "지하철역 아이돌 생일·영화 조명광고",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glowing backlit subway corridor billboard lightbox showcasing a vibrant pastel pop-concert/birthday poster ad"
+        },
+        {
+          "id": "mo2k-c12-gasmask-cab-sub",
+          "nameKo": "지하철 승강장 방독면·비상구호함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright green-and-yellow metro safety cabinet behind glass filled with boxed emergency smoke-escape gas masks"
+        },
+        {
+          "id": "mo2k-c12-phone-charge-ksk",
+          "nameKo": "역사 무료 휴대폰 급속충전 스테이션",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim white-and-cyan transit lounge smartphone locker charging tower with tiny transparent charging cubbies"
+        },
+        {
+          "id": "mo2k-c12-subway-trash-pair",
+          "nameKo": "역사 투명 보안 쓰레기통 & 캔수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean silver-framed clear-acrylic anti-terror transit station waste & plastic-cup recycling bin pair"
+        },
+        {
+          "id": "mo2k-c12-umbrella-loan-st",
+          "nameKo": "지하철역 공유우산·보조배터리 대여함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern bright-orange shared umbrella & portable power-bank rental station with QR screen"
+        },
+        {
+          "id": "mo2k-c12-transit-help-ph",
+          "nameKo": "승강장 비상통화 인터폰 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-visibility yellow-and-red subway emergency call pillar with flashing beacon, speaker grille, and SOS button"
+        }
+      ]
+    },
+    "c12_b03": {
+      "title": "KTX·기차역 대합실·승차권·플랫폼 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-rail-depart-board",
+          "nameKo": "기차역 대형 열차 출발·도착 전광판",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Grand dark train-station departure board glowing crisp amber/green KTX train numbers, destinations, platforms, and times"
+        },
+        {
+          "id": "mo2k-c12-rail-ticket-booth",
+          "nameKo": "기차역 승차권 매표소 창구",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Clean royal-blue and white railway station ticket counter with glass window, dual slim monitors, and 'TICKETS' header"
+        },
+        {
+          "id": "mo2k-c12-rail-kiosk-ktx",
+          "nameKo": "KTX 고속열차 무인 발권기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek navy-blue high-speed rail self-ticketing kiosk with bright touch screen, QR reader, and ticket dispenser"
+        },
+        {
+          "id": "mo2k-c12-rail-wait-bench4",
+          "nameKo": "기차역 대합실 원목·스틸 4인 의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak-and-steel railway concourse 4-seat waiting bench with middle charging table and coffee cup"
+        },
+        {
+          "id": "mo2k-c12-rail-platform-sgn",
+          "nameKo": "기차역 플랫폼 역명판 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic blue-and-white standing railway platform station-name signboard displaying current and neighboring stops"
+        },
+        {
+          "id": "mo2k-c12-rail-ekiben-cart",
+          "nameKo": "기차역 플랫폼 도시락·간식 판매카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wheeled railway platform ekiben & snack trolley neatly stacked with colorful bento boxes, bottled green tea, and coffee"
+        },
+        {
+          "id": "mo2k-c12-rail-luggage-rack",
+          "nameKo": "열차·대합실 대형 캐리어 수하물 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Two-tier brushed-steel railway baggage rack loaded with colorful hardshell suitcases and travel duffels"
+        },
+        {
+          "id": "mo2k-c12-rail-buffer-stop",
+          "nameKo": "기차역 종착 선로 차막이(버퍼스톱)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy industrial red-and-white striped steel railway end-of-track buffer stop with red warning lantern"
+        },
+        {
+          "id": "mo2k-c12-rail-clock-grand",
+          "nameKo": "중앙 기차역 대형 원형 아날로그 시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Iconic Swiss-rail inspired grand central station double-faced white clock with bold black hands and red lollipop second hand"
+        },
+        {
+          "id": "mo2k-c12-rail-crossing-gt",
+          "nameKo": "철도 건널목 경보기 & 차단기",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic yellow-and-black striped railroad crossing boom barrier with X crossbuck sign and twin flashing crimson lights"
+        }
+      ]
+    },
+    "c12_b04": {
+      "title": "버스정류장·터미널·택시승강장 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-bus-shelter-mod",
+          "nameKo": "현대식 스마트 유리 버스정류장 쉘터",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek dark-grey glass-and-steel urban bus stop shelter with glowing route ad panel, bench, and illuminated roof canopy"
+        },
+        {
+          "id": "mo2k-c12-bus-stop-bit",
+          "nameKo": "버스 도착정보 단말기(BIT 폴대)",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern blue-and-silver smart bus-stop sign pole with glowing real-time LED bus arrival display and route number"
+        },
+        {
+          "id": "mo2k-c12-taxi-stand-sign",
+          "nameKo": "택시 승강장 표지판 & 대기열 봉",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bright orange-and-black illuminated 'TAXI' curb shelter sign post paired with sleek steel queue divider rail"
+        },
+        {
+          "id": "mo2k-c12-terminal-gate-b",
+          "nameKo": "고속버스터미널 승차홈 게이트 사인",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Express bus terminal boarding gate doorway banner displaying bold gate number '07' and destination LED scroll"
+        },
+        {
+          "id": "mo2k-c12-highway-toll-bth",
+          "nameKo": "고속도로 하이패스·요금소 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue-and-white highway tollgate attendant booth with sliding ticket window, glowing green arrow, and traffic signal"
+        },
+        {
+          "id": "mo2k-c12-bike-share-dock",
+          "nameKo": "공공자전거(따릉이) 대여 거치대",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Urban shared-bike docking station holding 3 crisp mint-green public rental bicycles beside a solar QR terminal"
+        },
+        {
+          "id": "mo2k-c12-scooter-dock-ev",
+          "nameKo": "공유 전동킥보드 충전 주차존",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Neat sidewalk electric-scooter charging bay holding 3 colorful upright shared e-scooters with glowing green LEDs"
+        },
+        {
+          "id": "mo2k-c12-bus-heated-bench",
+          "nameKo": "겨울 온열 의자 버스정류장 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern Korean winter heated smart bus-stop stone-and-wood bench with glowing warm-orange seat-heater indicator"
+        },
+        {
+          "id": "mo2k-c12-tour-shuttle-sgn",
+          "nameKo": "시티투어·공항리무진 정류장 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Distinctive crimson-and-cream airport limousine & city-tour bus stop sign with timetable display box"
+        },
+        {
+          "id": "mo2k-c12-valet-podium-curb",
+          "nameKo": "터미널·호텔 발렛파킹 안내 데스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Outdoor weatherproof charcoal valet-parking key podium under a small umbrella with 'VALET' plaque and key rack"
+        }
+      ]
+    },
+    "c12_b05": {
+      "title": "공항 체크인·수하물·탑승구·보안검색 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-airport-checkin",
+          "nameKo": "공항 항공사 체크인 & 수하물 저울대",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek white-and-sky-blue airport airline check-in counter with baggage weighing belt, hardshell suitcase, and flight screen"
+        },
+        {
+          "id": "mo2k-c12-airport-self-ksk",
+          "nameKo": "공항 무인 셀프체크인 키오스크 2대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pair of streamlined navy-and-white airport self-check-in & bag-tag printing kiosks with glowing boarding-pass screens"
+        },
+        {
+          "id": "mo2k-c12-airport-fids-brd",
+          "nameKo": "공항 대형 출국 항공편 안내판(FIDS)",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "High-tech dark airport flight information display wall glowing crisp yellow/cyan flight codes, gates, and 'BOARDING'"
+        },
+        {
+          "id": "mo2k-c12-airport-security",
+          "nameKo": "공항 출국장 X-ray 보안검색 라인",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Airport security screening conveyor belt with grey plastic tray bins, X-ray scanner tunnel, and color scan monitor"
+        },
+        {
+          "id": "mo2k-c12-airport-bodyscan",
+          "nameKo": "공항 원형 전신 보안스캐너 게이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Futuristic circular blue-and-glass millimeter-wave airport full-body security scanner portal with floor footprints"
+        },
+        {
+          "id": "mo2k-c12-passport-egate",
+          "nameKo": "공항 자동 출입국심사 여권게이트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sleek brushed-steel biometric airport e-passport immigration gate with glowing passport scanner, camera post, and glass doors"
+        },
+        {
+          "id": "mo2k-c12-boarding-gate-d",
+          "nameKo": "공항 탑승구(GATE) 카운터 & 사인",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern airport departure boarding gate podium topped with bold illuminated 'GATE 14' display and boarding scanner"
+        },
+        {
+          "id": "mo2k-c12-baggage-carousel",
+          "nameKo": "공항 입국장 수하물 컨베이어 벨트",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sloped dark-rubber airport baggage claim carousel conveyor carrying colorful suitcases, backpack, and golf bag"
+        },
+        {
+          "id": "mo2k-c12-luggage-trolley",
+          "nameKo": "공항 수하물 카트(캐리어 3개 적재)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Gleaming chrome airport luggage push-cart stacked with navy, crimson, and yellow hardshell rolling suitcases"
+        },
+        {
+          "id": "mo2k-c12-airport-seating4",
+          "nameKo": "공항 탑승동 충전식 4인 대기좌석",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek charcoal-leather and chrome airport gate beam seating row with integrated USB charging side table"
+        }
+      ]
+    },
+    "c12_b06": {
+      "title": "공항 면세점·라운지·세관·관제탑 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-dutyfree-liquor",
+          "nameKo": "공항 면세점 위스키·향수 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glittering gold-and-navy airport duty-free display stocked with premium amber whiskey bottles, gift boxes, and perfumes"
+        },
+        {
+          "id": "mo2k-c12-currency-exch-ap",
+          "nameKo": "공항 환전소 부스 & 환율표",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Brightly lit airport currency-exchange kiosk booth with glowing green/amber global FX rate board and service window"
+        },
+        {
+          "id": "mo2k-c12-customs-desk-ap",
+          "nameKo": "입국장 세관 신고·검사 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless airport customs inspection table with red/green channel sign and opened checked suitcase under inspection"
+        },
+        {
+          "id": "mo2k-c12-lounge-pod-chair",
+          "nameKo": "공항 비즈니스 라운지 프라이빗 체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-walled navy-and-cream airport VIP lounge wingback pod chair with fold-out tray table, wine glass, and laptop"
+        },
+        {
+          "id": "mo2k-c12-atc-radar-desk",
+          "nameKo": "공항 관제탑 레이더 관제 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Air-traffic-control tower desk with twin circular green/cyan radar approach screens, flight strips, and radio headset"
+        },
+        {
+          "id": "mo2k-c12-windsock-runway",
+          "nameKo": "활주로 주황·흰 줄무늬 풍향계",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic airport airfield orange-and-white striped windsock billowing horizontally from a slim white mast"
+        },
+        {
+          "id": "mo2k-c12-baggage-wrap-st",
+          "nameKo": "공항 캐리어 비닐 래핑 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright blue-and-yellow airport luggage-protection turntable wrapping a green suitcase in clear stretch film"
+        },
+        {
+          "id": "mo2k-c12-baggage-sizer",
+          "nameKo": "기내수하물 규격 측정틀 & 저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Airline gate blue metal carry-on baggage sizer cage beside a red luggage scale and weight chart"
+        },
+        {
+          "id": "mo2k-c12-airport-guide-bot",
+          "nameKo": "공항 자율주행 AI 안내 로봇",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cute futuristic white-and-cyan Incheon-style autonomous airport guide robot with smiling digital eyes and chest touchscreen"
+        },
+        {
+          "id": "mo2k-c12-retract-belt-q",
+          "nameKo": "공항 탑승 대기열 리트랙트 차단봉",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trio of sleek brushed-chrome airport queue stanchions linked by taut navy retractable fabric barrier belts"
+        }
+      ]
+    },
+    "c12_b07": {
+      "title": "여객선 터미널·선착장·마리나·케이블카 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-ferry-bollard-hd",
+          "nameKo": "항구·여객선 부두 대형 계선주 & 밧줄",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy weathered yellow-iron harbor dock mooring bollard wrapped with thick coiled hemp hawser rope"
+        },
+        {
+          "id": "mo2k-c12-lifebuoy-stand-dk",
+          "nameKo": "선착장 구명환·구명조끼 안전거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Coastal pier white emergency post holding a bright orange-and-white striped life preserver ring and safety throw rope"
+        },
+        {
+          "id": "mo2k-c12-ferry-ticket-ksk",
+          "nameKo": "여객선·유람선 선착장 매표 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Nautical navy-and-white harbor ferry ticket kiosk with anchor emblem, sailing timetable board, and service window"
+        },
+        {
+          "id": "mo2k-c12-marina-power-ped",
+          "nameKo": "요트 마리나 부두 전기·급수 기둥",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white-and-blue marina dock shore-power utility pedestal with coiled yellow power cable and top navigation light"
+        },
+        {
+          "id": "mo2k-c12-dock-cleat-fend",
+          "nameKo": "선착장 고무 방충재 & 사다리 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Harbor pier grouping of hanging white marine dock fenders, steel cleat, and coiled blue mooring line"
+        },
+        {
+          "id": "mo2k-c12-lighthouse-mini",
+          "nameKo": "방파제 빨간·흰 항로표지 소형 등대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Charming coastal breakwater crimson-and-white harbor beacon tower with glass lantern room and steel gallery rail"
+        },
+        {
+          "id": "mo2k-c12-cablecar-cabin",
+          "nameKo": "관광 케이블카·곤돌라 캐빈",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern panoramic red-and-glass urban sightseeing cable-car gondola cabin with overhead steel suspension hanger"
+        },
+        {
+          "id": "mo2k-c12-harbor-sign-tide",
+          "nameKo": "선착장 물때·기상·출항 안내판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weatherproof coastal pier timber-and-steel notice board displaying tide chart, wave icon, and ferry departure times"
+        },
+        {
+          "id": "mo2k-c12-gangway-ramp-dk",
+          "nameKo": "여객선 승선 이동식 갱웨이 통로",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Aluminum harbor passenger boarding gangway ramp with slatted safety deck and rope-strung handrails"
+        },
+        {
+          "id": "mo2k-c12-coin-bino-pier",
+          "nameKo": "전망대·선착장 동전 망원경 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic brushed-silver scenic pier/observatory coin-operated binocular telescope on sturdy cast-iron pedestal"
+        }
+      ]
+    },
+    "c12_b08": {
+      "title": "열차·지하철 객실 내부 인테리어 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-metro-seat-row",
+          "nameKo": "지하철 객실 롱시트 벤치 & 손잡이",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean/Japanese commuter subway blue cushioned long bench seat with brushed pole and hanging strap rings"
+        },
+        {
+          "id": "mo2k-c12-metro-priority-st",
+          "nameKo": "지하철 노약자·임산부 배려석(핑크)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Distinctive bright-pink Korean subway pregnant-passenger priority seat with heart emblem and floor decal"
+        },
+        {
+          "id": "mo2k-c12-ktx-recline-pair",
+          "nameKo": "KTX·항공기 2인 리클라이너 좌석",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of plush royal-blue high-speed train/airplane reclining seats with white headrest covers and fold-down tray"
+        },
+        {
+          "id": "mo2k-c12-train-table-4p",
+          "nameKo": "기차 동반석 4인 테이블 & 창가",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Facing railway carriage 4-seat booth around a central wood-grain table with coffee cups, snacks, and train tickets"
+        },
+        {
+          "id": "mo2k-c12-sleeper-berth-2",
+          "nameKo": "야간 침대열차 2층 침대 칸",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy night-train sleeper compartment twin bunk berths with crisp navy blankets, reading lamps, and folding ladder"
+        },
+        {
+          "id": "mo2k-c12-train-cab-desk",
+          "nameKo": "전철·기관차 운전실 조종석 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Train driver cockpit dashboard fitted with master throttle lever, glowing speedometers, signal screen, and horn switch"
+        },
+        {
+          "id": "mo2k-c12-airline-galley",
+          "nameKo": "여객기 기내 갤리 & 음료카트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact brushed-aluminum aircraft cabin galley housing coffee makers, meal ovens, and rolling beverage service cart"
+        },
+        {
+          "id": "mo2k-c12-flight-meal-cart",
+          "nameKo": "기내식·음료 서비스 트롤리 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim rolling aircraft aisle service cart topped with orange juice pitcher, coffee pot, mini cups, and snack baskets"
+        },
+        {
+          "id": "mo2k-c12-train-snack-bar",
+          "nameKo": "열차 카페칸 스낵·생맥주 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy dining-car mini snack bar counter stocked with bento boxes, coffee brewer, and hanging wine glasses"
+        },
+        {
+          "id": "mo2k-c12-firstclass-suite",
+          "nameKo": "항공기 퍼스트클래스 풀플랫 좌석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Luxurious cream-and-champagne airline first-class lie-flat pod seat with slim personal cinema screen and champagne flute"
+        }
+      ]
+    },
+    "c12_b09": {
+      "title": "주차타워·충전소·주유소·교통관제 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-parking-pay-ksk",
+          "nameKo": "주차장 무인 사전정산기 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bright blue-and-yellow underground parking garage automated fee-payment kiosk with license-plate screen and receipt slot"
+        },
+        {
+          "id": "mo2k-c12-ev-supercharger",
+          "nameKo": "전기차 초고속 충전기(슈퍼차저)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek white-and-crimson ultra-fast EV charging pillar with glowing cyan status bar and heavy holstered charge cable"
+        },
+        {
+          "id": "mo2k-c12-ev-charger-dual",
+          "nameKo": "공공주차장 2구 전기차 완속충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern mint-green and white dual-port public EV charger pedestal with coiled black cables and charging display"
+        },
+        {
+          "id": "mo2k-c12-gas-pump-modern",
+          "nameKo": "주유소 셀프 주유기(휘발유·경유)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crisp red-and-yellow modern self-serve fuel dispenser pump with digital price LEDs, card reader, and dual hoses"
+        },
+        {
+          "id": "mo2k-c12-carwash-arch-aut",
+          "nameKo": "주유소 자동세차기 회전 브러시 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Colorful blue-and-yellow automatic drive-through car-wash gantry frame with chunky spinning foam brushes and spray bar"
+        },
+        {
+          "id": "mo2k-c12-tire-air-pump-gs",
+          "nameKo": "주유소 무료 타이어 공기주입기·진공청소기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Self-serve gas-station car-care pillar with coiled yellow air hose, digital PSI readout, and coin vacuum hose"
+        },
+        {
+          "id": "mo2k-c12-parking-sign-full",
+          "nameKo": "주차장 만차/공차 LED 안내 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bold blue 'P' parking entrance beacon pole glowing bright green 'OPEN 42' LED matrix readout"
+        },
+        {
+          "id": "mo2k-c12-wheel-stopper-2",
+          "nameKo": "주차장 카스토퍼 & 기둥 보호대",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Pair of yellow-and-black striped rubber parking wheel chock blocks with reflective strips"
+        },
+        {
+          "id": "mo2k-c12-traffic-control-d",
+          "nameKo": "교통정보센터 도로CCTV 관제 월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Municipal traffic-management control wall showing live glowing highway congestion lines (green/amber/red) and road cams"
+        },
+        {
+          "id": "mo2k-c12-speed-cam-gantry",
+          "nameKo": "도로 과속단속 카메라 & 제한속도 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Galvanized roadside traffic-enforcement pole mounting a white speed-radar camera box and red-ring '60' sign"
+        }
+      ]
+    },
+    "c12_b10": {
+      "title": "여행·수하물·이동 소품 비네트 10종",
+      "items": [
+        {
+          "id": "mo2k-c12-suitcase-trio",
+          "nameKo": "여행용 하드캐리어 3종 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of 3 stylish sticker-covered polycarbonate rolling suitcases in mustard, navy, and cream with telescoping handles"
+        },
+        {
+          "id": "mo2k-c12-lost-luggage-st",
+          "nameKo": "분실 수하물·백팩·기타케이스 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Traveler waiting pile: hiking backpack, hard-shell acoustic guitar case, and small wheeled cabin duffel"
+        },
+        {
+          "id": "mo2k-c12-taxi-dispatch-ph",
+          "nameKo": "역앞 택시 호출·관광안내 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek tourist-hub interactive city-guide and taxi-call totem with glowing colorful city map"
+        },
+        {
+          "id": "mo2k-c12-luggage-scale-ap",
+          "nameKo": "여행객용 바닥 수하물 전자저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Airport lobby check-in stainless luggage weighing scale platform with upright LED weight column reading 21.4kg"
+        },
+        {
+          "id": "mo2k-c12-passport-ticket-p",
+          "nameKo": "여권·탑승권·넥필로우 여행 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact travel vignette: navy passport, printed boarding pass, plush U-shaped neck pillow, and sunglasses"
+        },
+        {
+          "id": "mo2k-c12-stroller-rental",
+          "nameKo": "공항·역 대여용 접이식 유모차",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean modern charcoal-and-sky-blue airport loaner baby stroller with sun canopy and under-basket"
+        },
+        {
+          "id": "mo2k-c12-wet-floor-cone",
+          "nameKo": "역사 미끄럼주의 노란 입간판 & 청소카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Transit station janitor yellow wringer mop bucket paired with an A-frame yellow 'CAUTION WET FLOOR' sign"
+        },
+        {
+          "id": "mo2k-c12-transit-pet-crate",
+          "nameKo": "항공기 위탁용 반려동물 이동장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "IATA-approved cream-and-blue ventilated hard plastic pet air-travel kennel with steel grille door and 'LIVE' tag"
+        },
+        {
+          "id": "mo2k-c12-boarding-sign-a",
+          "nameKo": "항공사 우선탑승·비즈니스 라인 입간판",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek navy-and-gold airport boarding lane pedestal sign displaying 'PRIORITY' above a red velvet carpet strip"
+        },
+        {
+          "id": "mo2k-c12-helipad-beacon",
+          "nameKo": "옥상 헬리패드 유도등 & 소화장비함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rooftop helipad safety corner pairing a red foam-extinguisher box, glowing green perimeter beacon, and mini windsock"
+        }
+      ]
+    }
+  }
+}

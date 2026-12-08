@@ -1,0 +1,857 @@
+{
+  "category": "c11_civic_police",
+  "nameKo": "경찰·소방·법원·은행",
+  "total": 100,
+  "batches": {
+    "c11_b01": {
+      "title": "경찰서 민원실·형사과·수사본부 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-police-front-desk",
+          "nameKo": "경찰서·지구대 민원 안내데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Authoritative navy-and-oak police station reception counter with gold badge emblem, slim dual monitors, and glass barrier"
+        },
+        {
+          "id": "mo2k-c11-detective-desk",
+          "nameKo": "형사과 강력팀 수사 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Busy detective desk piled with manila case files, slim monitor, coffee mug, evidence bags, and metal desk lamp"
+        },
+        {
+          "id": "mo2k-c11-cork-case-board",
+          "nameKo": "강력계 수사 사건현황판(실연결)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic detective investigation corkboard pinned with suspect photos, city street map, sticky notes, and red yarn threads"
+        },
+        {
+          "id": "mo2k-c11-wanted-poster-brd",
+          "nameKo": "경찰서 공개수배 전단 게시판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glass-fronted police lobby bulletin board displaying numbered wanted-suspect posters and safety flyers"
+        },
+        {
+          "id": "mo2k-c11-evidence-locker",
+          "nameKo": "증거물 보관실 철제 랙 & 박스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy steel police evidence-room shelving stacked with numbered white evidence boxes and yellow bio-seal bags"
+        },
+        {
+          "id": "mo2k-c11-weapon-armory-cab",
+          "nameKo": "경찰서 무기고·장구류 보안캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced dark-slate police equipment cabinet behind mesh door displaying riot shields, batons, vests, and radios"
+        },
+        {
+          "id": "mo2k-c11-radio-dispatch-ds",
+          "nameKo": "112 종합상황실 무전·관제 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Police 112 emergency dispatch console with 3 glowing city-tracking screens, desk microphone, and radio charging dock"
+        },
+        {
+          "id": "mo2k-c11-radio-charger-rk",
+          "nameKo": "경찰 무전기·바디캠 충전 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact police squad-room wall shelf holding 6 charging walkie-talkies with green LEDs and clipped bodycams"
+        },
+        {
+          "id": "mo2k-c11-police-locker-rm",
+          "nameKo": "지구대 경찰관 개인장비 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Navy steel police station locker bank with one ajar door revealing a blue uniform shirt, peaked cap, and utility belt"
+        },
+        {
+          "id": "mo2k-c11-breathalyzer-st",
+          "nameKo": "교통과 음주측정·단속 장비함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Police traffic-unit rolling gear case displaying glowing red traffic batons, neon safety vests, and breathalyzer kit"
+        }
+      ]
+    },
+    "c11_b02": {
+      "title": "취조실·유치장·과학수사(CSI) 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-interrog-table",
+          "nameKo": "경찰서 취조실 스틸 테이블 & 의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stark bolted stainless police interrogation table with 2 metal chairs, audio recorder, case folder, and spotlight pool"
+        },
+        {
+          "id": "mo2k-c11-mugshot-backdrop",
+          "nameKo": "머그샷 신장 측정 배경 & 카메라",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Classic lined height-chart police booking mugshot wall backdrop paired with a tripod camera and number slate"
+        },
+        {
+          "id": "mo2k-c11-jail-cell-bars",
+          "nameKo": "경찰서 유치장 철창문 & 칸막이",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy gunmetal-steel police holding-cell vertical bar partition with sliding lock door and food-tray slot"
+        },
+        {
+          "id": "mo2k-c11-jail-bunk-bench",
+          "nameKo": "유치장 철제 침상 & 담요",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bolted grey steel holding-cell bench bunk topped with a neatly folded olive-grey wool blanket and flat pillow"
+        },
+        {
+          "id": "mo2k-c11-oneway-obs-desk",
+          "nameKo": "취조실 관찰실 녹화·오디오 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark observation-room desk under a mirrored glass panel with twin recording monitors, audio mixer, and headphones"
+        },
+        {
+          "id": "mo2k-c11-fingerprint-kiosk",
+          "nameKo": "지문 채취·신원조회 라이브스캐너",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern police booking station digital fingerprint glass scanner unit with glowing cyan platen and slim monitor"
+        },
+        {
+          "id": "mo2k-c11-csi-evidence-kit",
+          "nameKo": "과학수사대(CSI) 현장감식 키트 & 마커",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Open aluminum forensic CSI briefcase surrounded by numbered yellow crime-scene evidence tents and dusting brush"
+        },
+        {
+          "id": "mo2k-c11-police-line-tape",
+          "nameKo": "폴리스라인 통제선 & 경광등 삼각대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of orange safety cones strung with bright yellow 'POLICE LINE' barrier tape beside a flashing amber beacon"
+        },
+        {
+          "id": "mo2k-c11-polygraph-desk",
+          "nameKo": "거짓말탐지기(폴리그래프) 검사대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact forensic examination table holding a multi-channel polygraph waveform recorder and sensor cuffs"
+        },
+        {
+          "id": "mo2k-c11-metal-detector-gt",
+          "nameKo": "청사·법원 입구 문형 금속탐지기",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walk-through grey security archway metal detector gate with glowing green/red zone indicators and tray table"
+        }
+      ]
+    },
+    "c11_b03": {
+      "title": "소방서·119 구조대 장비·출동 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-fire-gear-rack",
+          "nameKo": "소방서 방화복·헬멧 출동 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Red wire firehouse turnout-gear rack neatly hanging yellow-striped bunker coats, red helmets, and rubber fire boots"
+        },
+        {
+          "id": "mo2k-c11-fire-pole-brass",
+          "nameKo": "소방서 2층 출동용 황동 슬라이드봉",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Iconic gleaming vertical brass fire-station sliding pole anchored into a circular red-and-yellow floor landing pad"
+        },
+        {
+          "id": "mo2k-c11-scba-air-rack",
+          "nameKo": "소방용 공기호흡기(SCBA) 충전 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fire-station yellow cylinder storage rack loaded with high-pressure yellow SCBA air tanks and full-face masks"
+        },
+        {
+          "id": "mo2k-c11-fire-hose-dryer",
+          "nameKo": "소방호스 건조·보관 릴 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Red steel firehouse mobile hose rack stacked with neatly coiled white-and-crimson fire hoses and brass nozzles"
+        },
+        {
+          "id": "mo2k-c11-rescue-jaws-table",
+          "nameKo": "119 구조대 유압절단기·장비 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-steel firehouse rescue bench displaying hydraulic jaws-of-life spreader, circular rescue saw, axe, and rope coils"
+        },
+        {
+          "id": "mo2k-c11-fire-dispatch-brd",
+          "nameKo": "119 소방 상황판 & 출동 경보등",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fire-station wall dispatch board showing glowing city sector alarm map, unit status lights, and red bell strobe"
+        },
+        {
+          "id": "mo2k-c11-fire-ext-cabinet",
+          "nameKo": "건물 실내 옥내소화전함(빨강)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Recessed crimson indoor building fire-hydrant hose cabinet with red alarm beacon, push button, and hose reel icon"
+        },
+        {
+          "id": "mo2k-c11-hazmat-barrel-kit",
+          "nameKo": "화학구조대 방재키트 & 흡착포함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright yellow hazmat spill-response wheeled bin beside folded yellow protective chemical suit and hazard cones"
+        },
+        {
+          "id": "mo2k-c11-fire-bunk-dorm",
+          "nameKo": "소방서 대기실 2층 침대 & 비상등",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy navy-steel firehouse crew bunk bed with crisp red-stripe blankets and quick-step rubber boots below"
+        },
+        {
+          "id": "mo2k-c11-fire-helmet-shelf",
+          "nameKo": "소방 안전교육 마네킹·소화기 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Fire-safety training corner displaying three red fire extinguishers, demo smoke alarm, and safety instruction board"
+        }
+      ]
+    },
+    "c11_b04": {
+      "title": "법원 법정·판사석·변호인·배심원 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-judge-bench-lg",
+          "nameKo": "법정 판사석 대형 원목 법대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Imposing elevated dark-walnut courtroom judge's bench with brass balance-scales crest, wooden gavel, and microphone"
+        },
+        {
+          "id": "mo2k-c11-witness-stand",
+          "nameKo": "법정 증인석 박스 & 마이크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Paneled mahogany courtroom witness box with padded leather chair, gooseneck mic, and brass nameplate"
+        },
+        {
+          "id": "mo2k-c11-counsel-table-law",
+          "nameKo": "검사·변호인석 원목 테이블 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Formal walnut courtroom counsel table lined with thick law binders, leather briefcase, laptop, and two wooden armchairs"
+        },
+        {
+          "id": "mo2k-c11-court-pew-gallery",
+          "nameKo": "법정 방청석 원목 장의자(4인)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic polished oak courtroom spectator bench pew with carved end panels and burgundy seat cushion"
+        },
+        {
+          "id": "mo2k-c11-jury-box-2tier",
+          "nameKo": "법정 2단 배심원석 박스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Two-tier walnut courtroom jury box enclosed by low paneling with 6 leather swivel chairs and notepad ledge"
+        },
+        {
+          "id": "mo2k-c11-court-bar-rail",
+          "nameKo": "법정 원목 방청 구분 난간 & 문",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic dark-wood courtroom balustrade rail with twin brass-hinged swinging center gates separating the bar"
+        },
+        {
+          "id": "mo2k-c11-court-seal-emblem",
+          "nameKo": "법정 벽면 사법부 저울 문장 부조",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dignified circular gold-and-walnut courtroom wall emblem featuring the balanced Scales of Justice"
+        },
+        {
+          "id": "mo2k-c11-stenographer-desk",
+          "nameKo": "법원 속기사 속기키보드 데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact courtroom clerk & stenographer desk holding a tripod steno machine, slim monitor, and stamp pad"
+        },
+        {
+          "id": "mo2k-c11-law-bookshelf-set",
+          "nameKo": "법률사무소 육법전서·판례집 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall mahogany law-firm bookcase densely lined with matching burgundy & navy gold-stamped legal volumes"
+        },
+        {
+          "id": "mo2k-c11-gavel-scales-ped",
+          "nameKo": "판사봉·정의의 저울 장식 협탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Walnut judicial side pedestal displaying a gleaming brass Scales of Justice statue beside a wooden gavel block"
+        }
+      ]
+    },
+    "c11_b05": {
+      "title": "은행 창구·ATM·대형 금고실 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-bank-teller-cnt",
+          "nameKo": "은행 2구 방탄유리 텔러 창구",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Refined marble-and-walnut bank teller counter with tall clear security glass screen, speak-through vents, and cash trays"
+        },
+        {
+          "id": "mo2k-c11-atm-machine-single",
+          "nameKo": "은행 365코너 ATM 현금인출기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic royal-blue and silver bank ATM kiosk with glowing cyan touch screen, metal keypad, card slot, and cash dispenser"
+        },
+        {
+          "id": "mo2k-c11-atm-booth-twin",
+          "nameKo": "은행 2연식 ATM 부스 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated dual-bay bank ATM wall alcove framed with privacy dividers and glowing 'ATM' header bar"
+        },
+        {
+          "id": "mo2k-c11-bank-vault-door",
+          "nameKo": "은행 지하 대형 원형 강철 금고문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive brushed-steel bank vault circular door framed in reinforced steel with gleaming brass spoked lock wheel & bolts"
+        },
+        {
+          "id": "mo2k-c11-deposit-box-wall",
+          "nameKo": "은행 대여금고 스텐 사물함 벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of gleaming brushed-steel bank safe-deposit boxes with dual keyholes and one pulled-out metal strongbox"
+        },
+        {
+          "id": "mo2k-c11-bank-queue-kiosk",
+          "nameKo": "은행 번호표 발권기 & 대기전광판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek navy-and-white bank lobby ticket dispenser kiosk printing numbered white slips beside a red LED counter display"
+        },
+        {
+          "id": "mo2k-c11-bank-slip-desk",
+          "nameKo": "은행 입출금 전표 작성 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Standing wood-and-glass bank lobby writing desk stocked with deposit slips, chained ballpoint pens, and waste slot"
+        },
+        {
+          "id": "mo2k-c11-cash-counter-tbl",
+          "nameKo": "은행 화폐계수기·지폐다발 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Back-office bank cash-handling cart holding an electric bill-counting machine, banded stacks of crisp banknotes, and coin rolls"
+        },
+        {
+          "id": "mo2k-c11-forex-rate-board",
+          "nameKo": "은행 벽걸이 실시간 환율 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp dark-navy LED currency exchange rate board glowing amber/green rates for USD, EUR, JPY, and GBP"
+        },
+        {
+          "id": "mo2k-c11-gold-bullion-cart",
+          "nameKo": "금고실 골드바·현금수송 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy-duty steel vault trolley neatly stacked with gleaming gold bullion bars and sealed navy armored cash bags"
+        }
+      ]
+    },
+    "c11_b06": {
+      "title": "우체국·택배물류창구·관공서 민원실 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-post-counter-red",
+          "nameKo": "우체국 접수·소포 저울 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp crimson-and-white post office service counter with built-in digital parcel scale, slim monitor, and stamp tray"
+        },
+        {
+          "id": "mo2k-c11-post-pack-table",
+          "nameKo": "우체국 택배 포장대(박스·테이프)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Post-office self-packing station stocked with red-printed official parcel boxes, tape dispenser, scissors, and bubble wrap"
+        },
+        {
+          "id": "mo2k-c11-post-po-boxes",
+          "nameKo": "우체국 개인 사서함 벽면(P.O. Box)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic grid of brass-and-steel post-office P.O. Box lockers with small numbered glass windows showing envelopes inside"
+        },
+        {
+          "id": "mo2k-c11-post-mail-cage",
+          "nameKo": "우체국 소포·우편물 롤테이너 케이지",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Wheeled red-mesh postal sorting roll-cage piled high with taped cardboard parcels and canvas mail sacks"
+        },
+        {
+          "id": "mo2k-c11-mailbox-red-kr",
+          "nameKo": "우체국 앞 빨간 우체통(스탠드형)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic bright-crimson standing street postbox with twin mail slots, rounded weather hood, and white postal emblem"
+        },
+        {
+          "id": "mo2k-c11-civic-desk-gov",
+          "nameKo": "주민센터·구청 민원발급 창구",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welcoming oak-and-blue municipal citizen-service counter with dual slim screens, glass divider, and 'CIVIL SERVICE' header"
+        },
+        {
+          "id": "mo2k-c11-civic-doc-kiosk",
+          "nameKo": "주민센터 무인민원발급기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Official sky-blue and white government unattended certificate kiosk with fingerprint reader, screen, and paper tray"
+        },
+        {
+          "id": "mo2k-c11-voting-booth-2p",
+          "nameKo": "선거 투표소 기표대 2연식",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pair of clean white-and-navy civic election privacy voting booths with curtain flaps and ballot stamp ledge"
+        },
+        {
+          "id": "mo2k-c11-ballot-box-seal",
+          "nameKo": "선거 투표함 & 참관인 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Official reinforced white-and-blue locked civic election ballot box with red security seal and top paper slot"
+        },
+        {
+          "id": "mo2k-c11-civic-brochure-rk",
+          "nameKo": "관공서 행정안내 팸플릿 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Clean metal municipal lobby literature stand neatly stocked with colorful public-service guides and city maps"
+        }
+      ]
+    },
+    "c11_b07": {
+      "title": "시의회·청사 회의·기자회견·대사관 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-press-podium-mics",
+          "nameKo": "청사 브리핑룸 기자회견 연단",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Official navy-and-wood government press briefing lectern clustered with 5 broadcast microphones and city crest"
+        },
+        {
+          "id": "mo2k-c11-press-backdrop-w",
+          "nameKo": "기자회견장 공식 포토월 백드롭",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Crisp royal-blue official municipal press-conference step-and-repeat backdrop wall flanked by twin standing flags"
+        },
+        {
+          "id": "mo2k-c11-council-desk-arc",
+          "nameKo": "시의회 의원석 명패·마이크 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Formal walnut city-council chamber desk row with 3 brass member nameplates, gooseneck microphones, and voting buttons"
+        },
+        {
+          "id": "mo2k-c11-mayor-desk-hall",
+          "nameKo": "시장실·기관장 접견 탁자 & 국기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dignified municipal hall diplomatic reception table with two cream armchairs, tea service, and mini desk flags"
+        },
+        {
+          "id": "mo2k-c11-embassy-crest-pd",
+          "nameKo": "대사관·영사관 비자 접수 창구",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Secure marble-and-glass embassy visa window with document pass-through tray, passport stack, and crest seal"
+        },
+        {
+          "id": "mo2k-c11-security-xray-cv",
+          "nameKo": "청사·대사관 입구 X-ray 가방검색대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Civic building security baggage X-ray tunnel with dark lead curtains, conveyor rollers, and glowing orange-blue scan monitor"
+        },
+        {
+          "id": "mo2k-c11-archive-scroll-cb",
+          "nameKo": "시청 기록보존소 토지대장 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-density municipal records steel rolling archive shelf packed with dated ledger binders and rolled cadastral maps"
+        },
+        {
+          "id": "mo2k-c11-city-diorama-case",
+          "nameKo": "시청 로비 도시개발 디오라마 유리관",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated glass civic exhibition table showcasing a miniature urban-planning model with tiny buildings, roads, and river"
+        },
+        {
+          "id": "mo2k-c11-diploma-honor-wl",
+          "nameKo": "청사 명예의 전당·역대기관장 액자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Formal wood-paneled hall of honor wall featuring framed official portraits and brass commemorative plaques"
+        },
+        {
+          "id": "mo2k-c11-ribbon-cut-stand",
+          "nameKo": "관공서 개관식 테이프커팅 기둥 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of gold ceremonial stanchions stretching a wide crimson satin ribbon with rosette bows and golden scissors tray"
+        }
+      ]
+    },
+    "c11_b08": {
+      "title": "부동산·세무서·변호사·금융 상담실 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-realtor-window-ls",
+          "nameKo": "공인중개사 매물 시세 안내보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brightly illuminated Korean real-estate office window display tiled with apartment floorplan cards and price tags"
+        },
+        {
+          "id": "mo2k-c11-realtor-desk-map",
+          "nameKo": "부동산 중개사 상담 책상 & 지적도",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Real-estate agency consultation desk spread with color neighborhood zoning map, contract folder, stamp, and monitor"
+        },
+        {
+          "id": "mo2k-c11-bank-loan-booth",
+          "nameKo": "은행 프라이빗 자산관리(PB) 상담대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Upscale walnut-and-cream private banking consultation desk with two leather guest chairs, tablet, and coffee service"
+        },
+        {
+          "id": "mo2k-c11-insurance-desk",
+          "nameKo": "세무·회계사무소 결산 장부 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Accountant desk stocked with paper-roll desktop calculator, neat receipt binders, slim spreadsheet monitor, and rubber stamps"
+        },
+        {
+          "id": "mo2k-c11-notary-seal-desk",
+          "nameKo": "공증사무소 인감·도장 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional-modern legal notary counter holding brass embossing seal press, red ink pad, certificate tubes, and wax stamp"
+        },
+        {
+          "id": "mo2k-c11-pawnshop-cage",
+          "nameKo": "전당포·환전소 철창 쇼케이스 카운터",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gritty urban currency-exchange & pawnshop security glass counter displaying gold watches, cameras, and exchange sign"
+        },
+        {
+          "id": "mo2k-c11-stock-ticker-wall",
+          "nameKo": "증권사 객장 대형 주가 시세전광판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek dark securities brokerage wall board flashing crisp red-up and blue-down stock indices and scrolling ticker line"
+        },
+        {
+          "id": "mo2k-c11-atm-outdoor-kiosk",
+          "nameKo": "거리 독립형 유리 부스 ATM",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact glass-and-blue standalone sidewalk ATM shelter kiosk with illuminated top canopy and security mirror"
+        },
+        {
+          "id": "mo2k-c11-key-safe-realtor",
+          "nameKo": "부동산·관리사무소 열쇠 보관함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wall-mounted open steel key cabinet organized with rows of color-tagged apartment and office keys"
+        },
+        {
+          "id": "mo2k-c11-coin-exchange-m",
+          "nameKo": "은행 동전교환기·지폐교환기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brushed-steel and blue bank lobby automatic coin-sorting and bill-changer kiosk with coin hopper tray"
+        }
+      ]
+    },
+    "c11_b09": {
+      "title": "경비실·방재실·재난대피·민방위 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-guard-booth-sm",
+          "nameKo": "아파트·주차장 경비초소 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact blue-and-white security guard booth with sliding service window, small desk monitor, and roof strobe lamp"
+        },
+        {
+          "id": "mo2k-c11-cctv-bms-console",
+          "nameKo": "빌딩 방재실 CCTV·화재수신반",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Building control-room steel fire-alarm annunciator panel & 4-way CCTV security desk glowing red/green indicator lamps"
+        },
+        {
+          "id": "mo2k-c11-parking-boom-gate",
+          "nameKo": "주차장 자동 차단기 바 & 정산기",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Yellow-and-black striped motorized parking-lot barrier gate arm beside a grey license-plate payment bollard"
+        },
+        {
+          "id": "mo2k-c11-emergency-shelter",
+          "nameKo": "민방위·지하철 비상구호장비함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow-and-green subway/civic civil-defense locker glass cabinet packed with gas masks, flashlights, and mega-phone"
+        },
+        {
+          "id": "mo2k-c11-sandbag-flood-st",
+          "nameKo": "수해방지 모래주머니·양수기 거치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked beige flood-barrier sandbags beside a compact yellow municipal emergency water-pump box"
+        },
+        {
+          "id": "mo2k-c11-snow-salt-bin",
+          "nameKo": "제설함(염화칼슘·제설삽 보관함)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic bright-yellow Korean sidewalk winter de-icing salt storage chest with red label and leaning snow shovel"
+        },
+        {
+          "id": "mo2k-c11-parcel-locker-ap",
+          "nameKo": "아파트·동네 무인택배함 락커",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern orange-and-white smart community parcel locker bank with center touchscreen terminal and varied package doors"
+        },
+        {
+          "id": "mo2k-c11-apt-intercom-box",
+          "nameKo": "공동현관 로비폰 & 우편함 벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed-aluminum apartment entrance numbered mailbox cluster beside a glowing keypad video intercom panel"
+        },
+        {
+          "id": "mo2k-c11-siren-pole-civic",
+          "nameKo": "재난경보 옥외 스피커 폴대",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall galvanized municipal emergency warning speaker pole topped with 4 directional horn sirens and solar panel"
+        },
+        {
+          "id": "mo2k-c11-defib-kiosk-pub",
+          "nameKo": "공공장소 스탠드형 AED·비상벨",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Freestanding bright green-and-white public emergency AED station with red panic-call button and blue roof strobe"
+        }
+      ]
+    },
+    "c11_b10": {
+      "title": "공공기관 상징·보안·안내·소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c11-police-cone-sign",
+          "nameKo": "경찰서 입구 표지판 & 방범벨",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Illuminated navy-and-yellow standing 'POLICE' street sign pillar with blue beacon lamp on top"
+        },
+        {
+          "id": "mo2k-c11-cctv-pole-cam",
+          "nameKo": "방범용 CCTV 카메라 & 비상벨 기둥",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Urban crime-prevention pole mounting twin white dome/bullet CCTV cameras, glowing blue night LED, and yellow SOS bell"
+        },
+        {
+          "id": "mo2k-c11-money-bag-brief",
+          "nameKo": "현금가방·수갑·서류봉투 수사소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Crime-drama vignette: brushed aluminum briefcase cracked open revealing green bills, silver handcuffs, and 'TOP SECRET' file"
+        },
+        {
+          "id": "mo2k-c11-crowd-barricade",
+          "nameKo": "경찰·집회용 철제 질서유지 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Galvanized steel interlocking police crowd-control metal barricade fence with yellow reflective stripe"
+        },
+        {
+          "id": "mo2k-c11-lost-bike-sign",
+          "nameKo": "관공서 화강암 머릿돌·청사 표석",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished grey granite municipal monument entrance stone engraved with gold civic emblem and small shrub base"
+        },
+        {
+          "id": "mo2k-c11-civic-clock-plz",
+          "nameKo": "시청 광장 4면 원형 기둥 시계",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Classic dark-bronze civic plaza standing post clock with crisp white circular dial and ornamental brackets"
+        },
+        {
+          "id": "mo2k-c11-suggestion-box",
+          "nameKo": "민원실 시민 건의함·청원함 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean wooden-and-acrylic civic lobby suggestion box on pedestal with top slot, pen, and comment cards"
+        },
+        {
+          "id": "mo2k-c11-flag-stand-3",
+          "nameKo": "청사 로비 3연식 국기·시기 게양대",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Ceremonial trio of tall indoor brass flagpoles displaying crisp draped national, city, and agency banners"
+        },
+        {
+          "id": "mo2k-c11-guard-dog-house",
+          "nameKo": "경찰견 K9 이동 켄넬 & 훈련장비",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy-duty navy-and-steel K9 police-dog ventilated transport kennel beside a leather leash and food bowl"
+        },
+        {
+          "id": "mo2k-c11-weather-aqi-kiosk",
+          "nameKo": "공공 미세먼지·날씨 LED 안내탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern civic plaza standing air-quality & weather LED totem glowing smiling green AQI icon and temperature readout"
+        }
+      ]
+    }
+  }
+}

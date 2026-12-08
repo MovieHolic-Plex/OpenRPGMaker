@@ -1,0 +1,857 @@
+{
+  "category": "c04_bath_spa",
+  "nameKo": "욕실·세면·스파·사우나",
+  "total": 100,
+  "batches": {
+    "c04_b01": {
+      "title": "세면대·거울장·하부장 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-vanity-sink-wood",
+          "nameKo": "원목 욕실 세면대장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak floating bathroom vanity cabinet with crisp white ceramic vessel basin, brass faucet, soap pump"
+        },
+        {
+          "id": "mo2k-c04-vanity-sink-dbl",
+          "nameKo": "호텔식 더블 세면대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Luxury veined-marble double bathroom vanity with two undermount sinks, folded white towels, and dark wood drawers"
+        },
+        {
+          "id": "mo2k-c04-pedestal-sink",
+          "nameKo": "도기 스탠드 세면대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic glossy white porcelain pedestal bathroom sink with chrome faucet and bar soap"
+        },
+        {
+          "id": "mo2k-c04-mirror-cab-led",
+          "nameKo": "LED 조명 욕실 거울장",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern matte-white bathroom medicine mirror cabinet with warm backlit halo glow along edges"
+        },
+        {
+          "id": "mo2k-c04-mirror-round-bath",
+          "nameKo": "라운드 욕실 벽거울 & 선반",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slim brass-rimmed circular bathroom mirror above a tiny glass shelf with toothbrush cup and cleanser"
+        },
+        {
+          "id": "mo2k-c04-linen-tower-tall",
+          "nameKo": "욕실 슬림 수건 수납장",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall narrow white bathroom linen cabinet with open shelves holding rolled sage and cream bath towels"
+        },
+        {
+          "id": "mo2k-c04-sink-corner-mini",
+          "nameKo": "원룸 미니 코너 세면대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact ceramic corner hand-wash basin with chrome tap and hand towel ring"
+        },
+        {
+          "id": "mo2k-c04-counter-terrazzo",
+          "nameKo": "테라조 탑 욕실 하부장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trendy speckled terrazzo bathroom sink vanity with matte-black faucet and pastel ceramic tray"
+        },
+        {
+          "id": "mo2k-c04-over-toilet-rack",
+          "nameKo": "변기 위 3단 수납 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open white-metal over-the-toilet bathroom space-saver shelf stocked with toilet paper rolls and baskets"
+        },
+        {
+          "id": "mo2k-c04-mirror-sliding-kr",
+          "nameKo": "한국형 슬라이딩 욕실장",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Standard Korean apartment wide mirrored sliding upper bathroom cabinet with clean diagonal glass sheen"
+        }
+      ]
+    },
+    "c04_b02": {
+      "title": "욕조·샤워부스·히노키탕 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-bathtub-freestand",
+          "nameKo": "프리탠딩 타원형 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculptural glossy white freestanding oval soaking tub filled with bubbly turquoise-tinted water and gold floor tap"
+        },
+        {
+          "id": "mo2k-c04-bathtub-builtin",
+          "nameKo": "빌트인 타일 욕조(커튼)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Built-in modern tiled bathtub with wooden bath caddy tray holding book, candle, and rubber duck"
+        },
+        {
+          "id": "mo2k-c04-bathtub-clawfoot",
+          "nameKo": "빈티지 발굽 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic white enamel roll-top clawfoot bathtub on brass lion-paw feet with handheld telephone shower"
+        },
+        {
+          "id": "mo2k-c04-bathtub-jacuzzi",
+          "nameKo": "대형 월풀 스파 욕조",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Luxury built-in corner whirlpool Jacuzzi tub with bubbling cyan water jets, headrest pillows, and control keypad"
+        },
+        {
+          "id": "mo2k-c04-bathtub-hinoki",
+          "nameKo": "편백나무 히노키 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional-modern Japanese/Korean fragrant cedar hinoki wooden soaking tub steaming with warm water and wooden ladle"
+        },
+        {
+          "id": "mo2k-c04-shower-glass-booth",
+          "nameKo": "강화유리 샤워부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Frameless clear-glass walk-in shower enclosure with chrome rain showerhead, niche bottles, and tiled floor drain"
+        },
+        {
+          "id": "mo2k-c04-shower-black-grid",
+          "nameKo": "블랙 격자 샤워 파티션",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Industrial matte-black grid-frame glass shower booth with brass rain shower and warm tile interior"
+        },
+        {
+          "id": "mo2k-c04-shower-column-pan",
+          "nameKo": "레인샤워 수전 패널",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wall-mounted brushed-steel hydromassage shower column with overhead rain head, body jets, and hand wand"
+        },
+        {
+          "id": "mo2k-c04-bath-tray-caddy",
+          "nameKo": "욕조 우드 배스 트레이",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Extendable bamboo bathtub bridge tray holding wine glass, scented candle, book, and bath sponge"
+        },
+        {
+          "id": "mo2k-c04-outdoor-onsen-tub",
+          "nameKo": "노천탕 돌 욕조(스파)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Natural slate stone soaking spa tub filled with steaming blue-green mineral water and bamboo water spout"
+        }
+      ]
+    },
+    "c04_b03": {
+      "title": "변기·비데·위생 설비 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-toilet-bidet-kr",
+          "nameKo": "한국형 스마트 비데 변기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern glossy white one-piece Korean smart bidet toilet with side control panel and glowing blue LED"
+        },
+        {
+          "id": "mo2k-c04-toilet-tankless",
+          "nameKo": "직수형 일체형 도기 변기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ultra-sleek minimalist curved tankless white ceramic toilet with metallic flush button"
+        },
+        {
+          "id": "mo2k-c04-toilet-wall-hung",
+          "nameKo": "호텔식 벽걸이 변기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Contemporary wall-mounted white ceramic toilet beneath a matte-slate recessed dual-flush plate"
+        },
+        {
+          "id": "mo2k-c04-urinal-modern",
+          "nameKo": "공용 센서형 소변기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean commercial white ceramic wall-hung urinal with chrome infrared auto-flush sensor"
+        },
+        {
+          "id": "mo2k-c04-toilet-stall-part",
+          "nameKo": "공용 화장실 칸막이 문",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern matte-grey commercial restroom cubicle partition door with red/green occupancy indicator lock"
+        },
+        {
+          "id": "mo2k-c04-hand-dryer-jet",
+          "nameKo": "고속 제트 핸드드라이어",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial Dyson-style silver-and-white high-speed vertical air-blade hand dryer mounted on wall"
+        },
+        {
+          "id": "mo2k-c04-tp-stand-holder",
+          "nameKo": "스탠드 휴지걸이 & 예비롤",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Matte-black standing bathroom toilet-paper dispenser pole storing 3 spare white rolls at base"
+        },
+        {
+          "id": "mo2k-c04-toilet-brush-bin",
+          "nameKo": "욕실 휴지통 & 솔 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Matching brushed-steel lidded mini bathroom wastebasket beside cylindrical toilet brush holder"
+        },
+        {
+          "id": "mo2k-c04-baby-changing-tbl",
+          "nameKo": "벽접이식 기저귀 교환대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Public restroom cream-white wall-mounted fold-down baby changing station with safety strap"
+        },
+        {
+          "id": "mo2k-c04-paper-towel-disp",
+          "nameKo": "벽걸이 페이퍼타월 디스펜서",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless steel restroom wall paper-towel dispenser with crisp white sheet peeking out"
+        }
+      ]
+    },
+    "c04_b04": {
+      "title": "수건·욕실 매트·세면 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-towel-warmer-rail",
+          "nameKo": "벽걸이 온열 수건건조대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heated brushed-gold ladder towel warmer rail draped with fluffy cream and sage folded bath towels"
+        },
+        {
+          "id": "mo2k-c04-towel-rack-stand",
+          "nameKo": "스탠드 원목 수건 걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Freestanding 2-bar bamboo bathroom towel stand holding striped navy and oatmeal bath sheets"
+        },
+        {
+          "id": "mo2k-c04-bath-mat-diatom",
+          "nameKo": "규조토 발판 매트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer pale-grey grooved diatomaceous earth stone bath mat with crisp bevel"
+        },
+        {
+          "id": "mo2k-c04-bath-mat-waffle",
+          "nameKo": "코튼 와플 욕실 발매트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer plush textured cream-and-sage waffle-weave cotton bath rug"
+        },
+        {
+          "id": "mo2k-c04-scale-smart-body",
+          "nameKo": "스마트 인바디 체중계",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat sleek tempered-white glass smart digital body-fat scale with glowing cyan weight readout"
+        },
+        {
+          "id": "mo2k-c04-bath-stool-wood",
+          "nameKo": "편백 욕실 의자 & 대야",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Japanese/Korean hinoki wood bath stool paired with matching wooden washbowl and folded cloth"
+        },
+        {
+          "id": "mo2k-c04-shower-caddy-tier",
+          "nameKo": "코너 3단 욕실 선반",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim stainless steel 3-tier shower corner caddy stocked with shampoo, conditioner, and body wash pumps"
+        },
+        {
+          "id": "mo2k-c04-bath-slippers-pair",
+          "nameKo": "욕실 미끄럼방지 슬리퍼",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer pair of perforated pastel-blue EVA bathroom drainage slippers"
+        },
+        {
+          "id": "mo2k-c04-towel-basket-roll",
+          "nameKo": "롤 타월 라탄 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Woven basket neatly filled with 4 tightly rolled fluffy white spa towels"
+        },
+        {
+          "id": "mo2k-c04-robe-hook-wall",
+          "nameKo": "벽걸이 샤워가운 & 수건",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wooden wall peg rail holding a plush white waffle bathrobe and pastel hand towel"
+        }
+      ]
+    },
+    "c04_b05": {
+      "title": "사우나·찜질방·목욕탕 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-sauna-stove-rocks",
+          "nameKo": "핀란드식 사우나 스토브",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black electric sauna heater heaped with glowing hot dark volcanic stones and rising white steam wisps"
+        },
+        {
+          "id": "mo2k-c04-sauna-bench-2tier",
+          "nameKo": "편백 2단 사우나 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm slatted cedar 2-tier dry sauna stepped wooden seating bench with soft under-step glow"
+        },
+        {
+          "id": "mo2k-c04-sauna-bucket-ladle",
+          "nameKo": "사우나 나무 물통 & 국자",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Classic banded cedar sauna water bucket with long wooden ladle and hourglass timer"
+        },
+        {
+          "id": "mo2k-c04-sauna-door-glass",
+          "nameKo": "사우나 강화유리 도어",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Warm cedar-framed tinted glass dry-sauna entrance door with vertical wooden bar handle"
+        },
+        {
+          "id": "mo2k-c04-jjimjil-salt-wall",
+          "nameKo": "히말라야 소금벽 조명판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Backlit glowing amber-pink Himalayan salt-brick thermal therapy sauna wall panel"
+        },
+        {
+          "id": "mo2k-c04-jjimjil-lounger",
+          "nameKo": "찜질방 편백 베개·매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flat floor-layer quilted jjimjilbang lounge mat with wooden block pillow and folded orange towel"
+        },
+        {
+          "id": "mo2k-c04-bathhouse-faucet",
+          "nameKo": "목욕탕 좌식 샤워 수전",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Public bathhouse tiled low washing station with mirror, dual faucet taps, plastic stool, and green scrub towel"
+        },
+        {
+          "id": "mo2k-c04-bathhouse-locker",
+          "nameKo": "목욕탕·스파 6칸 락커",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm oak-and-white numbered bathhouse changing-room lockers with wrist-key bands"
+        },
+        {
+          "id": "mo2k-c04-ice-room-fountain",
+          "nameKo": "스파 얼음방 아이스 볼",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated tiled cool-down spa basin piled high with sparkling crushed ice"
+        },
+        {
+          "id": "mo2k-c04-cold-plunge-tub",
+          "nameKo": "냉탕 원형 1인 플런지",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek dark-cedar and steel cylindrical cold-plunge recovery tub filled with crisp icy-blue water"
+        }
+      ]
+    },
+    "c04_b06": {
+      "title": "스파·마사지·에스테틱 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-massage-bed-spa",
+          "nameKo": "스파 아로마 마사지 베드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cushioned cream spa massage table with face-cradle cutout, warm wood legs, lower towel shelf, and folded runner"
+        },
+        {
+          "id": "mo2k-c04-facial-steamer",
+          "nameKo": "에스테틱 페이셜 스티머",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling white-and-chrome aesthetician facial ozone steamer with articulated magnifying arm and fine mist"
+        },
+        {
+          "id": "mo2k-c04-hot-stone-warmer",
+          "nameKo": "핫스톤 테라피 워머장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm bamboo spa cart topped with matte-black electric hot-stone warmer filled with glossy basalt stones and oils"
+        },
+        {
+          "id": "mo2k-c04-towel-steamer-cab",
+          "nameKo": "온장고 핫타월 캐비닛",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact cream countertop spa hot-towel warmer cabinet with glass window showing neatly rolled white towels"
+        },
+        {
+          "id": "mo2k-c04-foot-spa-chair",
+          "nameKo": "족욕·페디큐어 스파 체어",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Plush cream leather pedicure throne chair with glowing recessed turquoise foot-soak basin in front"
+        },
+        {
+          "id": "mo2k-c04-foot-bath-wood",
+          "nameKo": "편백나무 족욕기 통",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Deep banded wooden foot-soak tub steaming with warm herbal water and floating flower petals"
+        },
+        {
+          "id": "mo2k-c04-aroma-oil-display",
+          "nameKo": "아로마 에센셜오일 진열장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tiered walnut spa wall/counter display stocked with amber glass essential oil bottles and ceramic diffuser"
+        },
+        {
+          "id": "mo2k-c04-skin-analyzer-cart",
+          "nameKo": "피부관리 초음파 장비카트",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek white rolling aesthetician cart with compact screen monitor and handheld LED skin-therapy wands"
+        },
+        {
+          "id": "mo2k-c04-spa-water-disp",
+          "nameKo": "디톡스 레몬워터 디스펜서",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clear glass beverage dispenser jar filled with sliced lemon & cucumber infused water on oak stand with cups"
+        },
+        {
+          "id": "mo2k-c04-spa-reception-bell",
+          "nameKo": "스파 웰컴 티·타월 데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Serene travertine-stone spa reception counter with orchid pot, gong bell, and chilled welcome tea"
+        }
+      ]
+    },
+    "c04_b07": {
+      "title": "네일·뷰티 케어·그루밍 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-nail-table-lamp",
+          "nameKo": "네일아트 시술 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white manicure desk with padded wrist rest, UV gel curing lamp, nail polish bottles, and sleek task light"
+        },
+        {
+          "id": "mo2k-c04-nail-polish-wall",
+          "nameKo": "벽걸이 네일컬러 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slim 4-row acrylic wall rack packed with rainbow pastel and crimson nail polish bottles"
+        },
+        {
+          "id": "mo2k-c04-led-mask-stand",
+          "nameKo": "LED 피부관리 마스크 거치",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Futuristic matte-white home LED light-therapy face mask resting on a glowing gold display stand"
+        },
+        {
+          "id": "mo2k-c04-makeup-trolley-pro",
+          "nameKo": "메이크업 아티스트 트롤리",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling aluminum-trimmed black cosmetic train case open on top showing eyeshadow palettes and brushes"
+        },
+        {
+          "id": "mo2k-c04-wax-warmer-cart",
+          "nameKo": "왁싱·스킨케어 트롤리",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling 3-tier white aesthetician cart holding wax warmer pot, cotton jars, and pastel lotion bottles"
+        },
+        {
+          "id": "mo2k-c04-shaving-stand-lux",
+          "nameKo": "클래식 쉐이빙 브러시 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Chrome shaving stand holding safety razor, badger brush, and ceramic lather bowl"
+        },
+        {
+          "id": "mo2k-c04-uv-sterilizer-box",
+          "nameKo": "미용도구 UV 살균 소독기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact white spa UV sanitizer box glowing soft violet through tinted front door"
+        },
+        {
+          "id": "mo2k-c04-eye-lash-bed",
+          "nameKo": "속눈썹·브로우 리클라이너",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush blush-pink velvet lash-extension lounge recliner chair with arched ring-light beside it"
+        },
+        {
+          "id": "mo2k-c04-paraffin-bath",
+          "nameKo": "파라핀 핸드스파 배스",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact pastel-white electric paraffin wax hand-care bath unit with glowing temp dial"
+        },
+        {
+          "id": "mo2k-c04-spa-candle-stones",
+          "nameKo": "스파 캔들·조약돌·난초",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Zen spa vignette of stacked smooth black river stones, glowing ivory pillar candle, and pink orchid bloom"
+        }
+      ]
+    },
+    "c04_b08": {
+      "title": "파우더룸·탈의실·라커 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-powder-counter-3x",
+          "nameKo": "공용 파우더룸 화장대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide marble powder-room counter with two round backlit wall mirrors, tissue boxes, and hairdryers"
+        },
+        {
+          "id": "mo2k-c04-changing-bench-wd",
+          "nameKo": "탈의실 원목 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sturdy warm-oak slatted locker-room changing bench with clean 5px top and black steel legs"
+        },
+        {
+          "id": "mo2k-c04-locker-bank-4col",
+          "nameKo": "스파·헬스장 4열 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean matte-white and birch 4-column modern spa changing lockers with digital keypads"
+        },
+        {
+          "id": "mo2k-c04-towel-return-bin",
+          "nameKo": "사용 수건 반납함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wood-grain spa towel-drop chute cabinet with top slot and visible white towel hamper inside"
+        },
+        {
+          "id": "mo2k-c04-hairdryer-wall-bay",
+          "nameKo": "파우더룸 드라이기 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted oak powder station with dual chrome hairdryers, combs, and skincare pumps"
+        },
+        {
+          "id": "mo2k-c04-body-dryer-plate",
+          "nameKo": "스탠딩 바디드라이어 발판",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Modern white circular step-on full-body warm-air dryer pad with subtle glowing ring"
+        },
+        {
+          "id": "mo2k-c04-privacy-curtain-sp",
+          "nameKo": "탈의실 커튼 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Curved ceiling-track sage linen privacy changing curtain partially drawn showing bench inside"
+        },
+        {
+          "id": "mo2k-c04-shoe-locker-spa",
+          "nameKo": "목욕탕·스파 신발장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of 12 compact wooden spa entrance shoe cubbies with brass number tags and keys"
+        },
+        {
+          "id": "mo2k-c04-drink-cooler-spa",
+          "nameKo": "찜질방 식혜·구운계란 매대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact wooden spa snack counter displaying chilled sweet sikhye bottles and woven basket of brown roasted eggs"
+        },
+        {
+          "id": "mo2k-c04-weigh-height-mach",
+          "nameKo": "신장·체중 자동 측정기",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Clinical-modern white automatic height-and-weight stadiometer platform with vertical column and digital readout"
+        }
+      ]
+    },
+    "c04_b09": {
+      "title": "욕실 배관·환기·난방·안전 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-bath-vent-fan",
+          "nameKo": "욕실 환풍기·히터 패널",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Clean matte-white square bathroom exhaust fan and warm-air dryer grille"
+        },
+        {
+          "id": "mo2k-c04-grab-bar-safety",
+          "nameKo": "욕실 안전 손잡이 바",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Sturdy brushed-stainless L-shaped wall-mounted accessibility safety grab bar"
+        },
+        {
+          "id": "mo2k-c04-shower-chair-care",
+          "nameKo": "욕실 미끄럼방지 샤워의자",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Clean white perforated ergonomic bath/shower seat on aluminum legs with rubber tips"
+        },
+        {
+          "id": "mo2k-c04-water-heater-tank",
+          "nameKo": "전기 온수기 탱크",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cylindrical white wall/floor electric storage water heater tank with temperature dial and copper valves"
+        },
+        {
+          "id": "mo2k-c04-soap-disp-wall",
+          "nameKo": "벽걸이 3구 샴푸 디스펜서",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Triple clear-and-black wall-mounted hotel shower pump dispensers for shampoo, conditioner, and body wash"
+        },
+        {
+          "id": "mo2k-c04-bath-shelf-glass",
+          "nameKo": "강화유리 욕실 벽선반",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim tempered-glass wall shelf with chrome guard rail holding skincare jars and facial foam"
+        },
+        {
+          "id": "mo2k-c04-floor-drain-tile",
+          "nameKo": "욕실 트렌치 배수구",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer brushed stainless linear shower trench drain grate flush in tile"
+        },
+        {
+          "id": "mo2k-c04-laundry-chute-bath",
+          "nameKo": "욕실 벽면 빨래 투입구",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean recessed stainless steel wall laundry-chute flap door with subtle handle"
+        },
+        {
+          "id": "mo2k-c04-first-aid-bath",
+          "nameKo": "욕실 구급함 벽장",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Crisp white enameled wall first-aid medicine box with bold red cross emblem"
+        },
+        {
+          "id": "mo2k-c04-humidistat-panel",
+          "nameKo": "스마트 욕실 난방 조절기",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sleek matte-black flush wall digital thermostat & floor-heating controller with amber temp numbers"
+        }
+      ]
+    },
+    "c04_b10": {
+      "title": "욕실·스파 데코 & 아로마 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c04-bath-bomb-jar",
+          "nameKo": "입욕제 배스밤 유리병",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Large clear apothecary glass jar filled with colorful pastel pink, lavender, and mint bath bombs"
+        },
+        {
+          "id": "mo2k-c04-loofah-brush-set",
+          "nameKo": "천연 수세미·바디브러시",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Small oak bathroom tray holding long-handled wooden dry brush, natural sea sponge, and handmade soap"
+        },
+        {
+          "id": "mo2k-c04-plant-bath-fern",
+          "nameKo": "욕실 습도 식물 보스턴고사리",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Lush cascading green Boston fern thriving in a matte-white hanging/standing ceramic bathroom planter"
+        },
+        {
+          "id": "mo2k-c04-plant-eucalyptus",
+          "nameKo": "유칼립투스 유리 화병",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Amber glass cylinder vase holding fresh silvery-green eucalyptus branches for spa aroma"
+        },
+        {
+          "id": "mo2k-c04-candle-trio-spa",
+          "nameKo": "아로마 필라 캔들 3종",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Cluster of three staggered ivory, sage, and terracotta lit scented pillar candles on slate coaster"
+        },
+        {
+          "id": "mo2k-c04-incense-burner",
+          "nameKo": "세라믹 인센스 홀더",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Minimalist ceramic boat incense burner with glowing stick and gentle curling white smoke wisp"
+        },
+        {
+          "id": "mo2k-c04-tea-kettle-spa",
+          "nameKo": "스파 허브티 주물 다기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Matte-black Japanese cast-iron tetsubin teapot with two ceramic herbal tea cups on bamboo tray"
+        },
+        {
+          "id": "mo2k-c04-bamboo-fountain",
+          "nameKo": "실내 대나무 시시오도시",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Zen indoor spa bamboo water-rocker fountain pouring sparkling water into a stone pebble basin"
+        },
+        {
+          "id": "mo2k-c04-salt-lamp-glow",
+          "nameKo": "히말라야 암염 무드등",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Rough-hewn glowing warm-orange Himalayan pink salt crystal lamp on wooden base"
+        },
+        {
+          "id": "mo2k-c04-bath-duck-toys",
+          "nameKo": "욕조 장난감·오리 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cute mesh bath toy caddy holding yellow rubber duck, tiny blue boat, and pastel watering cup"
+        }
+      ]
+    }
+  }
+}
