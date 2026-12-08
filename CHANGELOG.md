@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.551.0 — 2026-12-08
+
+### 주요 변경
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+### 기능
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **css** — update css-winners baseline after #5823 (#5824) (`24c8209`)
+
+</details>
+
 ## 0.550.1 — 2026-12-08
 
 <details>
