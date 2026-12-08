@@ -700,7 +700,7 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
   }
   if (command.kind === "showPicture") {
     const picFixes: string[] = [];
-    const dropped = (["width", "height"] as const).filter((k) => k in command);
+    const dropped = (["width", "height", "fit"] as const).filter((k) => k in command);
     for (const k of dropped) delete command[k];
     if (dropped.length > 0) picFixes.push(`미지원 ${dropped.join("·")} 제거`);
     // showPicture.scale 은 백분율(기본 100 = 1.0배)이다 — 모델이 배율 1(또는 0.5~4)로 보내 CG가 14×8px 점으로 쪼그라드는 사고 방지(rom4-22).
@@ -710,6 +710,10 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       picFixes.push(`scale ${prev}→${command.scale}%`);
     }
     if (picFixes.length > 0) return `showPicture 의 ${picFixes.join(" · ")} 를 정리했습니다.`;
+  }
+  if (command.kind === "text" && "anchor" in command) {
+    delete command.anchor;
+    return "text 의 미지원 anchor 필드를 정리했습니다(말풍선 화자는 bubbleTarget 사용).";
   }
   if (command.kind === "choices" && "cancelIndex" in command) {
     delete command.cancelIndex;

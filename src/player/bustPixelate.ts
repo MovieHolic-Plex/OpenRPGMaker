@@ -213,3 +213,82 @@ export function applyPixelBust(node: HTMLElement, url: string, onReady?: () => v
   }
   void taskFor(url).then(apply).finally(() => onReady?.());
 }
+
+/** 말풍선 36×36 아바타를 16px 맵·Galmuri9 와 같은 1× 논리 픽셀 격자(36×36, 32색)로 정합한다 — 144×144 일러스트 축소 믹셀 제거. */
+const BALLOON_AVATAR_SIZE = 36;
+const BALLOON_PALETTE_SIZE = 32;
+const balloonCache = new Map<string, Promise<string | null>>();
+const balloonSettled = new Map<string, string | null>();
+
+async function renderBalloonAvatar(url: string): Promise<string | null> {
+  const image = await loadImage(url);
+  const w = image.naturalWidth;
+  const h = image.naturalHeight;
+  if (!w || !h || (w <= 48 && h <= 48)) return null;
+  const side = Math.min(w, h);
+  const sx = Math.floor((w - side) / 2);
+  const sy = 0;
+  const art = document.createElement("canvas");
+  art.width = BALLOON_AVATAR_SIZE;
+  art.height = BALLOON_AVATAR_SIZE;
+  const ctx = art.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, sx, sy, side, side, 0, 0, BALLOON_AVATAR_SIZE, BALLOON_AVATAR_SIZE);
+  const data = ctx.getImageData(0, 0, BALLOON_AVATAR_SIZE, BALLOON_AVATAR_SIZE);
+  const px = data.data;
+  const solid = (i: number) => px[i * 4 + 3]! >= ALPHA_CUT;
+  const opaque: Rgb[] = [];
+  for (let i = 0; i < BALLOON_AVATAR_SIZE * BALLOON_AVATAR_SIZE; i += 1) {
+    if (solid(i)) opaque.push([px[i * 4]!, px[i * 4 + 1]!, px[i * 4 + 2]!]);
+  }
+  if (opaque.length === 0) return null;
+  const palette = medianCut(opaque, BALLOON_PALETTE_SIZE);
+  const out = ctx.createImageData(BALLOON_AVATAR_SIZE, BALLOON_AVATAR_SIZE);
+  const o = out.data;
+  for (let y = 0; y < BALLOON_AVATAR_SIZE; y += 1) {
+    for (let x = 0; x < BALLOON_AVATAR_SIZE; x += 1) {
+      const i = y * BALLOON_AVATAR_SIZE + x;
+      if (solid(i)) {
+        const c = nearest(palette, px[i * 4]!, px[i * 4 + 1]!, px[i * 4 + 2]!);
+        o[i * 4] = c[0]!; o[i * 4 + 1] = c[1]!; o[i * 4 + 2] = c[2]!; o[i * 4 + 3] = 255;
+        continue;
+      }
+      const edge = (nx: number, ny: number) =>
+        nx >= 0 && ny >= 0 && nx < BALLOON_AVATAR_SIZE && ny < BALLOON_AVATAR_SIZE && solid(ny * BALLOON_AVATAR_SIZE + nx);
+      if (edge(x - 1, y) || edge(x + 1, y) || edge(x, y - 1) || edge(x, y + 1)) {
+        o[i * 4] = OUTLINE[0]!; o[i * 4 + 1] = OUTLINE[1]!; o[i * 4 + 2] = OUTLINE[2]!; o[i * 4 + 3] = 255;
+      }
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+  return art.toDataURL("image/png");
+}
+
+function balloonTaskFor(url: string): Promise<string | null> {
+  let task = balloonCache.get(url);
+  if (!task) {
+    task = renderBalloonAvatar(url).catch(() => null).then((dataUrl) => {
+      balloonSettled.set(url, dataUrl);
+      return dataUrl;
+    });
+    balloonCache.set(url, task);
+  }
+  return task;
+}
+
+export function applyPixelBalloonAvatar(node: HTMLElement, url: string): void {
+  node.dataset.balloonAvatarSrc = url;
+  const apply = (dataUrl: string | null): void => {
+    if (dataUrl && node.dataset.balloonAvatarSrc === url) {
+      node.style.setProperty("--face-url", `url("${dataUrl}")`);
+      node.dataset.bustPixel = "1";
+    }
+  };
+  if (balloonSettled.has(url)) {
+    apply(balloonSettled.get(url) ?? null);
+    return;
+  }
+  void balloonTaskFor(url).then(apply);
+}
