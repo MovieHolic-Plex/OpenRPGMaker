@@ -1,17 +1,18 @@
 .zone-feedback {
   color: var(--runtime-window-text);
-  font-family: var(--runtime-ui-font);
-  font-size: var(--runtime-font-size-9);
+  font-family: var(--font-pixel-small);
+  font-size: calc(10px * var(--play-ui-scale, 1));
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   inset: 0;
   pointer-events: none;
   position: absolute;
+  text-rendering: optimizeSpeed;
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
   z-index: 30;
 }
 
-/* 필드 안내 네 가지는 모두 작은 글 한 줄짜리 띠다(논리 화면 320×240 기준 7px, 고해상도 무대는 --play-ui-scale 로 같은 비율).
-   화면이 좁다 — 9px 글에 4·8px 여백이던 때는 목표 창 하나가 화면의 5%, 「Z 대화」 안내가 2.5% 였다(2026-11-13 오너 «HUD 가 개판»).
-   예산(test/fieldHudBudget.test.ts): 늘 떠 있는 것 합계 ≤ 6%, 가운데 60%×60% 에는 아무것도 없다, 조작 안내 ≤ 4%·아래 끝. */
+/* 필드 안내 네 가지는 Galmuri9 네이티브 10px 정수 격자로 통일해 픽셀 맵 위 혼합 해상도(mixel) 위화감을 없앤다. */
 .zone-feedback-banner,
 .zone-feedback-toast,
 .zone-feedback-objective,
@@ -22,10 +23,11 @@
   border-image: none;
   border-radius: calc(2px * var(--play-ui-scale, 1));
   box-sizing: border-box;
-  font-size: calc(7px * var(--play-ui-scale, 1));
-  line-height: calc(8.5px * var(--play-ui-scale, 1));
+  font-family: var(--font-pixel-small);
+  font-size: calc(10px * var(--play-ui-scale, 1));
+  line-height: calc(12px * var(--play-ui-scale, 1));
   max-width: 60%;
-  padding: calc(1px * var(--play-ui-scale, 1)) calc(4px * var(--play-ui-scale, 1));
+  padding: calc(2px * var(--play-ui-scale, 1)) calc(5px * var(--play-ui-scale, 1));
   position: absolute;
 }
 
@@ -103,7 +105,9 @@
   color: var(--runtime-window-text);
   column-gap: calc(4px * var(--play-ui-scale, 1));
   display: grid;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   grid-template-columns: auto minmax(0, 1fr);
   max-width: 72%;
   padding: calc(2px * var(--play-ui-scale, 1)) calc(5px * var(--play-ui-scale, 1));
@@ -111,6 +115,7 @@
   position: absolute;
   right: calc(4px * var(--play-ui-scale, 1));
   row-gap: calc(1px * var(--play-ui-scale, 1));
+  text-rendering: optimizeSpeed;
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
   top: calc(4px * var(--play-ui-scale, 1));
   z-index: 31;
@@ -120,21 +125,18 @@
 
 .objective-card-label {
   color: #f4d27a; /* 금빛 이름표 — 런타임에 같은 색 토큰이 없다(전에는 정의 없는 --runtime-accent 의 대체값으로 같은 색이 그려졌다). */
-  font-size: calc(6px * var(--play-ui-scale, 1));
-  line-height: calc(9px * var(--play-ui-scale, 1));
+  font-size: calc(10px * var(--play-ui-scale, 1));
+  line-height: calc(12px * var(--play-ui-scale, 1));
   white-space: nowrap;
 }
 
-/* 목표 글: 전체를 보인다 — 「새 목표」 띠는 작은 글 네 줄까지, 첫 조작 띠는 조작 안내 줄이 따로 있으므로 세 줄까지.
-   구석의 목표 줄(.zone-feedback-objective)은 두 줄 뒤를 줄이므로 긴 목표의 뒷부분은 여기서 읽힌다. 한 줄에 한글 28자 안팎이 들어가
-   set_objective 가 받는 가장 긴 글(80자)이 세 줄에 다 든다. 네 줄 + 여백 = 40px — 띠의 아래 끝이 44px 로 화면 가운데(세로 20%~80%)에 닿지 않는다.
-   전에는 두 줄·한 줄이라 첫 띠가 목표 줄보다 먼저 끊겼다(2026-11-16 확인 빌드 r6 P10). */
+/* 목표 글: 전체를 보인다 — Galmuri9 10px 정수 격자 통일. */
 .objective-card-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
-  font-size: calc(7px * var(--play-ui-scale, 1));
-  line-height: calc(9px * var(--play-ui-scale, 1));
+  font-size: calc(10px * var(--play-ui-scale, 1));
+  line-height: calc(12px * var(--play-ui-scale, 1));
   margin: 0;
   overflow: hidden;
 }
@@ -142,10 +144,10 @@
 .objective-card[data-kind="intro"] .objective-card-text { -webkit-line-clamp: 3; }
 
 .objective-card-controls {
-  font-size: calc(6px * var(--play-ui-scale, 1));
+  font-size: calc(10px * var(--play-ui-scale, 1));
   grid-column: 1 / -1;
-  line-height: calc(8px * var(--play-ui-scale, 1));
-  opacity: 0.8;
+  line-height: calc(12px * var(--play-ui-scale, 1));
+  opacity: 0.86;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

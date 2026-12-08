@@ -467,8 +467,11 @@
 .dialogue-overlay[data-dialogue-style="gold"],
 .dialogue-ambient-layer [data-dialogue-style="gold"] {
   --runtime-dialogue-speaker-inset: 14px;
-  --runtime-dialogue-font: var(--font-serif);
+  --runtime-dialogue-font: var(--runtime-pixel-font);
   --runtime-dialogue-font-size: 10px;
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
   --dlg-bg: linear-gradient(180deg, rgba(22, 18, 12, 0.95), rgba(8, 6, 4, 0.95));
   --dlg-border: 1px solid rgb(196, 160, 86);
   --dlg-radius: 2px;
@@ -530,8 +533,11 @@
 .dialogue-overlay[data-dialogue-style="float"],
 .dialogue-ambient-layer [data-dialogue-style="float"] {
   --runtime-dialogue-speaker-inset: 16px;
-  --runtime-dialogue-font: var(--font-serif);
+  --runtime-dialogue-font: var(--runtime-pixel-font);
   --runtime-dialogue-font-size: 10px;
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
   --dlg-bg: linear-gradient(180deg, rgba(6, 5, 12, 0.14) 0%, rgba(6, 5, 12, 0.62) 28%, rgba(6, 5, 12, 0.84) 100%);
   --dlg-border: 0 solid transparent;
   --dlg-radius: 0;
@@ -918,8 +924,8 @@
 }
 
 @keyframes dialogue-balloon-wobble {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-0.6px) rotate(-0.35deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
 }
 
 .dialogue-balloon::after,

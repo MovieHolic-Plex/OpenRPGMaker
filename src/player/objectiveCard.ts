@@ -81,7 +81,40 @@ export function syncObjectiveCard(
     }
     if (objective) { show(card, host, cardText("onboard.newObjective"), objective, null, CHANGE_MS, nowMs, "change"); return; }
   }
-  if (!card.element.hidden && nowMs >= card.hideAtMs) hide(card);
+  if (!card.element.hidden) {
+    if (nowMs >= card.hideAtMs) hide(card);
+    else positionObjectiveCard(card.element, host);
+  }
+}
+
+function positionObjectiveCard(element: HTMLElement, host: HTMLElement): void {
+  const stageRect = host.getBoundingClientRect();
+  if (stageRect.width <= 0 || stageRect.height <= 0) return;
+  const uiScale = Number.parseFloat(getComputedStyle(host).getPropertyValue("--play-ui-scale")) || 1;
+  const baseTop = Math.round(4 * uiScale);
+  const margin = Math.round(4 * uiScale);
+  const rightEdge = stageRect.width;
+  const cardWidth = element.offsetWidth || Math.round(stageRect.width * 0.45);
+  const cardHeight = element.offsetHeight || 28;
+  const cardLeft = Math.max(margin, rightEdge - cardWidth - margin);
+  let targetTop = baseTop;
+  // 오른쪽 위 고정 HUD 위젯 + 상단 중앙 지역 배너(.zone-feedback-banner)와 겹치지 않게 아래로 내린다(rom5-08·rom5-23).
+  for (const obstacle of host.querySelectorAll<HTMLElement>(":scope > .field-hud .hud-widget:not([hidden]), :scope > .zone-feedback > .zone-feedback-banner:not([hidden])")) {
+    const r = obstacle.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    const hx = r.left - stageRect.left;
+    const hy = r.top - stageRect.top;
+    const overlapsX = hx < rightEdge - margin && hx + r.width > cardLeft - 4;
+    const overlapsY = hy < targetTop + cardHeight && hy + r.height > targetTop - 2;
+    if (overlapsX && overlapsY) {
+      targetTop = Math.max(targetTop, Math.ceil(hy + r.height + margin));
+    }
+  }
+  if (targetTop > baseTop && targetTop + cardHeight < stageRect.height * 0.48) {
+    element.style.top = `${targetTop}px`;
+  } else {
+    element.style.top = "";
+  }
 }
 
 /** 터치 플레이 화면(playSurface 가 data-touch-ui 를 단다)에서는 키보드 글쇠 대신 화면 조작 단추 이름을 쓴다(fs-vqa-fix-all, 390 실측). */
@@ -108,31 +141,8 @@ function show(card: ObjectiveCard, host: HTMLElement, label: string | null, obje
   if (!element.childElementCount) return;
   element.dataset.kind = kind;
   element.hidden = false;
-  // 오른쪽 위 고정 HUD(시계·호감 하트 등)와 겹치지 않게 아래로 내린다(rom4-09·rom4-25).
-  element.style.top = "";
   if (element.parentElement !== host) host.append(element);
-  const stageRect = host.getBoundingClientRect();
-  const uiScale = Number.parseFloat(getComputedStyle(host).getPropertyValue("--play-ui-scale")) || 1;
-  const baseTop = Math.round(4 * uiScale);
-  const margin = Math.round(4 * uiScale);
-  const rightEdge = stageRect.width;
-  const cardWidth = element.offsetWidth || Math.round(stageRect.width * 0.45);
-  const cardLeft = Math.max(margin, rightEdge - cardWidth - margin);
-  let targetTop = baseTop;
-  for (const hudNode of host.querySelectorAll<HTMLElement>(":scope > .field-hud .hud-widget:not([hidden])")) {
-    const r = hudNode.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) continue;
-    const hx = r.left - stageRect.left;
-    const hy = r.top - stageRect.top;
-    const overlapsX = hx < rightEdge - margin && hx + r.width > cardLeft - 2;
-    const overlapsY = hy < targetTop + (element.offsetHeight || 28) && hy + r.height > targetTop - 2;
-    if (overlapsX && overlapsY) {
-      targetTop = Math.max(targetTop, Math.ceil(hy + r.height + margin));
-    }
-  }
-  if (targetTop > baseTop && targetTop + (element.offsetHeight || 28) < stageRect.height * 0.48) {
-    element.style.top = `${targetTop}px`;
-  }
+  positionObjectiveCard(element, host);
   // 글이 바뀔 때마다 등장 애니메이션을 다시 건다.
   element.style.animation = "none"; void element.offsetWidth; element.style.animation = "";
   card.hideAtMs = nowMs + durationMs + readingMs(objective);
