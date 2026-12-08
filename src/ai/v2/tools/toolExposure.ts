@@ -10,6 +10,7 @@
 //      광고하는 스키마만 느슨해지고, 실제 검증은 v1 레지스트리(runToolDefinition validateArgs)가 원래 스키마로 한다 — 받던 인자는 계속 받는다.
 // 실행기(scripts/lib/piAgentRuntime.ts)는 env.declareTool 로 실은 도구를 다음 모델 호출부터 선언하고, 이름만 부른 호출은 options.v2.lazyTool 로 이 사본을 찾는다.
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
+import { isParallelWrapperToolName, PARALLEL_WRAPPER_REJECTION_HINT_EN } from "@/ai/parallelToolCallUnpack";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { TILESET_REFERENCE_READ_TOOLS, TILESET_REFERENCE_TILE_CHOOSERS } from "@/editor/tools/tilesetReferenceTools";
 import { DB_UPSERT_TOOLS } from "@/editor/tools/dbUpsertEnvelope";
@@ -465,6 +466,9 @@ function loadableByDomain(names: readonly string[]): string {
 
 /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글(실행기가 v2 에서 «tool not found» 대신 쓴다). */
 export function unknownToolText(name: string, lazy: ReadonlyMap<string, PiToolShape>): string {
+  if (isParallelWrapperToolName(name)) {
+    return `Rejected: there is no tool named "${name}". ${PARALLEL_WRAPPER_REJECTION_HINT_EN}`;
+  }
   const near = [...lazy.keys()].filter((n) => n.includes(name.split("_").pop() ?? name) || name.includes(n.split("_").pop() ?? n)).slice(0, 6);
   return `Rejected: there is no tool named "${name}". Use a tool from your tool list${lazy.size ? `, or load one with load_tools{names:[…]}${near.length ? ` — similar names: ${near.join(", ")}` : ""}` : ""}.`;
 }
