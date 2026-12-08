@@ -188,7 +188,12 @@ export function renderActorStudioList(options: ActorStudioListOptions): ActorStu
               children: [
                 options.search,
                 ...(galleryToggle ? [galleryToggle] : []),
-                el("span", { class: "db-actor-studio-count", text: `${options.actors.length}명` }),
+                el("span", {
+                  class: "db-actor-studio-count",
+                  text: options.filteredActors.length !== options.actors.length
+                    ? `${options.filteredActors.length}/${options.actors.length}명`
+                    : `${options.actors.length}명`,
+                }),
               ],
             }),
             ...(filterRow ? [filterRow] : []),

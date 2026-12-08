@@ -215,6 +215,10 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
   let detachAttractInput: (() => void) | undefined;
   let openingController: AbortController | null = null;
   let openingMusicPlayback: ReturnType<typeof playCinematicSequence> | undefined;
+  let openingRun = 0;
+  let releaseOpeningPreload: (() => void) | null = null;
+  let playSceneBooted = false;
+  let bootedWithOpeningStage = false;
   const cinematicAssets = createCinematicAssets();
   const audioWarmup = createRuntimeAudioWarmup();
   let titleConfirmTimer: ReturnType<typeof setTimeout> | undefined;
@@ -288,12 +292,30 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
   main.append(layout);
   applyProjectCustomCss(layout, getProjectCustomThemeCss(store.getCurrent()));
 
-  const stopGame = (): void => {
-    clearTimeout(attractTimer); attractTimer = undefined; detachAttractInput?.(); detachAttractInput = undefined;
+  // 활성 오프닝 시네마틱·인계 덮개(opening-map-handoff)·타이틀 유지 덮개·오프닝 음악·
+  // 프리로드 보류를 한 번에 취소·제거한다. stopGame()·presentRecovery()·restartRun() 모두 이 경로를 쓴다.
+  const disposeActiveOpeningOverlay = (): void => {
+    openingRun += 1;
     openingMusicPlayback?.teardown();
     openingMusicPlayback = undefined;
     openingController?.abort();
     openingController = null;
+    releaseOpeningPreload?.();
+    releaseOpeningPreload = null;
+    for (const selector of [
+      "[data-testid='cinematic-sequence']",
+      "[data-testid='opening-map-handoff']",
+      "[data-testid='title-hold-cover']",
+    ]) {
+      for (const node of layout.querySelectorAll(selector)) node.remove();
+    }
+  };
+
+  const stopGame = (): void => {
+    clearTimeout(attractTimer); attractTimer = undefined; detachAttractInput?.(); detachAttractInput = undefined;
+    disposeActiveOpeningOverlay();
+    playSceneBooted = false;
+    bootedWithOpeningStage = false;
     clearTimeout(titleConfirmTimer);
     titleConfirmTimer = undefined;
     startRun += 1;
@@ -427,6 +449,7 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
     // 엔진 무대 오프닝: 새 게임을 무대 맵의 그 칸에서 연다. 무대 컷신(자동 실행)이 끝에서 프로젝트 시작 위치로 옮긴다.
     const stage = opening?.stage;
     if (stage && !request.session && bootProject.maps[stage.mapId]) {
+      bootedWithOpeningStage = true;
       session.currentMapId = stage.mapId; session.x = stage.x; session.y = stage.y;
       session.flags[openingStageFlag(stage.mapId, stage.eventId)] = true;
     }
@@ -441,10 +464,13 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
       return;
     }
     stopTitleBgm();
+    const currentOpeningRun = ++openingRun;
+    const isOpeningCurrent = (): boolean => run === startRun && currentOpeningRun === openingRun && shellActive;
     const controller = new AbortController();
     openingController = controller;
     // 오프닝이 도는 동안 뒤 받기(수천 개)는 쉬게 한다 — 맵으로 넘기거나 런이 끝나면 푼다.
     const releasePreload = holdBackgroundPreload();
+    releaseOpeningPreload = releasePreload;
     controller.signal.addEventListener('abort', releasePreload, { once: true });
     let lastFrame = '#000', handoffFadeMs = 500;
     const playback = playCinematicSequence({ host: surface.stage, project: bootProject, sequence: opening,
@@ -473,10 +499,22 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
     // PlayScene gates time, events, input and map audio until the presentation handoff.
     // 엔진 기동은 첫 컷이 보인 뒤에 건다. 같이 시작하면 엔진의 긴 작업(초 단위)이 첫 컷 준비를 막아
     // 새 게임 직후 「미디어 불러오는 중」 검은 화면이 2초 넘게 떴다(2026-10-29 maou-konbini 녹화). 첫 컷이 늦어도 4초 뒤엔 건다(오프닝은 그보다 길고, 짧으면 끝난 뒤 덮개가 기동을 기다린다).
-    const prepared = Promise.race([playback.firstFrame, new Promise<void>((resolve) => window.setTimeout(resolve, 4000))])
-      .then(() => run === startRun && shellActive ? bootPlayGame(surface.phaserContainer, session, eventTestId, loading, run, startedAt, repairs, true) : undefined);
+    let firstFrameFallbackTimer: number | undefined;
+    const clearFirstFrameFallback = (): void => {
+      if (firstFrameFallbackTimer === undefined) return;
+      window.clearTimeout(firstFrameFallbackTimer);
+      firstFrameFallbackTimer = undefined;
+    };
+    controller.signal.addEventListener('abort', clearFirstFrameFallback, { once: true });
+    const prepared = Promise.race([
+      playback.firstFrame,
+      new Promise<void>((resolve) => { firstFrameFallbackTimer = window.setTimeout(resolve, 4000); }),
+    ]).then(() => {
+      clearFirstFrameFallback();
+      return isOpeningCurrent() ? bootPlayGame(surface.phaserContainer, session, eventTestId, loading, run, startedAt, repairs, true) : undefined;
+    });
     void playback.done.then(async result => {
-      if (result === 'aborted' || run !== startRun || !shellActive) { releasePreload(); return; }
+      if (result === 'aborted' || !isOpeningCurrent()) { releasePreload(); return; }
       openingController = null;
       // Retain the last composition if a short opening/early skip beats map readiness.
       const cover = el('div', { class: 'cinematic-sequence', dataset: { testid: 'opening-map-handoff' } });
@@ -484,24 +522,29 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
       else cover.append(el('img', { class: 'cinematic-image', attrs: { src: lastFrame, alt: '' } }));
       surface.stage.append(cover);
       await prepared;
-      if (run !== startRun || !shellActive) { cover.remove(); return; }
+      if (!isOpeningCurrent()) { cover.remove(); return; }
       const scene = activeScene();
       if (!scene || loading.root.dataset.stage === 'error') { cover.remove(); return; }
       playback.releaseMusic(result === 'skipped' ? 0 : 600);
       // 시작 맵의 첫 연출(자동 실행의 첫 화면 효과 — 암전·레터박스)을 아직 불투명한 덮개 뒤에서 먼저 건다.
       // 덮개가 걷힌 뒤에 켜면 덮개가 흐려지는 동안 맨 맵이 비치고, 그다음 자동 실행의 암전이 다시 덮어
       // «오프닝 → 맵 반 초 → 검은 화면» 이 끼었다(2026-10-26 첫사랑 op5). 덮개가 다 덮고 있는 동안만 진행된다.
-      if (run !== startRun || !shellActive) { cover.remove(); return; }
+      if (!isOpeningCurrent()) { cover.remove(); return; }
       scene.activateInitialPresentation();
       await nextPaints(6);
-      if (run !== startRun || !shellActive) { cover.remove(); return; }
+      if (!isOpeningCurrent()) { cover.remove(); return; }
       const fadeMs = result === 'skipped' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : handoffFadeMs;
       if (fadeMs > 0) await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, fill: 'forwards' }).finished.catch(() => undefined);
       cover.remove();
       releasePreload();
-      if (run !== startRun || !shellActive) return;
+      if (openingMusicPlayback === playback) openingMusicPlayback = undefined;
+      if (releaseOpeningPreload === releasePreload) releaseOpeningPreload = null;
+      if (!isOpeningCurrent()) return;
       surface.stage.focus({ preventScroll: true });
-    }).finally(releasePreload);
+    }).finally(() => {
+      releasePreload();
+      if (releaseOpeningPreload === releasePreload) releaseOpeningPreload = null;
+    });
   };
 
   // 예비검사가 시작 맵/좌표를 재배선했으면 그 결과가 곧 이번 런의 스폰이다.
@@ -522,9 +565,7 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
     repairs: readonly string[],
   ): void => {
     if (run !== startRun) return;
-    openingController?.abort();
-    openingController = null;
-    openingMusicPlayback?.releaseMusic(600);
+    disposeActiveOpeningOverlay();
     const described = describeBootFailure(context);
     firstScreen();
     // 부팅이 ready 를 지나 오버레이를 이미 걷어낸 뒤 터졌을 수도 있다 → 그때는 새로 올린다.
@@ -691,6 +732,7 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
         console.error("[player] refreshRuntimeSurfaces failed:", refreshError);
       }
       markPlayRender(startedAt);
+      playSceneBooted = true;
       if (options.qaInstrumentation === true) recordQaBootMetric(performance.now() - startedAt, "cold");
       loading.remove();
       firstScreen();
@@ -1376,6 +1418,14 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
   // 세션만 갈아 끼우는 Hot Reset 으로 < 50ms 만에 재시작한다.
   const restartRun = (): void => {
     if (!shellActive) return;
+    // 활성 오프닝 시네마틱·인계 덮개(opening-map-handoff)·입력/음악 잠금을
+    // hot-reset 여부와 무관하게 가장 먼저 해제한다.
+    const hadActiveOpening =
+      openingController !== null ||
+      openingMusicPlayback !== undefined ||
+      game?.registry?.get?.("initialPresentationPending") === true ||
+      Boolean(layout.querySelector("[data-testid='cinematic-sequence'], [data-testid='opening-map-handoff'], [data-testid='title-hold-cover']"));
+    disposeActiveOpeningOverlay();
     const opening = store.getCurrent().system.opening;
     const willPlayOpening =
       !options.startOverride &&
@@ -1391,11 +1441,18 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
       !willPlayOpening &&
       !options.initialEventTestId &&
       game &&
+      playSceneBooted &&
+      !bootedWithOpeningStage &&
       hotRestartFn &&
       lastBootRequest.safeMode === (options.safeMode === true)
     ) {
       const hotStart = performance.now();
       closeMenu();
+      // 오프닝이 도는 동안 뒤에서 부팅된 PlayScene 은 initialPresentationPending=true 로
+      // 렌더·업데이트·Esc 메뉴가 잠겨 있다. 오프닝을 건너뛰며 hot-reset 할 때 잠금을 해제한다.
+      if (hadActiveOpening || game.registry?.get?.("initialPresentationPending") === true) {
+        game.registry.set("initialPresentationPending", false);
+      }
       const bootProject = store.getCurrent();
       const freshSession = newSession(effectiveSpawn({ ...(restartSpawn ? { spawn: restartSpawn } : {}) }, bootProject), bootProject);
       const storage = safeLocalStorage();

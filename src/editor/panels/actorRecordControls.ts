@@ -1,4 +1,7 @@
 import { applyCharsetFrameCrop } from "@/assets/charsetFrameCrop";
+import { charsetBattler } from "@/assets/charsetBattlers";
+import { partyPixelSheet } from "@/assets/partyPixelSheets";
+import { transparentColorKeyDataUrl } from "@/assets/transparentColorKeyBackground";
 import { ACTOR_RATE_GRADES } from "@/project/actorModel";
 import {
   CHARSET_FRAME_HEIGHT,
@@ -139,6 +142,34 @@ function previewVisual(
       sheetWidth: CHARSET_SHEET_COLUMNS * CHARSET_FRAME_WIDTH,
       sheetHeight: CHARSET_SHEET_ROWS * CHARSET_FRAME_HEIGHT,
       scale: 2,
+      colorKey: true,
+    });
+  }
+  const battler = charsetBattler(resourceId);
+  if (battler) {
+    // 48x48 cells in a 3x8 sheet (144x384); show a single idle frame at (0, 0).
+    return sheetCrop(label, url, {
+      x: 0,
+      y: 0,
+      width: 48,
+      height: 48,
+      sheetWidth: 144,
+      sheetHeight: 384,
+      scale: 1,
+    });
+  }
+  const partySheet = partyPixelSheet(resourceId);
+  if (partySheet) {
+    // 3x3 or 3x5 party-pixel sheet; show idle_a frame (0, 0) fitted to 48px.
+    const scale = 48 / Math.max(1, partySheet.cell);
+    return sheetCrop(label, url, {
+      x: 0,
+      y: 0,
+      width: partySheet.cell,
+      height: partySheet.cell,
+      sheetWidth: partySheet.cell * 3,
+      sheetHeight: partySheet.cell * partySheet.rows,
+      scale,
     });
   }
   if (resourceId === "hero" || isGeneratedBattleActorResource(resourceId)) {
@@ -178,9 +209,10 @@ function sheetCrop(
     readonly sheetWidth: number;
     readonly sheetHeight: number;
     readonly scale: number;
+    readonly colorKey?: boolean;
   }
 ): HTMLElement {
-  return el("div", {
+  const node = el("div", {
     class: "actor-sheet-crop",
     attrs: {
       "aria-label": `${label} 미리보기`,
@@ -196,6 +228,14 @@ function sheetCrop(
       ].join(";"),
     },
   });
+  if (source.colorKey) {
+    void transparentColorKeyDataUrl(url)
+      .then((dataUrl) => node.style.setProperty("--crop-url", `url("${dataUrl}")`))
+      .catch(() => {
+        /* keep raw sheet URL if color-keying fails */
+      });
+  }
+  return node;
 }
 
 export function textControl(label: string, testid: string, value: string, onInput: (value: string) => void): HTMLElement {

@@ -89,8 +89,9 @@ export function renderPageNameControl(
   pageIndex: number,
 ): HTMLElement {
   const autoName = autoPageNameOf(page);
+  const slotLabel = `페이지 ${pageIndex + 1}`;
   const name = el("input", {
-    attrs: { type: "text", placeholder: autoName || `페이지 ${pageIndex + 1}`, "aria-label": `페이지 ${pageIndex + 1} 이름` },
+    attrs: { type: "text", placeholder: slotLabel, "aria-label": `${slotLabel} 이름` },
     // 자동 이름(`페이지 N`)은 값이 아니라 placeholder 로 보인다. 입력칸 값은 번역되지 않아 영어 UI 에서
     // 탭은 「Page 2」, 이 칸은 「페이지 2」로 갈렸다(UI 감사 06-eventwin-02). 저장된 이름은 그대로 둔다.
     value: autoName ? "" : page.name,
@@ -119,10 +120,11 @@ export function renderPageNameControl(
 export function beginPageTabRename(tab: HTMLElement, mapId: MapId, eventId: string, page: EventPage, index: number): void {
   const title = tab.querySelector<HTMLElement>(".evt-page-segment-title");
   if (!title || tab.querySelector(".evt-page-segment-rename")) return;
+  const slotLabel = `페이지 ${index + 1}`;
   const input = el("input", {
     class: "evt-page-segment-rename",
     value: autoPageNameOf(page) ? "" : (page.name ?? "").trim(),
-    attrs: { type: "text", "aria-label": `페이지 ${index + 1} 이름`, placeholder: autoPageNameOf(page) || `페이지 ${index + 1}` },
+    attrs: { type: "text", "aria-label": `${slotLabel} 이름`, placeholder: slotLabel },
     dataset: { testid: `evt-page-rename-${index + 1}` },
   }) as HTMLInputElement;
   let settled = false;
@@ -336,6 +338,8 @@ export function renderClassicPageTabStrip(
       pageErrorCount > 0 ? `오류 ${pageErrorCount}건` : "",
       pageWarningCount > 0 ? `경고 ${pageWarningCount}건` : "",
     ].filter(Boolean).join(" · ");
+    const trimmedName = (page.name ?? "").trim();
+    const tabTitle = !trimmedName || autoPageNameOf(page) ? "페이지" : trimmedName;
     const tab = el("button", {
       class: "btn evt-page-segment" + (isActive ? " active" : ""),
       dataset: { testid: `evt-page-segment-${index + 1}`, pageId: page.id },
@@ -351,7 +355,7 @@ export function renderClassicPageTabStrip(
       },
       children: [
         el("span", { class: "evt-page-segment-number", text: String(index + 1) }),
-        el("span", { class: "evt-page-segment-title", text: (page.name ?? "").trim() || `페이지 ${index + 1}` }),
+        el("span", { class: "evt-page-segment-title", text: tabTitle }),
         el("span", {
           class: "evt-page-segment-cond",
           children: pageTabConditionLabels(page).map((text) => el("span", { text })),
@@ -534,12 +538,14 @@ function autoPageNameOf(page: EventPage): string {
 // 줄마다 따로 번역해 잇는다. 네 줄을 한 문자열로 넘기면 DOM 번역기가 줄바꿈을 공백으로 접어
 // 조각만 바꿔 「Page 1 — 페이지 2 조건 없음 … Rename」 처럼 섞였다(UI 감사 06-eventwin-04).
 function pageTabTooltip(page: EventPage, index: number, canDrag: boolean): string {
-  const name = (page.name ?? "").trim() || "(이름 없음)";
+  const autoName = autoPageNameOf(page);
+  const customName = autoName ? "" : (page.name ?? "").trim();
   const conditions = page.conditions ?? [];
   const summary = conditions.length > 0
     ? conditions.map((condition) => t(pageConditionSummary(condition))).join(" / ")
     : t("조건 없음");
-  const lines = [t(`페이지 ${index + 1} — ${name}`), summary];
+  const header = customName ? t(`페이지 ${index + 1} — ${customName}`) : t(`페이지 ${index + 1}`);
+  const lines = [header, summary];
   if (canDrag) lines.push(t("끌어다 놓아 순서를 바꿉니다 (뒤에 있을수록 조건이 맞을 때 이깁니다)"));
   lines.push(t("더블클릭·F2: 이름 바꾸기"));
   return lines.join("\n");

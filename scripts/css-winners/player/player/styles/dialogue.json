@@ -447,7 +447,7 @@
   "90a78abbcd85": "[runtime] var(--runtime-dialogue-glass-surface-strong)",
   "90cbfd9aa161": "[runtime] 48px",
   "9115a8144182": "[runtime] \"\"",
-  "912bfffa538b": "[runtime] anywhere",
+  "912bfffa538b": "[runtime] break-word",
   "9193c28748a1": "[runtime] 12px",
   "921f5d63e4eb": "[runtime] flex-end",
   "923b76bd24d7": "[runtime] #3fb27f",

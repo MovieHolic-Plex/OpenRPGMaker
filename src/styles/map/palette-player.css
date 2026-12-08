@@ -16,17 +16,17 @@
 /* ?? ?대깽??紐낅졊 ?쒕옒洹??ъ젙??(RM2K3 泥닿컧) ?? */
 /* ?쒕∼ ?꾩튂 ?쒖떆??(???꾨옒). */
 
-/* 스택은 화면 하단 왼쪽에 쌓인다. 가운데 정렬은 유휴 AI 데크
-   (--ai-float-compact-width 480px, right: var(--space-3)) 와 겹친다.
-   column-reverse 라 최신 토스트가 항상 아래(눈이 가는 자리)에 온다.
-   편집 화면에서는 좌패널(--editor-left-safe, editor.ts 가 발행) 오른쪽 캔버스 쪽에 띄운다 —
-   패널 하단의 방금 고른 타일 상태 줄을 가리지 않게. 편집기 밖에서는 변수가 없어 예전 자리다. */
+/* 스택은 상단 52px 헤더 바로 아래 캔버스 중앙에 띄운다.
+   하단에 두면 좌하단 좌표/레이어 상태(.canvas-status), 도킹된 지시 바(.canvas-command-bar),
+   모달 푸터와 충돌한다. height: fit-content 를 명시해 모달 전용 bottom 규칙과 겹쳐도 늘어나지 않게 한다.
+   column-reverse 라 최신 토스트가 항상 맨 위(시선이 먼저 닿는 자리)에 온다. */
 .toast-stack {
   position: fixed;
-  bottom: var(--space-4);
-  /* 캔버스 좌하단 ≡(저작 진행) 버튼(약 40px)을 덮지 않도록 그 오른쪽부터 쌓는다 — 작업 띠(aiWorkStrip)도 같은 60px 규칙. */
-  left: calc(var(--editor-left-safe, 0px) + var(--space-4) + 44px);
-  transform: none;
+  top: 64px;
+  bottom: auto;
+  height: fit-content;
+  left: calc(var(--editor-left-safe, 0px) + (100vw - var(--editor-left-safe, 0px)) / 2);
+  transform: translateX(-50%);
   /* 앱 모달(테스트 플레이 창) 위에 떠야 한다 — 1000 일 때 테스트 플레이 백드롭(1300)에 가려졌다.
      런타임 디버그 막대(60)는 그 백드롭 안에 있어 직접 이긴 것이 아니다. 순서 근거는
      src/styles/tokens.css 의 --z-toast 주석. */
@@ -36,15 +36,12 @@
   align-items: center;
   gap: 8px;
   pointer-events: none;
-  /* 유휴 컴포저 열(480px) + 데크 right inset(--space-3) + 스택 left(좌패널 + --space-4) + 간격(--space-2).
-     1024 전용 미디어쿼리는 1280에서 가운데 560px 스택이 컴포저를 덮었다. 좌패널만큼 오른쪽으로 옮긴 뒤
-     1024 폭에서 남는 칸이 160px 대라 글이 두 줄에서 잘리므로 240px 은 남긴다. */
-  max-width: min(560px, max(240px, calc(100vw - var(--editor-left-safe, 0px) - 480px - var(--space-3) - var(--space-4) - var(--space-2) - 44px)));
+  max-width: min(520px, calc(100vw - var(--editor-left-safe, 0px) - 32px));
 }
 
 .toast {
   position: relative;
-  transform: translateY(8px);
+  transform: translateY(-8px);
   /* 시작 화면(start-screen.html)은 core.part-1.css 의 레거시 별칭(--bg-elev·--border·--text·--radius)을 싣지 않는다.
      tokens.css 정본 토큰으로 폴백해 시작 화면에서도 배경·테두리·글자가 투명해지지 않게 한다. */
   background: var(--bg-elev, var(--bg-overlay));
@@ -58,8 +55,8 @@
   box-shadow: 0 6px 20px rgba(42, 37, 33, 0.10);
   pointer-events: none;
   /* 참조 위치 정보가 붙어 메시지가 길어질 수 있다(fix(db)) — 뷰포트 밖으로 새지 않도록
-     너비를 제한하고 2줄까지만 보여준 뒤 자른다. 너비 상한은 스택 컨테이너와 같다. */
-  max-width: min(560px, max(240px, calc(100vw - var(--editor-left-safe, 0px) - 480px - var(--space-3) - var(--space-4) - var(--space-2) - 44px)));
+     너비를 제한하고 4줄까지 보여준 뒤 자른다. 너비 상한은 스택 컨테이너와 같다. */
+  max-width: min(520px, calc(100vw - var(--editor-left-safe, 0px) - 32px));
   display: flex;
   align-items: center;
   gap: 10px;
@@ -94,6 +91,7 @@
   .toast-stack {
     left: var(--space-3);
     right: var(--space-3);
+    transform: none;
     max-width: none;
   }
   .toast {

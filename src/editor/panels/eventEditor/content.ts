@@ -878,10 +878,27 @@ function renderCommandToolbar(options: CommandToolbarOptions): CommandToolbar {
       toast("먼저 명령을 하나 고르세요.", "error");
       return;
     }
+    editTools.open = false;
     run(path);
   };
-  const moveUp = toolbarButton("arrowUp", "위로 이동", "event-command-toolbar-move-up", () => runForSelected((path) => actions.moveCommand(path, -1)));
-  const moveDown = toolbarButton("arrowDown", "아래로 이동", "event-command-toolbar-move-down", () => runForSelected((path) => actions.moveCommand(path, 1)));
+  const moveSelected = (dir: -1 | 1): void => {
+    runForSelected((path) => {
+      const list = resolveCommandListAtPath(page.commands, path);
+      const fromIndex = path[path.length - 1];
+      if (!list || fromIndex === undefined) return;
+      const toIndex = fromIndex + dir;
+      if (toIndex < 0 || toIndex >= list.length) return;
+      const nextPath = [...path.slice(0, -1), toIndex];
+      actions.moveCommand(path, dir);
+      const movedCommand = resolveCommandAtPath(activePageCommands(mapId, eventId, page.id), nextPath);
+      if (movedCommand) {
+        showCommandInspector({ command: movedCommand, path: nextPath, actions });
+      }
+      syncEditTools();
+    });
+  };
+  const moveUp = toolbarButton("arrowUp", "위로 이동", "event-command-toolbar-move-up", () => moveSelected(-1));
+  const moveDown = toolbarButton("arrowDown", "아래로 이동", "event-command-toolbar-move-down", () => moveSelected(1));
   const copyButton = toolbarButton("copy", "복사", "event-command-toolbar-copy", () => runForSelected((path) => commandHistory.copySelected(path)));
   const cutButton = toolbarButton("cut", "잘라내기", "event-command-toolbar-cut", () => runForSelected((path) => commandHistory.cutSelected(path, actions)));
   // 무엇에 적용되는지 팝오버가 직접 말한다 — 눌러 보고 나서야 아무 일도 없음을 알게 되지 않도록.

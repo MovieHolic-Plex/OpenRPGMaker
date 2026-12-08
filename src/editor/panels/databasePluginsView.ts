@@ -414,13 +414,13 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
       const metaRow = styled(el("div"), { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "4px", marginBottom: "3px" });
       metaRow.append(
         styled(el("span", { text: CATEGORY_LABELS[tpl.category] }), {
-          fontSize: "10px",
+          fontSize: "11px",
           padding: "1px 6px",
           borderRadius: "999px",
           border: "1px solid rgba(148,163,184,0.35)",
           opacity: "0.85",
         }),
-        styled(el("span", { text: tpl.phases }), { fontSize: "10px", opacity: "0.7" }),
+        styled(el("span", { text: tpl.phases }), { fontSize: "11px", opacity: "0.7" }),
       );
       cardTop.append(
         metaRow,
@@ -552,7 +552,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
 
       const moveBtns = styled(el("div"), { display: "flex", gap: "3px" });
       const makeOrderBtn = (label: string, delta: number, disabled: boolean) => {
-        const b = styled(el("button", { text: label, attrs: { type: "button" } }), { padding: "1px 5px", fontSize: "10px", cursor: disabled ? "default" : "pointer" }) as HTMLButtonElement;
+        const b = styled(el("button", { text: label, attrs: { type: "button" } }), { padding: "1px 5px", fontSize: "11px", cursor: disabled ? "default" : "pointer" }) as HTMLButtonElement;
         b.disabled = disabled;
         b.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -578,7 +578,7 @@ export function renderPluginsTab(container: HTMLElement, rerender: () => void): 
       head.append(left, moveBtns);
 
       const metaLine = styled(el("div", { text: `${p.id} · v${p.manifest.version} · 권한 ${p.manifest.permissions.length}개` }), {
-        fontSize: "10.5px",
+        fontSize: "11px",
         opacity: "0.7",
       });
 
@@ -651,7 +651,7 @@ function renderSelectedPluginDetail(host: HTMLElement, plugin: ProjectPlugin, re
   for (const perm of plugin.manifest.permissions) {
     const info = PLUGIN_PERMISSION_META[perm];
     const chip = styled(el("span", { text: `${info.labelKo} (${perm})` }), {
-      fontSize: "10.5px",
+      fontSize: "11px",
       padding: "2px 7px",
       borderRadius: "999px",
       border: `1px solid ${info.risk === "high" ? "#f87171" : info.risk === "medium" ? "#fbbf24" : "rgba(148,163,184,0.45)"}`,

@@ -114,7 +114,6 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     children: [sparkIcon()],
     attrs: { type: "button", "aria-label": "조수 대화 열기", title: "조수 대화 열기" },
     dataset: { testid: "canvas-command-open-assistant" },
-    on: { click: () => { if (!openAiAssistantPanel()) toast("조수 패널을 아직 불러오는 중입니다", "info"); } },
   });
   const slot = el("div", { class: "canvas-command-selection-slot", dataset: { testid: "canvas-command-selection-slot" } });
   const composer = el("div", {
@@ -166,6 +165,13 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     syncSend();
     setQuickOpen(false);
   };
+  spark.addEventListener("click", () => {
+    if (openAiAssistantPanel()) {
+      setQuickOpen(false);
+    } else {
+      toast("조수 패널을 아직 불러오는 중입니다", "info");
+    }
+  });
   send.addEventListener("click", submit);
   input.addEventListener("input", () => { autosize(); syncSend(); });
   const isKKey = (event: KeyboardEvent): boolean => event.code === "KeyK" || event.key.toLowerCase() === "k";
@@ -221,6 +227,12 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   };
   const onQuickHotkey = (event: KeyboardEvent): void => {
     if (!isSlim) return;
+    if (event.key === "Escape" && !isImeCompositionEvent(event) && root.classList.contains("is-quick-open")) {
+      if (hasOpenModalLayer()) return;
+      event.preventDefault();
+      setQuickOpen(false);
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && isKKey(event)) {
       if (hasOpenModalLayer()) return;
       event.preventDefault();

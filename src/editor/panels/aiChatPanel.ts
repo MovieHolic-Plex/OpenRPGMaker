@@ -6301,8 +6301,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   }
 
   // Ctrl/Cmd+K — 통합 커맨드 팔레트(명령+맵). 패널 수명주기와 함께 등록/해제한다.
+  // Shift 조합(Ctrl/Cmd+Shift+K)은 하단 빠른 지시 바(canvasCommandBar.ts) 단축키이므로 제외한다.
   const onCommandPaletteKeyDown = (event: KeyboardEvent): void => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
       // 모달(자료집·리소스 관리자 등)이 떠 있으면 열지 않는다. 그때는 키를 «먹지» 않는다 — 기본 동작을 막으면
       // 그 모달의 자기 Ctrl+K(이벤트 편집기 등)가 defaultPrevented 를 보고 물러났다. 막는 것은 여는 경우뿐이다.
       if (hasOpenModalLayer()) return;

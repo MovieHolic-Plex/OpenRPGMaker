@@ -513,9 +513,9 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
     class: "fmh-mood-tabs",
     attrs: { role: "tablist", "aria-label": "분위기 카테고리" },
     children: [
-      makeMoodTab("combo", "✨ 시네마틱 (7)"),
-      makeMoodTab("postfx", "🎬 필름 톤 (10)"),
-      makeMoodTab("scene", "🍃 장르·입자 (30+)"),
+      makeMoodTab("combo", `✨ 시네마틱 (${COMBO_CARD_META.length})`),
+      makeMoodTab("postfx", `🎬 필름 톤 (${POSTFX_CARD_ORDER.length})`),
+      makeMoodTab("scene", `🍃 장르·입자 (${ATMOSPHERE_SCENES.length}+)`),
     ],
   });
 

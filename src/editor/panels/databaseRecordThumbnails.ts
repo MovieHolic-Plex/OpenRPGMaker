@@ -20,8 +20,10 @@ import type {
 } from "@/project/types";
 import { stateOntologyFor } from "@/project/ontology/databaseStateOntology";
 import { el } from "@/util/dom";
-import { applyMagentaChromaKey, applyAutoChromaKeyToBackground } from "@/editor/panels/chromaKey";
+import { applyMagentaChromaKey, applyAutoChromaKeyToBackground, isMagentaChromaKeyPixel } from "@/editor/panels/chromaKey";
+import { retroSkillBadgeSheet } from "@/editor/panels/databaseSkillRetroStage";
 import { buildSvgIcon, type SvgNodeSpec } from "@/editor/panels/tileToolbarIcons";
+import { canvasPngDataUrl } from "@/util/canvasPngDataUrl";
 
 const THUMB_SIZE = 32;
 const DEFAULT_ANIMATION_SHEET: BattleAnimationSheet = { frameWidth: 96, frameHeight: 96, columns: 5 };
@@ -117,7 +119,7 @@ function enemyThumbnail(record: EnemyRecord, project: Project, size: number): HT
     }
   }
   // 색조는 전투가 읽지 않으므로(2026-10-02) 미리보기도 원래 색으로 그린다.
-  return imageThumbnail(record.monsterResourceId, project, `${record.name} 썸네일`, size);
+  return imageThumbnail(record.monsterResourceId, project, `${record.name} 썸네일`, size, { trimContain: true });
 }
 
 function classThumbnail(record: ClassRecord, project: Project, size: number): HTMLElement {
@@ -153,10 +155,36 @@ function stateThumbnail(record: StateRecord, project: Project, size: number): HT
 }
 
 function skillAnimationThumbnail(record: SkillRecord, project: Project, size: number): HTMLElement {
+  if (record.iconResourceId && resolveAssetResourceUrl(record.iconResourceId, { project })) {
+    return imageThumbnail(record.iconResourceId, project, `${record.name} 아이콘`, size);
+  }
+  const retro = retroSkillBadgeSheet(record, project.database.skillChoreographies);
+  if (retro) {
+    const label = `${record.name} 도트 연출`;
+    const slot = baseSlot("db-list-thumb-crop db-list-thumb-skill-retro", label, size);
+    slot.style.backgroundImage = `url("${retro.url}")`;
+    slot.style.backgroundSize = `${retro.frames * size}px ${size}px`;
+    slot.style.backgroundPosition = `-${retro.cell * size}px 0px`;
+    slot.append(loadProbe(retro.url, slot, label));
+    return slot;
+  }
   const animation = record.animationId
     ? project.database.battleAnimations.find((entry) => entry.id === record.animationId)
     : undefined;
   return animation ? animationThumbnail(animation, project, size) : emptySlot(size);
+}
+
+function representativeAnimationPattern(record: BattleAnimationRecord): number {
+  const frames = record.frames;
+  if (Array.isArray(frames) && frames.length > 0) {
+    const mid = Math.floor(frames.length * 0.4);
+    for (let offset = 0; offset < frames.length; offset += 1) {
+      const idx = (mid + offset) % frames.length;
+      const cell = frames[idx]?.cells?.find((entry) => Number.isFinite(entry.pattern) && entry.pattern >= 0);
+      if (cell) return cell.pattern;
+    }
+  }
+  return 0;
 }
 
 function animationThumbnail(record: BattleAnimationRecord, project: Project, size: number): HTMLElement {
@@ -164,21 +192,147 @@ function animationThumbnail(record: BattleAnimationRecord, project: Project, siz
   const url = resolveAssetResourceUrl(record.resourceId, { project });
   if (!url) return record.resourceId ? imageFailureSlot(label, size) : emptySlot(size);
   const slot = baseSlot("db-list-thumb-crop db-list-thumb-animation", label, size);
-  applyAnimationPatternCrop(slot, record.sheet ?? DEFAULT_ANIMATION_SHEET, 0, url, size);
+  applyAnimationPatternCrop(slot, record.sheet ?? DEFAULT_ANIMATION_SHEET, representativeAnimationPattern(record), url, size);
   slot.append(loadProbe(url, slot, label));
   return slot;
 }
 
+const trimmedThumbCache = new Map<string, string>();
+const trimmedThumbInflight = new Map<string, Promise<string>>();
+const TRIMMED_THUMB_CACHE_MAX = 256;
+
+function applyTrimmedContainThumbnail(image: HTMLImageElement, size: number): void {
+  const sourceUrl = image.getAttribute("src") ?? "";
+  if (!sourceUrl || typeof document === "undefined") return;
+  const cacheKey = `${size}|${sourceUrl}`;
+  const cached = trimmedThumbCache.get(cacheKey);
+  if (cached !== undefined) {
+    if (cached !== sourceUrl) image.src = cached;
+    return;
+  }
+  const run = (): void => {
+    if (image.dataset.trimContainDone === "true") return;
+    const ready = trimmedThumbCache.get(cacheKey);
+    if (ready !== undefined) {
+      image.dataset.trimContainDone = "true";
+      if (ready !== sourceUrl) image.src = ready;
+      return;
+    }
+    const inflight = trimmedThumbInflight.get(cacheKey);
+    if (inflight) {
+      void inflight.then((url) => {
+        image.dataset.trimContainDone = "true";
+        if (url !== sourceUrl) image.src = url;
+      });
+      return;
+    }
+    const w = image.naturalWidth;
+    const h = image.naturalHeight;
+    if (w <= 0 || h <= 0) return;
+    const srcCanvas = document.createElement("canvas");
+    srcCanvas.width = w;
+    srcCanvas.height = h;
+    const srcCtx = srcCanvas.getContext("2d", { willReadFrequently: true });
+    if (!srcCtx) return;
+    srcCtx.drawImage(image, 0, 0);
+    let data: ImageData;
+    try {
+      data = srcCtx.getImageData(0, 0, w, h);
+    } catch {
+      return;
+    }
+    const px = data.data;
+    let minX = w;
+    let minY = h;
+    let maxX = -1;
+    let maxY = -1;
+    let keyed = false;
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const i = (y * w + x) * 4;
+        const a = px[i + 3] ?? 0;
+        if (a <= 8) continue;
+        if (isMagentaChromaKeyPixel(px[i] ?? 0, px[i + 1] ?? 0, px[i + 2] ?? 0)) {
+          px[i + 3] = 0;
+          keyed = true;
+          continue;
+        }
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < minX || maxY < minY) {
+      image.dataset.trimContainDone = "true";
+      return;
+    }
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+    if (!keyed && bw >= w * 0.88 && bh >= h * 0.88) {
+      trimmedThumbCache.set(cacheKey, sourceUrl);
+      image.dataset.trimContainDone = "true";
+      return;
+    }
+    if (keyed) srcCtx.putImageData(data, 0, 0);
+    const outSide = Math.max(64, size * 2);
+    const pad = Math.max(2, Math.round(outSide * 0.06));
+    const inner = outSide - pad * 2;
+    const scale = Math.min(inner / bw, inner / bh);
+    const drawW = Math.max(1, Math.round(bw * scale));
+    const drawH = Math.max(1, Math.round(bh * scale));
+    const drawX = Math.floor((outSide - drawW) / 2);
+    const drawY = Math.floor((outSide - drawH) / 2);
+    const outCanvas = document.createElement("canvas");
+    outCanvas.width = outSide;
+    outCanvas.height = outSide;
+    const outCtx = outCanvas.getContext("2d");
+    if (!outCtx) return;
+    outCtx.imageSmoothingEnabled = false;
+    outCtx.drawImage(srcCanvas, minX, minY, bw, bh, drawX, drawY, drawW, drawH);
+    let resolveEncoded: (url: string) => void = () => {};
+    const encoded = new Promise<string>((resolve) => { resolveEncoded = resolve; });
+    trimmedThumbInflight.set(cacheKey, encoded);
+    void canvasPngDataUrl(outCanvas).then((dataUrl) => {
+      if (trimmedThumbCache.size >= TRIMMED_THUMB_CACHE_MAX) {
+        const oldest = trimmedThumbCache.keys().next();
+        if (!oldest.done) trimmedThumbCache.delete(oldest.value);
+      }
+      trimmedThumbCache.set(cacheKey, dataUrl);
+      trimmedThumbInflight.delete(cacheKey);
+      resolveEncoded(dataUrl);
+      image.dataset.trimContainDone = "true";
+      image.src = dataUrl;
+    }).catch(() => {
+      trimmedThumbInflight.delete(cacheKey);
+      resolveEncoded(sourceUrl);
+    });
+  };
+  if (image.complete && image.naturalWidth > 0) run();
+  else image.addEventListener("load", run, { once: true });
+}
+
 // 이미지 썸네일은 <img> 가 슬롯(32px/갤러리 48px)을 CSS 100% 로 채우므로 JS 크롭 계산이
 // 필요 없다 — size 파라미터는 호출부 계약(recordListThumbnail 시그니처)을 위해 받는다.
-export function imageThumbnail(resourceId: string | undefined, project: Project, alt: string, size: number): HTMLElement {
+export function imageThumbnail(
+  resourceId: string | undefined,
+  project: Project,
+  alt: string,
+  size: number,
+  options?: { readonly trimContain?: boolean }
+): HTMLElement {
   const url = resolveAssetResourceUrl(resourceId, { project });
   if (!url) return resourceId ? imageFailureSlot(alt, size) : emptySlot(size);
   const slot = baseSlot("db-list-thumb-image", alt, size);
   const image = el("img", { attrs: { alt, src: url, width: String(size), height: String(size) } });
+  image.style.objectFit = "contain";
+  image.style.objectPosition = "center";
   image.addEventListener("error", () => markDatabaseImageFailed(slot, alt), { once: true });
   // Equipment icons + enemy battlers are authored with #FF00FF chroma key.
-  if (image instanceof HTMLImageElement) applyMagentaChromaKey(image);
+  if (image instanceof HTMLImageElement) {
+    if (options?.trimContain) applyTrimmedContainThumbnail(image, size);
+    else applyMagentaChromaKey(image);
+  }
   slot.append(image);
   return slot;
 }

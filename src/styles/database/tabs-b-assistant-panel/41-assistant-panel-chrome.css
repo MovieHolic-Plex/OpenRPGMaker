@@ -215,7 +215,7 @@
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-deck .ai-composer-actions-lead {
   flex-wrap: nowrap;
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .ai-deck-rail-actions > button.ai-status-jobs-entry.is-dock {
@@ -302,6 +302,7 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
   height: 26px;
   padding: 0 10px;
   border-radius: 999px;

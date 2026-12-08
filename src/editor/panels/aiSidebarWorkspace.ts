@@ -276,11 +276,14 @@ export function createAiSidebarWorkspace(
     children: [deckIcon("sidebar")],
     on: { click: () => setCollapsed(!isEffectiveCollapsed()) },
   });
+  // 방향 C: 톱바 왼쪽 끝(topbar-sidebar-toggle)이 왼쪽 열 접기/펴기 입구다 — 하단 중복 단추는 DOM·testid 계약만 남긴다.
+  collapseButton.hidden = true;
   const nav = el("nav", {
     class: "left-column-links",
     attrs: { "aria-label": "왼쪽 열 링크" },
     children: [links.progress, links.props, collapseButton],
   });
+  nav.hidden = true;
   const restore = el("button", {
     class: "left-column-restore",
     attrs: { type: "button", "aria-label": "왼쪽 열 펴기", title: "왼쪽 열 펴기" },
@@ -325,7 +328,8 @@ export function createAiSidebarWorkspace(
     root.classList.toggle("has-drawer", drawer !== null);
     if (head.hidden !== (collapsed || (!searchOpen && !search.value.trim()))) head.hidden = collapsed || (!searchOpen && !search.value.trim());
     if (content.hidden !== collapsed) content.hidden = collapsed;
-    if (nav.hidden !== collapsed) nav.hidden = collapsed;
+    // 방향 C: 하단 링크·중복 접기 단추는 모두 DOM 에만 남기고 시각적으로 숨긴다.
+    if (!nav.hidden) nav.hidden = true;
     if (restore.hidden !== !collapsed) restore.hidden = !collapsed;
     const hideMain = collapsed || drawer !== null;
     if (hideMain) {
