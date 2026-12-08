@@ -12,13 +12,24 @@ interface FantasyRealmsCharacter {
   genre: string;
   role: string;
   gender: CharsetGender | null;
-  age: CharsetAge | null;
+  age: string | null;
   tags: string[];
   sheet: number;
   index: number;
 }
+function normalizeFantasyRealmsAge(age: string | null): CharsetAge | undefined {
+  if (age === "child" || age === "youth" || age === "middle" || age === "elder") return age;
+  if (age === "adult") return "middle";
+  return undefined;
+}
 const CHARACTERS = (roster as { characters: FantasyRealmsCharacter[] }).characters;
 const SHEETS = Array.from({ length: (roster as { sheets: number }).sheets }, (_, i) => i + 1);
+const OCCUPIED_BY_TEXTURE_KEY = new Map<string, readonly number[]>(
+  SHEETS.map((n) => [
+    `tex_oprn_charset_fantasy_realms${n}`,
+    CHARACTERS.filter((c) => c.sheet === n).map((c) => c.index).sort((a, b) => a - b),
+  ]),
+);
 
 export const FANTASY_REALMS_CHARSET_ASSETS = SHEETS.map((n) => ({
   category: "charset",
@@ -38,12 +49,20 @@ export function resolveFantasyRealmsCharsetUrl(resourceId: string): string | nul
   return asset ? `/${asset.path}` : null;
 }
 
-export const FANTASY_REALMS_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => ({
-  textureKey: `tex_oprn_charset_fantasy_realms${c.sheet}`,
-  characterIndex: c.index,
-  label: c.name,
-  ...(c.gender ? { gender: c.gender } : {}),
-  ...(c.age ? { age: c.age } : {}),
-  tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
-  appearance: c.desc,
-}));
+/** 시트에 실제 캐릭터가 채워진 슬롯 번호 목록(예: 4명만 들어 있는 FantasyRealms13 은 [0,1,2,3]). */
+export function fantasyRealmsOccupiedSlots(textureKey: string): readonly number[] | undefined {
+  return OCCUPIED_BY_TEXTURE_KEY.get(textureKey);
+}
+
+export const FANTASY_REALMS_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => {
+  const age = normalizeFantasyRealmsAge(c.age);
+  return {
+    textureKey: `tex_oprn_charset_fantasy_realms${c.sheet}`,
+    characterIndex: c.index,
+    label: c.name,
+    ...(c.gender ? { gender: c.gender } : {}),
+    ...(age ? { age } : {}),
+    tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
+    appearance: c.desc,
+  };
+});

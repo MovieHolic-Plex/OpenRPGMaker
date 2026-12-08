@@ -9562,7 +9562,7 @@
         "kind": "사람",
         "role": "시민·가족·연령대",
         "age": "중년",
-        "gender": "남성"
+        "gender": "여성"
       },
       "status": "mapped",
       "faceResourceId": "generated-faceset-missing-modern-city3-04",
@@ -9577,7 +9577,7 @@
         "kind": "사람",
         "role": "시민·가족·연령대",
         "age": "중년",
-        "gender": "남성"
+        "gender": "여성"
       },
       "status": "mapped",
       "faceResourceId": "generated-faceset-missing-modern-city3-05",
@@ -11343,7 +11343,7 @@
         "kind": "사람",
         "role": "이종족·아인·정령",
         "age": "청년",
-        "gender": "여성"
+        "gender": "남성"
       },
       "status": "mapped",
       "faceResourceId": "generated-faceset-missing-fantasy-realms3-03",
@@ -11973,7 +11973,7 @@
         "kind": "사람",
         "role": "길드·상점·지역 문화 NPC",
         "age": "중년",
-        "gender": "여성"
+        "gender": "남성"
       },
       "status": "mapped",
       "faceResourceId": "generated-faceset-missing-fantasy-realms5-13",
@@ -18820,7 +18820,7 @@
         "kind": "사람",
         "role": "시민·가족·연령대",
         "age": "중년",
-        "gender": "남성"
+        "gender": "여성"
       }
     },
     {
@@ -18831,7 +18831,7 @@
         "kind": "사람",
         "role": "시민·가족·연령대",
         "age": "중년",
-        "gender": "남성"
+        "gender": "여성"
       }
     },
     {
@@ -20125,7 +20125,7 @@
         "kind": "사람",
         "role": "이종족·아인·정령",
         "age": "청년",
-        "gender": "여성"
+        "gender": "남성"
       }
     },
     {
@@ -20587,7 +20587,7 @@
         "kind": "사람",
         "role": "길드·상점·지역 문화 NPC",
         "age": "중년",
-        "gender": "여성"
+        "gender": "남성"
       }
     },
     {
