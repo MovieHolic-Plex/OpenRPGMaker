@@ -3185,8 +3185,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     // 실측(2026-11-05 gpt-only-game 5차, Terra 혼자): 다섯 판 모두 엔딩까지 플레이됐지만 네 판이 편집기 기본 전투 곡·배경·게임 오버를 그대로 냈다.
     // 맵 범위 실행(scopeStrict + mapIds)은 체크포인트가 그 맵만 합친다 — system·database·meta 채움이 사라지므로 부르지 않는다.
     const mapScoped = request.scopeStrict !== false && request.mapIds.length > 0;
-    // 턴 상한으로 멈췄어도 채운다 — 실측(2026-11-05 gpt-only-game 6차 고양이): 200턴을 다 쓴 게임이 끝까지 플레이되는데 창 모양·전투 메뉴가 기본으로 남았다.
-    if (!isLeadOrchestrator && !options.v2 && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted && wantsWholeGame(request.task)) {
+    // 턴 상한·시간 예산으로 afterMain 의 ③ autoBuild(applyShipDefaults)가 돌지 못한 v2 전체 게임도 포함해
+    // 겉모습 기본값(uiLook · menuUiStyle · 전투 배경 · 보스 5×4 · 더미 정리)을 안전망으로 채운다(JRPG R5 6/6 menuUiStyle:null 회귀 방지).
+    const needsLookSafetyNet = !options.v2 || !ctx.project.system.uiLook || !ctx.project.system.menuUiStyle;
+    if (!isLeadOrchestrator && needsLookSafetyNet && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted && wantsWholeGame(request.task)) {
       // v1 은 database 등을 accepted 와 참조로 공유한다(ownHeavyForInPlaceEdits 는 v2 전용) — 제자리로 고치면 마지막 체크포인트가 변경을 못 본다.
       // 채우기가 만지는 네 키(system·maps·database·meta)만 복제한 초안에 적용한다.
       const draft: Project = { ...ctx.project, system: structuredClone(ctx.project.system), maps: structuredClone(ctx.project.maps), database: structuredClone(ctx.project.database), meta: structuredClone(ctx.project.meta) };

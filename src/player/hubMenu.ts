@@ -20,6 +20,7 @@ import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
 import { statusMenuDetailOptions } from "@/player/playerStatusMenu";
 import { isTouchUiHost } from "@/player/touchTap";
 import { menuSkinFor } from "@/player/menuSkins/registry";
+import { pickUiLook, uiLookById } from "@/project/uiLook";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { usesRelationshipMenu } from "@/project/relationshipMenu";
 import { gameHasCombat } from "@/project/combatPresence";
@@ -321,6 +322,17 @@ function box(ctx: Ctx, cls: string, x: number, y: number, w: number, h: number, 
 }
 
 const HUB_SKIN_PALETTES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  classic: {
+    "--hub-win": "rgba(22, 54, 134, 1)",
+    "--hub-accent": "#f6d470",
+    "--hub-ink": "#f7f9ff",
+    "--hub-dim": "#cddbf8",
+    "--hub-faint": "#92aad8",
+    "--hub-line": "rgba(232, 198, 118, 0.56)",
+    "--hub-pw-bg": "rgba(14, 34, 92, 0.94)",
+    "--hub-pw-foc-bg": "rgba(24, 58, 146, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(232, 198, 118, 0.62)",
+  },
   journal: {
     "--hub-win": "rgba(232, 218, 184, 1)",
     "--hub-accent": "#b33a24",
@@ -418,7 +430,12 @@ const HUB_SKIN_PALETTES: Readonly<Record<string, Readonly<Record<string, string>
 };
 
 function applyHubTheme(panel: HTMLElement, project: Project): void {
-  const skinId = menuSkinFor(project).id;
+  let skinId = menuSkinFor(project).id;
+  // menuUiStyle 미지정("pixel" 기본 폴백)인 경우에도 게임의 uiLook/세계관에 맞춰 테마를 자동 적용해 기본 남색 창 노출을 막는다.
+  if (!project.system.menuUiStyle || project.system.menuUiStyle === "pixel") {
+    const look = uiLookById(project.system.uiLook) ?? pickUiLook(project, project.meta.title || "").look;
+    if (look?.menu && look.menu !== "pixel") skinId = look.menu;
+  }
   panel.dataset.menuSkin = skinId;
   const preset = HUB_SKIN_PALETTES[skinId];
   if (preset) {

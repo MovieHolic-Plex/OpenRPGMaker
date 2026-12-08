@@ -201,8 +201,8 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         const late = await autoBuild(env);
         if (late) { autoNotes.push(late); env.emit({ type: "execution_status", name: "v2.blueprint.late", ok: true, summary: "끝맺음 뒤에 생긴 청사진을 함수가 지었다" }); refreshChecks(env); }
       }
-      // ② 열린 항목 — 재주입.
-      if (!state.loopStop && store.openCount()) {
+      // ② 열린 항목 — 재주입. 단, 이미 턴 시간 예산(overSoftBudget)에 닿았으면 재주입 대신 곧장 ③ 자동 짓기(applyShipDefaults/uiLook)로 내려가 결정적 마감을 보장한다(JRPG R5 menuUiStyle:null 회귀 방지).
+      if (!state.loopStop && !overSoftBudget() && store.openCount()) {
         const prompt = reinject(env);
         if (prompt) {
           flowBranch("reinject_open_todos", `열린 할 일 ${store.openCount()}건 재주입`);

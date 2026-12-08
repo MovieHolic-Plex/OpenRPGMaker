@@ -2231,8 +2231,19 @@ function buildDirectorShot(
     const helperLayers: AnimaticLayer[] = [];
     if (fxInput.length > 0) helperLayers.push(...buildFxLayers(fxInput, durationMs, beatMs, (index + 1) * 53));
     if (input.title?.trim()) helperLayers.push(...buildTitleOverlayLayers(input.title.trim(), input.subtitle, durationMs, beatMs, false));
+    const rawCaptions = Array.isArray(input.captions) && input.captions.length > 0
+      ? input.captions
+      : (() => {
+        const extra = input as unknown as { narration?: unknown; text?: unknown };
+        const fallback = typeof extra.narration === "string" && extra.narration.trim()
+          ? extra.narration.trim()
+          : typeof extra.text === "string" && extra.text.trim()
+            ? extra.text.trim()
+            : "";
+        return fallback ? [fallback] : [];
+      })();
     const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
-    const captionLayer = buildCaptionLayer(input.captions ?? [], durationMs, beatMs, captionColor);
+    const captionLayer = buildCaptionLayer(rawCaptions, durationMs, beatMs, captionColor);
     if (captionLayer) helperLayers.push(captionLayer);
     if (helperLayers.length > 0) {
       const adaptedHelpers = adaptAnimaticStage(
@@ -2282,7 +2293,7 @@ function buildDirectorShot(
     return {
       id,
       kind: "animatic",
-      narration: (input.captions ?? []).join(" ").trim(),
+      narration: rawCaptions.join(" ").trim(),
       durationMs,
       composition,
     };
@@ -2472,8 +2483,19 @@ function buildDirectorShot(
     }));
   }
 
+  const resolvedCaptions = Array.isArray(input.captions) && input.captions.length > 0
+    ? input.captions
+    : (() => {
+      const extra = input as unknown as { narration?: unknown; text?: unknown };
+      const fallback = typeof extra.narration === "string" && extra.narration.trim()
+        ? extra.narration.trim()
+        : typeof extra.text === "string" && extra.text.trim()
+          ? extra.text.trim()
+          : "";
+      return fallback ? [fallback] : [];
+    })();
   const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
-  const captionLayer = buildCaptionLayer(input.captions ?? [], durationMs, beatMs, captionColor);
+  const captionLayer = buildCaptionLayer(resolvedCaptions, durationMs, beatMs, captionColor);
   if (captionLayer) layers.push(captionLayer);
 
   const transKind = input.transition && (TRANSITION_KINDS as readonly string[]).includes(input.transition)
@@ -2537,7 +2559,7 @@ function buildDirectorShot(
     kind: "animatic",
     // Only bottom-bar captions populate scene.narration; editorialText renders natively on canvas
     // and must not trigger the player's fallback bottom dark subtitle overlay.
-    narration: (input.captions ?? []).join(" ").trim(),
+    narration: resolvedCaptions.join(" ").trim(),
     durationMs,
     composition,
   };

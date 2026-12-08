@@ -66,7 +66,7 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
   },
   steampunk_city: {
     base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["clockwork_soldier", "bandit_archer", "assassin", "golem_iron", "eye_floating"], bosses: ["steam_golem", "golem_iron", "security_bot", "golem_crystal"] },
-    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
+    indoor: { still: "boiler-room", wantedBackdrop: "inn / workshop / clocktower interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
     kinds: {
       "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "centipede_fire", "golem_iron"] },
       "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
@@ -197,7 +197,8 @@ const blueprintKindId = (project: Project, map: GameMap): string | undefined =>
 export function placeThemeOf(project: Project, mapId: string): PlaceTheme | undefined {
   const map = project.maps[mapId];
   if (!map) return undefined;
-  const world = [worldOf(project), WORLDS.find((w) => !!w.composer && w.tilesetId === map.tilesetId)].find((w) => !!w && w.tilesetId === map.tilesetId && !!THEMES[w.id]);
+  const canonicalTileset = map.tilesetId === "cyberpunk" ? "cyberpunk_city" : map.tilesetId;
+  const world = [worldOf(project), WORLDS.find((w) => !!w.composer && w.tilesetId === canonicalTileset)].find((w) => !!w && w.tilesetId === canonicalTileset && !!THEMES[w.id]);
   if (!world) return undefined;
   const kindId = blueprintKindId(project, map);
   const kind = kindId ? worldKind(world, kindId) : undefined;

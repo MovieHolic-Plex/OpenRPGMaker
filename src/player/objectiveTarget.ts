@@ -384,14 +384,20 @@ const GENERIC_NAME = /^(?:ev[_-]|event|이벤트|npc\b|조사\s*지점$|조사$|
 export function promptTargetName(project: Pick<Project, "maps"> & { readonly database?: { readonly actors?: readonly { readonly id?: string; readonly name?: string }[] }; readonly system?: { readonly startActorIds?: readonly string[] } }, view: RuntimeEventView | undefined, label: string | null, tileLabel?: string): string | undefined {
   if (!view || !label) return undefined;
   const clip = (name: string): string => (name.length > 12 ? `${name.slice(0, 11)}…` : name);
-  // 사람 앞(「Z 대화」)의 이름은 그 사람 — 주인공 본인 이름만 제외하고 첫 상대 화자를 고른다(공략 캐릭터가 database.actors 에 등록돼도 그 이름을 유지, rom4-22·rom4-25).
+  // 사람 앞(「Z 대화」)의 이름은 그 상대 인물 — 파티원(주인공·동료) 본인 이름과 직함 결합 화자("도사 이현" 등)를 제외하고
+  // 첫 상대 화자를 고른다. 파티원만 말하는 페이지(보스전 전 대사 등)에서는 화자 대신 아래 이벤트 이름(수정 수호자·산문 도깨비)으로 넘긴다(JRPG R5 01·04).
   if (label === "Z 대화") {
     const actorList = project.database?.actors ?? [];
-    const leadId = project.system?.startActorIds?.[0] ?? "actor_hero";
-    const leadActor = actorList.find((actor) => actor.id === leadId) ?? actorList[0];
-    const heroNames = new Set([leadActor?.name?.trim()].filter((n): n is string => Boolean(n)));
+    const partyIds = new Set(project.system?.startActorIds?.length ? project.system.startActorIds : ["actor_hero"]);
+    const partyActors = actorList.filter((actor) => actor.id && partyIds.has(actor.id));
+    if (partyActors.length === 0 && actorList[0]) partyActors.push(actorList[0]);
+    const partyNames = partyActors.map((a) => a.name?.trim()).filter((n): n is string => Boolean(n));
+    const isPartySpeaker = (speaker: string): boolean => {
+      const s = speaker.trim();
+      return partyNames.some((name) => s === name || s.endsWith(` ${name}`) || s.startsWith(`${name} `));
+    };
     const said = speakers(view.page?.commands);
-    const person = said.find((name) => !heroNames.has(name)) ?? said[0];
+    const person = said.find((name) => !isPartySpeaker(name));
     if (person) return clip(person);
   }
   if (label === "Z 이동") {
