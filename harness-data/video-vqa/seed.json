@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "video-vqa",
+  "title": "10초 분할 MP4 직접 시청 게임플레이 VQA 하네스",
+  "contract": {
+    "watchedMode": "direct-mp4",
+    "segmentSecDefault": 10,
+    "viewport": { "width": 960, "height": 540 },
+    "fps": 24,
+    "requireAllClipsWatched": true,
+    "requireSha256Binding": true,
+    "forbidContactSheetOnly": true
+  },
+  "rubric": {
+    "total": 100,
+    "axes": [
+      { "id": "uiTypography", "label": "UI · 타이포그래피 · 레이아웃", "max": 25, "checks": ["픽셀 격자 글꼴 통일(대형 흉상 제외)", "창·버튼·타이머·말줄임 무잘림", "HUD·목표·컷신 힌트 비겹침"] },
+      { "id": "visualsSprites", "label": "비주얼 · 스프라이트 · 조명 · 전환", "max": 25, "checks": ["주인공·동료·NPC 성별/시대/흉상 일치", "타일·경계·소품·맵 줌 프레임 일관성", "깜박임·급격한 확대·레터박스 잔존 없음"] },
+      { "id": "combatMenuMotion", "label": "전투 · ESC 메뉴 · 모션 흐름", "max": 25, "checks": ["전투 명령/대상 창 비겹침·무잘림", "애니메이션·걷기·전환 부드러움", "ESC 메뉴·장비·스킬·직업 정합성"] },
+      { "id": "narrativeReliability", "label": "서사 · 완결성 · 부팅 · 안정성", "max": 25, "checks": ["오프닝→맵1→맵2→전투→엔딩 도달", "블로커 0 · Turn-1 타임아웃 없음", "런타임 콘솔/페이지 오류 0"] }
+    ]
+  },
+  "presets": {
+    "jrpg": { "captureBattle": true, "captureMenu": true, "unlockGatedBattleSwitches": true },
+    "romance": { "captureBattle": false, "captureMenu": true, "unlockGatedBattleSwitches": false },
+    "adventure": { "captureBattle": true, "captureMenu": true, "unlockGatedBattleSwitches": true }
+  }
+}

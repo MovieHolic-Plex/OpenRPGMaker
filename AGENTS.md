@@ -140,6 +140,10 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
 「공개됐다」가 아니라 「확인 대기로 제출(url)」로 보고한다. 타사 소재(Rasak·REFMAP·PAW·MV/MZ·RTP) 금지, 타일·기물 시트는 3/4 관문 영수증 필수(지금은 보정 전이라 막힌다 — 우회 금지).
 운영자 세션·`STORE_LINK_TOKEN`·서버 셸로 대신 올리지 않는다. 문서 `openwiki/store-agent-contribution.md`, 스킬 `assistant-skills/store-contribution/SKILL.md`.
 
+- **완성·수정된 게임의 실제 플레이를 10초 단위 MP4 동영상으로 녹화해 직접 시청하며 적대적 QA·VQA 채점 및 Before/After 리포트를 수행할 때**
+  → `video-vqa` · 시드 `harness-data/video-vqa/seed.json` · `npm run harness -- video-vqa list|record|verdict|status|report` · 문서 `openwiki/harnesses/video-vqa.md` · 스킬 `assistant-skills/video-vqa/SKILL.md`.
+  → 콘택트 시트(`strip-*.png`) 단독 채점 금지 — 멀티모달 에이전트가 `video-manifest.json`의 **모든 10초 `.mp4` 클립 원본을 직접 시청(`watchedMode: "direct-mp4"`)**하고 클립별 SHA-256 해시에 결박된 `verdict.json`만 유효하다.
+
 새 하네스를 만들면 `src/harnesses/<id>/` 폴더 하나에 두고, `src/harnesses/_core/registry.ts` 에 등록하고,
 `npm run harness -- list` 로 INDEX 를 다시 쓰고, 이 목록에 한 줄을 더한다.
 
