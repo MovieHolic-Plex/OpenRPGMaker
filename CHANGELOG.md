@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.557.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 16 Web GPT 5x4 battle sheets and Monster9-10 field sprites for 4 genres (#5836) (`ff2769a`)
+
+</details>
+
 ## 0.557.0 — 2026-12-08
 
 ### 주요 변경
