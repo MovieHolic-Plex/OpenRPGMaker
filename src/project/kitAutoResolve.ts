@@ -200,8 +200,8 @@ function cellsFromKit(kit: StructureKitDef, baseLayer = 3): (readonly [number, n
     for (let dx = 0; dx < kit.width; dx++) {
       const up = row.upperTiles?.[dx] ?? -1;
       const lo = row.tiles?.[dx] ?? -1;
+      if (lo >= 0) out.push([dx, dy, lo, 2] as const);
       if (up >= 0) out.push([dx, dy, up, baseLayer] as const);
-      else if (lo >= 0) out.push([dx, dy, lo, 2] as const);
     }
   }
   return out;

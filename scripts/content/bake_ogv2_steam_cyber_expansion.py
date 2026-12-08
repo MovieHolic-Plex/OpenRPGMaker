@@ -200,6 +200,13 @@ def bake_world(world: str, dry: bool) -> None:
         nonlocal count
         if pin_key in own["cells"]:
             tid = int(own["cells"][pin_key])
+            if tid < count0:
+                tx, ty = (tid % cols) * T, (tid // cols) * T
+                existing_im = sheet.crop((tx, ty, tx + T, ty + T))
+                if not np.array_equal(np.asarray(existing_im), np.asarray(cell_im)):
+                    tid = count
+                    count += 1
+                    own["cells"][pin_key] = tid
         else:
             tid = count
             count += 1
@@ -303,6 +310,9 @@ def bake_world(world: str, dry: bool) -> None:
         ts["passability"].append(dict(PASS))
     while len(ts["priority"]) < count:
         ts["priority"].append("lower")
+    if "terrain" in ts:
+        while len(ts["terrain"]) < count:
+            ts["terrain"].append(0)
     while len(ts["tileMeta"]) < count:
         ts["tileMeta"].append({})
 
