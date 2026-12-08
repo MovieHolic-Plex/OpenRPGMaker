@@ -67,11 +67,11 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
         "author_pixel_art", "generate_art", "generate_character_appearance", "generate_battle_backdrop",
         "generate_game_over_image", "generate_walk_chip", "run_scene_test", "inspect",
       ]);
-      if (elapsed >= Math.max(300_000, softBudgetMs - 60_000) && OPTIONAL_HEAVY_TOOLS.has(name)) {
+      if (elapsed >= Math.max(360_000, softBudgetMs + 30_000) && OPTIONAL_HEAVY_TOOLS.has(name)) {
         env.emit({ type: "execution_status", name: "v2.budget.skip_heavy", ok: true, summary: `턴 시간 예산(${Math.round(elapsed / 1000)}초) — 선택 장식/검사 도구(${name}) 생략하고 마감 유도` });
         return `[Turn time budget notice: ${Math.round(elapsed / 1000)}s elapsed] Skip optional decorative/heavy tool "${name}" now. Finish any essential story/ending wiring immediately and end your turn with a concise summary so autoBuild can finalize cleanly before the timeout.`;
       }
-      if (elapsed >= softBudgetMs + 60_000 && !new Set(["todo", "define_ending", "declare_story_flag"]).has(name)) {
+      if (elapsed >= softBudgetMs + 120_000 && !new Set(["todo", "define_ending", "declare_story_flag", "upsert_event", "patch_event_page"]).has(name)) {
         env.emit({ type: "execution_status", name: "v2.budget.wrap", ok: true, summary: `턴 마감 임박(${Math.round(elapsed / 1000)}초) — 추가 도구(${name}) 중단하고 즉시 마감` });
         return `[Turn time budget reached: ${Math.round(elapsed / 1000)}s elapsed] Stop calling tools now and reply with your concise completion summary immediately so deterministic finalization runs before the turn deadline.`;
       }

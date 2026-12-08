@@ -550,7 +550,7 @@
 /* 시네마틱 오프닝: 건너뛰기 안내(3초 뒤 서서히) · 레터박스 막대 안 한 줄 자막. */
 /* 밝은 하늘·모래 위에서 흰 글자만으로는 보이지 않았다(2026-10-20 검수) — 어두운 바탕 띠를 깐다. */
 /* 칩은 그림 안쪽 위 모서리에 둔다 — top:8px 이면 레터박스 띠와 그림 경계에 반쯤 걸쳤다(HIG C-94). */
-.cinematic-skip-hint { position: absolute; top: calc(var(--cinematic-letterbox, 0%) + 8px); right: 10px; z-index: 5; font: 9px/12px var(--font-pixel-small); color: #fff; background: #0b1420c0; padding: 2px 6px; text-shadow: none; border: 0; border-radius: 0; margin: 0; cursor: pointer; touch-action: manipulation; pointer-events: auto; opacity: .85; }
+.cinematic-skip-hint { position: absolute; top: calc(var(--cinematic-letterbox, 0%) + 8px); right: 10px; z-index: 5; font: 10px/12px var(--font-pixel-small); font-synthesis: none; -webkit-font-smoothing: none; text-rendering: optimizeSpeed; color: #fff; background: #0b1420c0; padding: 2px 6px; text-shadow: none; border: 0; border-radius: 0; margin: 0; cursor: pointer; touch-action: manipulation; pointer-events: auto; opacity: .85; }
 /* Visible from the first frame: it is re-created every shot, so a delayed fade-in hid the tap target for 3 s of each shot. */
 .cinematic-skip-hint:hover, .cinematic-skip-hint:active { opacity: 1; }
 .cinematic-frame[data-presented="true"] .cinematic-narration[data-layout="bar"] { position: absolute; left: 0; right: 0; bottom: 0; min-height: var(--cinematic-letterbox); height: auto; width: auto; max-width: none; max-height: 36%; padding: 4px 6%; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0) 100%); overflow: hidden; }

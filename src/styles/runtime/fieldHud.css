@@ -1,7 +1,8 @@
 /* Game-space dimensions: every preset fits a 320×240 viewport and scales with the stage. */
-.field-hud { position:absolute; inset:0; z-index:30; pointer-events:none; color:#fff7df; font-family:var(--runtime-ui-font); font-size:7px; text-shadow:0 1px 2px #152321,0 0 3px #152321; }
+.field-hud { position:absolute; inset:0; z-index:30; pointer-events:none; color:#fff7df; font-family:var(--font-pixel-small); font-size:10px; font-synthesis:none; -webkit-font-smoothing:none; text-rendering:optimizeSpeed; text-shadow:0 1px 2px #152321,0 0 3px #152321; }
 .field-hud[hidden],.field-hud [hidden] { display:none; }
 .hud-widget { position:absolute; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:3px; min-width:0; padding:3px; overflow:hidden; }
+.hud-widget[data-kind="gauge"]:not([data-compact="true"]) { min-height:28px; overflow:visible; }
 .hud-widget[data-panel="paper"] { background:linear-gradient(120deg,#fff8e2,#eddbb3); color:#60462c; text-shadow:none; border:1px solid #b18a53; border-radius:3px; box-shadow:0 2px 0 #3c291844,inset 0 0 0 2px #fff8dd; padding:5px; }
 .hud-widget[data-panel="dark"] { background:linear-gradient(130deg,#1e282eeb,#182025e6); border:1px solid #9f895966; box-shadow:0 2px 4px #0005,inset 0 1px 0 #fff1; border-radius:2px; padding:5px; }
 .hud-label { font-size:6px; line-height:1.1; opacity:.8; letter-spacing:.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }

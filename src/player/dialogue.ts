@@ -18,7 +18,7 @@ import { resolveAuthoredVnLook, resolveVnLook, vnLookAttributes, vnLookShowsPort
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
-import { applyPixelBust, pixelBustSettled, preloadPixelBust } from "@/player/bustPixelate";
+import { applyPixelBalloonAvatar, applyPixelBust, pixelBustSettled, preloadPixelBust } from "@/player/bustPixelate";
 import { warmImageUrl } from "@/assets/imageWarmQueue";
 import { dialogueFaceForEmotion, findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitId, sharedPortraitNativeGaze, sharedPortraitRendering } from "@/assets/sharedPortraitAssets";
 import { FACE_IMAGE_SIZE } from "@/assets/resourceSlicing";
@@ -1064,6 +1064,8 @@ export function createDialogueUI(
           };
           faceEl = renderFace(resolvedBalloonFace);
           faceEl.classList.add("dialogue-balloon-face");
+          const avatarUrl = safeResourceImageUrl(resolveAssetResourceUrl(resolvedBalloonFace.resourceId, { project: activeProject }));
+          if (avatarUrl) applyPixelBalloonAvatar(faceEl, avatarUrl);
           box.classList.add("has-balloon-face");
           content.append(faceEl);
         }
