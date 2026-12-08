@@ -286,12 +286,38 @@ try {
     }
   }
   const battleHit = findBattleEvent(project);
-  if (inBattleAlready) {
-    await page.waitForTimeout(800);
+  const playBattleTurn = async () => {
+    await page.waitForTimeout(900);
     await page.screenshot({ path: resolve(outDir, 'still-6-battle.png') });
     stills.battle = resolve(outDir, 'still-6-battle.png');
-    await page.keyboard.press('Enter');
+    // Confirm commands for ALL party members (up to 4 actors × command + target) so full Turn-1
+    // dash/VFX/damage popups & enemy counterattack play out inside the recorded MP4!
+    for (let k = 0; k < 10; k++) {
+      const state = await page.evaluate(() => {
+        const scene = document.querySelector('[data-testid="battle-scene"]');
+        if (!scene) return 'ended';
+        const step = scene.getAttribute('data-battle-director-step') || '';
+        const menuVisible = Boolean(scene.querySelector('.battle-command-menu:not([hidden]) button, .battle-target-list:not([hidden]) button'));
+        if (step === 'command' || step === 'target' || menuVisible) return 'input';
+        return 'acting';
+      }).catch(() => 'ended');
+      if (state === 'ended') break;
+      if (state === 'acting' && k >= 2) break;
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(550);
+    }
+    // Let Turn-1 attack animations, slash VFX, damage numbers, and enemy counterattack play out cleanly.
     await page.waitForTimeout(1400);
+    const stillInBattle = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
+    if (stillInBattle) {
+      await page.screenshot({ path: resolve(outDir, 'still-6b-battle-action.png') });
+      stills.battleAction = resolve(outDir, 'still-6b-battle-action.png');
+    }
+    await page.waitForTimeout(2200);
+  };
+
+  if (inBattleAlready) {
+    await playBattleTurn();
   } else if (battleHit) {
     const bMap = project.maps[battleHit.mapId];
     const bx = battleHit.event.x;
@@ -308,14 +334,7 @@ try {
       await page.waitForTimeout(850);
       const battleOn = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
       if (battleOn) {
-        await page.waitForTimeout(900);
-        await page.screenshot({ path: resolve(outDir, 'still-6-battle.png') });
-        stills.battle = resolve(outDir, 'still-6-battle.png');
-        // Execute one combat turn so target selection + attack motion are captured in the MP4!
-        await page.keyboard.press('Enter');
-        await page.waitForTimeout(1000);
-        await page.keyboard.press('Enter');
-        await page.waitForTimeout(1800);
+        await playBattleTurn();
         break;
       }
       await page.keyboard.press('Enter');

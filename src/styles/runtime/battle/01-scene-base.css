@@ -39,17 +39,26 @@
   z-index: 32;
 }
 
+/* 전투가 열리면 필드 HUD·지명 배너·목표 카드·컷신 안내를 즉시 감춰 전투 전환 확대 때 반쯤 잘려 남지 않게 한다(JRPG R2 MP4 VQA). */
+.play-stage:has(> .battle-stage) > :is(.field-hud, .zone-feedback, .objective-card, [data-testid="cutscene-skip-hint"]) {
+  visibility: hidden;
+}
+
 .battle-playback-status {
   background: var(--oprn-battle-window-shadow);
-  border-radius: 4px;
+  border-radius: 0;
   color: var(--oprn-battle-text);
-  font-family: var(--runtime-ui-font);
-  font-size: 12px;
-  line-height: 16px;
-  padding: 2px 8px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+  line-height: 14px;
+  padding: 2px 6px;
   pointer-events: none;
   position: absolute;
   right: 12px;
+  text-rendering: optimizeSpeed;
   text-shadow: none;
   top: 4px;
   z-index: 20;

@@ -110,7 +110,7 @@
 .hub-menu .hub-card > * { flex-shrink: 0; }
 .hub-menu .hub-card > .hub-face { align-self: center; }
 .hub-menu .hub-card .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; white-space: nowrap; min-width: 0; }
-.hub-menu .hub-card .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3px; white-space: nowrap; }
+.hub-menu .hub-card .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; white-space: nowrap; }
 .hub-menu .hub-card .mini span { display: flex; justify-content: space-between; }
 .hub-menu .hub-card .wp { display: flex; align-items: center; gap: 2px; min-width: 0; white-space: nowrap; }
 .hub-menu .hub-card .wp > span { min-width: 0; text-overflow: ellipsis; }
@@ -217,7 +217,7 @@
 
 .hub-menu .hub-toast:empty { display: none; }
 .hub-menu .hub-toast {
-  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 24px);
+  position: absolute; left: 50%; top: 24px; bottom: auto; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 24px);
   padding: 3px 8px; background: rgba(0, 0, 0, 0.82); color: #fff; text-shadow: none; box-shadow: 0 0 0 1px var(--hub-accent);
   font: 400 10px/12px var(--font-pixel-small); white-space: normal; word-break: keep-all; text-align: center; pointer-events: none;
 }

@@ -727,26 +727,28 @@
   display: none;
 }
 
-/* 엄격 턴제의 진행 표시("명령 2/4")는 행을 먹지 않고 카드 윗변 오른쪽의 유리 칩이 된다 —
-   옛 판은 이 노드가 1행을 차지하도록 배치해 두고 display:none 으로 접어, 메뉴가 2행으로 밀려
-   4행 스크롤포트 밖으로 나가는 잠재 결함이 있었다(display:none 인 아이템은 트랙을 차지하지 않는다). */
+/* 엄격 턴제의 진행 표시("명령 2/4")는 행을 먹지 않고 명령 카드 안쪽 우상단에 픽셀 칩으로 앉는다 —
+   top: -10px 로 윗변 밖으로 삐져나가면 적 2번 체력판과 겹쳤다(JRPG R2 MP4 VQA). */
 .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"] .battle-flow-status {
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
   background: var(--rm-glass);
-  border-radius: 10px;
-  box-shadow: 0 0 0 2px var(--rm-hairline);
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--rm-hairline);
   color: var(--battle-text-muted);
   display: block;
-  font-family: var(--runtime-ui-font);
-  font-size: 12px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
   letter-spacing: 0.02em;
-  line-height: 20px;
-  padding: 0 8px;
+  line-height: 14px;
+  padding: 1px 5px;
   position: absolute;
-  right: 10px;
-  top: -10px;
+  right: 6px;
+  text-rendering: optimizeSpeed;
+  top: 2px;
   white-space: nowrap;
   z-index: 2;
 }
