@@ -66,7 +66,7 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
   },
   steampunk_city: {
     base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["clockwork_soldier", "bandit_archer", "assassin", "golem_iron", "eye_floating"], bosses: ["steam_golem", "golem_iron", "security_bot", "golem_crystal"] },
-    indoor: { still: "boiler-room", wantedBackdrop: "inn / workshop / clocktower interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
+    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
     kinds: {
       "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "centipede_fire", "golem_iron"] },
       "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },

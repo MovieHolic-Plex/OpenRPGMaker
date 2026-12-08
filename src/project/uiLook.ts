@@ -134,14 +134,11 @@ export const UI_LOOK_ERA_BY_FAMILY: Readonly<Record<string, UiLookEra>> = {
   "oprn-monster": "monster", "oprn-monster-emerald": "monster",
 };
 
-/** 칩셋 id → 기본 선호 UI 세트. 장르마다 시작 UI·ESC 메뉴·전투 창이 겹치지 않게 세계별 대표 모습을 우선 연결한다. */
+/** 특화 세계관 칩셋 id → 대표 UI 세트. 버들항(beodeul)은 기존 시드 분산(kingdom·storybook·gilded·rm2003)을 유지하고, 특화 세계는 각자 고유한 세트를 우선 연결한다. */
 const PREFERRED_LOOK_BY_TILESET: Readonly<Record<string, string>> = {
-  beodeul_city: "kingdom",
-  beodeul_dungeon: "kingdom",
   pirate_isles: "storybook",
   snow_north: "gilded",
   desert_east: "storybook",
-  sky_island: "kingdom",
   joseon_baram: "hanji",
   sengoku_edo: "hanji",
   murim_wuxia: "ink-night",
