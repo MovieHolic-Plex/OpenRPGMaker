@@ -687,7 +687,7 @@ class Board {
       neon_avenue: [
         "cp-v1-prop-vending-duo-rb",
         "cp-v1-prop-gachapon-bank",
-        "cp-v1-prop-arcade-duo-outdoor",
+        "cp-ogv2-prop-arcade-duo-outdoor",
         "cp-v1-prop-counter-stools-row",
         "cp-v1-prop-scooter-delivery-box",
         "cp-v1-prop-ice-freezer-chest",
@@ -703,7 +703,7 @@ class Board {
         "cp-v1-prop-beer-crate-stack",
         "cp-v1-prop-vending-duo-rb",
         "cp-v1-prop-gachapon-bank",
-        "cp-v1-prop-arcade-duo-outdoor",
+        "cp-ogv2-prop-arcade-duo-outdoor",
         "cp-v1-prop-ramen-table-red",
         "cp-v1-prop-izakaya-table-cyan",
         "cp-v1-prop-trash-bags-pile",
@@ -733,7 +733,7 @@ class Board {
       ],
       cyber_mall: [
         "cp-v1-prop-gachapon-bank",
-        "cp-v1-prop-arcade-duo-outdoor",
+        "cp-ogv2-prop-arcade-duo-outdoor",
         "cp-v1-prop-vending-duo-rb",
         "cp-v1-prop-ice-freezer-chest",
         "cp-v1-prop-concrete-bench-led",
@@ -1033,22 +1033,21 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
   b.reserve({ x: cx - 2, y: H - 3, w: 5, h: 3 });
 
   const baseInfill = [
-    "cp-v1-bld-03",
-    "cp-v1-bld-05",
-    "cp-v1-bld-07",
-    "cp-v1-bld-09",
-    "cp-v1-bld-10",
-    "cp-v1-bld-01",
-    "cp-v1-bld-02",
-    "cp-v1-bld-04",
-    "cp-v1-bld-06",
+    "cp-bgen-neon-konbini-24h",
+    "cp-bgen-netrunner-cafe",
+    "cp-bgen-cyber-pawnshop",
+    "cp-bgen-synth-bd-bar",
+    "cp-bgen-corp-medimart",
+    "cp-bgen-kowloon-ramen-block",
+    "cp-bgen-ripperdoc-parlor",
+    "cp-bgen-drone-repair-garage",
   ];
   const extraCyberBlds = pal.discover?.({
     role: "building",
     requireEntrance: true,
-    exclude: /실내|indoor|interior|-in-|-iwall-/iu,
+    exclude: /실내|indoor|interior|-in-|-iwall-|모듈 부품|modular-part|bgen-part/iu,
     minWidth: 3,
-    maxWidth: 7,
+    maxWidth: 8,
     maxHeight: 9,
     excludeIds: new Set([...baseInfill, ...UNIQUE_HERO_BUILDINGS]),
   }) ?? [];
@@ -1056,13 +1055,13 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
 
   const KOWLOON_INFILL = [
     ...rotatePool(extraCyberBlds, seed + 2).slice(0, 2),
-    "cp-v1-bld-01",
-    "cp-v1-bld-02",
-    "cp-v1-bld-04",
-    "cp-v1-bld-08",
-    "cp-v1-bld-06",
-    "cp-v1-bld-03",
-    "cp-v1-bld-07",
+    "cp-bgen-kowloon-ramen-block",
+    "cp-bgen-ripperdoc-parlor",
+    "cp-bgen-cyber-pawnshop",
+    "cp-bgen-drone-repair-garage",
+    "cp-bgen-neon-konbini-24h",
+    "cp-bgen-netrunner-cafe",
+    "cp-bgen-synth-bd-bar",
   ];
 
   if (style === "kowloon_alley") {
@@ -1100,9 +1099,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(2, s3WalkY, quayX + 2, s3WalkY, 1, "sidewalk", 1);
 
     const kPools = [
-      ["cp-bgen-kowloon-skybridge-hab", "cp-v1-bld-11", "cp-v1-bld-14", "cp-v1-bld-08", "cp-v1-bld-01"],
-      ["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-18", "cp-v1-bld-06", "cp-v1-bld-02", "cp-v1-bld-04"],
-      ["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-12", "cp-v1-bld-03", "cp-v1-bld-01", "cp-v1-bld-07"],
+      ["cp-bgen-kowloon-skybridge-hab", "cp-bgen-kowloon-ramen-block", "cp-bgen-cyber-pawnshop", "cp-bgen-synth-bd-bar"],
+      ["cp-bgen-trauma-ripperdoc-clinic", "cp-bgen-ripperdoc-parlor", "cp-bgen-drone-repair-garage", "cp-bgen-netrunner-cafe"],
+      ["cp-bgen-syndicate-club-courtyard", "cp-bgen-neon-konbini-24h", "cp-bgen-corp-medimart", "cp-bgen-kowloon-ramen-block"],
     ];
     for (const [tierIdx, fy, wy] of [[0, t1Y, s1WalkY], [1, t2Y, s2WalkY], [2, t3Y, s3WalkY]] as const) {
       const mat: GroundMat = tierIdx === 1 ? "alley" : "sidewalk";
@@ -1200,9 +1199,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.paint({ x: 2, y: t3Y + 2, w: W - 4, h: 4 }, "tarmac");
     b.roadCorridor(2, s3WalkY, W - 3, s3WalkY, 1, "tarmac", 1);
 
-    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-12", "cp-v1-bld-13", "cp-v1-bld-16"]], SHOP_INFILL, 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0, 1]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-bgen-neon-konbini-24h", "cp-bgen-synth-bd-bar"]], SHOP_INFILL, 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0, 1]);
     b.packBlockRow(
-      [["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-34", "cp-v1-bld-16"], ["cp-v1-bld-10", "cp-v1-bld-07", "cp-v1-bld-03"]],
+      [["cp-bgen-trauma-ripperdoc-clinic", "cp-bgen-corp-medimart"], ["cp-bgen-cyber-pawnshop", "cp-bgen-neon-konbini-24h"]],
       SHOP_INFILL,
       cx + 3,
       W - 3,
@@ -1212,15 +1211,15 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
 
-    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-21", "cp-v1-bld-11", "cp-v1-bld-09"]], SHOP_INFILL, 2, westAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-10", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-19", "cp-v1-bld-12", "cp-v1-bld-07"]], SHOP_INFILL, cx + 3, eastAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-20", "cp-v1-bld-09", "cp-v1-bld-05"]], SHOP_INFILL, eastAlleyX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-bgen-synth-bd-bar", "cp-bgen-kowloon-ramen-block"]], SHOP_INFILL, 2, westAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-bgen-drone-repair-garage", "cp-bgen-cyber-pawnshop"]], SHOP_INFILL, cx + 3, eastAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-ripperdoc-parlor", "cp-bgen-synth-bd-bar", "cp-bgen-netrunner-cafe"]], SHOP_INFILL, eastAlleyX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
 
-    b.packBlockRow([["cp-v1-bld-14", "cp-v1-bld-21", "cp-v1-bld-03"]], SHOP_INFILL, 2, westAlleyX - 2, t3Y, s3WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-09", "cp-v1-bld-05", "cp-v1-bld-07"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-kowloon-ramen-block", "cp-bgen-neon-konbini-24h"]], SHOP_INFILL, 2, westAlleyX - 2, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-netrunner-cafe", "cp-bgen-cyber-pawnshop"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t3Y, s3WalkY, "sidewalk", [0]);
     b.packBlockRow(
-      [["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-03"], ["cp-v1-bld-22", "cp-v1-bld-10"]],
+      [["cp-v1-bld-subway-neon-entrance", "cp-bgen-neon-konbini-24h"], ["cp-bgen-netrunner-cafe", "cp-bgen-corp-medimart"]],
       SHOP_INFILL,
       cx + 3,
       eastAlleyX - 2,
@@ -1229,7 +1228,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       "sidewalk",
       [1, 0],
     );
-    b.packBlockRow([["cp-v1-bld-36", "cp-v1-bld-12", "cp-v1-bld-07"]], SHOP_INFILL, eastAlleyX + 2, W - 3, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-drone-repair-garage", "cp-bgen-cyber-pawnshop", "cp-bgen-ripperdoc-parlor"]], SHOP_INFILL, eastAlleyX + 2, W - 3, t3Y, s3WalkY, "sidewalk", [0]);
 
     // Skybridge Gantries, Pipe Arches & Overhead `電脳街` / `2077 ネオン` Banners!
     b.placeOverheadArch("cp-v1-prop-skybridge-gantry", cx - 3, t1Y + 2);
@@ -1330,7 +1329,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(5, s3WalkY, W - 6, s3WalkY, 1, "plaza", 1);
 
     b.packBlockRow(
-      [["cp-v1-bld-15", "cp-v1-bld-19"], ["cp-v1-bld-26", "cp-v1-bld-14"]],
+      [["cp-bgen-nightmarket-tech-arcade", "cp-bgen-kowloon-ramen-block"], ["cp-bgen-synth-bd-bar", "cp-bgen-cyber-pawnshop"]],
       SHOP_INFILL,
       5,
       cx - 3,
@@ -1340,7 +1339,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
     b.packBlockRow(
-      [["cp-v1-bld-28", "cp-v1-bld-14"], ["cp-v1-bld-22", "cp-v1-bld-11"]],
+      [["cp-bgen-megacorp-arcology-spire", "cp-bgen-corp-medimart"], ["cp-bgen-netrunner-cafe", "cp-bgen-neon-konbini-24h"]],
       SHOP_INFILL,
       cx + 3,
       W - 6,
@@ -1350,12 +1349,12 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
 
-    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-11", "cp-v1-bld-01", "cp-v1-bld-04"]], SHOP_INFILL, 7, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-14", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, cx + courtHalf + 1, W - 8, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-bgen-kowloon-ramen-block", "cp-bgen-cyber-pawnshop"]], SHOP_INFILL, 7, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-bgen-neon-konbini-24h", "cp-bgen-netrunner-cafe"]], SHOP_INFILL, cx + courtHalf + 1, W - 8, t2Y, s2WalkY, "plaza", [0]);
 
-    b.packBlockRow([["cp-v1-bld-21", "cp-v1-bld-19", "cp-v1-bld-09"]], SHOP_INFILL, 7, cx - 3, t3Y, s3WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-drone-repair-garage", "cp-bgen-ripperdoc-parlor"]], SHOP_INFILL, 7, cx - 3, t3Y, s3WalkY, "plaza", [0, 1]);
     b.packBlockRow(
-      [["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-05"], ["cp-v1-bld-25", "cp-v1-bld-20"]],
+      [["cp-v1-bld-subway-neon-entrance", "cp-bgen-netrunner-cafe"], ["cp-bgen-corp-medimart", "cp-bgen-ripperdoc-parlor"]],
       SHOP_INFILL,
       cx + 3,
       W - 8,
@@ -1426,7 +1425,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
         "cp-v1-prop-izakaya-table-cyan",
         "cp-v1-prop-chochin-pole-pair",
         "cp-v1-prop-gachapon-bank",
-        "cp-v1-prop-arcade-duo-outdoor",
+        "cp-ogv2-prop-arcade-duo-outdoor",
         "cp-v1-nat-neon-sakura-tree",
         "cp-v1-nat-bamboo-led-box",
         "cp-v1-prop-cyber-rickshaw",
@@ -1467,22 +1466,30 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(2, s2WalkY, W - 3, s2WalkY, 1, "tarmac", 1);
     b.roadCorridor(2, s3WalkY, W - 3, s3WalkY, 1, "tarmac", 1);
 
-    const DOCK_INFILL = ["cp-v1-bld-38", "cp-v1-bld-35", "cp-v1-bld-06", "cp-v1-bld-10", "cp-v1-bld-04", "cp-v1-bld-02", "cp-v1-bld-01"];
+    const DOCK_INFILL = [
+      "cp-bgen-drone-repair-garage",
+      "cp-bgen-corp-medimart",
+      "cp-bgen-cyber-pawnshop",
+      "cp-bgen-ripperdoc-parlor",
+      "cp-bgen-kowloon-ramen-block",
+      "cp-bgen-neon-konbini-24h",
+      "cp-bgen-netrunner-cafe",
+    ];
 
-    b.packBlockRow([["cp-v1-bld-35", "cp-v1-bld-06"]], DOCK_INFILL, 2, westBrX - 2, t1Y, s1WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-38", "cp-v1-bld-04"]], DOCK_INFILL, westBrX + 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-42", "cp-v1-bld-06"]], DOCK_INFILL, cx + 3, eastBrX - 2, t1Y, s1WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-36", "cp-v1-bld-02"]], DOCK_INFILL, eastBrX + 2, W - 3, t1Y, s1WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-drone-repair-garage", "cp-bgen-cyber-pawnshop"]], DOCK_INFILL, 2, westBrX - 2, t1Y, s1WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-corp-medimart", "cp-bgen-cyber-pawnshop"]], DOCK_INFILL, westBrX + 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-kowloon-skybridge-hab", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, cx + 3, eastBrX - 2, t1Y, s1WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-ripperdoc-parlor"]], DOCK_INFILL, eastBrX + 2, W - 3, t1Y, s1WalkY, "sidewalk", [0]);
 
-    b.packBlockRow([["cp-bgen-kowloon-skybridge-hab", "cp-v1-bld-18", "cp-v1-bld-06"]], DOCK_INFILL, 2, westBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-30", "cp-v1-bld-08"]], DOCK_INFILL, westBrX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-20", "cp-v1-bld-10"]], DOCK_INFILL, cx + 3, eastBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-22", "cp-v1-bld-06"]], DOCK_INFILL, eastBrX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-kowloon-skybridge-hab", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, 2, westBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-bgen-kowloon-ramen-block"]], DOCK_INFILL, westBrX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-ripperdoc-parlor", "cp-bgen-corp-medimart"]], DOCK_INFILL, cx + 3, eastBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-netrunner-cafe", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, eastBrX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
 
-    b.packBlockRow([["cp-v1-bld-13", "cp-v1-bld-06"]], DOCK_INFILL, 2, westBrX - 2, t3Y, s3WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-35", "cp-v1-bld-04"]], DOCK_INFILL, westBrX + 2, cx - 4, t3Y, s3WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-06"]], DOCK_INFILL, cx + 3, eastBrX - 2, t3Y, s3WalkY, "sidewalk", [1]);
-    b.packBlockRow([["cp-v1-bld-24", "cp-v1-bld-06"]], DOCK_INFILL, eastBrX + 2, W - 3, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, 2, westBrX - 2, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-cyber-pawnshop", "cp-bgen-neon-konbini-24h"]], DOCK_INFILL, westBrX + 2, cx - 4, t3Y, s3WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-v1-bld-subway-neon-entrance", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, cx + 3, eastBrX - 2, t3Y, s3WalkY, "sidewalk", [1]);
+    b.packBlockRow([["cp-bgen-corp-medimart", "cp-bgen-drone-repair-garage"]], DOCK_INFILL, eastBrX + 2, W - 3, t3Y, s3WalkY, "sidewalk", [0]);
 
     // Overhead Pipe Bridges, Skybridge & Cable Spans!
     b.placeOverheadArch("cp-v1-prop-skybridge-gantry", cx - 3, t2Y + 2);
@@ -1558,22 +1565,29 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(3, s2WalkY, W - 4, s2WalkY, 1, "plaza", 1);
     b.roadCorridor(3, s3WalkY, W - 4, s3WalkY, 1, "plaza", 1);
 
-    const CORP_INFILL = ["cp-v1-bld-35", "cp-v1-bld-31", "cp-v1-bld-10", "cp-v1-bld-07", "cp-v1-bld-09", "cp-v1-bld-39"];
+    const CORP_INFILL = [
+      "cp-bgen-corp-medimart",
+      "cp-bgen-netrunner-cafe",
+      "cp-bgen-synth-bd-bar",
+      "cp-bgen-cyber-pawnshop",
+      "cp-bgen-neon-konbini-24h",
+      "cp-bgen-drone-repair-garage",
+    ];
 
     const hqId = H >= 42 && pal.kit("cp-bgen-megacorp-arcology-spire")
       ? "cp-bgen-megacorp-arcology-spire"
-      : (seed % 2 === 0 ? "cp-v1-bld-32" : "cp-v1-bld-33");
-    const hqW = pal.kit(hqId)?.width ?? 10;
+      : "cp-bgen-corp-medimart";
+    const hqW = pal.kit(hqId)?.width ?? 15;
     const hqX = cx - Math.floor(hqW / 2);
-    b.placeBuildingFlush([hqId, "cp-v1-bld-37", "cp-v1-bld-23"], hqX, t1Y, s1WalkY, "plaza", true);
-    b.packBlockRow([["cp-v1-bld-31", "cp-v1-bld-37", "cp-v1-bld-23"]], CORP_INFILL, 2, hqX - 1, t1Y, s1WalkY, "plaza", [1, 0]);
-    b.packBlockRow([["cp-v1-bld-34", "cp-v1-bld-42", "cp-v1-bld-29"]], CORP_INFILL, hqX + hqW + 1, W - 3, t1Y, s1WalkY, "plaza", [0, 1]);
+    b.placeBuildingFlush([hqId, "cp-bgen-corp-medimart"], hqX, t1Y, s1WalkY, "plaza", true);
+    b.packBlockRow([["cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], CORP_INFILL, 2, hqX - 1, t1Y, s1WalkY, "plaza", [1, 0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-bgen-synth-bd-bar"]], CORP_INFILL, hqX + hqW + 1, W - 3, t1Y, s1WalkY, "plaza", [0, 1]);
 
-    b.packBlockRow([["cp-bgen-megacorp-arcology-spire", "cp-v1-bld-27", "cp-v1-bld-29", "cp-v1-bld-35"]], CORP_INFILL, 2, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0, 1]);
-    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-23", "cp-v1-bld-24", "cp-v1-bld-42"]], CORP_INFILL, cx + courtHalf + 1, W - 3, t2Y, s2WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-megacorp-arcology-spire", "cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], CORP_INFILL, 2, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-bgen-synth-bd-bar", "cp-bgen-cyber-pawnshop"]], CORP_INFILL, cx + courtHalf + 1, W - 3, t2Y, s2WalkY, "plaza", [0, 1]);
 
     b.packBlockRow(
-      [["cp-v1-bld-17", "cp-v1-bld-37", "cp-v1-bld-29"], ["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-10"]],
+      [["cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"], ["cp-v1-bld-subway-neon-entrance", "cp-bgen-neon-konbini-24h"]],
       CORP_INFILL,
       2,
       cx - 4,
@@ -1583,7 +1597,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
     b.packBlockRow(
-      [["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-36"], ["cp-v1-bld-30", "cp-v1-bld-20"]],
+      [["cp-v1-bld-subway-neon-entrance", "cp-bgen-synth-bd-bar"], ["cp-bgen-drone-repair-garage", "cp-bgen-ripperdoc-parlor"]],
       CORP_INFILL,
       cx + 3,
       W - 3,
@@ -1661,23 +1675,31 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(3, s2WalkY, W - 4, s2WalkY, 1, "plaza", 1);
     b.roadCorridor(3, s3WalkY, W - 4, s3WalkY, 1, "plaza", 1);
 
-    const MALL_INFILL = ["cp-v1-bld-39", "cp-v1-bld-40", "cp-v1-bld-05", "cp-v1-bld-03", "cp-v1-bld-09", "cp-v1-bld-10", "cp-v1-bld-01"];
+    const MALL_INFILL = [
+      "cp-bgen-corp-medimart",
+      "cp-bgen-netrunner-cafe",
+      "cp-bgen-neon-konbini-24h",
+      "cp-bgen-synth-bd-bar",
+      "cp-bgen-cyber-pawnshop",
+      "cp-bgen-ripperdoc-parlor",
+      "cp-bgen-kowloon-ramen-block",
+    ];
 
-    const atriumW = pal.kit("cp-v1-bld-41")?.width ?? 10;
+    const atriumW = pal.kit("cp-bgen-megacorp-arcology-spire")?.width ?? 15;
     const atriumX = cx - Math.floor(atriumW / 2);
-    b.placeBuildingFlush(["cp-v1-bld-41", "cp-v1-bld-40"], atriumX, t1Y, s1WalkY, "plaza", true);
-    b.packBlockRow([["cp-v1-bld-16", "cp-v1-bld-40", "cp-v1-bld-39"]], MALL_INFILL, 2, atriumX - 1, t1Y, s1WalkY, "plaza", [0, 1]);
-    b.packBlockRow([["cp-v1-bld-12", "cp-v1-bld-40", "cp-v1-bld-39"]], MALL_INFILL, atriumX + atriumW + 1, W - 3, t1Y, s1WalkY, "plaza", [1, 0]);
+    b.placeBuildingFlush(["cp-bgen-megacorp-arcology-spire", "cp-bgen-corp-medimart"], atriumX, t1Y, s1WalkY, "plaza", true);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], MALL_INFILL, 2, atriumX - 1, t1Y, s1WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-neon-konbini-24h", "cp-bgen-drone-repair-garage", "cp-bgen-netrunner-cafe"]], MALL_INFILL, atriumX + atriumW + 1, W - 3, t1Y, s1WalkY, "plaza", [1, 0]);
 
-    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-40", "cp-v1-bld-39", "cp-v1-bld-05"]], MALL_INFILL, 2, westPromX - 2, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-39", "cp-v1-bld-03", "cp-v1-bld-01"]], MALL_INFILL, westPromX + 2, cx - 4, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-39", "cp-v1-bld-09", "cp-v1-bld-01"]], MALL_INFILL, cx + 3, eastPromX - 2, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-40", "cp-v1-bld-10", "cp-v1-bld-05"]], MALL_INFILL, eastPromX + 2, W - 3, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], MALL_INFILL, 2, westPromX - 2, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-bgen-neon-konbini-24h", "cp-bgen-kowloon-ramen-block"]], MALL_INFILL, westPromX + 2, cx - 4, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-netrunner-cafe", "cp-bgen-synth-bd-bar", "cp-bgen-kowloon-ramen-block"]], MALL_INFILL, cx + 3, eastPromX - 2, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-corp-medimart", "cp-bgen-cyber-pawnshop", "cp-bgen-netrunner-cafe"]], MALL_INFILL, eastPromX + 2, W - 3, t2Y, s2WalkY, "plaza", [0]);
 
-    b.packBlockRow([["cp-v1-bld-19", "cp-v1-bld-05", "cp-v1-bld-39"]], MALL_INFILL, 2, westPromX - 2, t3Y, s3WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-09", "cp-v1-bld-39", "cp-v1-bld-01"]], MALL_INFILL, westPromX + 2, cx - 4, t3Y, s3WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-39"]], MALL_INFILL, cx + 3, eastPromX - 2, t3Y, s3WalkY, "plaza", [1]);
-    b.packBlockRow([["cp-v1-bld-21", "cp-v1-bld-40", "cp-v1-bld-03"]], MALL_INFILL, eastPromX + 2, W - 3, t3Y, s3WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-drone-repair-garage", "cp-bgen-netrunner-cafe", "cp-bgen-ripperdoc-parlor"]], MALL_INFILL, 2, westPromX - 2, t3Y, s3WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-cyber-pawnshop", "cp-bgen-kowloon-ramen-block"]], MALL_INFILL, westPromX + 2, cx - 4, t3Y, s3WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-v1-bld-subway-neon-entrance", "cp-bgen-netrunner-cafe"]], MALL_INFILL, cx + 3, eastPromX - 2, t3Y, s3WalkY, "plaza", [1]);
+    b.packBlockRow([["cp-bgen-corp-medimart", "cp-bgen-neon-konbini-24h", "cp-bgen-ripperdoc-parlor"]], MALL_INFILL, eastPromX + 2, W - 3, t3Y, s3WalkY, "plaza", [0]);
 
     b.placeOverheadArch("cp-v1-prop-skybridge-gantry", cx - 3, t1Y + 2);
     b.placeOverheadSpan("cp-v1-over-holo-ribbon-4w", cx - 2, t2Y - 3, ["plaza", "pavement"]);
@@ -1710,7 +1732,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
         "cp-v1-nat-hydroponic-planter",
         "cp-v1-nat-bamboo-led-box",
         "cp-v1-prop-gachapon-bank",
-        "cp-v1-prop-arcade-duo-outdoor",
+        "cp-ogv2-prop-arcade-duo-outdoor",
         "cp-v1-prop-concrete-bench-led",
         "cp-v1-prop-holo-ad-totem-pink",
         "cp-v1-prop-data-terminal-booth",
@@ -1727,7 +1749,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
   const extraOutdoorProps = pal.discover?.({
     role: "prop",
     forbidEntrance: true,
-    exclude: /실내|indoor|interior|-in-|-iwall-|-over-|-decal-|-sign-|-bay-|-win-|-door-|-roof-|arch|gantry|fence-v|canal|bridge|manhole/iu,
+    exclude: /실내|indoor|interior|모듈 부품|modular-part|bgen-part|-in-|-iwall-|-over-|-decal-|-sign-|-bay-|-win-|-door-|-roof-|arch|gantry|fence-v|canal|bridge|manhole/iu,
     minWidth: 1,
     maxWidth: 4,
     minHeight: 1,
