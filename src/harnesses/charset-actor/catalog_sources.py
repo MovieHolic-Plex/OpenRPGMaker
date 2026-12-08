@@ -16,7 +16,7 @@ import recipes as R
 CATALOG_FILES = ('charsetCatalog.ts', 'easyrpgRtp.ts', 'scarloxyPack.ts',
                  'farmingSprites.ts', 'oprnMonsterCharsets.ts', 'harnessMonsterArt.ts',
                  'harnessMonsterBundle.json', 'wizardingCharsets.ts',
-                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
+                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'modernCityCharsets.ts', 'modernCityCharsets.json', 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
 WALKING_GROUPS = {'Actor', 'People', 'Monster', 'Animal', 'Scarloxy', 'Farm', 'Template'}
 
 
@@ -115,23 +115,47 @@ def scarloxy_people_catalog(directory):
                  group=group[1]) for number in range(1, count + 1)]
 
 
-def undead_catalog(directory):
-    """Baked EasyRPG RTP-derived zombie & undead chip sheets (oprn-creature family). Count lives in the roster."""
-    source = (directory / 'undeadCharsets.ts').read_text()
-    block = source.split('export const UNDEAD_CHARSET_ASSETS', 1)
+def _numbered_charset_catalog(directory, ts_name, json_name, const_name, err_label):
+    source = (directory / ts_name).read_text()
+    block = source.split(f'export const {const_name}', 1)
     if len(block) != 2:
-        raise ValueError('좀비·언데드 캐릭터 원본 목록을 찾을 수 없습니다')
+        raise ValueError(f'{err_label} 캐릭터 원본 목록을 찾을 수 없습니다')
     body = block[1].split('satisfies', 1)[0]
     fields = dict(re.findall(r'(\w+):\s*`([^`]*)`', body))
     group = re.search(r'group:\s*"([^"]+)"', body)
-    count = json.loads((directory / 'undeadCharsets.json').read_text()).get('sheets')
+    count = json.loads((directory / json_name).read_text()).get('sheets')
     if not group or not isinstance(count, int) or count < 1 or not all(fields.get(key) and '${n}' in fields[key] for key in ('id', 'name', 'path', 'textureKey')):
-        raise ValueError('좀비·언데드 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+        raise ValueError(f'{err_label} 캐릭터 원본 목록 형식을 읽을 수 없습니다')
     return [dict(id=fields['id'].replace('${n}', str(number)),
                  name=fields['name'].replace('${n}', str(number)),
                  path=fields['path'].replace('${n}', str(number)),
                  textureKey=fields['textureKey'].replace('${n}', str(number)),
                  group=group[1]) for number in range(1, count + 1)]
+
+
+def undead_catalog(directory):
+    """Baked EasyRPG RTP-derived zombie & undead chip sheets (oprn-creature family). Count lives in the roster."""
+    return _numbered_charset_catalog(directory, 'undeadCharsets.ts', 'undeadCharsets.json', 'UNDEAD_CHARSET_ASSETS', '좀비·언데드')
+
+
+def modern_school_catalog(directory):
+    return _numbered_charset_catalog(directory, 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'MODERN_SCHOOL_CHARSET_ASSETS', '현대 학원')
+
+
+def modern_city_catalog(directory):
+    return _numbered_charset_catalog(directory, 'modernCityCharsets.ts', 'modernCityCharsets.json', 'MODERN_CITY_CHARSET_ASSETS', '현대 도시')
+
+
+def fantasy_crowd_catalog(directory):
+    return _numbered_charset_catalog(directory, 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'FANTASY_CROWD_CHARSET_ASSETS', '판타지 군중')
+
+
+def fantasy_realms_catalog(directory):
+    return _numbered_charset_catalog(directory, 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'FANTASY_REALMS_CHARSET_ASSETS', '판타지 확장')
+
+
+def theme_crowd_catalog(directory):
+    return _numbered_charset_catalog(directory, 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'THEME_CROWD_CHARSET_ASSETS', '테마 군중')
 
 
 def joseon_catalog(directory):
@@ -230,6 +254,7 @@ def editor_catalog():
                 'FARMING_ANIMAL_CHARSET_ASSETS', 'OPRN_MONSTER_CHARSET_ASSETS',
                 'UNDEAD_CHARSET_ASSETS',
                 'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'JOSEON_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
+                'MODERN_SCHOOL_CHARSET_ASSETS', 'MODERN_CITY_CHARSET_ASSETS', 'FANTASY_CROWD_CHARSET_ASSETS', 'FANTASY_REALMS_CHARSET_ASSETS', 'THEME_CROWD_CHARSET_ASSETS',
                 'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
     if set(providers) != expected:
         raise ValueError('에디터 캐릭터 카탈로그 공급자가 바뀌었습니다. 원본 목록 연결을 갱신하세요.')
@@ -259,6 +284,11 @@ def editor_catalog():
     result.extend(heroes_catalog(directory))
     result.extend(fantasy_people_catalog(directory))
     result.extend(modern_catalog(directory))
+    result.extend(modern_school_catalog(directory))
+    result.extend(modern_city_catalog(directory))
+    result.extend(fantasy_crowd_catalog(directory))
+    result.extend(fantasy_realms_catalog(directory))
+    result.extend(theme_crowd_catalog(directory))
     result.extend(scarloxy_people_catalog(directory))
     result.extend(undead_catalog(directory))
     result.extend(fallen_mirror_catalog(directory))

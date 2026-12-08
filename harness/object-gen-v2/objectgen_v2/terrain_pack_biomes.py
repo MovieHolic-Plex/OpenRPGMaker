@@ -1,32 +1,24 @@
 """Pack E — 12 Outdoor Biome & Indoor Floor 8-Way 47-Blob Autotiles (`object-gen-v2 terrain`).
 
-Generates 6 outdoor biome floors (autumn-leaves, forest-moss, farmland-soil, beach-sand,
+Stores the 6 outdoor biome floors (autumn-leaves, forest-moss, farmland-soil, beach-sand,
 volcanic-crater, snow-turf) and 6 indoor floors (wood-parquet, tatami-mat, marble-floor,
-checker-tile, red-carpet, factory-concrete), each with 47 canonical 8-way blob masks
-(`m_000..m_255`), 5 interior variation tiles (`v_0..v_4`), and 1 matching `outer.png`.
+checker-tile, red-carpet, factory-concrete) crafted via `object-gen-v2` Carbon 4 Medium
+64x64 shared-seam masters (`scripts/content/terrain-packs/ogv2_pack_e_b{1,2}.py`).
 
-Strictly adheres to the Figure-Ground Calmness Law (`m_255 std <= 12.5, grad <= 10.5`,
-`outer std <= 9.5, grad <= 8.5`, `fable-city.json` palette lock `pv=0, av=0, #000000=0px`).
+Each folder contains 47 canonical 8-way blob masks (`m_000..m_255`), 5 interior variants
+(`v_0..v_4` sampled from `master_64`), and 1 matching `outer.png`, locked to `fable-city.json`
+(`pv=0, av=0, #000000=0px`) and the Figure-Ground Calmness Law (`std <= 12.5, grad <= 10.5`).
 """
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-from PIL import Image
+from .terrain_packs import CANON_MASKS, TerrainPackDef
 
-from .terrain_packs import (
-    CANON_MASKS,
-    T,
-    TerrainPackDef,
-    h2,
-    inside_slab_mask,
-    make_outer_tex,
-    outer_shadow_color,
-    rc,
-    set_px,
-)
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CANONICAL_PACK_E_ROOT = REPO_ROOT / "tiledata" / "modern-city" / "global2000" / "terrain_packs" / "pack_e_biomes"
 
 BIOME_PACK_SPECS: list[dict[str, Any]] = [
     # ── 6 Outdoor Biomes ──
@@ -178,262 +170,24 @@ BIOME_PACK_SPECS: list[dict[str, Any]] = [
 ]
 
 
-def _make_biome_tex(slug: str, variant: int = 0) -> np.ndarray:
-    """Generate a calm 16x16 biome or indoor floor texture (strictly std <= 12.5, grad <= 10.5)."""
-    arr = np.zeros((T, T, 4), dtype=np.uint8)
-    s = variant * 131 + 19
-
-    if slug == "autumn-leaves":
-        base, warm, lit, sh = rc("earth", 2), rc("cedar", 3), rc("earth", 3), rc("earth", 1)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                v = h2(x, y, s)
-                if v < 36:
-                    set_px(arr, x, y, warm)
-                elif v < 56:
-                    set_px(arr, x, y, lit)
-                elif v > 236:
-                    set_px(arr, x, y, sh)
-        if variant in (1, 3):
-            set_px(arr, 4 + variant, 5, rc("aka", 3))
-            set_px(arr, 10, 11 - variant, rc("straw", 3))
-        return arr
-
-    if slug == "forest-moss":
-        base, hi, sh = rc("moss", 2), rc("moss", 3), rc("foliage", 2)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                v = h2(x, y, s + 7)
-                if v < 16:
-                    set_px(arr, x, y, hi)
-                elif v > 244:
-                    set_px(arr, x, y, sh)
-        if variant == 2:
-            set_px(arr, 6, 7, rc("moss", 3))
-            set_px(arr, 7, 7, rc("moss", 3))
-        return arr
-
-    if slug == "farmland-soil":
-        furrow, ridge, sh = rc("earth", 2), rc("earth", 3), rc("earth", 1)
-        for y in range(T):
-            band = y % 4
-            col = sh if band == 0 else (ridge if band == 1 else furrow)
-            for x in range(T):
-                v = h2(x, y, s + 13)
-                if band in (2, 3) and v < 26:
-                    set_px(arr, x, y, ridge)
-                elif band in (2, 3) and v > 232:
-                    set_px(arr, x, y, sh)
-                else:
-                    set_px(arr, x, y, col)
-        if variant in (2, 4):
-            set_px(arr, 5 + variant, 6, rc("moss", 2))
-        return arr
-
-    if slug == "beach-sand":
-        base, hi, sh = rc("straw", 4), rc("cream", 4), rc("straw", 3)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                ripple = (x + (y // 4) * 3) % 8
-                v = h2(x, y, s + 23)
-                if y % 4 == 1 and ripple in (1, 2):
-                    set_px(arr, x, y, hi)
-                elif v < 12:
-                    set_px(arr, x, y, sh)
-        if variant == 3:
-            set_px(arr, 9, 10, rc("coolwhite", 4))
-        return arr
-
-    if slug == "volcanic-crater":
-        base, hi, sh = rc("tarmac", 1), rc("tarmac", 2), rc("kuro", 1)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                v = h2(x, y, s + 31)
-                if v < 36:
-                    set_px(arr, x, y, hi)
-                elif v > 224:
-                    set_px(arr, x, y, sh)
-        if variant == 4:
-            set_px(arr, 6, 8, rc("aka", 2))
-            set_px(arr, 7, 8, rc("earth", 1))
-        return arr
-
-    if slug == "snow-turf":
-        base, hi, sh = rc("coolwhite", 4), rc("coolwhite", 5), rc("coolwhite", 3)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                v = h2(x, y, s + 41)
-                if y % 5 == 1 and (x + y) % 6 in (1, 2):
-                    set_px(arr, x, y, hi)
-                elif v < 22:
-                    set_px(arr, x, y, sh)
-        if variant == 2:
-            set_px(arr, 5, 9, rc("glass", 4))
-        return arr
-
-    if slug == "wood-parquet":
-        base, hi, seam = rc("cedar", 3), rc("earth", 3), rc("earth", 2)
-        for y in range(T):
-            row = y // 4
-            off = 8 if row % 2 else 0
-            for x in range(T):
-                if y % 4 == 0 or (x + off) % 16 == 0:
-                    set_px(arr, x, y, seam)
-                elif y % 4 == 1 and h2(x, y, s + 51) < 90:
-                    set_px(arr, x, y, hi)
-                else:
-                    set_px(arr, x, y, base)
-        return arr
-
-    if slug == "tatami-mat":
-        base, weave, heri = rc("straw", 3), rc("moss", 3), rc("straw", 2)
-        for y in range(T):
-            for x in range(T):
-                if y == 0:
-                    set_px(arr, x, y, heri)
-                elif x % 4 == 0 and y % 4 == 2:
-                    set_px(arr, x, y, weave)
-                else:
-                    set_px(arr, x, y, base)
-        if variant in (1, 3):
-            for x in range(2, 14, 3):
-                set_px(arr, x, 7, weave)
-        return arr
-
-    if slug == "marble-floor":
-        base, vein, grout = rc("coolwhite", 4), rc("concrete", 4), rc("coolwhite", 3)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                if (y == 0 and x % 2 == 0) or (x == 0 and y % 2 == 0):
-                    set_px(arr, x, y, grout)
-                elif (x + y * 2) % 13 == 0 and h2(x, y, s + 61) < 90:
-                    set_px(arr, x, y, vein)
-        return arr
-
-    if slug == "checker-tile":
-        # Low-contrast calm diner/cafe stone check (concrete[4] vs stone[4], std <= 9!)
-        light, dark, grout = rc("concrete", 4), rc("stone", 4), rc("concrete", 3)
-        for y in range(T):
-            for x in range(T):
-                cell = ((x // 8) + (y // 8)) % 2
-                if x == 0 or y == 0:
-                    set_px(arr, x, y, grout)
-                else:
-                    set_px(arr, x, y, light if cell == 0 else dark)
-        return arr
-
-    if slug == "red-carpet":
-        base, hi, sh = rc("aka", 2), rc("aka", 3), rc("aka", 1)
-        arr[:, :] = base
-        for y in range(T):
-            for x in range(T):
-                if (x + y) % 4 == 0 and h2(x, y, s + 71) < 75:
-                    set_px(arr, x, y, hi)
-                elif (x - y) % 4 == 0 and h2(x, y, s + 73) < 40:
-                    set_px(arr, x, y, sh)
-        return arr
-
-    # factory-concrete
-    base, hi, joint = rc("concrete", 3), rc("stone", 3), rc("concrete", 2)
-    arr[:, :] = base
-    for y in range(T):
-        for x in range(T):
-            if y == 0 and x % 2 == 0:
-                set_px(arr, x, y, joint)
-            elif h2(x, y, s + 83) < 28:
-                set_px(arr, x, y, hi)
-    return arr
-
-
-def _biome_edge_palette(slug: str) -> dict[str, tuple[int, int, int, int]]:
-    if slug == "red-carpet":
-        return dict(hi=rc("yellow", 3), mid=rc("aka", 3), sh=rc("aka", 1), ao=rc("soil", 1))
-    if slug in ("wood-parquet", "tatami-mat"):
-        return dict(hi=rc("cedar", 3), mid=rc("wood", 3), sh=rc("wood", 2), ao=rc("soil", 1))
-    if slug in ("marble-floor", "checker-tile", "factory-concrete"):
-        return dict(hi=rc("concrete", 5), mid=rc("concrete", 3), sh=rc("stone", 2), ao=rc("stone", 1))
-    if slug == "snow-turf":
-        return dict(hi=rc("coolwhite", 5), mid=rc("coolwhite", 3), sh=rc("glass", 4), ao=rc("concrete", 3))
-    if slug == "beach-sand":
-        return dict(hi=rc("straw", 5), mid=rc("straw", 3), sh=rc("earth", 3), ao=rc("earth", 2))
-    if slug == "volcanic-crater":
-        return dict(hi=rc("tarmac", 2), mid=rc("tarmac", 1), sh=rc("kuro", 1), ao=rc("kuro", 0))
-    if slug == "autumn-leaves":
-        return dict(hi=rc("earth", 3), mid=rc("earth", 2), sh=rc("earth", 1), ao=rc("soil", 1))
-    return dict(hi=rc("moss", 3), mid=rc("foliage", 2), sh=rc("foliage", 1), ao=rc("soil", 1))
-
-
-def _compose_biome_blob(spec: dict[str, Any], mask: int) -> np.ndarray:
-    slug = spec["slug"]
-    inner = _make_biome_tex(slug, 0)
-    outer = make_outer_tex(spec["outerKind"])
-    if mask == 255:
-        return inner.copy()
-
-    ep = _biome_edge_palette(slug)
-    ao = outer_shadow_color(spec["outerKind"])
-    pad = 2 if spec["edgeStyle"] != "organic_verge" else 3
-    inside = inside_slab_mask(mask, pad_n=pad, pad_s=pad, pad_w=pad, pad_e=pad)
-
-    out = outer.copy()
-    is_organic = spec["edgeStyle"] == "organic_verge"
-    is_gold_carpet = spec["edgeStyle"] == "carpet_gold_trim"
-
-    for y in range(T):
-        for x in range(T):
-            if inside[y, x]:
-                out[y, x] = inner[y, x]
-                # Check if pixel lies on the perimeter of the inside slab
-                n_out = y > 0 and not inside[y - 1, x]
-                s_out = y < T - 1 and not inside[y + 1, x]
-                w_out = x > 0 and not inside[y, x - 1]
-                e_out = x < T - 1 and not inside[y, x + 1]
-                if n_out or s_out or w_out or e_out:
-                    if is_organic:
-                        if h2(x, y, 47) < 160:
-                            out[y, x] = ep["mid"] if (n_out or w_out) else ep["sh"]
-                    elif is_gold_carpet:
-                        out[y, x] = ep["hi"]
-                    else:
-                        out[y, x] = ep["hi"] if (n_out or w_out) else ep["sh"]
-                elif is_gold_carpet:
-                    # 2nd inner pixel thin crimson border accent
-                    n2 = y > 1 and not inside[y - 2, x]
-                    s2 = y < T - 2 and not inside[y + 2, x]
-                    w2 = x > 1 and not inside[y, x - 2]
-                    e2 = x < T - 2 and not inside[y, x + 2]
-                    if n2 or s2 or w2 or e2:
-                        out[y, x] = ep["mid"]
-            else:
-                # 1px ground-tinted soft AO directly outside south/east/cardinal boundary
-                adj_n = y > 0 and inside[y - 1, x]
-                adj_s = y < T - 1 and inside[y + 1, x]
-                adj_w = x > 0 and inside[y, x - 1]
-                adj_e = x < T - 1 and inside[y, x + 1]
-                if adj_n or adj_w:
-                    out[y, x] = ao
-                elif (adj_s or adj_e) and not is_organic:
-                    out[y, x] = ao
-    return out
-
 
 def write_biome_autotile_folder(spec: dict[str, Any], out_root: Path) -> Path:
-    rdir = out_root / spec["slug"]
+    """Copy the canonical Carbon 4 Medium 47-blob biome/indoor floor tiles into `out_root/<slug>/`."""
+    slug = spec["slug"]
+    rdir = out_root / slug
     rdir.mkdir(parents=True, exist_ok=True)
-    for m in CANON_MASKS:
-        arr = _compose_biome_blob(spec, m)
-        Image.fromarray(arr, "RGBA").save(rdir / f"m_{m:03d}.png")
-    for idx in range(5):
-        arr = _make_biome_tex(spec["slug"], idx)
-        Image.fromarray(arr, "RGBA").save(rdir / f"v_{idx}.png")
-    outer = make_outer_tex(spec["outerKind"])
-    Image.fromarray(outer, "RGBA").save(rdir / "outer.png")
+    src_dir = CANONICAL_PACK_E_ROOT / slug
+    fnames = [f"m_{m:03d}.png" for m in CANON_MASKS] + [f"v_{i}.png" for i in range(5)] + ["outer.png"]
+    for fname in fnames:
+        src = src_dir / fname
+        if not src.is_file():
+            raise FileNotFoundError(
+                f"Missing canonical Carbon Medium Pack E tile {src}. "
+                "Re-run scripts/content/terrain-packs/ogv2_pack_e_b{1,2}.py to regenerate."
+            )
+        dst = rdir / fname
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
     return rdir
 
 

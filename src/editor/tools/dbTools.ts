@@ -2308,11 +2308,15 @@ const upsertActor: ToolDefinition = {
       const texOrId = handleMatch ? handleMatch[1]! : rawChar;
       const resolved = findCharsetAsset(texOrId);
       if (resolved) {
+        const changedId = resolved.id !== rawChar;
+        const setIdx = handleMatch?.[2] !== undefined && actorPatch.characterIndex === undefined;
         actorPatch.characterResourceId = resolved.id;
-        if (handleMatch?.[2] !== undefined && actorPatch.characterIndex === undefined) {
+        if (setIdx) {
           actorPatch.characterIndex = Number(handleMatch[2]);
         }
-        warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${handleMatch?.[2] !== undefined ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
+        if (changedId || setIdx) {
+          warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${setIdx ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
+        }
       }
     }
     const merged = mergeRecord(draft.database.actors, args.actor, "actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>" }, ["name", "classId"],

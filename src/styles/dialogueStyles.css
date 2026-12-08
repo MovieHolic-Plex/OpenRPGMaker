@@ -808,7 +808,11 @@
 }
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon.has-balloon-face {
-  max-width: calc(168px + 44px + 42px);
+  max-width: calc(168px + 44px + 48px);
+}
+
+.dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon.has-balloon-face .dialogue-content {
+  grid-template-columns: 34px minmax(0, 1fr);
 }
 
 .dialogue-overlay.balloon-active .dialogue-box.dialogue-balloon .dialogue-content {

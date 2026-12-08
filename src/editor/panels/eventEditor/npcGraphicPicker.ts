@@ -3,6 +3,7 @@ import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimens
 import { findCharsetSemantic, upsertCharsetLabelOverride } from "@/assets/charsetSemantics";
 import { findGiantBossCharsetAsset, findGiantBossCharsetSemantic, giantBossOccupiedSlots } from "@/assets/giantBossCharsets";
 import { findGiantAirshipCharsetAsset, findGiantAirshipCharsetSemantic, giantAirshipOccupiedSlots } from "@/assets/giantAirshipCharsets";
+import { fantasyRealmsOccupiedSlots } from "@/assets/fantasyRealmsCharsets";
 import {
   CHARSET_CHARACTER_COUNT,
   CHARSET_FRAME_HEIGHT,
@@ -637,7 +638,8 @@ export function renderNpcGraphicPicker(
 function occupiedSlotsFor(textureKey: string): readonly number[] | undefined {
   return sharedCharacterIndices(textureKey)
     ?? giantBossOccupiedSlots(textureKey)
-    ?? giantAirshipOccupiedSlots(textureKey);
+    ?? giantAirshipOccupiedSlots(textureKey)
+    ?? fantasyRealmsOccupiedSlots(textureKey);
 }
 
 function pickVehicleDirection(vehicle: TransitVehicleDef, preferred?: string): TransitDir {
