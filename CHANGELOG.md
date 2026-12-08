@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.556.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+
+### 수정
+
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
 ## 0.555.0 — 2026-12-08
 
 ### 주요 변경
