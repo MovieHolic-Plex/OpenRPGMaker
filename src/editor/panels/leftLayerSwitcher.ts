@@ -104,15 +104,17 @@ export function makeLeftLayerSwitcher(state: SwitcherState): readonly [HTMLButto
 
 /** 켜진 레이어(radio)와 지형 붓(토글)을 상태에 맞춘다. 레이어 묶음에 초점이 있으면 tabindex 는 건드리지 않는다. */
 export function paintLayerSwitcher(relief: HTMLElement, row: HTMLElement, state: SwitcherState): void {
-  const reliefOn = state.tool === "relief";
+  const reliefOn = layerSwitcherKey(state) === "relief";
   relief.classList.toggle("is-active", reliefOn);
   relief.setAttribute("aria-pressed", String(reliefOn));
   const keepFocus = row.contains(document.activeElement);
+  const surface = editSurfaceOf(state);
   for (const button of row.querySelectorAll<HTMLButtonElement>("button")) {
-    const active = button.dataset.sidebarLayer === editSurfaceOf(state);
+    const isSurface = button.dataset.sidebarLayer === surface;
+    const active = !reliefOn && isSurface;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-checked", String(active));
-    if (!keepFocus) button.tabIndex = active ? 0 : -1;
+    if (!keepFocus) button.tabIndex = isSurface ? 0 : -1;
   }
 }
 

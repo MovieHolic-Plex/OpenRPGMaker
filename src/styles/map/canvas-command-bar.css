@@ -48,19 +48,68 @@
   width: min(460px, calc(100% - 48px));
 }
 
-/* 우하단 조수 플로팅 카드(392px + 여백 24px, z-index 44)가 열려 있을 때는
-   열린 조수 왼쪽의 가시 캔버스 중앙에 배치해 퀵 액션 바·직접 지시 버튼이 가려지지 않게 한다. */
-@media (min-width: 961px) {
+/* 좁은 데스크톱(<=1240px, 예: 1024×768): 하단 줄의 좌하단 좌표(.canvas-status)·우하단 배율 알약(.canvas-zoom-pill-host)과
+   겹치지 않도록 2단 높이(bottom: 76px, ✦ 조수 알약과 같은 선)로 올리고 우측 조수/배율 열 왼쪽에 중심을 맞춘다. */
+@media (max-width: 1240px) and (min-width: 961px) {
+  body:not(.has-assistant-open) .canvas-command-bar.is-slim.is-quick-open,
+  body:not(.has-assistant-open) .canvas-command-bar.is-slim.has-selection,
+  body:not(.has-assistant-open) .canvas-live-line-host {
+    left: calc((100% - 224px) / 2);
+    max-width: calc(100% - 240px);
+  }
+
+  body:not(.has-assistant-open) .canvas-command-bar.is-slim.is-quick-open,
+  body:not(.has-assistant-open) .canvas-command-bar.is-slim.has-selection {
+    bottom: 76px;
+  }
+
+  body:not(.has-assistant-open) .canvas-area > .canvas-live-line-host:not(.is-command-bar-slim-idle) {
+    bottom: 136px;
+  }
+
+  body:not(.has-assistant-open) .canvas-area > .canvas-live-line-host.is-command-bar-slim-selection {
+    bottom: 166px;
+  }
+}
+
+/* 광폭 데스크톱(>=1681px)에서 우하단 조수 도크가 열린 경우: 좌하단 좌표(~196px)와 왼쪽으로 비킨 배율 알약(우측 ~612px)
+   사이의 가시 하단 띠 중앙에 배치해 양쪽 어느 HUD 와도 겹치지 않게 한다. */
+@media (min-width: 1681px) {
+  body.has-assistant-open .canvas-command-bar.is-slim,
+  body.has-assistant-open .canvas-live-line-host {
+    left: calc(50% - 208px);
+    max-width: calc(100% - 808px);
+  }
+}
+
+/* 일반 데스크톱(961px~1680px, 예: 1024×768 · 1280×800 · 1440×900)에서 조수 도크가 열리면 하단 띠에
+   좌표·배율 알약·도크가 나란히 서서 바가 들어갈 폭이 부족하다. 바를 배율 알약·좌표 위로 올려(bottom: 76px)
+   열린 조수 도크 왼쪽 가시 캔버스 정중앙에 둔다. */
+@media (min-width: 961px) and (max-width: 1680px) {
   body.has-assistant-open .canvas-command-bar.is-slim,
   body.has-assistant-open .canvas-live-line-host {
     left: calc((100% - 416px) / 2);
     max-width: calc(100% - 440px);
+  }
+
+  body.has-assistant-open .canvas-command-bar.is-slim.is-quick-open,
+  body.has-assistant-open .canvas-command-bar.is-slim.has-selection {
+    bottom: 76px;
+  }
+
+  body.has-assistant-open .canvas-area > .canvas-live-line-host:not(.is-command-bar-slim-idle) {
+    bottom: 136px;
+  }
+
+  body.has-assistant-open .canvas-area > .canvas-live-line-host.is-command-bar-slim-selection {
+    bottom: 166px;
   }
 }
 
 @media (max-width: 960px) {
   .canvas-command-bar.is-slim.is-quick-open,
   .canvas-command-bar.is-slim.has-selection {
+    bottom: 76px;
     max-width: calc(100% - 24px);
     z-index: 46;
   }

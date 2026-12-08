@@ -28,6 +28,7 @@ import {
   RETRO_GROUP_FILTER_PREFIX,
   RETRO_MONSTER_FILTER_ID,
   retroSkillActiveGroup,
+  retroSkillBadgeSheet,
   retroSkillClassFilters,
   retroSkillClassGroups,
   retroSkillListBadge,
@@ -36,7 +37,7 @@ import {
   skillMatchesRetroClass,
 } from "@/editor/panels/databaseSkillRetroStage";
 import { renderMonsterSkillContractBrowser } from "@/editor/panels/databaseMonsterSkillStage";
-import { enemyPixelListBadge } from "@/editor/panels/databaseEnemyPixelPreview";
+import { enemyHasPixelSheet, enemyPixelListBadge } from "@/editor/panels/databaseEnemyPixelPreview";
 import { renderStateRecordForm, stateEffectChip } from "@/editor/panels/databaseStateRecordView";
 import { knockoutStateChips, stateEffectChips } from "@/project/stateEffectChips";
 import { KNOCKOUT_STATE_ICON_ID } from "@/project/defaults/stateIcons";
@@ -799,12 +800,35 @@ function recordList(
     // 갤러리 카드는 이름 줄바꿈으로 높이가 달라질 수 있어 기존 고정 피치를 유지한다.
     measureRows: !isGallery,
     className: isGallery ? "db-list db-gallery" : "db-list",
-    rowHeight: isGallery ? GALLERY_ROW_HEIGHT : undefined,
+    rowHeight: isGallery ? GALLERY_ROW_HEIGHT : 36,
+    fallbackViewportHeight: browserVirtualViewportHeight(),
+    getRowKey: (entry) => entry.record.id,
     columns: isGallery ? (container) => galleryColumnsFor(container) : undefined,
     onScroll: (scrollTop) => setListScrollTopForCollection(collection, scrollTop),
     renderRow: (entry) =>
       isGallery ? recordGalleryCard(collection, entry, onSelect, onPickActorFace) : recordListRow(collection, entry, records.length, onSelect),
   });
+
+  // Keyboard navigation across virtualized rows (ArrowUp/ArrowDown/Home/End).
+  if (!isGallery) {
+    virtualList.element.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") return;
+      const target = event.target as HTMLElement | null;
+      const row = target?.closest?.(".db-list-row") as HTMLElement | null;
+      const rowId = row?.dataset.recordId;
+      if (!rowId) return;
+      const currentIndex = visible.findIndex((entry) => entry.record.id === rowId);
+      if (currentIndex < 0) return;
+      const nextIndex = event.key === "ArrowDown" ? Math.min(visible.length - 1, currentIndex + 1)
+        : event.key === "ArrowUp" ? Math.max(0, currentIndex - 1)
+        : event.key === "Home" ? 0
+        : visible.length - 1;
+      if (nextIndex === currentIndex) return;
+      event.preventDefault();
+      virtualList.focusRow(nextIndex);
+      onSelect(visible[nextIndex]!.record.id);
+    });
+  }
 
   // Related-record jumps override stale scroll once. Ordinary tab returns
   // retain their remembered position and virtual window.
@@ -841,14 +865,17 @@ function recordListRow(
     })
     : null;
   const sub = recordCategoryLabel(collection, record);
-  // retro2003 도트 연출이 있는 스킬은 이펙트 시트 한 칸을, 손도트 시트가 있는 몬스터는 대기 칸을 썸네일 모서리 배지로 단다(행 그리드 열은 그대로).
-  const badge = collection === "skills" ? retroSkillListBadge(record, 16, store.getCurrent().database.skillChoreographies)
-    : collection === "enemies" ? enemyPixelListBadge((record as { monsterResourceId?: string }).monsterResourceId, 16) : null;
-  if (badge && thumb) { thumb.classList.add("db-list-thumb-has-retro"); thumb.append(badge); }
+  // List thumbnails already render the centered retro VFX frame (skills) or centered enemy portrait (enemies);
+  // keep the dataset flags without overlaying clipped corner badges inside the 32px list box.
+  const hasRichArt = collection === "skills"
+    ? Boolean(retroSkillBadgeSheet(record, store.getCurrent().database.skillChoreographies))
+    : collection === "enemies"
+      ? enemyHasPixelSheet((record as { monsterResourceId?: string }).monsterResourceId)
+      : false;
   return el("button", {
     class: `db-list-row${thumb ? " db-list-row-has-thumb" : ""}${collection === "states" ? " db-state-card" : ""}${isSelected ? " active" : ""}`,
     attrs: { "aria-pressed": String(isSelected), title: `${record.name} (${record.id})`, type: "button" },
-    dataset: { recordId: record.id, recordIndex: String(visibleIndex), recordName: record.name, recordTotal: String(total), testid: `db-record-row-${record.id}`, ...(badge ? { [collection === "enemies" ? "pixelSheet" : "retroFx"]: "true" } : {}) },
+    dataset: { recordId: record.id, recordIndex: String(visibleIndex), recordName: record.name, recordTotal: String(total), testid: `db-record-row-${record.id}`, ...(hasRichArt ? { [collection === "enemies" ? "pixelSheet" : "retroFx"]: "true" } : {}) },
     children: [
       ...(thumb ? [thumb] : []),
       el("span", { class: "db-list-name", text: record.name || "(이름 없음)" }),
@@ -858,6 +885,13 @@ function recordListRow(
     ],
     on: { click: () => onSelect(record.id) },
   });
+}
+
+function browserVirtualViewportHeight(): number | undefined {
+  if (typeof window === "undefined" || typeof ResizeObserver !== "function") return undefined;
+  if (typeof navigator !== "undefined" && /happy-?dom|jsdom/i.test(navigator.userAgent)) return undefined;
+  const height = window.innerHeight;
+  return Number.isFinite(height) && height > 0 ? Math.max(480, Math.min(960, height)) : 640;
 }
 
 function scheduleFrame(run: () => void): void {
@@ -1193,6 +1227,9 @@ interface RecordScope {
  */
 function recordScope(collection: DatabaseCollection, records: DatabaseRecords[DatabaseCollection]): RecordScope {
   const gameCount = countGameDatabaseRecords(collection, records);
+  // Actor Studio manages its own quick-filter chip bar and hides .oprn-record-list-footer,
+  // so auto-filtering actors to gameOnly after an edit would trap users with no UI toggle to restore presets.
+  if (collection === "actors") return { gameCount, gameOnly: false };
   return { gameCount, gameOnly: gameCount > 0 && gameCount < records.length && !showsPresetRecords(collection) };
 }
 

@@ -508,7 +508,7 @@ function buildHeroFaceElement(actor: ActorRecord, rerender: () => void): HTMLEle
   const project = store.getCurrent();
   const linked = getCharacterAppearance(project, actor.appearanceId);
   const effective = resolveActorAppearance(project, actor);
-  const face = actorFacePreview(effective.faceResourceId, effective.characterResourceId, effective.characterIndex ?? 0, 4 / 3);
+  const face = actorFacePreview(effective.faceResourceId, effective.characterResourceId, effective.characterIndex ?? 0, 1);
   face.classList.add("db-record-hero-face");
   face.dataset.testid = "db-actor-hero-face-pick";
   bindActorGraphicDoubleClick(face, actor, "faceResourceId", rerender, Boolean(linked?.face), "더블클릭하여 초상화 변경");

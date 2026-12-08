@@ -1534,3 +1534,25 @@ body.event-editor-modal-open .canvas-toolbar {
   color: var(--text-2);
   font: var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui);
 }
+
+/* 왼쪽 이벤트 패널: 목록 영역이 아래 선택 요약 카드(.event-editor-launch) 위로 번지거나
+   빈 상태 카드 하단 테두리가 잘리지 않도록 경계·최소 높이를 보호한다. */
+.event-editor-sidebar {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.event-editor-sidebar > .event-list {
+  min-height: 84px;
+  overflow: hidden;
+}
+
+.event-editor-sidebar .event-list-empty {
+  box-sizing: border-box;
+  min-height: 96px;
+  padding: var(--space-3);
+}
+
+.event-editor-sidebar > .event-editor-launch {
+  flex: 0 0 auto;
+}

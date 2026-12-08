@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T20:02:06.207Z",
+  "generatedAt": "2026-12-08T03:25:06.867Z",
   "metrics": {
-    "hexLiterals": 2514,
+    "hexLiterals": 2513,
     "important": 356,
     "undefinedVars": 53,
     "globalRootFiles": 11,
-    "cssFileCount": 449
+    "cssFileCount": 452
   },
   "details": {
     "hexByFile": {
@@ -67,7 +67,7 @@
       "src/styles/database/tabs-b-status-menu-main.css": 2,
       "src/styles/database/tabs-b-title-screen.css": 19,
       "src/styles/database/tileset-ai-workspace.css": 2,
-      "src/styles/database/tileset-references.css": 4,
+      "src/styles/database/tileset-references.css": 3,
       "src/styles/database/tilesets-terrain.css": 4,
       "src/styles/database/tilesets.css": 4,
       "src/styles/database/tilesets.part-2.css": 10,
@@ -737,6 +737,7 @@
       "src/styles/map/core.part-1.css",
       "src/styles/map/core.part-2.css",
       "src/styles/map/delayed-tooltip.css",
+      "src/styles/map/essentials-alert-toast.css",
       "src/styles/map/event-ai-queue.css",
       "src/styles/map/event-marker-tooltip.css",
       "src/styles/map/floating-minimap-hud.css",
@@ -854,6 +855,7 @@
       "src/styles/runtime/emeraldShop.css",
       "src/styles/runtime/emeraldSurfaces.css",
       "src/styles/runtime/emeraldTrainerIntro.css",
+      "src/styles/runtime/fieldCommand.css",
       "src/styles/runtime/fieldHud.css",
       "src/styles/runtime/fonts.css",
       "src/styles/runtime/from-database-modern-utility-records.css",
@@ -925,6 +927,7 @@
       "src/styles/shell/shell-density.part-1.css",
       "src/styles/shell/shell-density.part-2.css",
       "src/styles/shell/structure-object-bar.css",
+      "src/styles/shell/structure-object-editor.css",
       "src/styles/shell/studio-bar.modern.css",
       "src/styles/shell/touch-targets-narrow.css",
       "src/styles/shell/window-controls.css",

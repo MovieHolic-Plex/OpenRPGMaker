@@ -8,6 +8,8 @@
 //
 // 재시공은 배치별 수동만이다 — 킷을 고쳤을 때 기존 배치로 자동 전파하지 않는다.
 
+import { editorState } from "@/editor/editorState";
+import { isObjectEditMode } from "@/editor/objectEditMode";
 import { paintTilesBulk } from "@/editor/tileActions";
 import { structureKitSize, structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
@@ -21,6 +23,7 @@ import {
   captureStructureTiles,
   cellsOwnedByLaterPlacements,
   clipStructureRectToMap,
+  makeAssembledStructurePlacement,
   makeStructurePlacement,
   pushStructurePlacement,
   restoreStructurePlacementTiles,
@@ -143,13 +146,15 @@ export interface KitStampCapture {
   readonly kitId: string;
   readonly rect: StructureRect;
   readonly before: StructureTiles;
+  /** section 킷 정의가 없는 기물 모드 소품(curated/실내 오브젝트)은 찍은 전후 차이로 인라인 조립 배치를 남긴다. */
+  readonly assembled?: boolean;
+  readonly label?: string;
 }
 
 /**
  * 사람이 팔레트 스탬프로 킷을 찍기 **직전**에 부른다.
- * - `stamp.kitId` 가 없으면(일반 드래그 스탬프) null — 드래그로 배치가 수십 개 생기는 것을 막는 1차 관문은
- *   호출자(스트로크 첫 타일에서만 부른다)이고, 여기서는 킷 스탬프만 통과시킨다.
- * - kitId 가 구조물 킷이 아니면(실내 오브젝트) null.
+ * - `stamp.kitId` 가 없으면(일반 드래그 스탬프) null — 단, 기물 모드에서 curated 기물을 찍으면 인라인 배치로 남긴다.
+ * - kitId 가 구조물 킷이 아니면(실내 오브젝트) 타일 모드에서는 null, 기물 모드에서는 인라인 배치로 남긴다.
  */
 export function beginKitStampCapture(
   mapId: MapId,
@@ -157,26 +162,45 @@ export function beginKitStampCapture(
   x: number,
   y: number,
 ): KitStampCapture | null {
-  const kitId = stamp.kitId;
-  if (!kitId) return null;
   const project = store.getCurrent();
   const map = project.maps[mapId];
   if (!map) return null;
-  if (!findStructureKit(project.tilesets[map.tilesetId], kitId)) return null;
+  const tileset = project.tilesets[map.tilesetId];
+  const kitId = stamp.kitId;
+  const hasSectionKit = Boolean(kitId && findStructureKit(tileset, kitId));
+  const objectPropStamp = !hasSectionKit
+    && isObjectEditMode(editorState.get())
+    && (Boolean(kitId) || stamp.origin === "curated");
+  if (!hasSectionKit && !objectPropStamp) return null;
   const rect = clipStructureRectToMap({ x, y, w: stamp.width, h: stamp.height }, map);
   if (!rect) return null;
-  return { mapId, kitId, rect, before: captureStructureTiles(map, rect) };
+  const resolvedKitId = kitId || `curated:${stamp.label?.trim() || "prop"}`;
+  return {
+    mapId,
+    kitId: resolvedKitId,
+    rect,
+    before: captureStructureTiles(map, rect),
+    ...(objectPropStamp ? { assembled: true, label: stamp.label?.trim() || resolvedKitId } : {}),
+  };
 }
 
 /** 찍은 **직후**에 부른다 — afterHash 를 실제로 써진 맵 타일에서 되읽는다. */
 export function commitKitStampCapture(capture: KitStampCapture): StructurePlacement | null {
   const stamped = store.getCurrent().maps[capture.mapId];
   if (!stamped) return null;
-  const placement = makeStructurePlacement(stamped, {
-    kitId: capture.kitId,
-    rect: capture.rect,
-    before: capture.before,
-  });
+  const placement = capture.assembled
+    ? makeAssembledStructurePlacement(stamped, {
+        kitId: capture.kitId,
+        label: capture.label || capture.kitId,
+        rect: capture.rect,
+        before: capture.before,
+      })
+    : makeStructurePlacement(stamped, {
+        kitId: capture.kitId,
+        rect: capture.rect,
+        before: capture.before,
+      });
+  if (!placement) return null;
   // Recording placement metadata right after a tile stamp does not touch events or map
   // dimensions; keep it on the tile-cell fast path so stamping never triggers a full map
   // structuredClone, full EditScene.redraw(), or full left-dock DOM rebuild.

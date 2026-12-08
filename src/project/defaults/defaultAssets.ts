@@ -61,7 +61,7 @@ import { bundledAssetRef, COMBINED_TOWN_TILESET_ID, COMBINED_TOWN_TILESET_NAME, 
 import { isSolidChipsetTile, isUpperChipsetTile, terrainTagForChipsetTile } from "./chipsetMapping";
 import { EXTRA_LAYER_KEYS } from "@/project/mapLayers";
 import { attachWorkshopTiles, detachWorkshopTiles } from "../workshopTiles";
-import { pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "./lazyDefaultTilesets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder, registerLazyDefaultTileset } from "./lazyDefaultTilesets";
 import { isFreshBundledTileset } from "../bundledTilesetLazy";
 
 const DUNGEON_TILESET_ID = "easyrpg_chipset_dungeon";
@@ -273,11 +273,55 @@ export function bundledReferenceDocumentsById(id: string): TilesetDef["reference
  * 이미 다 있으면(정적 출처 = 테스트·헤드리스·Electron 메인, 또는 읽기 끝) null 이다 — 그때는 await 하지 않아 로드 경로의 순서가 예전 그대로다.
  */
 /**
- * 부팅 정규화(ensureBundledTilesets)가 읽을 번들 정의만 읽어 둔다. 구운 «새 항목»은 건너뛰므로 그 정의는 읽지 않는다(freshStarter.ts) —
- * 빈 새 프로젝트는 정의 약 47MB 를 읽지 않고 정규화한다. 읽을 것이 없으면 null.
+ * `bundledEasyRpgTileset(asset)` 가 만드는 순정 정의가 `ensureBundledTilesets` 전체(칸 보강·하네스·참고문서 정리)를
+ * 거친 뒤와 완전히 동일한 번들 타일셋 ID 집합 (`applyCustomChipsetMinimalHarness` 면제 테마 칩셋 16종).
+ * 아직 깨어나지 않은 지연 기본 자리(`pendingDefaultTilesetBuilder`)가 이 집합에 속하면
+ * 미리 읽기(`preloadBundledTilesetDefinitionsForNormalization`)와 정규화(`ensureBundledTilesets`) 모두
+ * getter 를 깨우지 않고 그대로 지연 상태로 유지한다.
  */
-export function preloadBundledTilesetDefinitionsForNormalization(project: { readonly tilesets: Readonly<Record<string, unknown>> }): Promise<void> | null {
-  const ids = BUNDLED_EASYRPG_CHIPSET_ASSETS.map(bundledTilesetIdForAsset).filter((id) => !isFreshBundledTileset(project.tilesets[id]));
+const SELF_NORMALIZED_PENDING_DEFAULT_TILESET_IDS = new Set<string>([
+  bundledEasyRpgTilesetId(JOSEON_BARAM_TEXTURE),
+  bundledEasyRpgTilesetId(MODERN_CITY_TEXTURE),
+  bundledEasyRpgTilesetId(JP_CITY_TEXTURE),
+  bundledEasyRpgTilesetId(WIZARDING_WORLD_TEXTURE),
+  bundledEasyRpgTilesetId(SENGOKU_EDO_TEXTURE),
+  bundledEasyRpgTilesetId(MURIM_WUXIA_TEXTURE),
+  bundledEasyRpgTilesetId(SKY_ISLAND_TEXTURE),
+  bundledEasyRpgTilesetId(STEAMPUNK_CITY_TEXTURE),
+  bundledEasyRpgTilesetId(CYBERPUNK_CITY_TEXTURE),
+  bundledEasyRpgTilesetId(SF_STATION_TEXTURE),
+  bundledEasyRpgTilesetId(MODERN_CAMPUS_TEXTURE),
+  bundledEasyRpgTilesetId(PREHISTORIC_TEXTURE),
+  bundledEasyRpgTilesetId(DESERT_EAST_TEXTURE),
+  bundledEasyRpgTilesetId(SNOW_NORTH_TEXTURE),
+  bundledEasyRpgTilesetId(WASTELAND_RUINS_TEXTURE),
+  bundledEasyRpgTilesetId(ATLAS_BIOME_INTERIOR_TEXTURE),
+]);
+
+function isSelfNormalizedPendingDefaultTileset(tilesets: Readonly<Record<string, unknown>>, id: string): boolean {
+  return SELF_NORMALIZED_PENDING_DEFAULT_TILESET_IDS.has(id) && pendingDefaultTilesetBuilder(tilesets, id) !== undefined;
+}
+
+/**
+ * 부팅 정규화(ensureBundledTilesets)가 읽을 번들 정의만 읽어 둔다. 구운 «새 항목»(freshStarter.ts)과
+ * 정규화가 멱등인 미접근 지연 기본 타일셋은 건너뛰어 불필요한 정의 JSON 읽기를 피하고,
+ * 정규화가 필요한 지연 기본 타일셋은 getter 를 깨우기 전에 비동기로 미리 읽어 동기 XHR 을 막는다.
+ * 읽을 것이 없으면 null.
+ */
+export function preloadBundledTilesetDefinitionsForNormalization(project: {
+  readonly tilesets: Readonly<Record<string, unknown>>;
+  readonly maps?: Readonly<Record<string, { readonly tilesetId?: string }>>;
+}): Promise<void> | null {
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  const mapTilesetIds = hasPending && project.maps
+    ? new Set(Object.values(project.maps).map((map) => map?.tilesetId).filter((id): id is string => typeof id === "string"))
+    : null;
+  const ids = BUNDLED_EASYRPG_CHIPSET_ASSETS.map(bundledTilesetIdForAsset).filter((id) => {
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) {
+      return !SELF_NORMALIZED_PENDING_DEFAULT_TILESET_IDS.has(id) || (mapTilesetIds?.has(id) ?? false);
+    }
+    return !isFreshBundledTileset(project.tilesets[id]);
+  });
   return preloadBundledTilesetDefinitions(ids);
 }
 
@@ -295,12 +339,19 @@ export function preloadAllBundledTilesetDefinitions(): Promise<void> | null {
 // 옛 프로젝트에 남은 그 타일셋 정의는 그대로 읽힌다(번들 목록에 없으니 여기서 건드리지 않는다).
 export function ensureBundledTilesets(project: { tilesets: Record<string, TilesetDef>; maps?: Readonly<Record<string, { tilesetId?: string }>> }): boolean {
   let changed = false;
-  for (const tileset of Object.values(project.tilesets)) if (!isFreshBundledTileset(tileset)) changed = upgradeBeodeulCrateStackGrafts(tileset) || changed;
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  for (const id of Object.keys(project.tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+    const tileset = project.tilesets[id]!;
+    if (!isFreshBundledTileset(tileset)) changed = upgradeBeodeulCrateStackGrafts(tileset) || changed;
+  }
   for (const asset of BUNDLED_EASYRPG_CHIPSET_ASSETS) {
     // 존재 확인이 **먼저**다. 생성자를 먼저 부르면 타일셋이 이미 있는 흔한 경우에도
     // 3~5MB 짜리 JSON 사본을 만들어 그대로 버린다 — 실측 2026-09-22: 프로젝트 로드마다
     // 164ms 였고 그 대부분이 버려지는 사본이었다(수정 후 26ms).
     const id = bundledTilesetIdForAsset(asset);
+    // 순정 정의 자체가 이미 정규화 완료인 미접근 지연 기본 타일셋은 getter 를 깨우지 않고 그대로 둔다.
+    if (hasPending && isSelfNormalizedPendingDefaultTileset(project.tilesets, id)) continue;
     // 구운 «정규화한 새 타일셋»에서 만든 항목은 이미 이 정규화를 거쳤다(freshStarter.ts) — 지연 항목을 되돌리지 않게 건너뛴다.
     if (isFreshBundledTileset(project.tilesets[id])) continue;
     if (project.tilesets[id]) {
@@ -443,8 +494,16 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
     project.tilesets[id] = bundledEasyRpgTileset(asset);
     changed = true;
   }
-  const tilesets = Object.values(project.tilesets).some(isFreshBundledTileset)
-    ? Object.fromEntries(Object.entries(project.tilesets).filter(([, tileset]) => !isFreshBundledTileset(tileset)))
+  const hasPendingAfter = hasPendingDefaultTilesets(project.tilesets);
+  const skipInPostPass = (id: string): boolean => {
+    if (hasPendingAfter && pendingDefaultTilesetBuilder(project.tilesets, id)) {
+      return SELF_NORMALIZED_PENDING_DEFAULT_TILESET_IDS.has(id);
+    }
+    return isFreshBundledTileset(project.tilesets[id]);
+  };
+  const keys = Object.keys(project.tilesets);
+  const tilesets: Record<string, TilesetDef> = keys.some(skipInPostPass)
+    ? Object.fromEntries(keys.filter((id) => !skipInPostPass(id)).map((id) => [id, project.tilesets[id]!]))
     : project.tilesets;
   changed = ensureTilesetHarnesses({ tilesets }) || changed;
   // 옛 번들 「계단 입구」 참고문서(그림 삭제됨)를 저장된 사본에서 뗀다(legacyStairEntranceCleanup.ts).

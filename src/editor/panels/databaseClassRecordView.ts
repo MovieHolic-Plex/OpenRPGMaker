@@ -2,7 +2,15 @@ import { ACTOR_RATE_GRADES, stateRatePercentage } from "@/project/actorModel";
 import { updateDatabaseRecord } from "@/editor/databaseActions";
 import { editableClassCommands, finalizeClassBattleCommands, moveEditableClassCommand } from "@/editor/databaseClassCommandOrder";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
-import { charsetFrameSource, EASYRPG_CHARSET_ASSETS } from "@/assets/easyrpgRtp";
+import {
+  CHARSET_FRAME_HEIGHT,
+  CHARSET_FRAME_WIDTH,
+  CHARSET_SHEET_COLUMNS,
+  CHARSET_SHEET_ROWS,
+  charsetFrameSource,
+  EASYRPG_CHARSET_ASSETS,
+} from "@/assets/easyrpgRtp";
+import { transparentColorKeyDataUrl } from "@/assets/transparentColorKeyBackground";
 import { storyFlagOptionLabel } from "@/project/storyFlags";
 import { store } from "@/project/store";
 import type { ActorRateGrade, ClassBattleCommand, ClassBattleCommandKind, ClassRecord } from "@/project/types";
@@ -299,19 +307,32 @@ function spritePreview(record: ClassRecord): HTMLElement {
     direction: "down",
     pattern: 1,
   });
+  const scale = 1.5;
   const style = url
     ? [
       `--class-sprite-url:url("${url}")`,
-      `--class-sprite-x:-${source.x * 2}px`,
-      `--class-sprite-y:-${source.y * 2}px`,
+      `--class-sprite-x:-${source.x * scale}px`,
+      `--class-sprite-y:-${source.y * scale}px`,
+      `--class-sprite-width:${source.width * scale}px`,
+      `--class-sprite-height:${source.height * scale}px`,
+      `--class-sprite-sheet-width:${CHARSET_SHEET_COLUMNS * CHARSET_FRAME_WIDTH * scale}px`,
+      `--class-sprite-sheet-height:${CHARSET_SHEET_ROWS * CHARSET_FRAME_HEIGHT * scale}px`,
     ].join(";")
     : "";
-  return el("div", {
+  const preview = el("div", {
     class: "db-class-sprite-preview",
     dataset: { testid: "db-class-sprite-preview" },
     attrs: { role: "img", "aria-label": `${record.name} 캐릭터 미리보기`, style },
     children: [el("span")],
   });
+  if (url) {
+    void transparentColorKeyDataUrl(url)
+      .then((dataUrl) => preview.style.setProperty("--class-sprite-url", `url("${dataUrl}")`))
+      .catch(() => {
+        /* keep raw sheet URL if color-keying fails */
+      });
+  }
+  return preview;
 }
 
 function animationSelect(record: ClassRecord): HTMLElement {

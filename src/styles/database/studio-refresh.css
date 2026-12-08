@@ -423,13 +423,22 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-subhead {
-  color: var(--db-studio-text-3);
-  font: 600 10.5px/1.2 var(--font-ui);
-  letter-spacing: 0.02em;
-  margin: 0;
-  padding: 7px 8px 2px;
+  border-top: 1px solid var(--db-studio-border-subtle);
+  color: var(--db-studio-text-3, var(--text-3));
+  cursor: default;
+  font: 600 11px/1.35 var(--font-ui);
+  letter-spacing: 0.04em;
+  margin: 8px 4px 2px;
+  padding: 8px 4px 2px;
+  pointer-events: none;
   text-align: left;
   user-select: none;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-subhead:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 4px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-button,

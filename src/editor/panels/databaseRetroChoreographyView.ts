@@ -222,7 +222,7 @@ export function renderRetroChoreographyTab(content: HTMLElement, rerender: () =>
     rows,
     empty: noMatches(),
     toolbar: listToolbar([
-      { label: "추가", kind: "primary", onClick: addRecord, testid: "db-retro-choreo-add", title: "빈 연출을 새로 만든다" },
+      { label: "+ 추가", onClick: addRecord, testid: "db-retro-choreo-add", title: "빈 연출을 새로 만든다" },
       { label: "복제", onClick: cloneSelected, disabled: !selectedId, testid: "db-retro-choreo-clone-list", title: "고른 연출을 복제해 프로젝트 연출로 만든다" },
       { label: "삭제", kind: "danger", onClick: deleteSelected, disabled: !currentProject(), testid: "db-retro-choreo-delete", title: "고른 프로젝트 연출을 지운다(기본 연출은 지울 수 없다)" },
     ]),
