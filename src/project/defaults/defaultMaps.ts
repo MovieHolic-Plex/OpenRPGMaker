@@ -47,6 +47,8 @@ const BUNDLED_PLAIN_GROUND_TILES: Record<string, number> = {
   atlas_biome_interior: 258,
   // 사막·동양풍: 순수 모래(de-sand) — 반복 이음선이 없는 바닥 칸.
   desert_east: 1,
+  // 야생의 대지: 하이랄 초원 4×4 심리스 잔디 첫 칸(wf:ter:hyrule-steppe:b00 고정 핀 1번).
+  wild_frontier: 1,
 };
 
 type BlankFillTileset = Pick<TilesetDef, "tileMeta">;

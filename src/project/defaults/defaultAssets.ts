@@ -27,6 +27,7 @@ import { BEODEUL_WAVE_PLACES_TEXTURE, beodeulWavePlacesBundledReferenceDocuments
 import { STEAMPUNK_CITY_TEXTURE, createSteampunkCityTileset, ensureSteampunkCityReferences, ensureSteampunkCityTileset, steampunkCityBundledReferenceDocuments } from "./steampunkCity";
 import { CYBERPUNK_CITY_TEXTURE, createCyberpunkCityTileset, ensureCyberpunkCityReferences, ensureCyberpunkCityTileset, cyberpunkCityBundledReferenceDocuments } from "./cyberpunkCity";
 import { FARM_VALLEY_TEXTURE, createFarmValleyTileset, ensureFarmValleyReferences, ensureFarmValleyTileset, farmValleyBundledReferenceDocuments } from "./farmValley";
+import { WILD_FRONTIER_TEXTURE, createWildFrontierTileset, ensureWildFrontierReferences, ensureWildFrontierTileset, wildFrontierBundledReferenceDocuments } from "./wildFrontier";
 import { HUNTER_GATE_TEXTURE, createHunterGateTileset, ensureHunterGateReferences, ensureHunterGateTileset, hunterGateBundledReferenceDocuments } from "./hunterGate";
 import { OCCULT_ZOMBIE_TEXTURE, createOccultZombieTileset, ensureOccultZombieReferences, ensureOccultZombieTileset, occultZombieBundledReferenceDocuments } from "./occultZombie";
 import { MODERN_CAMPUS_TEXTURE, createModernCampusTileset, ensureModernCampusReferences, ensureModernCampusTileset, modernCampusBundledReferenceDocuments } from "./modernCampus";
@@ -241,6 +242,7 @@ const REFERENCE_DOCS_WITHOUT_DEFINITION: Readonly<Record<string, () => TilesetRe
   [STEAMPUNK_CITY_TEXTURE]: steampunkCityBundledReferenceDocuments,
   [CYBERPUNK_CITY_TEXTURE]: cyberpunkCityBundledReferenceDocuments,
   [FARM_VALLEY_TEXTURE]: farmValleyBundledReferenceDocuments,
+  [WILD_FRONTIER_TEXTURE]: wildFrontierBundledReferenceDocuments,
   [HUNTER_GATE_TEXTURE]: hunterGateBundledReferenceDocuments,
   [OCCULT_ZOMBIE_TEXTURE]: occultZombieBundledReferenceDocuments,
   [SNOW_NORTH_TEXTURE]: snowNorthBundledReferenceDocuments,
@@ -438,6 +440,10 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === FARM_VALLEY_TEXTURE) {
         changed = ensureFarmValleyTileset(project.tilesets[id], project) || changed;
         changed = ensureFarmValleyReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === WILD_FRONTIER_TEXTURE) {
+        changed = ensureWildFrontierTileset(project.tilesets[id], project) || changed;
+        changed = ensureWildFrontierReferences(project.tilesets[id]) || changed;
       }
       if (asset.textureKey === HUNTER_GATE_TEXTURE) {
         changed = ensureHunterGateTileset(project.tilesets[id], project) || changed;
@@ -707,6 +713,7 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) return createSteampunkCityTileset();
   if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) return createCyberpunkCityTileset();
   if (asset.textureKey === FARM_VALLEY_TEXTURE) return createFarmValleyTileset();
+  if (asset.textureKey === WILD_FRONTIER_TEXTURE) return createWildFrontierTileset();
   if (asset.textureKey === HUNTER_GATE_TEXTURE) return createHunterGateTileset();
   if (asset.textureKey === OCCULT_ZOMBIE_TEXTURE) return createOccultZombieTileset();
   if (asset.textureKey === MODERN_CAMPUS_TEXTURE) return createModernCampusTileset();

@@ -57,6 +57,7 @@ const BEODEUL_FAMILIES_SET = new Set<string>([
   "oprn-steampunk",
   "oprn-cyberpunk",
   "oprn-farm",
+  "oprn-wild-frontier",
   "oprn-hunter",
   "oprn-occult",
   "oprn-campus",
@@ -125,7 +126,7 @@ export function sharedThemeGroupForTilesetId(tilesetId: string): SharedThemeGrou
   if (tilesetId === "modern_city" || tilesetId === "oprn_atlas_vehicles" || tilesetId === "wasteland_ruins" || tilesetId === "hunter_gate" || tilesetId === "occult_zombie") {
     return "modern";
   }
-  if (tilesetId === "farm_valley") return "fantasy";
+  if (tilesetId === "farm_valley" || tilesetId === "wild_frontier") return "fantasy";
   if (tilesetId === "modern_campus") return "campus";
   if (tilesetId === "jp_city") return "jp";
   if (tilesetId === "joseon_baram") return "joseon";
