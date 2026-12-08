@@ -43,6 +43,8 @@ THEME_KO = "야생의 대지"
 
 WAIVER_ID = "owner-wild-frontier-wave1-2026-12-08"
 WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{WAIVER_ID}.json"
+W2_WAIVER_ID = "owner-wild-frontier-wave2-2026-12-08"
+W2_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W2_WAIVER_ID}.json"
 PAL_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 TILEDATA = ROOT / "tiledata" / "wild-frontier"
 PINS_PATH = TILEDATA / "pins-wild-frontier.json"
@@ -98,9 +100,55 @@ TERRAIN_47_SPECS = [
         "tags": ["길", "포석", "석재", "사당", "오토타일", "고대 사당 석재 바닥 오토타일"],
         "desc": "시커 문양이 새겨진 암청색 고대 사당 석판 47-블롭 오토타일.",
     },
+    # --- Wave 2: 5 Cave & Underground 47-Blob Terrains ---
+    {
+        "slug": "limestone-cave-floor",
+        "at_id": "wf-at-limestone-cave",
+        "name": "석회 동굴 바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["동굴", "석회", "지하", "바닥", "오토타일", "석회 동굴 바닥 오토타일"],
+        "desc": "자연 석회암 동굴의 정돈된 돌바닥 47-블롭 오토타일 (무후광).",
+    },
+    {
+        "slug": "volcanic-cave-floor",
+        "at_id": "wf-at-volcanic-cave",
+        "name": "화산 현무암 동굴 바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["동굴", "화산", "현무암", "지하", "바닥", "오토타일", "화산 현무암 동굴 바닥 오토타일"],
+        "desc": "어두운 다각형 현무암과 화산재 결이 살아있는 화산 동굴 47-블롭 오토타일.",
+    },
+    {
+        "slug": "lava-flow",
+        "at_id": "wf-at-lava-flow",
+        "name": "지하 용암류 오토타일",
+        "role": "water",
+        "passable": False,
+        "tags": ["용암", "화산", "동굴", "위험", "오토타일", "지하 용암류 오토타일"],
+        "desc": "현무암 3/4 절벽 테두리 안으로 붉은 마그마가 흐르는 47-블롭 용암 오토타일.",
+    },
+    {
+        "slug": "ice-cavern-floor",
+        "at_id": "wf-at-ice-cavern",
+        "name": "빙하 동굴 얼음 바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["동굴", "빙하", "얼음", "설원", "바닥", "오토타일", "빙하 동굴 얼음 바닥 오토타일"],
+        "desc": "투명한 사선 반사광과 서리 이음매가 살아있는 빙하 동굴 47-블롭 오토타일.",
+    },
+    {
+        "slug": "mine-stone-floor",
+        "at_id": "wf-at-mine-floor",
+        "name": "폐광석 돌바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["광산", "폐광", "동굴", "흙", "바닥", "오토타일", "폐광석 돌바닥 오토타일"],
+        "desc": "다져진 광산 갱도의 흙·자갈 바닥 47-블롭 오토타일.",
+    },
 ]
 
-# 2) 16-Mask Cardinal Autotile Fences / Walls (N=1, E=2, S=4, W=8)
+# 2) 16-Mask Cardinal Autotile Fences / Walls / Tracks (N=1, E=2, S=4, W=8)
 FENCE_16_SPECS = [
     {
         "slug": "ruined-stone-wall",
@@ -126,6 +174,47 @@ FENCE_16_SPECS = [
         "tags": ["가시덤불", "장벽", "퍼즐", "자연", "오토타일", "불타는 가시덤불 장벽"],
         "desc": "사당과 유적을 감싸는 엉킨 가시덤불 울타리 4방 연결 오토타일.",
     },
+    # --- Wave 2: Shrine Barrier & Mine Track ---
+    {
+        "slug": "shrine-glass-barrier",
+        "at_id": "wf-at-shrine-barrier",
+        "name": "시커 에너지 방벽 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["사당", "시커", "방벽", "레이저", "던전", "오토타일", "시커 에너지 방벽"],
+        "desc": "시커 청록 격자 에너지 패널과 청동 지주로 이어지는 4방 방벽 오토타일.",
+    },
+    {
+        "slug": "mine-cart-track",
+        "at_id": "wf-at-mine-track",
+        "name": "폐광 광차 레일 (16방 오토타일)",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["광산", "레일", "선로", "폐광", "동굴", "오토타일", "폐광 광차 레일"],
+        "desc": "동굴·폐광 바닥 위에 깔아 직선·곡선·분기점을 자동 연결하는 통행 가능 광차 선로.",
+    },
+]
+
+# 3b) Wave 2: 16-Piece Modular Shrine Interior Wall & Abyss Kit
+SHRINE_WALL_PIECES = [
+    ("wall-cap-mid", "사당 벽 상판 중앙", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-n", "사당 벽 상판 북", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-s", "사당 벽 상판 남", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-w", "사당 벽 상판 서", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-e", "사당 벽 상판 동", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-nw", "사당 벽 상판 북서", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-ne", "사당 벽 상판 북동", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-sw", "사당 벽 상판 남서", ["사당", "시커", "벽", "던전"]),
+    ("wall-cap-se", "사당 벽 상판 남동", ["사당", "시커", "벽", "던전"]),
+    ("abyss-rim-n", "사당 심연 낭떠러지 북", ["사당", "시커", "심연", "던전"]),
+    ("abyss-rim-s", "사당 심연 낭떠러지 남", ["사당", "시커", "심연", "던전"]),
+    ("abyss-rim-w", "사당 심연 낭떠러지 서", ["사당", "시커", "심연", "던전"]),
+    ("abyss-rim-e", "사당 심연 낭떠러지 동", ["사당", "시커", "심연", "던전"]),
+]
+SHRINE_WALL_FACES = [
+    ("wall-face-plain", "사당 2단 석재 벽면 (기본)", ["사당", "시커", "벽", "던전"]),
+    ("wall-face-rune-cyan", "사당 2단 룬 벽면 (청록)", ["사당", "시커", "벽", "룬", "던전"]),
+    ("wall-face-rune-amber", "사당 2단 룬 벽면 (호박)", ["사당", "시커", "벽", "룬", "던전"]),
 ]
 
 # 3) 24-Piece Modular 45° Limestone Plateau Cliff Kit
@@ -286,6 +375,79 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "gimmicks", "slug": "iron-chest-open", "name": "철제 보물상자 (열림)", "mode": "solid", "og": "container", "tags": ["보물상자", "철제", "상호작용"]},
     {"sub": "gimmicks", "slug": "luminous-ore", "name": "야광석 광맥 (청록 발광)", "mode": "solid", "og": "organic", "tags": ["광석", "채굴", "채집"]},
     {"sub": "gimmicks", "slug": "rare-ore", "name": "희귀 광맥 (황금빛)", "mode": "solid", "og": "organic", "tags": ["광석", "채굴", "채집"]},
+
+    # --- Wave 2: Shrine Interior Mechanisms & Puzzles (20) ---
+    {"sub": "shrine-interior", "slug": "shrine-laser-gate-on", "name": "사당 레이저 방벽문 (닫힘·3×3)", "mode": "landmark", "og": "structure", "tags": ["사당", "시커", "문", "레이저", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-laser-gate-off", "name": "사당 레이저 방벽문 (열림·3×3)", "mode": "arch", "og": "structure", "tags": ["사당", "시커", "문", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-elevator-platform", "name": "사당 부유 승강기 발판 (3×2)", "mode": "bridge", "og": "structure", "tags": ["사당", "시커", "승강기", "발판", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-conveyor-h", "name": "사당 에너지 컨베이어 (가로·3×1)", "mode": "flat", "og": "front_prop", "tags": ["사당", "시커", "컨베이어", "퍼즐", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-conveyor-v", "name": "사당 에너지 컨베이어 (세로·2×2)", "mode": "flat", "og": "front_prop", "tags": ["사당", "시커", "컨베이어", "퍼즐", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-monk-barrier-cage", "name": "도사 결계 황금 성소 (3×3)", "mode": "arch", "og": "structure", "tags": ["사당", "시커", "도사", "제단", "랜드마크", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-terminal-console", "name": "시커 사당 단말기 콘솔 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["사당", "시커", "단말기", "퍼즐", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-crystal-switch-amber", "name": "시커 수정 스위치 (호박·미활성)", "mode": "tall_1w", "og": "front_prop", "tags": ["사당", "시커", "스위치", "수정", "퍼즐"]},
+    {"sub": "shrine-interior", "slug": "shrine-crystal-switch-cyan", "name": "시커 수정 스위치 (청록·활성)", "mode": "tall_1w", "og": "front_prop", "tags": ["사당", "시커", "스위치", "수정", "퍼즐"]},
+    {"sub": "shrine-interior", "slug": "shrine-laser-emitter", "name": "시커 레이저 발사 장치 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["사당", "시커", "레이저", "함정", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-laser-beam-h", "name": "시커 레이저 광선 (가로·2×1)", "mode": "flat", "og": "front_prop", "tags": ["사당", "시커", "레이저", "함정"]},
+    {"sub": "shrine-interior", "slug": "shrine-laser-beam-v", "name": "시커 레이저 광선 (세로·2×2)", "mode": "flat", "og": "front_prop", "tags": ["사당", "시커", "레이저", "함정"]},
+    {"sub": "shrine-interior", "slug": "shrine-boulder-dispenser", "name": "사당 거대 바위 사출구 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["사당", "시커", "함정", "퍼즐", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-metal-cube-block", "name": "자력 철제 정육면체 블록 (2×2)", "mode": "landmark", "og": "container", "tags": ["사당", "시커", "철제", "블록", "퍼즐"]},
+    {"sub": "shrine-interior", "slug": "shrine-stone-orb-large", "name": "사당 대형 시련의 구슬 (2×2)", "mode": "solid", "og": "front_prop", "tags": ["사당", "시커", "구슬", "오브", "퍼즐"]},
+    {"sub": "shrine-interior", "slug": "shrine-floor-spike-up", "name": "사당 바닥 가시 함정 (돌출)", "mode": "solid", "og": "front_prop", "tags": ["사당", "함정", "가시", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-floor-spike-down", "name": "사당 바닥 가시 함정 (수납)", "mode": "flat", "og": "front_prop", "tags": ["사당", "함정", "가시", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-fan-turbine", "name": "시커 상승기류 바닥 터빈 (2×2)", "mode": "flat", "og": "front_prop", "tags": ["사당", "시커", "바람", "터빈", "퍼즐"]},
+    {"sub": "shrine-interior", "slug": "shrine-mirror-pedestal", "name": "광선 반사 거울 받침대 (1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["사당", "거울", "퍼즐", "던전"]},
+    {"sub": "shrine-interior", "slug": "shrine-guardian-scout-statue", "name": "가디언 스카우트 경비병 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["사당", "시커", "가디언", "몬스터", "던전"]},
+
+    # --- Wave 2: 4-Biome Cave Arches, Stalagmites, Basalt, Ice & Glowing Flora (16) ---
+    {"sub": "cave-dungeon", "slug": "cave-arch-limestone", "name": "석회암 동굴 아치 입구 (3×3)", "mode": "arch", "og": "structure", "tags": ["동굴", "석회", "아치", "입구", "던전"]},
+    {"sub": "cave-dungeon", "slug": "stalagmite-tall", "name": "석회 동굴 높은 석순 (1×2)", "mode": "tall_1w", "og": "organic", "tags": ["동굴", "석회", "석순", "바위"]},
+    {"sub": "cave-dungeon", "slug": "stalagmite-cluster", "name": "석회 동굴 석순 군락 (2×2)", "mode": "landmark", "og": "organic", "tags": ["동굴", "석회", "석순", "바위"]},
+    {"sub": "cave-dungeon", "slug": "limestone-pillar", "name": "동굴 석회암 석주 기둥 (2×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "석회", "기둥", "던전"]},
+    {"sub": "cave-dungeon", "slug": "cave-arch-volcanic", "name": "화산 현무암 동굴 아치 입구 (3×3)", "mode": "arch", "og": "structure", "tags": ["동굴", "화산", "현무암", "아치", "입구", "던전"]},
+    {"sub": "cave-dungeon", "slug": "basalt-column-cluster", "name": "육각 현무암 주상절리 기둥 (2×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "화산", "현무암", "바위"]},
+    {"sub": "cave-dungeon", "slug": "magma-vent-fissure", "name": "용암 분출 균열 화구 (2×2)", "mode": "solid", "og": "organic", "tags": ["동굴", "화산", "용암", "위험"]},
+    {"sub": "cave-dungeon", "slug": "obsidian-spire", "name": "흑요석 수정 첨탑 (2×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "화산", "흑요석", "수정"]},
+    {"sub": "cave-dungeon", "slug": "cave-arch-ice", "name": "빙하 동굴 얼음 아치 입구 (3×3)", "mode": "arch", "og": "structure", "tags": ["동굴", "빙하", "얼음", "아치", "입구", "던전"]},
+    {"sub": "cave-dungeon", "slug": "ice-crystal-spire", "name": "빙하 수정 첨탑 군락 (2×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "빙하", "얼음", "수정"]},
+    {"sub": "cave-dungeon", "slug": "frozen-waterfall-wall", "name": "얼어붙은 빙벽 폭포 (3×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "빙하", "폭포", "얼음"]},
+    {"sub": "cave-dungeon", "slug": "icicle-cluster-ground", "name": "지표 고드름 빙주 무리 (2×2)", "mode": "landmark", "og": "organic", "tags": ["동굴", "빙하", "고드름", "얼음"]},
+    {"sub": "cave-dungeon", "slug": "luminous-crystal-giant", "name": "거대 야광석 수정 군락 (2×3)", "mode": "landmark", "og": "organic", "tags": ["동굴", "야광석", "수정", "발광"]},
+    {"sub": "cave-dungeon", "slug": "glow-mushroom-cluster", "name": "지하 발광 버섯 군락 (2×2)", "mode": "solid", "og": "organic", "tags": ["동굴", "버섯", "발광", "자연"]},
+    {"sub": "cave-dungeon", "slug": "brightbloom-giant-bud", "name": "거대 조명꽃 봉오리 (2×2)", "mode": "solid", "og": "organic", "tags": ["동굴", "조명꽃", "발광", "자연"]},
+    {"sub": "cave-dungeon", "slug": "cave-waterfall-pool", "name": "지하 동굴 폭포 샘터 (3×2)", "mode": "landmark", "og": "organic", "tags": ["동굴", "폭포", "샘", "물"]},
+
+    # --- Wave 2: Abandoned Mine & Crypt Dungeon Props (13) ---
+    {"sub": "mine-dungeon", "slug": "mine-support-arch", "name": "폐광 갱도 목재 아치 지주 (3×3)", "mode": "arch", "og": "structure", "tags": ["광산", "폐광", "갱도", "아치", "던전"]},
+    {"sub": "mine-dungeon", "slug": "mine-timber-post", "name": "광산 갱도 목재 기둥 (1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["광산", "폐광", "기둥"]},
+    {"sub": "mine-dungeon", "slug": "mine-cart-empty", "name": "빈 철제 광차 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["광산", "폐광", "광차"]},
+    {"sub": "mine-dungeon", "slug": "mine-cart-ore", "name": "광석 가득 실은 광차 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["광산", "폐광", "광차", "광석"]},
+    {"sub": "mine-dungeon", "slug": "mine-track-bumper", "name": "광차 선로 끝단 차막이 (2×1)", "mode": "solid", "og": "front_prop", "tags": ["광산", "폐광", "레일"]},
+    {"sub": "mine-dungeon", "slug": "ore-crusher-chute", "name": "광석 적재 호퍼·슈트 (3×3)", "mode": "landmark", "og": "structure", "tags": ["광산", "폐광", "광석", "설비"]},
+    {"sub": "mine-dungeon", "slug": "mine-lantern-post", "name": "갱도 황동 등불 걸이 (1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["광산", "조명", "등불"]},
+    {"sub": "mine-dungeon", "slug": "dynamite-crate-stack", "name": "화약 상자·폭파 통 더미 (2×2)", "mode": "landmark", "og": "container", "tags": ["광산", "폭탄", "상자", "파괴"]},
+    {"sub": "mine-dungeon", "slug": "wooden-mine-scaffold", "name": "광산 목조 작업 발판 (3×2)", "mode": "landmark", "og": "structure", "tags": ["광산", "발판", "폐광"]},
+    {"sub": "mine-dungeon", "slug": "underground-camp-bedroll", "name": "탐험가 지하 야영 침낭·배낭 (2×2)", "mode": "flat", "og": "front_prop", "tags": ["광산", "동굴", "야영", "캠프"]},
+    {"sub": "mine-dungeon", "slug": "pickaxe-bucket-rack", "name": "곡괭이·삽·광석 양동이 거치대 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["광산", "도구", "채굴"]},
+    {"sub": "mine-dungeon", "slug": "cave-rope-ladder", "name": "절벽·갱도 밧줄 사다리 (1×3)", "mode": "flat", "og": "front_prop", "tags": ["광산", "동굴", "사다리", "길"]},
+    {"sub": "mine-dungeon", "slug": "ancient-dungeon-sarcophagus", "name": "고대 왕가 문양 석관 (2×3)", "mode": "landmark", "og": "structure", "tags": ["던전", "유적", "석관", "묘지"]},
+
+    # --- Wave 2: Dungeon Light Beams, Portcullis, Torches & Floor Decals (16) ---
+    {"sub": "dungeon-fx", "slug": "cave-skylight-beam", "name": "동굴 천장 자연광 빛줄기 (3×4)", "mode": "overhang_all", "og": "organic", "tags": ["동굴", "빛기둥", "조명", "연출"]},
+    {"sub": "dungeon-fx", "slug": "shrine-cyan-light-pillar", "name": "사당 신성 청록 빛기둥 (2×4)", "mode": "overhang_all", "og": "front_prop", "tags": ["사당", "시커", "빛기둥", "조명", "연출"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-wall-torch-lit", "name": "던전 벽걸이 횃불 (점화·1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["던전", "횃불", "조명", "불"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-brazier-bowl", "name": "던전 석조 화로 그릇 (점화·2×2)", "mode": "landmark", "og": "front_prop", "tags": ["던전", "화로", "조명", "불"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-portcullis-closed", "name": "던전 철격자문 아치 (닫힘·3×3)", "mode": "landmark", "og": "structure", "tags": ["던전", "문", "철격자", "아치"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-portcullis-open", "name": "던전 철격자문 아치 (열림·3×3)", "mode": "arch", "og": "structure", "tags": ["던전", "문", "철격자", "아치"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-key-pedestal", "name": "던전 황금 열쇠 자물쇠 받침 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["던전", "열쇠", "자물쇠", "퍼즐"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-pressure-plate-stone", "name": "던전 석조 압력 발판 스위치 (1×1)", "mode": "flat", "og": "front_prop", "tags": ["던전", "스위치", "퍼즐"]},
+    {"sub": "dungeon-fx", "slug": "cave-puddle-shallow", "name": "동굴 얕은 물웅덩이 데칼 (2×2)", "mode": "flat", "og": "organic", "tags": ["동굴", "물웅덩이", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "cave-moss-carpet", "name": "동굴 발광 청록 이끼 패치 (2×2)", "mode": "flat", "og": "organic", "tags": ["동굴", "이끼", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "cave-cobweb-corner-nw", "name": "동굴 모서리 거미줄 (북서·2×2)", "mode": "overhang_all", "og": "organic", "tags": ["동굴", "거미줄", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "cave-cobweb-corner-ne", "name": "동굴 모서리 거미줄 (북동·2×2)", "mode": "overhang_all", "og": "organic", "tags": ["동굴", "거미줄", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-rubble-pile", "name": "무너진 던전 석재 잔해 (2×2)", "mode": "flat", "og": "organic", "tags": ["던전", "잔해", "돌", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-bone-pile", "name": "지하 던전 해골·뼈 무더기 (2×1)", "mode": "flat", "og": "organic", "tags": ["던전", "뼈", "해골", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-cracked-floor", "name": "갈라진 던전 바닥 균열 (2×2)", "mode": "flat", "og": "organic", "tags": ["던전", "균열", "바닥", "데칼"]},
+    {"sub": "dungeon-fx", "slug": "dungeon-iron-grate", "name": "던전 바닥 철제 배수 격자 (2×2)", "mode": "flat", "og": "front_prop", "tags": ["던전", "격자", "바닥", "데칼"]},
 ]
 
 
@@ -342,7 +504,15 @@ def cell_rules(mode: str, w: int, h: int, rx: int, ry: int) -> tuple[bool, str]:
 
 
 def write_owner_waiver(pal: Any) -> int:
-    """Verify every source PNG against fable-city.json and write the owner-waive receipt."""
+    """Verify every source PNG against fable-city.json and write incremental Wave 2 owner-waive receipt.
+    Wave 1 waiver (`owner-wild-frontier-wave1-2026-12-08.json`) stays frozen untouched!
+    """
+    existing_w1: set[tuple[str, str]] = set()
+    if WAIVER_PATH.is_file():
+        w1_doc = json.loads(WAIVER_PATH.read_text(encoding="utf-8"))
+        for it in w1_doc.get("items", []):
+            existing_w1.add((str(it["pixelSha256"]), str(it["kind"])))
+
     items: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
 
@@ -350,6 +520,8 @@ def write_owner_waiver(pal: Any) -> int:
         check_palette_strict(path, pal, label)
         im = Image.open(path).convert("RGBA")
         sha = OG.pixel_sha256(im)
+        if (sha, kind) in existing_w1:
+            return
         if (sha, kind) not in seen:
             seen.add((sha, kind))
             items.append({
@@ -372,7 +544,13 @@ def write_owner_waiver(pal: Any) -> int:
     for p in sorted((TILEDATA / "cliffs" / "limestone-plateau").glob("*.png")):
         reg(p, "structure", f"{BUNDLE_ID}/cliffs/{p.stem}")
 
-    # Fences
+    # Shrine interior walls
+    shrine_wall_dir = TILEDATA / "walls" / "shrine-interior"
+    if shrine_wall_dir.is_dir():
+        for p in sorted(shrine_wall_dir.glob("*.png")):
+            reg(p, "structure", f"{BUNDLE_ID}/walls/shrine-interior/{p.stem}")
+
+    # Fences / Tracks
     for fspec in FENCE_16_SPECS:
         slug = fspec["slug"]
         for p in sorted((TILEDATA / "fences" / slug).glob("*.png")):
@@ -387,17 +565,17 @@ def write_owner_waiver(pal: Any) -> int:
         p = TILEDATA / "props" / ps["sub"] / f"{ps['slug']}.png"
         reg(p, ps["og"], f"{BUNDLE_ID}/props/{ps['sub']}/{ps['slug']}")
 
-    WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    WAIVER_PATH.write_text(
+    W2_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    W2_WAIVER_PATH.write_text(
         json.dumps(
             {
                 "schema": "oprn-object-gate-owner-waiver/1",
-                "id": WAIVER_ID,
-                "owner": "괜찮네. 오브젝트들 다양화하면 될거같군. 어떻게 할거냐 -> 진행해봐 (야생의 대지 오픈월드 판타지 Wave 1)",
+                "id": W2_WAIVER_ID,
+                "owner": "Wave 3 까지 진행 ㄱㄱ (야생의 대지 오픈월드 판타지 Wave 2: 사당 내부·동굴 4종·폐광·던전 풀 키트)",
                 "decidedAt": "2026-12-08",
-                "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-12-08)",
+                "recordedBy": "Antigravity (gemini-4-carbon, medium + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-08)",
                 "contexts": ["bundle", "shared"],
-                "note": f"Wild-Frontier Wave 1 신규 독립 번들 (5종 64x64 심리스 지형/47-블롭 오토타일 + 24종 45° 석회암 절벽 키트 + 3종 16-마스크 담장/목책/가시덤불 + 14종 야외 데칼 + 89종 3/4 시커·자연·유적·마구간·몬스터·다리·기믹, 총 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+                "note": f"Wild-Frontier Wave 2 확장 (5종 동굴·용암 64x64 47-블롭 오토타일 + 2종 16-마스크 시커 방벽/광차 레일 + 16종 사당 내부 벽·심연 모듈 + 65종 사당/동굴/폐광/던전 FX 기물, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
                 "items": items,
             },
             ensure_ascii=False,
@@ -412,7 +590,7 @@ def write_owner_waiver(pal: Any) -> int:
 def main() -> None:
     pal = load_palette(PAL_PATH)
     waived_count = write_owner_waiver(pal)
-    print(f"[wild_frontier] Verified & wrote owner waiver ({waived_count} unique PNGs) -> {WAIVER_PATH.name}")
+    print(f"[wild_frontier] Verified & wrote Wave 2 owner waiver ({waived_count} new unique PNGs) -> {W2_WAIVER_PATH.name}")
 
     # Load append-only deterministic tile pins
     prev_pins = json.loads(PINS_PATH.read_text(encoding="utf-8")) if PINS_PATH.is_file() else {}
@@ -619,12 +797,14 @@ def main() -> None:
         })
 
     # ------------------------------------------------------------------
-    # 3. 3x 16-Mask Cardinal Autotile Fences / Walls (N=1, E=2, S=4, W=8)
+    # 3. 16-Mask Cardinal Autotile Fences / Walls / Tracks (N=1, E=2, S=4, W=8)
     # ------------------------------------------------------------------
     for fspec in FENCE_16_SPECS:
         slug = fspec["slug"]
         at_id = fspec["at_id"]
         ko = fspec["name"]
+        is_pass = bool(fspec.get("passable", False))
+        f_role = str(fspec.get("role", "wall"))
         fdir = TILEDATA / "fences" / slug
         f_tids: list[int] = []
         vmap: dict[str, int] = {}
@@ -636,13 +816,13 @@ def main() -> None:
             tid = alloc_slot(
                 f"{PREFIX}:fence:{slug}:m{m:02d}",
                 cell,
-                SOLID,
+                PASS if is_pass else SOLID,
                 "lower",
                 {
                     "label": f"{ko} (마스크 {m})",
-                    "description": f"{fspec['desc']} (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
-                    "role": "wall",
-                    "passage": "solid",
+                    "description": f"{fspec['desc']} (3/4 관문 미통과 — 오너 면제 {W2_WAIVER_ID if slug in ('shrine-glass-barrier', 'mine-cart-track') else WAIVER_ID})",
+                    "role": f_role,
+                    "passage": "passable" if is_pass else "solid",
                     "defaultLayer": "upper",
                     "layerBacking": "none",
                     "tags": [PREFIX, *fspec["tags"]],
@@ -667,7 +847,7 @@ def main() -> None:
         tile_groups.append({
             "id": f"{PREFIX}:{at_id}",
             "name": ko,
-            "role": "wall",
+            "role": f_role,
             "defaultLayer": "upper",
             "layerHome": "upper",
             "tileIds": f_tids,
@@ -842,6 +1022,97 @@ def main() -> None:
     })
 
     # ------------------------------------------------------------------
+    # 4b. Wave 2: 16-Piece Modular Shrine Interior Wall & Abyss Kit
+    # ------------------------------------------------------------------
+    shrine_wall_dir = TILEDATA / "walls" / "shrine-interior"
+    shrine_wall_tids: list[int] = []
+    for wname, ko, wtags in SHRINE_WALL_PIECES:
+        cell = Image.open(shrine_wall_dir / f"{wname}.png").convert("RGBA")
+        why = OG.refusal(cell, kind="structure", context="bundle")
+        assert why is None, f"ObjectGate refused shrine wall/{wname}: {why}"
+        tid = alloc_slot(
+            f"{PREFIX}:shrine-wall:{wname}",
+            cell,
+            SOLID,
+            "lower",
+            {
+                "label": ko,
+                "description": f"시커 사당 내부 3/4 벽·심연 모듈 — {ko}. (3/4 관문 미통과 — 오너 면제 {W2_WAIVER_ID})",
+                "role": "wall",
+                "passage": "solid",
+                "defaultLayer": "lower",
+                "tags": [PREFIX, *wtags, ko],
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "tile",
+            },
+        )
+        shrine_wall_tids.append(tid)
+
+    for wname, ko, wtags in SHRINE_WALL_FACES:
+        im = Image.open(shrine_wall_dir / f"{wname}.png").convert("RGBA")
+        why = OG.refusal(im, kind="structure", context="bundle")
+        assert why is None, f"ObjectGate refused shrine wall/{wname}: {why}"
+        krows = []
+        for ry in range(2):
+            cell = im.crop((0, ry * T, T, (ry + 1) * T))
+            tid = alloc_slot(
+                f"{PREFIX}:shrine-wall:{wname}:0,{ry}",
+                cell,
+                SOLID,
+                "lower",
+                {
+                    "label": f"{ko} ({'상단' if ry == 0 else '하단'})",
+                    "description": f"시커 사당 내부 2단 석재 벽면 — {ko}. (3/4 관문 미통과 — 오너 면제 {W2_WAIVER_ID})",
+                    "role": "wall",
+                    "passage": "solid",
+                    "defaultLayer": "lower",
+                    "tags": [PREFIX, *wtags, ko],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "tile",
+                },
+            )
+            shrine_wall_tids.append(tid)
+            krows.append({"tiles": [tid], "upperTiles": [-1]})
+        structure_kits.append({
+            "id": f"{PREFIX}-shrine-{wname}",
+            "kind": "section",
+            "name": f"{ko} (1×2)",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": krows,
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{ko} — 3/4 관문 미통과 — 오너 면제({W2_WAIVER_ID}).",
+                "placementRules": "사당 북쪽 벽면에 2칸 높이로 가로 반복 배치하고 위에 wall-cap 9-Slice를 올린다.",
+                "tags": [PREFIX, "object-gen-v2", *wtags],
+                "role": "wall",
+                "repeatability": "tile",
+                "layerHome": "lower",
+                "themes": [THEME_KO],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": 0, "dy": 1},
+            },
+        })
+
+    tile_groups.append({
+        "id": f"{PREFIX}:shrine-interior-walls",
+        "name": "시커 사당 내부 3/4 벽·룬 벽면·심연 모듈 (16종)",
+        "role": "wall",
+        "defaultLayer": "lower",
+        "layerHome": "lower",
+        "tileIds": sorted(set(shrine_wall_tids)),
+        "description": "고대 시커 사당 내부를 조립하는 9-슬라이스 벽 상판·2단 룬 석벽(기본/청록/호박)·심연 낭떠러지 림.",
+        "placementRules": "사당 바닥(wf-at-shrine-floor) 둘레에 9-슬라이스 벽 상판과 2단 북쪽 석벽·심연 림을 조합한다.",
+        "source": "bundled-default",
+        "confidence": "high",
+    })
+
+    # ------------------------------------------------------------------
     # 5. 14 Transparent Ground Decals (upperTiles, priority='lower', PASS)
     # ------------------------------------------------------------------
     decal_tids_all: list[int] = []
@@ -1008,6 +1279,10 @@ def main() -> None:
         "monsters": ("몬스터 요새·야영지 (해골 동굴·망루·발판·화약통)", "building"),
         "bridges": ("다리·뗏목·부두 (석조·목조·출렁다리·코록 뗏목)", "prop"),
         "gimmicks": ("코록·보물상자·퍼즐 기믹 (사과 석상·오브·얼음·광맥)", "prop"),
+        "shrine-interior": ("사당 내부 시련·장치·퍼즐 20종 (레이저문·승강기·컨베이어·도사 성소)", "building"),
+        "cave-dungeon": ("4대 동굴 바이옴 16종 (석회·화산·빙하 아치·석순·주상절리·야광석·조명꽃)", "prop"),
+        "mine-dungeon": ("폐광·지하묘지 13종 (갱도 아치·광차·호퍼·발판·화약·왕가 석관)", "prop"),
+        "dungeon-fx": ("던전 빛기둥·철격자문·함정·바닥 데칼 16종 (천장광·횃불·물웅덩이·거미줄)", "prop"),
     }
     for sub, (gname, grole) in SUB_GROUP_LABELS.items():
         tids = sorted(set(tids_by_sub.get(sub, [])))
@@ -1085,7 +1360,9 @@ def main() -> None:
                         "1) 바탕은 하이랄 초원 4×4 심리스 잔디((y%4)*4+(x%4))로 깔고, "
                         "흙길(wf-at-trail-on-steppe)·계곡물(wf-at-brook-on-steppe)·원념 늪지(wf-at-malice-on-steppe)·고대 사당 바닥(wf-at-shrine-floor)은 47-블롭 오토타일로 칠한다.\n"
                         "2) 고원 지형은 45° 석회암 절벽 키트(rim 8종 + 2단 암벽 + 45° 사선 모서리 + 계단·폭포·동굴 입구)로 다단 지형을 쌓는다.\n"
-                        "3) 담장·가시 목책·가시덤불은 위층(upper) 16-마스크 오토타일로 그리며, 나무·마구간·사당·시커 타워·대요정의 샘·다리·코록 퍼즐은 조립 키트 단위로 배치한다."
+                        "3) 담장·가시 목책·가시덤불은 위층(upper) 16-마스크 오토타일로 그리며, 나무·마구간·사당·시커 타워·대요정의 샘·다리·코록 퍼즐은 조립 키트 단위로 배치한다.\n"
+                        "4) [Wave 2 지하·사당·동굴] 사당 내부는 wf-at-shrine-floor + 사당 벽·심연 16모듈 + 시커 에너지 방벽(16방) + 레이저문/승강기/컨베이어/도사 성소/퍼즐 20종으로 구성한다.\n"
+                        "5) [Wave 2 동굴 4종·폐광] 석회(wf-at-limestone-cave)·화산(wf-at-volcanic-cave)·용암류(wf-at-lava-flow)·빙하(wf-at-ice-cavern)·폐광(wf-at-mine-floor) 오토타일 위에 48×48 동굴 아치·광차 레일(wf-at-mine-track)·천장 빛줄기·철격자문을 조합한다."
                     ),
                 }
             ],
