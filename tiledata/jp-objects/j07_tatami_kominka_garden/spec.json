@@ -1,0 +1,3276 @@
+{
+  "packId": "jp-j07-tatami-kominka-garden",
+  "title": "일본 오브젝트 J07 — 전통 다다미방·고민가·일본정원 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (전통 다다미방·고민가·일본정원, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J07 (전통 다다미방·고민가·일본정원), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j07",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "다다미",
+    "고민가",
+    "코타츠",
+    "일본정원",
+    "툇마루"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j07-kotatsu-mikan",
+      "name": "코타츠 (귤 바구니·녹차)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "코타츠 (귤 바구니·녹차) (전통 다다미방·고민가·일본정원 · j07_b01) — Warm Japanese kotatsu low table with plaid crimson-cream quilt blanket draped on sides, wooden tabletop holding woven basket of orange mikan tangerines and two green teacups. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "코타츠 (귤 바구니·녹차)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kotatsu-cat",
+      "name": "고양이 숨은 코타츠",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고양이 숨은 코타츠 (전통 다다미방·고민가·일본정원 · j07_b01) — Cozy mustard-olive quilted kotatsu table with wooden top, remote control and teapot on top, and a calico cat rear/tail peeking out from under the warm quilt hem. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고양이 숨은 코타츠"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kotatsu-navy",
+      "name": "남색 코타츠 (주전자·신문)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "남색 코타츠 (주전자·신문) (전통 다다미방·고민가·일본정원 · j07_b01) — Deep indigo-navy quilted kotatsu table with dark walnut square top, folded newspaper, cast-iron teapot and small snack bowl. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "남색 코타츠 (주전자·신문)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-irori-hearth",
+      "name": "고민가 이로리 화로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고민가 이로리 화로 (전통 다다미방·고민가·일본정원 · j07_b01) — Traditional sunken square wooden-framed irori hearth filled with pale ash, glowing red charcoal embers, wooden jizaikagi pothook hanging a black iron tetsubin kettle above, and skewered sweetfish grilling in ash. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고민가 이로리 화로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-chabudai-round",
+      "name": "쇼와 둥근 차부다이 상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 둥근 차부다이 상 (전통 다다미방·고민가·일본정원 · j07_b01) — Classic round dark-wood Showa folding chabudai low dining table set with barley tea pitcher, two rice balls on ceramic plate, and yellow takuan pickles. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "쇼와 둥근 차부다이 상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kerosene-stove-jp",
+      "name": "원통형 석유난로와 주전자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원통형 석유난로와 주전자 (전통 다다미방·고민가·일본정원 · j07_b01) — Retro Japanese cylindrical cream-enamel kerosene room heater with glowing orange glass flame guard and silver aluminum kettle steaming on top grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "원통형 석유난로와 주전자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-hibachi-ceramic",
+      "name": "청자 도자기 히바치 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청자 도자기 히바치 화로 (전통 다다미방·고민가·일본정원 · j07_b01) — Round blue-and-white glazed ceramic hibachi brazier filled with white ash, red glowing binchotan charcoal, and metal hibashi tongs resting across rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "청자 도자기 히바치 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-zabuton-stack",
+      "name": "쌓인 자부톤 방석 4겹",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쌓인 자부톤 방석 4겹 (전통 다다미방·고민가·일본정원 · j07_b01) — Neat stack of four plush square Japanese zabuton floor cushions in crimson, indigo, mustard, and sage fabrics with corner tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "쌓인 자부톤 방석 4겹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-zaisu-low-table",
+      "name": "좌식 서재 책상과 자이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "좌식 서재 책상과 자이스 (전통 다다미방·고민가·일본정원 · j07_b01) — Low wooden fumizukue writing desk with open paperback bunkobon book, brass lamp, wooden zaisu legless floor chair tucked in front. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "좌식 서재 책상과 자이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-folding-screen-plum",
+      "name": "홍매화 금박 4폭 병풍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홍매화 금박 4폭 병풍 (전통 다다미방·고민가·일본정원 · j07_b01) — Four-panel zigzag folding byobu screen with warm gold-leaf background painted with gnarled dark plum branches and crimson plum blossoms, dark lacquer trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "홍매화 금박 4폭 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-tansu-chest-lg",
+      "name": "계단식 가이단 단스 장롱",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "계단식 가이단 단스 장롱 (전통 다다미방·고민가·일본정원 · j07_b02) — Stepped Japanese kaidan-dansu staircase chest of drawers in rich chestnut wood with ornate dark iron corner brackets, sliding doors and drawer pulls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "계단식 가이단 단스 장롱"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-mizuya-cupboard",
+      "name": "미즈야 전통 그릇장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "미즈야 전통 그릇장 (전통 다다미방·고민가·일본정원 · j07_b02) — Tall traditional Japanese mizuya-dansu kitchen sideboard with slatted sliding doors and glass upper cabinet showing stacked blue-white ceramic bowls and teapots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "미즈야 전통 그릇장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-butsudan-altar",
+      "name": "가정용 불단 부쓰단",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "가정용 불단 부쓰단 (전통 다다미방·고민가·일본정원 · j07_b02) — Traditional dark lacquer household Buddhist altar cabinet with open folding doors revealing warm gold interior, brass bell, incense burner, white flowers and small fruit offering.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "가정용 불단 부쓰단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kamidana-shelf",
+      "name": "벽걸이 가미다나 신단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 가미다나 신단 (전통 다다미방·고민가·일본정원 · j07_b02) — Wall-mounted pale hinoki cypress household Shinto kamidana miniature shrine shelf with braided straw shimenawa rope, white zigzag shide paper, green sakaki twig vases and small mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "벽걸이 가미다나 신단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-oshiire-fusuma",
+      "name": "오시이레 벽장 후스마",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오시이레 벽장 후스마 (전통 다다미방·고민가·일본정원 · j07_b02) — Wide Japanese oshiire closet with painted mountain-mist fusuma sliding doors half-open, revealing neatly folded striped futon bedding and pillows stacked on the middle wooden shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "오시이레 벽장 후스마"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-crt-tv-tatami",
+      "name": "쇼와 나무결 브라운관 TV",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 나무결 브라운관 TV (전통 다다미방·고민가·일본정원 · j07_b02) — Retro 1980s Japanese wood-grain CRT television on low wooden stand with V-shaped rabbit-ear indoor antenna, rotary channel knobs and doily cloth on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "쇼와 나무결 브라운관 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-black-rotary-phone",
+      "name": "검정 다이얼 전화기와 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검정 다이얼 전화기와 받침대 (전통 다다미방·고민가·일본정원 · j07_b02) — Small wooden telephone stand draped with white lace runner holding classic glossy black Showa rotary dial telephone (kuro-denwa) and memo pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "검정 다이얼 전화기와 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-wall-pendulum-clk",
+      "name": "고민가 태엽 괘종시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고민가 태엽 괘종시계 (전통 다다미방·고민가·일본정원 · j07_b02) — Antique dark mahogany Japanese wall pendulum clock with round cream Roman dial and glass lower window revealing a gleaming brass pendulum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고민가 태엽 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-retro-green-fan",
+      "name": "쇼와 민트색 선풍기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 민트색 선풍기 (전통 다다미방·고민가·일본정원 · j07_b02) — Classic retro Showa electric standing table fan with mint-green base, push-button speed switches, wire safety cage and translucent sky-blue blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "쇼와 민트색 선풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-futon-bed-single",
+      "name": "다다미 1인용 이불",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "다다미 1인용 이불 (전통 다다미방·고민가·일본정원 · j07_b02) — Single traditional Japanese floor futon spread neatly with pale cream mattress pad, indigo floral-patterned kakebuton quilt folded back slightly at top, and buckwheat pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "다다미 1인용 이불"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-tokonoma-alcove",
+      "name": "도코노마 바닥 단과 족자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "도코노마 바닥 단과 족자 (전통 다다미방·고민가·일본정원 · j07_b03) — Raised polished dark-wood tokonoma alcove frame with natural cedar pillar, landscape ink hanging scroll on plaster back wall, bronze ikebana vase with red camellia and wooden incense box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "도코노마 바닥 단과 족자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kakejiku-tiger",
+      "name": "호랑이·대나무 족자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호랑이·대나무 족자 (전통 다다미방·고민가·일본정원 · j07_b03) — Traditional vertical silk-mounted kakejiku hanging scroll with ink bamboo stalks and golden-ochre tiger motif, wooden roller weights at bottom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "호랑이·대나무 족자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-bonsai-pine-stand",
+      "name": "소나무 분재와 흑단 좌대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소나무 분재와 흑단 좌대 (전통 다다미방·고민가·일본정원 · j07_b03) — Sculpted miniature Japanese black pine bonsai in unglazed brown ceramic pot resting on a carved low dark ebony display stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "소나무 분재와 흑단 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-tea-ceremony-set",
+      "name": "다도 말차 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다도 말차 세트 (전통 다다미방·고민가·일본정원 · j07_b03) — Black lacquer tray with frothy green matcha in dark raku chawan bowl, bamboo chasen whisk, red natsume tea caddy, bamboo ladle and wagashi sweet on white kaishi paper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "다도 말차 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kabuto-display",
+      "name": "단오 무사 투구 장식",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "단오 무사 투구 장식 (전통 다다미방·고민가·일본정원 · j07_b03) — Children's Day samurai kabuto helmet ornament with sweeping golden crescent horns on black lacquer chest box with mini gold folding screen behind.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "단오 무사 투구 장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kokeshi-shelf",
+      "name": "다루마·마네키네코 공예 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다루마·마네키네코 공예 선반 (전통 다다미방·고민가·일본정원 · j07_b03) — Stepped wooden curio shelf displaying a bright red daruma doll, white beckoning maneki-neko lucky cat, and two painted wooden kokeshi dolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "다루마·마네키네코 공예 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-calligraphy-desk",
+      "name": "서예 좌식 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서예 좌식 책상 (전통 다다미방·고민가·일본정원 · j07_b03) — Low Japanese calligraphy table with black inkstone suzuri, hanging wooden brush rack with bamboo fude brushes, white washi paper weighted by iron paperweight and ink calligraphy strokes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "서예 좌식 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-shogi-board-floor",
+      "name": "다리 달린 쇼기(장기)판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다리 달린 쇼기(장기)판 (전통 다다미방·고민가·일본정원 · j07_b03) — Thick golden kaya-wood floor shogi board on four carved feet with pentagonal wooden shogi pieces mid-game and side piece stands (komadai).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "다리 달린 쇼기(장기)판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-go-board-floor",
+      "name": "원목 바둑판 고반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 바둑판 고반 (전통 다다미방·고민가·일본정원 · j07_b03) — Thick golden-wood traditional floor goban Go board on four feet with black and white stones arranged in crisp pattern and two round wooden stone bowls alongside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "원목 바둑판 고반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-koto-harp-stand",
+      "name": "일본 전통 거문고 코토",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 전통 거문고 코토 (전통 다다미방·고민가·일본정원 · j07_b03) — Long curved paulownia wood 13-string Japanese koto zither resting horizontally on crimson silk cushions with white ivory movable bridges (ji) lined along the strings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "일본 전통 거문고 코토"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kamado-rice-stove",
+      "name": "전통 흙 아궁이 카마도",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 흙 아궁이 카마도 (전통 다다미방·고민가·일본정원 · j07_b04) — Traditional plastered clay Japanese kamado hearth stove with two round iron hagama rice pots topped with thick cedar lids and warm orange firewood glow in the firebox beneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "전통 흙 아궁이 카마도"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-ohitsu-rice-tub",
+      "name": "삼나무 밥통 오히쓰와 주걱",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "삼나무 밥통 오히쓰와 주걱 (전통 다다미방·고민가·일본정원 · j07_b04) — Round cedar wooden ohitsu rice tub bound with two copper hoops, lid resting half-off showing steaming white rice inside and wooden shamoji rice paddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "삼나무 밥통 오히쓰와 주걱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-stone-sink-kitchen",
+      "name": "고민가 석조 싱크대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고민가 석조 싱크대 (전통 다다미방·고민가·일본정원 · j07_b04) — Rustic stone-tiled old kominka kitchen sink counter with brass wall tap, thick wooden cutting board, kitchen knife, green negi scallions and stoneware bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고민가 석조 싱크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-tsukemono-barrel",
+      "name": "절임 나무통과 누름돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "절임 나무통과 누름돌 (전통 다다미방·고민가·일본정원 · j07_b04) — Wooden tsukemono pickle barrel bound with bamboo hoops, wooden drop-lid weighed down by two smooth round river pressing stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "절임 나무통과 누름돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-miso-crocks-row",
+      "name": "된장·간장 항아리 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "된장·간장 항아리 선반 (전통 다다미방·고민가·일본정원 · j07_b04) — Low timber shelf holding three brown glazed stoneware miso and soy-sauce crocks tied with white cloth covers and straw twine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "된장·간장 항아리 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-drying-persimmon",
+      "name": "처마 밑 곶감 줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 밑 곶감 줄 (전통 다다미방·고민가·일본정원 · j07_b04) — Horizontal bamboo pole under wooden eave beam strung with dozens of bright orange peeled hoshigaki persimmons hanging in neat vertical strings to dry.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "처마 밑 곶감 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-hanging-daikon",
+      "name": "처마 말린 무 다발",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 말린 무 다발 (전통 다다미방·고민가·일본정원 · j07_b04) — Rustic wooden drying rack hanging bundles of white daikon radishes with leafy green tops tied with straw rope for winter takuan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "처마 말린 무 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-rice-straw-bale",
+      "name": "쌀가마니 타와라 2단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쌀가마니 타와라 2단 (전통 다다미방·고민가·일본정원 · j07_b04) — Three traditional cylindrical woven golden straw rice bales (kome-dawara) stacked in a 2-over-1 pyramid tied neatly with straw bands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "쌀가마니 타와라 2단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-charcoal-sack-pile",
+      "name": "참숯 가마니와 장작 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "참숯 가마니와 장작 더미 (전통 다다미방·고민가·일본정원 · j07_b04) — Woven straw charcoal sack open at top revealing dark black charcoal sticks beside a neat stack of split kitchen firewood logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "참숯 가마니와 장작 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kitchen-noren-indigo",
+      "name": "부엌 입구 남색 노렌 커튼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부엌 입구 남색 노렌 커튼 (전통 다다미방·고민가·일본정원 · j07_b04) — Traditional 3-panel indigo dyed cotton noren doorway curtain hanging from bamboo rod with white wave/crest motif and wooden lintel frame. Open walkthrough underneath, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "부엌 입구 남색 노렌 커튼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-engawa-watermelon",
+      "name": "툇마루 여름 수박 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "툇마루 여름 수박 세트 (전통 다다미방·고민가·일본정원 · j07_b05) — Polished wooden engawa veranda strip holding a ceramic plate of bright red sliced watermelon wedges, small salt shaker, green spiral mosquito coil and glass wind chime shadow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "툇마루 여름 수박 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-engawa-cushion-tea",
+      "name": "툇마루 차상과 부채",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "툇마루 차상과 부채 (전통 다다미방·고민가·일본정원 · j07_b05) — Two woven straw floor cushions on wooden veranda beside a low bamboo tea tray with iced mugicha glasses and round paper uchiwa fan. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "툇마루 차상과 부채"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-shoji-sliding-open",
+      "name": "반쯤 열린 쇼지 미닫이문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반쯤 열린 쇼지 미닫이문 (전통 다다미방·고민가·일본정원 · j07_b05) — Traditional Japanese wooden lattice shoji sliding screen doors set in cedar frame, one panel slid halfway open showing warm translucent cream washi grid panes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "반쯤 열린 쇼지 미닫이문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-ranma-transom-carv",
+      "name": "투각 란마 문설주 장식",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "투각 란마 문설주 장식 (전통 다다미방·고민가·일본정원 · j07_b05) — Intricate carved cedar wood ranma interior transom panel with openwork pine, clouds and flying crane silhouette in dark timber frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "투각 란마 문설주 장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-genkan-shoe-step",
+      "name": "고민가 현관 신발돌과 게타",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고민가 현관 신발돌과 게타 (전통 다다미방·고민가·일본정원 · j07_b05) — Traditional entryway stone step (kutsunugi-ishi) beside raised polished wooden veranda edge with two neatly paired wooden geta sandals and bamboo shoehorn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고민가 현관 신발돌과 게타"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-bamboo-sudare-blind",
+      "name": "대나무 발 스다레",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 발 스다레 (전통 다다미방·고민가·일본정원 · j07_b05) — Traditional rolled bamboo slat sudare summer sunblind hanging from wooden eave with dark cotton cord ties and partial roll-up at bottom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "대나무 발 스다레"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-rain-chain-kusari",
+      "name": "구리 빗물 사슬 쿠사리도이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구리 빗물 사슬 쿠사리도이 (전통 다다미방·고민가·일본정원 · j07_b05) — Traditional Japanese hammered copper lotus-cup rain chain (kusari-doi) descending vertically from wooden gutter into a small pebble-filled stone catch basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "구리 빗물 사슬 쿠사리도이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-furin-eave-stand",
+      "name": "처마 유리 풍령 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 유리 풍령 스탠드 (전통 다다미방·고민가·일본정원 · j07_b05) — Small wooden eave bracket / garden hanger suspending a clear painted glass Edo furin wind chime with crimson-and-white paper tanzaku strip fluttering gently.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "처마 유리 풍령 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-futon-airing-rail",
+      "name": "햇볕에 넌 이불과 베개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "햇볕에 넌 이불과 베개 (전통 다다미방·고민가·일본정원 · j07_b05) — Wooden balcony railing draped with two puffy quilted Japanese futons (crimson floral and navy-cream) airing in sunlight with wicker futon-beater.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "햇볕에 넌 이불과 베개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-laundry-pole-yukata",
+      "name": "대나무 빨래봉과 유카타",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 빨래봉과 유카타 (전통 다다미방·고민가·일본정원 · j07_b05) — Traditional garden bamboo laundry pole on twin wooden V-supports drying an indigo-white patterned cotton yukata and hand towels in the breeze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "대나무 빨래봉과 유카타"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-koi-pond-bridge",
+      "name": "일본 정원 잉어 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 정원 잉어 연못 (전통 다다미방·고민가·일본정원 · j07_b06) — Ornamental Japanese garden koi pond rimmed with mossy river boulders, clear teal-blue water showing vibrant red-and-white kohaku and gold koi carp swimming around green lily pads and pink lotus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "일본 정원 잉어 연못"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-drum-bridge-red",
+      "name": "정원 붉은 아치 나무다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 붉은 아치 나무다리 (전통 다다미방·고민가·일본정원 · j07_b06) — Arched vermilion-red wooden Japanese garden taiko-bashi footbridge with curved rails and brass giboshi post finials spanning horizontally.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 붉은 아치 나무다리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j07-shishi-odoshi-rock",
+      "name": "대나무 시시오도시와 물확",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 시시오도시와 물확 (전통 다다미방·고민가·일본정원 · j07_b06) — Iconic tilting green bamboo shishi-odoshi deer-scarer water spout trickling clear water into a mossy carved stone tsukubai basin ringed with dark wet pebbles and ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "대나무 시시오도시와 물확"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-yukimi-lantern",
+      "name": "설견 석등 유키미도로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설견 석등 유키미도로 (전통 다다미방·고민가·일본정원 · j07_b06) — Classic low wide-umbrella snow-viewing granite stone garden lantern (yukimi-doro) standing on three curved stone legs with warm glowing paper firebox.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "설견 석등 유키미도로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kasuga-lantern-moss",
+      "name": "이끼 낀 가스가 정원 석등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 가스가 정원 석등 (전통 다다미방·고민가·일본정원 · j07_b06) — Tall weathered granite Kasuga garden lantern accented with soft green moss patches, hexagonal carved firebox and curved stone pagoda cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "이끼 낀 가스가 정원 석등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-stepping-stones-p",
+      "name": "정원 징검다리 도비이시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 징검다리 도비이시 (전통 다다미방·고민가·일본정원 · j07_b06) — Flat walkable ground decal of five irregular natural grey-slate tobiishi garden stepping stones arranged in a gentle curve amidst emerald moss patches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 징검다리 도비이시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j07-karesansui-rock-g",
+      "name": "가레산스이 고산수 암석 정원",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가레산스이 고산수 암석 정원 (전통 다다미방·고민가·일본정원 · j07_b06) — Zen karesansui dry rock garden patch with pale white gravel raked into concentric ripples around a triad of dark mossy standing boulders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "가레산스이 고산수 암석 정원"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-stone-water-basin",
+      "name": "조즈바치 돌 수반과 국자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조즈바치 돌 수반과 국자 (전통 다다미방·고민가·일본정원 · j07_b06) — Moss-rimmed carved round stone chozubachi garden water basin filled with crystal water and a green bamboo ladle resting cleanly across the rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "조즈바치 돌 수반과 국자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-moss-garden-mound",
+      "name": "정원 이끼 언덕과 소나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 이끼 언덕과 소나무 (전통 다다미방·고민가·일본정원 · j07_b06) — Lush rounded Japanese tsukiyama moss mound accented with decorative river stones, dwarf fern tuft and tiny clipped pine sapling.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 이끼 언덕과 소나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-well-bamboo-cover",
+      "name": "대나무 덮개 정원 우물",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 덮개 정원 우물 (전통 다다미방·고민가·일본정원 · j07_b06) — Traditional round stone-curbed Japanese garden well (ido) topped with a slatted bamboo cover, wooden bucket and mossy stone rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "대나무 덮개 정원 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-garden-pine-niwaki",
+      "name": "전지된 정원 흑송 니와키",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "전지된 정원 흑송 니와키 (전통 다다미방·고민가·일본정원 · j07_b07) — Sculpted Japanese niwaki cloud-pruned black pine garden tree with sinuous gnarled bark trunk, wooden crutch prop, and layered dark-emerald needle pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "전지된 정원 흑송 니와키"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j07-red-maple-garden",
+      "name": "정원 붉은 단풍나무 모미지",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "정원 붉은 단풍나무 모미지 (전통 다다미방·고민가·일본정원 · j07_b07) — Graceful Japanese momiji garden maple tree with slender grey-brown branching trunk and rich crimson-vermilion-amber autumn foliage canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 붉은 단풍나무 모미지"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j07-bamboo-grove-clump",
+      "name": "정원 청대나무 숲 무리",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "정원 청대나무 숲 무리 (전통 다다미방·고민가·일본정원 · j07_b07) — Dense clump of tall segmented green Japanese moso bamboo culms rising gracefully with feathery emerald leaf clusters at the upper canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 청대나무 숲 무리"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j07-azalea-bush-pink",
+      "name": "둥글게 다듬은 분홍 철쭉 관목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "둥글게 다듬은 분홍 철쭉 관목 (전통 다다미방·고민가·일본정원 · j07_b07) — Cloud-sheared karikomi Japanese garden azalea bushes dotted with bright pink and magenta spring blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "둥글게 다듬은 분홍 철쭉 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-hydrangea-corner",
+      "name": "정원 수국 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 수국 덤불 (전통 다다미방·고민가·일본정원 · j07_b07) — Lush rainy-season ajisai hydrangea shrub bursting with rounded periwinkle-blue and lavender flower clusters among broad dark-green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 수국 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-bamboo-fence-kenn",
+      "name": "겐닌지가키 대나무 울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "겐닌지가키 대나무 울타리 (전통 다다미방·고민가·일본정원 · j07_b07) — Classic tight vertical split-bamboo Kenninji-gaki privacy garden fence bound horizontally with thick bamboo rails and crisp black palm-twine knots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "겐닌지가키 대나무 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-bamboo-fence-yots",
+      "name": "요쓰메가키 격자 대나무 울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "요쓰메가키 격자 대나무 울타리 (전통 다다미방·고민가·일본정원 · j07_b07) — Openwork square-lattice Yotsume-gaki bamboo garden fence tied cleanly with black twine knots, letting garden foliage peek through.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "요쓰메가키 격자 대나무 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-wood-gate-kabuki",
+      "name": "전통 기와 대문 가부키몬",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전통 기와 대문 가부키몬 (전통 다다미방·고민가·일본정원 · j07_b07) — Traditional Japanese residential kabukimon timber garden gate topped with dark grey kawara ceramic tile gable roof, twin open slatted wooden doors. Center walkable, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "전통 기와 대문 가부키몬"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-plaster-wall-kawa",
+      "name": "기와 얹은 하얀 흙담장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기와 얹은 하얀 흙담장 (전통 다다미방·고민가·일본정원 · j07_b07) — Traditional white shikkui plaster estate perimeter wall (tsuijibei) with stone plinth base, vertical timber accent boards and dark ceramic tile coping roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "기와 얹은 하얀 흙담장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-stone-post-namepl",
+      "name": "석조 대문 기둥과 문패·우편함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "석조 대문 기둥과 문패·우편함 (전통 다다미방·고민가·일본정원 · j07_b07) — Weathered granite residence gate pillar mounted with a wooden vertical family nameplate, warm wall lantern cap and dark metal mailbox slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "석조 대문 기둥과 문패·우편함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-kura-door-heavy",
+      "name": "전통 흙창고 쿠라 철문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전통 흙창고 쿠라 철문 (전통 다다미방·고민가·일본정원 · j07_b08) — Heavy fireproof Japanese kura storehouse thick black-plastered double vault doors set in white stucco surround with ornate iron hinges and brass lock bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "전통 흙창고 쿠라 철문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-rain-barrel-wood",
+      "name": "처마 빗물받이 나무통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 빗물받이 나무통 (전통 다다미방·고민가·일본정원 · j07_b08) — Weathered cedar stave rainwater barrel bound with iron hoops sitting below a downspout with clear water sheen and wooden ladle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "처마 빗물받이 나무통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-firewood-shed-sm",
+      "name": "고민가 마당 장작 헛간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고민가 마당 장작 헛간 (전통 다다미방·고민가·일본정원 · j07_b08) — Compact timber firewood shelter with slanted corrugated/wood shingle roof packed full of neatly stacked split oak firewood logs and chopping block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "고민가 마당 장작 헛간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-doghouse-shiba",
+      "name": "마당 나무 개집과 시바견",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 나무 개집과 시바견 (전통 다다미방·고민가·일본정원 · j07_b08) — Cozy pitched-roof wooden garden doghouse with red collar tag, steel food bowl, and an adorable tan-and-cream Shiba Inu curled up napping in front.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "마당 나무 개집과 시바견"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-garden-shed-tools",
+      "name": "정원 도구 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 도구 거치대 (전통 다다미방·고민가·일본정원 · j07_b08) — Wooden garden tool rack holding bamboo leaf rake, long-handled pruning shears, spade, rolled straw mat and clay flowerpots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 도구 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-stepping-slab-ent",
+      "name": "현관 넓은 디딤돌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 넓은 디딤돌 (전통 다다미방·고민가·일본정원 · j07_b08) — Walkable flat ground decal of a wide smooth granite veranda entrance stepping slab flanked by river pebbles and moss tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "현관 넓은 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j07-tatami-mat-spare",
+      "name": "여분 다다미 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여분 다다미 매트 (전통 다다미방·고민가·일본정원 · j07_b08) — Flat walkable woven green-gold rush tatami mat bordered with dark emerald brocade heri edging.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "여분 다다미 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j07-wooden-veranda-st",
+      "name": "툇마루 나무 계단과 디딤돌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "툇마루 나무 계단과 디딤돌 (전통 다다미방·고민가·일본정원 · j07_b08) — Two-step aged timber veranda stair landing leading onto a wide mossy stone step with neat slippers beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "툇마루 나무 계단과 디딤돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-lotus-pot-ceramic",
+      "name": "수련 청자 수반 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수련 청자 수반 화분 (전통 다다미방·고민가·일본정원 · j07_b08) — Large blue-glazed ceramic garden water bowl (suiren-bachi) floating green lily pads, pink lotus flower and tiny orange medaka ricefish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "수련 청자 수반 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-crane-stone-orn",
+      "name": "정원 학·거북 장식석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 학·거북 장식석 (전통 다다미방·고민가·일본정원 · j07_b08) — Traditional auspicious mossy garden rock arrangement sculpted like a low turtle stone beside a slender standing crane stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 학·거북 장식석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-torn-shoji-door",
+      "name": "찢어진 창호지 쇼지 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 창호지 쇼지 문 (전통 다다미방·고민가·일본정원 · j07_b09) — Creepy abandoned kominka shoji sliding screen door with yellowed torn washi paper hanging in ragged tatters across exposed dark wooden lattice panes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "찢어진 창호지 쇼지 문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-rotted-tatami-hl",
+      "name": "썩어 꺼진 다다미 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "썩어 꺼진 다다미 바닥 (전통 다다미방·고민가·일본정원 · j07_b09) — Walkable decal of water-stained dark rotted tatami mat with frayed straw edges torn open to reveal cracked dark subfloor floorboards beneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "썩어 꺼진 다다미 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j07-abandoned-kotatsu",
+      "name": "먼지 쌓인 버려진 코타츠",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "먼지 쌓인 버려진 코타츠 (전통 다다미방·고민가·일본정원 · j07_b09) — Desolate faded kotatsu table with askew dusty wooden tabletop, moth-eaten quilt sagging to the floor and overturned teacup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "먼지 쌓인 버려진 코타츠"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-dusty-butsudan",
+      "name": "거미줄 친 낡은 불단",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거미줄 친 낡은 불단 (전통 다다미방·고민가·일본정원 · j07_b09) — Haunted dusty dark household Buddhist altar with crooked half-open doors, tarnished gold interior, leaning white candles, wilted flowers and delicate cobweb strands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "거미줄 친 낡은 불단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-overgrown-koi-pnd",
+      "name": "물괴·이끼 덮인 폐정원 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "물괴·이끼 덮인 폐정원 연못 (전통 다다미방·고민가·일본정원 · j07_b09) — Murky green duckweed-choked abandoned Japanese garden pond with cracked mossy boulders, dead reeds and a toppled broken stone lantern cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "물괴·이끼 덮인 폐정원 연못"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-fallen-bamboo-fnc",
+      "name": "무너진 대나무 울타리와 덩굴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무너진 대나무 울타리와 덩굴 (전통 다다미방·고민가·일본정원 · j07_b09) — Leaning collapsed grey weathered bamboo garden fence snapped in the middle and tangled with dark creeping ivy vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "무너진 대나무 울타리와 덩굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-old-clock-stopped",
+      "name": "멈춘 고민가 벽시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "멈춘 고민가 벽시계 (전통 다다미방·고민가·일본정원 · j07_b09) — Antique wood wall clock hanging slightly crooked with cracked glass front, yellowed dial frozen at 4:44 and tarnished unmoving brass pendulum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "멈춘 고민가 벽시계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-sealed-fusuma-tag",
+      "name": "부적 봉인 후스마 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부적 봉인 후스마 문 (전통 다다미방·고민가·일본정원 · j07_b09) — Eerie closed old fusuma sliding room doors crisscrossed with yellow-and-red paper ofuda talisman seals and heavy braided shimenawa sealing rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "부적 봉인 후스마 문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-creepy-hina-box",
+      "name": "다락방 낡은 인형 나무상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다락방 낡은 인형 나무상자 (전통 다다미방·고민가·일본정원 · j07_b09) — Old paulownia attic storage crate with cracked sliding lid slightly ajar revealing crimson silk brocade and antique porcelain doll silhouette tucked inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "다락방 낡은 인형 나무상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-cobweb-irori-cold",
+      "name": "불 꺼진 차가운 이로리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불 꺼진 차가운 이로리 (전통 다다미방·고민가·일본정원 · j07_b09) — Cold abandoned sunken irori hearth filled with damp grey ash, dead charred wood, rusted iron kettle hanging crookedly and dusty cobwebs at corners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "불 꺼진 차가운 이로리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-katori-buta-pig",
+      "name": "돼지 모기향 홀더 가토리부타",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "돼지 모기향 홀더 가토리부타 (전통 다다미방·고민가·일본정원 · j07_b10) — Iconic white ceramic pig-shaped mosquito coil burner (katori-buta) with glowing green spiral coil peeking inside and tiny wisp of white smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "돼지 모기향 홀더 가토리부타"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-mikan-basket-sm",
+      "name": "귤 바구니와 깐 껍질",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "귤 바구니와 깐 껍질 (전통 다다미방·고민가·일본정원 · j07_b10) — Small woven bamboo basket piled with bright orange mikan tangerines and neatly peeled tangerine rind beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "귤 바구니와 깐 껍질"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-uchiwa-tea-set",
+      "name": "부채와 보리차 유리잔",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "부채와 보리차 유리잔 (전통 다다미방·고민가·일본정원 · j07_b10) — Blue wave-patterned round paper uchiwa summer fan resting next to two chilled amber mugicha barley tea glasses on wooden coasters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "부채와 보리차 유리잔"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-calico-cat-nap",
+      "name": "방석 위 낮잠 삼색고양이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "방석 위 낮잠 삼색고양이 (전통 다다미방·고민가·일본정원 · j07_b10) — Plump calico housecat curled up blissfully asleep atop a crimson square zabuton floor cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "방석 위 낮잠 삼색고양이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-origami-cranes-tr",
+      "name": "종이학과 색종이 쟁반",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "종이학과 색종이 쟁반 (전통 다다미방·고민가·일본정원 · j07_b10) — Small wooden tray holding colorful square origami paper sheets and three delicate folded red, gold and blue paper cranes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "종이학과 색종이 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-ramune-watermelon",
+      "name": "수박 조각 접시와 대나무 포크",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "수박 조각 접시와 대나무 포크 (전통 다다미방·고민가·일본정원 · j07_b10) — Glazed ceramic summer plate holding two crisp red watermelon slices with black seeds and a tiny bamboo fruit fork.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "수박 조각 접시와 대나무 포크"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-bamboo-earpick-bx",
+      "name": "전통 바느질 상자 하리바코",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "전통 바느질 상자 하리바코 (전통 다다미방·고민가·일본정원 · j07_b10) — Compact wooden Japanese sewing box (haribako) with red fabric pincushion on top, wooden thread spools and sewing shears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "전통 바느질 상자 하리바코"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-wooden-geta-pair",
+      "name": "붉은 끈 게타와 짚신 조리",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "붉은 끈 게타와 짚신 조리 (전통 다다미방·고민가·일본정원 · j07_b10) — Pair of traditional two-toothed wooden geta sandals with crimson cloth straps neatly aligned beside woven straw zori sandals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "붉은 끈 게타와 짚신 조리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-incense-holder-sm",
+      "name": "선향 받침과 성냥갑",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "선향 받침과 성냥갑 (전통 다다미방·고민가·일본정원 · j07_b10) — Small ceramic senko incense burner dish with glowing incense stick, wisp of fragrant smoke and retro Japanese matchbox.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "선향 받침과 성냥갑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j07-watering-can-trw",
+      "name": "정원 물뿌리개와 전지가위",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "정원 물뿌리개와 전지가위 (전통 다다미방·고민가·일본정원 · j07_b10) — Classic green Japanese long-spout garden watering can beside black iron bonsai shears and tiny clay sprout pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j07_tatami_kominka_garden",
+        "일본",
+        "다다미",
+        "고민가",
+        "코타츠",
+        "일본정원",
+        "툇마루",
+        "정원 물뿌리개와 전지가위"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

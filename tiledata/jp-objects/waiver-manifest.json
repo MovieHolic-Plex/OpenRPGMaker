@@ -1,1805 +1,1805 @@
 {
-  "note": "object-gate owner-waive manifest for owner-jp-objects-j04-j06-2026-12-08 (300 Carbon Medium 1-pass Japanese rural/shrine sprites).",
+  "note": "object-gate owner-waive manifest for owner-jp-objects-j07-j09-2026-12-08 (300 Carbon Medium 1-pass Japanese rural/shrine sprites).",
   "items": [
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-takoyaki.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-kotatsu-mikan.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-takoyaki"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kotatsu-mikan"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-yakisoba.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-kotatsu-cat.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-yakisoba"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kotatsu-cat"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-kakigori.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-kotatsu-navy.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-kakigori"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kotatsu-navy"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-ringoame.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-irori-hearth.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-ringoame"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-irori-hearth"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-watagashi.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-chabudai-round.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-watagashi"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-chabudai-round"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-okonomi.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-kerosene-stove-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-okonomi"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kerosene-stove-jp"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-ikayaki.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-hibachi-ceramic.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-ikayaki"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-hibachi-ceramic"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-taiyaki.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-zabuton-stack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-taiyaki"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-zabuton-stack"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-ramune-ice.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-zaisu-low-table.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-ramune-ice"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-zaisu-low-table"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b01/pieces/jp-j04-yatai-yakitori.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b01/pieces/jp-j07-folding-screen-plum.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-yakitori"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-folding-screen-plum"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-kingyo.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-tansu-chest-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-kingyo"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-tansu-chest-lg"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-yoyo.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-mizuya-cupboard.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-yoyo"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-mizuya-cupboard"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-shateki.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-butsudan-altar.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-shateki"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-butsudan-altar"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-omen.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-kamidana-shelf.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-omen"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kamidana-shelf"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-wanage.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-oshiire-fusuma.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-wanage"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-oshiire-fusuma"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-superball.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-crt-tv-tatami.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-superball"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-crt-tv-tatami"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-kuji.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-black-rotary-phone.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-kuji"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-black-rotary-phone"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-katanuki.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-wall-pendulum-clk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-katanuki"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-wall-pendulum-clk"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-closed-day.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-retro-green-fan.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-closed-day"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-retro-green-fan"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b02/pieces/jp-j04-yatai-empty-frame.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b02/pieces/jp-j07-futon-bed-single.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yatai-empty-frame"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-futon-bed-single"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-yagura-stage.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-tokonoma-alcove.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yagura-stage"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-tokonoma-alcove"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-yagura-ladder.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-kakejiku-tiger.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yagura-ladder"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kakejiku-tiger"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-mikoshi-gold.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-bonsai-pine-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-mikoshi-gold"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bonsai-pine-stand"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-mikoshi-stand.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-tea-ceremony-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-mikoshi-stand"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-tea-ceremony-set"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-dashi-float-sm.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-kabuto-display.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-dashi-float-sm"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kabuto-display"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-taiko-drum-lg.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-kokeshi-shelf.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-taiko-drum-lg"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kokeshi-shelf"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-kohaku-tent.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-calligraphy-desk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-kohaku-tent"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-calligraphy-desk"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-matsuri-arch.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-shogi-board-floor.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-matsuri-arch"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-shogi-board-floor"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-donation-board.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-go-board-floor.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-donation-board"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-go-board-floor"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b03/pieces/jp-j04-pa-speaker-pole.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b03/pieces/jp-j07-koto-harp-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-pa-speaker-pole"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-koto-harp-stand"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-chochin-str-h.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-kamado-rice-stove.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-chochin-str-h"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kamado-rice-stove"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-chochin-str-v.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-ohitsu-rice-tub.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-chochin-str-v"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-ohitsu-rice-tub"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-chochin-wall-lg.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-stone-sink-kitchen.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-chochin-wall-lg"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-stone-sink-kitchen"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-kohaku-curtain-h.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-tsukemono-barrel.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-kohaku-curtain-h"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-tsukemono-barrel"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-nobori-matsuri-r.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-miso-crocks-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-nobori-matsuri-r"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-miso-crocks-row"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-nobori-natsu-b.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-drying-persimmon.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-nobori-natsu-b"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-drying-persimmon"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-bulb-pole-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-hanging-daikon.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-bulb-pole-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-hanging-daikon"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-paper-lantern-tr.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-rice-straw-bale.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-paper-lantern-tr"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-rice-straw-bale"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-toro-nagashi-boat.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-charcoal-sack-pile.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-toro-nagashi-boat"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-charcoal-sack-pile"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b04/pieces/jp-j04-generator-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b04/pieces/jp-j07-kitchen-noren-indigo.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-generator-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kitchen-noren-indigo"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-hanabi-mat-blue.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-engawa-watermelon.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-hanabi-mat-blue"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-engawa-watermelon"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-hanabi-mat-straw.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-engawa-cushion-tea.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-hanabi-mat-straw"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-engawa-cushion-tea"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-hanabi-bucket-set.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-shoji-sliding-open.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-hanabi-bucket-set"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-shoji-sliding-open"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-hanabi-launcher.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-ranma-transom-carv.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-hanabi-launcher"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-ranma-transom-carv"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-hanabi-box-pile.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-genkan-shoe-step.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-hanabi-box-pile"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-genkan-shoe-step"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-viewer-bench-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-bamboo-sudare-blind.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-viewer-bench-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bamboo-sudare-blind"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-cooler-box-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-rain-chain-kusari.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-cooler-box-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-rain-chain-kusari"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-trash-station-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-furin-eave-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-trash-station-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-furin-eave-stand"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-portapotty-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-futon-airing-rail.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-portapotty-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-futon-airing-rail"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b05/pieces/jp-j04-crowd-fence-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b05/pieces/jp-j07-laundry-pole-yukata.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-crowd-fence-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-laundry-pole-yukata"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-ice-tub-ramune.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-koi-pond-bridge.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-ice-tub-ramune"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-koi-pond-bridge"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-kakigori-sign-fl.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-drum-bridge-red.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-kakigori-sign-fl"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-drum-bridge-red"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-gas-tank-yatai.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-shishi-odoshi-rock.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-gas-tank-yatai"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-shishi-odoshi-rock"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-folding-table-fd.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-yukimi-lantern.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-folding-table-fd"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-yukimi-lantern"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-beer-keg-tap.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-kasuga-lantern-moss.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-beer-keg-tap"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kasuga-lantern-moss"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-shaved-ice-cart.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-stepping-stones-p.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-shaved-ice-cart"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-stepping-stones-p"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-candy-apple-rack.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-karesansui-rock-g.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-candy-apple-rack"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-karesansui-rock-g"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-taiko-cart-small.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-stone-water-basin.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-taiko-cart-small"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-stone-water-basin"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-festival-menu-bd.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-moss-garden-mound.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-festival-menu-bd"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-moss-garden-mound"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b06/pieces/jp-j04-water-tank-poly.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b06/pieces/jp-j07-well-bamboo-cover.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-water-tank-poly"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-well-bamboo-cover"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-furin-tunnel-arch.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-garden-pine-niwaki.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-furin-tunnel-arch"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-garden-pine-niwaki"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-furin-rack-wood.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-red-maple-garden.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-furin-rack-wood"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-red-maple-garden"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-uchiwa-stand.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-bamboo-grove-clump.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-uchiwa-stand"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bamboo-grove-clump"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-happi-coat-rack.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-azalea-bush-pink.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-happi-coat-rack"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-azalea-bush-pink"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-yukata-display.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-hydrangea-corner.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yukata-display"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-hydrangea-corner"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-geta-sandal-rack.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-bamboo-fence-kenn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-geta-sandal-rack"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bamboo-fence-kenn"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-kasa-umbrella-st.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-bamboo-fence-yots.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-kasa-umbrella-st"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bamboo-fence-yots"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-mask-display-bd.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-wood-gate-kabuki.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-mask-display-bd"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-wood-gate-kabuki"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-bamboo-pole-dec.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-plaster-wall-kawa.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-bamboo-pole-dec"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-plaster-wall-kawa"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b07/pieces/jp-j04-paper-flower-arch.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b07/pieces/jp-j07-stone-post-namepl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-paper-flower-arch"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-stone-post-namepl"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-stage-karaoke-sm.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-kura-door-heavy.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-stage-karaoke-sm"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-kura-door-heavy"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-firstaid-tent.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-rain-barrel-wood.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-firstaid-tent"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-rain-barrel-wood"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-lostchild-booth.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-firewood-shed-sm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-lostchild-booth"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-firewood-shed-sm"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-security-stand.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-doghouse-shiba.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-security-stand"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-doghouse-shiba"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-festival-map-bd.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-garden-shed-tools.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-festival-map-bd"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-garden-shed-tools"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-coin-booth-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-stepping-slab-ent.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-coin-booth-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-stepping-slab-ent"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-floodlight-tripod.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-tatami-mat-spare.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-floodlight-tripod"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-tatami-mat-spare"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-cable-ramp-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-wooden-veranda-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-cable-ramp-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-wooden-veranda-st"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-fire-ext-stand.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-lotus-pot-ceramic.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-fire-ext-stand"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-lotus-pot-ceramic"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b08/pieces/jp-j04-bike-park-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b08/pieces/jp-j07-crane-stone-orn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-bike-park-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-crane-stone-orn"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-obon-mukae-fire.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-torn-shoji-door.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-obon-mukae-fire"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-torn-shoji-door"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-fox-wedding-lantern.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-rotted-tatami-hl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-fox-wedding-lantern"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-rotted-tatami-hl"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-yokai-yatai-eerie.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-abandoned-kotatsu.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-yokai-yatai-eerie"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-abandoned-kotatsu"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-abandoned-yatai.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-dusty-butsudan.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-abandoned-yatai"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-dusty-butsudan"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-lantern-burnt-out.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-overgrown-koi-pnd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-lantern-burnt-out"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-overgrown-koi-pnd"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-kimo-dameshi-sign.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-fallen-bamboo-fnc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-kimo-dameshi-sign"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-fallen-bamboo-fnc"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-ghost-booth-tent.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-old-clock-stopped.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-ghost-booth-tent"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-old-clock-stopped"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-tanabata-arch-lg.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-sealed-fusuma-tag.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-tanabata-arch-lg"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-sealed-fusuma-tag"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-bonfire-beach-fest.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-creepy-hina-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-bonfire-beach-fest"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-creepy-hina-box"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b09/pieces/jp-j04-wish-lantern-sky.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b09/pieces/jp-j07-cobweb-irori-cold.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-wish-lantern-sky"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-cobweb-irori-cold"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-dropped-mask-fan.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-katori-buta-pig.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-dropped-mask-fan"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-katori-buta-pig"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-goldfish-bag-set.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-mikan-basket-sm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-goldfish-bag-set"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-mikan-basket-sm"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-takoyaki-drinks.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-uchiwa-tea-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-takoyaki-drinks"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-uchiwa-tea-set"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-sparkler-ash-spot.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-calico-cat-nap.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-sparkler-ash-spot"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-calico-cat-nap"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-festival-confetti.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-origami-cranes-tr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-festival-confetti"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-origami-cranes-tr"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-candy-apple-drop.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-ramune-watermelon.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-candy-apple-drop"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-ramune-watermelon"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-geta-pair-step.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-bamboo-earpick-bx.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-geta-pair-step"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-bamboo-earpick-bx"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-folding-lantern-sm.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-wooden-geta-pair.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-folding-lantern-sm"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-wooden-geta-pair"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-mosquito-coil-can.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-incense-holder-sm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-mosquito-coil-can"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-incense-holder-sm"
     },
     {
-      "png": "tiledata/jp-objects/j04_matsuri_yatai/j04_b10/pieces/jp-j04-festival-cat-snack.png",
+      "png": "tiledata/jp-objects/j07_tatami_kominka_garden/j07_b10/pieces/jp-j07-watering-can-trw.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j04_matsuri_yatai/jp-j04-festival-cat-snack"
+      "label": "jp_city/jp_objects/j07_tatami_kominka_garden/jp-j07-watering-can-trw"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-enoden-green-s.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-student-desk-sgl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-enoden-green-s"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-student-desk-sgl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-enoden-retro-s.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-student-desk-pair.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-enoden-retro-s"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-student-desk-pair"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-enoden-front-n.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-student-desk-lunch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-enoden-front-n"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-student-desk-lunch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-enoden-station-sh.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-teacher-podium-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-enoden-station-sh"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-teacher-podium-lg"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-coast-sign-kamakura.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-chalkboard-green-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-coast-sign-kamakura"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-chalkboard-green-lg"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-tsunami-evac-sign.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-classroom-locker-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tsunami-evac-sign"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-classroom-locker-r"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-seawall-stairs.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-cleaning-locker-cl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-seawall-stairs"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-cleaning-locker-cl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-seawall-railing.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-bulletin-board-cls.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-seawall-railing"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-bulletin-board-cls"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-beach-shower-post.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-classroom-window-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-shower-post"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-classroom-window-s"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b01/pieces/jp-j05-surf-bike-rack.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b01/pieces/jp-j08-tv-cart-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-surf-bike-rack"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-tv-cart-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-umi-no-ie-main.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-getabako-lockers-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-umi-no-ie-main"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-getabako-lockers-lg"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-umi-no-ie-rental.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-getabako-half-unit.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-umi-no-ie-rental"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-getabako-half-unit"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-beach-parasol-red.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-hallway-sink-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-parasol-red"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-hallway-sink-row"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-beach-parasol-blue.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-fire-hydrant-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-parasol-blue"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-fire-hydrant-box"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-surfboard-rack-wd.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-trophy-case-hall.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-surfboard-rack-wd"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-trophy-case-hall"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-lifeguard-tower.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-umbrella-stand-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lifeguard-tower"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-umbrella-stand-sch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-beach-flag-swim.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-hallway-bench-wood.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-flag-swim"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-hallway-bench-wood"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-beach-shower-hut.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-wall-speaker-clock.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-shower-hut"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-wall-speaker-clock"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-beach-volleyball.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-classroom-door-sign.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-volleyball"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-classroom-door-sign"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b02/pieces/jp-j05-palm-tree-shonan.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b02/pieces/jp-j08-stair-mirror-sign.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-palm-tree-shonan"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-stair-mirror-sign"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-fishing-boat-wh-s.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-infirmary-bed-curt.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fishing-boat-wh-s"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-infirmary-bed-curt"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-fishing-boat-bl-s.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-infirmary-bed-open.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fishing-boat-bl-s"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-infirmary-bed-open"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-wood-rowboat-old.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-medicine-cabinet-gl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-wood-rowboat-old"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-medicine-cabinet-gl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-boat-wreck-rust.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-height-weight-scl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-boat-wreck-rust"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-height-weight-scl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-pier-bollard-rope.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-eye-chart-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-pier-bollard-rope"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-eye-chart-stand"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-harbor-crane-sm.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-nurse-desk-infirm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-crane-sm"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-nurse-desk-infirm"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-dock-wooden-pier.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-folding-screen-med.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-dock-wooden-pier"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-folding-screen-med"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-harbor-ramp-winch.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-anatomy-model-sgl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-ramp-winch"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-anatomy-model-sgl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-harbor-fuel-pump.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-handwash-sink-med.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-fuel-pump"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-handwash-sink-med"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b03/pieces/jp-j05-harbor-life-ring.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b03/pieces/jp-j08-first-aid-cart.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-life-ring"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-first-aid-cart"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-tetrapod-single.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-staffroom-desk-cl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tetrapod-single"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-staffroom-desk-cl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-tetrapod-cluster.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-mimeograph-copier.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tetrapod-cluster"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-mimeograph-copier"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-tetrapod-mossy.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-staff-mailbox-wall.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tetrapod-mossy"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-staff-mailbox-wall"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-lighthouse-white.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-library-shelf-tall.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lighthouse-white"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-library-shelf-tall"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-lighthouse-red.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-library-reading-tb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lighthouse-red"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-library-reading-tb"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-lighthouse-rust.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-library-counter-un.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lighthouse-rust"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-library-counter-un"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-buoy-red-beacon.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-book-return-cart.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-buoy-red-beacon"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-book-return-cart"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-breakwater-wall.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-broadcast-console.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-breakwater-wall"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-broadcast-console"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-sea-shrine-torii.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-student-council-tb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-shrine-torii"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-student-council-tb"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b04/pieces/jp-j05-tide-warning-pole.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b04/pieces/jp-j08-principal-sofa-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tide-warning-pole"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-principal-sofa-set"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-fish-market-stall.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-fence-wire.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fish-market-stall"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-fence-wire"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-dried-fish-rack.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-door-lock.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-dried-fish-rack"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-door-lock"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-squid-spinner-rk.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-bench-view.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-squid-spinner-rk"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-bench-view"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-foam-fish-boxes.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-water-tank.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-foam-fish-boxes"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-water-tank"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-blue-fish-crates.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-ac-cluster.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-blue-fish-crates"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-ac-cluster"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-fish-net-mound.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-antenna-tv.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fish-net-mound"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-antenna-tv"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-octopus-traps-pile.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-planter-bx.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-octopus-traps-pile"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-planter-bx"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-lobster-cages.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-desk-pile.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lobster-cages"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-desk-pile"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-ice-machine-port.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-vending-c.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-ice-machine-port"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-vending-c"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b05/pieces/jp-j05-auction-bell-board.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b05/pieces/jp-j08-rooftop-drain-pdl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-auction-bell-board"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rooftop-drain-pdl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-fishing-rod-tripod.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-school-gate-brick.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fishing-rod-tripod"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-gate-brick"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-bait-bucket-chair.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-school-gate-pillar.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-bait-bucket-chair"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-gate-pillar"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-bait-vending-jp.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-sakura-tree-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-bait-vending-jp"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-sakura-tree-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-seafood-grill-tbl.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-ginkgo-tree-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-seafood-grill-tbl"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-ginkgo-tree-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-shirasu-sign-flag.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-bike-shed-students.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-shirasu-sign-flag"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-bike-shed-students"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-beach-cafe-deck.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-school-clock-tower.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-cafe-deck"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-clock-tower"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-anchor-display.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-ninomiya-statue.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-anchor-display"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-ninomiya-statue"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-telescope-coin.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-school-notice-case.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-telescope-coin"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-notice-case"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-coast-bench-view.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-flagpole-triple.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-coast-bench-view"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-flagpole-triple"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b06/pieces/jp-j05-harbor-cat-barrel.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b06/pieces/jp-j08-flowerbed-tulip-sc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-cat-barrel"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-flowerbed-tulip-sc"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-sea-rocks-barnacle.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-school-kiosk-bread.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-rocks-barnacle"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-kiosk-bread"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-sea-rock-arch.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-milk-vending-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-rock-arch"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-milk-vending-sch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-driftwood-log-lg.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-cafeteria-table-sc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-driftwood-log-lg"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-cafeteria-table-sc"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-pine-windswept.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-lunch-wagon-metal.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-pine-windswept"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-lunch-wagon-metal"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-hydrangea-kamakura.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-drinking-fountain.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-hydrangea-kamakura"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-drinking-fountain"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-beach-grass-dune.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-courtyard-bench-tr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-grass-dune"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-courtyard-bench-tr"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-tidepool-starfish.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-rabbit-hutch-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tidepool-starfish"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-rabbit-hutch-sch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-seagull-pilings.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-incinerator-old-sc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-seagull-pilings"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-incinerator-old-sc"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-salt-bush-fence.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-trash-sorting-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-salt-bush-fence"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-trash-sorting-sch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b07/pieces/jp-j05-coastal-jizo-sea.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b07/pieces/jp-j08-vending-ice-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-coastal-jizo-sea"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-vending-ice-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-ferry-ticket-hut.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-gym-stage-podium.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-ferry-ticket-hut"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-gym-stage-podium"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-ferry-gangplank.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-grand-piano-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-ferry-gangplank"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-grand-piano-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-harbor-lamp-tall.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-folding-chairs-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-harbor-lamp-tall"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-folding-chairs-row"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-tide-clock-board.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-gym-vault-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-tide-clock-board"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-gym-vault-box"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-marine-shed-tin.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-gym-mat-stack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-marine-shed-tin"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-gym-mat-stack"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-coast-guard-box.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-ball-cage-gym.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-coast-guard-box"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-ball-cage-gym"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-sea-wall-ladder.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-basketball-hoop-g.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-wall-ladder"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-basketball-hoop-g"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-fish-clean-sink.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-graduation-banner.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fish-clean-sink"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-graduation-banner"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-lighthouse-bench.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-scoreboard-flip-g.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-lighthouse-bench"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-scoreboard-flip-g"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b08/pieces/jp-j05-sea-mail-post.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b08/pieces/jp-j08-gym-storage-door.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-mail-post"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-gym-storage-door"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-abandoned-beachhut.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-desk-vase-bully.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-abandoned-beachhut"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-desk-vase-bully"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-rusted-pier-broken.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-piano-midnight-rm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-rusted-pier-broken"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-piano-midnight-rm"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-shipwreck-rib-wood.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-anatomy-glow-night.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-shipwreck-rib-wood"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-anatomy-glow-night"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-drift-glass-buoys.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-cracked-mirror-wc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-drift-glass-buoys"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-cracked-mirror-wc"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-fog-bell-tower.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-stair-13th-decal.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fog-bell-tower"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-stair-13th-decal"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-sea-cave-shrine.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-broken-blackboard.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sea-cave-shrine"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-broken-blackboard"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-flooded-busstop.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-tipped-desks-bar.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-flooded-busstop"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-tipped-desks-bar"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-submerged-rail.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-flicker-tv-school.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-submerged-rail"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-flicker-tv-school"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-rusted-container-pt.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-sealed-locker-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-rusted-container-pt"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-sealed-locker-sch"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b09/pieces/jp-j05-storm-sandbags.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b09/pieces/jp-j08-old-school-bell-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-storm-sandbags"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-old-school-bell-b"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-sandcastle-bucket.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-randoseru-bag-red.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-sandcastle-bucket"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-randoseru-bag-red"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-beach-ball-sandals.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-uwabaki-shoes-pr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-beach-ball-sandals"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-uwabaki-shoes-pr"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-watermelon-split.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-bento-yakisoba-br.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-watermelon-split"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-bento-yakisoba-br"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-glass-bottle-msg.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-chalk-eraser-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-glass-bottle-msg"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-chalk-eraser-set"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-hermit-crabs-sh.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-love-letter-env.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-hermit-crabs-sh"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-love-letter-env"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-fishing-tackle-sm.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-textbook-stack-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-fishing-tackle-sm"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-textbook-stack-jp"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-anchor-rope-coil.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-school-bag-loafer.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-anchor-rope-coil"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-school-bag-loafer"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-seagull-fish-scrap.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-cleaning-bucket-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-seagull-fish-scrap"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-cleaning-bucket-r"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-straw-hat-shell.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-sakura-petals-fl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-straw-hat-shell"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-sakura-petals-fl"
     },
     {
-      "png": "tiledata/jp-objects/j05_coast_kamakura_port/j05_b10/pieces/jp-j05-float-buoys-small.png",
+      "png": "tiledata/jp-objects/j08_school_classroom_rooftop/j08_b10/pieces/jp-j08-recorder-melodica.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j05_coast_kamakura_port/jp-j05-float-buoys-small"
+      "label": "jp_city/jp_objects/j08_school_classroom_rooftop/jp-j08-recorder-melodica"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-rotenburo-rock-lg.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-band-drum-kit.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-rotenburo-rock-lg"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-band-drum-kit"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-rotenburo-snow.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-electric-guitar-amp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-rotenburo-snow"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-electric-guitar-amp"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-rotenburo-maple.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-synth-keyboard-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-rotenburo-maple"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-synth-keyboard-st"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-hinoki-bath-lg.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-club-tea-table-k.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-hinoki-bath-lg"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-club-tea-table-k"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-hinoki-bath-sm.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-pa-speaker-mixer.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-hinoki-bath-sm"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pa-speaker-mixer"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-goemon-iron-tub.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-brass-band-tuba-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-goemon-iron-tub"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-brass-band-tuba-s"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-yuzu-bath-winter.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-music-stand-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-yuzu-bath-winter"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-music-stand-row"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-onsen-bamboo-spout.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-guitar-cases-pile.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-bamboo-spout"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-guitar-cases-pile"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-onsen-lion-spout.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-metronome-tuner-tb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-lion-spout"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-metronome-tuner-tb"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b01/pieces/jp-j06-onsen-bamboo-screen.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b01/pieces/jp-j09-soundproof-wall-p.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-bamboo-screen"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-soundproof-wall-p"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-fuji-mural.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-art-easel-canvas.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-fuji-mural"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-art-easel-canvas"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-fuji-sunset.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-plaster-bust-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-fuji-sunset"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-plaster-bust-stand"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-wash-row.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-still-life-table.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-wash-row"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-still-life-table"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-tile-tub.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-paint-supply-rack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-tile-tub"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-paint-supply-rack"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-bandai.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-art-sink-splatter.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-bandai"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-art-sink-splatter"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-noren-blue.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-darkroom-enlarger.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-noren-blue"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-darkroom-enlarger"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-noren-red.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-photo-drying-line.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-noren-red"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-photo-drying-line"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-locker-wood.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-manga-club-desk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-locker-wood"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-manga-club-desk"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-baskets-rack.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-calligraphy-club-m.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-baskets-rack"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-calligraphy-club-m"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b02/pieces/jp-j06-sento-scale-retro.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b02/pieces/jp-j09-pottery-kiln-art.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-scale-retro"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pottery-kiln-art"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-milk-fridge-sento.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-science-lab-bench.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-milk-fridge-sento"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-science-lab-bench"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-milk-crate-return.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-chemistry-flask-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-milk-crate-return"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-chemistry-flask-set"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-onsen-pingpong.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-microscope-table.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-pingpong"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-microscope-table"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-massage-chair-ret.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-specimen-shelf-lab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-massage-chair-ret"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-specimen-shelf-lab"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-hairdryer-mirror.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-periodic-table-bd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-hairdryer-mirror"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-periodic-table-bd"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-water-cooler-sento.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-telescope-tripod.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-water-cooler-sento"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-telescope-tripod"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-icecream-freezer.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-star-chart-globe.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-icecream-freezer"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-star-chart-globe"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-lounge-tatami-bench.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-computer-club-pc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-lounge-tatami-bench"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-computer-club-pc"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-sauna-stove-wood.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-robotics-workbench.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sauna-stove-wood"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-robotics-workbench"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b03/pieces/jp-j06-cold-plunge-tub.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b03/pieces/jp-j09-fume-hood-chem.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-cold-plunge-tub"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fume-hood-chem"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-ashiyu-footbath.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-kendo-armor-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ashiyu-footbath"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-kendo-armor-stand"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-tamago-pot.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-shinai-bamboo-rack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-tamago-pot"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-shinai-bamboo-rack"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-manju-steam.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-kyudo-target-mound.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-manju-steam"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-kyudo-target-mound"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-yubatake-trough.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-kyudo-bow-rack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-yubatake-trough"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-kyudo-bow-rack"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-steam-vent.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-judo-tatami-stack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-steam-vent"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-judo-tatami-stack"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-mark-sign.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-dojo-kamidana-flag.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-mark-sign"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-dojo-kamidana-flag"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-drink-fount.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-dojo-wooden-bench.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-drink-fount"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-dojo-wooden-bench"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-stone-bridge.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-table-tennis-club.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-stone-bridge"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-table-tennis-club"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-gaslamp-ginzan.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-club-locker-sports.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-gaslamp-ginzan"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-club-locker-sports"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b04/pieces/jp-j06-onsen-monkey-rock.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b04/pieces/jp-j09-tea-club-tatami-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-monkey-rock"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tea-club-tatami-s"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-front-desk.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-starting-blk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-front-desk"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-starting-blk"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-shoe-bench.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-lane-divider.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-shoe-bench"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-lane-divider"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-welcome-bd.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-metal-ladder.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-welcome-bd"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-metal-ladder"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-lantern-lg.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-shower-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-lantern-lg"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-shower-row"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-kaiseki-table-lg.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-lifeguard-ch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-kaiseki-table-lg"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-lifeguard-ch"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-kaiseki-tray-solo.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-kickboard-rk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-kaiseki-tray-solo"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-kickboard-rk"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-gold-screen.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-shade-tent.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-gold-screen"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-shade-tent"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-yukata-rack.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-footbath-dip.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-yukata-rack"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-footbath-dip"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-souvenir-sh.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-clock-pace.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-souvenir-sh"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-clock-pace"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b05/pieces/jp-j06-ryokan-tea-cart.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b05/pieces/jp-j09-pool-fence-screen.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-tea-cart"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-pool-fence-screen"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-futon-pair.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-baseball-backstop.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-futon-pair"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-baseball-backstop"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-zabuton-tbl.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-baseball-dugout.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-zabuton-tbl"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-baseball-dugout"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-hiroen-set.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-soccer-goal-net.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-hiroen-set"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-soccer-goal-net"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-safe-fridge.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-tennis-court-net.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-safe-fridge"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tennis-court-net"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-yukata-chest.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-track-hurdles-set.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-yukata-chest"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-track-hurdles-set"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-shoji-lamp.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-line-chalk-roller.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-shoji-lamp"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-line-chalk-roller"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-mirror-van.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-field-roller-tonbo.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-mirror-van"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-field-roller-tonbo"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-ikebana-alc.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-morning-assembly-p.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-ikebana-alc"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-morning-assembly-p"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-scroll-stand.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-horizontal-bar-pe.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-scroll-stand"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-horizontal-bar-pe"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b06/pieces/jp-j06-ryokan-washbasin.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b06/pieces/jp-j09-sandpit-longjump.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-washbasin"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-sandpit-longjump"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-kerorin-stack.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-sports-day-tent.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-kerorin-stack"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-sports-day-tent"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-hinoki-bucket-set.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-tamaire-basket-rw.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-hinoki-bucket-set"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tamaire-basket-rw"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-towel-rack-dry.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-tug-of-war-rope.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-towel-rack-dry"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tug-of-war-rope"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-onsen-sake-float.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-bunting-flags-sch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-sake-float"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-bunting-flags-sch"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-shampoo-basket-on.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-sports-scoreboard.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-shampoo-basket-on"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-sports-scoreboard"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-yumomi-boards.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-victory-podium-123.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-yumomi-boards"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-victory-podium-123"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-onsen-rule-board.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-cheering-taiko-flg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-rule-board"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-cheering-taiko-flg"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-bath-salt-shelf.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-water-jug-cooler-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-bath-salt-shelf"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-water-jug-cooler-s"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-sento-chimney-base.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-start-pistol-table.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sento-chimney-base"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-start-pistol-table"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b07/pieces/jp-j06-onsen-pipe-steam.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b07/pieces/jp-j09-tire-jump-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-pipe-steam"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tire-jump-row"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-shateki-shop.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-entrance-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-shateki-shop"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-entrance-arch"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-smartball-row.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-class-maid-cafe-bn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-smartball-row"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-class-maid-cafe-bn"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-jizo-shrine.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-haunted-house-ent.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-jizo-shrine"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-haunted-house-ent"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-rickshaw-rk.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-crepe-booth.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-rickshaw-rk"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-crepe-booth"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-kokeshi-disp.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-yakisoba-grl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-kokeshi-disp"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-yakisoba-grl"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-arcade-retro.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-band-stage-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-arcade-retro"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-band-stage-lg"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-sign-cluster.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-poster-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-sign-cluster"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-poster-stand"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-umbrella-ln.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-balloon-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-umbrella-ln"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-balloon-arch"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-bus-shuttle.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-campfire-stk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-bus-shuttle"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-campfire-stk"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b08/pieces/jp-j06-onsen-foot-towel-vm.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b08/pieces/jp-j09-fest-costume-rack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-foot-towel-vm"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-costume-rack"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-ruined-rotenburo.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-old-sofa.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ruined-rotenburo"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-old-sofa"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-abandoned-sento-tb.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-bookshelf.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-abandoned-sento-tb"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-bookshelf"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-blood-hell-onsen.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-mini-frg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-blood-hell-onsen"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-mini-frg"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-cobalt-hell-onsen.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-whitebd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-cobalt-hell-onsen"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-whitebd"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-spirit-bath-lantern.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-door-sign.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-spirit-bath-lantern"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-door-sign"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-spirit-herb-cabinet.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-clubroom-shoe-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-spirit-herb-cabinet"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-clubroom-shoe-box"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-broken-noren-inn.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-club-equipment-bx.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-broken-noren-inn"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-club-equipment-bx"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-sulfur-rock-crust.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-occult-club-table.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-sulfur-rock-crust"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-occult-club-table"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-closed-onsen-sign.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-film-club-camera.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-closed-onsen-sign"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-film-club-camera"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b09/pieces/jp-j06-dark-hall-andon.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b09/pieces/jp-j09-newspaper-club-pr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-dark-hall-andon"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-newspaper-club-pr"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-kerorin-rubberduck.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-baseball-glove-bat.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-kerorin-rubberduck"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-baseball-glove-bat"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-milk-bottles-trio.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-soccer-volley-ball.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-milk-bottles-trio"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-soccer-volley-ball"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-onsen-eggs-basket.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-tennis-racket-can.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-eggs-basket"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-tennis-racket-can"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-ryokan-slippers-pr.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-paint-palette-brs.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-slippers-pr"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-paint-palette-brs"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-pingpong-paddles.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-guitar-pick-sheet.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-pingpong-paddles"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-guitar-pick-sheet"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-ryokan-manju-tea.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-swim-goggles-cap.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-ryokan-manju-tea"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-swim-goggles-cap"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-bath-sandals-geta.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-megaphone-baton.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-bath-sandals-geta"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-megaphone-baton"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-bath-thermometer-fl.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-fest-flyers-tck.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-bath-thermometer-fl"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-fest-flyers-tck"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-onsen-cat-warm.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-flask-goggles-lab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-onsen-cat-warm"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-flask-goggles-lab"
     },
     {
-      "png": "tiledata/jp-objects/j06_onsen_ryokan_sento/j06_b10/pieces/jp-j06-yukata-obi-folded.png",
+      "png": "tiledata/jp-objects/j09_school_clubs_pool_fest/j09_b10/pieces/jp-j09-sports-drink-twl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j06_onsen_ryokan_sento/jp-j06-yukata-obi-folded"
+      "label": "jp_city/jp_objects/j09_school_clubs_pool_fest/jp-j09-sports-drink-twl"
     }
   ]
 }
