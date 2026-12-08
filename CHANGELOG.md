@@ -6,6 +6,54 @@
 
 <!-- releases -->
 
+## 0.548.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r016 31종 (적대적 VQA 통과) (#5812) (`0c13bc0`)
+- **tileset** — add wild_frontier Wave 1 open-world fantasy Carbon bundle (#5809) (`40f6eee`)
+- **modern-city,jp-city** — add 2,000 modern objects + JP J01–J03 (300) via object-gen-v2 & city audit remakes (#5796) (`88b244b`)
+- **object-gen-v2** — Gemination 판타지 기물 r015 48종 (적대적 VQA 통과) (#5806) (`3437049`)
+- **object-gen-v2** — Gemination 판타지 기물 r014 47종 (적대적 VQA 통과) (#5805) (`c30f888`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r016 31종 (적대적 VQA 통과) (#5812) (`0c13bc0`)
+- **tileset** — add wild_frontier Wave 1 open-world fantasy Carbon bundle (#5809) (`40f6eee`)
+- **modern-city,jp-city** — add 2,000 modern objects + JP J01–J03 (300) via object-gen-v2 & city audit remakes (#5796) (`88b244b`)
+- **object-gen-v2** — Gemination 판타지 기물 r015 48종 (적대적 VQA 통과) (#5806) (`3437049`)
+- **object-gen-v2** — Gemination 판타지 기물 r014 47종 (적대적 VQA 통과) (#5805) (`c30f888`)
+- **assets** — add 252 EasyRPG charsets (Waves 1-4 + FantasyRealms 100) and paired dual-style portraits (#5801) (`ff65988`)
+- **object-gen-v2** — Gemination 판타지 기물 r013 48종 (적대적 VQA 통과) (#5802) (`13c9e22`)
+- **terrain-packs** — full object-gen-v2 Carbon 4 Medium remake of Packs A-F (88 sets, pinDiffs=0) (#5799) (`d6282b4`)
+- **object-gen-v2** — Gemination 판타지 기물 r012 47종 (적대적 VQA 통과) (#5797) (`38ff05d`)
+- **object-gen-v2** — Gemination 판타지 기물 r010 46종 (적대적 VQA 통과) (#5794) (`7e7a459`)
+- **object-gen-v2** — Gemination 판타지 기물 r011 44종 (적대적 VQA 통과) (#5793) (`f47d4e9`)
+- **object-gen-v2** — Gemination 판타지 기물 r009 45종 (적대적 VQA 통과) (#5792) (`80db95d`)
+- **terrain** — build, bake & wire Expansion Packs E-F (biomes/indoors + 40 condition props) (#5789) (`c8529f3`)
+- **ai,player,assets** — pirate galleon v3, romance R1-R2 runtime/assistant fixes & 1x zoom/lighting/wrapping polish (#5788) (`70e492d`)
+- **object-gen-v2** — Gemination 판타지 기물 r008 46종 (적대적 VQA 통과) (#5787) (`5d69a2a`)
+
+### 수정
+
+- **ci** — refresh CSS winners baselines after #5808 and #5810 (#5790) (`0fed45a`)
+- **editor,vqa** — Round 4 deep QA/VQA polish (Spatial Dark P0, EN/JA i18n, Palette/Tileset, Event 1280 Dark, tinyFont 0) (#5808) (`1c4841f`)
+- **runtime,ai** — close remaining pixel-font leaks, safe romance wiring, in-loop Turn-1 budget guard, and used-tile export trim (#5807) (`919f06a`)
+- **editor,player,styles** — resolve 3-round QA/VQA defects and polish editor & database UI (#5803) (`1e0fa3d`)
+- **player,editor,ai** — 10 root-cause fixes from Romance Round 4 10-second Video VQA (#5798) (`ecf7d7d`)
+- **player,editor,ai** — balloon custom bust avatars, teleport dialogue clear, indoor rain guard & romance R3 follow-up fixes (#5795) (`4a4860f`)
+- **ai,player,editor** — apply 10 root-cause fixes from Romance Round 3 10s Video VQA (#5791) (`a96ef96`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **player,ai** — 100% pixel-grid font lock (title/HUD/dialogue/skip), 36x36 pixel-quantized balloon avatars, gauge min-height, and alias cleanup (#5810) (`3f5a9e2`)
+- **runtime,ai** — unify pixel-grid typography, integer bust scale, Turn-1 budget guard, romance wiring, and fast export (#5804) (`b7d9fc9`)
+
+</details>
+
 ## 0.547.0 — 2026-12-07
 
 ### 주요 변경
