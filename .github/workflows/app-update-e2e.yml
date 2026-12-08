@@ -31,7 +31,7 @@ jobs:
     # release/next 자동 제안 PR 은 release-scheduled.mjs 가 필요할 때만 workflow_dispatch 로 띄운다.
     # package*.json 버전 범프만으로 매 릴리스마다 pull_request 런이 중복 생성·실패하는 것을 막는다.
     if: github.event_name != 'pull_request' || github.head_ref != 'release/next'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
