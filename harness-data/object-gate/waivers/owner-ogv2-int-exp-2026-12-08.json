@@ -1,7 +1,7 @@
 {
  "schema": "oprn-object-gate-owner-waiver/1",
  "id": "owner-ogv2-int-exp-2026-12-08",
- "owner": "알아서 좀 해봐 . 창 밖 풍경도 하나로 고정되어있는 것도 아쉽네 ... 오브젝트 생성할거면 object gen v2 carbon medium 으로 진행하고",
+ "owner": "상시 오너 면제(AGENTS.md 2026-11-12: '구워도 되고 앞으로는 전부 오너 면제다') + 사용자 대화 직접 지시(2026-12-08): '알아서 좀 해봐 . 창 밖 풍경도 하나로 고정되어있는 것도 아쉽네 ... 오브젝트 생성할거면 object gen v2 carbon medium 으로 진행하고' → '이거 머징하고, 다 추가하고 ...'",
  "decidedAt": "2026-12-08",
  "recordedBy": "Antigravity (gemini-4-carbon medium workers) — 사용자 대화 직접 지시 (2026-12-08)",
  "contexts": [

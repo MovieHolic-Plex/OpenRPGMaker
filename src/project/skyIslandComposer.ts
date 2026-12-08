@@ -1068,14 +1068,18 @@ export const SKY_ROOM_CATALOG: readonly SkyRoomCatalogEntry[] = [
 
 const SKY_CATALOG_BY_ID = new Map(SKY_ROOM_CATALOG.map((e) => [e.id, e]));
 
-/** Resolve an LLM-provided kit id or Korean/English keyword to a real sky_island kit entry. */
+const NON_FURNITURE_KIT_RE = /(?:^si-(?:exit|door|wall|floor|roof|bridge|cliff|stair|water|cloud)|-exit-mat$)/u;
+
+/** Resolve an LLM-provided kit id or Korean/English keyword to a real sky_island interior furniture kit entry. */
 export function resolveSkyRoomKit(query: string, pal: SkyPalette): SkyRoomCatalogEntry | undefined {
   const raw = query.trim().toLowerCase();
   if (!raw) return undefined;
   const directId = raw.startsWith("si-") ? raw : `si-${raw}`;
+  if (NON_FURNITURE_KIT_RE.test(raw) || NON_FURNITURE_KIT_RE.test(directId)) return undefined;
   const exact = SKY_CATALOG_BY_ID.get(raw) ?? SKY_CATALOG_BY_ID.get(directId);
   if (exact && pal.kit(exact.id)) return exact;
-  if (pal.kit(directId)) return { id: directId, slot: "side", keywords: [raw] };
+  // Allow only catalog-backed or verified non-marker interior furniture kits (never exit mats, doors, walls, or terrain).
+  if (directId.startsWith("si-f18-in-") && pal.kit(directId)) return { id: directId, slot: "side", keywords: [raw] };
 
   const compact = raw.replace(/[\s_-]+/gu, "");
   let best: { entry: SkyRoomCatalogEntry; score: number } | undefined;

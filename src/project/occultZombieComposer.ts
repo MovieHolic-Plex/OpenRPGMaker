@@ -1002,7 +1002,7 @@ function composeHospitalShrineInterior(pal: OccultZombiePalette, W: number, H: n
   const start = st.mapCell(startLogical);
 
   const mustReach: OccultZombieCell[] = [
-    st.mapCell({ x: westX0 + 2, y: 13 }), // NW Operating Room
+    st.mapCell({ x: westX0 + 2, y: Math.min(13, midWallY - 1) }), // NW Operating Room
     st.mapCell({ x: splitX - 2, y: upperPassY }), // NW Morgue -> Secret Sanctum door
     st.mapCell({ x: eastX0 + 2, y: upperPassY }), // NE Shaman Sanctum
     st.mapCell({ x: westDoorX + 1, y: midWallY + 3 }), // SW Hospital Ward

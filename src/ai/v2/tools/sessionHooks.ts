@@ -268,13 +268,21 @@ export function installSessionHooks(c: VerbContext) {
       if (spot && run.call("set_start_position", { mapId: firstMap.id, x: spot.x, y: spot.y }).ok) notes.push(`시작을 첫 장소 「${firstMap.name}」로 옮김`);
     }
     // 위험한 종류(★)의 세계 장소에 보이는 적·보물상자 — 잇기가 끝난 뒤에(이동 칸 자리를 피한다). 이미 둔 맵은 건너뛴다.
-    if (world) for (const [mapId, rec] of session.places) {
-      const kind = rec.builder === "world" ? worldKind(world, String((rec.result.state as { kind?: string } | undefined)?.kind ?? "")) : undefined;
-      if (!kind?.danger || !env.ctx.project.maps[mapId] || session.stockedPlaces.has(mapId)) continue;
-      session.stockedPlaces.add(mapId);
-      const placed = populateWorldPlace(run, mapId, rec.result.entrance, rec.spec.salt ?? 1, (gap) => session.missingArt.add(gap));
-      if (placed) notes.push(placed);
-      await yieldToLoop();
+    // staticOutdoor 세계(예: 조선)의 야외 캔버스 맵은 builder === "joseon" 으로 기록되므로 청사진 places[].kind 로도 위험 종류를 확인한다.
+    if (world) {
+      const bpPlaces = env.ctx.project.gameBlueprint?.places ?? [];
+      for (const [mapId, rec] of session.places) {
+        const map = env.ctx.project.maps[mapId];
+        if (!map || session.stockedPlaces.has(mapId)) continue;
+        const stateKind = rec.builder === "world" ? String((rec.result.state as { kind?: string } | undefined)?.kind ?? "") : "";
+        const bpKind = !stateKind ? bpPlaces.find((p) => p.name === map.name || p.name === rec.spec.name)?.kind ?? "" : "";
+        const kind = worldKind(world, stateKind || bpKind);
+        if (!kind?.danger) continue;
+        session.stockedPlaces.add(mapId);
+        const placed = populateWorldPlace(run, mapId, rec.result.entrance, rec.spec.salt ?? 1, (gap) => session.missingArt.add(gap));
+        if (placed) notes.push(placed);
+        await yieldToLoop();
+      }
     }
     // 옮긴 조사 이벤트를 이름이 가리키는 물건(책상·쪽지…)·문 그림 칸으로 — 빈 맵에서는 물건이 없어 아무 칸이었다.
     // 시작이 새 방으로 옮겨진 뒤에 돈다(걸어 닿는지는 시작점에서 잰다).

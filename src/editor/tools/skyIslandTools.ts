@@ -160,8 +160,50 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
       });
     }
     for (const z of r.zones) addMapLocation(target, { name: z.name, x: z.rect.x, y: z.rect.y, w: z.rect.w, h: z.rect.h, note: `쓰임: ${z.use}`, tags: ["sky-island", COMPOSED_LAYOUT_TAG, `sky-${z.use}`] });
+    // 이미 연결된 실내를 replace:true 로 다시 깔아 출구 위치가 바뀐 경우(예: split-wing) 기존 출구 이동 이벤트와 타 맵의 들어오는 이동 좌표를 새 출구·시작 칸으로 맞춘다.
+    const linkedMapIds: string[] = [];
+    if (room && !untouched && r.exits.length > 0) {
+      const exitSet = new Set(r.exits.map((c) => `${c.x},${c.y}`));
+      const primaryExit = r.exits[0]!;
+      const usedExitKeys = new Set<string>();
+      for (const ev of target.events ?? []) {
+        const isOutgoingReturn = (ev.pages ?? []).some((pg) =>
+          (pg.commands ?? []).some((cmd) => cmd.kind === "transfer" && (cmd as { mapId?: string }).mapId && (cmd as { mapId?: string }).mapId !== mapId),
+        );
+        if (!isOutgoingReturn) continue;
+        if (!exitSet.has(`${ev.x},${ev.y}`) || !walkable(next, target, ev.x, ev.y)) {
+          const nextExit = r.exits.find((c) => !usedExitKeys.has(`${c.x},${c.y}`)) ?? primaryExit;
+          ev.x = nextExit.x;
+          ev.y = nextExit.y;
+          usedExitKeys.add(`${nextExit.x},${nextExit.y}`);
+        } else {
+          usedExitKeys.add(`${ev.x},${ev.y}`);
+        }
+      }
+      for (const [otherId, otherMap] of Object.entries(next.maps)) {
+        if (otherId === mapId) continue;
+        let touched = false;
+        for (const ev of otherMap.events ?? []) {
+          for (const pg of ev.pages ?? []) {
+            for (const cmd of pg.commands ?? []) {
+              if (cmd.kind !== "transfer") continue;
+              const tr = cmd as { mapId?: string; x?: number; y?: number };
+              if (tr.mapId !== mapId) continue;
+              const okHere = typeof tr.x === "number" && typeof tr.y === "number" && tr.x >= 0 && tr.y >= 0 && tr.x < W && tr.y < H && walkable(next, target, tr.x, tr.y) && !exitSet.has(`${tr.x},${tr.y}`);
+              if (!okHere) {
+                tr.x = r.start.x;
+                tr.y = r.start.y;
+                touched = true;
+              }
+            }
+          }
+        }
+        if (touched) linkedMapIds.push(otherId);
+      }
+    }
     const blocked = (target.events ?? []).filter((e) => !walkable(next, target, e.x, e.y)).map((e) => `${e.name ?? e.id}(${e.x},${e.y})`);
     draft.maps[mapId] = target;
+    for (const otherId of linkedMapIds) draft.maps[otherId] = next.maps[otherId]!;
     if (resize) { draft.startPos = next.startPos; }
     const bridges = r.bridges.map((b) => `${b.kind === "stone" ? "돌다리" : b.kind === "pier" ? "잔교" : "밧줄 다리"} (${b.from.x},${b.from.y})→(${b.to.x},${b.to.y})`);
     return {

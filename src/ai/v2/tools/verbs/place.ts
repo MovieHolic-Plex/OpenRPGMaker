@@ -172,7 +172,8 @@ export function placeVerbs(c: VerbContext) {
         const world = worldOf(env.ctx.project);
         const styled = parseWorldStyle(asked?.style);
         const directOutdoorCanvas = hasVillageCanvas(asked) || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
-        const explicitRoomFurnish = Boolean(styled?.kind.indoor && (asked?.features?.length || asked?.zones?.some((z) => z.anchors?.length || z.vignettes?.length)));
+        const alreadyExists = Boolean(asked?.name && blueprintMapFor(env.ctx.project, asked.name));
+        const explicitRoomFurnish = Boolean(!alreadyExists && styled?.kind.indoor && (asked?.features?.length || asked?.zones?.some((z) => z.anchors?.length || z.vignettes?.length)));
         if (!directOutdoorCanvas && !explicitRoomFurnish && isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
           if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]} or author a new outdoor place directly with make_place + spec.villageCanvas.` });
           const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";

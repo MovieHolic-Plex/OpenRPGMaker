@@ -7,7 +7,7 @@ import { applyBlueprintOpening } from "@/editor/tools/blueprintOpening";
 import { carryBuilt } from "../../story/blueprintCarry";
 import { MIN_BLUEPRINT_STEPS, WRITE_BLUEPRINT_SCHEMA, parseBlueprintArgs, stepMixProblems, thinBlueprintReason, walkBlueprint } from "../../story/blueprint";
 import { isEscapeBlueprint } from "../../request/scope";
-import { repairWorldPlaces, worldById, worldKind, worldPlaceProblems } from "../../place/world";
+import { repairWorldPlaces, worldById, worldKind, worldOf, worldPlaceProblems } from "../../place/world";
 import { BUILD_BLUEPRINT_PATH_SCHEMA } from "../../story/blueprintPath";
 import { keepStepText, pathTextProblems } from "../../story/blueprintPathText";
 import { applyBlueprintHud, fillDialogueContainer, fillPartyLooks } from "../../story/shipLookDefaults";
@@ -192,6 +192,14 @@ export function blueprintVerbs(c: VerbContext) {
       if (session.buildPlaces && walkBlueprint(env.ctx.project).blockers.some((b) => b.id === "blueprint-place-missing")) {
         const built = await session.buildPlaces();
         if (built.length) placesNote = ` Places in the blueprint that had no map were built first: ${built.join(" / ").slice(0, 400)}.`;
+        // staticOutdoor 세계(예: 조선)에서 야외 맵이 아직 안 지어졌으면 경로를 앞 맵에 구겨 넣지 말고 캔버스 안내를 돌려준다.
+        const stillMissing = walkBlueprint(env.ctx.project).blockers.filter((b) => b.id === "blueprint-place-missing");
+        if (stillMissing.length && worldOf(env.ctx.project)?.staticOutdoor) {
+          return text({
+            ok: false,
+            summary: `Path not built yet — ${stillMissing.length} outdoor place(s) in this ${worldOf(env.ctx.project)!.name} blueprint still have no map.${placesNote} Author each missing outdoor map with make_place + spec.villageCanvas first, then call build_places (to auto-link indoor rooms) and build_blueprint_path again.`,
+          });
+        }
       }
       const result = runBlueprintPath(steps);
       return finishContent(id, "build_blueprint_path", params, placesNote ? { ...result, summary: `${result.summary}${placesNote}` } : result);
