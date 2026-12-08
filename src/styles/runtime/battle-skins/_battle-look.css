@@ -1421,7 +1421,7 @@
   box-shadow: var(--look-panel-frame, var(--retro-frame));
   border-radius: var(--look-radius, 0);
   backdrop-filter: none;
-  padding: 2px 12px;
+  padding: 4px 12px 6px;
   top: auto;
   bottom: calc(100% + 4px);
   max-width: 240px;
@@ -1472,11 +1472,15 @@
   display: block;
   color: #f4f6ff;
   /* r6: 10px 는 1배 화면에서 5px 로 흐렸다(무대가 약 0.55 배로 줄어 그려진다) — 18px 굵게, 사방 그림자로. */
+  font-family: var(--font-pixel-small);
   font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 2px;
+  font-synthesis: none;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+  line-height: 1.15;
+  margin-bottom: 3px;
   text-align: center;
+  text-rendering: optimizeSpeed;
   text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

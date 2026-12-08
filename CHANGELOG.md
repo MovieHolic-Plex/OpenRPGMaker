@@ -6,6 +6,30 @@
 
 <!-- releases -->
 
+## 0.549.0 — 2026-12-08
+
+### 주요 변경
+
+- **harness** — add video-vqa 10s direct-MP4 gameplay VQA harness and reusable skill (#5819) (`f8aa049`)
+- **jrpg** — prevent hub-menu play-time wrap and replace stale princess sprite on male heroes (#5816) (`9d0787b`)
+
+### 기능
+
+- **harness** — add video-vqa 10s direct-MP4 gameplay VQA harness and reusable skill (#5819) (`f8aa049`)
+
+### 수정
+
+- **jrpg** — prevent hub-menu play-time wrap and replace stale princess sprite on male heroes (#5816) (`9d0787b`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **css** — update css-winners baseline for #5816 hubMenu.css (#5818) (`5107e5a`)
+
+</details>
+
 ## 0.548.1 — 2026-12-08
 
 ### 주요 변경

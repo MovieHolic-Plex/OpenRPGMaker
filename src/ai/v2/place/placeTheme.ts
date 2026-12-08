@@ -128,7 +128,7 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   joseon_baram: {
-    base: { backdrop: B.plains, foes: ["boar_tusk", "wolf_grey", "bear_brown", "bandit_mask", "snake_viper"], bosses: ["tiger_saber", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "산적, 호랑이, 구미호, 도깨비" },
+    base: { wantedBackdrop: "misty Joseon mountain village / shrine road", foes: ["boar_tusk", "wolf_grey", "bear_brown", "bandit_mask", "snake_viper"], bosses: ["tiger_saber", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "산적, 호랑이, 구미호, 도깨비" },
     indoor: { wantedBackdrop: "traditional Joseon hanok / palace interior" },
     kinds: {
       capital: { ...NO_BACKDROP, wantedBackdrop: "walled Joseon fortress capital street" },
@@ -136,7 +136,7 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   murim_wuxia: {
-    base: { backdrop: B.plains, foes: ["bandit_mask", "wolf_grey", "boar_tusk", "snake_viper", "mantis_blade"], bosses: ["knight_fallen", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "사파 검객, 마교 무사, 산적, 호랑이" },
+    base: { wantedBackdrop: "misty martial arts mountain path", foes: ["bandit_mask", "wolf_grey", "boar_tusk", "snake_viper", "mantis_blade"], bosses: ["knight_fallen", "ogre_club", "wraith_dark", "wolf_dire"], wantedFoes: "사파 검객, 마교 무사, 산적, 호랑이" },
     indoor: { wantedBackdrop: "wuxia inn / martial sect hall interior", foes: ["bandit_mask", "armor_living", "sword_flying", "ghost_pale"] },
     kinds: {
       "bamboo-hermitage": { ...NO_BACKDROP, backdrop: B.forest, foes: ["snake_viper", "mantis_blade", "wolf_grey", "wisp_blue"] },

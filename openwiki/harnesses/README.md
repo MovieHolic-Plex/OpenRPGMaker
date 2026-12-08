@@ -49,7 +49,7 @@ npm run harness -- <id> <단계> [옵션]    # src/harnesses/<id>/node/cli.ts �
 - [interactive-props](interactive-props.md) · [interior-props](interior-props.md) · [interview-scene-bank](interview-scene-bank.md) · [joseon-baram](joseon-baram.md) · [jp-city](jp-city.md)
 - [map-objects](map-objects.md) · [modern-chipset](modern-chipset.md) · [monster-collect-species](monster-collect-species.md) · [murim-chipset](murim-chipset.md) · [object-gate](object-gate.md)
 - [object-gen-v2](object-gen-v2.md) · [pokemon-character-casting](pokemon-character-casting.md) · [pokemon-character-motion](pokemon-character-motion.md) · [romance-scene](romance-scene.md) · [space-craft](space-craft.md)
-- [super-harness](super-harness.md) · [worldmap-icons](worldmap-icons.md)
+- [super-harness](super-harness.md) · [video-vqa](video-vqa.md) · [worldmap-icons](worldmap-icons.md)
 
 ## 다른 실행기와 공유하는 하네스 목록
 
