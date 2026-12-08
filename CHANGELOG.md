@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.550.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J04–J06 (300 sprites, 3 store packs, strict append-only bake) (#5821) (`fd60c2d`)
+
+</details>
+
 ## 0.550.0 — 2026-12-08
 
 ### 주요 변경
