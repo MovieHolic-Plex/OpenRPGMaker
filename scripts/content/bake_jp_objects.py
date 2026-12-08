@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j07-j09-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j10-j12-2026-12-08"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -70,6 +70,19 @@ DECAL_IDS: set[str] = {
     "jp-j09-pool-footbath-dip",
     "jp-j09-sandpit-longjump",
     "jp-j09-tug-of-war-rope",
+    "jp-j10-gacha-floor-mat",
+    "jp-j10-maid-check-carpet",
+    "jp-j10-akiba-manhole-cvr",
+    "jp-j11-scramble-zebra-dc",
+    "jp-j11-wet-neon-puddle",
+    "jp-j11-disco-floor-light",
+    "jp-j11-bowling-gutter-dc",
+    "jp-j11-subway-vent-grate",
+    "jp-j11-rooftop-helipad-h",
+    "jp-j12-brick-arcade-tile",
+    "jp-j12-kissaten-check-flr",
+    "jp-j12-hopscotch-chalk-d",
+    "jp-j12-park-sandbox-toy",
 }
 
 CAT_TAGS: dict[str, list[str]] = {

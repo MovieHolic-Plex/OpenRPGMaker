@@ -1,0 +1,3368 @@
+{
+  "packId": "jp-j12-showa-shotengai-kissaten",
+  "title": "일본 오브젝트 J12 — 쇼와 상점가·다가시야·킷사텐·추억의 동네 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (쇼와 상점가·다가시야·킷사텐·추억의 동네, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J12 (쇼와 상점가·다가시야·킷사텐·추억의 동네), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j12",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "쇼와",
+    "상점가",
+    "다가시야",
+    "킷사텐"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j12-shotengai-arch-lg",
+      "name": "쇼와 상점가 레트로 네온 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 상점가 레트로 네온 아치 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Nostalgic Showa Japanese shopping-street (Shotengai) retro metal entrance arch with warm glowing globe bulbs and vintage curved welcome signboard. Open walkthrough center, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 상점가 레트로 네온 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-rolling-shutter-cl",
+      "name": "상점가 반쯤 닫힌 철제 셔터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "상점가 반쯤 닫힌 철제 셔터 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Weathered corrugated grey steel Shotengai shopfront rolling shutter half-closed with peeling retro neighborhood stickers and handle lock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 반쯤 닫힌 철제 셔터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-lottery-garapon-tb",
+      "name": "상점가 경품 추첨 가라폰 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 경품 추첨 가라폰 테이블 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Unmanned Japanese Shotengai seasonal prize-raffle folding table draped in red-white stripes holding a wooden octagonal garapon lottery wheel, handbell and tissue box prizes. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 경품 추첨 가라폰 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-shotengai-flags-ln",
+      "name": "상점가 세일 페넌트·초롱 줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 세일 페넌트·초롱 줄 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Festive Showa shopping-street overhead wire strung with colorful red-yellow sale pennants and glowing warm cream-and-red paper lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 세일 페넌트·초롱 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-retro-street-clock",
+      "name": "상점가 광장 구식 원형 시계탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "상점가 광장 구식 원형 시계탑 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Tall dark-green vintage cast-iron Shotengai plaza clock pillar topped with an illuminated round cream-faced clock and tiny decorative finial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 광장 구식 원형 시계탑"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-shoestore-display",
+      "name": "상점가 양품점·신발가게 야외 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 양품점·신발가게 야외 매대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Retro Japanese neighborhood shoe-and-sundries shop sidewalk wagon stacked with white canvas sneakers, slippers, socks and red bargain price tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 양품점·신발가게 야외 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-notice-board-town",
+      "name": "정내회(초나이카이) 나무 지붕 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정내회(초나이카이) 나무 지붕 게시판 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Traditional neighborhood association wooden noticeboard with small tiled rain roof pinned with local festival posters, recycling chart and flyers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "정내회(초나이카이) 나무 지붕 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-retro-mailbox-rd",
+      "name": "쇼와 빨간 원통형 우체통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 빨간 원통형 우체통 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Classic nostalgic Showa crimson cylindrical cast-iron Japanese postal mailbox pillar with curved top cap and white '〒' postal mark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 빨간 원통형 우체통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-folding-awning-str",
+      "name": "상점가 줄무늬 천막 차양",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 줄무늬 천막 차양 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Weathered green-and-cream striped retractable Shotengai storefront canvas awning with scalloped valance edge and metal side arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 줄무늬 천막 차양"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-brick-arcade-tile",
+      "name": "상점가 헤링본 벽돌 보도 데칼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 헤링본 벽돌 보도 데칼 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b01) — Walkable ground decal of warm terracotta-and-tan nostalgic Showa Shotengai herringbone brick pavement patch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 헤링본 벽돌 보도 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j12-dagashi-jar-shelf",
+      "name": "다가시야 유리 과자병 진열장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "다가시야 유리 과자병 진열장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Warm wooden Showa penny-candy shop (dagashiya) wall cabinet packed with clear slanted glass candy jars, colorful snack boxes and 10-yen/30-yen tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시야 유리 과자병 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-kuji-board",
+      "name": "다가시야 뽑기판·줄당기기 경품",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다가시야 뽑기판·줄당기기 경품 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Vibrant nostalgic Japanese dagashiya wooden display rack hanging colorful punch-lottery cards, string-pull toy prizes and paper planes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시야 뽑기판·줄당기기 경품"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-ice-chest",
+      "name": "구식 아이스바·라무네 냉동고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구식 아이스바·라무네 냉동고 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Retro cream-and-sky-blue sliding-glass dagashiya chest freezer stocked with colorful popsicles, ice cups and chilled green ramune bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "구식 아이스바·라무네 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-counter-wd",
+      "name": "다가시야 나무 진열대·주판 계산대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "다가시야 나무 진열대·주판 계산대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Unmanned weathered cedar dagashiya shopkeeper counter topped with tiny candy tubs, wooden soroban abacus, coin tray and yellow shopping baskets. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시야 나무 진열대·주판 계산대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kiddy-ride-panda",
+      "name": "상점가 앞 100엔 판다 놀이기구",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "상점가 앞 100엔 판다 놀이기구 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Classic nostalgic Japanese Showa rooftop/shopfront 100-yen coin-operated white-and-black mechanical panda kiddie ride on red base. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 앞 100엔 판다 놀이기구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-retro-gacha-metal",
+      "name": "쇼와 100엔 낡은 철제 가챠기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 100엔 낡은 철제 가챠기 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Vintage faded red-and-cream 1980s metal gachapon capsule machine standing on a rusted steel stand filled with pastel capsules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 100엔 낡은 철제 가챠기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-arcade-10y",
+      "name": "다가시야 10엔 동전 튕기기 게임기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "다가시야 10엔 동전 튕기기 게임기 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Classic retro Japanese storefront 10-yen mechanical coin-flicking pinball game cabinet with bright red/yellow painted playfield.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시야 10엔 동전 튕기기 게임기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-stationery-rack-s",
+      "name": "옛날 문방구 공책·색연필 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옛날 문방구 공책·색연필 진열장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Old-school neighborhood Japanese stationery shop wooden shelf stocked with Campus-style notebooks, colored pencil tins, erasers and origami packs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "옛날 문방구 공책·색연필 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-beigoma-toy-basket",
+      "name": "팽이·죽마·딱지 장난감 바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "팽이·죽마·딱지 장난감 바구니 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Woven bamboo shopfront basket overflowing with retro wooden spinning tops, colorful menko cards, kendama and bamboo stilts leaning beside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "팽이·죽마·딱지 장난감 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-noren-curt",
+      "name": "다가시야 빨간 노렌과 과자 깃발",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다가시야 빨간 노렌과 과자 깃발 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b02) — Cheerful faded crimson-and-white Japanese dagashiya doorway noren fabric curtain with bold white calligraphy. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시야 빨간 노렌과 과자 깃발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-booth-rd",
+      "name": "킷사텐 자주색 벨벳 소파와 탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "킷사텐 자주색 벨벳 소파와 탁자 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Warm retro Showa kissaten coffeehouse deep-burgundy tufted velvet booth seats flanking a polished dark-wood table with cream soda and coffee. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 자주색 벨벳 소파와 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-siphon-br",
+      "name": "사이폰 커피·원두 통 바 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사이폰 커피·원두 통 바 카운터 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Unmanned nostalgic dark-mahogany kissaten counter topped with glowing glass vacuum siphon coffee brewers, brass grinder and amber glass bean jars. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "사이폰 커피·원두 통 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-food-case",
+      "name": "킷사텐 입구 밀랍 음식 모형 유리장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "킷사텐 입구 밀랍 음식 모형 유리장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Classic Japanese kissaten entrance illuminated glass display case showcasing vivid wax food replicas of Napolitan pasta, melon cream soda, pudding and parfait.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 입구 밀랍 음식 모형 유리장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-table-gm",
+      "name": "쇼와 테이블형 인베이더 찻상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 테이블형 인베이더 찻상 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Iconic 1979 Japanese kissaten cocktail-table Space Invaders arcade cabinet doubling as a coffee table with glowing pixel aliens under glass and ashtray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 테이블형 인베이더 찻상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-stained-g",
+      "name": "킷사텐 스테인드글라스 창문과 화분",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "킷사텐 스테인드글라스 창문과 화분 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Warm amber, emerald and ruby Art-Nouveau stained-glass kissaten window panel framed in dark oak with a hanging pothos ivy plant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 스테인드글라스 창문과 화분"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-lamp-sign",
+      "name": "킷사텐 입구 조명 간판(COFFEE)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "킷사텐 입구 조명 간판(COFFEE) (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Warm glowing vintage cream-and-brown freestanding Japanese kissaten sidewalk light-box sign reading 'COFFEE' with steaming cup icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 입구 조명 간판(COFFEE)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-cup-shelf",
+      "name": "마스터의 도자기 커피잔 장식장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마스터의 도자기 커피잔 장식장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Dark-wood wall cabinet behind a kissaten master's counter neatly displaying mismatched porcelain floral teacups, saucers and vintage coffee tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "마스터의 도자기 커피잔 장식장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-jukebox",
+      "name": "레트로 네온 아치 주크박스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "레트로 네온 아치 주크박스 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Warm amber-and-crimson arched vintage Showa cafe jukebox with glowing bubble tubes, chrome speaker grille and visible vinyl stack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "레트로 네온 아치 주크박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-mag-rack",
+      "name": "킷사텐 신문 걸이와 주간지 꽂이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "킷사텐 신문 걸이와 주간지 꽂이 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Wooden kissaten floor magazine rack holding bamboo-rod newspapers, retro weekly manga magazines and coffee guides.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 신문 걸이와 주간지 꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kissaten-check-flr",
+      "name": "킷사텐 갈색·크림 복고 체크 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "킷사텐 갈색·크림 복고 체크 매트 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b03) — Walkable ground decal of a classic Showa kissaten brown-and-cream diamond checkerboard floor rug/tile accent.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "킷사텐 갈색·크림 복고 체크 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j12-yaoya-veg-stand",
+      "name": "야오야 경사 나무 채소·과일 가판대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "야오야 경사 나무 채소·과일 가판대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Bustling Japanese Shotengai greengrocer (yaoya) slanted wooden produce stand piled with white daikon radishes, cabbages, carrots, tomatoes and yellow price cards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "야오야 경사 나무 채소·과일 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-yaoya-melon-box",
+      "name": "수박·귤·사과 나무 상자 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수박·귤·사과 나무 상자 매대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Stacked wooden Japanese fruit-shop crates brimming with striped green watermelons, bright orange mikan tangerines and red apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "수박·귤·사과 나무 상자 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-sakanaya-ice-tray",
+      "name": "생선가게 얼음 생선 진열대와 대야",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "생선가게 얼음 생선 진열대와 대야 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Unmanned Japanese Shotengai fishmonger (sakanaya) tilted crushed-ice counter displaying fresh silver mackerel, red sea bream, squid and red plastic washbasins. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "생선가게 얼음 생선 진열대와 대야"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-sakanaya-tanks",
+      "name": "생선가게 해산물 수조와 어패류 바구니",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생선가게 해산물 수조와 어패류 바구니 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Bubbling stacked blue-tinted glass Shotengai fish-shop live seafood tanks with clams, crabs and woven drainage baskets below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "생선가게 해산물 수조와 어패류 바구니"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-butcher-croquette",
+      "name": "정육점 고로케·돈까스 보온 쇼케이스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정육점 고로케·돈까스 보온 쇼케이스 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Unmanned Shotengai butcher-shop illuminated warm glass deli showcase lined with golden fried croquettes, tonkatsu cutlets, skewered katsu and red price tags. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "정육점 고로케·돈까스 보온 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-tofu-shop-basin",
+      "name": "두부가게 물 수조와 유부 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "두부가게 물 수조와 유부 진열대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Traditional Japanese tofu-shop stainless-steel chilled water basin floating neat white tofu blocks beside golden fried aburaage and ganmodoki trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "두부가게 물 수조와 유부 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-rice-shop-bags",
+      "name": "쇼와 쌀가게 정미기와 종이 쌀포대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 쌀가게 정미기와 종이 쌀포대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Nostalgic neighborhood Japanese rice shop display with beige-green milling machine and stacked kraft-paper 30kg rice sacks stamped with crimson crests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 쌀가게 정미기와 종이 쌀포대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-pickle-barrel-shp",
+      "name": "절임가게(츠케모노) 나무통 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절임가게(츠케모노) 나무통 3열 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Three traditional cedar-banded wooden Japanese pickle barrels filled with bright yellow takuan radish, red pickled plums and green cucumber tsukemono.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "절임가게(츠케모노) 나무통 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-tea-shop-tin-wall",
+      "name": "찻집(오차야) 녹차 깡통 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찻집(오차야) 녹차 깡통 진열장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Warm wooden Japanese tea merchant wall shelving lined with gleaming large crimson, green and gold cylindrical chazutsu tea canisters and kyusu teapots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "찻집(오차야) 녹차 깡통 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-scale-hanging-sh",
+      "name": "상점가 아날로그 저울과 봉투대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 아날로그 저울과 봉투대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b04) — Retro mint-green Japanese market tabletop spring dial scale resting beside rolled brown paper bags and red market baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 아날로그 저울과 봉투대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-bakery-tray-shelf",
+      "name": "동네 빵집 멜론빵·야키소바빵 진열장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 빵집 멜론빵·야키소바빵 진열장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Warm wooden Showa neighborhood bakery shelving displaying golden melonpan, yakisoba-pan hotdog rolls, curry buns, silver trays and tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 빵집 멜론빵·야키소바빵 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-wagashi-glass-cnt",
+      "name": "화과자점 경단·다이후쿠 유리 매대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "화과자점 경단·다이후쿠 유리 매대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Unmanned traditional Shotengai wagashi sweets glass counter presenting skewered mitarashi dango, pink/white daifuku mochi, dorayaki and green tea gift boxes. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "화과자점 경단·다이후쿠 유리 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-florist-bucket-st",
+      "name": "상점가 꽃집 양동이 꽃가판대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상점가 꽃집 양동이 꽃가판대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Tiered Shotengai neighborhood florist stand overflowing with galvanized buckets of sunflowers, pink tulips, red roses, carnations and wrapped bouquets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "상점가 꽃집 양동이 꽃가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-used-book-wagon",
+      "name": "헌책방 100엔 야외 책 매대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "헌책방 100엔 야외 책 매대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Jinbocho-style secondhand bookstore sidewalk wooden bin packed with aged paperbacks, vintage magazines and a bold handwritten '100円' sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "헌책방 100엔 야외 책 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-used-book-shelves",
+      "name": "천장까지 쌓인 헌책방 고서 책장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천장까지 쌓인 헌책방 고서 책장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Towering dark-cedar secondhand bookshop shelving crammed tightly with yellowed vintage hardcovers, bunkobon paperbacks and a tiny wooden step-stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "천장까지 쌓인 헌책방 고서 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-barber-pole-retro",
+      "name": "쇼와 이발소 적청백 회전 삼색등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 이발소 적청백 회전 삼색등 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Classic freestanding chrome-capped Japanese Showa barbershop red-white-and-blue diagonal striped rotating glass barber pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 이발소 적청백 회전 삼색등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-barber-chair-shw",
+      "name": "쇼와 이발소 거울·의자와 수건 찜기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 이발소 거울·의자와 수건 찜기 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Retro Japanese barbershop vintage cream-and-chrome reclining chair facing a wooden mirror counter with hot-towel steamer and tonic bottles. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 이발소 거울·의자와 수건 찜기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-laundry-press-cnt",
+      "name": "동네 세탁소 옷걸이 레일과 접수대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 세탁소 옷걸이 레일과 접수대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Unmanned Showa neighborhood dry-cleaner reception counter with overhead rail of plastic-wrapped pressed shirts, suits and vintage cleaning price chart. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 세탁소 옷걸이 레일과 접수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-watch-repair-case",
+      "name": "시계·안경점 수리대와 벽시계 진열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시계·안경점 수리대와 벽시계 진열 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Cozy Shotengai watchmaker glass showcase displaying wristwatches and eyeglasses beside a jeweler loupe, tiny screwdrivers and antique desk clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "시계·안경점 수리대와 벽시계 진열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-record-shop-shw",
+      "name": "쇼와 레코드·카세트 음반 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 레코드·카세트 음반 선반 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b05) — Nostalgic 1980s neighborhood music-shop rack stocked with bright city-pop vinyl sleeves, cassette singles and yellow top-10 hit chart tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 레코드·카세트 음반 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-appliance-tv-wall",
+      "name": "쇼와 전파상 브라운관 TV 진열벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 전파상 브라운관 TV 진열벽 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Nostalgic neighborhood electronics shop display wall stacked with glowing boxy CRT televisions, retro electric fans, boomboxes and colorful manufacturer banners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 전파상 브라운관 TV 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-bike-shop-repair",
+      "name": "동네 자전거포 정비대와 타이어 벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 자전거포 정비대와 타이어 벽 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Cozy Japanese Shotengai bicycle repair shop workstand holding a mint mamachari bicycle, hanging rubber tires, red floor air pump and tool pegboard. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 자전거포 정비대와 타이어 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-hardware-tool-wl",
+      "name": "동네 철물점 빗자루·양동이 진열대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 철물점 빗자루·양동이 진열대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Cluttered old Japanese neighborhood hardware store (kanamonoya) rack packed with straw brooms, blue plastic buckets, aluminum kettles, hammers and rope coils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 철물점 빗자루·양동이 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-pawnshop-window",
+      "name": "쇼와 전당포(시치야) 철창 진열창",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 전당포(시치야) 철창 진열창 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Retro Japanese pawnshop storefront barred display window showing vintage cameras, guitars, luxury watches and bold traditional '質' crest plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 전당포(시치야) 철창 진열창"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-shoe-repair-bench",
+      "name": "구두·우산 수선방 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구두·우산 수선방 작업대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Compact Shotengai cobbler workbench cluttered with iron shoe anvil, leather sole strips, polish tins and repaired umbrellas in a bucket. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "구두·우산 수선방 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-pharmacy-frog-sgn",
+      "name": "쇼와 약국 입구 개구리·코끼리 마스코트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 약국 입구 개구리·코끼리 마스코트 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Iconic nostalgic Showa Japanese neighborhood pharmacy sidewalk fiberglass mascot figure (cute bright green frog and orange baby elephant duo on small stand).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 약국 입구 개구리·코끼리 마스코트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-pharmacy-med-cab",
+      "name": "동네 약국 한약·감기약 나무 약장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 약국 한약·감기약 나무 약장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Old-school Japanese neighborhood pharmacy glass-fronted wooden apothecary cabinet lined with retro cold-medicine boxes, herbal drawers and amber bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 약국 한약·감기약 나무 약장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-tobacco-window-sh",
+      "name": "쇼와 모퉁이 담배가게(타바코야) 창구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 모퉁이 담배가게(타바코야) 창구 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Iconic nostalgic Showa corner tobacco kiosk glass slide window displaying colorful retro cigarette packs, red 'たばこ' sign and vintage red payphone beside it. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 모퉁이 담배가게(타바코야) 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-photo-studio-win",
+      "name": "동네 사진관 필름 현상 진열창",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 사진관 필름 현상 진열창 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Warm retro Japanese neighborhood photo shop window showcasing framed portrait albums, green-yellow 35mm film rolls and disposable camera packs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 사진관 필름 현상 진열창"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-key-copy-machine",
+      "name": "열쇠복제 기계와 열쇠고리 벽판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "열쇠복제 기계와 열쇠고리 벽판 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b06) — Shotengai locksmith counter holding a brass key-cutting duplicator machine below a blue pegboard hung with neat rows of blank brass and silver keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "열쇠복제 기계와 열쇠고리 벽판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-tv-console",
+      "name": "나무 다리 다이얼식 쇼와 컬러 TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 다리 다이얼식 쇼와 컬러 TV (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Classic 1970s Japanese wooden-cabinet CRT television standing on four tapered legs with rotary channel dials, rabbit-ears antenna and lace doily on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "나무 다리 다이얼식 쇼와 컬러 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-dining-tbl",
+      "name": "비닐 식탁보 쇼와 원목 식탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비닐 식탁보 쇼와 원목 식탁 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Cozy Showa family kitchen wooden dining table covered with cheerful floral-gingham vinyl cloth, soy-sauce cruet, mugicha pitcher and two chairs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "비닐 식탁보 쇼와 원목 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-fridge-grn",
+      "name": "연두색 둥근 쇼와 1도어 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연두색 둥근 쇼와 1도어 냉장고 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Nostalgic rounded-corner pastel-mint-green Showa single-door family refrigerator with chrome pull handle and fruit magnets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "연두색 둥근 쇼와 1도어 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-kitchen-sk",
+      "name": "쇼와 스테인리스 싱크대와 가스레인지",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 스테인리스 싱크대와 가스레인지 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Authentic 1970s Japanese apartment kitchen unit combining stainless-steel sink, two-burner gas stove, yellow enamel kettle and tiled backsplash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 스테인리스 싱크대와 가스레인지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-rice-cooker",
+      "name": "꽃무늬 전기밥솥·보온병 찬장대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃무늬 전기밥솥·보온병 찬장대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Showa white-and-orange floral-patterned electric rice cooker and matching push-pump thermos pot arranged atop a small wooden kitchen side cabinet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "꽃무늬 전기밥솥·보온병 찬장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-sewing-mch",
+      "name": "페달식 검은 철제 쇼와 발재봉틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "페달식 검은 철제 쇼와 발재봉틀 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Antique glossy black-and-gold Japanese cast-iron treadle foot-pedal sewing machine set in a walnut fold-out cabinet with colorful thread spools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "페달식 검은 철제 쇼와 발재봉틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-study-desk",
+      "name": "쇼와 학생 공부책상과 초록 스탠드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 학생 공부책상과 초록 스탠드 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Nostalgic 1980s Japanese kid's wooden study desk with overhead book hutch, glowing fluorescent desk lamp, world globe and red randoseru beside it. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 학생 공부책상과 초록 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-stereo-rec",
+      "name": "나무 캐비닛 전축 턴테이블 오디오",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 캐비닛 전축 턴테이블 오디오 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Classic walnut-wood Showa living-room console stereo turntable with open clear dust cover, spinning LP record and woven cloth side speakers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "나무 캐비닛 전축 턴테이블 오디오"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-laundry-tub",
+      "name": "2조식 탈수 세탁기와 빨래바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "2조식 탈수 세탁기와 빨래바구니 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Iconic white-and-blue Showa Japanese twin-tub wringer washing machine with drainage hose beside a bright blue plastic laundry basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "2조식 탈수 세탁기와 빨래바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-calendar-wl",
+      "name": "쇼와 일력 달력·파리채·벽시계",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 일력 달력·파리채·벽시계 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b07) — Warm Showa home wood-panel wall arrangement featuring a tear-off daily block calendar, round wall clock, hanging yellow flyswatter and key hooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 일력 달력·파리채·벽시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-enamel-sign-wall",
+      "name": "법랑 간판 붙은 녹슨 함석 담장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "법랑 간판 붙은 녹슨 함석 담장 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Weathered corrugated galvanized tin Showa alley wall nailed with colorful vintage rusted red-and-blue Japanese enamel tin advertisements.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "법랑 간판 붙은 녹슨 함석 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-alley-potted-row",
+      "name": "골목길 앞 다육·나팔꽃 화분 행렬",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "골목길 앞 다육·나팔꽃 화분 행렬 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Charming Showa narrow-alley row of mismatched terracotta pots, morning-glory trellis, red geraniums and a blue plastic watering can.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "골목길 앞 다육·나팔꽃 화분 행렬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-milk-delivery-bx",
+      "name": "대문 옆 나무 우유배달함과 유리병",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대문 옆 나무 우유배달함과 유리병 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Cute nostalgic white-and-blue wooden Japanese morning milk-delivery box mounted on a low post with two fresh glass milk bottles beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "대문 옆 나무 우유배달함과 유리병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-wood-utility-pole",
+      "name": "쇼와 낡은 나무 전봇대와 갓 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "쇼와 낡은 나무 전봇대와 갓 가로등 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Tall weathered dark-creosote wooden Showa neighborhood utility pole with ceramic insulators, warm enamel-shade streetlamp and metal address plate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 낡은 나무 전봇대와 갓 가로등"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-alley-water-pump",
+      "name": "동네 골목 수동 작두펌프와 대야",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 골목 수동 작두펌프와 대야 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Classic forest-green cast-iron Japanese manual hand water-well pump (gacha-ponpu) over a mossy stone basin with wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 골목 수동 작두펌프와 대야"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-fire-bell-tower",
+      "name": "쇼와 동네 방화 경종대(히노미야구라)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쇼와 동네 방화 경종대(히노미야구라) (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Tall nostalgic Showa neighborhood rusted-steel fire-watch bell tower lattice topped with a tiny pitched roof, bronze alarm bell and ladder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 동네 방화 경종대(히노미야구라)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-cat-sunbathing-wl",
+      "name": "블록담장 위 낮잠 자는 치즈 고양이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "블록담장 위 낮잠 자는 치즈 고양이 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Grey concrete-block Showa neighborhood garden wall topped with a cozy curled-up orange tabby cat snoozing in warm late-afternoon sunlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "블록담장 위 낮잠 자는 치즈 고양이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-showa-tricycle-bk",
+      "name": "세발자전거와 철제 짐자전거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "세발자전거와 철제 짐자전거 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Classic red metal kid's Showa tricycle parked next to a heavy black vintage Japanese delivery utility bicycle with wide rear cargo rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "세발자전거와 철제 짐자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-laundry-bamboo-pl",
+      "name": "마당 빨래대 장대와 널린 흰 티·이불",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마당 빨래대 장대와 널린 흰 티·이불 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Green bamboo laundry pole resting on twin concrete stands drying fluttering white shirts, striped towel and a plump aired-out cotton futon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "마당 빨래대 장대와 널린 흰 티·이불"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-hopscotch-chalk-d",
+      "name": "골목 아스팔트 분필 땅따먹기 낙서",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 아스팔트 분필 땅따먹기 낙서 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b08) — Walkable ground decal of nostalgic white-and-pastel sidewalk chalk hopscotch rings ('ken-ken-pa') and cute doodle drawings on asphalt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "골목 아스팔트 분필 땅따먹기 낙서"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j12-concrete-pipes-3",
+      "name": "동네 빈터 3단 콘크리트 토관",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 빈터 3단 콘크리트 토관 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Iconic Japanese anime empty-lot pyramid stack of three huge grey hollow concrete drainage pipes resting on grassy dirt. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 빈터 3단 콘크리트 토관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-jungle-gym",
+      "name": "동네 공원 원색 철제 정글짐",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 원색 철제 정글짐 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Classic Showa neighborhood playground tubular steel cube jungle-gym climbing frame painted bright primary red, yellow and blue. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 공원 원색 철제 정글짐"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-swing-set-2",
+      "name": "동네 공원 2인용 철제 그네",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 2인용 철제 그네 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Nostalgic A-frame green-and-yellow Japanese neighborhood park two-seat chain swing set over worn sandy ground. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 공원 2인용 철제 그네"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-slide-retro",
+      "name": "파란·노란 쇼와 철제 미끄럼틀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파란·노란 쇼와 철제 미끄럼틀 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Retro Japanese playground sky-blue steel frame slide with yellow safety rails, rear ladder steps and gleaming metallic chute. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "파란·노란 쇼와 철제 미끄럼틀"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-water-fount",
+      "name": "공원 타일 원통형 식수대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 타일 원통형 식수대 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Classic Japanese neighborhood park mosaic-tiled concrete cylindrical drinking-water fountain with chrome upward bubbler and lower handwash tap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "공원 타일 원통형 식수대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-sandbox-toy",
+      "name": "동네 공원 모래놀이터와 양동이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 공원 모래놀이터와 양동이 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Walkable ground decal of a concrete-edged Japanese neighborhood park square beige sandbox with a tiny red plastic bucket and yellow shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "동네 공원 모래놀이터와 양동이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j12-park-clock-bench",
+      "name": "낡은 공원 나무 벤치와 비둘기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 공원 나무 벤치와 비둘기 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Weathered green-painted Showa park wooden slat bench with two cute plump grey park pigeons perched and pecking nearby. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "낡은 공원 나무 벤치와 비둘기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-panda-spring",
+      "name": "공원 스프링 팬더 흔들놀이기구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 스프링 팬더 흔들놀이기구 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Cute nostalgic Japanese neighborhood playground painted white-and-black panda spring rocker riding toy mounted on a coiled yellow spring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "공원 스프링 팬더 흔들놀이기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-riverbank-sign-sh",
+      "name": "강변 둑방길 계단과 주의 표지판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강변 둑방길 계단과 주의 표지판 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Classic Japanese grassy river-embankment (dote) concrete access steps flanked by white pipe railing and a yellow 'Beware of River' sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "강변 둑방길 계단과 주의 표지판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-park-globe-spin",
+      "name": "쇼와 공원 회전 지구본 정글짐",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 공원 회전 지구본 정글짐 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b09) — Nostalgic retro Japanese playground spinning spherical steel globe jungle-gym (kaiten jungle gym) painted bright red and sky-blue.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 공원 회전 지구본 정글짐"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-cream-soda-napo",
+      "name": "멜론 크림소다와 나폴리탄",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "멜론 크림소다와 나폴리탄 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Tall glowing emerald-green kissaten melon cream soda topped with vanilla ice cream and red cherry beside a plate of orange Napolitan spaghetti.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "멜론 크림소다와 나폴리탄"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-pudding-a-la-mode",
+      "name": "푸딩 아라모드와 커피잔",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "푸딩 아라모드와 커피잔 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Silver pedestal dish of caramel custard pudding a la mode with fruit beside a classic porcelain kissaten coffee cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "푸딩 아라모드와 커피잔"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-dagashi-snacks-pk",
+      "name": "다가시 과자·구슬사이다 라무네",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "다가시 과자·구슬사이다 라무네 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Colorful wrapped dagashi corn-puff snacks, tiny candy pack and iconic blue-glass marble-neck ramune soda bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "다가시 과자·구슬사이다 라무네"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-kendama-menko-set",
+      "name": "켄다마·딱지(멘코)·유리구슬",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "켄다마·딱지(멘코)·유리구슬 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Red-ball wooden Japanese kendama toy, stack of bright round paper menko cards and sparkling glass marbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "켄다마·딱지(멘코)·유리구슬"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-croquette-bag-shw",
+      "name": "종이봉투 고로케와 야키소바빵",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "종이봉투 고로케와 야키소바빵 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Warm butcher-shop paper bag holding a golden crispy croquette beside a bakery yakisoba-pan bun with red ginger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "종이봉투 고로케와 야키소바빵"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-cassette-walkman",
+      "name": "쇼와 카세트테이프와 플레이어",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "쇼와 카세트테이프와 플레이어 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Silver-and-blue retro 1980s portable cassette player, foam headphones and two colorful labeled cassette tapes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "쇼와 카세트테이프와 플레이어"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-milk-bottles-box",
+      "name": "유리 우유병·커피우유·종이뚜껑",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "유리 우유병·커피우유·종이뚜껑 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Pair of nostalgic Showa glass dairy bottles (white milk and brown coffee milk) with tiny paper pull-caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "유리 우유병·커피우유·종이뚜껑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-mosquito-coil-pig",
+      "name": "돼지 모기향·부채·수박 조각",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "돼지 모기향·부채·수박 조각 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Iconic white ceramic pig-shaped katori-senko mosquito coil holder puffing tiny smoke beside a red watermelon slice and round uchiwa fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "돼지 모기향·부채·수박 조각"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-shogi-tea-newspaper",
+      "name": "신문·돋보기·녹차잔·주판",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "신문·돋보기·녹차잔·주판 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Folded Showa daily newspaper, round reading glasses, green yunomi teacup and wooden soroban abacus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "신문·돋보기·녹차잔·주판"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j12-watering-can-trwl",
+      "name": "초록 물뿌리개·모종삽·작은 화분",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "초록 물뿌리개·모종삽·작은 화분 (쇼와 상점가·다가시야·킷사텐·추억의 동네 · j12_b10) — Bright green Japanese plastic garden watering can beside a hand trowel and blooming red potted flower.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j12_showa_shotengai_kissaten",
+        "일본",
+        "쇼와",
+        "상점가",
+        "다가시야",
+        "킷사텐",
+        "초록 물뿌리개·모종삽·작은 화분"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

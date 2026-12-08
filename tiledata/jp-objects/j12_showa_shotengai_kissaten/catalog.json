@@ -1,0 +1,159 @@
+{
+  "code": "J12",
+  "slug": "j12_showa_shotengai_kissaten",
+  "nameKo": "쇼와 상점가·다가시야·킷사텐·추억의 동네",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j12_b01": {
+      "title": "쇼와 아케이드 상점가 입구·아치·거리 (10)",
+      "items": [
+        { "id": "jp-j12-shotengai-arch-lg", "nameKo": "쇼와 상점가 레트로 네온 아치", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic Showa Japanese shopping-street (Shotengai) retro metal entrance arch with warm glowing globe bulbs and vintage curved welcome signboard. Open walkthrough center, NO people." },
+        { "id": "jp-j12-rolling-shutter-cl", "nameKo": "상점가 반쯤 닫힌 철제 셔터", "w": 4, "h": 3, "formClass": "A", "brief": "Weathered corrugated grey steel Shotengai shopfront rolling shutter half-closed with peeling retro neighborhood stickers and handle lock." },
+        { "id": "jp-j12-lottery-garapon-tb", "nameKo": "상점가 경품 추첨 가라폰 테이블", "w": 3, "h": 2, "formClass": "B", "brief": "Unmanned Japanese Shotengai seasonal prize-raffle folding table draped in red-white stripes holding a wooden octagonal garapon lottery wheel, handbell and tissue box prizes. NO people." },
+        { "id": "jp-j12-shotengai-flags-ln", "nameKo": "상점가 세일 페넌트·초롱 줄", "w": 4, "h": 2, "formClass": "A", "brief": "Festive Showa shopping-street overhead wire strung with colorful red-yellow sale pennants and glowing warm cream-and-red paper lanterns." },
+        { "id": "jp-j12-retro-street-clock", "nameKo": "상점가 광장 구식 원형 시계탑", "w": 2, "h": 4, "formClass": "A", "brief": "Tall dark-green vintage cast-iron Shotengai plaza clock pillar topped with an illuminated round cream-faced clock and tiny decorative finial." },
+        { "id": "jp-j12-shoestore-display", "nameKo": "상점가 양품점·신발가게 야외 매대", "w": 3, "h": 2, "formClass": "B", "brief": "Retro Japanese neighborhood shoe-and-sundries shop sidewalk wagon stacked with white canvas sneakers, slippers, socks and red bargain price tags." },
+        { "id": "jp-j12-notice-board-town", "nameKo": "정내회(초나이카이) 나무 지붕 게시판", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional neighborhood association wooden noticeboard with small tiled rain roof pinned with local festival posters, recycling chart and flyers." },
+        { "id": "jp-j12-retro-mailbox-rd", "nameKo": "쇼와 빨간 원통형 우체통", "w": 2, "h": 3, "formClass": "A", "brief": "Classic nostalgic Showa crimson cylindrical cast-iron Japanese postal mailbox pillar with curved top cap and white '〒' postal mark." },
+        { "id": "jp-j12-folding-awning-str", "nameKo": "상점가 줄무늬 천막 차양", "w": 4, "h": 2, "formClass": "A", "brief": "Weathered green-and-cream striped retractable Shotengai storefront canvas awning with scalloped valance edge and metal side arms." },
+        { "id": "jp-j12-brick-arcade-tile", "nameKo": "상점가 헤링본 벽돌 보도 데칼", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of warm terracotta-and-tan nostalgic Showa Shotengai herringbone brick pavement patch." }
+      ]
+    },
+    "j12_b02": {
+      "title": "쇼와 과자가게 다가시야(駄菓子屋)·문방구·뽑기 (10)",
+      "items": [
+        { "id": "jp-j12-dagashi-jar-shelf", "nameKo": "다가시야 유리 과자병 진열장", "w": 4, "h": 3, "formClass": "A", "brief": "Warm wooden Showa penny-candy shop (dagashiya) wall cabinet packed with clear slanted glass candy jars, colorful snack boxes and 10-yen/30-yen tags." },
+        { "id": "jp-j12-dagashi-kuji-board", "nameKo": "다가시야 뽑기판·줄당기기 경품", "w": 3, "h": 3, "formClass": "A", "brief": "Vibrant nostalgic Japanese dagashiya wooden display rack hanging colorful punch-lottery cards, string-pull toy prizes and paper planes." },
+        { "id": "jp-j12-dagashi-ice-chest", "nameKo": "구식 아이스바·라무네 냉동고", "w": 3, "h": 2, "formClass": "B", "brief": "Retro cream-and-sky-blue sliding-glass dagashiya chest freezer stocked with colorful popsicles, ice cups and chilled green ramune bottles." },
+        { "id": "jp-j12-dagashi-counter-wd", "nameKo": "다가시야 나무 진열대·주판 계산대", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned weathered cedar dagashiya shopkeeper counter topped with tiny candy tubs, wooden soroban abacus, coin tray and yellow shopping baskets. NO people." },
+        { "id": "jp-j12-kiddy-ride-panda", "nameKo": "상점가 앞 100엔 판다 놀이기구", "w": 2, "h": 3, "formClass": "A", "brief": "Classic nostalgic Japanese Showa rooftop/shopfront 100-yen coin-operated white-and-black mechanical panda kiddie ride on red base. NO people." },
+        { "id": "jp-j12-retro-gacha-metal", "nameKo": "쇼와 100엔 낡은 철제 가챠기", "w": 2, "h": 3, "formClass": "A", "brief": "Vintage faded red-and-cream 1980s metal gachapon capsule machine standing on a rusted steel stand filled with pastel capsules." },
+        { "id": "jp-j12-dagashi-arcade-10y", "nameKo": "다가시야 10엔 동전 튕기기 게임기", "w": 2, "h": 3, "formClass": "A", "brief": "Classic retro Japanese storefront 10-yen mechanical coin-flicking pinball game cabinet with bright red/yellow painted playfield." },
+        { "id": "jp-j12-stationery-rack-s", "nameKo": "옛날 문방구 공책·색연필 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "Old-school neighborhood Japanese stationery shop wooden shelf stocked with Campus-style notebooks, colored pencil tins, erasers and origami packs." },
+        { "id": "jp-j12-beigoma-toy-basket", "nameKo": "팽이·죽마·딱지 장난감 바구니", "w": 3, "h": 2, "formClass": "B", "brief": "Woven bamboo shopfront basket overflowing with retro wooden spinning tops, colorful menko cards, kendama and bamboo stilts leaning beside." },
+        { "id": "jp-j12-dagashi-noren-curt", "nameKo": "다가시야 빨간 노렌과 과자 깃발", "w": 3, "h": 2, "formClass": "A", "brief": "Cheerful faded crimson-and-white Japanese dagashiya doorway noren fabric curtain with bold white calligraphy. Open walkthrough, NO people." }
+      ]
+    },
+    "j12_b03": {
+      "title": "순다방 킷사텐(純喫茶)·레트로 커피·파르페 (10)",
+      "items": [
+        { "id": "jp-j12-kissaten-booth-rd", "nameKo": "킷사텐 자주색 벨벳 소파와 탁자", "w": 4, "h": 2, "formClass": "B", "brief": "Warm retro Showa kissaten coffeehouse deep-burgundy tufted velvet booth seats flanking a polished dark-wood table with cream soda and coffee. NO people." },
+        { "id": "jp-j12-kissaten-siphon-br", "nameKo": "사이폰 커피·원두 통 바 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned nostalgic dark-mahogany kissaten counter topped with glowing glass vacuum siphon coffee brewers, brass grinder and amber glass bean jars. NO people." },
+        { "id": "jp-j12-kissaten-food-case", "nameKo": "킷사텐 입구 밀랍 음식 모형 유리장", "w": 3, "h": 3, "formClass": "A", "brief": "Classic Japanese kissaten entrance illuminated glass display case showcasing vivid wax food replicas of Napolitan pasta, melon cream soda, pudding and parfait." },
+        { "id": "jp-j12-kissaten-table-gm", "nameKo": "쇼와 테이블형 인베이더 찻상", "w": 3, "h": 2, "formClass": "B", "brief": "Iconic 1979 Japanese kissaten cocktail-table Space Invaders arcade cabinet doubling as a coffee table with glowing pixel aliens under glass and ashtray." },
+        { "id": "jp-j12-kissaten-stained-g", "nameKo": "킷사텐 스테인드글라스 창문과 화분", "w": 3, "h": 3, "formClass": "A", "brief": "Warm amber, emerald and ruby Art-Nouveau stained-glass kissaten window panel framed in dark oak with a hanging pothos ivy plant." },
+        { "id": "jp-j12-kissaten-lamp-sign", "nameKo": "킷사텐 입구 조명 간판(COFFEE)", "w": 2, "h": 3, "formClass": "A", "brief": "Warm glowing vintage cream-and-brown freestanding Japanese kissaten sidewalk light-box sign reading 'COFFEE' with steaming cup icon." },
+        { "id": "jp-j12-kissaten-cup-shelf", "nameKo": "마스터의 도자기 커피잔 장식장", "w": 3, "h": 3, "formClass": "A", "brief": "Dark-wood wall cabinet behind a kissaten master's counter neatly displaying mismatched porcelain floral teacups, saucers and vintage coffee tins." },
+        { "id": "jp-j12-kissaten-jukebox", "nameKo": "레트로 네온 아치 주크박스", "w": 3, "h": 3, "formClass": "A", "brief": "Warm amber-and-crimson arched vintage Showa cafe jukebox with glowing bubble tubes, chrome speaker grille and visible vinyl stack." },
+        { "id": "jp-j12-kissaten-mag-rack", "nameKo": "킷사텐 신문 걸이와 주간지 꽂이", "w": 2, "h": 2, "formClass": "B", "brief": "Wooden kissaten floor magazine rack holding bamboo-rod newspapers, retro weekly manga magazines and coffee guides." },
+        { "id": "jp-j12-kissaten-check-flr", "nameKo": "킷사텐 갈색·크림 복고 체크 매트", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a classic Showa kissaten brown-and-cream diamond checkerboard floor rug/tile accent." }
+      ]
+    },
+    "j12_b04": {
+      "title": "야오야(채소가게)·생선가게·정육점·전통식료 (10)",
+      "items": [
+        { "id": "jp-j12-yaoya-veg-stand", "nameKo": "야오야 경사 나무 채소·과일 가판대", "w": 4, "h": 2, "formClass": "B", "brief": "Bustling Japanese Shotengai greengrocer (yaoya) slanted wooden produce stand piled with white daikon radishes, cabbages, carrots, tomatoes and yellow price cards." },
+        { "id": "jp-j12-yaoya-melon-box", "nameKo": "수박·귤·사과 나무 상자 매대", "w": 3, "h": 2, "formClass": "B", "brief": "Stacked wooden Japanese fruit-shop crates brimming with striped green watermelons, bright orange mikan tangerines and red apples." },
+        { "id": "jp-j12-sakanaya-ice-tray", "nameKo": "생선가게 얼음 생선 진열대와 대야", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Japanese Shotengai fishmonger (sakanaya) tilted crushed-ice counter displaying fresh silver mackerel, red sea bream, squid and red plastic washbasins. NO people." },
+        { "id": "jp-j12-sakanaya-tanks", "nameKo": "생선가게 해산물 수조와 어패류 바구니", "w": 3, "h": 3, "formClass": "A", "brief": "Bubbling stacked blue-tinted glass Shotengai fish-shop live seafood tanks with clams, crabs and woven drainage baskets below." },
+        { "id": "jp-j12-butcher-croquette", "nameKo": "정육점 고로케·돈까스 보온 쇼케이스", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Shotengai butcher-shop illuminated warm glass deli showcase lined with golden fried croquettes, tonkatsu cutlets, skewered katsu and red price tags. NO people." },
+        { "id": "jp-j12-tofu-shop-basin", "nameKo": "두부가게 물 수조와 유부 진열대", "w": 3, "h": 2, "formClass": "B", "brief": "Traditional Japanese tofu-shop stainless-steel chilled water basin floating neat white tofu blocks beside golden fried aburaage and ganmodoki trays." },
+        { "id": "jp-j12-rice-shop-bags", "nameKo": "쇼와 쌀가게 정미기와 종이 쌀포대", "w": 3, "h": 3, "formClass": "A", "brief": "Nostalgic neighborhood Japanese rice shop display with beige-green milling machine and stacked kraft-paper 30kg rice sacks stamped with crimson crests." },
+        { "id": "jp-j12-pickle-barrel-shp", "nameKo": "절임가게(츠케모노) 나무통 3열", "w": 3, "h": 2, "formClass": "B", "brief": "Three traditional cedar-banded wooden Japanese pickle barrels filled with bright yellow takuan radish, red pickled plums and green cucumber tsukemono." },
+        { "id": "jp-j12-tea-shop-tin-wall", "nameKo": "찻집(오차야) 녹차 깡통 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "Warm wooden Japanese tea merchant wall shelving lined with gleaming large crimson, green and gold cylindrical chazutsu tea canisters and kyusu teapots." },
+        { "id": "jp-j12-scale-hanging-sh", "nameKo": "상점가 아날로그 저울과 봉투대", "w": 2, "h": 2, "formClass": "B", "brief": "Retro mint-green Japanese market tabletop spring dial scale resting beside rolled brown paper bags and red market baskets." }
+      ]
+    },
+    "j12_b05": {
+      "title": "쇼와 빵집·화과자점·꽃집·헌책방·이발소 (10)",
+      "items": [
+        { "id": "jp-j12-bakery-tray-shelf", "nameKo": "동네 빵집 멜론빵·야키소바빵 진열장", "w": 4, "h": 3, "formClass": "A", "brief": "Warm wooden Showa neighborhood bakery shelving displaying golden melonpan, yakisoba-pan hotdog rolls, curry buns, silver trays and tongs." },
+        { "id": "jp-j12-wagashi-glass-cnt", "nameKo": "화과자점 경단·다이후쿠 유리 매대", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned traditional Shotengai wagashi sweets glass counter presenting skewered mitarashi dango, pink/white daifuku mochi, dorayaki and green tea gift boxes. NO people." },
+        { "id": "jp-j12-florist-bucket-st", "nameKo": "상점가 꽃집 양동이 꽃가판대", "w": 4, "h": 2, "formClass": "B", "brief": "Tiered Shotengai neighborhood florist stand overflowing with galvanized buckets of sunflowers, pink tulips, red roses, carnations and wrapped bouquets." },
+        { "id": "jp-j12-used-book-wagon", "nameKo": "헌책방 100엔 야외 책 매대", "w": 4, "h": 2, "formClass": "B", "brief": "Jinbocho-style secondhand bookstore sidewalk wooden bin packed with aged paperbacks, vintage magazines and a bold handwritten '100円' sign." },
+        { "id": "jp-j12-used-book-shelves", "nameKo": "천장까지 쌓인 헌책방 고서 책장", "w": 4, "h": 3, "formClass": "A", "brief": "Towering dark-cedar secondhand bookshop shelving crammed tightly with yellowed vintage hardcovers, bunkobon paperbacks and a tiny wooden step-stool." },
+        { "id": "jp-j12-barber-pole-retro", "nameKo": "쇼와 이발소 적청백 회전 삼색등", "w": 2, "h": 3, "formClass": "A", "brief": "Classic freestanding chrome-capped Japanese Showa barbershop red-white-and-blue diagonal striped rotating glass barber pole." },
+        { "id": "jp-j12-barber-chair-shw", "nameKo": "쇼와 이발소 거울·의자와 수건 찜기", "w": 3, "h": 2, "formClass": "B", "brief": "Retro Japanese barbershop vintage cream-and-chrome reclining chair facing a wooden mirror counter with hot-towel steamer and tonic bottles. NO people." },
+        { "id": "jp-j12-laundry-press-cnt", "nameKo": "동네 세탁소 옷걸이 레일과 접수대", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Showa neighborhood dry-cleaner reception counter with overhead rail of plastic-wrapped pressed shirts, suits and vintage cleaning price chart. NO people." },
+        { "id": "jp-j12-watch-repair-case", "nameKo": "시계·안경점 수리대와 벽시계 진열", "w": 3, "h": 2, "formClass": "B", "brief": "Cozy Shotengai watchmaker glass showcase displaying wristwatches and eyeglasses beside a jeweler loupe, tiny screwdrivers and antique desk clock." },
+        { "id": "jp-j12-record-shop-shw", "nameKo": "쇼와 레코드·카세트 음반 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Nostalgic 1980s neighborhood music-shop rack stocked with bright city-pop vinyl sleeves, cassette singles and yellow top-10 hit chart tags." }
+      ]
+    },
+    "j12_b06": {
+      "title": "쇼와 전파상·자전거포·철물점·약국·담배가게 (10)",
+      "items": [
+        { "id": "jp-j12-appliance-tv-wall", "nameKo": "쇼와 전파상 브라운관 TV 진열벽", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic neighborhood electronics shop display wall stacked with glowing boxy CRT televisions, retro electric fans, boomboxes and colorful manufacturer banners." },
+        { "id": "jp-j12-bike-shop-repair", "nameKo": "동네 자전거포 정비대와 타이어 벽", "w": 4, "h": 2, "formClass": "B", "brief": "Cozy Japanese Shotengai bicycle repair shop workstand holding a mint mamachari bicycle, hanging rubber tires, red floor air pump and tool pegboard. NO people." },
+        { "id": "jp-j12-hardware-tool-wl", "nameKo": "동네 철물점 빗자루·양동이 진열대", "w": 4, "h": 3, "formClass": "A", "brief": "Cluttered old Japanese neighborhood hardware store (kanamonoya) rack packed with straw brooms, blue plastic buckets, aluminum kettles, hammers and rope coils." },
+        { "id": "jp-j12-pawnshop-window", "nameKo": "쇼와 전당포(시치야) 철창 진열창", "w": 3, "h": 3, "formClass": "A", "brief": "Retro Japanese pawnshop storefront barred display window showing vintage cameras, guitars, luxury watches and bold traditional '質' crest plaque." },
+        { "id": "jp-j12-shoe-repair-bench", "nameKo": "구두·우산 수선방 작업대", "w": 3, "h": 2, "formClass": "B", "brief": "Compact Shotengai cobbler workbench cluttered with iron shoe anvil, leather sole strips, polish tins and repaired umbrellas in a bucket. NO people." },
+        { "id": "jp-j12-pharmacy-frog-sgn", "nameKo": "쇼와 약국 입구 개구리·코끼리 마스코트", "w": 2, "h": 3, "formClass": "A", "brief": "Iconic nostalgic Showa Japanese neighborhood pharmacy sidewalk fiberglass mascot figure (cute bright green frog and orange baby elephant duo on small stand)." },
+        { "id": "jp-j12-pharmacy-med-cab", "nameKo": "동네 약국 한약·감기약 나무 약장", "w": 3, "h": 3, "formClass": "A", "brief": "Old-school Japanese neighborhood pharmacy glass-fronted wooden apothecary cabinet lined with retro cold-medicine boxes, herbal drawers and amber bottles." },
+        { "id": "jp-j12-tobacco-window-sh", "nameKo": "쇼와 모퉁이 담배가게(타바코야) 창구", "w": 3, "h": 3, "formClass": "A", "brief": "Iconic nostalgic Showa corner tobacco kiosk glass slide window displaying colorful retro cigarette packs, red 'たばこ' sign and vintage red payphone beside it. NO people." },
+        { "id": "jp-j12-photo-studio-win", "nameKo": "동네 사진관 필름 현상 진열창", "w": 3, "h": 3, "formClass": "A", "brief": "Warm retro Japanese neighborhood photo shop window showcasing framed portrait albums, green-yellow 35mm film rolls and disposable camera packs." },
+        { "id": "jp-j12-key-copy-machine", "nameKo": "열쇠복제 기계와 열쇠고리 벽판", "w": 3, "h": 2, "formClass": "B", "brief": "Shotengai locksmith counter holding a brass key-cutting duplicator machine below a blue pegboard hung with neat rows of blank brass and silver keys." }
+      ]
+    },
+    "j12_b07": {
+      "title": "쇼와 가정집 거실·부엌·레트로 생활가전 (10)",
+      "items": [
+        { "id": "jp-j12-showa-tv-console", "nameKo": "나무 다리 다이얼식 쇼와 컬러 TV", "w": 3, "h": 2, "formClass": "B", "brief": "Classic 1970s Japanese wooden-cabinet CRT television standing on four tapered legs with rotary channel dials, rabbit-ears antenna and lace doily on top." },
+        { "id": "jp-j12-showa-dining-tbl", "nameKo": "비닐 식탁보 쇼와 원목 식탁", "w": 3, "h": 2, "formClass": "B", "brief": "Cozy Showa family kitchen wooden dining table covered with cheerful floral-gingham vinyl cloth, soy-sauce cruet, mugicha pitcher and two chairs. NO people." },
+        { "id": "jp-j12-showa-fridge-grn", "nameKo": "연두색 둥근 쇼와 1도어 냉장고", "w": 2, "h": 3, "formClass": "A", "brief": "Nostalgic rounded-corner pastel-mint-green Showa single-door family refrigerator with chrome pull handle and fruit magnets." },
+        { "id": "jp-j12-showa-kitchen-sk", "nameKo": "쇼와 스테인리스 싱크대와 가스레인지", "w": 4, "h": 2, "formClass": "B", "brief": "Authentic 1970s Japanese apartment kitchen unit combining stainless-steel sink, two-burner gas stove, yellow enamel kettle and tiled backsplash." },
+        { "id": "jp-j12-showa-rice-cooker", "nameKo": "꽃무늬 전기밥솥·보온병 찬장대", "w": 3, "h": 2, "formClass": "B", "brief": "Showa white-and-orange floral-patterned electric rice cooker and matching push-pump thermos pot arranged atop a small wooden kitchen side cabinet." },
+        { "id": "jp-j12-showa-sewing-mch", "nameKo": "페달식 검은 철제 쇼와 발재봉틀", "w": 3, "h": 2, "formClass": "B", "brief": "Antique glossy black-and-gold Japanese cast-iron treadle foot-pedal sewing machine set in a walnut fold-out cabinet with colorful thread spools." },
+        { "id": "jp-j12-showa-study-desk", "nameKo": "쇼와 학생 공부책상과 초록 스탠드", "w": 3, "h": 2, "formClass": "B", "brief": "Nostalgic 1980s Japanese kid's wooden study desk with overhead book hutch, glowing fluorescent desk lamp, world globe and red randoseru beside it. NO people." },
+        { "id": "jp-j12-showa-stereo-rec", "nameKo": "나무 캐비닛 전축 턴테이블 오디오", "w": 3, "h": 2, "formClass": "B", "brief": "Classic walnut-wood Showa living-room console stereo turntable with open clear dust cover, spinning LP record and woven cloth side speakers." },
+        { "id": "jp-j12-showa-laundry-tub", "nameKo": "2조식 탈수 세탁기와 빨래바구니", "w": 3, "h": 2, "formClass": "B", "brief": "Iconic white-and-blue Showa Japanese twin-tub wringer washing machine with drainage hose beside a bright blue plastic laundry basket." },
+        { "id": "jp-j12-showa-calendar-wl", "nameKo": "쇼와 일력 달력·파리채·벽시계", "w": 3, "h": 2, "formClass": "A", "brief": "Warm Showa home wood-panel wall arrangement featuring a tear-off daily block calendar, round wall clock, hanging yellow flyswatter and key hooks." }
+      ]
+    },
+    "j12_b08": {
+      "title": "쇼와 주택가 골목·함석담장·저녁노을 풍경 (10)",
+      "items": [
+        { "id": "jp-j12-enamel-sign-wall", "nameKo": "법랑 간판 붙은 녹슨 함석 담장", "w": 3, "h": 2, "formClass": "A", "brief": "Weathered corrugated galvanized tin Showa alley wall nailed with colorful vintage rusted red-and-blue Japanese enamel tin advertisements." },
+        { "id": "jp-j12-alley-potted-row", "nameKo": "골목길 앞 다육·나팔꽃 화분 행렬", "w": 4, "h": 2, "formClass": "B", "brief": "Charming Showa narrow-alley row of mismatched terracotta pots, morning-glory trellis, red geraniums and a blue plastic watering can." },
+        { "id": "jp-j12-milk-delivery-bx", "nameKo": "대문 옆 나무 우유배달함과 유리병", "w": 2, "h": 2, "formClass": "B", "brief": "Cute nostalgic white-and-blue wooden Japanese morning milk-delivery box mounted on a low post with two fresh glass milk bottles beside it." },
+        { "id": "jp-j12-wood-utility-pole", "nameKo": "쇼와 낡은 나무 전봇대와 갓 가로등", "w": 2, "h": 4, "formClass": "A", "brief": "Tall weathered dark-creosote wooden Showa neighborhood utility pole with ceramic insulators, warm enamel-shade streetlamp and metal address plate." },
+        { "id": "jp-j12-alley-water-pump", "nameKo": "동네 골목 수동 작두펌프와 대야", "w": 2, "h": 3, "formClass": "A", "brief": "Classic forest-green cast-iron Japanese manual hand water-well pump (gacha-ponpu) over a mossy stone basin with wooden bucket." },
+        { "id": "jp-j12-fire-bell-tower", "nameKo": "쇼와 동네 방화 경종대(히노미야구라)", "w": 3, "h": 4, "formClass": "A", "brief": "Tall nostalgic Showa neighborhood rusted-steel fire-watch bell tower lattice topped with a tiny pitched roof, bronze alarm bell and ladder." },
+        { "id": "jp-j12-cat-sunbathing-wl", "nameKo": "블록담장 위 낮잠 자는 치즈 고양이", "w": 3, "h": 2, "formClass": "B", "brief": "Grey concrete-block Showa neighborhood garden wall topped with a cozy curled-up orange tabby cat snoozing in warm late-afternoon sunlight." },
+        { "id": "jp-j12-showa-tricycle-bk", "nameKo": "세발자전거와 철제 짐자전거", "w": 3, "h": 2, "formClass": "B", "brief": "Classic red metal kid's Showa tricycle parked next to a heavy black vintage Japanese delivery utility bicycle with wide rear cargo rack." },
+        { "id": "jp-j12-laundry-bamboo-pl", "nameKo": "마당 빨래대 장대와 널린 흰 티·이불", "w": 4, "h": 3, "formClass": "A", "brief": "Green bamboo laundry pole resting on twin concrete stands drying fluttering white shirts, striped towel and a plump aired-out cotton futon." },
+        { "id": "jp-j12-hopscotch-chalk-d", "nameKo": "골목 아스팔트 분필 땅따먹기 낙서", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of nostalgic white-and-pastel sidewalk chalk hopscotch rings ('ken-ken-pa') and cute doodle drawings on asphalt." }
+      ]
+    },
+    "j12_b09": {
+      "title": "쇼와 동네 공원·놀이터·도라에몽 공터 (10)",
+      "items": [
+        { "id": "jp-j12-concrete-pipes-3", "nameKo": "동네 빈터 3단 콘크리트 토관", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic Japanese anime empty-lot pyramid stack of three huge grey hollow concrete drainage pipes resting on grassy dirt. NO people." },
+        { "id": "jp-j12-park-jungle-gym", "nameKo": "동네 공원 원색 철제 정글짐", "w": 4, "h": 3, "formClass": "A", "brief": "Classic Showa neighborhood playground tubular steel cube jungle-gym climbing frame painted bright primary red, yellow and blue. NO people." },
+        { "id": "jp-j12-park-swing-set-2", "nameKo": "동네 공원 2인용 철제 그네", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic A-frame green-and-yellow Japanese neighborhood park two-seat chain swing set over worn sandy ground. NO people." },
+        { "id": "jp-j12-park-slide-retro", "nameKo": "파란·노란 쇼와 철제 미끄럼틀", "w": 4, "h": 3, "formClass": "A", "brief": "Retro Japanese playground sky-blue steel frame slide with yellow safety rails, rear ladder steps and gleaming metallic chute. NO people." },
+        { "id": "jp-j12-park-water-fount", "nameKo": "공원 타일 원통형 식수대", "w": 2, "h": 3, "formClass": "A", "brief": "Classic Japanese neighborhood park mosaic-tiled concrete cylindrical drinking-water fountain with chrome upward bubbler and lower handwash tap." },
+        { "id": "jp-j12-park-sandbox-toy", "nameKo": "동네 공원 모래놀이터와 양동이", "w": 4, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a concrete-edged Japanese neighborhood park square beige sandbox with a tiny red plastic bucket and yellow shovel." },
+        { "id": "jp-j12-park-clock-bench", "nameKo": "낡은 공원 나무 벤치와 비둘기", "w": 3, "h": 2, "formClass": "B", "brief": "Weathered green-painted Showa park wooden slat bench with two cute plump grey park pigeons perched and pecking nearby. NO people." },
+        { "id": "jp-j12-park-panda-spring", "nameKo": "공원 스프링 팬더 흔들놀이기구", "w": 2, "h": 2, "formClass": "B", "brief": "Cute nostalgic Japanese neighborhood playground painted white-and-black panda spring rocker riding toy mounted on a coiled yellow spring." },
+        { "id": "jp-j12-riverbank-sign-sh", "nameKo": "강변 둑방길 계단과 주의 표지판", "w": 3, "h": 3, "formClass": "A", "brief": "Classic Japanese grassy river-embankment (dote) concrete access steps flanked by white pipe railing and a yellow 'Beware of River' sign." },
+        { "id": "jp-j12-park-globe-spin", "nameKo": "쇼와 공원 회전 지구본 정글짐", "w": 3, "h": 3, "formClass": "A", "brief": "Nostalgic retro Japanese playground spinning spherical steel globe jungle-gym (kaiten jungle gym) painted bright red and sky-blue." }
+      ]
+    },
+    "j12_b10": {
+      "title": "쇼와 상점가·다가시·킷사텐 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j12-cream-soda-napo", "nameKo": "멜론 크림소다와 나폴리탄", "w": 2, "h": 1, "formClass": "C", "brief": "Tall glowing emerald-green kissaten melon cream soda topped with vanilla ice cream and red cherry beside a plate of orange Napolitan spaghetti." },
+        { "id": "jp-j12-pudding-a-la-mode", "nameKo": "푸딩 아라모드와 커피잔", "w": 2, "h": 1, "formClass": "C", "brief": "Silver pedestal dish of caramel custard pudding a la mode with fruit beside a classic porcelain kissaten coffee cup." },
+        { "id": "jp-j12-dagashi-snacks-pk", "nameKo": "다가시 과자·구슬사이다 라무네", "w": 2, "h": 1, "formClass": "C", "brief": "Colorful wrapped dagashi corn-puff snacks, tiny candy pack and iconic blue-glass marble-neck ramune soda bottle." },
+        { "id": "jp-j12-kendama-menko-set", "nameKo": "켄다마·딱지(멘코)·유리구슬", "w": 2, "h": 1, "formClass": "C", "brief": "Red-ball wooden Japanese kendama toy, stack of bright round paper menko cards and sparkling glass marbles." },
+        { "id": "jp-j12-croquette-bag-shw", "nameKo": "종이봉투 고로케와 야키소바빵", "w": 2, "h": 1, "formClass": "C", "brief": "Warm butcher-shop paper bag holding a golden crispy croquette beside a bakery yakisoba-pan bun with red ginger." },
+        { "id": "jp-j12-cassette-walkman", "nameKo": "쇼와 카세트테이프와 플레이어", "w": 2, "h": 1, "formClass": "C", "brief": "Silver-and-blue retro 1980s portable cassette player, foam headphones and two colorful labeled cassette tapes." },
+        { "id": "jp-j12-milk-bottles-box", "nameKo": "유리 우유병·커피우유·종이뚜껑", "w": 2, "h": 1, "formClass": "C", "brief": "Pair of nostalgic Showa glass dairy bottles (white milk and brown coffee milk) with tiny paper pull-caps." },
+        { "id": "jp-j12-mosquito-coil-pig", "nameKo": "돼지 모기향·부채·수박 조각", "w": 2, "h": 1, "formClass": "C", "brief": "Iconic white ceramic pig-shaped katori-senko mosquito coil holder puffing tiny smoke beside a red watermelon slice and round uchiwa fan." },
+        { "id": "jp-j12-shogi-tea-newspaper", "nameKo": "신문·돋보기·녹차잔·주판", "w": 2, "h": 1, "formClass": "C", "brief": "Folded Showa daily newspaper, round reading glasses, green yunomi teacup and wooden soroban abacus." },
+        { "id": "jp-j12-watering-can-trwl", "nameKo": "초록 물뿌리개·모종삽·작은 화분", "w": 2, "h": 1, "formClass": "C", "brief": "Bright green Japanese plastic garden watering can beside a hand trowel and blooming red potted flower." }
+      ]
+    }
+  }
+}
