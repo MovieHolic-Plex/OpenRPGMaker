@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.555.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+### 기능
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
 ## 0.554.0 — 2026-12-08
 
 ### 주요 변경
