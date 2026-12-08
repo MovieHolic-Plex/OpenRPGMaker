@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.551.1 — 2026-12-08
+
+### 주요 변경
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
+### 수정
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
 ## 0.551.0 — 2026-12-08
 
 ### 주요 변경
