@@ -169,7 +169,7 @@
   --font-pixel-text: "Galmuri11 Regular", var(--font-pixel);
   --font-pixel-title: "Galmuri11 Bold", Galmuri9, monospace;
   --font-pixel-small: "Galmuri9", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  --font-pixel-legacy: "Galmuri11", "NeoDunggeunmo", monospace;
+  --font-pixel-legacy: "Galmuri11 Regular", "Galmuri9", "NeoDunggeunmo", monospace;
   --font-mono-system: monospace;
   --font-sans-system: sans-serif;
   --font-system-ui: system-ui, sans-serif;

@@ -64,7 +64,12 @@ function withoutLibraryReferences(library: SpatialLibrary): SpatialLibrary {
  */
 function playTileMeta(meta: TileAiMetadata): TileAiMetadata {
   if (!meta) return meta;
-  const out: TileAiMetadata = { label: meta.label, description: "" };
+  const hasRuntimeRole = meta.role !== undefined || meta.passage !== undefined || meta.terrainTag !== undefined
+    || meta.defaultLayer !== undefined || meta.layerBacking !== undefined || Boolean(meta.tags?.length);
+  const label = typeof meta.label === "string" ? meta.label.trim() : "";
+  // 런타임(playSceneDoors·playSceneLighting·playSceneWaterFx·characterDepth)이 읽지 않는 빈 항목·description 은 걷어낸다.
+  if (!hasRuntimeRole && !label) return undefined as unknown as TileAiMetadata;
+  const out = { ...(label ? { label } : {}) } as TileAiMetadata;
   if (meta.tags?.length) out.tags = meta.tags;
   if (meta.role !== undefined) out.role = meta.role;
   if (meta.passage !== undefined) out.passage = meta.passage;
@@ -106,7 +111,12 @@ function exportProjection(project: Project): Project {
     // 번들 정의와 같은 타일셋은 prepareWebExport 가 참조로 바꿔 싣지 않는다 — 설명을 줄이면 동치가 깨져 참조가 안 된다.
     // 줄이기는 통째로 실리는 타일셋(업로드·고친 번들·출판 판본)에만.
     const shipsAsRef = !project.meta.publication && bundledTilesetRefView(id, tileset) !== undefined;
-    if (tileset.tileMeta && !shipsAsRef) tileset.tileMeta = tileset.tileMeta.map(playTileMeta);
+    if (!shipsAsRef) {
+      // 런타임(src/player/)은 structureKits·terrainTemplates 를 읽지 않는다 — 칩셋당 2~5MB 부팅 지연을 즉시 제거한다.
+      delete tileset.structureKits;
+      delete (tileset as { terrainTemplates?: unknown }).terrainTemplates;
+      if (tileset.tileMeta) tileset.tileMeta = tileset.tileMeta.map(playTileMeta);
+    }
   }
   if (project.spatialAuthoring) {
     projection.spatialAuthoring = { ...project.spatialAuthoring,
