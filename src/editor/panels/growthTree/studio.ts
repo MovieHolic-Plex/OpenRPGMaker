@@ -146,6 +146,7 @@ export function renderGrowthTreeTab(host: HTMLElement, mode: Mode, onNavigateToS
     // 뒤에는 머리의 「프리셋」 버튼이 같은 브라우저를 연다.
     const empty = mode === 'promotion' ? edges.length === 0 : g.skillTrees.length === 0;
     root.classList.toggle('has-preset-preview', !browsing && empty);
+    root.style.gridTemplateRows = !browsing && empty ? 'auto minmax(0, 1fr) 204px' : '';
     if (browsing) {
       root.replaceChildren(header, presetBrowser(mode, closePresets, addedPreset, { state: state.preset }));
       return;
@@ -159,7 +160,12 @@ export function renderGrowthTreeTab(host: HTMLElement, mode: Mode, onNavigateToS
     const connect = button(state.connecting ? '연결 취소' : mode === 'promotion' ? '승급 연결' : '선행 노드 연결', 'growth-connect', () => { state.connecting = state.connecting ? undefined : state.selected; draw(); });
     connect.disabled = !state.selected || state.preview; tools.push(connect);
     const toolbar = el('div', { class: 'growth-toolbar', children: [el('span', { class: 'growth-toolbar-title', text: mode === 'promotion' ? '직업 계보' : tree?.name ?? '새 트리를 만들어 시작하세요' }), ...tools] });
+    const needsTreeFirst = mode === 'skill' && !tree;
     const canvas = renderGrowthCanvas({ nodes, edges, selected: state.selected, connecting: state.connecting, zoom: state.zoom, readOnly: state.preview, coordinateOffsetX: portalOffset,
+      ...(needsTreeFirst ? {
+        emptyTitle: '아직 스킬 트리가 없습니다',
+        emptyBody: '왼쪽의 「+ 새 트리」를 먼저 눌러 트리를 만들거나, 아래·상단의 「프리셋」에서 예시를 추가해 시작하세요.',
+      } : {}),
       onSelect: id => {
         const portal = mode === 'skill' ? dependency.portals.find(p => p.id === id) : undefined;
         if (portal) { state.treeId = portal.tree.id; state.selected = portal.requirement.nodeId; state.connecting = undefined; state.canvasX = 0; state.canvasY = 0; draw(); revealSelection(); }

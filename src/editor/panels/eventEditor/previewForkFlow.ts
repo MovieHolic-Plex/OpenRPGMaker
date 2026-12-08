@@ -29,10 +29,10 @@ export function previewForkFlow(cmd: Extract<Command, { kind: "fork" }>, context
     el("div", {
       class: "ecp-fork-branches",
       children: [
-        branchCard("조건이 맞을 때 (then)", cmd.then.length, "then", context?.forkTaken === "then", context?.forkTaken === "else" || context?.forkTaken === "unknown"),
+        branchCard("참일 때", cmd.then.length, "then", context?.forkTaken === "then", context?.forkTaken === "else" || context?.forkTaken === "unknown"),
         cmd.else
-          ? branchCard("조건이 맞지 않을 때 (else)", cmd.else.length, "else", context?.forkTaken === "else", context?.forkTaken === "then" || context?.forkTaken === "unknown")
-          : branchCard("조건이 맞지 않을 때 (else)", 0, "else-absent", false, false),
+          ? branchCard("거짓일 때", cmd.else.length, "else", context?.forkTaken === "else", context?.forkTaken === "then" || context?.forkTaken === "unknown")
+          : branchCard("거짓일 때", 0, "else-absent", false, false),
       ],
     })
   );

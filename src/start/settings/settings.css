@@ -28,7 +28,100 @@
   outline-offset: -2px;
 }
 
-.st-info { height: 100%; }
-.st-info h3 { margin: 0 0 var(--space-2); }
-.st-info a { color: var(--accent); }
-.st-info a + h3 { margin-top: var(--space-5); }
+.st-close-icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.st-close-icon svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.st-settings-window.st-is-compact {
+  height: auto;
+  min-height: 280px;
+  width: min(560px, calc(100vw - 24px));
+}
+
+.st-settings-window select.ai-config-select:not(.event-custom-select-native) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.st-info {
+  height: auto;
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-4);
+}
+
+.st-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.st-section + .st-section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.st-info h3 { margin: 0; font-size: var(--font-14); font-weight: var(--font-weight-semibold); }
+.st-info p { margin: 0; color: var(--text-2); line-height: 1.5; }
+.st-info a { color: var(--accent); width: fit-content; }
+
+.st-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 220px;
+  padding: var(--space-6);
+  color: var(--text-2);
+  font-size: var(--font-13);
+}
+
+.st-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-default);
+  border-top-color: var(--accent);
+  animation: st-spin 0.75s linear infinite;
+}
+
+@keyframes st-spin {
+  to { transform: rotate(360deg); }
+}
+
+.st-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 220px;
+  padding: var(--space-6);
+  color: var(--danger);
+  text-align: center;
+}
+
+.st-error p {
+  margin: 0;
+}
+
+.st-retry {
+  min-width: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-spinner { animation: none; }
+}

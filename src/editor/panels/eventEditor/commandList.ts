@@ -212,6 +212,46 @@ function appendCommandNode(host: HTMLElement, node: HTMLElement): void {
   else host.append(node);
 }
 
+const collapsedBranchesByHost = new WeakMap<HTMLElement, Set<string>>();
+
+function hostCollapsedBranches(host: HTMLElement): Set<string> {
+  let set = collapsedBranchesByHost.get(host);
+  if (!set) {
+    set = new Set<string>();
+    collapsedBranchesByHost.set(host, set);
+  }
+  return set;
+}
+
+function tagBranchAncestors(host: HTMLElement, node: HTMLElement, ancestors: readonly string[]): void {
+  if (ancestors.length === 0) {
+    delete node.dataset.branchAncestors;
+    node.hidden = false;
+    return;
+  }
+  node.dataset.branchAncestors = ancestors.join(" ");
+  const collapsed = hostCollapsedBranches(host);
+  node.hidden = ancestors.some((key) => collapsed.has(key));
+}
+
+function syncHostBranchCollapse(host: HTMLElement): void {
+  const collapsed = hostCollapsedBranches(host);
+  for (const node of host.querySelectorAll<HTMLElement>("[data-branch-ancestors]")) {
+    const ancestors = (node.dataset.branchAncestors ?? "").split(" ").filter(Boolean);
+    node.hidden = ancestors.some((key) => collapsed.has(key));
+  }
+  for (const btn of host.querySelectorAll<HTMLButtonElement>("[data-branch-toggle-key]")) {
+    const key = btn.dataset.branchToggleKey ?? "";
+    const isCollapsed = collapsed.has(key);
+    btn.textContent = isCollapsed ? "▸" : "▾";
+    btn.setAttribute("aria-expanded", String(!isCollapsed));
+    btn.setAttribute("aria-label", isCollapsed ? "분기 펼치기" : "분기 접기");
+    btn.title = isCollapsed ? "분기 펼치기" : "분기 접기";
+    const countEl = btn.parentElement?.querySelector<HTMLElement>(".cmd-branch-collapsed-count");
+    if (countEl) countEl.hidden = !isCollapsed;
+  }
+}
+
 function* renderCommandTree(
   host: HTMLElement,
   cmd: Command,
@@ -220,25 +260,30 @@ function* renderCommandTree(
   actions: CommandListActions,
   depth: number,
   faceState: FaceState,
-  options: CommandListRenderOptions
+  options: CommandListRenderOptions,
+  branchAncestors: readonly string[] = []
 ): Generator<void> {
   const key = JSON.stringify(path);
   const cache = commandRowCaches.get(host)!;
   cache.used.add(key);
   const cached = cache.rows.get(key);
   const issues = options.issuesByPath?.get(key) ?? [];
+  let activeRow: HTMLElement;
   if (cached && cached.command === cmd && cached.canMoveDown === canMoveDown
     && cached.options.pickerContext === options.pickerContext && jsonEqual(cached.face, faceState.current) && jsonEqual(cached.issues, issues)) {
     // Event handlers read this render-options object; refresh its root command tree
     // so Copy/Select All never retain the tree from before an immutable reorder.
     Object.assign(cached.options, options);
+    activeRow = cached.row;
     appendCommandNode(host, cached.row);
   } else {
     const rowOptions = { ...options };
     const row = renderCommandItem(cmd, path, canMoveDown, actions, depth, faceState, rowOptions);
     cache.rows.set(key, { command: cmd, row, canMoveDown, face: faceState.current, issues, options: rowOptions });
+    activeRow = row;
     appendCommandNode(host, row);
   }
+  tagBranchAncestors(host, activeRow, branchAncestors);
   yield;
   if (cmd.kind === "changeFace") {
     faceState.current = cmd.resourceId ? {
@@ -247,7 +292,7 @@ function* renderCommandTree(
       flipHorizontally: cmd.flipHorizontally,
     } : undefined;
   }
-  yield* appendCommandChildren(host, cmd, path, actions, depth, faceState, options);
+  yield* appendCommandChildren(host, cmd, path, actions, depth, faceState, options, branchAncestors);
 }
 
 function renderCommandItem(
@@ -662,18 +707,33 @@ function* appendCommandChildren(
   actions: CommandListActions,
   depth: number,
   faceState: FaceState,
-  options: CommandListRenderOptions
+  options: CommandListRenderOptions,
+  branchAncestors: readonly string[] = []
 ): Generator<void> {
   // 분기 목록·라벨·경로 칸은 `eventCommandBranches` 가 정본이다. 예전에는 여기에 명령
   // 종류별 블록이 일곱 개 늘어서 있었고, 상점 실패 분기는 상수 import 자체가 없어서
   // «주소를 못 매기는» 분기였다 — 런타임은 실행하는데 목록에는 줄이 안 났다.
   for (const branch of eventCommandBranches(cmd)) {
     const branchPath = [...path, branch.branchIndex];
+    const branchKey = branchPath.join("-");
+    const childAncestors = [...branchAncestors, branchKey];
     // 「조건이 맞을 때 / 맞지 않을 때」 → 「그러면 / 아니면」 (list wording only; the branch data and other views keep theirs)
-    appendCommandNode(host, renderBranchDropLine(shortArmLabel(branch.label), depth, branch.tone, branchPath, actions));
+    const dropLine = renderBranchDropLine(
+      shortArmLabel(branch.label),
+      depth,
+      branch.tone,
+      branchPath,
+      actions,
+      host,
+      branch.commands.length
+    );
+    tagBranchAncestors(host, dropLine, branchAncestors);
+    appendCommandNode(host, dropLine);
     yield;
     if (branch.commands.length === 0) {
-      appendCommandNode(host, renderEmptyBranchLine(depth + 1, branch.tone, branchPath, actions, options.openCommandPicker));
+      const emptyLine = renderEmptyBranchLine(depth + 1, branch.tone, branchPath, actions, options.openCommandPicker);
+      tagBranchAncestors(host, emptyLine, childAncestors);
+      appendCommandNode(host, emptyLine);
       yield;
     }
     for (let childIndex = 0; childIndex < branch.commands.length; childIndex += 1) {
@@ -688,18 +748,23 @@ function* appendCommandChildren(
           actions,
           depth + 1,
           faceState,
-          options
+          options,
+          childAncestors
         );
       } catch (error) {
         console.error("[event-editor] failed to render branch command row", childPath, error);
-        appendCommandNode(host, renderBrokenCommandRow(child, childPath, actions));
+        const broken = renderBrokenCommandRow(child, childPath, actions);
+        tagBranchAncestors(host, broken, childAncestors);
+        appendCommandNode(host, broken);
         yield;
       }
     }
     // 분기에 명령이 있어도 넣을 자리를 남긴다. 예전엔 명령 하나가 들어가면 「여기에 명령 추가」
     // 슬롯이 사라져 두 번째 명령을 넣을 곳이 없었다(2026-09-17 적대적 리뷰 P0-3).
     if (branch.commands.length > 0) {
-      appendCommandNode(host, renderBranchAddLine(depth + 1, branch.tone, branchPath, actions, options.openCommandPicker));
+      const addLine = renderBranchAddLine(depth + 1, branch.tone, branchPath, actions, options.openCommandPicker);
+      tagBranchAncestors(host, addLine, childAncestors);
+      appendCommandNode(host, addLine);
       yield;
     }
   }
@@ -766,12 +831,48 @@ function renderBranchDropLine(
   depth: number,
   kind: "fork" | "choices" | "shop",
   containerPath: readonly number[],
-  actions: CommandListActions
+  actions: CommandListActions,
+  host?: HTMLElement,
+  childCount = 0
 ): HTMLElement {
-  const line = renderMarkerLine(text, depth, kind);
+  const line = renderMarkerLine("", depth, kind);
   line.classList.add("cmd-branch-drop-zone");
   line.dataset.testid = "event-command-branch-drop-zone";
   line.dataset.containerPath = JSON.stringify(containerPath);
+  const branchKey = containerPath.join("-");
+  const collapsed = host ? hostCollapsedBranches(host).has(branchKey) : false;
+  if (host) {
+    const toggle = el("button", {
+      class: "cmd-branch-toggle",
+      text: collapsed ? "▸" : "▾",
+      attrs: {
+        type: "button",
+        "aria-expanded": String(!collapsed),
+        "aria-label": collapsed ? "분기 펼치기" : "분기 접기",
+        title: collapsed ? "분기 펼치기" : "분기 접기",
+      },
+      dataset: { branchToggleKey: branchKey },
+      on: {
+        click: (event) => {
+          event.stopPropagation();
+          const set = hostCollapsedBranches(host);
+          if (set.has(branchKey)) set.delete(branchKey);
+          else set.add(branchKey);
+          syncHostBranchCollapse(host);
+        },
+      },
+    });
+    line.append(toggle);
+  }
+  line.append(el("span", { class: "cmd-branch-label-text", text }));
+  if (host && childCount > 0) {
+    const badge = el("span", {
+      class: "cmd-branch-collapsed-count",
+      text: `(${childCount}개)`,
+    });
+    badge.hidden = !collapsed;
+    line.append(badge);
+  }
   ensureListDropHandlers(line, actions);
   return line;
 }

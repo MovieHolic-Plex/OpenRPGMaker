@@ -27,7 +27,7 @@ const OPTIONS: readonly {
     label: "무대 전환 · 측면 파티 턴제",
     badge: "정통 JRPG",
     desc: "적과 마주치면 전용 전투 배경으로 전환해 좌우 대열로 싸웁니다.",
-    thumb: "/assets/start/builtin/fallen-field.webp",
+    thumb: "/assets/battle-look/pixel.jpg",
   },
   {
     id: "fieldCommand",

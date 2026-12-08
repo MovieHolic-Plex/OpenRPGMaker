@@ -39,6 +39,16 @@ function summaryLine(): HTMLElement {
 export function renderWorldCodexTab(host: HTMLElement, container: HTMLElement = host): void {
   const session = worldCodexSessionFor(container);
   const state = session.state;
+  const initialWorld = currentWorld(store.getCurrent());
+  if (!state.selectedId && initialWorld.entities.length > 0) {
+    const first = state.tab === "overview"
+      ? initialWorld.entities[0]
+      : initialWorld.entities.find((entity) => entity.type === state.tab) ?? initialWorld.entities[0];
+    if (first) {
+      state.selectedId = first.id;
+      state.documentOpen = true;
+    }
+  }
 
   // 「AI가 읽는 것」은 프로젝트 전체 기준이다 — 한 줄 칩으로 접어 두고 누르면 팝오버로 편다.
   const aiSlot = el("span", { class: "world-toolbar-ai-slot", dataset: { testid: "world-ai-slot" } });

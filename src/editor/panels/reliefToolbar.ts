@@ -194,6 +194,7 @@ function reliefExampleStage(kind: ReliefExampleKind): HTMLElement {
 
 function showReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: string, help: string): void {
   hideReliefExample();
+  hideDelayedTooltip();
   const popover = el("div", {
     class: "relief-example-popover",
     attrs: { role: "tooltip" },
@@ -218,6 +219,9 @@ function showReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: 
 }
 
 function attachReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: string, help: string): void {
+  // 예시 팝오버가 이미 이름·동작을 보여 주므로 지연 툴팁·네이티브 title 중복 표시를 막는다.
+  target.dataset.delayedTooltipAttached = "1";
+  target.removeAttribute("title");
   const schedule = (): void => {
     hideReliefExample();
     hideDelayedTooltip();

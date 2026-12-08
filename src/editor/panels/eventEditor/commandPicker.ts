@@ -580,9 +580,26 @@ function renderSearchResults(
   context: M2RuntimeContext | undefined,
 ): HTMLElement {
   const needle = query.trim().toLowerCase();
-  const matches = COMMAND_PAGES.flatMap((page) => page.entries).filter(
+  const rawMatches = COMMAND_PAGES.flatMap((page) => page.entries).filter(
     (entry) => commandEntrySearchTexts(entry).some((text) => text.toLowerCase().includes(needle))
   );
+  const selectableLabels = new Set(
+    rawMatches
+      .filter((entry) => commandEntrySelectable(entry, context))
+      .map((entry) => pickerLabelParts(entry.label).base.trim())
+  );
+  const matches = rawMatches
+    .filter((entry) => {
+      if (commandEntrySelectable(entry, context)) return true;
+      // 같은 이름의 선택 가능한 명령이 이미 검색 결과에 있으면 비활성 정보 행 중복을 숨긴다.
+      return !selectableLabels.has(pickerLabelParts(entry.label).base.trim());
+    })
+    .sort((a, b) => {
+      const aSel = commandEntrySelectable(a, context) ? 0 : 1;
+      const bSel = commandEntrySelectable(b, context) ? 0 : 1;
+      if (aSel !== bSel) return aSel - bSel;
+      return compareCommandEntries(a, b);
+    });
   if (matches.length === 0) {
     return el("div", {
       class: "event-command-picker-no-result empty-hint",
@@ -595,7 +612,13 @@ function renderSearchResults(
     dataset: { testid: "event-command-picker-search-count" },
     text: `검색 결과 ${matches.length}개`,
   });
-  const grid = renderCommandGrid(matches, onSelect, close, { showPageChip: true, viewMode, onPreferencesChanged, context });
+  const grid = renderCommandGrid(matches, onSelect, close, {
+    showPageChip: true,
+    viewMode,
+    onPreferencesChanged,
+    preserveOrder: true,
+    context,
+  });
   return el("div", {
     class: "event-command-picker-search-results",
     dataset: { testid: "event-command-picker-search-results" },
@@ -861,7 +884,7 @@ function persistViewMode(mode: PickerViewMode): void {
 }
 
 export function commandLabel(kind: CommandKind): string {
-  if (kind === "playAudio") return commandKindLabel(kind);
+  if (kind === "playAudio" || kind === "callCommonEvent") return commandKindLabel(kind);
   // Deprecated aliases keep their old catalog label (e.g. m2-211 "가중 분기")
   // but must not hide the native kind they retired into.
   return M2_COMMAND_CATALOG.find((entry) => entry.existingKind === kind && !entry.deprecated)?.label

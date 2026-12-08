@@ -22,7 +22,7 @@ let forestDensity: WfcDensity = "dense";
 export function mountWfcRegionPrompt(host: HTMLElement): () => void {
   const input = el("input", {
     class: "wfc-region-prompt-input",
-    attrs: { type: "text", autocomplete: "off", "aria-label": "영역" },
+    attrs: { type: "text", autocomplete: "off", placeholder: "예: 숲, 마을, 밭 또는 AI 지시 입력 (Enter)", "aria-label": "영역" },
     dataset: { testid: "wfc-prompt-input" },
   }) as HTMLInputElement;
   const row = el("div", { class: "wfc-region-prompt-row" });

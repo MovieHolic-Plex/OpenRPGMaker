@@ -60,9 +60,16 @@ export async function loadFlagshipDemoProject(id: FlagshipDemoId): Promise<Loade
     return { project: baked, title: baked.meta.title, source: "baked", elapsedMs: performance.now() - started };
   }
   // 빌더는 예제 그림 수십 MB 를 끌고 온다 — 편집기 첫 화면 번들에 넣지 않고, 구운 파일이 없을 때만 받는다.
-  const [{ createFlagshipDemoProject }, { withAllBgmAssumedInstalled }] = await Promise.all([
+  const [{ createFlagshipDemoProject }, { withAllBgmAssumedInstalled }, { preloadBundledJson, preloadBundledLookJson }] = await Promise.all([
     import("@/project/flagship"),
     import("@/assets/installedBgm"),
+    import("@/project/defaults/bundledJson"),
+  ]);
+  // 동기 createFlagshipDemoProject() 안에서 번들 정의 JSON 을 읽을 때 33회 연속 동기 XHR 로 메인 스레드가
+  // 멈추지 않도록 미리 병렬 비동기 로딩한다(node/정적 출처에서는 즉시 resolve).
+  await Promise.all([
+    preloadBundledJson(),
+    preloadBundledLookJson(),
   ]);
   // 굽기와 같은 조건으로 짓는다 — 설치 안 된 곡은 지정만 되고, 팩을 받으면 그대로 울린다.
   const demo = withAllBgmAssumedInstalled(() => createFlagshipDemoProject(id));

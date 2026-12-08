@@ -766,7 +766,7 @@ function flashScreenBody(context: CommandEditContext, cmd: M2Command): HTMLEleme
   wrap.append(
     intentCard("화면 플래시", "화면을 지정 색으로 번쩍입니다.", "flash-screen-intent"),
     layout(
-      [fieldBlock("색상", color.root), fieldBlock("시간", durationInput)],
+      [fieldBlock("색상", color.root), fieldBlock("시간 (ms)", durationInput)],
       preview
     )
   );
@@ -824,7 +824,7 @@ function shakeScreenBody(context: CommandEditContext, cmd: M2Command): HTMLEleme
   wrap.append(
     intentCard("화면 흔들기", "카메라 흔들림으로 충격을 표현합니다.", "shake-screen-intent"),
     layout(
-      [fieldBlock("강도", intensity.root), fieldBlock("시간", durationInput)],
+      [fieldBlock("강도", intensity.root), fieldBlock("시간 (ms)", durationInput)],
       preview
     )
   );

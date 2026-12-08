@@ -27,13 +27,22 @@
   .event-editor .event-storyboard-card-cat { font-size: 9px; padding: 0 5px; }
 }
 
-/* 줄 액션 — 평소 숨기고 hover/선택/포커스에서만. 목록 `.cmd-actions` 와 같은 계약. */
+/* 줄 액션 — 평소 숨기고 hover/선택/포커스에서만. 우측 오버레이로 띄워 상세 텍스트 폭을 뺏지 않는다. */
 .event-editor .event-storyboard-row-actions {
   align-items: center;
+  background: color-mix(in srgb, var(--bg-raised) 94%, transparent);
+  border-radius: 6px;
   display: flex;
   gap: 2px;
   opacity: 0;
+  padding: 2px;
+  pointer-events: none;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
   transition: opacity 0.12s;
+  z-index: 2;
 }
 
 .event-editor .event-storyboard-card:hover > .event-storyboard-row-actions,
@@ -43,6 +52,7 @@
 .event-editor .event-storyboard-branch-command.is-selected > .event-storyboard-row-actions,
 .event-editor .event-storyboard-branch-command:focus-within > .event-storyboard-row-actions {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .event-editor .event-storyboard-row-action {

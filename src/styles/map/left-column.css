@@ -107,7 +107,7 @@
   display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 0;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint.has-tile-head {
-  flex: 1 1 auto; height: auto; min-height: 0;
+  flex: 1 1 auto; height: auto; min-height: 0; overflow-y: auto;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-event.has-tile-head { flex: 1 1 auto; height: 100%; min-height: 0; }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.has-tile-head > .palette-smart,
@@ -115,6 +115,9 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.has-tile-head > [data-testid="tile-palette"],
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.has-tile-head > [data-testid="palette-event-pane"] {
   flex: 1 1 0; min-height: 0;
+}
+.editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.has-tile-head > .chipset-sheet:not(.palette-raw-sheet) {
+  min-height: 180px;
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-work-pane.is-paint.has-tile-head > .palette-smart {
   display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden;
@@ -169,7 +172,7 @@
 /* 버튼 줄이기 2회차: 머리의 이름은 글자, 바꾸는 단추는 「전체 ▾」 칸의 한 줄이다. */
 .tile-section-tileset.is-label { cursor: default; }
 .tile-section-tileset.is-label:hover { background: transparent; color: inherit; }
-.tile-view-filters > .tile-section-tileset { align-self: flex-start; margin-left: 0; }
+.tile-view-filters > .tile-section-tileset { align-self: flex-start; margin-left: 0; max-width: 100%; box-sizing: border-box; text-align: left; }
 .tile-view-filters > .tile-section-tileset::before { content: "그림판 바꾸기 · "; }
 .palette-work-pane.is-event > .tile-section-head .tile-section-title {
   align-items: baseline;
@@ -202,7 +205,7 @@
 .tile-view-filters { display: flex; flex-direction: column; gap: 4px; flex: none; padding: 0 2px 4px; }
 .tile-view-filters > .tile-section-settings { align-self: flex-start; }
 .tile-view-filters[hidden] { display: none; }
-.tile-brush-settings { display: flex; flex-direction: column; gap: 4px; flex: none; padding: 4px 2px 6px; border-radius: 8px; background: var(--bg-inset); }
+.tile-brush-settings { display: flex; flex-direction: column; gap: 4px; flex: none; max-height: 220px; overflow-y: auto; scrollbar-width: thin; padding: 4px 2px 6px; border-radius: 8px; background: var(--bg-inset); }
 
 /* 옛 카드는 그림만 보였다. 브러시·낱장 이름은 화면에 남긴다. */
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-card-name { display: none; }
@@ -408,7 +411,10 @@
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chips {
   flex-wrap: nowrap;
   overflow-x: auto;
+  padding-right: 22px;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, var(--black-soft) calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to right, var(--black-soft) calc(100% - 22px), transparent);
 }
 .editor-layout .left-panel-stack[data-testid="left-palette-root"] .palette-smart-chip {
   flex: none;

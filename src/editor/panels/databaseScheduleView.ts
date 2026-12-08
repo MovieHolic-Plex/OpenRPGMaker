@@ -119,7 +119,7 @@ export function renderSchedulesTab(host: HTMLElement, rerender: () => void): voi
     ? makeDetailPane({
         hero: detailHero({
           title: selected.title || "(제목 없음)",
-          eyebrow: `일정표 · ${selected.id}`,
+          eyebrow: "이야기 · 일정표",
           subtitle: "「일정 계획」 명령이 이 표를 화면에 띄우고, 「일정 실행」 명령이 고른 활동의 공통 이벤트를 슬롯 순서대로 부릅니다.",
           tags: [`슬롯 ${selected.slots.length}`, `활동 ${selected.activities.length}`],
           testid: "db-schedule-hero",
@@ -258,7 +258,17 @@ function deleteRow(schedule: ScheduleRecord, rerender: () => void): HTMLElement 
       },
     },
   });
-  return el("div", { class: "db-row", children: [el("span", { class: "db-id", text: schedule.id }), button] });
+  return el("div", {
+    class: "db-row",
+    children: [
+      el("span", {
+        class: "db-ws-usage",
+        text: `슬롯 ${schedule.slots.length}개 · 활동 ${schedule.activities.length}개`,
+        attrs: { title: `내부 ID: ${schedule.id}` },
+      }),
+      button,
+    ],
+  });
 }
 
 function slotsCard(schedule: ScheduleRecord, rerender: () => void): HTMLElement {

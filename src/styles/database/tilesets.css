@@ -50,10 +50,17 @@
 }
 
 .database-modal-body .oprn-tileset-graphic-field {
+  align-items: stretch;
+  display: block;
+  gap: 4px;
+  grid-template-columns: none;
+}
+
+.database-modal-body .oprn-tileset-graphic-row {
   align-items: center;
   display: grid;
-  gap: 4px;
-  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .database-modal-body .oprn-tileset-graphic-value {

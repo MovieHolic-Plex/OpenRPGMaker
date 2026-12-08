@@ -633,11 +633,29 @@ function booleanControl(
   cmd: M2Command,
   spec: M2CommandFieldSpec,
   value: M2CommandValue
-): HTMLInputElement {
+): HTMLElement {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   checkbox.checked = value === true || value === "true";
   checkbox.dataset.testid = `m2-command-${spec.key}-checkbox`;
+  if (cmd.commandId === "m2-212-cutscene-control" && spec.key === "active") {
+    const labelText = el("span", {
+      class: "m2-boolean-hint",
+      text: checkbox.checked
+        ? "켜기 (조작 잠금 · 화면 UI 숨김)"
+        : "끄기 (조작 복구 · 화면 UI 표시)",
+    });
+    checkbox.addEventListener("change", () => {
+      labelText.textContent = checkbox.checked
+        ? "켜기 (조작 잠금 · 화면 UI 숨김)"
+        : "끄기 (조작 복구 · 화면 UI 표시)";
+      updateField(context, cmd, spec.key, checkbox.checked);
+    });
+    return el("label", {
+      class: "m2-boolean-toggle",
+      children: [checkbox, labelText],
+    });
+  }
   checkbox.addEventListener("change", () => updateField(context, cmd, spec.key, checkbox.checked));
   return checkbox;
 }

@@ -427,7 +427,12 @@ export function renderClassicPageTabStrip(
         click: () => {
           const pageId = addEventPage(mapId, ev.id);
           if (pageId) {
-            toast("조건 없는 새 페이지를 기존 승자보다 낮은 우선순위로 추가했어요.", { kind: "info", dedupe: true });
+            toast("조건 없는 새 페이지를 기존 승자보다 낮은 우선순위로 추가했어요.", { kind: "info", dedupe: true, durationMs: 2200 });
+            const stack = typeof document !== "undefined" ? document.querySelector<HTMLElement>(".toast-stack") : null;
+            if (stack && document.body.classList.contains("event-editor-modal-open")) {
+              stack.style.top = "auto";
+              stack.style.bottom = "56px";
+            }
             queueMicrotask(() => focusRenderedPageTab(pageId));
           }
         },

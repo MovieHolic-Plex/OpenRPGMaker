@@ -70,6 +70,7 @@ import {
 } from "@/project/tilesetArtStyleGroup";
 import type { SectionStructureKitDef, TileGraft, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
+import { getLocale, type SupportedLocale } from "@/i18n";
 import { setBrushSettingsOpen } from "@/editor/panels/brushSettingsDisclosure";
 import { toast } from "@/util/toast";
 
@@ -189,10 +190,8 @@ export function smartPaletteInputToken(tileset: TilesetDef): string {
     styleScope,
     sharedPrefabCatalogReady() ? "sharedReady" : "",
     catalogQuery,
-    searchOpen ? "search" : "",
     filterOpen ? "filter" : "",
     favoritesManage ? "manage" : "",
-    menuOpen ? "menu" : "",
     rawSheetOpen ? "raw" : "",
     activeTerrainId ?? "",
     open,
@@ -223,6 +222,24 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     dataset: { testid: "palette-more-menu" },
   });
   menu.hidden = !menuOpen;
+  let headRef: HTMLElement | null = null;
+  const syncMenuOpen = (next: boolean): void => {
+    menuOpen = next;
+    menu.hidden = !next;
+    more.classList.toggle("is-active", next);
+    more.setAttribute("aria-expanded", String(next));
+    clearMenuDismiss();
+    if (next && typeof document !== "undefined") {
+      dismissMenu = (event: Event): void => {
+        const target = event.target;
+        if (target instanceof Node && headRef?.contains(target)) return;
+        syncMenuOpen(false);
+      };
+      queueMicrotask(() => {
+        if (dismissMenu) document.addEventListener("pointerdown", dismissMenu);
+      });
+    }
+  };
   const item = (testId: string, label: string, onClick: () => void, pressed?: boolean): HTMLButtonElement => el("button", {
     class: "palette-more-item" + (pressed ? " is-active" : ""),
     text: label,
@@ -235,7 +252,7 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     dataset: { testid: testId },
     on: {
       click: () => {
-        menuOpen = false;
+        syncMenuOpen(false);
         onClick();
       },
     },
@@ -276,10 +293,14 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     children: [searchIcon()],
     on: {
       click: () => {
-        searchOpen = Boolean(search.hidden);
-        menuOpen = false;
-        onRerender();
-        if (searchOpen) requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[data-testid="palette-catalog-search"]')?.focus());
+        const nextOpen = Boolean(search.hidden);
+        searchOpen = nextOpen;
+        syncMenuOpen(false);
+        search.hidden = !nextOpen && catalogQuery.trim().length === 0;
+        const expanded = !search.hidden;
+        searchButton.classList.toggle("is-active", expanded);
+        searchButton.setAttribute("aria-expanded", String(expanded));
+        if (expanded) requestAnimationFrame(() => search.querySelector<HTMLInputElement>('[data-testid="palette-catalog-search"]')?.focus());
       },
     },
   });
@@ -291,30 +312,22 @@ export function makePaletteContextChrome(tileset: TilesetDef, onRerender: () => 
     on: {
       click: (event) => {
         event.stopPropagation();
-        menuOpen = !menuOpen;
-        onRerender();
+        syncMenuOpen(!menuOpen);
       },
     },
   });
+  const headChildren: HTMLElement[] = view === "tiles"
+    ? [el("span", { class: "palette-head-title", dataset: { testid: "palette-head-title" }, text: `${paletteHeadTitle()} · 낱장` }), searchButton, more, menu]
+    : [searchButton, more, menu];
   const head = el("div", {
     class: "palette-context-head",
     dataset: { testid: "palette-context-head" },
-    children: [searchButton, more, menu],
+    children: headChildren,
   });
+  headRef = head;
   const chrome = el("div", { class: "palette-context-chrome", dataset: { testid: "palette-context-chrome" }, children: [head, search] });
-  clearMenuDismiss();
-  if (menuOpen && typeof document !== "undefined") {
-    dismissMenu = (event: Event): void => {
-      const target = event.target;
-        if (target instanceof Node && head.contains(target)) return;
-      clearMenuDismiss();
-      menuOpen = false;
-      onRerender();
-    };
-    queueMicrotask(() => {
-      if (dismissMenu) document.addEventListener("pointerdown", dismissMenu);
-    });
-  }
+  if (menuOpen) syncMenuOpen(true);
+  else clearMenuDismiss();
   return chrome;
 }
 
@@ -397,6 +410,57 @@ function resolveEffectiveStyleScope(
     : ownCount > 0 ? "map" : "all";
 }
 
+const LOCALIZED_THEME_CHIP_LABELS: Readonly<Record<Exclude<SupportedLocale, "ko">, Readonly<Record<SharedThemeGroupId, string>>>> = {
+  en: {
+    beodeul: "Harbor & Town",
+    interior: "Interior",
+    modern: "Modern",
+    campus: "Campus",
+    jp: "Japan City",
+    joseon: "Joseon",
+    east: "Eastern & Desert",
+    fantasy: "Fantasy",
+    scifi: "Sci-Fi & Steam",
+    "monster-outdoor": "Outdoor",
+    "monster-indoor": "Indoor & Gym",
+    "monster-emerald": "Emerald Tone",
+  },
+  ja: {
+    beodeul: "港・町",
+    interior: "室内・家具",
+    modern: "現代・車両",
+    campus: "学園",
+    jp: "日本の街",
+    joseon: "朝鮮",
+    east: "東洋・砂漠",
+    fantasy: "ファンタジー",
+    scifi: "SF・蒸気",
+    "monster-outdoor": "野外",
+    "monster-indoor": "室内・ジム",
+    "monster-emerald": "エメラルド",
+  },
+  zh: {
+    beodeul: "港镇・村庄",
+    interior: "室内・家具",
+    modern: "现代・车辆",
+    campus: "校园",
+    jp: "日式都市",
+    joseon: "朝鲜",
+    east: "东方・沙漠",
+    fantasy: "奇幻・自然",
+    scifi: "科幻・蒸汽",
+    "monster-outdoor": "野外",
+    "monster-indoor": "室内・道馆",
+    "monster-emerald": "翡翠色调",
+  },
+};
+
+function localizedThemeChipLabel(id: SharedThemeGroupId, fallbackKo: string): string {
+  const locale = getLocale();
+  if (locale === "ko") return fallbackKo;
+  return LOCALIZED_THEME_CHIP_LABELS[locale]?.[id] ?? fallbackKo;
+}
+
 function makeStyleScopeChips(
   style: ArtStyleGroupId,
   effectiveScope: PaletteStyleScope,
@@ -408,12 +472,18 @@ function makeStyleScopeChips(
     attrs: { role: "toolbar", "aria-label": "화풍 테마 범위" },
     dataset: { testid: "palette-style-scope-chips" },
   });
-  const addChip = (id: PaletteStyleScope, label: string, title = label): void => {
+  const localized = getLocale() !== "ko";
+  const addChip = (id: PaletteStyleScope, label: string, title = label, preLocalized = false): void => {
     const selected = effectiveScope === id;
     row.append(el("button", {
       class: "palette-smart-chip" + (selected ? " is-active" : ""),
       text: label,
-      attrs: { type: "button", "aria-pressed": selected ? "true" : "false", title },
+      attrs: {
+        type: "button",
+        "aria-pressed": selected ? "true" : "false",
+        title,
+        ...(preLocalized ? { translate: "no" } : {}),
+      },
       dataset: { testid: `palette-scope-${id}`, paletteScope: id },
       on: {
         click: () => {
@@ -427,7 +497,8 @@ function makeStyleScopeChips(
   if (ownCount > 0) addChip("map", "이 맵", "현재 맵");
   addChip("all", "전체", `${artStyleGroupLabel(style)} 전체`);
   for (const chip of sharedThemeChipsForStyle(style)) {
-    addChip(chip.id, chip.label);
+    const label = localizedThemeChipLabel(chip.id, chip.label);
+    addChip(chip.id, label, label, localized);
   }
   return row;
 }

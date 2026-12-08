@@ -282,7 +282,39 @@ body.has-team-session-bar .relief-bar-dock {
 .relief-bar-mode-label, .relief-bar-action-label { display: none; }
 .relief-bar-mode.is-active .relief-bar-mode-label { display: inline; }
 .relief-bar-labeled-action { width: 34px; min-width: 34px; gap: 5px; padding-inline: 0; }
-.relief-bar-options-toggle { width: auto; min-width: 48px; padding-inline: 8px; font-size: 11px; }
+.relief-bar-options-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  min-width: 58px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-s);
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font: 600 12px/1 var(--font-ui);
+}
+.relief-bar-options-toggle::after {
+  content: "▸";
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.78;
+}
+.relief-bar-options-toggle[aria-expanded="true"]::after {
+  content: "▾";
+}
+.relief-bar-options-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+.relief-bar-options-toggle.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
 .relief-bar-advanced { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-left: 6px; border-left: 1px solid var(--border-default, #dfe2ea); }
 .relief-bar-advanced[hidden] { display: none; }
 
@@ -443,4 +475,13 @@ body.has-team-session-bar .relief-bar-dock {
 .relief-side-panel .relief-bar-context > .relief-bar-group[hidden]:first-child,
 .relief-side-panel .relief-bar-context > [hidden],
 .relief-side-panel [hidden] { display: none; }
+
+/* 다크 모드에서 초록 확인 토스트(되돌리기·다시 실행) 글자·테두리 대비 보강. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .toast.ok {
+    background: color-mix(in srgb, var(--success) 16%, var(--bg-overlay));
+    border-color: color-mix(in srgb, var(--success) 75%, var(--white-soft));
+    color: color-mix(in srgb, var(--success) 28%, var(--white-soft));
+  }
+}
 }
