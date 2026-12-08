@@ -80,7 +80,19 @@ function exitCell(project: Project, map: GameMap, data: Record<string, unknown>)
   return undefined;
 }
 
-function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: string, seed0: number, exits: PlaceSpec["exits"], program?: PlaceSpec["program"]): { map?: GameMap; data: Record<string, unknown>; seed: number; error?: string } {
+function skyFurnishFromSpec(spec?: PlaceSpec): Record<string, unknown> | undefined {
+  if (!spec) return undefined;
+  const zoneAnchors = (spec.zones ?? []).flatMap((z) => z.anchors ?? []);
+  const zoneVignettes = (spec.zones ?? []).flatMap((z) => z.vignettes ?? []);
+  const features = spec.features ?? [];
+  const anchor = zoneAnchors[0];
+  const props = [...zoneAnchors.slice(1), ...zoneVignettes, ...features].filter((s) => typeof s === "string" && s.trim().length > 0);
+  const layout = spec.preset?.trim() || spec.theme?.trim() || undefined;
+  if (!anchor && !props.length && !layout) return undefined;
+  return { ...(anchor ? { anchor } : {}), ...(props.length ? { props } : {}), ...(layout ? { layout } : {}) };
+}
+
+function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: string, seed0: number, exits: PlaceSpec["exits"], program?: PlaceSpec["program"], spec?: PlaceSpec): { map?: GameMap; data: Record<string, unknown>; seed: number; error?: string } {
   const composer = world.composer!, c = kind.compose!;
   const tool = c.tool ?? composer.tool;
   if (tool === "import_region_reference") {
@@ -93,13 +105,18 @@ function compose(run: BuildRun, world: WorldSetting, kind: WorldKind, name: stri
   // 목적표(바깥 장소, 그 종류를 선언한 세계만): 맵 크기는 종류의 고정 크기가 아니라 목적표의 건물 수에서 나오고, 구성기는 그 역할 건물과 채움 집만 놓는다.
   const planned = program && !kind.indoor && world.program?.decl.kinds[c.value] ? program : undefined;
   const size = planned ? world.program!.size(c.value, planned) : { w: c.size[0], h: c.size[1] };
+  const skyFurnish = tool === "compose_sky_island_map" && kind.indoor ? skyFurnishFromSpec(spec) : undefined;
   let mapId: string | undefined;
   let error = "";
   for (let t = 0; t < SEED_TRIES; t++) {
     const seed = (seed0 + t * 97) % 9000 + 1;
     let res;
     // 다른 맵으로 나가는 변(바깥 장소만) — exits 를 받는 구성기가 그 변까지 길을 낸다.
-    const out = { ...(exits?.length && !kind.indoor && composer.exits ? { exits } : {}), ...(planned ? { program: planned } : {}) };
+    const out = {
+      ...(exits?.length && !kind.indoor && composer.exits ? { exits } : {}),
+      ...(planned ? { program: planned } : {}),
+      ...(skyFurnish ? { furnish: skyFurnish } : {}),
+    };
     // 방 구성 도구는 맵을 스스로 만든다(크기는 방 구성이 정한다) — 못 지으면 맵이 남지 않아 씨앗만 바꿔 다시 부른다.
     if (tool === ROOM_PROGRAM_TOOL) res = run.call(tool, { tileset: world.tilesetId, name, layout: { program: c.value, seed } });
     else if (tool === "build_wizarding_space" || tool === "build_gothic_place") {
@@ -156,7 +173,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const { world, kind } = parsed;
   if (previous) return fail(onePassRefusal(spec.name));
   if (!run.ctx.project.tilesets[world.tilesetId]) return fail(`this project has no ${world.tilesetId} chipset — the ${world.name} world cannot be built here.`);
-  const made = compose(run, world, kind, spec.name, spec.salt ?? 1, spec.exits, spec.program);
+  const made = compose(run, world, kind, spec.name, spec.salt ?? 1, spec.exits, spec.program, spec);
   if (!made.map) return fail(`${world.name} ${kind.id} «${spec.name}» could not be composed: ${made.error ?? ""}`);
   const mapId = made.map.id;
   if (made.map.name !== spec.name) run.call("set_map_properties", { mapId, name: spec.name });

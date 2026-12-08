@@ -1,12 +1,12 @@
 // 조수 v2 칩셋 풀 마을 빌더 — 테마 없는 마을 요청이 프로젝트마다 다른 칩셋 마을로 짓게 한다(villageChipsetPool.ts, make_place 가 style "pool:<칩셋>" 을 박는다).
-// 칩셋마다 이미 있는 결정론 구성기를 그대로 부른다: 북방·에도·사막·해적 compose_*_map, 조선 등록 장소 import_region_reference. 새 그림·새 시공기는 없다.
-import { prepareTool } from "@/editor/tools/asyncToolRunner";
+// 칩셋마다 시드 기반 생성기를 부른다: 북방·에도·사막·해적 compose_*_map, 조선 lay_village_canvas(4개 시드 변주 구도).
 import { isPassable } from "@/project/collision";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import type { GameMap, Project } from "@/project/types";
 import { villagePoolEntryByStyle, VILLAGE_POOL_STYLE_PREFIX } from "../../../villageChipsetPool";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
 import { onePassRefusal } from "../onePass";
+import { joseonSeededVillageCanvas } from "./joseonSeededCanvas";
 
 const CREATE_SIZE: Record<string, readonly [number, number]> = { sengoku_edo: [54, 42], desert_east: [48, 36], pirate_isles: [48, 36] };
 /** 해적 군도의 마을은 섬(beach)이다 — 다른 맵으로 나가는 변을 주문받으면 섬에서는 길을 낼 수 없어 큰길이 동서 가장자리에 닿는 항구 마을로 짓는다. */
@@ -29,7 +29,10 @@ function composeArgs(tilesetId: string, mapId: string | undefined, name: string,
     case "sengoku_edo": return { tool: "compose_sengoku_edo_map", args: { mapId, style: "village", seed } };
     case "desert_east": return { tool: "compose_desert_east_map", args: { mapId, kind: "oasis", seed, ...out } };
     case "pirate_isles": return { tool: "compose_pirate_isles_map", args: { mapId, kind: exits.length ? "harbor" : "beach", seed, ...out } };
-    default: return { tool: "import_region_reference", args: { id: "joseon-v20-64x56", name } };
+    default: {
+      const { canvas } = joseonSeededVillageCanvas(seed);
+      return { tool: "lay_village_canvas", args: { canvas, tilesetId: "joseon_baram", name } };
+    }
   }
 }
 
@@ -87,6 +90,5 @@ export const VILLAGE_POOL_BUILDER: PlaceBuilder = {
   id: "village-pool",
   onePass: true,
   accepts: (spec) => spec.type === "village" && !!spec.style?.startsWith(VILLAGE_POOL_STYLE_PREFIX),
-  prepare: async (spec) => { if (spec.style === "pool:joseon_baram") await prepareTool("import_region_reference", { id: "joseon-v20-64x56" }); },
   build,
 };

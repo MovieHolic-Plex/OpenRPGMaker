@@ -538,8 +538,11 @@ function composeUniversity(b: Board, rng: () => number, want: readonly string[])
 }
 
 /** 학교 옥상(rooftop): 흐린 하늘 경계(막힘) + 방수 콘크리트 옥상 바닥 + 북측 높은 철망 펜스 + 남측 파라펫 + 계단실 옥탑(출입문) + 물탱크 + 실외기 + 빗물 웅덩이 + 벤치 + 투광등. */
-function composeRooftop(b: Board): { start: CampusCell; gate: CampusCell[] } {
+function composeRooftop(b: Board, rng: () => number): { start: CampusCell; gate: CampusCell[] } {
   const { W, H } = b;
+  const flipEast = rng() < 0.5;
+  const shiftA = Math.floor(rng() * 3) - 1;
+  const shiftB = Math.floor(rng() * 3) - 1;
   // 바깥 허공을 막힌 흐린 하늘 타일로 채워 옥상 밖으로 걸어 나가는 버그를 원천 차단한다.
   const skyTile = b.pal.tile("roof-sky");
   const fallbackWall = skyTile >= 0 ? skyTile : b.pal.tile("asphalt");
@@ -549,14 +552,16 @@ function composeRooftop(b: Board): { start: CampusCell; gate: CampusCell[] } {
   const roofH = Math.min(H - 6, Math.max(12, H - 6));
   const x0 = Math.floor((W - roofW) / 2);
   const y0 = Math.max(3, Math.floor((H - roofH) / 2));
-  // 4×4 무이음 방수 콘크리트 옥상 바닥 깔기
+  // 4×4 무이음 방수 콘크리트 옥상 바닥 깔기 (시드별 타일 위상 오프셋 적용)
   const floorKit = b.pal.kit("mc-roof-floor-planks");
   const fallbackFloor = b.pal.tile("roof-floor") >= 0 ? b.pal.tile("roof-floor") : b.pal.tile("pave-granite");
+  const phaseX = Math.floor(rng() * 4);
+  const phaseY = Math.floor(rng() * 4);
   for (let y = y0; y < y0 + roofH; y++) {
     for (let x = x0; x < x0 + roofW; x++) {
       const k = y * W + x;
       const tid = floorKit && floorKit.width >= 4 && floorKit.height >= 4
-        ? (floorKit.rows[(y - y0) % floorKit.height]?.tiles[(x - x0) % floorKit.width] ?? fallbackFloor)
+        ? (floorKit.rows[(y - y0 + phaseY) % floorKit.height]?.tiles[(x - x0 + phaseX) % floorKit.width] ?? fallbackFloor)
         : fallbackFloor;
       b.lower[k] = tid;
       b.use[k] = "plaza";
@@ -588,11 +593,10 @@ function composeRooftop(b: Board): { start: CampusCell; gate: CampusCell[] } {
     b.pal.kit("mc-rfp-roof-l") && b.pal.kit("mc-rfp-roof-mA") && b.pal.kit("mc-rfp-roof-r")
     && b.pal.kit("mc-rfp-wall-l") && b.pal.kit("mc-rfp-wall-r") && b.pal.kit("mc-rfp-bay-door")
   );
-  const px = x0 + 2;
   const py = y0 + 1;
-  let pentW = 5;
+  let pentW = (hasBgenV2Pent || hasModularPent) && roofW >= 28 ? 7 : 5;
+  const px = flipEast ? x0 + roofW - pentW - 2 : x0 + 2;
   if (hasBgenV2Pent) {
-    pentW = roofW >= 28 ? 7 : 5;
     const v2KitId = pentW === 7 ? "mc-rfp2-utility-7x4" : "mc-rfp2-standard-5x4";
     const prevAll = b.entranceAll;
     b.entranceAll = true;
@@ -603,7 +607,6 @@ function composeRooftop(b: Board): { start: CampusCell; gate: CampusCell[] } {
     gate.push(acc);
     b.reserve({ x: acc.x - 1, y: acc.y, w: 3, h: 2 });
   } else if (hasModularPent) {
-    pentW = roofW >= 28 ? 7 : 5;
     const roofSeq = pentW === 7
       ? ["mc-rfp-roof-l", "mc-rfp-roof-mB", "mc-rfp-roof-mA", "mc-rfp-roof-mA", "mc-rfp-roof-mB", "mc-rfp-roof-mA", "mc-rfp-roof-r"]
       : ["mc-rfp-roof-l", "mc-rfp-roof-mB", "mc-rfp-roof-mA", "mc-rfp-roof-mA", "mc-rfp-roof-r"];
@@ -647,19 +650,24 @@ function composeRooftop(b: Board): { start: CampusCell; gate: CampusCell[] } {
     gate.push(acc);
     b.reserve({ x: acc.x - 1, y: acc.y, w: 3, h: 2 });
   }
-  // 고가 철골 물탱크(우상단 3×3) + 쌍열 실외기(물탱크 왼쪽·옥탑 오른쪽)
-  b.prop("mc-roof-water-tank", x0 + roofW - 5, y0 + 1, 0, ["plaza"]);
-  b.prop("mc-roof-hvac-unit", x0 + roofW - 8, y0 + 1, 0, ["plaza"]);
-  b.prop("mc-roof-hvac-unit", px + pentW + 1, y0 + 1, 0, ["plaza"]);
+  // 고가 철골 물탱크 + 쌍열 실외기 (옥탑 반대편에 배치해 시드마다 좌우 구도를 바꾼다)
+  const tankX = flipEast ? x0 + 2 : x0 + roofW - 5;
+  const hvacNearTankX = flipEast ? x0 + 6 : x0 + roofW - 8;
+  const hvacNearPentX = flipEast ? px - 3 : px + pentW + 1;
+  b.prop("mc-roof-water-tank", tankX, y0 + 1, 0, ["plaza"]);
+  b.prop("mc-roof-hvac-unit", hvacNearTankX, y0 + 1, 0, ["plaza"]);
+  b.prop("mc-roof-hvac-unit", hvacNearPentX, y0 + 1, 0, ["plaza"]);
   // 방수 철망 투광등 기둥(양쪽 난간 옆)
-  b.prop("mc-roof-bulkhead-light", x0 + 1, y0 + roofH - 4, 0, ["plaza"]);
-  b.prop("mc-roof-bulkhead-light", x0 + roofW - 2, y0 + roofH - 4, 0, ["plaza"]);
-  // 낡은 철제 나무 벤치(남측·동측 휴식 자리)
-  b.prop("mc-roof-bench-weathered", x0 + Math.floor(roofW / 2) - 4, y0 + roofH - 3, 0, ["plaza"]);
-  b.prop("mc-roof-bench-weathered", x0 + roofW - 6, y0 + Math.floor(roofH / 2) + 1, 0, ["plaza"]);
-  // 빗물 웅덩이와 배수구(걸을 수 있는 평면 2×2 — 대결 무대 분위기)
-  b.prop("mc-roof-puddle-drain", x0 + Math.floor(roofW / 2), y0 + Math.floor(roofH / 2) - 1, 0, ["plaza"]);
-  b.prop("mc-roof-puddle-drain", x0 + 4, y0 + roofH - 4, 0, ["plaza"]);
+  b.prop("mc-roof-bulkhead-light", x0 + 1, y0 + roofH - 4 + Math.min(0, shiftA), 0, ["plaza"]);
+  b.prop("mc-roof-bulkhead-light", x0 + roofW - 2, y0 + roofH - 4 + Math.min(0, shiftB), 0, ["plaza"]);
+  // 낡은 철제 나무 벤치(남측·측면 휴식 자리 — 시드별 좌우·위치 변주)
+  const southBenchX = flipEast ? x0 + Math.floor(roofW / 2) + 1 + shiftA : x0 + Math.floor(roofW / 2) - 4 + shiftA;
+  const sideBenchX = flipEast ? x0 + 2 : x0 + roofW - 6;
+  b.prop("mc-roof-bench-weathered", southBenchX, y0 + roofH - 3, 0, ["plaza"]);
+  b.prop("mc-roof-bench-weathered", sideBenchX, y0 + Math.floor(roofH / 2) + 1 + shiftB, 0, ["plaza"]);
+  // 빗물 웅덩이와 배수구(걸을 수 있는 평면 2×2 — 시드별 위치 변주)
+  b.prop("mc-roof-puddle-drain", x0 + Math.floor(roofW / 2) + shiftB, y0 + Math.floor(roofH / 2) - 1 + shiftA, 0, ["plaza"]);
+  b.prop("mc-roof-puddle-drain", flipEast ? x0 + roofW - 6 : x0 + 4, y0 + roofH - 4, 0, ["plaza"]);
   return { start, gate };
 }
 
@@ -677,7 +685,7 @@ export function composeCampus(spec: CampusSpec, pal: CampusPalette): CampusResul
   const r = spec.style === "school"
     ? composeSchool(b, rng, want)
     : spec.style === "rooftop"
-      ? composeRooftop(b)
+      ? composeRooftop(b, rng)
       : composeUniversity(b, rng, want);
   if (spec.style !== "rooftop") {
     b.curbs();

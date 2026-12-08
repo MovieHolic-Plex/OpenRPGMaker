@@ -493,13 +493,16 @@ function programBuilding(tilesetId: string, program: string | undefined): string
   return byBuilding[program] ? program : Object.entries(byBuilding).find(([, maps]) => maps.some((m) => m.map === program))?.[0];
 }
 
-/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
+/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION + 범용 themed 폴백) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
 function programVariation(tilesetId: string, req: LayoutRequest): { v: ModernProgramVariation; k: number; flip: boolean; palette?: Readonly<Record<string, readonly [string, string]>> } | undefined {
   const building = programBuilding(tilesetId, req.program);
   const v = (req.program ? MODERN_PROGRAM_VARIATION[tilesetId]?.[req.program] : undefined)
     ?? (building ? MODERN_PROGRAM_VARIATION[tilesetId]?.[building] : undefined);
-  if (!v) return undefined;
   const k = Math.max(0, Math.floor(req.seed ?? 1) - 1);
+  if (!v) {
+    if (!req.program || k <= 0) return undefined;
+    return { v: { palettes: [] }, k, flip: k % 2 === 1 };
+  }
   const p = k % (v.palettes.length + 1);
   return { v, k, flip: k % 2 === 1, ...(p ? { palette: v.palettes[p - 1] } : {}) };
 }

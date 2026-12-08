@@ -356,7 +356,7 @@ export const FACILITIES_B: readonly FacilityVenue[] = [
         ],
       })),
       R("sx-kitchen", 14, 8, F.small, W.home, {
-        hang: ["m:window-city", "m:wall-clock"],
+        hang: ["m:window-day-park", "m:wall-clock"],
         wall: ["home-sink-counter", "m:kitchen", "m:fridge", "home-washing-machine"],
         at: [
           ["m:chair-wood-e", 2, 5], ["home-dining-set", 3, 5], ["m:chair-wood-w", 5, 5],

@@ -7,7 +7,7 @@ import { applyBlueprintOpening } from "@/editor/tools/blueprintOpening";
 import { carryBuilt } from "../../story/blueprintCarry";
 import { MIN_BLUEPRINT_STEPS, WRITE_BLUEPRINT_SCHEMA, parseBlueprintArgs, stepMixProblems, thinBlueprintReason, walkBlueprint } from "../../story/blueprint";
 import { isEscapeBlueprint } from "../../request/scope";
-import { repairWorldPlaces, worldById, worldPlaceProblems } from "../../place/world";
+import { repairWorldPlaces, worldById, worldKind, worldOf, worldPlaceProblems } from "../../place/world";
 import { BUILD_BLUEPRINT_PATH_SCHEMA } from "../../story/blueprintPath";
 import { keepStepText, pathTextProblems } from "../../story/blueprintPathText";
 import { applyBlueprintHud, fillDialogueContainer, fillPartyLooks } from "../../story/shipLookDefaults";
@@ -149,7 +149,15 @@ export function blueprintVerbs(c: VerbContext) {
       const noClosing = `${noClosingBase}${noOpening}${unknownLook}${lookHint}${adviceNote}${artReminder}`;
       if (world) {
         const unbuilt = (parsed.blueprint.places ?? []).filter((pl) => !blueprintMapFor(env.ctx.project, pl.name));
-        return text({ ok: true, summary: `Blueprint saved (${parsed.blueprint.steps.length} steps · world ${world.name} · ${parsed.blueprint.places?.length ?? 0} places).${worldNotes.length ? ` Code adjusted places: ${worldNotes.join("; ")}.` : ""} ${unbuilt.length ? `Next: build_places once — it builds and links ${unbuilt.length} place(s): ${unbuilt.map((pl) => `«${pl.name}»(${pl.kind})`).join(", ")}. Then build_blueprint_path once (do not write step events one by one with upsert_event).` : "All places are built. Next: build_blueprint_path once."}${assembled.length ? ` Title defaults set from the blueprint: ${assembled.join(" · ")}.` : ""}${noClosing}`, path: walked.lines, open: walked.blockers.slice(0, 8).map((b) => b.message) });
+        const unbuiltOutdoor = world.staticOutdoor
+          ? unbuilt.filter((pl) => !worldKind(world, pl.kind)?.indoor)
+          : [];
+        const nextLine = unbuiltOutdoor.length
+          ? `Next: author each outdoor place uniquely with make_place({spec:{type:"village", name, style:"${world.id === "joseon_baram" ? "joseon" : world.id}"}}) + spec.villageCanvas — ${unbuiltOutdoor.map((pl) => `«${pl.name}»(${pl.kind})`).join(", ")} (static outdoor snapshots are disabled in ${world.name}; build_places will skip them). Once those outdoor maps stand, call build_places once to build and link the indoor rooms onto their doors, then build_blueprint_path once.`
+          : unbuilt.length
+            ? `Next: build_places once — it builds and links ${unbuilt.length} place(s): ${unbuilt.map((pl) => `«${pl.name}»(${pl.kind})`).join(", ")}. Then build_blueprint_path once (do not write step events one by one with upsert_event).`
+            : "All places are built. Next: build_blueprint_path once.";
+        return text({ ok: true, summary: `Blueprint saved (${parsed.blueprint.steps.length} steps · world ${world.name} · ${parsed.blueprint.places?.length ?? 0} places).${worldNotes.length ? ` Code adjusted places: ${worldNotes.join("; ")}.` : ""} ${nextLine}${assembled.length ? ` Title defaults set from the blueprint: ${assembled.join(" · ")}.` : ""}${noClosing}`, path: walked.lines, open: walked.blockers.slice(0, 8).map((b) => b.message) });
       }
       // 새 게임의 첫 초안(MVP): 장소를 모델이 make_place 로 하나씩 짓지 않고 지금 한 번에 짓는다(끝맺음 auto-places · build_blueprint_path 와 같은 빌더).
       // 2026-11-24 draft-10min 실측(판타지 JRPG): 조수가 장소·숲길·이동·사람을 하나씩 지어 청사진 조립까지만 14분이었다.
@@ -184,6 +192,14 @@ export function blueprintVerbs(c: VerbContext) {
       if (session.buildPlaces && walkBlueprint(env.ctx.project).blockers.some((b) => b.id === "blueprint-place-missing")) {
         const built = await session.buildPlaces();
         if (built.length) placesNote = ` Places in the blueprint that had no map were built first: ${built.join(" / ").slice(0, 400)}.`;
+        // staticOutdoor 세계(예: 조선)에서 야외 맵이 아직 안 지어졌으면 경로를 앞 맵에 구겨 넣지 말고 캔버스 안내를 돌려준다.
+        const stillMissing = walkBlueprint(env.ctx.project).blockers.filter((b) => b.id === "blueprint-place-missing");
+        if (stillMissing.length && worldOf(env.ctx.project)?.staticOutdoor) {
+          return text({
+            ok: false,
+            summary: `Path not built yet — ${stillMissing.length} outdoor place(s) in this ${worldOf(env.ctx.project)!.name} blueprint still have no map.${placesNote} Author each missing outdoor map with make_place + spec.villageCanvas first, then call build_places (to auto-link indoor rooms) and build_blueprint_path again.`,
+          });
+        }
       }
       const result = runBlueprintPath(steps);
       return finishContent(id, "build_blueprint_path", params, placesNote ? { ...result, summary: `${result.summary}${placesNote}` } : result);

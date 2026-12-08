@@ -33,9 +33,9 @@ export const VILLAGE_POOL: readonly VillagePoolEntry[] = [
   { tilesetId: "pirate_isles", ko: "열대 섬 해변 마을", v2Style: "pool:pirate_isles",
     recipe: "create_map({name:\"{name}\", tilesetId:\"pirate_isles\", width:48, height:36}) → compose_pirate_isles_map({mapId, kind:\"beach\", seed:{seed}})",
     tools: ["create_map", "compose_pirate_isles_map", "check_reachability", "show_map_region", "set_start_position"] },
-  { tilesetId: "joseon_baram", ko: "조선 마을 20호", v2Style: "pool:joseon_baram",
-    recipe: "import_region_reference({id:\"joseon-v20-64x56\", name:\"{name}\"}) 한 번(맵째 가져온다) — 시작 칸은 가져온 맵의 길 위로 set_start_position",
-    tools: ["import_region_reference", "list_spatial_designs", "check_reachability", "show_map_region", "set_start_position"] },
+  { tilesetId: "joseon_baram", ko: "조선 한옥 마을", v2Style: "pool:joseon_baram",
+    recipe: "read_village_canvas_catalog({tilesetId:\"joseon_baram\"}) → lay_village_canvas({tilesetId:\"joseon_baram\", name:\"{name}\", canvas:{…}}) 로 곡선 길·개울·초가/기와집·숲을 직접 설계(정적 스냅샷 joseon-v20-64x56 은 명시 요청 시에만)",
+    tools: ["read_village_canvas_catalog", "lay_village_canvas", "list_joseon_doors", "link_joseon_interior", "check_reachability", "show_map_region", "set_start_position"] },
 ];
 
 const THEME_TOKENS_KO = [

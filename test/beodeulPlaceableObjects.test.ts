@@ -340,7 +340,7 @@ describe("bundled Beodeul placeable objects", () => {
     const created = runTool(ctx, "create_map", { id: "kr_city", name: "한국 도시", width: 24, height: 18, tilesetId: "modern_city" });
     expect(created.ok, created.summary).toBe(true);
 
-    const listedCafe = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "포룸 카페" });
+    const listedCafe = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "적벽돌 차양 2층 여관" });
     expect(listedCafe.ok, listedCafe.summary).toBe(true);
     const cafeRow = (listedCafe.data as { objects: { id: string; source?: string; sourceTilesetId?: string }[] }).objects[0];
     expect(cafeRow).toMatchObject({ source: "style", sourceTilesetId: "beodeul_city" });

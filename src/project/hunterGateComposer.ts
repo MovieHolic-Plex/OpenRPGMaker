@@ -237,11 +237,24 @@ class StageBoard {
     readonly W: number,
     readonly H: number,
     readonly pal: HunterGatePalette,
+    readonly flipX = false,
   ) {
     this.lower = new Array<number>(W * H).fill(1);
     this.upper = new Array<number>(W * H).fill(-1);
     this.occupied = new Uint8Array(W * H);
     this.keepClear = new Uint8Array(W * H);
+  }
+
+  mx(x: number, w = 1): number {
+    return this.flipX ? this.W - x - w : x;
+  }
+
+  mapCell(pt: HunterGateCell): HunterGateCell {
+    return { x: this.mx(pt.x, 1), y: pt.y };
+  }
+
+  mapRect(r: { x: number; y: number; w: number; h: number }): { x: number; y: number; w: number; h: number } {
+    return { x: this.mx(r.x, r.w), y: r.y, w: r.w, h: r.h };
   }
 
   inBounds(x: number, y: number): boolean {
@@ -280,7 +293,7 @@ class StageBoard {
     return v !== undefined ? v : this.terrainTile(fallbackTerId, x, y);
   }
 
-  reserveRect(x: number, y: number, w: number, h: number): void {
+  private reserveRectRaw(x: number, y: number, w: number, h: number): void {
     for (let yy = y; yy < y + h; yy++) {
       for (let xx = x; xx < x + w; xx++) {
         if (this.inBounds(xx, yy)) {
@@ -290,9 +303,14 @@ class StageBoard {
     }
   }
 
+  reserveRect(x: number, y: number, w: number, h: number): void {
+    this.reserveRectRaw(this.mx(x, w), y, w, h);
+  }
+
   occupyRect(x: number, y: number, w: number, h: number): void {
+    const sx = this.mx(x, w);
     for (let yy = y; yy < y + h; yy++) {
-      for (let xx = x; xx < x + w; xx++) {
+      for (let xx = sx; xx < sx + w; xx++) {
         if (this.inBounds(xx, yy)) {
           this.occupied[this.idx(xx, yy)] = 1;
         }
@@ -334,7 +352,9 @@ class StageBoard {
   stampKit(kitId: string, x: number, y: number, opts?: StampOptions): boolean {
     const full = normKitId(kitId);
     const kit = this.pal.kit(full);
-    if (!kit || !this.canStamp(kit, x, y, opts)) {
+    if (!kit) return false;
+    const px = this.mx(x, kit.width);
+    if (!this.canStamp(kit, px, y, opts)) {
       return false;
     }
 
@@ -342,7 +362,7 @@ class StageBoard {
       const row = kit.rows[ry];
       if (!row) continue;
       for (let rx = 0; rx < kit.width; rx++) {
-        const i = this.idx(x + rx, y + ry);
+        const i = this.idx(px + rx, y + ry);
         const lt = row.tiles[rx] ?? -1;
         const ut = row.upperTiles?.[rx] ?? -1;
         if (lt >= 0) this.lower[i] = lt;
@@ -362,23 +382,23 @@ class StageBoard {
       const doors: HunterGateCell[] = [];
       const access: HunterGateCell[] = [];
       for (let k = 0; k < dw; k++) {
-        const cx = x + dx + k;
+        const cx = px + dx + k;
         doors.push({ x: cx, y: y + dy });
         if (this.inBounds(cx, y + dy + 1)) {
           access.push({ x: cx, y: y + dy + 1 });
         }
       }
       // Keep doorway approach clear (2 rows south of entrance)
-      this.reserveRect(x + dx - 1, y + kit.height, dw + 2, 2);
+      this.reserveRectRaw(px + dx - 1, y + kit.height, dw + 2, 2);
       this.buildings.push({
         kit: full,
         name: BUILDING_KO[full] ?? kit.name ?? full,
-        rect: { x, y, w: kit.width, h: kit.height },
+        rect: { x: px, y, w: kit.width, h: kit.height },
         doors,
         access,
       });
     } else if (mode === "prop") {
-      this.props.push({ kit: full, x, y, w: kit.width, h: kit.height });
+      this.props.push({ kit: full, x: px, y, w: kit.width, h: kit.height });
     }
     return true;
   }
@@ -394,7 +414,7 @@ class StageBoard {
     const kit = this.pal.kit(full);
     if (!kit || widthTiles <= 0 || y0 < 0 || y0 + kit.height > this.H) return;
 
-    let cx = x0;
+    let cx = this.mx(x0, widthTiles);
     let rem = widthTiles;
     while (rem > 0) {
       const span = rem >= kit.width ? kit.width : rem;
@@ -474,7 +494,7 @@ function composeRedGateOutbreak(
           p = !corner;
         }
       }
-      if (p) isPlaza[b.idx(x, y)] = 1;
+      if (p) isPlaza[b.idx(b.mx(x), y)] = 1;
     }
   }
 
@@ -514,11 +534,23 @@ function composeRedGateOutbreak(
     }
     return undefined;
   };
-  placeSkylineSlot(["hg-bgen-manacore-skybridge-labs", "hg-bld-awakening-clinic"], ox(2));
-  placeSkylineSlot(["hg-bgen-awakener-association-hq", "hg-bld-hunter-assoc-hq"], ox(18));
-  placeSkylineSlot(["hg-bgen-raid-guild-canopy-hall", "hg-bgen-artifact-auction-arcade", "hg-bld-top-guild-tower"], ox(34));
-  placeSkylineSlot(["hg-bld-mana-crystal-exchange"], ox(12));
-  placeSkylineSlot(["hg-bld-artifact-armory-shop"], ox(42));
+  const preferArcade = seed !== 1 && rng() < 0.5;
+  const guildHallCands = preferArcade
+    ? ["hg-bgen-artifact-auction-arcade", "hg-bgen-raid-guild-canopy-hall", "hg-bld-top-guild-tower"]
+    : ["hg-bgen-raid-guild-canopy-hall", "hg-bgen-artifact-auction-arcade", "hg-bld-top-guild-tower"];
+  const skylineGroups: readonly (readonly string[])[] = [
+    ["hg-bgen-manacore-skybridge-labs", "hg-bld-awakening-clinic"],
+    ["hg-bgen-awakener-association-hq", "hg-bld-hunter-assoc-hq"],
+    guildHallCands,
+  ];
+  const skylineRot = seed === 1 ? 0 : Math.floor(rng() * 3);
+  const skylineSlots = [ox(2), ox(18), ox(34)];
+  for (let i = 0; i < skylineSlots.length; i++) {
+    placeSkylineSlot(skylineGroups[(i + skylineRot) % skylineGroups.length]!, skylineSlots[i]!);
+  }
+  const swapSideShops = seed !== 1 && rng() < 0.5;
+  placeSkylineSlot([swapSideShops ? "hg-bld-artifact-armory-shop" : "hg-bld-mana-crystal-exchange"], ox(12));
+  placeSkylineSlot([swapSideShops ? "hg-bld-mana-crystal-exchange" : "hg-bld-artifact-armory-shop"], ox(42));
 
   // Boulevard Golden Ginkgo Trees & Hunter Rank Leaderboard Kiosks on North Promenade
   const northDecor: readonly { kit: string; x: number; y: number }[] = [
@@ -548,10 +580,14 @@ function composeRedGateOutbreak(
   }
 
   // 4. Central & Southern Rift Outbreak Containment Zone
-  // 4a. Epicenter S-Rank Crimson Red Gate (`6x6`) placed first so it never drops out
+  // 4a. Epicenter S-Rank Crimson Red Gate (`6x6`) & East A-Rank Blue Gate (`5x5`) — swap positions on varied seeds
+  const swapGates = seed !== 1 && rng() < 0.5;
+  const gateDy = seed === 1 ? 0 : Math.floor(rng() * 3) - 1;
   const redGateX = ox(22);
-  const redGateY = plazaTopY + 5; // y = 26
-  b.stampKit("hg-str-red-gate-srank", redGateX, redGateY);
+  const redGateY = plazaTopY + 5 + gateDy; // y = 26
+  const centerGateKit = swapGates ? "hg-str-blue-gate-arank" : "hg-str-red-gate-srank";
+  const eastGateKit = swapGates ? "hg-str-red-gate-srank" : "hg-str-blue-gate-arank";
+  b.stampKit(centerGateKit, redGateX, redGateY);
 
   // 4b. West Tactical Raid Command Outpost Bunker + Supply Pallet Depot
   const bunkerX = plazaLeftX + 1;
@@ -585,10 +621,10 @@ function composeRedGateOutbreak(
     b.stampKit("hg-prop-portable-floodlight", lx, ly);
   }
 
-  // 4c. East Resonance A-Rank Blue Gate (`5x5`) + Twin Pylons + Floodlights + Supply Pallet
-  const blueGateX = ox(36);
-  const blueGateY = plazaTopY + 4; // y = 25
-  b.stampKit("hg-str-blue-gate-arank", blueGateX, blueGateY);
+  // 4c. East Resonance Gate (`5x5` or `6x6`) + Twin Pylons + Floodlights + Supply Pallet
+  const blueGateX = ox(swapGates ? 35 : 36);
+  const blueGateY = plazaTopY + 4 - gateDy; // y = 25
+  b.stampKit(eastGateKit, blueGateX, blueGateY);
   b.stampKit("hg-str-mana-suppression-pylon", blueGateX - 3, blueGateY - 1);
   b.stampKit("hg-str-mana-suppression-pylon", blueGateX + 6, blueGateY - 1);
   b.stampKit("hg-prop-portable-floodlight", blueGateX - 2, blueGateY + 5);
@@ -612,21 +648,21 @@ function composeRedGateOutbreak(
     {
       id: "hunter_skyline",
       name: "대한헌터협회·성진길드 스카이라인 대로",
-      rect: { x: 0, y: 0, w: W, h: northSidewalkEndY + 1 },
+      rect: b.mapRect({ x: 0, y: 0, w: W, h: northSidewalkEndY + 1 }),
     },
     {
       id: "red_gate_cordon",
       name: "S급 레드게이트·A급 블루게이트 합동 봉쇄 광장",
-      rect: {
+      rect: b.mapRect({
         x: plazaLeftX,
         y: plazaTopY,
         w: plazaRightX - plazaLeftX + 1,
         h: plazaBotY - plazaTopY + 1,
-      },
+      }),
     },
   );
 
-  return { x: centerEntryX + 1, y: mainRoadStartY + 2 };
+  return b.mapCell({ x: centerEntryX + 1, y: mainRoadStartY + 2 });
 }
 
 // ============================================================================
@@ -693,7 +729,7 @@ function composeAbyssBossRaid(
         m = "void";
       }
 
-      mat[b.idx(x, y)] = m;
+      mat[b.idx(b.mx(x), y)] = m;
     }
   }
 
@@ -727,7 +763,12 @@ function composeAbyssBossRaid(
 
   // 1. Stamp East & West Ancient Rune Stone Bridges (`hg-dng-abyss-bridge-h`, 5x3)
   // Left abutment dx=0 sits on West slate bank, dx=1..3 span 3-tile void chasm, dx=4 lands on Island slate bank!
-  const bridgeY = southVoidY0 - 6; // y = 21 when H=40
+  const bridgeShift = seed === 1 ? 0 : Math.floor(rng() * 3) - 1;
+  const swapVeins = seed !== 1 && rng() < 0.5;
+  const chestLeft = seed !== 1 && rng() < 0.5;
+  const westVein = swapVeins ? "hg-dng-mana-vein-crimson" : "hg-dng-mana-vein-blue";
+  const eastVein = swapVeins ? "hg-dng-mana-vein-blue" : "hg-dng-mana-vein-crimson";
+  const bridgeY = southVoidY0 - 6 + bridgeShift; // y = 21 when H=40
   b.stampKit("hg-dng-abyss-bridge-h", westVoidX0 - 1, bridgeY, {
     ignoreKeepClear: true,
   });
@@ -763,7 +804,7 @@ function composeAbyssBossRaid(
   b.stampKit("hg-dng-ancient-statue-knight", islandX1 - 4, 4); // 28..31, y=4..8
 
   // Mythic Boss Rune Chest & Skill Stone (`3x2`) beside the Monarch's dais
-  b.stampKit("hg-dng-boss-chest-mythic", throneX + 6, 9); // 27..29, y=9..10
+  b.stampKit("hg-dng-boss-chest-mythic", chestLeft ? throneX - 3 : throneX + 6, 9);
 
   // Twin Glowing Rune Pillar Pairs (`4x4`) + Blue-Flame Braziers (`2x3`) framing the Boss Nave
   b.stampKit("hg-dng-rune-pillar-pair", islandX0 + 1, 11); // 16..19, y=11..14
@@ -778,39 +819,39 @@ function composeAbyssBossRaid(
     ignoreKeepClear: true,
   }); // 22..25, y=15..18
   b.stampWallSpan("hg-in-wall-dungeon", throneX + 5, gateBaseY - 2, 4); // 26..29, y=16..18 (flush right of portcullis!)
-  b.stampKit("hg-dng-mana-vein-blue", islandX0, gateBaseY - 2); // 15..17, y=16..18 seals west chasm rim
-  b.stampKit("hg-dng-mana-vein-crimson", islandX1 - 2, gateBaseY - 2); // 30..32, y=16..18 seals east chasm rim
+  b.stampKit(westVein, islandX0, gateBaseY - 2); // 15..17, y=16..18 seals west chasm rim
+  b.stampKit(eastVein, islandX1 - 2, gateBaseY - 2); // 30..32, y=16..18 seals east chasm rim
 
   // Citadel Forecourt Sentinel Braziers & Vanguard Fallen Gear
   b.stampKit("hg-dng-blue-flame-brazier", throneX - 2, gateBaseY + 1); // 19..20, y=19..21
   b.stampKit("hg-dng-blue-flame-brazier", throneX + 6, gateBaseY + 1); // 27..28, y=19..21
   b.stampKit("hg-dng-fallen-hunter-gear", throneX, southVoidY0 - 3); // 21..23, y=24..25
 
-  // 3. West Blue Mana Crystal Mining Chamber & Outer Cavern Veins
+  // 3. West Mana Crystal Mining Chamber & Outer Cavern Veins
   const dyJitter = seed === 1 ? 0 : rng() < 0.5 ? 0 : 1;
-  b.stampKit("hg-dng-mana-vein-blue", 2, 3);
-  b.stampKit("hg-dng-mana-vein-blue", 6, 2);
-  b.stampKit("hg-dng-mana-vein-blue", 4, 10 + dyJitter);
+  b.stampKit(westVein, 2, 3);
+  b.stampKit(westVein, 6, 2);
+  b.stampKit(westVein, 4, 10 + dyJitter);
   b.stampKit("hg-dng-mining-ore-cart", 8, 11);
-  b.stampKit("hg-dng-mana-vein-blue", 3, 16);
+  b.stampKit(westVein, 3, 16);
   b.stampKit("hg-dng-mining-ore-cart", 7, 17);
   b.stampKit("hg-dng-blue-flame-brazier", westVoidX0 - 4, bridgeY - 3);
-  b.stampKit("hg-dng-mana-vein-blue", 4, bridgeY + 5);
+  b.stampKit(westVein, 4, bridgeY + 5);
   b.stampKit("hg-dng-fallen-hunter-gear", 8, bridgeY + 7);
-  b.stampKit("hg-dng-mana-vein-blue", 2, H - 5);
+  b.stampKit(westVein, 2, H - 5);
 
-  // 4. East Crimson Blood-Mana Mining Chamber & Outer Cavern Veins
+  // 4. East Blood-Mana Mining Chamber & Outer Cavern Veins
   const ex = eastVoidX0 + 3; // 36
-  b.stampKit("hg-dng-mana-vein-crimson", W - 9, 2);
-  b.stampKit("hg-dng-mana-vein-crimson", W - 5, 3);
-  b.stampKit("hg-dng-mana-vein-crimson", W - 7, 10 + dyJitter);
+  b.stampKit(eastVein, W - 9, 2);
+  b.stampKit(eastVein, W - 5, 3);
+  b.stampKit(eastVein, W - 7, 10 + dyJitter);
   b.stampKit("hg-dng-mining-ore-cart", ex + 1, 11);
-  b.stampKit("hg-dng-mana-vein-crimson", W - 6, 16);
+  b.stampKit(eastVein, W - 6, 16);
   b.stampKit("hg-dng-mining-ore-cart", ex + 2, 17);
   b.stampKit("hg-dng-blue-flame-brazier", ex + 2, bridgeY - 3);
-  b.stampKit("hg-dng-mana-vein-crimson", W - 7, bridgeY + 5);
+  b.stampKit(eastVein, W - 7, bridgeY + 5);
   b.stampKit("hg-dng-fallen-hunter-gear", ex + 1, bridgeY + 7);
-  b.stampKit("hg-dng-mana-vein-crimson", W - 5, H - 5);
+  b.stampKit(eastVein, W - 5, H - 5);
 
   // 5. South Entrance Return Waystone Sanctum
   const wayY = southVoidY0 + 6; // y = 33 when H=40
@@ -825,26 +866,26 @@ function composeAbyssBossRaid(
     {
       id: "boss_sanctum",
       name: "심연 군주 흑요석 왕좌 성소",
-      rect: { x: islandX0, y: 1, w: islandX1 - islandX0 + 1, h: gateBaseY },
+      rect: b.mapRect({ x: islandX0, y: 1, w: islandX1 - islandX0 + 1, h: gateBaseY }),
     },
     {
       id: "west_blue_mine",
       name: "청색 고순도 마정석 채굴 갱도",
-      rect: { x: 2, y: 9, w: westVoidX0 - 2, h: H - 15 },
+      rect: b.mapRect({ x: 2, y: 9, w: westVoidX0 - 2, h: H - 15 }),
     },
     {
       id: "east_crimson_mine",
       name: "적색 혈마석 광맥 갱도",
-      rect: { x: ex, y: 9, w: W - ex - 2, h: H - 15 },
+      rect: b.mapRect({ x: ex, y: 9, w: W - ex - 2, h: H - 15 }),
     },
     {
       id: "waystone_entrance",
       name: "던전 귀환 비석 입구 광장",
-      rect: { x: 8, y: southVoidY0 + 3, w: W - 16, h: H - southVoidY0 - 4 },
+      rect: b.mapRect({ x: 8, y: southVoidY0 + 3, w: W - 16, h: H - southVoidY0 - 4 }),
     },
   );
 
-  return { x: wayX + 1, y: Math.min(H - 2, wayY + 3) };
+  return b.mapCell({ x: wayX + 1, y: Math.min(H - 2, wayY + 3) });
 }
 
 // ============================================================================
@@ -883,12 +924,12 @@ function composeGuildAwakeningHq(
 
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
-      const i = b.idx(x, y);
+      const i = b.idx(b.mx(x), y);
       if (isSolidShell(x, y)) {
-        b.lower[i] = b.terrainTile("hg-ter-abyss-slate", x, y);
+        b.lower[i] = b.terrainTile("hg-ter-abyss-slate", b.mx(x), y);
         b.occupied[i] = 1;
       } else {
-        b.lower[i] = b.terrainTile("hg-ter-guild-marble", x, y);
+        b.lower[i] = b.terrainTile("hg-ter-guild-marble", b.mx(x), y);
       }
     }
   }
@@ -972,36 +1013,36 @@ function composeGuildAwakeningHq(
     {
       id: "reception_quest_hall",
       name: "헌터 협회 접수처·토벌 의뢰 홀",
-      rect: { x: inX0, y: upperWallY + 3, w: southDivX - inX0, h: H - upperWallY - 4 },
+      rect: b.mapRect({ x: inX0, y: upperWallY + 3, w: southDivX - inX0, h: H - upperWallY - 4 }),
     },
     {
       id: "mana_awakening_chamber",
       name: "마력 각성 등급 심사·DPS 측정실",
-      rect: { x: inX0, y: 3, w: midDivX - inX0, h: upperWallY - 3 },
+      rect: b.mapRect({ x: inX0, y: 3, w: midDivX - inX0, h: upperWallY - 3 }),
     },
     {
       id: "srank_vault_medical",
       name: "S급 아티팩트 보관고·마나 재생 치료실",
-      rect: {
+      rect: b.mapRect({
         x: midDivX + 2,
         y: 3,
         w: inX1 - (midDivX + 2) + 1,
         h: upperWallY - 3,
-      },
+      }),
     },
     {
       id: "raid_briefing_suite",
       name: "레드게이트 공격대 브리핑·길드마스터 집무실",
-      rect: {
+      rect: b.mapRect({
         x: bx0,
         y: eastWallY + 3,
         w: inX1 - bx0 + 1,
         h: H - eastWallY - 4,
-      },
+      }),
     },
   );
 
-  return { x: mainExitX, y: H - 2 };
+  return b.mapCell({ x: mainExitX, y: H - 2 });
 }
 
 export function composeHunterGate(
@@ -1030,8 +1071,9 @@ export function composeHunterGate(
   const H = Math.max(min.h, Math.floor(spec.height ?? def.h));
   const seed = (spec.seed ?? 1) | 0;
   const rng = mulberry(seed);
+  const flipX = seed !== 1 && rng() < 0.5;
 
-  const board = new StageBoard(W, H, pal);
+  const board = new StageBoard(W, H, pal, flipX);
   let start: HunterGateCell;
   if (style === "red_gate_outbreak") {
     start = composeRedGateOutbreak(board, seed, rng);

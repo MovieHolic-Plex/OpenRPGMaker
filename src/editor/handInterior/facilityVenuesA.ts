@@ -420,7 +420,10 @@ export const FACILITIES_A: readonly FacilityVenue[] = [
         at: [
           ["shop-peg-wall", 0, 2], ["shop-peg-wall", 4, 2], ["shop-peg-wall", 8, 2], ["shop-peg-wall", 11, 2],
           ["shop-peg-wall", 17, 2], ["shop-peg-wall", 21, 2], ["shop-peg-wall", 25, 2], ["mart-drink-open", 28, 2],
-          ...[1, 5, 9, 18, 22, 26].flatMap((x) => [["mci-gondola", x, 4] as const, ["mci-gondola", x, 6] as const]),
+          ...[1, 5, 9, 18, 22, 26].flatMap((x, i) => [
+            [(["mci-gondola-snacks", "mci-gondola", "mci-gondola-bento"] as const)[i % 3]!, x, 4] as const,
+            [(["mci-gondola", "mci-gondola-bento", "mci-gondola-snacks"] as const)[i % 3]!, x, 6] as const,
+          ]),
           ["m:counter-register", 2, 8], ["m:basket-stack", 8, 8], ["m:basket-stack", 20, 8], ["m:counter-register", 24, 8],
         ],
       }),
@@ -454,7 +457,7 @@ export const FACILITIES_A: readonly FacilityVenue[] = [
     open: [["fl-shop", "fl-cooler"]],
     rooms: [
       R("fl-greenhouse", 12, 7, F.small, W.tile, {
-        hang: ["m:window-city", "m:window-city"],
+        hang: ["m:window-sakura", "m:window-sakura"],
         wall: ["shop-flower-cooler", "shop-flower-cooler", "shop-flower-cooler"],
         grid: [["mart-flower-buckets", 2, 4, 4, 2, 2, 2]],
       }),

@@ -160,13 +160,13 @@ export const VILLAGE_TYPES: readonly VillageType[] = [
 
   // ── 동아시아 옛날 ──
   T({ id: "joseon-village", ko: "조선 마을", era: "eastasia", chipset: "joseon_baram", status: "ready",
-    recipe: "import_region_reference({id:\"joseon-v20-64x56\"}) — 조선 마을 20호(관아·초가·기와집·강·물레방아)를 맵째 가져와 고친다",
+    recipe: "read_village_canvas_catalog({tilesetId:\"joseon_baram\"}) → lay_village_canvas({tilesetId:\"joseon_baram\", canvas:{…}}) 로 주제에 맞는 조선 마을(곡선 흙길·개울/다리·초가/기와집·논·숲)을 직접 설계한다(정적 스냅샷 joseon-v20-64x56 복붙은 명시 요청 시에만)",
     keywords: ["조선 마을", "조선 시대 마을", "조선 동네", "조선촌", "한옥 마을", "사극 마을", "바람의 나라 마을", "양반 마을", "초가 마을", "joseon village"] }),
   T({ id: "joseon-market", ko: "조선 장터 마을", era: "eastasia", chipset: "joseon_baram", status: "ready",
-    recipe: "import_region_reference({id:\"joseon-v20-64x56\"}) → dress_joseon_market({mapId}) 한 번 — 다리 앞 우물 마당·큰길가에 좌판 덩이(통행 유지). 좌판을 stamp_object 로 하나씩 흩어 찍지 않는다",
+    recipe: "lay_village_canvas({tilesetId:\"joseon_baram\", canvas:{…}}) 로 장터 광장·좌판(jb-market_stall·_cloth·_pots)·주막·관아·큰길을 직접 설계한다(기존 맵에 좌판만 보태려면 dress_joseon_market({mapId}) 한 번)",
     keywords: ["조선 장터", "조선 시대 장터", "조선 시장", "조선 저자", "한옥 장터", "사극 장터", "양반 장터", "오일장", "저잣거리"] }),
   T({ id: "joseon-walled-city", ko: "조선·고구려 성곽 도시", era: "eastasia", chipset: "joseon_baram", status: "ready",
-    recipe: "import_region_reference({id:\"gungnae-96x96\"}) — 국내성(성벽·성문·궁·민가)을 맵째 가져온다(원작 규모는 gungnae-full-200x208)",
+    recipe: "lay_village_canvas({tilesetId:\"joseon_baram\", canvas:{wallRings:[{style:\"fort\", gate:{kitId:\"jb-gungnae_gate_great_8\"}}], …}}) 로 성곽 도성을 직접 설계한다 — 사용자가 '국내성 그대로'를 명시할 때만 import_region_reference({id:\"gungnae-96x96\"})",
     keywords: ["국내성", "고구려 도성", "고구려 성", "고구려 도시", "조선 성곽", "조선 도성", "조선 읍성", "읍성", "도성 마을", "한양 도성"] }),
   T({ id: "castle-town-edo", ko: "일본 성하마을", era: "eastasia", chipset: "sengoku_edo", status: "ready",
     recipe: "create_map({tilesetId:\"sengoku_edo\"}) → compose_sengoku_edo_map({style:\"castle_town\"})",

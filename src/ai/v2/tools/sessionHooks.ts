@@ -8,6 +8,7 @@ import type { PlaceBuildResult, PlaceRecord, PlaceSpec, Side } from "../shared/t
 import type { Project } from "@/project/types";
 import { DEAD_END_PREFIX } from "../place/deadEndRoads";
 import { blueprintMapFor } from "../story/blueprintPathNames";
+import { walkBlueprint } from "../story/blueprint";
 import { populateWorldPlace } from "../place/worldPopulate";
 import { planPrograms, programGaps, roleDoors, roomBehind } from "../place/program";
 import { layProgramRooms } from "../place/programRooms";
@@ -26,6 +27,15 @@ import type { VerbContext } from "./context";
 export function installSessionHooks(c: VerbContext) {
   const { env, session, task, run, runBlueprintPath, linkChild } = c;
   session.buildPath = async (why: string) => {
+    const world = worldOf(env.ctx.project);
+    if (world?.staticOutdoor) {
+      const stillMissing = walkBlueprint(env.ctx.project).blockers.filter((b) => b.id === "blueprint-place-missing");
+      if (stillMissing.length) {
+        const summary = `Path not built yet — ${stillMissing.length} outdoor place(s) in this ${world.name} blueprint still have no map. Author each missing outdoor map with make_place + spec.villageCanvas first, then call build_places and build_blueprint_path again.`;
+        recordWrite(env, run, `auto-path-${Date.now()}`, "build_blueprint_path", { auto: why }, false, summary, {});
+        return { ok: false, summary };
+      }
+    }
     const before = env.ctx.project;
     const result = runBlueprintPath([]);
     recordWrite(env, run, `auto-path-${Date.now()}`, "build_blueprint_path", { auto: why }, result.ok, result.summary, { eventIds: result.eventIds });
@@ -172,6 +182,19 @@ export function installSessionHooks(c: VerbContext) {
           untyped.push(name);
           continue;
         }
+        // 정적 야외 스냅샷 복붙 배제(조선 등 staticOutdoor 세계): 야외 장소는 고정 .oprn.json 스냅샷을 자동으로 복붙하지 않고
+        // LLM 이 make_place(spec.villageCanvas) 로 주제에 맞게 직접 설계한다. 실내 방은 바깥 야외 맵이 선 뒤 문에 자동 연결된다.
+        if (world?.staticOutdoor && kind && !kind.indoor) {
+          const styleId = world.id === "joseon_baram" ? "joseon" : world.id;
+          notes.push(`「${name}」은 정적 야외 스냅샷 복붙이 비활성화되어 자동으로 깔지 않았다 — make_place({spec:{type:"village", name:"${name}", style:"${styleId}"}}) 로 카탈로그를 받고 spec.villageCanvas 로 직접 설계한 뒤 build_places 를 다시 불러 실내를 문에 잇는다.`);
+          untyped.push(name);
+          continue;
+        }
+        if (world?.staticOutdoor && kind?.indoor && !fromMap && !outdoors.length) {
+          notes.push(`「${name}」 실내는 바깥 야외 맵을 spec.villageCanvas 로 먼저 지은 뒤 build_places 를 다시 부르면 건물 문에 자동 연결된다.`);
+          untyped.push(name);
+          continue;
+        }
         // 세계 구성기 방은 구성기가 짠다.
         const designedAuto = composed ? { spec: spec0, notes: [] as string[] } : await designMissingRooms(env, spec0, `청사진 장소 「${name}」 자동 짓기`);
         let spec = designedAuto.spec;
@@ -255,13 +278,26 @@ export function installSessionHooks(c: VerbContext) {
       if (spot && run.call("set_start_position", { mapId: firstMap.id, x: spot.x, y: spot.y }).ok) notes.push(`시작을 첫 장소 「${firstMap.name}」로 옮김`);
     }
     // 위험한 종류(★)의 세계 장소에 보이는 적·보물상자 — 잇기가 끝난 뒤에(이동 칸 자리를 피한다). 이미 둔 맵은 건너뛴다.
-    if (world) for (const [mapId, rec] of session.places) {
-      const kind = rec.builder === "world" ? worldKind(world, String((rec.result.state as { kind?: string } | undefined)?.kind ?? "")) : undefined;
-      if (!kind?.danger || !env.ctx.project.maps[mapId] || session.stockedPlaces.has(mapId)) continue;
-      session.stockedPlaces.add(mapId);
-      const placed = populateWorldPlace(run, mapId, rec.result.entrance, rec.spec.salt ?? 1, (gap) => session.missingArt.add(gap));
-      if (placed) notes.push(placed);
-      await yieldToLoop();
+    // staticOutdoor 세계(예: 조선)의 야외 캔버스 맵은 builder === "joseon" 으로 기록되므로 청사진 places[].kind 로도 위험 종류를 확인한다.
+    if (world) {
+      const bpPlaces = env.ctx.project.gameBlueprint?.places ?? [];
+      for (const [mapId, rec] of session.places) {
+        const map = env.ctx.project.maps[mapId];
+        if (!map || session.stockedPlaces.has(mapId)) continue;
+        const stateKind = rec.builder === "world" ? String((rec.result.state as { kind?: string } | undefined)?.kind ?? "") : "";
+        const bpKind = !stateKind
+          ? bpPlaces.find((p) => {
+            const k = sameKey(p.name);
+            return (map.name && sameKey(map.name) === k) || (rec.spec.name && sameKey(rec.spec.name) === k);
+          })?.kind ?? ""
+          : "";
+        const kind = worldKind(world, stateKind || bpKind);
+        if (!kind?.danger) continue;
+        session.stockedPlaces.add(mapId);
+        const placed = populateWorldPlace(run, mapId, rec.result.entrance, rec.spec.salt ?? 1, (gap) => session.missingArt.add(gap));
+        if (placed) notes.push(placed);
+        await yieldToLoop();
+      }
     }
     // 옮긴 조사 이벤트를 이름이 가리키는 물건(책상·쪽지…)·문 그림 칸으로 — 빈 맵에서는 물건이 없어 아무 칸이었다.
     // 시작이 새 방으로 옮겨진 뒤에 돈다(걸어 닿는지는 시작점에서 잰다).

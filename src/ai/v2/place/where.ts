@@ -56,11 +56,20 @@ const DECLARED_EXACT: Readonly<Record<string, "road" | "door" | "stairs">> = {
   road: "road",
   street: "road",
   path: "road",
+  길: "road",
+  도로: "road",
   door: "door",
+  문: "door",
   stair: "stairs",
   stairs: "stairs",
+  계단: "stairs",
 };
-const declaredKind = (word: string): "road" | "door" | "stairs" | undefined => DECLARED_EXACT[word.trim().toLowerCase()];
+const declaredKind = (word: string): "road" | "door" | "stairs" | undefined => {
+  const k = word.trim().toLowerCase();
+  if (DECLARED_EXACT[k]) return DECLARED_EXACT[k];
+  if (/(?:^|\s)길$/u.test(k)) return "road";
+  return undefined;
+};
 
 function roomsOf(map: GameMap): RoomRect[] {
   const locs = (map.locations ?? []) as unknown as { name?: string; x?: number; y?: number; w?: number; h?: number; tags?: string[] }[];
@@ -122,27 +131,50 @@ const EXPLICIT_WALLS: Readonly<Record<string, Side>> = {
   "south wall": "south",
   "east wall": "east",
   "west wall": "west",
+  "북쪽 벽": "north",
+  "남쪽 벽": "south",
+  "동쪽 벽": "east",
+  "서쪽 벽": "west",
+  북벽: "north",
+  남벽: "south",
+  동벽: "east",
+  서벽: "west",
 };
 
 const DOOR_SUFFIXES = [" 문 앞", " 문앞", "문 앞", "문앞", " door front", " front door", " door", " 입구"] as const;
+const NEAR_SUFFIXES: readonly (readonly [string, "side" | "front" | "back" | "near"])[] = [
+  [" 옆", "side"],
+  [" 앞", "front"],
+  [" 뒤", "back"],
+  [" 근처", "near"],
+  [" 곁", "near"],
+  [" beside", "side"],
+  [" next to", "side"],
+];
 
 function parseWhere(map: GameMap, word: string | undefined): WhereIntent {
   const raw = (word ?? "").trim();
   const w = raw.toLowerCase();
   if (!w) return { kind: "default" };
-  if (w === "entrance" || w === "gate") return { kind: "entrance" };
-  if (w === "plaza") return { kind: "plaza" };
+  if (w === "entrance" || w === "gate" || w === "입구" || w === "성문") return { kind: "entrance" };
+  if (w === "plaza" || w === "광장") return { kind: "plaza" };
   if (w === "door" || w === "문 앞" || w === "문앞") return { kind: "door" };
-  if (w === "side") return { kind: "side" };
-  if (w === "corner") return { kind: "corner" };
-  if (w === "window") return { kind: "window" };
-  if (w === "center" || w === "centre" || w === "middle") return { kind: "center" };
+  if (w === "side" || w === "한쪽" || w === "벽 쪽" || w === "벽쪽") return { kind: "side" };
+  if (w === "corner" || w === "구석") return { kind: "corner" };
+  if (w === "window" || w === "창가" || w === "창문 앞" || w === "창 옆") return { kind: "window" };
+  if (w === "center" || w === "centre" || w === "middle" || w === "가운데" || w === "중앙") return { kind: "center" };
   const wall = EXPLICIT_WALLS[w];
   if (wall) return { kind: "wall", wall };
   for (const suf of DOOR_SUFFIXES) {
     if (w.endsWith(suf)) {
       const prefix = raw.slice(0, raw.length - suf.length).trim();
       return prefix ? { kind: "door", building: prefix } : { kind: "door" };
+    }
+  }
+  for (const [suf, relation] of NEAR_SUFFIXES) {
+    if (w.endsWith(suf) && raw.length > suf.length) {
+      const obj = raw.slice(0, raw.length - suf.length).trim();
+      if (obj) return { kind: "near", object: obj.toLowerCase(), relation };
     }
   }
   const rooms = roomsOf(map);

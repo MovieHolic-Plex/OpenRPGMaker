@@ -1,0 +1,508 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-int-exp-2026-12-08",
+ "owner": "상시 오너 면제(AGENTS.md 2026-11-12: '구워도 되고 앞으로는 전부 오너 면제다') + 사용자 대화 직접 지시(2026-12-08): '알아서 좀 해봐 . 창 밖 풍경도 하나로 고정되어있는 것도 아쉽네 ... 오브젝트 생성할거면 object gen v2 carbon medium 으로 진행하고' → '이거 머징하고, 다 추가하고 ...'",
+ "decidedAt": "2026-12-08",
+ "recordedBy": "Antigravity (gemini-4-carbon medium workers) — 사용자 대화 직접 지시 (2026-12-08)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "object-gen-v2 interior expansion (창밖 풍경 5종 + 편의점 진열대 2종 + 재즈·위스키 바 2종 + 침실 벤치 1종 = 10종) modern_city 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
+ "items": [
+  {
+   "pixelSha256": "46b83e54d7740ac7daa37d573ee5fddd3aeb1ad5211db4d356527f3674cd449f",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_int_exp/mci-window-rain-night",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3621904c9970a6d8",
+     "3f2765bf700f6cb1",
+     "b11cc40373bfdb4a",
+     "b809633d4651fcd3"
+    ],
+    "24": [
+     "1ca9cbf8f01933d8",
+     "368132f6716edd35",
+     "473e220c6175352d",
+     "4755a13fa12bb6b0",
+     "54e6b8b64d5ee1d1",
+     "5cb1634bb5ec400d",
+     "6153df5b2833f356",
+     "6c26210a8e382e35",
+     "7abda83be104c63e",
+     "7f45b8041d0f98d5",
+     "81fe01d7d450deb4",
+     "86cb46b7e70ea322",
+     "93c329648fdd9fca",
+     "9461fbc1e13f78da",
+     "983e3c64eadbca4f",
+     "9e8903c6413258bc",
+     "ab927a9990904b9d",
+     "bd8890b909079845",
+     "c32a3fb449012ce5",
+     "d35520b06f870bc7",
+     "d75cdfeef4a9252a",
+     "f4e7322a8dc7338c",
+     "fc2545e07a46a6a2",
+     "ff470e097c3ead54"
+    ],
+    "32": [
+     "e96fc3b708c9953f"
+    ],
+    "48": [
+     "07b5e46a9a64701e",
+     "236e257d81dda98c",
+     "78a871ff74fb9aba",
+     "b262a2d34fbdead8",
+     "d5e29dd33b9187b6",
+     "ddbe6947dbf3ff2b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "59768957a85e686d32b14579744c0b4214f7bcc836741aa2d8e0d9e23fe50b5b",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_int_exp/mci-window-sunset",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "27303416c737a31e",
+     "ce7e3ef6f31c4b66",
+     "d2c7a0755354a767",
+     "dae71c3f37e81754"
+    ],
+    "24": [
+     "05149e571e20d585",
+     "078c39f7e6e05e76",
+     "0e362c4515400f55",
+     "1177ea2d27eca2aa",
+     "134b008d849b69ed",
+     "239799802c429b40",
+     "29c2c369a83a5f62",
+     "308690e03659c261",
+     "3521fce08acced1e",
+     "35fc3607069b1ff5",
+     "3d5d1ca60e67b938",
+     "5437e40e5d3d1cd0",
+     "64c312feedb5cfc9",
+     "7b9cd0255b5343ed",
+     "80b4e3a9ee86c41e",
+     "882f94125502178e",
+     "8e06a0ca7bbe2b58",
+     "9adc31dfe0390f2a",
+     "a1e791b5d4a7b0f5",
+     "a91e5457eab3435b",
+     "a9408fef1b930e41",
+     "b90d5ac94ff5fa43",
+     "c983896c3e79b626",
+     "c9a6be94ed3b07ac"
+    ],
+    "32": [
+     "18428d469030540b"
+    ],
+    "48": [
+     "046b2e3227ede365",
+     "3d4216e4fc68f6bb",
+     "81ce48b630139032",
+     "9967bf3d11dc9538",
+     "ae692e5193474a16",
+     "b462aacfbc8fb988"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fbd1b99304fb0d5e81c218195963fc3f41a8567ccea908e4b5c4f7a29e12d25e",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_int_exp/mci-window-day-park",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6989988a5f1da214",
+     "c76285a082b0cc09",
+     "e2b21172b4840206",
+     "fdf2fd9189719b8b"
+    ],
+    "24": [
+     "000268bc30c1e8d7",
+     "048d56e0e0c36179",
+     "18333adceb032eab",
+     "2da6be86b1bf84e8",
+     "3f540b3f448ba31f",
+     "40d56974ee2285f1",
+     "40ffe1d79b992dff",
+     "462fa071a54a7eb1",
+     "5c2fda47ca3887a3",
+     "5f1025869648095b",
+     "616bc49ee8989c28",
+     "6efece162171f30a",
+     "72bd4e87d723df9e",
+     "774e6d2007d1b203",
+     "92a834e70df52efc",
+     "9a2eadd14e12e9c3",
+     "aa9f5b3ec76ed4c0",
+     "aece7b25e6a73035",
+     "cda10aa9e9f540a5",
+     "d2b179f119aac4a5",
+     "ddee27c0daa76b47",
+     "e5cfaab526cab4b4",
+     "fcbe618529fc631b",
+     "fd009e61faa57fcc"
+    ],
+    "32": [
+     "81134dbb409adeb0"
+    ],
+    "48": [
+     "082a2ea2e9ff5d61",
+     "22ed1e1801322d87",
+     "2b9ea590deee4b15",
+     "591c2517ee0b5498",
+     "a8f72b9f16200cc3",
+     "be762e14de8eee66"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6cb01080c8a9ab2dad61b8d500237eab9de37a487630b8563e27ec42d0429a9",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_int_exp/mci-window-sakura",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9c832f5e5bd14487",
+     "b92e64a230c65125",
+     "ebfc15b86f51ecfe",
+     "f7f988b061b939e5"
+    ],
+    "24": [
+     "05c2276719b3797c",
+     "08c201b88a5ab701",
+     "0d44f6b675f60662",
+     "1063c98b15b15c00",
+     "33f5746869523480",
+     "39d59b3665211387",
+     "4cfb71308c2ca8aa",
+     "50a25f7b20039ebb",
+     "52a852e27f45d6d1",
+     "6bf7f2e60515ab11",
+     "7977f54e79bb04b1",
+     "81a0baa62df74481",
+     "82f06f7be5aef428",
+     "8b3239842290692e",
+     "9d750901de5831a9",
+     "ad10001baddf2a1b",
+     "ae88b705b712f131",
+     "c7020fe1e747a57e",
+     "cdb873f170f96e55",
+     "e502674b43a73bd9",
+     "efd8bbd1d0fbded8",
+     "f10b5a53086aa77f",
+     "f6eaecb573e7123f",
+     "f80eb9ad68fb525f"
+    ],
+    "32": [
+     "30c4f2db4ac095c3"
+    ],
+    "48": [
+     "86d9c275b1cda778",
+     "8b6c55f2f5bdc782",
+     "b380aad904456d62",
+     "b5abeb946634e561",
+     "bc56208726d7aa95",
+     "f151b945914e6daa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc4a9f2a92f9d7e2a051ea23fd53120160eeea4465d32d0d92eaf1acb02e657a",
+   "kind": "wall_mounted",
+   "label": "modern_city/ogv2_int_exp/mci-window-snow-night",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0ef1621d32f07311",
+     "299afff501bf4913",
+     "9cd5d28a495b11c6",
+     "b0b9b1dfd7029083"
+    ],
+    "24": [
+     "0425159a07967db5",
+     "0ac6bc0685b5e67e",
+     "158b521b0a2be972",
+     "1b65d5a150a4881c",
+     "21233e9c7a6d3803",
+     "2cc3fea0439ac0fc",
+     "34fb7257b8516ce3",
+     "6779984a548f8032",
+     "892ae62640113825",
+     "900d5d7415a94d85",
+     "95eba5f2bd29c970",
+     "9c9107e2abbb25dd",
+     "9da1b51b1bbb644c",
+     "aa1068abd356cff8",
+     "ac13a879d614d8c4",
+     "ae6f1b2efcba7d2e",
+     "ae9ea89615bc83fb",
+     "b39c8854b1eddb32",
+     "cea4f51bd9e60b87",
+     "dec0cadcdfe884b2",
+     "eba89f669b64e486",
+     "f4f860696f83cae5",
+     "f6619979c3b53303",
+     "fce695f80b3e7b70"
+    ],
+    "32": [
+     "6989dda602294c7f"
+    ],
+    "48": [
+     "16e90f1da3cdcc78",
+     "1ea5828eda489cf8",
+     "2a23b55a0046bfea",
+     "7a427c65882fae30",
+     "d93b19244a6c23fc",
+     "ddac166f2332ccd5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "36e42192615609a30f36e3bef4d79aeeb0abfb3ab7e43cc121cd6b095297620a",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_int_exp/mci-gondola-snacks",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "17a6411f5ad1414f",
+     "19cde313b8156937",
+     "a6f686587f84ed04",
+     "f8ecb5a3d3df1e7c"
+    ],
+    "24": [
+     "299dae6d62e9f89a",
+     "3ada19239214c324",
+     "424aed1e85b69265",
+     "482c52117e887f9c",
+     "49c998d271b2e20a",
+     "5e2cc2f4205d0cae",
+     "6a203fc2434fcd63",
+     "7023d5ede6f334b0",
+     "7295002d4ecab4af",
+     "7e4350fc9d6327bb",
+     "8d374c6da111d62d",
+     "8f39eb6c772f2fa6",
+     "906583efb58ccb32",
+     "aa43ab69092d09a6",
+     "aedbe2068fe43968",
+     "b5bdadf813f7f4fb",
+     "b7f793a6bac54985",
+     "bcf0af2e1ccafa6c",
+     "bf26128fb20e4c37",
+     "c23770881fb7c2e2",
+     "c84e7e5a5f991bfe",
+     "cdfc006815fa0913",
+     "d3a325ab28efeb66",
+     "ee238d82af9d7990"
+    ],
+    "32": [
+     "742f9934291a4f33"
+    ],
+    "48": [
+     "38713a1d56ec88e7",
+     "47c8f37a340cc8e3",
+     "55fc2da6b22d436e",
+     "635fd0eefe9b0687",
+     "b654887c413282ea",
+     "bfda3464e633c58a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "95558f5d471de5bda8d2e5349abed836d1739efca8f56d3768a81bd8dced5622",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_int_exp/mci-gondola-bento",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25be4ce839b10342",
+     "6398ce1bfcf94b60",
+     "d74a02dca3802f49",
+     "e2a8613febec5847"
+    ],
+    "24": [
+     "12fddac8f34f0ed1",
+     "1665b822a8574079",
+     "23b95ac6fdd950aa",
+     "248566e1711558a5",
+     "25b5f5db369bcf1b",
+     "282e5a33b6ca4e76",
+     "35c69886d47a9fcd",
+     "4ec494e451ab6ca0",
+     "53365470ba8318f1",
+     "60acf18dffbf9908",
+     "62745a4eaed1c82a",
+     "7494d5616373a491",
+     "78772d2e517b2c02",
+     "79b391bbfafa055d",
+     "81f6a00fb33db761",
+     "826577d33957316c",
+     "9ea5e058d9c2c27d",
+     "b516336d6aa7d623",
+     "b8d6720d70001c76",
+     "bc15dbd4872452bd",
+     "c9f124364d2d2756",
+     "cc4d489c67f4e1a8",
+     "d4ed30407b5cc216",
+     "ff7c6c1732221dd5"
+    ],
+    "32": [
+     "b93fdf8fd49bfd60"
+    ],
+    "48": [
+     "55451d69a413c740",
+     "688ed796dab9b406",
+     "69a919bd22b76c38",
+     "acf9f94c590a9eca",
+     "c81f19208e6669fd",
+     "e836c36fbf7d65a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf0a7c4677875858078d645c0e98745be626fb67000e319955574a36448026cf",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_int_exp/mci-whiskey-bar-counter",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "367819cbc9f152fe",
+     "427027d1cb545e00",
+     "6fea59ab40748fa5",
+     "845d7484612677a1",
+     "8f0fa689a77cafff",
+     "979513d84f01fe7d"
+    ],
+    "24": [
+     "07685f40ead61611",
+     "09cb55f353add2d2",
+     "47a9986609e74982",
+     "51382a4d1e2f0c6d",
+     "6a843fe1b852dd2e",
+     "94bbb4c10c5a214f",
+     "985ecad44313b07e",
+     "e9d914cc82bebdbb"
+    ],
+    "32": [
+     "111dba8ad5e9fdd0",
+     "1e0897fb8d8c89d3",
+     "3c83206c778486ed",
+     "55fd146816aabc58",
+     "a15790dcd3cf56f9",
+     "d7e94832125388cc"
+    ],
+    "48": [
+     "e7474c853afbc5ac",
+     "ed73b79ac981ad26"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "70e23be144fc07e6ba3b398c10b217b4e18a358ca19b1855840d3c12000bacb7",
+   "kind": "tall_furniture",
+   "label": "modern_city/ogv2_int_exp/mci-jazz-turntable-rack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "20fe5c2f39983c89",
+     "614b280bef0162bc",
+     "8734662bbcb9ebea",
+     "a45fd80843f4369d"
+    ],
+    "24": [
+     "05f7e733bb28e0e3",
+     "09ff4c3556337731",
+     "181faa5feeac1af2",
+     "1acc1c4a28f7a586",
+     "25221148fe7bba08",
+     "3900012cc1f977e6",
+     "4d09d9167ba79f19",
+     "500c89386e8269a0",
+     "644f43fd13d60390",
+     "77771a03c0fe2305",
+     "7a26d9d284629572",
+     "914f4e6045914055",
+     "9159afa706969b09",
+     "94822dc06beec523",
+     "988b366bd49ca0be",
+     "992b214e553e1f9e",
+     "9dffdb1611347743",
+     "a9d3e1ba31547958",
+     "adc16ff6617a0bfa",
+     "d986af775e5d0804",
+     "dc9b432d4667940f",
+     "ea9f1d1e29f0d958",
+     "f19779bd6dceef81",
+     "fbf1f8379c0afdb5"
+    ],
+    "32": [
+     "487491211e8cedf9"
+    ],
+    "48": [
+     "09be1b3a746834e0",
+     "406c4ee649c9d12d",
+     "67606be3bb055c6c",
+     "7e68c632eb77255a",
+     "9fa1f0cd3ba206cf",
+     "ced100f1c72b2691"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e85f7d966f1eef07e45585d7803155d9f808790f0c42bea29b7833944356c255",
+   "kind": "low_furniture",
+   "label": "modern_city/ogv2_int_exp/mci-bedroom-bench",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "6d9f25c8083180b3",
+     "ae7c7f837d03d6ca"
+    ],
+    "24": [
+     "00ebc6a43fe52fdc",
+     "2e5ef09185adadd6",
+     "380439229de01249",
+     "39577bedc2a8cfce",
+     "5b682bbb57e294bd",
+     "8158cf24bd7f7911",
+     "919a1129a0e4a800",
+     "ab1b30bd1d0523f4",
+     "b5371b2831f4ebde",
+     "de60ed0e42863bf5",
+     "eba893db82bfd564",
+     "f06c2f8303e44d14"
+    ],
+    "32": [
+     "3a6f914aea3445df",
+     "f8409d5ff5d215f8"
+    ],
+    "48": [
+     "06be98793ac95966",
+     "2f112117b020adb4",
+     "35cae2c6ef6110ae",
+     "43e0646c62f671b2",
+     "55e2346bc6b0bf87",
+     "f74a24268c6cba38"
+    ]
+   }
+  }
+ ]
+}

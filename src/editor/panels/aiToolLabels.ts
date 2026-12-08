@@ -78,6 +78,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   lay_dungeon_layout: build("던전 배치 깔기", "map"),
   lay_village_layout: build("마을 배치 깔기", "map"),
   lay_village_canvas: build("마을 도화지 깔기", "map"),
+  read_village_canvas_catalog: inspect("마을 도화지 카탈로그 읽기", "search"),
   audit_terrain: inspect("지형 결함 검사", "shield"),
   repair_terrain: build("지형 자동 복구", "map"),
   polish_terrain: build("오토타일 다듬기", "grid"),
