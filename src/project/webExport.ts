@@ -104,6 +104,15 @@ function exportProjection(project: Project): Project {
   };
   delete projection.audioDescriptions;
   delete projection.monsterMetadata;
+  const usedTilesByTileset = new Map<string, Set<number>>();
+  for (const map of Object.values(projection.maps)) {
+    let set = usedTilesByTileset.get(map.tilesetId);
+    if (!set) { set = new Set<number>(); usedTilesByTileset.set(map.tilesetId, set); }
+    for (const layer of [map.lowerTiles, map.upperTiles, map.lowerOverlayTiles, map.upperOverlayTiles]) {
+      if (!Array.isArray(layer)) continue;
+      for (const tile of layer) if (typeof tile === "number" && tile >= 0) set.add(tile);
+    }
+  }
   for (const [id, tileset] of Object.entries(projection.tilesets)) {
     delete tileset.referenceDocuments;
     delete tileset.referenceSourceTilesetId;
@@ -115,7 +124,13 @@ function exportProjection(project: Project): Project {
       // 런타임(src/player/)은 structureKits·terrainTemplates 를 읽지 않는다 — 칩셋당 2~5MB 부팅 지연을 즉시 제거한다.
       delete tileset.structureKits;
       delete (tileset as { terrainTemplates?: unknown }).terrainTemplates;
-      if (tileset.tileMeta) tileset.tileMeta = tileset.tileMeta.map(playTileMeta);
+      // 실제 맵에 깔린 타일(+0..255 오토타일 대역)의 tileMeta 만 남겨 modern_city/jp_city 5.8MB 부팅 병목을 제거한다.
+      const usedTiles = usedTilesByTileset.get(id);
+      if (tileset.tileMeta) {
+        tileset.tileMeta = tileset.tileMeta.map((meta, idx) =>
+          (idx < 256 || !usedTiles || usedTiles.has(idx)) ? playTileMeta(meta) : (undefined as unknown as TileAiMetadata),
+        );
+      }
     }
   }
   if (project.spatialAuthoring) {

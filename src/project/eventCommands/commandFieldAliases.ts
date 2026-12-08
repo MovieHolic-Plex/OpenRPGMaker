@@ -727,9 +727,33 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     delete command.skippable;
     return "moveEvent.moves 를 정본 route:{moves} 로 옮겼습니다.";
   }
-  if (command.kind === "flash") {
-    command.kind = "flashScreen";
-    return "flash 명령을 정본 kind:\"flashScreen\" 으로 옮겼습니다.";
+  if (command.kind === "flash" || command.kind === "flashScreen") {
+    const flFixes: string[] = [];
+    if (command.kind === "flash") {
+      command.kind = "flashScreen";
+      flFixes.push('kind:"flash"→"flashScreen"');
+    }
+    if (command.flashColor !== undefined) {
+      if (command.color === undefined && typeof command.flashColor === "string" && command.flashColor.trim()) {
+        command.color = command.flashColor.trim();
+        flFixes.push("flashColor→color");
+      }
+      delete command.flashColor;
+      if (!flFixes.includes("flashColor→color")) flFixes.push("strip flashColor");
+    }
+    if (flFixes.length > 0) return `flashScreen 필드 정리(${flFixes.join("·")}).`;
+  }
+  if (command.kind === "fadeScreen" && typeof command.mode !== "string") {
+    const raw = (["direction", "fade", "type"] as const).map((k) => command[k]).find((v) => typeof v === "string" && v.trim()) as string | undefined;
+    if (raw) {
+      command.mode = /in|밝|열|복귀/iu.test(raw) ? "in" : "out";
+      delete command.direction; delete command.fade; delete command.type;
+      return `fadeScreen.mode 를 "${String(command.mode)}" 로 정리했습니다.`;
+    }
+    if (typeof command.mode === "number" || typeof command.mode === "boolean") {
+      command.mode = command.mode ? "out" : "in";
+      return `fadeScreen.mode 를 문자열 "${String(command.mode)}" 로 정리했습니다.`;
+    }
   }
   if (command.kind === "changeFace") {
     const cfFixes: string[] = [];
@@ -742,6 +766,11 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       }
       delete command[alias];
       cfFixes.push(`${alias}→resourceId`);
+    }
+    // appearanceId 와 resourceId 를 동시에 보내면 resourceId 가 외형 초상을 가려 말풍선 아바타가 빠진다(rom5-22).
+    if (typeof command.appearanceId === "string" && command.appearanceId.trim() && typeof command.resourceId === "string" && command.resourceId.trim()) {
+      delete command.resourceId;
+      cfFixes.push("appearanceId 우선(중복 resourceId 정리)");
     }
     if ("slot" in command) {
       const slotVal = typeof command.slot === "string" ? command.slot.trim() : "";
