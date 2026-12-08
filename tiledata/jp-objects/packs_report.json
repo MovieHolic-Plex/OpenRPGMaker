@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 1881,
+  "totalPacks": 6,
+  "totalSprites": 600,
+  "totalTiles": 3816,
   "packs": [
     {
       "category": "j04_matsuri_yatai",
@@ -45,6 +45,48 @@
       "sheetSha256": "5f42b13511d0ca33ce3f3fc32ee47f4fadd447f61ed12197b83ae96edc7dc5cc",
       "previewSha256": "acd5cd1aeb1195cedb83f9fdee85c493062034d60ff41507c2ad580a1c6d9819",
       "distDir": "tiledata/jp-objects/j06_onsen_ryokan_sento/dist-pack"
+    },
+    {
+      "category": "j07_tatami_kominka_garden",
+      "packId": "jp-j07-tatami-kominka-garden",
+      "nameKo": "전통 다다미방·고민가·일본정원",
+      "sprites": 100,
+      "tiles": 595,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "sheetSha256": "b5f486dcfba651639a2fd6b3fa89a6476915a716b4a9656ad590e0b0343a50fd",
+      "previewSha256": "3410f39d47256839d0bb9cdff99eba80320d1420b9e7fa33aa6be20096aa1557",
+      "distDir": "tiledata/jp-objects/j07_tatami_kominka_garden/dist-pack"
+    },
+    {
+      "category": "j08_school_classroom_rooftop",
+      "packId": "jp-j08-school-classroom-rooftop",
+      "nameKo": "일본 학교 교실·신발장·보건실·옥상",
+      "sprites": 100,
+      "tiles": 667,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "sheetSha256": "54e2e487e569b9de85bc9d29095ff1c3b73bc06865214f81067e2375c1c29274",
+      "previewSha256": "027044d87015f9400e989b04f229d3805efea7a4cf42a8e0d8620356ffe6491c",
+      "distDir": "tiledata/jp-objects/j08_school_classroom_rooftop/dist-pack"
+    },
+    {
+      "category": "j09_school_clubs_pool_fest",
+      "packId": "jp-j09-school-clubs-pool-fest",
+      "nameKo": "부활동 6대 부실·수영장·운동장·문화제",
+      "sprites": 100,
+      "tiles": 673,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "sheetSha256": "71e8dc686ea2e6d24fdebd38e400b73caa4c8f1f42c727dc568d0440893793bb",
+      "previewSha256": "5aeb7097875eabefc8bf54629c2bc91039307d3d976d90c5e5d4b40a0c140df1",
+      "distDir": "tiledata/jp-objects/j09_school_clubs_pool_fest/dist-pack"
     }
   ]
 }

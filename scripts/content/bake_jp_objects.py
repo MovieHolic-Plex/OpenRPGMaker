@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j04-j06-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j07-j09-2026-12-08"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -58,6 +58,18 @@ DECAL_IDS: set[str] = {
     "jp-j05-tidepool-starfish",
     "jp-j05-submerged-rail",
     "jp-j06-onsen-stone-bridge",
+    "jp-j07-stepping-stones-p",
+    "jp-j07-stepping-slab-ent",
+    "jp-j07-tatami-mat-spare",
+    "jp-j07-rotted-tatami-hl",
+    "jp-j07-drum-bridge-red",
+    "jp-j08-rooftop-drain-pdl",
+    "jp-j08-stair-13th-decal",
+    "jp-j08-sakura-petals-fl",
+    "jp-j09-pool-lane-divider",
+    "jp-j09-pool-footbath-dip",
+    "jp-j09-sandpit-longjump",
+    "jp-j09-tug-of-war-rope",
 }
 
 CAT_TAGS: dict[str, list[str]] = {
@@ -138,9 +150,9 @@ def solid_cells_for(it: dict) -> list[list[int]]:
         return [[x, y] for y in range(max(0, h - 2), h) for x in range(w)]
     if uc in ("tree-boulevard", "tree-sidewalk"):
         return [[w // 2, h - 1]]
-    # Torii / arches / noren doorways allow walking through center!
+    # Torii / arches / noren / open gates allow walking through center!
     sid = it["id"]
-    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren")):
+    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren", "wood-gate-kabuki", "school-gate-brick", "classroom-door-sign", "clubroom-door-sign")):
         if w <= 2:
             return []
         return [[0, h - 1], [w - 1, h - 1]]
