@@ -735,12 +735,27 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       }
     } else warnings.push("장면에서 사라진 사람을 장면 뒤에도 숨길 스위치를 못 만들어, 다시 들어오면 그 사람이 다시 보일 수 있다.");
   }
+  // 레터박스가 켜진 채 대사가 출력되면 scene-letterbox-dialogue(대화창 위치 튐·세로 시야 압박)가 발생한다(JRPG R4).
+  // 도입부(카메라·날씨·걷기)가 있을 때만 레터박스를 켰다가 첫 대사/선택지 직전에 걷고, 대사로 바로 시작하면 레터박스를 생략한다.
+  const firstDialogueIdx = out.findIndex((item) => {
+    const kind = String((item as { kind?: unknown }).kind ?? "");
+    if (kind === "say" || kind === "text") return true;
+    return kind === "label" && String((item as { name?: unknown }).name ?? "").startsWith(CHOOSE_LABEL);
+  });
+  const introBeats = letterbox && firstDialogueIdx > 0 ? out.slice(0, firstDialogueIdx) : [];
+  const restBeats = letterbox && firstDialogueIdx > 0 ? out.slice(firstDialogueIdx) : out;
+  const useLetterbox = letterbox && firstDialogueIdx !== 0;
   const beats: Record<string, unknown>[] = [
     ...(gateSwitch ? [{ kind: "switch", switchId: gateSwitch, value: true }] : []),
     ...hiddenFromStart.map((id) => ({ kind: "look", target: id, alpha: 0 })),
-    ...(letterbox ? [{ kind: "letterbox", show: true, size: 12, durationMs: 500, wait: true }] : []),
-    ...out,
-    ...(letterbox ? [{ kind: "letterbox", show: false, durationMs: 400 }] : []),
+    ...(useLetterbox
+      ? [
+        { kind: "letterbox", show: true, size: 12, durationMs: 500, wait: true },
+        ...(firstDialogueIdx > 0
+          ? [...introBeats, { kind: "letterbox", show: false, durationMs: 300 }, ...restBeats]
+          : [...out, { kind: "letterbox", show: false, durationMs: 400 }]),
+      ]
+      : out),
     // 장면 전용 사람이 모두 사라졌으면 스위치를 다시 꺼서 맵에서 아주 없앤다(다시 들어와도 안 보이게).
     ...(shownHandled ? [{ kind: "switch", switchId: gateSwitch, value: false }] : []),
     ...(goneSwitch ? [{ kind: "switch", switchId: goneSwitch, value: true }] : []),

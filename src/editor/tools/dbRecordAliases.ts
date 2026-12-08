@@ -92,16 +92,33 @@ export interface RecordRepairResult {
   readonly notes: readonly string[];
 }
 
+export interface RecordRepairOptions {
+  /** 기존 레코드 id 집합 — 신규 레코드 여부 판별용(actor.classId 자동 폴백). */
+  readonly existingIds?: ReadonlySet<string>;
+  /** upsert_actor 신규 생성 시 classId 누락/미등록일 때 폴백할 프로젝트 기본 직업 id. */
+  readonly defaultClassId?: string;
+  /** 현재 프로젝트에 등록된 직업 id 집합. */
+  readonly knownClassIds?: ReadonlySet<string>;
+}
+
 /**
  * args[recordKey] 안의 모르는 칸을 교정한다. 입력 args 는 바꾸지 않는다(필요한 층만 복사).
  * `schema` 는 레코드 스키마(properties 로 알려진 칸 판정), `outerSchema` 는 도구 전체 스키마(role 처럼 바깥으로 올릴 칸).
  */
-export function repairRecordArgs(label: string, recordKey: string, args: Record<string, unknown>, schema: JsonSchema, outerSchema: JsonSchema): RecordRepairResult {
+export function repairRecordArgs(
+  label: string,
+  recordKey: string,
+  args: Record<string, unknown>,
+  schema: JsonSchema,
+  outerSchema: JsonSchema,
+  options?: RecordRepairOptions,
+): RecordRepairResult {
   const record = args[recordKey];
   if (typeof record !== "object" || record === null || Array.isArray(record)) return { args, notes: [] };
   const declared = Object.keys(schema.properties ?? {});
   const unknown = Object.keys(record as RecordLike).filter((key) => !declared.includes(key));
-  if (unknown.length === 0) return { args, notes: [] };
+  const checkActorClassFallback = label === "actor" && Boolean(options?.defaultClassId);
+  if (unknown.length === 0 && !checkActorClassFallback) return { args, notes: [] };
   const nextRecord: RecordLike = structuredClone(record as RecordLike);
   const nextArgs: Record<string, unknown> = { ...args };
   const notes: string[] = [];
@@ -159,6 +176,21 @@ export function repairRecordArgs(label: string, recordKey: string, args: Record<
       notes.push(`${label}.${key} 칸은 이 레코드에 없어 저장하지 않았습니다${near ? ` (비슷한 칸: ${label}.${near})` : ""}. 설명 문구가 꼭 필요하면 인물은 upsert_character_profile, 세계 설정은 set_world_canon 에 적으세요.`);
     }
   }
+  // JRPG R4(jrpg4-03/04/05): upsert_actor 신규 생성 시 classId 누락 또는 아직 미등록인 classId 로 실패해
+  // Turn-1 v2.todo.auto_block 이 걸리는 문제를 막는다 — 프로젝트 기본 직업으로 자동 폴백 + 안내 노트 반환.
+  if (checkActorClassFallback && options?.defaultClassId) {
+    const id = typeof nextRecord.id === "string" ? nextRecord.id.trim() : "";
+    const isExisting = Boolean(id && options.existingIds?.has(id));
+    const rawClassId = typeof nextRecord.classId === "string" ? nextRecord.classId.trim() : "";
+    if (!isExisting && !rawClassId) {
+      nextRecord.classId = options.defaultClassId;
+      notes.push(`actor.classId 가 누락되어 프로젝트 기본 직업 '${options.defaultClassId}' 으로 자동 지정했습니다. 전용 직업이 필요하면 upsert_class 로 만든 뒤 actor.classId 를 갱신하세요.`);
+    } else if (rawClassId && options.knownClassIds && options.knownClassIds.size > 0 && !options.knownClassIds.has(rawClassId)) {
+      nextRecord.classId = options.defaultClassId;
+      notes.push(`actor.classId('${rawClassId}')가 아직 등록되지 않아 프로젝트 기본 직업 '${options.defaultClassId}' 으로 임시 지정했습니다 — upsert_class 로 '${rawClassId}' 를 먼저 만든 뒤 actor.classId 를 갱신하세요.`);
+    }
+  }
+  if (notes.length === 0) return { args, notes: [] };
   nextArgs[recordKey] = nextRecord;
   return { args: nextArgs, notes };
 }

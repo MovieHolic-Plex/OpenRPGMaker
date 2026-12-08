@@ -2296,7 +2296,13 @@ const upsertActor: ToolDefinition = {
   mode: "write",
   parameters: parametersForRecord("actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>", maxLevel: 99 }),
   run(draft, rawArgs): ToolExecResult {
-    const repaired = repairRecordArgs("actor", "actor", rawArgs, actorRecordSchema, upsertActor.parameters);
+    const defaultClassId = draft.database.classes.find((entry) => entry.id === "class_hero")?.id
+      ?? draft.database.classes[0]?.id;
+    const repaired = repairRecordArgs("actor", "actor", rawArgs, actorRecordSchema, upsertActor.parameters, {
+      existingIds: new Set(draft.database.actors.map((entry) => entry.id)),
+      ...(defaultClassId ? { defaultClassId } : {}),
+      knownClassIds: new Set(draft.database.classes.map((entry) => entry.id)),
+    });
     const args = repaired.args;
     const warnings: string[] = [...repaired.notes];
     expandShortParameterCurves(args.actor, "actor", warnings);
@@ -2343,6 +2349,20 @@ const upsertActor: ToolDefinition = {
     reconcileActorBattler(record, actorPatch, warnings);
     validateActorTechPoints(args.actor);
     dropUnknownElementRates(draft, record, "actor", warnings);
+    // 병렬 upsert_actor + upsert_equipment 호출에서 아직 등록되지 않은 initialEquipment id 때문에 커밋 전체가 거부(v2.todo.auto_block)되는 것을 방지(jrpg4-05).
+    if (record.initialEquipment && typeof record.initialEquipment === "object") {
+      const equipIds = new Set(draft.database.equipment.map((entry) => entry.id));
+      const dropped: string[] = [];
+      for (const [slot, equipId] of Object.entries(record.initialEquipment)) {
+        if (typeof equipId === "string" && equipId && !equipIds.has(equipId)) {
+          delete (record.initialEquipment as Record<string, unknown>)[slot];
+          dropped.push(`${slot}:${equipId}`);
+        }
+      }
+      if (dropped.length > 0) {
+        warnings.push(`아직 등록되지 않은 initialEquipment(${dropped.join(", ")})는 임시 제외하고 액터를 저장했습니다 — upsert_equipment 생성 후 다시 지정하세요.`);
+      }
+    }
     if (record.battleCommandIds) {
       const klass = draft.database.classes.find((entry) => entry.id === record.classId);
       const unknown = record.battleCommandIds.filter((id) =>

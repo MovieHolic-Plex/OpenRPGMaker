@@ -90,6 +90,7 @@ import { recordSceneSafetyStop } from "@/player/playSceneSafetyStop";
 import { runtimeEventViewsForMap, runtimePageContext, type RuntimeEventView } from "@/project/runtimeEventState"
 import {
   CUTSCENE_END_LABEL,
+  isCutsceneInputLocked,
   isCutsceneSkippable,
   releaseCutsceneControlForOwner,
 } from "@/player/cutsceneControl";
@@ -423,16 +424,16 @@ export async function runCommands(
     skipController.dispose(); releaseCutsceneControlForOwner(activeSession, currentEventId);
     // 빨리 감다가 라벨 전에 이벤트가 끝났다(맵 이동으로 끝나는 이벤트 등) — 연출 카메라를 남기지 않는다.
     if (cameraRestorePending && scene.session === activeSession) restoreCameraAfterCutsceneSkip(scene);
+    // 컷신 이벤트가 정상 종료·취소·맵 이동 중 어느 경로로 끝나든 잠금이 풀렸으면 레터박스와 Esc 힌트를 확실히 걷는다(jrpg4-03).
+    const orphanScreen = activeSession.m2Runtime?.screen;
+    if (orphanScreen?.letterbox && !isCutsceneInputLocked(activeSession)) {
+      delete orphanScreen.letterbox;
+      orphanScreen.letterboxDurationMs = 0;
+    }
     const owns = scene.session === activeSession && foregroundOwner(scene) === owner && !owner?.signal.aborted
       && !scene.battleAbortController && scene.sys?.isActive() !== false;
     if (owns) {
       scene.clearRuntimeOverlay("cutscene-skip-hint"); scene.lastActionTargetKey = "";
-      // 컷신 이벤트가 letterbox(0) 없이 끝나도 자유 이동·전투 화면에 검은 띠가 남지 않게 걷는다(jrpg1-02·03).
-      const orphanScreen = activeSession.m2Runtime?.screen;
-      if (orphanScreen?.letterbox && !isCutsceneSkippable(activeSession)) {
-        delete orphanScreen.letterbox;
-        orphanScreen.letterboxDurationMs = 0;
-      }
       if (changedTerrainMaps.has(scene.session.currentMapId) && scene.playerRoute?.through !== true) {
         const landing = recoverPlayerFromTerrain(project, scene.session, scene.eventPositions);
         if (landing) placePlayerOnCurrentMap(scene, landing.x, landing.y);
@@ -441,8 +442,8 @@ export async function runCommands(
       else { scene.running = previousRunning; scene.setInputEnabled(previousInputEnabled); }
       dialogue.close(); scene.refreshRuntimeSurfaces();
     } else {
-      // 맵 이동·전투 진입·중단으로 소유권이 끝날 때도 컷신 건너뛰기 힌트가 다음 맵으로 새지 않게 내린다(jrpg1-02·03).
-      if (!isCutsceneSkippable(activeSession) || scene.battleAbortController || scene.sys?.isActive() === false) {
+      // 맵 이동·전투 진입·중단으로 소유권이 끝날 때도 컷신 건너뛰기 힌트가 다음 맵으로 새지 않게 내린다(jrpg1-02·03 · jrpg4-03).
+      if (!isCutsceneSkippable(activeSession) || !isCutsceneInputLocked(activeSession) || scene.battleAbortController || scene.sys?.isActive() === false) {
         scene.clearRuntimeOverlay("cutscene-skip-hint");
       }
       lease?.release(false);
