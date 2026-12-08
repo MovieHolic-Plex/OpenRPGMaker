@@ -282,6 +282,11 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
       // 검토 카드의 「이동 →」. 컬렉션 이름은 모델이 아니라 diff 가 만든 것이지만, 탭으로 넘기기 전에
       // 실제 프로젝트 키인지 확인한다 — 없는 탭으로 전환하면 본문이 빈 화면이 된다.
       navigate: (collection, recordId) => {
+        if (collection === "opening") {
+          switchDatabaseActiveTab("opening", body);
+          refreshDatabasePanel(body);
+          return;
+        }
         const database = store.getCurrent().database as unknown as Record<string, unknown>;
         // 유효하지 않으면 조용히 무시하지 않는다 — 버튼을 눌렀는데 아무 일도 안 일어나면
         // 사용자는 UI 가 멈춘 줄 안다. 같은 실패의 다른 경로는 이미 토스트로 말한다.

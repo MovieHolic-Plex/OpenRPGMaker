@@ -39,7 +39,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "lock_door", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
   "simulate_battle", "upsert_actor", "generate_character_appearance", "generate_battle_backdrop", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
-  "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
+  "get_opening", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
   // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
   "audit_terrain", "repair_terrain", "polish_terrain",

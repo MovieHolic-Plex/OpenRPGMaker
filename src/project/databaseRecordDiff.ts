@@ -117,6 +117,19 @@ const FIELD_LABELS: Readonly<Record<string, string>> = {
   "rewards.gold": "골드",
   "rewards.dropItemId": "드롭 아이템",
   "rewards.dropRatePercent": "드롭 확률",
+  enabled: "오프닝 사용",
+  skippable: "건너뛰기",
+  musicResourceId: "배경음악",
+  entry: "재생 위치",
+  stage: "엔진 무대",
+  narration: "내레이션",
+  narrationAudioResourceId: "내레이션 음성",
+  durationMs: "장면 시간 (ms)",
+  resourceId: "그림·영상",
+  motion: "카메라 움직임",
+  direction: "세부 연출",
+  presentation: "자막·전환 연출",
+  composition: "애니메틱 구성",
 };
 
 const GRAPHIC_KEY = /(ResourceId|CharsetId)$/u;
@@ -202,7 +215,110 @@ function limitFields(fields: readonly DatabaseFieldChange[], max: number): { fie
   return { fields: fields.slice(0, max), hidden: fields.length - max };
 }
 
-/** 두 프로젝트의 `database` 를 컬렉션·레코드 단위로 비교한다. 순서: 컬렉션 키 순 → after 목록 순 → 삭제. */
+const OPENING_SETTING_KEYS = ["enabled", "skippable", "musicResourceId", "entry", "stage"] as const;
+const OPENING_KIND_LABELS: Readonly<Record<string, string>> = {
+  text: "텍스트",
+  image: "그림",
+  video: "영상",
+  animatic: "애니메틱",
+};
+
+function openingSettingsRecord(opening: unknown): Record<string, unknown> | null {
+  const object = asRecord(opening);
+  if (!object) return null;
+  const result: Record<string, unknown> = {};
+  for (const key of OPENING_SETTING_KEYS) {
+    if (object[key] !== undefined) result[key] = object[key];
+  }
+  return result;
+}
+
+function openingSceneName(scene: Record<string, unknown> | null, index: number, id: string): string {
+  const kind = typeof scene?.kind === "string" ? (OPENING_KIND_LABELS[scene.kind] ?? scene.kind) : "장면";
+  const narration = stringField(scene?.narration)?.replace(/\s+/gu, " ").trim();
+  const prefix = `장면 ${index + 1} (${kind})`;
+  if (!narration) return scene ? prefix : id;
+  return `${prefix} · ${narration.length > 26 ? `${narration.slice(0, 26)}…` : narration}`;
+}
+
+function diffOpeningSequence(
+  beforeOpening: unknown,
+  afterOpening: unknown,
+  max: number,
+  maxAdded: number,
+  out: DatabaseRecordChange[],
+): void {
+  const prevSettings = openingSettingsRecord(beforeOpening);
+  const nextSettings = openingSettingsRecord(afterOpening);
+  if (prevSettings || nextSettings) {
+    if (!prevSettings && nextSettings) {
+      const added: DatabaseFieldChange[] = [];
+      collectFieldChanges({}, nextSettings, "", 0, added);
+      if (added.length > 0) {
+        const limited = limitFields(added, maxAdded);
+        out.push({
+          collection: "opening", areaLabel: "오프닝", id: "__settings__", name: "오프닝 설정",
+          change: "added", before: null, after: nextSettings, fields: limited.fields, hiddenFieldCount: limited.hidden,
+        });
+      }
+    } else if (prevSettings && !nextSettings) {
+      out.push({
+        collection: "opening", areaLabel: "오프닝", id: "__settings__", name: "오프닝 설정",
+        change: "removed", before: prevSettings, after: null, fields: [], hiddenFieldCount: 0,
+      });
+    } else if (prevSettings && nextSettings) {
+      const changed: DatabaseFieldChange[] = [];
+      collectFieldChanges(prevSettings, nextSettings, "", 0, changed);
+      if (changed.length > 0) {
+        const limited = limitFields(changed, max);
+        out.push({
+          collection: "opening", areaLabel: "오프닝", id: "__settings__", name: "오프닝 설정",
+          change: "changed", before: prevSettings, after: nextSettings, fields: limited.fields, hiddenFieldCount: limited.hidden,
+        });
+      }
+    }
+  }
+
+  const prevScenes = Array.isArray(asRecord(beforeOpening)?.scenes) ? (asRecord(beforeOpening)!.scenes as unknown[]) : [];
+  const nextScenes = Array.isArray(asRecord(afterOpening)?.scenes) ? (asRecord(afterOpening)!.scenes as unknown[]) : [];
+  if (prevScenes.length === 0 && nextScenes.length === 0) return;
+  const prevById = byId(prevScenes);
+  const nextById = byId(nextScenes);
+  let nextIndex = 0;
+  for (const [id, next] of nextById) {
+    const idx = nextIndex++;
+    const prev = prevById.get(id);
+    if (!prev) {
+      const added: DatabaseFieldChange[] = [];
+      collectFieldChanges({}, next, "", 0, added);
+      const limited = limitFields(added, maxAdded);
+      out.push({
+        collection: "opening", areaLabel: "오프닝", id, name: openingSceneName(next, idx, id),
+        change: "added", before: null, after: next, fields: limited.fields, hiddenFieldCount: limited.hidden,
+      });
+      continue;
+    }
+    const changed: DatabaseFieldChange[] = [];
+    collectFieldChanges(prev, next, "", 0, changed);
+    if (changed.length === 0) continue;
+    const limited = limitFields(changed, max);
+    out.push({
+      collection: "opening", areaLabel: "오프닝", id, name: openingSceneName(next, idx, id),
+      change: "changed", before: prev, after: next, fields: limited.fields, hiddenFieldCount: limited.hidden,
+    });
+  }
+  let prevIndex = 0;
+  for (const [id, prev] of prevById) {
+    const idx = prevIndex++;
+    if (nextById.has(id)) continue;
+    out.push({
+      collection: "opening", areaLabel: "오프닝", id, name: openingSceneName(prev, idx, id),
+      change: "removed", before: prev, after: null, fields: [], hiddenFieldCount: 0,
+    });
+  }
+}
+
+/** 두 프로젝트의 `database` (및 `system.opening`)를 컬렉션·레코드 단위로 비교한다. 순서: 컬렉션 키 순 → after 목록 순 → 삭제. */
 export function diffDatabaseRecords(
   before: Project,
   after: Project,
@@ -251,6 +367,7 @@ export function diffDatabaseRecords(
       });
     }
   }
+  diffOpeningSequence(before.system?.opening, after.system?.opening, max, maxAdded, out);
   return out;
 }
 
