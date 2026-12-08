@@ -1257,6 +1257,10 @@ export function createDatabaseAiBar(options: DatabaseAiBarOptions): DatabaseAiBa
     refreshContext,
     dispose: () => {
       disposed = true;
+      if (releaseEscapeLayer) {
+        releaseEscapeLayer = null;
+        unregisterModal(bar);
+      }
       document.removeEventListener("pointerdown", closeOnOutside);
       stopPolling();
       if (dbAbortTimer !== null) {

@@ -354,8 +354,10 @@ describe("databaseAi", () => {
         ...patch,
       });
 
+      let cachedReviewBlank: Project | null = null;
       function projectWith(enemies: unknown[]): Project {
-        const next = structuredClone(createBlankProject()) as { database: Record<string, unknown[]> } & Project;
+        const base = (cachedReviewBlank ??= createBlankProject());
+        const next = structuredClone(base) as { database: Record<string, unknown[]> } & Project;
         next.database.enemies = [...next.database.enemies, ...enemies] as typeof next.database.enemies;
         return next;
       }
