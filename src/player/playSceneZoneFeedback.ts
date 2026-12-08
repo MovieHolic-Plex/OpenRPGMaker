@@ -540,7 +540,7 @@ function namedPrompt(scene: ZoneFeedbackScene, target: RuntimeEventView | undefi
   const project = store.getCurrent();
   const map = scene.map;
   const tile = map ? objectClusterAt(project, map, target.x, target.y)?.label : undefined;
-  const name = promptTargetName(project, target, label, tile);
+  const name = promptTargetName(project, target, label, tile, scene.session.partyActorIds);
   return name ? `${label} · ${name}` : label;
 }
 

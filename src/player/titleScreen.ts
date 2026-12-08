@@ -416,10 +416,10 @@ function resolveTitleLook(project: Project): { readonly lookId: string; readonly
 
 function usesFactoryTitleLayout(layout: TitleScreenSettings["layout"]): boolean {
   const def = defaultTitleScreenSettings().layout;
-  return Math.abs(layout.titleX - def.titleX) <= 14
-    && Math.abs(layout.titleY - def.titleY) <= 14
-    && Math.abs(layout.menuX - def.menuX) <= 14
-    && Math.abs(layout.menuY - def.menuY) <= 24;
+  return layout.titleX === def.titleX
+    && layout.titleY === def.titleY
+    && layout.menuX === def.menuX
+    && layout.menuY === def.menuY;
 }
 
 export function renderTitleScreen(

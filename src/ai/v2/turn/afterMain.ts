@@ -230,9 +230,17 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       }
       if (state.autoBuilt && overSoftBudget()) {
         const sec = Math.round(elapsedMs() / 1000);
-        env.emit({ type: "execution_status", name: "v2.budget.finish", ok: true, summary: `턴 시간 예산 도달(${sec}초) — 자동 마감 완료 후 추가 재주입·검수 생략` });
+        let unseenCount = 0;
+        try {
+          const unseen = v2GateProblems(session, env).problems.filter((p) => !store.items.some((i) => i.content.includes(p.text.slice(0, 60))));
+          unseenCount = unseen.length;
+          if (unseen.length) {
+            autoNotes.push(`끝맺음 관문이 본 미해결 문제 ${unseen.length}건(시간 예산 도달로 추가 모델 라운드 생략): ${unseen.slice(0, 5).map((p) => p.text.slice(0, 140)).join(" / ")}`);
+          }
+        } catch { /* 관문 계산 실패는 보고를 막지 않는다 */ }
+        env.emit({ type: "execution_status", name: "v2.budget.finish", ok: unseenCount === 0, summary: `턴 시간 예산 도달(${sec}초) — 자동 마감 완료${unseenCount ? ` · 미해결 관문 ${unseenCount}건` : ""}` });
         autoNotes.push(`턴 시간 예산(${sec}초) 도달로 추가 재주입·후속 검수를 생략하고 현재 완성본으로 마감함`);
-        flowBranch("budget_clean_exit", `시간 예산(${sec}초) 도달 → 자동 마감 후 정상 종료`, { inputs: { elapsedSec: sec, budgetSec: Math.round(turnSoftBudgetMs / 1000), todoCounts: store.counts() } });
+        flowBranch("budget_clean_exit", `시간 예산(${sec}초) 도달 → 자동 마감 후 종료${unseenCount ? ` (미해결 관문 ${unseenCount}건)` : ""}`, { inputs: { elapsedSec: sec, budgetSec: Math.round(turnSoftBudgetMs / 1000), todoCounts: store.counts() }, effect: { unseenGateProblems: unseenCount }, ok: unseenCount === 0 });
         return undefined;
       }
       if (state.loopStop) {

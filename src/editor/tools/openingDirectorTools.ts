@@ -2166,6 +2166,17 @@ function appendUniqueLayers(target: AnimaticLayer[], extras: readonly AnimaticLa
   }
 }
 
+function resolveShotCaptions(input: DirectorShotInput): string[] {
+  if (Array.isArray(input.captions) && input.captions.length > 0) return input.captions;
+  const extra = input as unknown as { narration?: unknown; text?: unknown };
+  const fallback = typeof extra.narration === "string" && extra.narration.trim()
+    ? extra.narration.trim()
+    : typeof extra.text === "string" && extra.text.trim()
+      ? extra.text.trim()
+      : "";
+  return fallback ? [fallback] : [];
+}
+
 function buildDirectorShot(
   project: Project,
   input: DirectorShotInput,
@@ -2181,7 +2192,8 @@ function buildDirectorShot(
     throw new ToolError(`shots[${index}].template 은 ${DIRECTOR_TEMPLATES.join("/")} 중 하나여야 합니다.`, { code: "invalid-args" });
   }
   const id = (input.id?.trim() || `op_shot_${index + 1}`).slice(0, 100);
-  const durationMs = defaultDurationMs({ ...input, template }, beatMs);
+  const resolvedCaptions = resolveShotCaptions(input);
+  const durationMs = defaultDurationMs({ ...input, template, captions: resolvedCaptions }, beatMs);
   const motion: DirectorMotion = input.motion && (DIRECTOR_MOTIONS as readonly string[]).includes(input.motion)
     ? input.motion
     : defaultMotionFor(template, index);
@@ -2231,19 +2243,8 @@ function buildDirectorShot(
     const helperLayers: AnimaticLayer[] = [];
     if (fxInput.length > 0) helperLayers.push(...buildFxLayers(fxInput, durationMs, beatMs, (index + 1) * 53));
     if (input.title?.trim()) helperLayers.push(...buildTitleOverlayLayers(input.title.trim(), input.subtitle, durationMs, beatMs, false));
-    const rawCaptions = Array.isArray(input.captions) && input.captions.length > 0
-      ? input.captions
-      : (() => {
-        const extra = input as unknown as { narration?: unknown; text?: unknown };
-        const fallback = typeof extra.narration === "string" && extra.narration.trim()
-          ? extra.narration.trim()
-          : typeof extra.text === "string" && extra.text.trim()
-            ? extra.text.trim()
-            : "";
-        return fallback ? [fallback] : [];
-      })();
     const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
-    const captionLayer = buildCaptionLayer(rawCaptions, durationMs, beatMs, captionColor);
+    const captionLayer = buildCaptionLayer(resolvedCaptions, durationMs, beatMs, captionColor);
     if (captionLayer) helperLayers.push(captionLayer);
     if (helperLayers.length > 0) {
       const adaptedHelpers = adaptAnimaticStage(
@@ -2293,7 +2294,7 @@ function buildDirectorShot(
     return {
       id,
       kind: "animatic",
-      narration: rawCaptions.join(" ").trim(),
+      narration: resolvedCaptions.join(" ").trim(),
       durationMs,
       composition,
     };
@@ -2483,17 +2484,6 @@ function buildDirectorShot(
     }));
   }
 
-  const resolvedCaptions = Array.isArray(input.captions) && input.captions.length > 0
-    ? input.captions
-    : (() => {
-      const extra = input as unknown as { narration?: unknown; text?: unknown };
-      const fallback = typeof extra.narration === "string" && extra.narration.trim()
-        ? extra.narration.trim()
-        : typeof extra.text === "string" && extra.text.trim()
-          ? extra.text.trim()
-          : "";
-      return fallback ? [fallback] : [];
-    })();
   const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
   const captionLayer = buildCaptionLayer(resolvedCaptions, durationMs, beatMs, captionColor);
   if (captionLayer) layers.push(captionLayer);

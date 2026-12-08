@@ -103,7 +103,8 @@ import { isModelStallError, isTransientProviderStreamError, modelStallFailure, m
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, openAiCompatStreamDeadlines, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
 import { PLAN_EXECUTION_REKICK, ULTRABRAIN_PLAN_HEADING } from "../../src/ai/piAgent/planExecution.ts";
-import { wantsWholeGame } from "../../src/ai/v2/request/readers.ts";
+import { buildsWholeGame, wantsWholeGame } from "../../src/ai/v2/request/readers.ts";
+import { isFreshProject } from "../../src/ai/v2/request/scope.ts";
 import { applyLookDefaults } from "../../src/ai/v2/story/shipDefaults.ts";
 import { DIALOGUE_POLISH_FAMILIES, DIALOGUE_POLISH_MAX_ROUNDS, DIALOGUE_POLISH_ROUND_TOKENS, DIALOGUE_POLISH_ROUND_TURNS, DIALOGUE_POLISH_TOOLS, baseDialogueTexts, dialoguePolishHookEnabled, dialoguePolishPairs, dialoguePolishReportText, dialoguePolishRewriteGate, dialoguePolishRoundPrompt, dialoguePolishWanted, emptyMeaningTally, emptyPolishReport, isRunWrittenText, lintPolishLines, noteDialoguePolishCall, runWrittenDialogueLines, screenPolishEdits, type DialoguePolishPair, type DialoguePolishReport } from "../../src/ai/piAgent/dialoguePolishHook.ts";
 import { knownSpeakerNames, liftDialogueSpeakerLabelsTool, parseSpeakerLabel, type SpeakerLabelOutcome } from "../../src/editor/dialogue/dialogueSpeakerLabel.ts";
@@ -3188,7 +3189,11 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     // 턴 상한·시간 예산으로 afterMain 의 ③ autoBuild(applyShipDefaults)가 돌지 못한 v2 전체 게임도 포함해
     // 겉모습 기본값(uiLook · menuUiStyle · 전투 배경 · 보스 5×4 · 더미 정리)을 안전망으로 채운다(JRPG R5 6/6 menuUiStyle:null 회귀 방지).
     const needsLookSafetyNet = !options.v2 || !ctx.project.system.uiLook || !ctx.project.system.menuUiStyle;
-    if (!isLeadOrchestrator && needsLookSafetyNet && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted && wantsWholeGame(request.task)) {
+    const builtWholeGameThisTurn =
+      wantsWholeGame(request.task)
+      || buildsWholeGame(ctx.project, request.task)
+      || (isFreshProject(base) && Object.values(ctx.project.maps).some((m) => (m.events?.length ?? 0) > 0));
+    if (!isLeadOrchestrator && needsLookSafetyNet && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted && builtWholeGameThisTurn) {
       // v1 은 database 등을 accepted 와 참조로 공유한다(ownHeavyForInPlaceEdits 는 v2 전용) — 제자리로 고치면 마지막 체크포인트가 변경을 못 본다.
       // 채우기가 만지는 네 키(system·maps·database·meta)만 복제한 초안에 적용한다.
       const draft: Project = { ...ctx.project, system: structuredClone(ctx.project.system), maps: structuredClone(ctx.project.maps), database: structuredClone(ctx.project.database), meta: structuredClone(ctx.project.meta) };

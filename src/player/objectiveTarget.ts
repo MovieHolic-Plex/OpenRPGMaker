@@ -381,14 +381,19 @@ export function objectiveShown(project: Pick<Project, "maps"> & { readonly syste
 const GENERIC_NAME = /^(?:ev[_-]|event|이벤트|npc\b|조사\s*지점$|조사$|단서$|지점$)/iu;
 
 /** 「Z 조사 · 책장」의 이름 부분 — 이벤트 이름(사람이 읽는 이름이면), 문이면 가는 맵 이름, 없으면 그 칸 가구 이름표. */
-export function promptTargetName(project: Pick<Project, "maps"> & { readonly database?: { readonly actors?: readonly { readonly id?: string; readonly name?: string }[] }; readonly system?: { readonly startActorIds?: readonly string[] } }, view: RuntimeEventView | undefined, label: string | null, tileLabel?: string): string | undefined {
+export function promptTargetName(project: Pick<Project, "maps"> & { readonly database?: { readonly actors?: readonly { readonly id?: string; readonly name?: string }[] }; readonly system?: { readonly startActorIds?: readonly string[] } }, view: RuntimeEventView | undefined, label: string | null, tileLabel?: string, activePartyIds?: readonly string[]): string | undefined {
   if (!view || !label) return undefined;
   const clip = (name: string): string => (name.length > 12 ? `${name.slice(0, 11)}…` : name);
-  // 사람 앞(「Z 대화」)의 이름은 그 상대 인물 — 파티원(주인공·동료) 본인 이름과 직함 결합 화자("도사 이현" 등)를 제외하고
+  // 사람 앞(「Z 대화」)의 이름은 그 상대 인물 — 현재 파티원(주인공·동료) 본인 이름과 직함 결합 화자("도사 이현" 등)를 제외하고
   // 첫 상대 화자를 고른다. 파티원만 말하는 페이지(보스전 전 대사 등)에서는 화자 대신 아래 이벤트 이름(수정 수호자·산문 도깨비)으로 넘긴다(JRPG R5 01·04).
   if (label === "Z 대화") {
     const actorList = project.database?.actors ?? [];
-    const partyIds = new Set(project.system?.startActorIds?.length ? project.system.startActorIds : ["actor_hero"]);
+    const partySource = activePartyIds?.length
+      ? activePartyIds
+      : project.system?.startActorIds?.length
+        ? project.system.startActorIds
+        : ["actor_hero"];
+    const partyIds = new Set(partySource);
     const partyActors = actorList.filter((actor) => actor.id && partyIds.has(actor.id));
     if (partyActors.length === 0 && actorList[0]) partyActors.push(actorList[0]);
     const partyNames = partyActors.map((a) => a.name?.trim()).filter((n): n is string => Boolean(n));
@@ -410,9 +415,11 @@ export function promptTargetName(project: Pick<Project, "maps"> & { readonly dat
   }
   const raw = String(view.event.name ?? "").replace(/^숨을\s*곳\s*:\s*/u, "").trim();
   if (raw && !GENERIC_NAME.test(raw) && !ID_LIKE.test(raw) && /[\p{L}]/u.test(raw)) return clip(raw);
-  // 말 거는 사람(대사 화자)이면 그 이름 — 2026-10-30 씬 벤치 gym-leader: 이름 없는 관장 앞에 단상 칸 이름 「gyd_dais_gr…」가 떴다.
-  const speaker = firstSpeaker(view.page?.commands);
-  if (speaker) return clip(speaker);
+  // 말 거는 사람(대사 화자)이면 그 이름 — 단, 「Z 대화」에서는 위 파티원 제외 규칙을 우회하지 않는다.
+  if (label !== "Z 대화") {
+    const speaker = firstSpeaker(view.page?.commands);
+    if (speaker) return clip(speaker);
+  }
   const tile = tileObjectName(tileLabel);
   return tile && !ID_LIKE.test(tile) ? clip(tile) : undefined;
 }

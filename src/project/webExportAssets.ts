@@ -1,5 +1,6 @@
 import { charsetBattler, partyWalkChipBattler, RETRO_FALLBACK_PARTY_BATTLERS, resolvePartyBattleCharset } from "@/assets/charsetBattlers";
-import { BATTLE_SCENERY_CATALOG } from "@/assets/battleSceneryCatalog";
+import { BATTLE_SCENERY_CATALOG, battleSceneryStill } from "@/assets/battleSceneryCatalog";
+import { tilesetBattleBackground } from "@/battle/battleBackdrop";
 import { findOpeningStillPackEntry } from "@/assets/openingStillPackRuntime";
 import { openingStillPackUrl } from "@/assets/openingStillPackCdn";
 import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET, unusedGraftSourceTextureKeys } from "@/assets/bundled";
@@ -121,6 +122,19 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // 종류 id(battle-scenery-*)의 단일 그림 — 몬스터 대치에서 이 id 를 고르면 이 한 장을 깐다(다섯 장 약 35KB).
   for (const entry of BATTLE_SCENERY_CATALOG) {
     assets.set(entry.preview, { kind: "public", sourcePath: entry.preview, zipPath: entry.preview });
+  }
+  // 맵에 battleBackground 가 비어 있거나 battle-scenery-field 일 때 런타임 타일셋 폴백이 고르는 측면 전투 배경 스틸도 내보낸다.
+  for (const map of Object.values(project.maps)) {
+    const fallbackBg = tilesetBattleBackground(project, map.id);
+    const still = fallbackBg ? battleSceneryStill(fallbackBg) : undefined;
+    if (still) {
+      assets.set(still.image, {
+        kind: "public",
+        sourcePath: still.image,
+        zipPath: still.image,
+        resourceId: still.resourceId,
+      });
+    }
   }
   const unusedGraftSources = unusedGraftSourceTextureKeys(project, ids);
   for (const key of unusedGraftSources) ids.delete(key);

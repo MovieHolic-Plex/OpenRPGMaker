@@ -431,8 +431,10 @@ const HUB_SKIN_PALETTES: Readonly<Record<string, Readonly<Record<string, string>
 
 function applyHubTheme(panel: HTMLElement, project: Project): void {
   let skinId = menuSkinFor(project).id;
-  // menuUiStyle 미지정("pixel" 기본 폴백)인 경우에도 게임의 uiLook/세계관에 맞춰 테마를 자동 적용해 기본 남색 창 노출을 막는다.
-  if (!project.system.menuUiStyle || project.system.menuUiStyle === "pixel") {
+  // fieldHud.menuStyle 명시 오버라이드는 보존하고, menuUiStyle 미지정("pixel" 기본 폴백)인 경우에만 게임의 uiLook/세계관 테마를 자동 적용한다.
+  const hudMenu = project.system.fieldHud?.menuStyle;
+  const hasExplicitHudMenu = Boolean(hudMenu && hudMenu !== "project");
+  if (!hasExplicitHudMenu && (!project.system.menuUiStyle || project.system.menuUiStyle === "pixel")) {
     const look = uiLookById(project.system.uiLook) ?? pickUiLook(project, project.meta.title || "").look;
     if (look?.menu && look.menu !== "pixel") skinId = look.menu;
   }

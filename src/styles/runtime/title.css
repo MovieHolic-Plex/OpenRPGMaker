@@ -310,9 +310,9 @@
 
 /* 타이틀 메뉴는 자료집 System 윈도스킨을 쓴다 — 필드 메뉴·상점·전투와 같은 변수다.
    단, 창은 **내용 크기**만 생긴다(min-width 96px). 전면 루트에 fill 을 걸지 않으므로
-   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다. */
-.player-layout.system-shell .rm-title-screen-editorial .rm-title-menu {
-  /* 창 칠 아래에 짙은 받침을 한 겹 깐다 — 유리판(0.82)만으로는 타이틀 뒤 맵의 촛대·탁자가 메뉴 글자 뒤로 비쳤다(VQA vm 6·16, F 115, T 170). 합친 불투명도 약 0.98. */
+   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다.
+   기본 변수는 루트(.rm-title-screen-editorial)에 두어 renderTitleScreen 인라인 테마 변수가 자식 메뉴로 상속되게 한다. */
+.player-layout.system-shell .rm-title-screen.rm-title-screen-editorial {
   --oprn-title-menu-bg: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), rgb(8 10 20 / 88%);
   --oprn-title-menu-border: var(--runtime-glass-hairline);
   --oprn-title-menu-inner: transparent;
@@ -324,6 +324,9 @@
   --oprn-title-menu-accent: var(--runtime-window-focus);
   --oprn-title-menu-shadow: none;
   --oprn-title-menu-text-shadow: 0 1px 6px rgba(4, 10, 23, 0.7);
+}
+
+.player-layout.system-shell .rm-title-screen-editorial .rm-title-menu {
   background: var(--oprn-title-menu-bg);
   border: 1px solid var(--oprn-title-menu-border);
   border-radius: var(--oprn-title-menu-radius);
