@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.554.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
+### 기능
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+
+### 수정
+
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
 ## 0.553.1 — 2026-12-08
 
 <details>
