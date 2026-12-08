@@ -25,6 +25,11 @@ import { resolveOprnMonsterCharsetUrl } from "./oprnMonsterCharsets";
 import { resolveHeroesCharsetUrl } from "./heroesCharsets";
 import { resolveFantasyPeopleCharsetUrl } from "./fantasyPeopleCharsets";
 import { resolveModernCharsetUrl } from "./modernCharsets";
+import { resolveModernSchoolCharsetUrl } from "./modernSchoolCharsets";
+import { resolveModernCityCharsetUrl } from "./modernCityCharsets";
+import { resolveFantasyCrowdCharsetUrl } from "./fantasyCrowdCharsets";
+import { resolveFantasyRealmsCharsetUrl } from "./fantasyRealmsCharsets";
+import { resolveThemeCrowdCharsetUrl } from "./themeCrowdCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
 import { resolveUndeadCharsetUrl } from "./undeadCharsets";
 import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
@@ -304,6 +309,11 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
+    resolveModernSchoolCharsetUrl(resourceId) ??
+    resolveModernCityCharsetUrl(resourceId) ??
+    resolveFantasyCrowdCharsetUrl(resourceId) ??
+    resolveFantasyRealmsCharsetUrl(resourceId) ??
+    resolveThemeCrowdCharsetUrl(resourceId) ??
     resolveUndeadCharsetUrl(resourceId) ??
     resolveGiantBossCharsetUrl(resourceId) ??
     resolveGiantAirshipCharsetUrl(resourceId) ??

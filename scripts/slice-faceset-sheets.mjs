@@ -236,6 +236,57 @@ const MISSING_FACE_NAMES = {
     "검은 모자 · 붉은 줄무늬 상의", "남청 머리 · 갈색 십자 상의", "아스트라 엄마", "아스트라 천문박사",
     "아스트라 주인공", "아스트라 센터 직원", "빈 칸", "빈 칸",
   ],
+  "missing-modern-school1": [
+    "남학생 1", "남학생 2", "남학생 3", "남학생 4", "남학생 5", "남학생 6", "남학생 7", "남학생 8", "남학생 9", "남학생 10", "여학생 1", "여학생 2", "여학생 3", "여학생 4", "여학생 5", "여학생 6",
+  ],
+  "missing-modern-school2": [
+    "여학생 7", "여학생 8", "여학생 9", "여학생 10", "운동부 남학생", "운동부 여학생", "미술부 여학생", "방송·밴드부 남학생", "남교사", "여교사", "체육 교사", "보건 교사", "교장 선생님", "학교 경비원", "급식·매점 직원", "학생회장",
+  ],
+  "missing-modern-city1": [
+    "사복 청년 남 1", "사복 청년 남 2", "사복 청년 남 3", "사복 청년 남 4", "사복 청년 여 1", "사복 청년 여 2", "사복 청년 여 3", "사복 청년 여 4", "사복 청년 남 5", "사복 청년 여 5", "직장인 남 1", "직장인 남 2", "직장인 남 3", "직장인 남 4", "직장인 여 1", "직장인 여 2",
+  ],
+  "missing-modern-city2": [
+    "직장인 여 3", "직장인 여 4", "경찰관 (남)", "경찰관 (여)", "소방관", "의사 (남)", "간호사 (여)", "구급대원", "편의점 직원 (남)", "편의점 직원 (여)", "바리스타", "요리사", "배달원", "정비공", "기자·사진사", "운전기사",
+  ],
+  "missing-modern-city3": [
+    "현대 어린이 남 1", "현대 어린이 여 1", "현대 어린이 남 2", "중년 시민 남 1", "중년 시민 여 1", "중년 상인 여 2", "노년 할아버지", "노년 할머니", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-fantasy-crowd1": [
+    "마을 평민 남 1", "마을 평민 남 2", "마을 농부 남 3", "마을 나무꾼 남 4", "항구 어부 남 5", "주점 손님 남 6", "도시 직인 남 7", "마을 중년 남 8", "마을 평민 여 1", "마을 평민 여 2", "마을 평민 여 3", "농가 아가씨 여 4", "도시 아낙 여 5", "시녀·하녀 여 6", "항구 아가씨 여 7", "마을 중년 여 8",
+  ],
+  "missing-fantasy-crowd2": [
+    "왕국 경비병 1", "왕국 경비병 2", "왕국 창병 3", "왕국 궁수병 4", "성문 위병 5", "여기사 경비병 6", "경비대장 7", "마을 민병대원 8", "마법학원 남학생 1", "마법학원 남학생 2", "검술학원 남학생 3", "신전 견습생 남 4", "마법학원 여학생 1", "마법학원 여학생 2", "검술학원 여학생 3", "치유학원 여학생 4",
+  ],
+  "missing-fantasy-crowd3": [
+    "연금학원 남학생 5", "별점학원 여학생 5", "마을 소년 1", "마을 소년 2", "마을 소년 3", "마을 소녀 1", "마을 소녀 2", "마을 소녀 3", "촌장 할아버지", "노인 농부", "노인 학자", "마을 할머니 1", "마을 할머니 2", "노파 약초사", "여행자 남", "행상인 여",
+  ],
+  "missing-theme-crowd1": [
+    "조선 평민 남 1", "조선 평민 남 2", "조선 평민 여 1", "조선 평민 여 2", "서당 학동", "조선 선비", "무협 문하생 남 1", "무협 문하생 여 2", "무협 사형 남 3", "무협 사매 여 4", "조선 포졸 1", "조선 포졸 2", "조선 관군 병사", "조선 무관 장수", "객잔 점소이", "보부상 행상",
+  ],
+  "missing-theme-crowd2": [
+    "SF 연구원 남 1", "SF 연구원 여 2", "SF 수석 과학자", "SF 엔지니어", "SF 보안요원 남", "SF 보안요원 여", "SF 함교 오퍼레이터", "SF 메딕", "사이버 시민 남 1", "사이버 시민 여 2", "사이버 해커 남 3", "사이버 라이더 여 4", "사이버 상인 남 5", "사이버 배달원 여 6", "사이버 기업원 남 7", "사이버 스트리트 키드",
+  ],
+  "missing-fantasy-realms1": [
+    "용사 견습 소년", "창공 검사 소녀", "대검 중갑 전사", "쌍도끼 광전사", "백마도사 치유소녀", "흑마도사 견습소년", "적마도사 귀공사", "용기사 창병 남", "발키리 창기사 여", "시프 도적 소년", "여도적 트레저헌터", "궁수 레인저 남", "사냥꾼 여궁수", "격투가 무투소녀", "권성 무도가 청년", "성기사 팔라딘 남",
+  ],
+  "missing-fantasy-realms2": [
+    "암흑기사 마검여전사", "닌자 시노비 남", "쿠노이치 여닌자", "사무라이 검사 남", "무희 댄서 여", "청마도사 마물술사", "시간마도사 크로노메이지", "기공사 거너 남", "연금 약사 여모험가", "하이엘프 왕자", "하이엘프 공주", "다크엘프 여검사", "다크엘프 마도사 남", "드워프 왕전사", "드워프 여전사", "드워프 대장장이 노인",
+  ],
+  "missing-fantasy-realms3": [
+    "고양이수인 여마법사", "고양이수인 소년 상인", "여우수인 무녀", "여우수인 검사 남", "늑대수인 전사 여", "토끼수인 정찰소녀", "곰수인 용병 대장", "용인족 여마도사", "용인족 성기사 남", "천사족 날개 성녀", "타천사 흑익 검사", "마족 여귀족", "마족 장군 남", "숲의 요정 페어리", "불의 정령술사 아이", "물의 운디네 무녀",
+  ],
+  "missing-fantasy-realms4": [
+    "호빗 하플링 모험가", "오크 용병 전사", "제국 황제", "제국 여황제", "제국 흑기사 장군", "제국 여장군", "제국 참모 군사", "제국 정예병", "왕국 기사단장", "영주 공작 남", "영애 귀족 소녀", "귀족 도련님 소년", "궁정 마법사 남", "교황 성하 노인", "이단심문관 남", "성전사 전투수녀",
+  ],
+  "missing-fantasy-realms5": [
+    "마왕군 사천왕 화염", "마왕군 사천왕 빙결", "마왕군 사천왕 암흑", "마왕군 사천왕 질풍", "암흑 교단 광신도", "흑마녀 보스", "산적 두목", "산적 부하 도적", "해적 부선장 여", "해적 선원", "배신자 암살 간부", "무기점 주인", "마법상점 노파", "여관 주인 아저씨", "주점 바텐더 남", "도구점 소녀 점원",
+  ],
+  "missing-fantasy-realms6": [
+    "대장장이 제자 청년", "마구간 마부", "은행원 금고지기", "점쟁이 집시 여인", "유랑 서커스 단장", "사막 술탄 왕자", "사막 무희 공주", "사막 도적단원", "북방 바이킹 전사", "북방 여전사 방패처녀", "동방 음양사", "동방 무녀 소녀", "마도공학 교수 노인", "성당 수녀원장", "투기장 진행자", "항구 선장 노인",
+  ],
+  "missing-fantasy-realms7": [
+    "약초 채집가 할머니", "마법학교 여교수", "모험가 길드 신입 남", "모험가 길드 신입 여", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
 };
 
 const SHEETS = [
@@ -284,6 +335,23 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-scarloxy-people8.png", "generated-faceset-missing-scarloxy-people8", "missing"),
   sheet("assets/generated/faceset/missing-undead1.png", "generated-faceset-missing-undead1", "missing"),
   sheet("assets/generated/faceset/missing-undead-boss1.png", "generated-faceset-missing-undead-boss1", "missing"),
+  sheet("assets/generated/faceset/missing-modern-school1.png", "generated-faceset-missing-modern-school1", "missing"),
+  sheet("assets/generated/faceset/missing-modern-school2.png", "generated-faceset-missing-modern-school2", "missing"),
+  sheet("assets/generated/faceset/missing-modern-city1.png", "generated-faceset-missing-modern-city1", "missing"),
+  sheet("assets/generated/faceset/missing-modern-city2.png", "generated-faceset-missing-modern-city2", "missing"),
+  sheet("assets/generated/faceset/missing-modern-city3.png", "generated-faceset-missing-modern-city3", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-crowd1.png", "generated-faceset-missing-fantasy-crowd1", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-crowd2.png", "generated-faceset-missing-fantasy-crowd2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-crowd3.png", "generated-faceset-missing-fantasy-crowd3", "missing"),
+  sheet("assets/generated/faceset/missing-theme-crowd1.png", "generated-faceset-missing-theme-crowd1", "missing"),
+  sheet("assets/generated/faceset/missing-theme-crowd2.png", "generated-faceset-missing-theme-crowd2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms1.png", "generated-faceset-missing-fantasy-realms1", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms2.png", "generated-faceset-missing-fantasy-realms2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms3.png", "generated-faceset-missing-fantasy-realms3", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms4.png", "generated-faceset-missing-fantasy-realms4", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms5.png", "generated-faceset-missing-fantasy-realms5", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms6.png", "generated-faceset-missing-fantasy-realms6", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-realms7.png", "generated-faceset-missing-fantasy-realms7", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

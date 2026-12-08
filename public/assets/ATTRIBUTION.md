@@ -254,6 +254,15 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).
 - Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, garments, and undead anatomy were redrawn across all 12 frames per character (`src/assets/undeadCharsets.json`). The upstream authors do not endorse these derivatives.
 
+### ModernSchool 1–4, ModernCity 1–5, FantasyCrowd 1–6 & ThemeCrowd 1–4 EasyRPG Crowd Expansion Charsets (2026-12-07)
+
+- 152 walking 2-head EasyRPG sprites across 19 RM2K3 sheets (288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `doll12` mode on EasyRPG `Template:0`/`Template:broad`/`Template:2`, 2-stage mechanical `strict_ok` + independent blind visual QA `chr_sha256` hash-locked):
+  - `ModernSchool1.png`–`ModernSchool4.png` (32 slots, `src/assets/modernSchoolCharsets.json`): 10 schoolboys, 10 schoolgirls, 4 club students, 8 teachers & school staff.
+  - `ModernCity1.png`–`ModernCity5.png` (40 slots, `src/assets/modernCityCharsets.json`): 10 casual youths, 8 office workers, 6 public/medical staff, 8 retail/service workers, 8 children/middle-aged/elders.
+  - `FantasyCrowd1.png`–`FantasyCrowd6.png` (48 slots, `src/assets/fantasyCrowdCharsets.json`): 16 village commoners, 8 kingdom guards/soldiers, 10 fantasy academy students, 6 village children, 6 village elders, 2 travelers/peddlers.
+  - `ThemeCrowd1.png`–`ThemeCrowd4.png` (32 slots, `src/assets/themeCrowdCharsets.json`): 16 Joseon/wuxia townsfolk/disciples/guards, 8 sci-fi researchers/security/crew, 8 cyberpunk street citizens.
+- Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, hair, garments, props, and walk details were newly authored on official mannequin templates across all 12 frames per character (`char-gen-v2/catalog/{modern-school-32,modern-city-40,fantasy-crowd-48,theme-crowd-32}`). The upstream authors do not endorse these derivatives.
+
 ### UndeadBoss1 & FantasyBoss1 3×3 Giant Boss Walking Charsets + Monster7–8 Walking Charsets (2026-11-30 / 2026-12-02)
 
 - 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant undead boss sprites packed in `generated/boss-charsets/UndeadBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Archlich Overlord, Ancient Bone Dragon, Colossal Flesh Abomination, Abyssal Dread Deathlord).
@@ -629,3 +638,10 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 
 `beodeul-tree-shadows/chipset.png` (128×64 RGBA, 8 cols × 4 rows = 32 tiles, 5 size presets: `bush_xs`, `tree_narrow`, `tree_small`, `tree_large`, `tree_giant`) is original OPRN programmatic pixel art baked by `scripts/content/beodeul-water/bake_tree_shadows.py` and indexed in `src/assets/beodeulTreeShadows.json`. No third-party assets are used.
 - License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
+
+## ModernSchool1–4, ModernCity1–5, FantasyCrowd1–6, ThemeCrowd1–4 & FantasyRealms1–13 walking chips + 252 paired dual-style portraits (2026-12-07..08)
+
+`generated/charsets/ModernSchool1..4.png` (32), `ModernCity1..5.png` (40), `FantasyCrowd1..6.png` (48), `ThemeCrowd1..4.png` (32), and `FantasyRealms1..13.png` (100) hold 252 EasyRPG 2-head walking chips authored via `char-gen-v2` (`gemini-4-carbon (medium)`, `doll12` mode) on official EasyRPG RTP mannequin skeletons (`Template:0`, `Template:2`, `Template:broad`), passing Stage-1 strict mechanical gates (`strict_ok: true`, 0 defects) and Stage-2 independent blind visual QA (`chr_sha256` locked).
+- Paired portraits (`shared/portraits/<id>/{bust,full}-base.png` 144px 128-color binary-alpha pixel-hd + `shared/portraits-smooth/<id>/{bust,full}-base.png` 256px smooth + `generated/faceset/missing-{modern-school,modern-city,fantasy-crowd,theme-crowd,fantasy-realms}*.png` 48×48 faces) were generated for all 252 characters via `char-gen-v2 portrait-gen` (Codex CLI OAuth) and passed `char-gen-v2 portrait-audit` with 0 issues.
+- Upstream: EasyRPG RTP, https://github.com/EasyRPG/RTP — Creative Commons Attribution 4.0 International; credit lines: `public/assets/easyrpg/AUTHORS.md`.
+- License: OPRN default-asset terms for the derived edits and paired portraits (`openwiki/licensing.md`); the RTP-derived parts keep CC BY 4.0.

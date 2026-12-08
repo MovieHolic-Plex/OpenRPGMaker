@@ -53,7 +53,7 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   if (partyMatch) {
     return partyMatch[1] === "people" ? "fantasy-people-face" : "fantasy-creature-face";
   }
-  if (/^generated-faceset-missing-(?:fantasy-people|heroes|wizarding)\d+-(\d+)$/u.test(id)) {
+  if (/^generated-faceset-missing-(?:fantasy-people|fantasy-crowd|fantasy-realms|modern-school|modern-city|theme-crowd|heroes|wizarding)\d+-(\d+)$/u.test(id)) {
     return GENERATED_WIZARDING_CREATURE_IDS.has(id) ? "fantasy-creature-face" : "fantasy-people-face";
   }
   if (/^generated-faceset-missing-scarloxy-people\d+-(\d+)$/u.test(id)) {
