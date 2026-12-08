@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
-  "totalPacks": 6,
-  "totalSprites": 600,
-  "totalTiles": 3816,
+  "totalPacks": 9,
+  "totalSprites": 900,
+  "totalTiles": 5989,
   "packs": [
     {
       "category": "j04_matsuri_yatai",
@@ -87,6 +87,48 @@
       "sheetSha256": "71e8dc686ea2e6d24fdebd38e400b73caa4c8f1f42c727dc568d0440893793bb",
       "previewSha256": "5aeb7097875eabefc8bf54629c2bc91039307d3d976d90c5e5d4b40a0c140df1",
       "distDir": "tiledata/jp-objects/j09_school_clubs_pool_fest/dist-pack"
+    },
+    {
+      "category": "j10_akihabara_otaku_maid",
+      "packId": "jp-j10-akihabara-otaku-maid",
+      "nameKo": "아키하바라·오타쿠·게임샵·가챠·메이드카페",
+      "sprites": 100,
+      "tiles": 726,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "834d5f71059c26eb5c7ae508d776507a5f26eaf84fed72b7755919ff200d1ab3",
+      "previewSha256": "362b81aea32b200e8a992feb3ccd6ac86abb912ec2dcbf96348afce7a37df1df",
+      "distDir": "tiledata/jp-objects/j10_akihabara_otaku_maid/dist-pack"
+    },
+    {
+      "category": "j11_shibuya_shinjuku_night",
+      "packId": "jp-j11-shibuya-shinjuku-night",
+      "nameKo": "시부야·신주쿠·라이브하우스·교번·유흥가",
+      "sprites": 100,
+      "tiles": 739,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "c4a938c83eb575401f593ffc447e8f87d321dc71317afbfd371ad099e1eb751c",
+      "previewSha256": "012ccb3e978c95471a2d88fcf708495aa60dfeddbc08c0823f0594d6f5b42c50",
+      "distDir": "tiledata/jp-objects/j11_shibuya_shinjuku_night/dist-pack"
+    },
+    {
+      "category": "j12_showa_shotengai_kissaten",
+      "packId": "jp-j12-showa-shotengai-kissaten",
+      "nameKo": "쇼와 상점가·다가시야·킷사텐·추억의 동네",
+      "sprites": 100,
+      "tiles": 708,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "sheetSha256": "f4dcc2002d4ae06086d4a070b1a728d49fe2f6248c98f51b24c2977a76577484",
+      "previewSha256": "695d1388e6f3cec8ce9551353a394a1b7b85b709a1f22a82085a7c61388692ca",
+      "distDir": "tiledata/jp-objects/j12_showa_shotengai_kissaten/dist-pack"
     }
   ]
 }
