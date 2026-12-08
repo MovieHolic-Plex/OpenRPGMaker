@@ -1,13 +1,23 @@
 /* 에디터 우하단 비차단 필수 구성 간이 알람 토스트 (projectEssentialsToast.ts).
-   배율 알약(.canvas-zoom-pill-host: bottom 20px, right 18px) 바로 위에 겹치지 않게 올린다. */
+   조수가 닫힌 기본 상태에서는 배율 알약(bottom 20..66)과 ✦ 조수 알약(bottom 76..114) 위에 겹치지 않게 올리고,
+   조수가 열린 상태에서는 플로팅 도크 왼쪽 상단(top 14 · right 420)으로 비켜 영역 선택 팝오버·배율 알약과 겹치지 않게 한다. */
 .canvas-essentials-host {
-  bottom: 76px;
+  bottom: 128px;
   max-width: 318px;
   pointer-events: auto;
   position: absolute;
   right: 18px;
+  transition: right 140ms ease, bottom 140ms ease, top 140ms ease;
   width: min(318px, calc(100% - 36px));
-  z-index: var(--z-canvas-chip);
+  z-index: calc(var(--z-canvas-chip) - 2);
+}
+
+@media (min-width: 961px) {
+  body.has-assistant-open .canvas-essentials-host {
+    bottom: auto;
+    right: 420px;
+    top: 14px;
+  }
 }
 
 .canvas-essentials-host[hidden],

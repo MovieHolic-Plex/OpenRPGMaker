@@ -16,7 +16,7 @@ export function mountVersionTag(): void {
     right: "6px",
     bottom: "3px",
     zIndex: "2147483000",
-    fontSize: "10px",
+    fontSize: "11px",
     lineHeight: "1",
     fontFamily: "var(--font-mono, ui-monospace, monospace)",
     color: "var(--muted-foreground, currentColor)",

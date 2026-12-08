@@ -25,9 +25,9 @@ export function createGameTools(env: PiAssistantV2Env, task = "", options: { rea
   return withSpatialDesignMapDefault(withActorLookRetry(withItemUtilityCleanup(withTransferRelocation(withForestRouteBrief(withEncounterRateRequired(withPictureSearchBudget(createPiToolset(env.ctx, { ...(env.toolsetOptions ?? {}), toolNames: names, onCall: env.record }))), () => env.ctx.project, env.record)))), () => env.ctx.currentMapId ?? env.ctx.project.startMapId);
 }
 
-/** list_spatial_designs 에 mapId 를 안 줬을 때 현재 보는 맵 id 를 채워 시대·기획 메모 우선 정렬이 작동하게 한다. */
+/** list_spatial_designs / list_tileset_objects 에 mapId 를 안 줬을 때 현재 보는 맵 id 를 채워 반복 누락 오류를 막는다. */
 function withSpatialDesignMapDefault(tools: PiToolShape[], getMapId: () => string | undefined): PiToolShape[] {
-  return tools.map((tool) => tool.name !== "list_spatial_designs" ? tool : {
+  return tools.map((tool) => tool.name !== "list_spatial_designs" && tool.name !== "list_tileset_objects" ? tool : {
     ...tool,
     async execute(id, params, signal) {
       const args = (params && typeof params === "object" && !Array.isArray(params) ? params : {}) as Record<string, unknown>;

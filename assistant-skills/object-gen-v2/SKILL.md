@@ -1,10 +1,11 @@
 ---
 name: object-gen-v2
-description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, and buildings in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
+description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, railings, and terrains in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 건물·선루·옥탑·노점 등 건축 구조물은 단품으로 찍지 말고 `building-gen` 조립식으로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
 ---
 
-# object-gen-v2 — Carbon Medium 1-Pass 오브젝트 서브레포 스킬
+# object-gen-v2 — Carbon Medium 1-Pass 오브젝트·지형 서브레포 스킬
 
+> **적용 범위 경고 (필수, `2026-12-07` 오너 확정):** 건물·선루·옥탑·노점 등 **건축 구조물은 `object-gen-v2` 단품 PNG 로 찍지 않고 반드시 `building-gen` 조립식 부품 키트로 제작한다.** `object-gen-v2` 는 가구·소품·차량·가로수·난간/펜스·간판·지형 전용이다.
 > **모델 경고 (필수):** 이 파이프라인은 **`gemini-4-carbon` (`thought_level: "medium"`)** 전용으로 튜닝되었다. 하위 모델이나 낮은 추론 단계에서 실행하면 평면 `fillRect` 직사각형과 단색 검은 테두리로 퇴행한다.
 
 ## 모노레포 서브레포 위치 & 진입점
@@ -18,6 +19,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 verify <pieces폴더>` (기본 `fable-city.json` + `--no-pure-black` 강제)
   - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `fable-city.json` 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
   - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 테두리·래핑 경사도 + 지면 저대비 상한 + 액체 시퀀스 루프 닫힘·호안/중심 광류 동기화(`SEQ-PASS`, `flowD <= 1`) + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
+  - `npm run harness -- object-gen-v2 terrain list|build|verify|sheet` (키워드 8방 47-블롭 길/수계/바이옴 · 4방 16-마스크 울타리/선로 · 3/4 고저차 단차 팩 생성·저대비 검증(`m_255 std<=12.5, grad<=10.5`, `outer std<=9.5`)·24×32 캐릭터 전경 분리 VQA 시트 출력 — 상세 규격: `references/terrain.md`)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
   - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
   - `npm run harness -- object-gen-v2 sync status|export|import`

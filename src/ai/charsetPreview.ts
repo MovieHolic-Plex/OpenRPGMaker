@@ -42,16 +42,43 @@ export function drawCharsetPreview(candidates: readonly CharsetPreviewCandidate[
   for (let i = 0; i < data.length; i += 4) { data[i] = 35; data[i + 1] = 39; data[i + 2] = 48; data[i + 3] = 255; }
   candidates.forEach((candidate, index) => {
     const sheet = load(candidate.textureKey);
-    const source = charsetFrameSource({ characterIndex: candidate.characterIndex, direction: 'down', pattern: 1 });
-    if (sheet.width !== 288 || sheet.height !== 256) throw new Error(`캐릭터 칩 시트 규격이 다릅니다: ${candidate.textureKey}`);
     const ox = (index % cols) * cellW, oy = Math.floor(index / cols) * cellH;
     // RTP colour keys match the runtime's top-left key; alpha sheets retain their alpha.
     const hasAlpha = sheet.data.some((value, i) => i % 4 === 3 && value < 255);
-    for (let y = 0; y < source.height * scale; y++) for (let x = 0; x < source.width * scale; x++) {
-      const si = ((source.y + Math.floor(y / scale)) * sheet.width + source.x + Math.floor(x / scale)) * 4;
+    const targetW = 24 * scale;
+    const targetH = 32 * scale;
+    let srcX = 0, srcY = 0, srcW = 24, srcH = 32;
+    if (sheet.width === 288 && sheet.height === 256) {
+      const source = charsetFrameSource({ characterIndex: candidate.characterIndex, direction: 'down', pattern: 1 });
+      srcX = source.x; srcY = source.y; srcW = source.width; srcH = source.height;
+    } else if (sheet.width >= 3 && sheet.height >= 4) {
+      // 비표준 시트(대형 보스 시트 tex_oprn_boss_charset_*·단독 3×4 시트 등)도 크래시 없이 정면 중앙 프레임을 잘라 축소 표시한다.
+      const multiBlock = sheet.width % 12 === 0 && sheet.height % 8 === 0 && sheet.width >= 288 && sheet.height >= 256;
+      const blocksX = multiBlock ? 4 : 1;
+      const blocksY = multiBlock ? 2 : 1;
+      const blockW = Math.floor(sheet.width / blocksX);
+      const blockH = Math.floor(sheet.height / blocksY);
+      const idx = candidate.characterIndex % (blocksX * blocksY);
+      const bx = (idx % blocksX) * blockW;
+      const by = Math.floor(idx / blocksX) * blockH;
+      srcW = Math.max(1, Math.floor(blockW / 3));
+      srcH = Math.max(1, Math.floor(blockH / 4));
+      srcX = bx + srcW; // pattern 1 (정면 중앙)
+      srcY = by + (multiBlock ? 2 * srcH : 0); // down row
+      if (srcY + srcH > sheet.height) srcY = by;
+    }
+    const fitScale = Math.min(targetW / srcW, targetH / srcH);
+    const drawW = Math.max(1, Math.round(srcW * fitScale));
+    const drawH = Math.max(1, Math.round(srcH * fitScale));
+    const padX = Math.floor((targetW - drawW) / 2);
+    const padY = Math.floor((targetH - drawH) / 2);
+    for (let y = 0; y < drawH; y++) for (let x = 0; x < drawW; x++) {
+      const sx = Math.min(sheet.width - 1, srcX + Math.floor((x * srcW) / drawW));
+      const sy = Math.min(sheet.height - 1, srcY + Math.floor((y * srcH) / drawH));
+      const si = (sy * sheet.width + sx) * 4;
       const keyed = !hasAlpha && [0, 1, 2].every(c => sheet.data[si + c] === sheet.data[c]);
       const alpha = keyed ? 0 : sheet.data[si + 3]! / 255;
-      const di = ((oy + insetY + y) * width + ox + insetX + x) * 4;
+      const di = ((oy + insetY + padY + y) * width + ox + insetX + padX + x) * 4;
       for (let c = 0; c < 3; c++) data[di + c] = sheet.data[si + c]! * alpha + data[di + c]! * (1 - alpha);
     }
     String(index + 1).split('').forEach((digit, place) => {

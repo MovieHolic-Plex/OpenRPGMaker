@@ -107,7 +107,7 @@
 
 .database-modal-backdrop .database-modal-window .db-studio-section-header span {
   color: var(--db-studio-text-3);
-  font: 400 10px/1 var(--font-ui);
+  font: 400 11px/1.25 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .db-studio-dark-stage {
@@ -224,8 +224,8 @@
   white-space: nowrap;
 }
 
-.database-modal-backdrop .database-modal-window .db-terrain-preset-copy strong { color: var(--db-studio-text-1); font: 600 12px/1.2 var(--font-ui); }
-.database-modal-backdrop .database-modal-window .db-terrain-preset-copy small { color: var(--db-studio-text-3); font: 400 10px/1 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-terrain-preset-copy strong { color: var(--db-studio-text-1); font: 600 12px/1.25 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-terrain-preset-copy small { color: var(--db-studio-text-3); font: 400 11px/1.25 var(--font-ui); }
 
 .database-modal-backdrop .database-modal-window .db-terrain-preview-stage {
   background-position: center;
@@ -252,7 +252,7 @@
 
 .database-modal-backdrop .database-modal-window .db-terrain-stage-overlay small {
   color: var(--db-studio-muted);
-  font: 400 10px/1.35 var(--font-ui);
+  font: 400 11px/1.35 var(--font-ui);
   text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
@@ -409,7 +409,7 @@
   border: 1px solid var(--db-studio-border-subtle);
   border-radius: 999px;
   color: var(--db-studio-text-2);
-  font: 400 10px/1 var(--font-ui);
+  font: 400 11px/1.25 var(--font-ui);
   padding: 4px 7px;
 }
 
@@ -446,12 +446,12 @@
 
 .database-modal-backdrop .database-modal-window .db-command-card-index {
   color: var(--db-studio-accent);
-  font: 800 10px/1 var(--font-ui);
+  font: 800 11px/1.25 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .db-battle-command-card > header strong {
   color: var(--db-studio-text-1);
-  font: 600 12px/1.2 var(--font-ui);
+  font: 600 12px/1.25 var(--font-ui);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -462,7 +462,7 @@
   border: 1px solid var(--db-studio-accent-border);
   border-radius: 999px;
   color: var(--db-studio-accent);
-  font: 700 9px/1 var(--font-ui);
+  font: 700 11px/1.25 var(--font-ui);
   padding: 4px 6px;
 }
 
@@ -532,7 +532,7 @@
 
 .database-modal-backdrop .database-modal-window .db-studio-summary-metric small {
   color: var(--db-studio-text-3);
-  font: 400 9px/1 var(--font-ui);
+  font: 400 11px/1.25 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .db-studio-summary-metric strong {

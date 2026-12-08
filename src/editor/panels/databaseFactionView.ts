@@ -123,7 +123,7 @@ export function renderFactionsTab(host: HTMLElement, rerender: () => void): void
       testid: "db-faction-list-empty",
     }),
     toolbar: listToolbar([
-      { label: "+ 추가", kind: "primary", testid: "db-faction-create", onClick: () => createFaction(rerender) },
+      { label: "+ 추가", testid: "db-faction-create", onClick: () => createFaction(rerender) },
       { label: "복제", testid: "db-faction-duplicate", onClick: () => duplicateSelected(selected, rerender) },
       {
         label: "삭제",

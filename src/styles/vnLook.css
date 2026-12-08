@@ -7,9 +7,13 @@
 /* ── 글자 ── */
 .dialogue-overlay[data-vn-look][data-vn-look] {
   --runtime-dialogue-text: var(--vn-text);
-  /* 양쪽 전신 무대(1024×768)에서 dialogue.ts 가 거는 --dialogue-ui-scale 을 여기서도 곱한다 — 빠뜨리면 넓은 창에 9px 한 줄(VQA hud#106). */
-  --runtime-dialogue-font-size: calc(var(--runtime-font-size-9) * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1));
-  --vn-name-h: calc(var(--runtime-dialogue-font-size) * 1.9);
+  /* Galmuri9 네이티브 10px 정수 격자 — 양쪽 전신 무대(1024×768)에서도 --dialogue-ui-scale 로 정수 배율 유지. */
+  --runtime-dialogue-font: var(--runtime-pixel-font);
+  --runtime-dialogue-font-size: calc(10px * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1));
+  --vn-name-h: calc(var(--runtime-dialogue-font-size) * 1.8);
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
 }
 
 .dialogue-overlay[data-vn-look][data-vn-look] .dialogue-box .body {
@@ -52,7 +56,7 @@
   --runtime-dialogue-speaker-inset: calc(15px * var(--dialogue-ui-scale, 1));
 }
 
-.dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look] .dialogue-box:not(.transparent):not(.choices-prompt) {
+.dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.transparent):not(.choices-prompt):not(.dialogue-balloon) {
   backdrop-filter: none;
   background: linear-gradient(
     180deg,
@@ -172,16 +176,16 @@
 }
 
 /* bubble: 가운데로 모인 말풍선과 꼬리. */
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look] .dialogue-box:not(.choices) {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.choices):not(.dialogue-balloon) {
   margin-inline: auto;
   max-width: 88%;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look].position-bottom {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active).position-bottom {
   padding-bottom: 14px;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look] .dialogue-box:not(.choices):not(.transparent)::after {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after {
   border: 7px solid transparent;
   border-bottom: 0;
   border-top-color: var(--vn-bg-strong);
@@ -194,7 +198,7 @@
   width: 0;
 }
 
-.dialogue-overlay[data-vn-layout="bubble"][data-vn-look].position-top .dialogue-box:not(.choices):not(.transparent)::after {
+.dialogue-overlay[data-vn-layout="bubble"][data-vn-look]:not(.balloon-active).position-top .dialogue-box:not(.choices):not(.transparent):not(.dialogue-balloon)::after {
   border-bottom: 7px solid var(--vn-bg-strong);
   border-top: 0;
   bottom: auto;
@@ -269,7 +273,7 @@
   border: 0;
   box-shadow: none;
   color: rgb(255, 236, 190);
-  font-size: calc(9px * var(--dialogue-ui-scale, 1));
+  font-size: calc(10px * var(--dialogue-ui-scale, 1));
   height: auto;
   left: calc(16px * var(--dialogue-ui-scale, 1));
   line-height: 1.1;

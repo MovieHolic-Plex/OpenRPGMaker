@@ -1,0 +1,609 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-bgen-v2-galleon-2layer-2026-12-07",
+  "owner": "곡선 갤리온 선체 + building-gen-v2 2-Layer 평지붕/수직처마 조립식 건축 (2026-12-07)",
+  "decidedAt": "2026-12-07",
+  "recordedBy": "Antigravity — 사용자 직접 지시 (2026-12-07)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Carbon Medium 곡선 갤리온 선체 6파츠 + building-gen-v2 2-Layer 026 평지붕 선장실(14파츠)·옥상 계단실(13파츠)·포장마차(12파츠) 및 9종 2-Layer 조합본 (pv=0/av=0/black=0/pixelDiff=0/대각선 지붕 0px) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "4a157498719e270030c04e0aa76d6d611d34a945303c7172a38f7f754c220e24",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-stern-nw",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "db1ea7dcc526e8f09d489a8561b04799688a75cbec7ea0d009005f58a349ad31",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-stern-mid",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "bee5c638034739e2c6f55be76e3b6027e2519773d8784a2621bdceee312e431e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-stern-sw",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "pixelSha256": "1f1ade8494f6ee7535b12b4c438e6e12d20219074aed584ab4af7b175dce7806",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-qd-rail-n",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "77414c6fa35ee233a64ef0e4ec4792d769b0124dde20a4fc1e7524391aa87042",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-qd-hull-s",
+      "width": 32,
+      "height": 96
+    },
+    {
+      "pixelSha256": "6bd2d212ba50c39fbfa650dd9df3ec1cda7b8612d7e2e2fe91416c05c1515465",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-bow-north",
+      "width": 160,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3d0a06cbc2d38d70f25148aede319d6791613efc7ebe34334b68e31a8e1a5ba0",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-bow-prow",
+      "width": 160,
+      "height": 64
+    },
+    {
+      "pixelSha256": "fd8d0b61a7357576fdd3c379a26ee3c64c1e0042dc38e35bbf1709f4df5e503f",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-bow-south",
+      "width": 128,
+      "height": 80
+    },
+    {
+      "pixelSha256": "372e36a13dd9e3564f5552721d0133bc40d95acaeb43fae6ddae05d4b0a92b01",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-bulk-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0bd51c074408a94eb1d6f86280e0c3ac3b81522859fbdd6387c048251f0cf14c",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-bulk-stairs",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6e699cb2d8937f4f74daa9af54fe714b1d64dc34756bdbf746973ee4f46faca1",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-bulk-door",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "689cf974d4e1f50724543c85c37c1acbbb4b1455f64e8416b9031eb0a398583e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-bulk-stairs-s",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4a92e92fadc4c63cb97911d1d04da5371df84ccee3bcbe5b489ab9c84b499d3e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-bulk-s",
+      "width": 32,
+      "height": 80
+    },
+    {
+      "pixelSha256": "4f53fb117f5f34ec49ea8688f640d355f2187bd9c7a52c8e039d06ef81bbab36",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-helm-east",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "19c6c3021d4cc7bd4dcebc0c82fcdd471d839bfb663e7dc4175610fc842214c6",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-skylight",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b5521f3a2cd30448f9c65edd92979423a7dbe68b7924689af8971d53a1d7f696",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-mast-east",
+      "width": 96,
+      "height": 144
+    },
+    {
+      "pixelSha256": "d70a9fb1ac6a0c8b6d66779a17ded39007403e0fe3360c436cc79ac4adf355be",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-foremast-east",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "pixelSha256": "98bbc30dd40f80b3f15f7bdbf78e46dfb016f183060d45b9455f9c8f7527db32",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-hull-cannon-s",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a29b1b83dc7f418ed1ac14723d37edaf2920d7689ab75dff18dc2dc793c869ab",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-hull-chain-s",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d9822cdb10bcf31d3da48e9ac77a8df32509104d14f7026bc720b9f4a77dd6a9",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-roof-l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "fb498561e28c8afca06712561e859550d4a25b8635cf17f4b5045372377945e8",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-roof-mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "93ec06c30065a6b2dd26361dde4e3ad33d000ce56e7a0e7abcca232ef7ce4572",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-roof-mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d5ff1d5275d234a87ee70713b94a72571cdd45ca010bdbdd7ca3c5cb0296f5bf",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-roof-r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7ffb5c303d835d1ef0a330ba28a0686edb63a032d538563699a31d5164c43d7a",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-wall-l",
+      "width": 16,
+      "height": 64
+    },
+    {
+      "pixelSha256": "12362316b2877d32c9bef369882f9deab028e918271d49b6802ab935117f05d1",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-wall-mA",
+      "width": 16,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ef9e1cc0f285764ac5f9b143a1034ac20bdfd4e4b943571667dcef0e9e16fd35",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-wall-mB",
+      "width": 16,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ce2dc6f31c60509fe387774cb196420314ac20852fec07c78d2c8415d91ba570",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-wall-r",
+      "width": 16,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d1da2e5a84629d5ac8470811997ebb399cf599c0c0900a527550bfda4b617906",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-window",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1bde309f0180339945a6e0dc60f36aad6c5af61419c429166496e674cfbec1c6",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-door",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4ab904bb32fbf0253553404f28c4db3d49716bdc82f7c434f0999fa99c953884",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-porthole",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6cddd18eddd1d48f96c138a677189ec39e6a5480c22b73f265e2909ecb8d202c",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-skylight",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4fb2b08c1722db68e4eb33ca1027bd1630c1cc9dff3f0dfbd67c4928b9697eb0",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-strap",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "38b2d62ff1ae3262d9d8e3b62660d0ff897402c338846f6a8acd317867db8b3c",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-ov-helm",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "68012a2db3530c55d94cd7318a0aa6abc4dd007e0182a7155d998e82cb6c9880",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-compact-5x6:lower.png",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "80c5323b2cc9d0b63a86c29f239c7390ae35a71b2493880efa0ece9776054f74",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-compact-5x6:upper.png",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "60d0f68e467f9a29d5293ef7f4259a30254a3d8c80cf9b1df0bf8845d1f95f25",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-compact-5x6:flat.png",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "f1890fb481f85f8bc0555d8c5a137aa9aa44d83bc2834bf2be9b6030d69550b8",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-standard-7x6:lower.png",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "19d78cdc28f3a263fd281f1e95e432c2e6d1a56305d075cbce0285eb5b4e0963",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-standard-7x6:upper.png",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "041eb64b5f24eff3f8859070017e5220d0acaf7ce014a65628a31667d6779ec9",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-standard-7x6:flat.png",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "52cf62b02c25b87e7e6d4b8d27ee17ec9fa7bef57ad6ea059714cb422465d296",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-galleon-9x6:lower.png",
+      "width": 144,
+      "height": 96
+    },
+    {
+      "pixelSha256": "e3818c3cc3ae9bb474e8522e40e899f8532f606bae9b3a2f5090a571dc400881",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-galleon-9x6:upper.png",
+      "width": 144,
+      "height": 96
+    },
+    {
+      "pixelSha256": "20221165f16bf7f6c051bf8b417cc487a3e36dce31a72cef57e5f739b10e412c",
+      "kind": "structure",
+      "label": "pirate_isles/pi-scab2-galleon-9x6:flat.png",
+      "width": 144,
+      "height": 96
+    },
+    {
+      "pixelSha256": "61af53c64eb5bfa583a41fa82844d0184c2b061ec1c65c47433f457fc5bb74f7",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-roof-l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9235d6fef5d4fb9f36ce5efe299cc6aac248908c570303c6fd2924058711c63c",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-roof-mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9218544d03c5b9e8c5145bf336ad5db426397d43a349253578a5f51ee45931d0",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-roof-mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5809b98a63934a8448250300fcc36a2071ae1a42d577e89134cb2480f796e9b0",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-roof-r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2fbc47fbca3c4549bbc84a7c27edde751cc8c1c9439ce6d1382fafdebd7a4bc6",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-wall-l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bd7cf96a164f12d57558adab7c797b447efaa5e6fa2dee0a7a65b1d92f0f7853",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-wall-mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c7ffe4c2e1b335f8500af728842b697e0f5d7ac7be598e383bc751af62571232",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-wall-mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2b75813bdb44b0a36d9fa08c0e6e153345a6c36cd3fba16d5b7d5f642778d2d5",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-wall-r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f00fd9636adeee822fc1f31238702fa22a399348c6881c28cefe25eea4fac969",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-ov-turbine",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6891f75bb89b9d0ee306ab78e8fb3ad7160d3aa97c3b7b9fd9d9b25618e2a221",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-ov-louver",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "78be8ed8f6cd810ee253b39ef13c7a1ca294f3b2ffd91ead5e6e73bba131aaeb",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-ov-door",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "16468b180c41b63f345a3de30b85e4c5068efa3ed3096cfd383b63cd7512aa12",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-ov-window",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5afb58bed31b872e187e07760edae6ef43502f457540b45a98b201f3f07e9e7",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-ov-ladder",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bad09d56875190b2da29e239f05afa6ded00aabf34faba4d0f886ec1c632cc99",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-compact-4x4:lower.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8f7f8be78e22cd12e87a812ac2ce633303c57cc2c7f178d51dbc7ccda60d7340",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-compact-4x4:upper.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e97c8a2a63065cf847c665f4a7031b7a69dc192916f25055ed1d8004e0de0004",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-compact-4x4:flat.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "eeb02f5960ff804b93d47db218966f617647168da44b1c0cbb50ba1a5d55ff26",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-standard-5x4:lower.png",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2ae7b31f76d4a4e96db8149019c69dea45e58f712889b6006e561776e6315996",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-standard-5x4:upper.png",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6c5f5b1a5ae4f73dec8b18952825433d3e5c8e22edd02058471951677b68c496",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-standard-5x4:flat.png",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4ab51a05369859aa9fc54eaf7e500ef1f4b1b2be006a1350cee6f4ea59447d18",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-utility-7x4:lower.png",
+      "width": 112,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ecf01bb2cd2d2d63638e6909662d1d618b4215ff620c8d9f9a575385a03e4b23",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-utility-7x4:upper.png",
+      "width": 112,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ea17e667b451343a6980c78f599ff0f01bc25d19a9d792e74b81dab1eae5a1bc",
+      "kind": "structure",
+      "label": "modern_campus/mc-rfp2-utility-7x4:flat.png",
+      "width": 112,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a0b6c39382c59e0d180beffa3a211c6b73376b9c045d6a9516cec50b5dbfb836",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-roof-l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8a121f7f3aa60d0d11fa59acd571da047c64bd302404257378c4091206b95c6b",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-roof-mA",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "63514b94865aa2a83f4f8ce22600f7f4a5137cbff3ce458652354ee0dd74bf9f",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-roof-mB",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0996c0a25361519e9a24504846992e4ad59e9fce9bd517190e8cdf86ac3d91c2",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-roof-r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2e00d217e9e8853f179e5b58d57c1ccdaf1306071cadf1d18a233eb3664c59ae",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-bay-l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ca59a7ea68d24f3722ec57c12ab9bcc64771afaf1ce25d74c1ce4d41b8d71958",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-bay-mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d62b2fa1eb9420d974ea2f40cccc8ad56c0aff228ed735de32e4b29862ec2c4f",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-bay-mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f237058887ec525096c04c519ce0bbb2451a124552287b21df2924c7f6120827",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-bay-r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "389a1077ab69ed342ee91c278111a80d0bf8a68dfbed3cec05ced1cc7d4fb801",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-ov-odeng",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "698f3d4b984315b4bd7b0575a7d11029ec7d1c8db83167569e362b4d4555d64f",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-ov-grill",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "267675fb1a3138327e381e64a163f5be8c637f543111f3bb72304f48274c7b1a",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-ov-curtain",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "fa8d1e15be6e5f3b730c668e1849fb24266fb8e3c028845983fccfada5394fd4",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-ov-crate",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4908b6986d0e4d8673f0fca30f17f96579a32f28ed8a3e022c0243470b0b56df",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-cart-3x3:lower.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0fb3a3d24d5f818438c87e4e7fa040744550decbeaa45627657f5bbdbe89d272",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-cart-3x3:upper.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "77d8187c11e7d024553c7b2ef6b8b8f5172ca1e8e2106b987ca508295648dfc9",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-cart-3x3:flat.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5b657db0a397bc62f0ddcaac935cb018dc5907a38f18eca5531ee42456df4842",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-stall-4x3:lower.png",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "93275ee23321252c18b4881593d0f5cd675128c55f15a47ee1a000e7ddae04c1",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-stall-4x3:upper.png",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f558578e1c3595bcebcaeb6e884431101d4433e5825bb528d3e55156d5477c4f",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-stall-4x3:flat.png",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9d3702718975a50620dcdf915e69d4e9e1f78eb6ecced54d2b05093a9f9893c8",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-row-6x3:lower.png",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6cbcc3de61e6369761b2fa691e7c57540ff5f3d94c4aadb6956700dcec17615a",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-row-6x3:upper.png",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2f579236adf0f1a08fa2634485cf1e550fe39ab6ea190774e356c65ebc9190b3",
+      "kind": "structure",
+      "label": "modern_city/mc-poj2-row-6x3:flat.png",
+      "width": 96,
+      "height": 48
+    }
+  ]
+}

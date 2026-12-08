@@ -8,20 +8,20 @@
       "count": 2000
     }
   },
-  "kits_before": 3893,
-  "kits_after": 5893,
+  "kits_before": 4022,
+  "kits_after": 6022,
   "kits_added": 2000,
   "tileGroups_added": 20,
-  "tiles_before": 32330,
-  "tiles_after": 43435,
+  "tiles_before": 34248,
+  "tiles_after": 45353,
   "cells_baked": 11105,
   "sheet_size_before": [
     768,
-    10784
+    11424
   ],
   "sheet_size_after": [
     768,
-    14480
+    15120
   ],
   "prior_tiles_changed": 0
 }

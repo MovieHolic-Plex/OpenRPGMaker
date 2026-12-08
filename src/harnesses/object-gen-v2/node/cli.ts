@@ -23,6 +23,12 @@ const GENRE_PALETTES = [
 const VALUE_FLAGS = new Set([
   "--palette",
   "--out",
+  "--out-root",
+  "--pack",
+  "--kind",
+  "--topology",
+  "--charset",
+  "--scale",
   "--urban-class",
   "--max-oklab-dl",
   "--max-adj-dl",
@@ -119,6 +125,18 @@ export async function run(argv: string[]): Promise<number> {
       "verify-terrain",
       ...rest,
       ...(hasPal ? [] : ["--palette", resolveGenrePalette(rest)]),
+    ]);
+  }
+
+  if (stage === "terrain") {
+    const sub = rest[0] ?? "list";
+    const subArgs = rest.slice(1);
+    const needsPal = (sub === "verify" || sub === "build") && !hasPaletteArg(subArgs);
+    return runPy([
+      "terrain",
+      sub,
+      ...subArgs,
+      ...(needsPal ? ["--palette", resolveGenrePalette(subArgs)] : []),
     ]);
   }
 
@@ -299,6 +317,6 @@ print(f"[object-gen-v2] wrote ledger: {len(batches_out)} batches, {total_items} 
     return res.status ?? 1;
   }
 
-  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | sheet | pack | ledger | test | sync)`);
+  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | verify-terrain | terrain | sheet | pack | ledger | test | sync)`);
   return 2;
 }

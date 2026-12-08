@@ -158,11 +158,25 @@ function roadUnder(project: Project, map: GameMap, x: number, y: number): boolea
   return meta.tags?.includes("road") === true;
 }
 
-function wallUnder(project: Project, map: GameMap, x: number, y: number): boolean {
+function wallUnder(project: Project, map: GameMap, x: number, y: number, allowIndoorWall = false): boolean {
   const tileset = readTileset(project.tilesets, map.tilesetId);
-  const tile = map.lowerTiles[y * map.width + x] ?? -1;
-  const role = tile >= 0 ? tileset?.tileMeta?.[tile]?.role : undefined;
-  return role === "wall" || role === "roof";
+  const idx = y * map.width + x;
+  const candidates = [
+    map.lowerTiles[idx] ?? -1,
+    map.lowerOverlayTiles?.[idx] ?? -1,
+    map.upperTiles[idx] ?? -1,
+  ];
+  for (const tile of candidates) {
+    if (tile < 0) continue;
+    const meta = tileset?.tileMeta?.[tile];
+    if (meta?.role === "wall" || meta?.role === "roof") return true;
+    if (allowIndoorWall && meta) {
+      const label = `${meta.label ?? ""} ${(meta.tags ?? []).join(" ")}`;
+      if (/(?:벽|wall|천장|ceiling|기둥|pillar|창|window)/iu.test(label)) return true;
+    }
+  }
+  if (allowIndoorWall && y <= 4 && !isPassable(project, map, x, y)) return true;
+  return false;
 }
 
 /**
@@ -404,12 +418,15 @@ const stampTilesetObject: ToolDefinition = {
     const effectiveObjectId = familyInstalled?.id ?? rawObjectId;
     const tileset = readTileset(draft.tilesets, map.tilesetId);
     // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸) — 이름으로 찾은 «우물» 도 그 게임의 우물이 된다. 사람 편집은 고른 킷 그대로.
-    const spot = (args.at ?? args.base) as { x?: unknown; y?: unknown } | undefined;   // 집 벌의 집마다 변형을 고르는 씨(자리)
+    const flatAt = args.at === undefined && args.base === undefined && Number.isInteger(args.x) && Number.isInteger(args.y)
+      ? { x: args.x as number, y: args.y as number }
+      : undefined;
+    const spot = (args.at ?? args.base ?? flatAt) as { x?: unknown; y?: unknown } | undefined;   // 집 벌의 집마다 변형을 고르는 씨(자리)
     const kit = lookKit(tileset, findObject(tileset, effectiveObjectId, args.direction), undefined, `${map.id}|${String(spot?.x)}|${String(spot?.y)}`) as SectionStructureKitDef;
     const base = args.base as { x?: unknown; y?: unknown } | undefined;
     const at = base !== undefined && args.at === undefined
       ? { x: base.x, y: Number.isInteger(base.y) ? (base.y as number) - kit.height + 1 : base.y }
-      : args.at as { x?: unknown; y?: unknown } | undefined;
+      : (args.at ?? flatAt) as { x?: unknown; y?: unknown } | undefined;
     if (!at || !Number.isInteger(at.x) || !Number.isInteger(at.y)) {
       throw new ToolError("at(왼쪽 위 칸) 또는 base(맨 아래 줄 왼쪽 칸) 중 하나를 {x, y} 정수 좌표로 주세요.", { code: "invalid-args", mapId: map.id });
     }
@@ -560,7 +577,8 @@ const stampTilesetObject: ToolDefinition = {
       }
     }
     if (kind === "wallmount") {
-      const off = writes.find((w) => w.layer === "upperTiles" && !wallUnder(draft, map, w.x, w.y));
+      const allowIndoorWall = kit.learnedFrom === "workshop" || map.climate?.mode === "indoor";
+      const off = writes.find((w) => w.layer === "upperTiles" && !wallUnder(draft, map, w.x, w.y, allowIndoorWall));
       if (off) {
         throw new ToolError(
           `${kit.id} 의 (${off.x},${off.y}) 칸이 외벽·옥상 밖입니다 — 창·간판·옥상 물체는 외벽·옥상 사각형 안에 다 들어가게 찍는다(${kit.width}×${kit.height}).`,

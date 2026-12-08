@@ -1,4 +1,5 @@
 import { renderSpatialCardThumb } from "@/editor/panels/spatialGallery";
+import { softenPendingCanvas } from "@/editor/panels/spatialCardThumbs";
 import { spatialReferenceDocuments } from './spatialReferenceDocuments';
 import type { SpatialGalleryCard } from "@/editor/panels/spatialCatalog";
 import type { ObjectDeletePreview, ObjectDraftTarget } from "@/editor/panels/spatialObjectDraft";
@@ -49,7 +50,7 @@ export function renderSpatialObjectInspector(input: {
   const tileset = project.tilesets[target.tilesetId];
   const kits = tileset?.structureKits ?? [];
   const guidance = kits.find(kit => kit.id === target.kitId)?.ai;
-  const thumb = renderSpatialCardThumb(card);
+  const thumb = softenPendingCanvas(renderSpatialCardThumb(card));
   thumb.classList.add("spatial-object-hero-art");
   const chips = new Set(design?.chips ?? []);
   const customChips = [...chips].filter((chip) => !(COMMON_CHIPS as readonly string[]).includes(chip));

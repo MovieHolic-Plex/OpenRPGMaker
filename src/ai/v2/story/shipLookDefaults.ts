@@ -103,7 +103,14 @@ export function fillFieldHud(project: Project): string[] {
 export function reconcileFieldHud(project: Project): string[] {
   if (project.system.fieldHud === undefined || hudIsStoryTemplate(project)) return fillFieldHud(project);
   const hud = asPresetHud(project.system.fieldHud);
-  if (hud.widgets !== undefined) return [];
+  if (hud.widgets !== undefined) {
+    // vitals=false 인데 기본 체력 하트(id="health", source="hp")가 남아 연애·이야기 HUD에 누출된 경우 정리한다(rom3-09).
+    if (hud.vitals === false && hud.widgets.some((w) => w.id === "health" && w.source === "hp")) {
+      project.system.fieldHud = { ...hud, widgets: hud.widgets.filter((w) => !(w.id === "health" && w.source === "hp")) };
+      return ["필드 HUD vitals=false 설정에 맞춰 기본 체력 하트(health) 위젯을 제거했다"];
+    }
+    return [];
+  }
   // adventure 는 실시간 액션 전투의 HUD 다(체력·마력 막대 + 도구 5칸 + 스태미나 — 화면 왼쪽 위 3분의 1). 턴제 게임에 고른 것은 이름으로 고른 것이라
   // 함수가 고르는 값으로 바꾼다. 몸 게이지를 끄기로 한 것은 지킨다.
   if (hud.theme === "adventure" && project.system.actionCombat?.enabled !== true) {
@@ -248,7 +255,7 @@ export function pickChip(
   text: string,
   avoid: ReadonlySet<string>,
   overrides: Project["charsetLabels"],
-  project?: Pick<Project, "assets" | "database">,
+  project?: Pick<Project, "assets" | "database"> & Partial<Pick<Project, "maps">>,
 ): ChipPick | undefined {
   const hasUploaded = Boolean(
     overrides?.some((o) => o.spriteType === "uploaded")
@@ -260,16 +267,25 @@ export function pickChip(
     : [];
   const specificTokens = rawTokens.filter((w) => !GENERIC_CHIP_TOKENS.has(w));
   const genericTokens = rawTokens.filter((w) => GENERIC_CHIP_TOKENS.has(w));
-  const explicitModern = /(현대|도시|서울|강남|밤거리|상점가|번화가|편의점|24시|지하철|전철역|심야버스|버스|아파트|사무실|병원|스마트폰|사이버|해커|뒷골목|우주|기지|(?<![A-Za-z])SF(?![A-Za-z])|상담|심리|벙커|통제실|수경재배|빙하기|연구실|연구소|실험실|법정|변호사|재판|탐정|동아리|밴드|강당|포차|라멘|폐가|유튜버|생방송|좀비|아포칼립스|헌터|게이트)/iu.test(text);
-  const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가)/iu.test(text);
-  const modernPremise = explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text));
-  const joseonPremise = /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
+  const mapTilesets = Object.values(project?.maps ?? {}).map((m) => String(m?.tilesetId ?? ""));
+  const hasModernTileset = mapTilesets.some((id) => /(?:modern_city|modern_campus|jp_city|sf_station|cyberpunk|hunter_gate|occult_zombie)/iu.test(id));
+  const hasHistoricalOrFantasyTileset = !hasModernTileset && mapTilesets.some((id) =>
+    /(?:pirate_isles|beodeul|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
+  );
+  const explicitModern = /(현대|도시|서울|강남|밤거리|상점가|번화가|편의점|24시|지하철|전철역|심야버스|버스|아파트|사무실|병원|스마트폰|사이버|해커|뒷골목|우주|기지|(?<![A-Za-z])SF(?![A-Za-z])|상담|심리|벙커|통제실|수경재배|빙하기|연구실|연구소|실험실|법정|변호사|재판|탐정|동아리|밴드|강당|포차|라멘|폐가|유튜버|생방송|좀비|아포칼립스|헌터|게이트|캠퍼스|대학교|고등학교|교복)/iu.test(text);
+  const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가|해적|해적선|항해|선장|갑판|범선|보물섬|선원|대항해|pirate|galleon|ship|captain|중세|왕국|신전|사막|설원|선사|하늘섬|고딕|바이킹|스팀펑크)/iu.test(text);
+  const modernPremise = !hasHistoricalOrFantasyTileset && (hasModernTileset || explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text)));
+  const joseonPremise = !hasModernTileset && /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
   const nonHumanHero = /(고양이로\s*변한|고양이\s*탐정|고양이\s*주인공|슬라임이\s*된|슬라임이\s*되어|언데드\s*주인공|좀비\s*주인공|해골\s*주인공|몬스터\s*주인공|괴물\s*주인공)/iu.test(text);
+  const wantFemale = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|서현|수빈|연화|클라라|노바|엘레나|princess|girl|woman|female)/iu.test(text);
+  const wantMale = !wantFemale && /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|prince|boy|man|male)/iu.test(text);
   const eraQueries = modernPremise
-    ? ["현대 학생", "현대 청년", "현대 여성", "회사원", "시민", "modern"]
+    ? (wantFemale ? ["현대 소녀", "현대 여성", "현대 학생", "citizens", "modern"] : ["현대 학생", "현대 청년", "현대 여성", "회사원", "시민", "modern"])
     : joseonPremise
-      ? ["조선", "선비", "무사", "협객", "상인"]
-      : [];
+      ? (wantFemale ? ["여협", "무협 여성", "한복 여성", "무희", "협녀", "조선", "여성"] : ["무협", "조선", "선비", "무사", "협객", "상인"])
+      : wantFemale
+        ? ["공주", "왕녀", "소녀", "젊은 여성", "마법사"]
+        : [];
   const textQueries = trimmed ? [...new Set([...eraQueries, trimmed, ...specificTokens, ...genericTokens])] : [...eraQueries];
   const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean, allowFacelessEra = false): ChipPick | undefined => {
     for (const query of queries) {
@@ -280,6 +296,9 @@ export function pickChip(
         const entry = match.entry;
         const tkLow = entry.textureKey.toLowerCase();
         if (tkLow.startsWith("tex_oprn_charset_actor_poses")) continue;
+        // 성별 불일치 방지(예: 왕녀 아리아가 백발 노장군, 소년 용사 레오가 주황머리 여성으로 뽑히던 R12 회귀 방지).
+        if (wantFemale && entry.gender === "male") continue;
+        if (wantMale && entry.gender === "female") continue;
         // 현대/도시/학교/사이버/호러 게임에서는 modern 칩셋을 허용해 중세 갑옷 기사(heroes1)가 남지 않게 한다.
         const isModernSheet = tkLow.startsWith("tex_oprn_charset_modern");
         if (isModernSheet && !modernPremise) continue;
@@ -325,6 +344,10 @@ export function pickChip(
     return undefined;
   };
   if (textQueries.length) {
+    if (modernPremise) {
+      const modernEraPick = tryQueries(eraQueries, false, true);
+      if (modernEraPick) return modernEraPick;
+    }
     const direct = tryQueries(textQueries, false, false);
     if (direct) return direct;
     if (modernPremise || joseonPremise) {
@@ -366,14 +389,21 @@ export function fillPartyLooks(project: Project, story: string): string[] {
       if (pick) {
         actor.characterResourceId = pick.resourceId;
         actor.characterIndex = pick.index;
-        if (pick.appearanceId) actor.appearanceId = pick.appearanceId;
+        const existingApp = actor.appearanceId
+          ? (project.database.characterAppearances ?? []).find((a) => a.id === actor.appearanceId)
+          : undefined;
+        const existingCustomPortrait = existingApp?.face?.resourceId ?? existingApp?.bust?.resourceId;
+        const existingCustomUploaded = Boolean(existingCustomPortrait && project.assets?.uploaded?.[existingCustomPortrait]);
+        if (!existingCustomUploaded && pick.appearanceId) actor.appearanceId = pick.appearanceId;
         // 전투에 서는 그림도 그 칩의 것으로 — 없는 칩이면 비워 런타임 기본에 맡긴다(다른 사람의 전투 그림을 남기지 않는다).
         const battler = charsetBattlerForCharacter(pick.resourceId, pick.index);
         if (battler) actor.battleCharacterResourceId = battler; else delete (actor as { battleCharacterResourceId?: string }).battleCharacterResourceId;
         used.add(`${pick.resourceId}#${pick.index}`);
-        const faceNote = faceDefault || !actor.faceResourceId
-          ? (pick.face ? (actor.faceResourceId = pick.face, ` + 짝 얼굴 ${pick.face}`) : (delete (actor as { faceResourceId?: string }).faceResourceId, ""))
-          : "";
+        const faceNote = existingCustomUploaded
+          ? (actor.faceResourceId = existingCustomPortrait, ` + 전용 초상 ${existingCustomPortrait}`)
+          : (faceDefault || !actor.faceResourceId
+            ? (pick.face ? (actor.faceResourceId = pick.face, ` + 짝 얼굴 ${pick.face}`) : (delete (actor as { faceResourceId?: string }).faceResourceId, ""))
+            : "");
         out.push(`${actor.name} 모습 → ${pick.label}(${pick.resourceId}#${pick.index})${faceNote}`);
         continue;
       }

@@ -6,6 +6,36 @@
 
 <!-- releases -->
 
+## 0.547.0 — 2026-12-07
+
+### 주요 변경
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
+### 기능
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
+## 0.546.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+### 기능
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+## 0.545.0 — 2026-12-07
+
+### 주요 변경
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+### 기능
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
 ## 0.544.1 — 2026-12-07
 
 <details>

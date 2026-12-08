@@ -114,10 +114,11 @@
     background-image: var(--class-sprite-url);
     background-position: var(--class-sprite-x) var(--class-sprite-y);
     background-repeat: no-repeat;
+    background-size: var(--class-sprite-sheet-width, 432px) var(--class-sprite-sheet-height, 384px);
     display: block;
-    height: 48px;
+    height: var(--class-sprite-height, 48px);
     image-rendering: pixelated;
-    width: 48px;
+    width: var(--class-sprite-width, 36px);
   }
 
   .database-modal-body .oprn-record-classes .db-class-curves-grid {
@@ -255,7 +256,7 @@
     color: var(--text-1);
     font-size: 12px;
     height: 26px;
-    line-height: 1;
+    line-height: 1.25;
     padding: 0;
   }
 
@@ -528,7 +529,7 @@
 .database-modal-body .oprn-record-classes .db-class-build-metric span,
 .database-modal-body .oprn-record-classes .db-class-build-actors > span {
   color: var(--db-modern-muted, #756a5b);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 

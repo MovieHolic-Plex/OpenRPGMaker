@@ -5400,6 +5400,13 @@ export class AssistantSession {
                 const linked = art.request.target === "troop" && art.request.troopId
                   ? runTool(this.ctx, "upsert_troop", { troop: { id: art.request.troopId, previewBackgroundResourceId: art.resourceId } }, { dryRun: false })
                   : runTool(this.ctx, "set_map_properties", { mapId: art.request.mapId, battleBackground: art.resourceId }, { dryRun: false });
+                if (linked.ok && art.request.target === "troop" && art.request.mapId) {
+                  const targetMap = this.ctx.project.maps[art.request.mapId];
+                  const curBg = targetMap?.battleBackground;
+                  if (targetMap && (!curBg || curBg.startsWith("battle-scenery-"))) {
+                    runTool(this.ctx, "set_map_properties", { mapId: art.request.mapId, battleBackground: art.resourceId }, { dryRun: false });
+                  }
+                }
                 const failed = Object.entries(art.checks).filter(([, check]) => !check.ok).map(([key, check]) => `${key}(${check.value})`);
                 const fieldMode = this.ctx.project.system.battleBackdrop === "field" || this.ctx.project.system.battlePresentation === "onField";
                 toolResult = linked.ok

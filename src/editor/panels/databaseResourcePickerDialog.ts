@@ -9,6 +9,8 @@ import {
 // 이 모달은 자료집 모달 청크(databaseModal.ts → database/index.css) 밖에서도 열린다
 // (맵 설정 BGM·전투 배경 등). 표면 시트를 여기서 가져온다 — CSS import 는 모듈당 한
 // 번만 평가되므로 자료집 경로와 겹쳐도 중복 주입이 아니고, 늦은 표면이라 승자도 같다.
+import { charsetBattler } from "@/assets/charsetBattlers";
+import { partyPixelSheet } from "@/assets/partyPixelSheets";
 import { EMERALD_SPECIES_V4_ASSETS } from "@/assets/emeraldSpeciesV4Art";
 import "@/styles/database/index.css";
 import { bgmNeedsDownload, listAudioResources } from "@/assets/audioResourceCatalog";
@@ -297,7 +299,16 @@ export function openDatabaseResourcePickerDialog(options: OpenDatabaseResourcePi
     // 첫 창은 추정 행 높이로 그렸다. 실측 피치로 다시 재고 현재 선택이 보이게 한다.
     revealSelected();
   }
-  confirmButton = preview.closest('[role="dialog"]')?.querySelector<HTMLButtonElement>(`[data-testid="${prefix}-ok"]`) ?? null;
+  const dialog = preview.closest<HTMLElement>('[role="dialog"]');
+  if (dialog) {
+    // L3-11: Prevent wide audio/resource pickers from stretching across 99% of desktop viewports.
+    const cap = options.kind === "music" || options.kind === "sound"
+      ? "min(860px, calc(100vw - 48px))"
+      : "min(960px, calc(100vw - 48px))";
+    dialog.style.maxWidth = cap;
+    if (options.kind === "music" || options.kind === "sound") dialog.style.width = cap;
+  }
+  confirmButton = dialog?.querySelector<HTMLButtonElement>(`[data-testid="${prefix}-ok"]`) ?? null;
   if (confirmButton) confirmButton.disabled = !selectedId || isUnsupportedAudio(selectedId);
   if (options.kind === "music" || options.kind === "sound" || options.kind === "monster") {
     unsubscribe = store.subscribe((_project, change) => {
@@ -518,7 +529,16 @@ function resourceVisual(
   const url = resolveAssetResourceUrl(resourceId, { project });
 
   if (kind === "music" || kind === "sound") {
-    if (className.includes("option-thumb")) return el("span", { class: className, text: kind === "music" ? "BGM" : "SE", attrs: { "aria-hidden": "true" } });
+    if (className.includes("option-thumb")) {
+      const badge = el("span", { class: className, text: kind === "music" ? "BGM" : "SE", attrs: { "aria-hidden": "true" } });
+      badge.style.display = "inline-flex";
+      badge.style.alignItems = "center";
+      badge.style.justifyContent = "center";
+      badge.style.fontSize = "11px";
+      badge.style.fontWeight = "700";
+      badge.style.borderRadius = "6px";
+      return badge;
+    }
     const view = createAudioResourcePreview();
     view.update(listAudioResources(kind, project).find(entry => entry.id === resourceId));
     releaseAudioPreviewOnRemoval(view);
@@ -539,16 +559,43 @@ function resourceVisual(
       colorKey: true,
     });
   }
-  if (kind === "battleCharset" && (resourceId === "hero" || isGeneratedBattleActorResource(resourceId))) {
-    return cropVisual(className, label, url, {
-      x: 0,
-      y: 0,
-      width: GENERATED_BATTLE_CHARSET_FRAME_WIDTH,
-      height: GENERATED_BATTLE_CHARSET_FRAME_HEIGHT,
-      sheetWidth: GENERATED_BATTLE_CHARSET_SHEET_WIDTH,
-      sheetHeight: GENERATED_BATTLE_CHARSET_SHEET_HEIGHT,
-      scale: GENERATED_BATTLE_CHARSET_PREVIEW_SCALE,
-    });
+  if (kind === "battleCharset") {
+    if (charsetBattler(resourceId)) {
+      return cropVisual(className, label, url, {
+        x: 0,
+        y: 0,
+        width: 48,
+        height: 48,
+        sheetWidth: 144,
+        sheetHeight: 384,
+        scale: className.includes("preview-visual") ? 1.5 : 0.75,
+      });
+    }
+    const partySheet = partyPixelSheet(resourceId);
+    if (partySheet) {
+      const target = className.includes("preview-visual") ? 72 : 36;
+      const scale = target / Math.max(1, partySheet.cell);
+      return cropVisual(className, label, url, {
+        x: 0,
+        y: 0,
+        width: partySheet.cell,
+        height: partySheet.cell,
+        sheetWidth: partySheet.cell * 3,
+        sheetHeight: partySheet.cell * partySheet.rows,
+        scale,
+      });
+    }
+    if (resourceId === "hero" || isGeneratedBattleActorResource(resourceId)) {
+      return cropVisual(className, label, url, {
+        x: 0,
+        y: 0,
+        width: GENERATED_BATTLE_CHARSET_FRAME_WIDTH,
+        height: GENERATED_BATTLE_CHARSET_FRAME_HEIGHT,
+        sheetWidth: GENERATED_BATTLE_CHARSET_SHEET_WIDTH,
+        sheetHeight: GENERATED_BATTLE_CHARSET_SHEET_HEIGHT,
+        scale: GENERATED_BATTLE_CHARSET_PREVIEW_SCALE,
+      });
+    }
   }
 
   const dimensions = resourceVisualDimensions(className);

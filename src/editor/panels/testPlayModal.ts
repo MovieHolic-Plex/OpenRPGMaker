@@ -673,7 +673,10 @@ function setTestPlayWindowMode(windowNode: HTMLElement, mode: TestPlayWindowMode
 }
 
 function bindPlayWindowHotkeys(windowNode: HTMLElement, runControls: boolean): () => void {
+  const seenEvents = new WeakSet<KeyboardEvent>();
   const onKeyDown = (event: KeyboardEvent): void => {
+    if (seenEvents.has(event)) return;
+    seenEvents.add(event);
     if (runControls && event.key === "Control") {
       setQaCtrlNoclipHeld(true);
     }
@@ -703,10 +706,14 @@ function bindPlayWindowHotkeys(windowNode: HTMLElement, runControls: boolean): (
     if (event.key === "Control") setQaCtrlNoclipHeld(false);
   };
   const onBlur = (): void => setQaCtrlNoclipHeld(false);
+  // 오프닝 시네마틱(cinematicSequence)이 window capture 단계에서 keydown 을 가로채므로
+  // 테스트 창의 F5 / Alt+Enter / F1~F4 단축키도 window capture 에 먼저 등록한다.
+  window.addEventListener?.("keydown", onKeyDown, true);
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("keyup", onKeyUp);
   window.addEventListener?.("blur", onBlur);
   return () => {
+    window.removeEventListener?.("keydown", onKeyDown, true);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("keyup", onKeyUp);
     window.removeEventListener?.("blur", onBlur);

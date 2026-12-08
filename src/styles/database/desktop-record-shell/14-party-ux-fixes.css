@@ -38,7 +38,7 @@
 /* 중첩된 fieldset 의 legend 는 한 급 낮춰 계층을 만든다. */
 .database-modal-body :is(.oprn-detail-form, .db-detail-form) fieldset fieldset > legend {
   color: var(--text-3, #626e89);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -233,4 +233,66 @@ body.has-open-database-modal .toast-stack {
   display: block;
   font: 400 12px/17px var(--font-ui);
   margin-top: 3px;
+}
+
+/* L3-05: Actors > 외형(actor-graphic) — keep AI Face Generator and helper links in the
+   content column (grid-column: 2) instead of getting crushed into the 86px thumbnail track. */
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"],
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > .actor-appearance-manage,
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > .actor-field-help {
+  grid-column: 2;
+  justify-self: stretch;
+  min-width: 0;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > .actor-appearance-manage {
+  justify-self: start;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"] {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"] > div:first-child {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"] > div:first-child > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"] > div:first-child > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.database-modal-body .oprn-record-actors .actor-graphic.actor-panel > [data-testid="db-actor-face-ai-queue"] [data-testid="db-actor-face-ai-queue-list"] > p {
+  color: var(--db-studio-text-2, var(--text-2));
+  font: 400 12px/1.45 var(--font-ui);
+  margin: 0;
+}
+
+/* L3-07 & R3: Skill retro / animation / choreography VFX thumbnails sit on a subtle dark well
+   so bright white/cyan pixel sparks remain crisp in both Light and Dark mode. */
+.database-modal-body .db-list-thumb.db-list-thumb-skill-retro,
+.database-modal-body .db-list-thumb.db-list-thumb-animation,
+.database-modal-body .db-animation-graphic-control .db-resource-picker-inline-thumb,
+.database-modal-body .db-retro-thumb:not(.db-retro-thumb-missing) {
+  background-color: color-mix(in srgb, var(--black-soft) 88%, black);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.database-modal-body .db-list-thumb.db-list-thumb-image img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
 }

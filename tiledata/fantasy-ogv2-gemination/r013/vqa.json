@@ -1,0 +1,386 @@
+{
+  "fa-dwarven-rail-bender": {
+    "file": "8aee1058809e5418f3315903b907cd3109b51acc71fd66a504eda1bf2eb1617c",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-rock-splitter": {
+    "file": "b65dc31c98dd316c15669f4a3de8375639a7fdd0cd1de3033db8d6a371fa8616",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-rivet-keg": {
+    "file": "f5df2dda60e7faa4a15a196b8064b9cf13d0f66d1181748359d967b1fcca22d3",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-auger-bit": {
+    "file": "6db329106eb219bf039bbe68197ed6d74ab16a5698849a8c1bf46bab3d51640a",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-stone-lathe": {
+    "file": "24fdf5c36e4beee93d3bfe8b4bebecc6e494f29d4a7e1d194ee73c791f119104",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-gear-blanks": {
+    "file": "0f27d6855209a659bfd06f1f9c79dce9cdccb4b14e076debb47de6bd896607c6",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.372Z"
+  },
+  "fa-dwarven-coal-scuttle": {
+    "file": "6498bc2a2087c0cb663b1c4b33ed1ba8aab50944a2295e019ce042f80116d6ca",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.923Z"
+  },
+  "fa-dwarven-ingot-mold": {
+    "file": "0a2a3182acb68c1aff9d8f2954a87d46f6862a2eb42ce480d20341ea6978474f",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.372Z"
+  },
+  "fa-dwarven-stone-boot-scraper": {
+    "file": "65af7b91cc12c04c16fd12792fdcc65e8e520c270548de3aaed220799e33157e",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.372Z"
+  },
+  "fa-dwarven-drill-core-rack": {
+    "file": "7a3cc745381d18d1e30c06c48a026bc34fabce2ba9b131c006f235c250f9caf5",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-dwarven-piston-stool": {
+    "file": "2a9cafb17dad28cf73e4f8e7280a012ecbe071f0c9e8f16e2df60a83c74c85c0",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-dwarven-sample-drawers": {
+    "file": "0e2217b1bae0dc71df276437db0450373057f934bf0a6f86660e7f9f14f311d9",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-concert-harp": {
+    "file": "a56bac77981cc8eebe08f8a4bb8d66b4b842785fd4029d6a6c217aabb2db3628",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-seedpod-cradle": {
+    "file": "94b25a03c4cf153c8c8529d5ca31e788624758f4f53bf0bec3abccf9d5687b27",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-leaf-palanquin": {
+    "file": "4a976b8cfe616d7112b30e4a86fb8b65b2c11d84bd674e2ca2ea3b81ab6090d5",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-root-cubby": {
+    "file": "df0866105886286c5acd40f0ca9ec88565a25a8bb560679b76c9c3ceeefdf259",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-maple-key": {
+    "file": "44b373fd01d97ad0e6455748bfe4c0c1aa989de7531a9b00f0864abaa2530d01",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-moonflower": {
+    "file": "f4bb47b3e9f29d4498946b9587be571dfa2721c9e5bff0f1e6ac5fca6d04e290",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-silverwood-bonsai": {
+    "file": "6913368b64261c69bc2412ef1c03fc94c4dbf368374b970df8c5f08fb780f4c3",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-leaf-fan": {
+    "file": "e98721599689fbb5730beb34a7eb8c6f92e6bdaed9c881442cacc3caaa553306",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-dew-catcher": {
+    "file": "232b29a753b98d324eba2800c3d5bb9b599b7fa5091d97003443fbb95a34a846",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-ribbon-bolster": {
+    "file": "292d823827699d660fe6500ef1e9c9f07243ded25c8b126bd0ae5ecb5c989e90",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-resin-tap": {
+    "file": "c74f0e9f837a6c4ad1ff0a1b4188317dbe33965d3646b97080ce73810944c442",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-elven-gong-disc": {
+    "file": "7591eacaf6d7f1daa68ade052a737e95dca5c71c9ac9b5e4a2d78cccea0ab952",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-rhubarb-cloche": {
+    "file": "3ff5b9266afe596c25017665206c038c0da66ec3f3c12b39e7ed0f5fc78b950a",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-watering-can": {
+    "file": "fc944f939432e2e7fd90f4dc117cb092b42d8676dfdcf82221d7f6ca91530808",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-strawberry-tub": {
+    "file": "0da571b450e2138e0002e28f20b21ba8c0fd6555013e5cc778ba6ca989c85eba",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.372Z"
+  },
+  "fa-garden-asparagus-crown": {
+    "file": "3fce478244223b857e93be12b2a61c64e3146d6363bce1c310d78eb876c06a2e",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-giant-pumpkin": {
+    "file": "c7d30fb37079d333de9965f67fb21081a556ee5efae719e1599eb3e06c0f3700",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-artichoke": {
+    "file": "bba3a10fd317fb688c7178c348fdd3549983fd34b737f826cd86f5218f17e114",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-rain-gauge": {
+    "file": "cd43158c6a63065f7066f83f3a730e596cb99fd4b750292602d1ca95709b5fcf",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-compost-tumbler": {
+    "file": "ab6d56fef146de7871ddcad456a0b8a01734ab67f5224c61fb99d1ed6e0ac92f",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-nursery-tray": {
+    "file": "c1cf7461482f966e689de15b6f0f8aa1b883a8171600a8e8084ec7ff489e801f",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-rolled-turf": {
+    "file": "c30b7dbaec8519a9a95a15339479b69a891ec6fd3a867a6da152c952a9000a7a",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-garden-layered-cabbage": {
+    "file": "092cab2610ef5f86f0f8b3c569ae89a6bb28f5c150cacb72d78d7d9ff0efbb24",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:44:15.284Z"
+  },
+  "fa-garden-potting-sieve": {
+    "file": "20856deeb669f0343a6859944a8d7f2f5ca89967a9e089bf6c210b9b2b1b45db",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.924Z"
+  },
+  "fa-harbor-cork-fender": {
+    "file": "e85460c5a4b4a06f2cf8a330a374d5283e458992dffbecaf5783ac2d3c1f44b7",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-furled-sail": {
+    "file": "86108be8ea6c45f1850b993a1eeb5733294db47b102cb1cf7e621d46cf18573e",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-twin-bitts": {
+    "file": "b82286a5db8cb6b0c1e06262d5e76da98843af9ca8d068f4cbd63c6299f1c1f0",
+    "kind": "column",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-buoy-cradle": {
+    "file": "127362a1849b9923d2a2a5601cc8de1e65df73aa0a5446f662d2b83e3ad22a5c",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.373Z"
+  },
+  "fa-harbor-diving-helmet": {
+    "file": "0e6f27148daf65f1377e60c9fb3646ebdceeb4002ece96fda329ec4bf00271eb",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-diving-pump": {
+    "file": "852bc44a53cc25588d3dbf6acb56ca5a9932c27c0ebc6f889b24ceb81f2a168e",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-salt-pan": {
+    "file": "f30ea43db4d2805b6c4e02380ce11d41e3a090d68caf13c0344497cb43a16094",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-empty-cable-reel": {
+    "file": "94fa061f65a46d2501825c3c54214d6379e40855deb2d4ffad40edfa878af1b9",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-ballast-pig": {
+    "file": "c44a49954010c4ea42ccbeae03c7ab272d1dae83e14bef1231572af1ababad22",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-salvage-pontoon": {
+    "file": "35491a1d9306d42dd36305c9839749a4b34329dfaa2bb09c09c70a5be13ddc84",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-tide-pool": {
+    "file": "1c61d883505e4de2e4c4ffda9f9d2da44e27105c78a65a3c2d146140a798ef88",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T00:42:00.925Z"
+  },
+  "fa-harbor-keel-block": {
+    "file": "ad3538e8d36a334df348af086fda155e6c11e46aacdd32db77c852c8ba381d35",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-08T01:18:50.373Z"
+  }
+}

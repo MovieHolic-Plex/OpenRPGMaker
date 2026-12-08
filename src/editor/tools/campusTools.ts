@@ -64,7 +64,8 @@ export const COMPOSE_CAMPUS_GROUNDS_TOOL: ToolDefinition = {
   fillsCurrentMapId: true,
   description: "캠퍼스 칩셋(modern_campus) 야외 맵 한 장을 통째로 짠다(구성기 — 씨앗마다 다른 배치). "
     + "style:school = 한국 학교 교정(북쪽 건물 줄 [옆동·본관·체육관] + 앞 광장 · 남쪽 벽돌 담과 교문 · 운동장(흙·흰 선·골대·스탠드) · 정원·벤치·가로등·나무, 48×36 이상); "
-    + "style:university = 대학 캠퍼스(쿼드 잔디 + 십자 길 + 분수 광장 · 북쪽 세 동 · 남쪽 두 동 · 생울타리와 교문, 52×40 이상). "
+    + "style:university = 대학 캠퍼스(쿼드 잔디 + 십자 길 + 분수 광장 · 북쪽 세 동 · 남쪽 두 동 · 생울타리와 교문, 52×40 이상); "
+    + "style:rooftop = 학교 옥상(방수 콘크리트 옥상 바닥 · 북측 높은 철망 펜스 · 남측 콘크리트 파라펫 · 계단실 옥탑 강철문 · 고가 물탱크 · 에어컨 실외기 · 빗물 웅덩이 · 벤치 · 투광등, 26×18 이상, 권장 30×22). "
     + "buildings 로 건물을 고른다(키트 끝말). school = [본관 school-12|school-8, 옆동 school-annex|school-6|cafeteria, 체육관 gym|gym-green]; "
     + "university = [북쪽 가운데 hall-12|library, 북쪽 왼쪽 hall-9|hall-7|lab, 북쪽 오른쪽 library|dorm-7|dorm-5|hall-6, 남쪽 왼쪽 admin|hall-9, 남쪽 오른쪽 union|lab|hall-7]. "
     + "seed 를 바꾸면 운동장 방향·건물·나무·소품 자리가 달라진다. "
@@ -74,7 +75,7 @@ export const COMPOSE_CAMPUS_GROUNDS_TOOL: ToolDefinition = {
     type: "object",
     properties: {
       mapId: { type: "string", description: "대상 맵 id(생략하면 지금 보는 맵). 칩셋이 modern_campus 여야 한다" },
-      style: { type: "string", enum: ["school", "university"], description: "school 학교 교정 | university 대학 캠퍼스" },
+      style: { type: "string", enum: ["school", "university", "rooftop"], description: "school 학교 교정 | university 대학 캠퍼스 | rooftop 학교 옥상(철망 펜스·계단실 옥탑·물탱크·실외기)" },
       buildings: { type: "array", items: { type: "string" }, description: "건물 키트 끝말 목록(설명의 슬롯 순서). 비우면 씨앗이 고른다" },
       seed: { type: "integer", minimum: 0, description: "배치 씨앗(생략 0)" },
       replace: { type: "boolean", description: "이미 칠한 맵을 지우고 다시 깐다" },
@@ -93,8 +94,14 @@ export const COMPOSE_CAMPUS_GROUNDS_TOOL: ToolDefinition = {
     const map = requireMap(draft, mapId);
     const tileset = draft.tilesets[map.tilesetId];
     if (!isCampusTilesetDef(tileset)) throw new ToolError(`맵 '${map.name}'(${mapId}) 의 칩셋 '${map.tilesetId}' 은 캠퍼스(modern_campus)가 아니다 — create_map({tilesetId:"modern_campus"}) 로 새 맵을 만든다`, { code: "wrong-tileset", mapId });
-    const style: CampusStyle | null = args.style === "university" || args.style === "street" ? "university" : args.style === "school" ? "school" : null;
-    if (!style) throw new ToolError("style 은 school 또는 university 이다", { code: "invalid-args" });
+    const style: CampusStyle | null = args.style === "university" || args.style === "street"
+      ? "university"
+      : args.style === "school"
+        ? "school"
+        : args.style === "rooftop"
+          ? "rooftop"
+          : null;
+    if (!style) throw new ToolError("style 은 school, university 또는 rooftop 이다", { code: "invalid-args" });
     const min = CAMPUS_MIN_SIZE[style];
     if (map.width < min.w || map.height < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 한 뒤 부른다`, { code: "map-too-small", mapId });
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 깔려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });

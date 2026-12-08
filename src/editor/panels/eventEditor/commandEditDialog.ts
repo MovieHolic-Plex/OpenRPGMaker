@@ -2,6 +2,7 @@ import { newCommand } from "@/editor/eventActions";
 import { m2CommandById } from "@/project/eventCommands/m2Catalog";
 import { isContainerInsideCommand, moveCommandBetweenLists, resolveRootCommandBranchList } from "@/editor/eventCommandPaths";
 import type { Command, Condition, GameEvent, MapId } from "@/project/types";
+import { battleTroopError } from "@/project/battleAdmission";
 import { validateEventDraftBody } from "@/editor/eventDraftValidator";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
 import { store } from "@/project/store";
@@ -53,8 +54,16 @@ export function openEventCommandEditDialog(request: EventCommandEditDialogReques
       });
       const previewSimState: PreviewSimState = createPreviewSimState();
       const renderPreview = () => {
-        ok.disabled = stagedCommand.kind === "fork" && hasUnselectedSwitch(stagedCommand.condition);
-        ok.setAttribute("aria-disabled", String(ok.disabled));
+        const project = store.getCurrent();
+        const current = stagedCommand;
+        const forkMissing = current.kind === "fork" && hasUnselectedSwitch(current.condition);
+        const battleMissing = current.kind === "battleProcessing"
+          && (current.troopSource === "variable"
+            ? !project.variables.some((variable) => variable.id === current.troopVariableId)
+            : Boolean(battleTroopError(project, current.troopId)));
+        const requiredMissing = forkMissing || battleMissing || commandRequiredProblems(current).length > 0;
+        ok.disabled = forkMissing;
+        ok.setAttribute("aria-disabled", String(requiredMissing));
         if (requiredShown) syncRequired();
         clearChildren(previewHost);
         // 새 애니메이션 표시면은 편집 본문이 재생기를 직접 갖는다. 여기서 한 번 더 그리면

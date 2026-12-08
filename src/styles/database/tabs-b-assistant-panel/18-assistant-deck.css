@@ -724,7 +724,7 @@ html[data-ai-render="off"] {
 .ai-chat-sidebar.left-column:focus-within { outline: 0; }
 .left-column-head { display: flex; align-items: center; gap: 4px; flex: none; padding: 0 2px 6px; }
 .left-column-head[hidden], .left-column-links[hidden], .left-column-restore[hidden], .left-column-inspect[hidden],
-.left-column-link[hidden], .left-column-search[hidden], .left-column-search-shortcut[hidden] { display: none; }
+.left-column-link[hidden], .left-column-collapse[hidden], .left-column-search[hidden], .left-column-search-shortcut[hidden] { display: none; }
 .left-column-search {
   display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 30px; padding: 0 10px;
   border-radius: 7px; background: var(--bg-inset); color: var(--text-3); cursor: text;
@@ -752,22 +752,25 @@ html[data-ai-render="off"] {
 .left-column-inspect svg { width: 14px; height: 14px; }
 .left-column-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; --left-palette-share: auto; }
 .left-column-body[hidden] { display: none; }
-/* 기본(auto): 방향 C(2026-11-30, 시안 mock-C) — 맵 트리(맨 위 「게임 전체」 줄 포함)가 남는 높이를 다 쓰고,
-   팔레트는 아래 22% 띠(최소 148px)다. 드래그로 나눈 뒤(data-share=fixed)에는 팔레트가 그 비율이고 맵이 나머지를 쓴다.
-   이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. 첫 칸은 이제 맵 섹션이다. */
-.left-column-body > section:first-child { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; background: transparent; }
-.left-column-body > .map-sidebar-section { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; }
-.left-column-body.has-fixed-split > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
+/* 기본(auto): 맵 트리는 자기 행 높이만큼 자연스럽게 차지하되 최대 42%에서 스크롤하고,
+   지형·타일·기물·이벤트 팔레트(.ai-chat-sidebar-tools)가 남은 세로 높이를 넉넉히 쓴다.
+   드래그로 나눈 뒤(.has-fixed-split)에는 팔레트가 지정 비율이고 맵이 나머지를 쓴다.
+   이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. */
+.left-column-body > section:first-child { flex: 0 1 auto; max-height: 42%; min-height: 56px; overflow: auto; background: transparent; }
+.left-column-body > .map-sidebar-section { flex: 0 1 auto; max-height: 42%; min-height: 56px; overflow: auto; }
+.left-column-body.has-fixed-split > .map-sidebar-section { flex: 1 1 auto; max-height: none; min-height: 56px; }
 .left-column-body.has-event-pane:not(.has-fixed-split) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
 .left-column-body > .ai-chat-sidebar-tools,
 .ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
-  flex: 0 0 22%; min-height: 148px; max-height: none; justify-content: flex-start;
+  flex: 1 1 0; min-height: 148px; max-height: none; justify-content: flex-start;
 }
 .left-column-body.has-fixed-split > .ai-chat-sidebar-tools,
-.left-column-body.has-fixed-split > .left-panel.ai-chat-sidebar-tools {
+.ai-chat-sidebar.left-column .left-column-body.has-fixed-split > .ai-chat-sidebar-tools {
   flex: 0 0 var(--left-palette-share, 46%); min-height: 120px; max-height: none;
 }
-.left-column-body.has-event-pane > .ai-chat-sidebar-tools { flex: 1 1 auto; min-height: 0; max-height: none; }
+.ai-chat-sidebar.left-column .left-column-body.has-event-pane:not(.has-fixed-split) > .ai-chat-sidebar-tools {
+  flex: 1 1 0; min-height: 0; max-height: none;
+}
 .left-column-body > .left-column-split {
   flex: 0 0 12px; height: 12px; cursor: row-resize; position: relative; background: transparent; touch-action: none;
 }

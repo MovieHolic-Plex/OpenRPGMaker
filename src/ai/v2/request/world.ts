@@ -53,14 +53,15 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
   const declared = options.v1 ? ({ decided: false } as const) : declaredWorldFor(project, task);
   const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words, text);
+  const hasExplicitNonWorldSetting = /(학교|교실|옥상|동아리|편의점|도시|거리|카페|바리스타|커피|북카페|서점|미술관|전시실|저택|무도회|귀족|도서관|병원|사무실|오피스|야근|직장|회사|퇴근|법정|지하철|전철|버스|포장마차|축제|신사|서울|도쿄|일본|한국|폐가|현대|사이버|네온|우주|기지|관측소|조선|궁궐|무림|무협|객잔|농장|목장|소개팅|산장|눈보라|비공정|마법학교)/u.test(words);
   const deck = resolvedDeckId(project, text, options.preset === true);
   const variation = pickVariation({
     ...(deck ? { deck } : {}),
     text: words,
     key: projectKey,
-    allowedWorlds: declared.decided || settled || lived ? [] : have.map((w) => w.id),
+    allowedWorlds: declared.decided || settled || lived || hasExplicitNonWorldSetting ? [] : have.map((w) => w.id),
     worldFixed: !!settled,
-    placeStated: have.some((w) => w.named(words)),
+    placeStated: hasExplicitNonWorldSetting || have.some((w) => w.named(words)),
     confined: declaredTurn(text)?.oneRoom === true,
     adventureOk: fitsAnyWorld(text),
   });

@@ -1290,7 +1290,9 @@ export function syncMountedSmartPaletteSelection(): boolean {
   if (!root || root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event" || isObjectEditMode(state)) return false;
-  if (!root.querySelector('[data-testid="palette-smart"]')) return false;
+  const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
+  if (!smart) return false;
+  if (smart.dataset.paletteLayer && smart.dataset.paletteLayer !== state.layer) return false;
   const rendered = renderedPaletteInputs.get(root);
   const nextInputs = rendered && rendered.shell.parentElement === root ? paletteRenderInputs() : null;
   if (rendered && nextInputs && nextInputs.length === rendered.inputs.length && nextInputs.every((v, i) => v === rendered.inputs[i])) {

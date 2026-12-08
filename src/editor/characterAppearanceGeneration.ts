@@ -434,21 +434,39 @@ export async function startAppearanceGenerationFromAssistant(
     await open(record.id);
     signal?.throwIfAborted();
     checkCurrent();
-    // 조수가 요청한 후보는 빈 칸에만 들어가므로 사람을 기다리지 않고 바로 적용한다(apply 가 외형이 그대로인지 다시 보고, 바뀌었으면 버린다).
-    // 교체(replace)는 여전히 사람만 한다. 2026-11-05 오너: 「이제 사람이 고르지 않아. AI 가 해야함」.
-    void appearanceGenerationController.generate({ appearanceId: record.id, slot }).then(() => {
-      const state = appearanceGenerationController.getState();
-      if (state.status !== "candidate" || state.appearanceId !== record.id || state.slot !== slot) return;
+    // 조수가 요청한 후보는 빈 칸에 즉시 생성·적용까지 완료한 뒤 반환한다 — 비동기 fire-and-forget 은 다음 흉상 호출과 충돌(appearance-busy)하거나
+    // 미연결 고아 흉상(assets.uploaded 에만 남고 actor/appearance 미연결)을 만들었다(2026-12-07 R12 실측).
+    await appearanceGenerationController.generate({ appearanceId: record.id, slot });
+    const state = appearanceGenerationController.getState();
+    let appliedOk = false;
+    if (state.status === "candidate" && state.appearanceId === record.id && state.slot === slot) {
       if (appearanceGenerationController.apply(slot)) {
+        appliedOk = true;
         store.update((draft) => {
           if (slot === "face") pointPairedFacesAtAppearance(draft, record.id);
           if (actorIds.length) linkActorsToAppearance(draft, record.id, actorIds);
         }, { scope: "project", label: slot === "face" ? "대사 얼굴을 외형 얼굴로" : "외형 흉상을 배우에 연결", origin: "ai" });
       }
-    });
+    }
+    const updatedRecord = store.getCurrent().database.characterAppearances?.find((entry) => entry.id === record.id);
+    const resourceId = slot === "face" ? updatedRecord?.face?.resourceId : updatedRecord?.bust?.resourceId;
+    if (appliedOk && resourceId) {
+      return {
+        ok: true,
+        summary: `캐릭터 외형 '${record.name}'(${record.id})의 ${slot === "face" ? "얼굴" : "흉상"} 그림(${resourceId})을 생성·적용했습니다${actorIds.length ? ` (배우 ${actorIds.join(", ")} 연결 완료)` : ""}.`,
+        data: { status: "generating", appearanceId: record.id, slot },
+      };
+    }
+    if (state.status === "error") {
+      return {
+        ok: false,
+        summary: `캐릭터 외형 그림 생성 실패: ${state.error || "알 수 없는 오류"}`,
+        issues: [{ severity: "error", code: "appearance-generation-failed", message: state.error || "생성 실패" }],
+      };
+    }
     return {
       ok: true,
-      summary: "캐릭터 외형의 빈 칸에 그림을 그리는 중입니다. 다 그리면 바로 적용됩니다(되돌리기 가능) — 기다리지 말고 다음 작업을 계속하세요.",
+      summary: "캐릭터 외형 그림 생성을 마쳤습니다.",
       data: { status: "generating", appearanceId: record.id, slot },
     };
   } catch (error) {

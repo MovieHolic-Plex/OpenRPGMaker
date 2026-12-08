@@ -345,7 +345,10 @@
 .cinematic-sequence {
   box-sizing: border-box;
   background: #000;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -380,7 +383,8 @@
   white-space: pre-wrap;
   word-break: keep-all;
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-family: var(--font-pixel-text);
+  font-size: 12px;
   line-height: 1.5;
   text-shadow: 0 1px 3px #000;
 }
@@ -402,8 +406,9 @@
 .cinematic-status {
   position: absolute; bottom: 8px; max-width: 90%;
   z-index: 3;
-  font-size: 9px;
-  line-height: 1.5;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  line-height: 1.4;
   padding: 4px;
   background: rgb(0 0 0 / 80%);
 }
@@ -548,7 +553,7 @@
 .cinematic-skip-hint { position: absolute; top: calc(var(--cinematic-letterbox, 0%) + 8px); right: 10px; z-index: 5; font: 9px/12px var(--font-pixel-small); color: #fff; background: #0b1420c0; padding: 2px 6px; text-shadow: none; border: 0; border-radius: 0; margin: 0; cursor: pointer; touch-action: manipulation; pointer-events: auto; opacity: .85; }
 /* Visible from the first frame: it is re-created every shot, so a delayed fade-in hid the tap target for 3 s of each shot. */
 .cinematic-skip-hint:hover, .cinematic-skip-hint:active { opacity: 1; }
-.cinematic-frame[data-presented="true"] .cinematic-narration[data-layout="bar"] { position: absolute; left: 0; right: 0; bottom: 0; height: var(--cinematic-letterbox); width: auto; max-width: none; max-height: none; padding: 0 6%; display: flex; align-items: center; justify-content: center; text-align: center; background: none; overflow: hidden; }
+.cinematic-frame[data-presented="true"] .cinematic-narration[data-layout="bar"] { position: absolute; left: 0; right: 0; bottom: 0; min-height: var(--cinematic-letterbox); height: auto; width: auto; max-width: none; max-height: 36%; padding: 4px 6%; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0) 100%); overflow: hidden; }
 
 /* 폰 세로(D16): 무대는 가로 폭에 맞춰 0.8배로 줄 수밖에 없다(480 논리 폭 > 390 화면). 글자가 작게 보이는 대신
    남는 아래 띠에 가로 보기를 권하는 안내를 둔다. 도트 격자 계약상 비정수 확대·세로 전용 레이아웃은 만들지 않는다. */

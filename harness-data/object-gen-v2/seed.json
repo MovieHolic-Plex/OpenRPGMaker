@@ -483,6 +483,62 @@
       "piecesDir": "tiledata/fantasy-ogv2-gemination/r006/pieces",
       "packDir": "tiledata/fantasy-ogv2-gemination/r006/dist-pack",
       "count": 31
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r008",
+      "spec": "tiledata/fantasy-ogv2-gemination/r008/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r008/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r008/dist-pack",
+      "count": 46
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r009",
+      "spec": "tiledata/fantasy-ogv2-gemination/r009/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r009/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r009/dist-pack",
+      "count": 45
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r011",
+      "spec": "tiledata/fantasy-ogv2-gemination/r011/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r011/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r011/dist-pack",
+      "count": 44
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r010",
+      "spec": "tiledata/fantasy-ogv2-gemination/r010/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r010/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r010/dist-pack",
+      "count": 46
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r012",
+      "spec": "tiledata/fantasy-ogv2-gemination/r012/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r012/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r012/dist-pack",
+      "count": 47
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r013",
+      "spec": "tiledata/fantasy-ogv2-gemination/r013/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r013/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r013/dist-pack",
+      "count": 48
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r014",
+      "spec": "tiledata/fantasy-ogv2-gemination/r014/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r014/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r014/dist-pack",
+      "count": 47
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r015",
+      "spec": "tiledata/fantasy-ogv2-gemination/r015/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r015/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r015/dist-pack",
+      "count": 48
     }
   ]
 }

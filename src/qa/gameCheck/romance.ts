@@ -42,7 +42,9 @@ const WATERFRONT_MIN_COVERAGE = 0.1;
 /** 연애 프로젝트인가 — 호감 하트 HUD(연애 기본값)·인터뷰 장르·기획 문장 중 하나. */
 export function isRomanceCheckTarget(project: Project, briefText = briefTextOf(project)): boolean {
   if (project.gameDesignBrief?.interview?.genre === "romance") return true;
+  if (project.system?.genreLock?.preset === "romance") return true;
   if (project.system?.fieldHud?.theme === "hearts") return true;
+  if (project.gameBlueprint?.genre && ROMANCE_BRIEF.test(project.gameBlueprint.genre)) return true;
   return ROMANCE_BRIEF.test(briefText);
 }
 

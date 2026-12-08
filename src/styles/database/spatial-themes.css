@@ -754,13 +754,17 @@
 }
 
 .spatial-theme-tileset-chip img,
-.spatial-theme-tileset-chip canvas {
+.spatial-theme-tileset-chip canvas,
+.spatial-theme-tileset-chip .tileset-list-thumb {
+  display: block;
+  flex: none;
   width: 24px;
   height: 24px;
   border-radius: 4px;
   object-fit: cover;
   object-position: top left;
   image-rendering: pixelated;
+  background: var(--db-studio-inset);
 }
 
 .spatial-theme-tileset-chip small {

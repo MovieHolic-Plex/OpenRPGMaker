@@ -212,7 +212,8 @@
 }
 
 .cmd-item .cmd-actions button:disabled,
-.event-command-edit-action:disabled {
+.event-command-edit-action:disabled,
+.event-command-edit-action[aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
   transform: none;

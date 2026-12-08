@@ -204,15 +204,17 @@ export function artVerbs(c: VerbContext) {
         if (troopId) {
           const troop = env.ctx.project.database.troops.find((t) => t.id === troopId);
           if (!troop) return text({ ok: false, summary: `Battle backdrop was registered (${resourceId}), but troop ${troopId} was not found.` });
-          const wrote = run.call("upsert_troop", { troop: { ...troop, previewBackgroundResourceId: resourceId } });
+          const wrote = run.call("upsert_troop", { troop: { id: troop.id, previewBackgroundResourceId: resourceId } });
           if (!wrote.ok) return text({ ok: false, summary: `Battle backdrop was registered (${resourceId}) but not attached to troop ${troopId}: ${wrote.summary}` });
           attached.push(`troop:${troopId}`);
         }
-        if (mapId && (!troopId || env.ctx.project.maps[mapId])) {
-          if (!troopId) {
+        if (mapId && env.ctx.project.maps[mapId]) {
+          const currentBg = env.ctx.project.maps[mapId]!.battleBackground;
+          const isDefaultBg = !currentBg || currentBg.startsWith("battle-scenery-");
+          if (!troopId || isDefaultBg) {
             const set = run.call("set_map_properties", { mapId, battleBackground: resourceId });
-            if (!set.ok) return text({ ok: false, summary: `Battle backdrop was registered (${resourceId}) but not attached to map ${mapId}: ${set.summary}` });
-            attached.push(`map:${mapId}`);
+            if (set.ok) attached.push(`map:${mapId}`);
+            else if (!troopId) return text({ ok: false, summary: `Battle backdrop was registered (${resourceId}) but not attached to map ${mapId}: ${set.summary}` });
           }
         }
       }

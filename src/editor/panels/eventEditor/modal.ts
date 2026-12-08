@@ -817,7 +817,7 @@ function renderModalHeader(
       type: "text",
       // 이름을 아직 짓지 않은 옛 저작물은 빌려 쓰는 페이지 이름을 placeholder 로 보인다 — 맵이 부르는 이름이
       // 상자에 있어야 「이 상자가 그 이름을 정한다」가 읽힌다. 새 이벤트는 예시로 용도를 말한다.
-      placeholder: "이벤트 이름 (예: 촌장 할아버지)",
+      placeholder: "이벤트 이름 (예: 촌장)",
       "aria-label": "이벤트 이름",
       title: authoredName || borrowedName,
     },

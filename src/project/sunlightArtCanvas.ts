@@ -1,6 +1,7 @@
 import { rasterSunlightArt, type SunlightArtSource } from "./sunlightArt";
 
 export interface SunlightTextureFrameLike {
+  readonly name?: string;
   readonly source?: { readonly image?: CanvasImageSource | null } | null;
   readonly cutX?: number;
   readonly cutY?: number;
@@ -10,6 +11,8 @@ export interface SunlightTextureLike {
   readonly key?: string;
   readonly frames?: Record<string, SunlightTextureFrameLike | undefined>;
   readonly source?: ReadonlyArray<{ readonly image?: CanvasImageSource | null }>;
+  has?(name: string): boolean;
+  get?(name?: string | number): SunlightTextureFrameLike | undefined;
   getSourceImage?(name?: string | number): unknown;
 }
 
@@ -60,7 +63,7 @@ export function textureSunlightArt(
       return undefined;
     }
   }
-  if (!texture.frames || typeof document === "undefined") return undefined;
+  if ((!texture.frames && typeof texture.get !== "function") || typeof document === "undefined") return undefined;
   const cached = frameSources.get(texture)?.get(tileSize);
   if (cached) return cached;
   const canvas = document.createElement("canvas");
@@ -71,7 +74,16 @@ export function textureSunlightArt(
   const source: SunlightArtSource = {
     tileMask(tile) {
       if (masks.has(tile)) return masks.get(tile) ?? null;
-      const frame = texture.frames?.[String(tile)];
+      const tileName = `tile_${tile}`;
+      const canGetTile = typeof texture.get === "function" && (typeof texture.has !== "function" || texture.has(tileName));
+      const rawFrame = canGetTile ? texture.get!(tileName) : undefined;
+      const validGetFrame = rawFrame && rawFrame.source?.image && (!rawFrame.name || rawFrame.name === tileName)
+        ? rawFrame
+        : undefined;
+      const frame =
+        validGetFrame
+        ?? texture.frames?.[tileName]
+        ?? texture.frames?.[String(tile)];
       const image = frame?.source?.image;
       if (!image) {
         masks.set(tile, null);

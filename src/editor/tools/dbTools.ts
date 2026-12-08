@@ -2,6 +2,7 @@ import { MULTI_HIT_LIMIT, normalizeFixedDamage } from "@/project/skillBattleRule
 import { withJosa } from "@/util/josa";
 import { starterChoiceCommands } from "@/project/starterChoice";
 import { resolveGraphic } from "./eventCompile";
+import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { genreLockCharsetCatalogFilter } from "@/project/genreLockCharsets";
 import { ensureNamedSwitch } from "./flagHelpers";
@@ -1900,6 +1901,23 @@ const upsertEnemy: ToolDefinition = {
           warnings.push(`피해 행동이 없어 종 ${species.name} Lv${level} 습득 기술을 넣었습니다(${added.join(", ")}). 다른 기술을 쓰려면 actions 에 피해 기술을 지정하세요.`);
         }
       }
+    } else if ((record.actions ?? []).length === 0 && (record.skillIds ?? []).length === 0) {
+      const basicAttack = draft.database.skills.find((s) => s.id === "skill_attack")
+        ?? draft.database.skills.find((s) => skillDamagesFoe(draft, s.id));
+      if (basicAttack) {
+        const filled = normalizeEnemyRecord({
+          ...record,
+          actions: [{
+            skillId: basicAttack.id,
+            priority: 5,
+            condition: { kind: "always" as const },
+            switchOnAfterAction: { enabled: false },
+            switchOffAfterAction: { enabled: false },
+          }],
+        });
+        record.actions = filled.actions;
+        record.skillIds = filled.skillIds;
+      }
     }
     const existed = draft.database.enemies.some(entry => entry.id === record.id);
     const outcome = upsertById(draft.database.enemies, record);
@@ -2282,16 +2300,45 @@ const upsertActor: ToolDefinition = {
     const args = repaired.args;
     const warnings: string[] = [...repaired.notes];
     expandShortParameterCurves(args.actor, "actor", warnings);
+    const actorPatch = args.actor as Record<string, unknown>;
+    // list_npc_graphics 가 반환하는 핸들 문자열("charset:tex_oprn_charset_modern2:5") 또는 텍스처 키("tex_*")를 정본 resourceId + characterIndex 로 정규화한다(rom3-08·rom3-23).
+    if (typeof actorPatch.characterResourceId === "string" && actorPatch.characterResourceId.trim()) {
+      const rawChar = actorPatch.characterResourceId.trim();
+      const handleMatch = /^charset:([^:]+)(?::(\d+))?$/u.exec(rawChar);
+      const texOrId = handleMatch ? handleMatch[1]! : rawChar;
+      const resolved = findCharsetAsset(texOrId);
+      if (resolved) {
+        const changedId = resolved.id !== rawChar;
+        const setIdx = handleMatch?.[2] !== undefined && actorPatch.characterIndex === undefined;
+        actorPatch.characterResourceId = resolved.id;
+        if (setIdx) {
+          actorPatch.characterIndex = Number(handleMatch[2]);
+        }
+        if (changedId || setIdx) {
+          warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${setIdx ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
+        }
+      }
+    }
     const merged = mergeRecord(draft.database.actors, args.actor, "actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>" }, ["name", "classId"],
       (key) => key === "classId"
         ? `classId 는 직업 id 입니다 — 지금 있는 직업: ${knownIds(draft.database.classes, 12)}. 새 직업이 필요하면 upsert_class 로 먼저 만드세요(직업이 곧 능력치 곡선·전투 명령).`
         : undefined);
-    const actorPatch = args.actor as Record<string, unknown>;
     if (typeof actorPatch.appearanceId === "string"
       && !draft.database.characterAppearances?.some((appearance) => appearance.id === actorPatch.appearanceId)) {
       throw new ToolError(`공유 캐릭터 외형을 찾을 수 없습니다: ${actorPatch.appearanceId}`, { code: "appearance-not-found" });
     }
     const record = normalizeActorRecord(merged as Parameters<typeof normalizeActorRecord>[0]);
+    // 공유 외형(appearanceId)에 업로드된 전용 흉상·얼굴이 연결됐는데 예전 누락·미번들 faceResourceId(generated-faceset-missing-*, shared-modern-*)가 남아 있으면 교체·정리해 404 콘솔 오류를 막는다(rom3-08·rom3-22).
+    if (record.appearanceId && !("faceResourceId" in actorPatch)) {
+      const linkedApp = draft.database.characterAppearances?.find((a) => a.id === record.appearanceId);
+      const customPortraitId = linkedApp?.face?.resourceId ?? linkedApp?.bust?.resourceId;
+      const staleFace = typeof record.faceResourceId === "string"
+        && (/^generated-faceset-missing-/u.test(record.faceResourceId) || /^shared-modern-/u.test(record.faceResourceId));
+      if (staleFace) {
+        if (customPortraitId && draft.assets?.uploaded?.[customPortraitId]) record.faceResourceId = customPortraitId;
+        else delete record.faceResourceId;
+      }
+    }
     reconcileActorFace(record, actorPatch, warnings);
     reconcileActorBattler(record, actorPatch, warnings);
     validateActorTechPoints(args.actor);
@@ -2305,6 +2352,19 @@ const upsertActor: ToolDefinition = {
     // 쌍둥이 곡선 갈아끼우기는 새 배우에만 — 이미 있는 배우의 이름만 고치는 부분 수정이 곡선을 바꾸면 안 된다
     // (2026-10-24 비교: {id,name} 만 보낸 개명이 주인공 maxHp 514→560 으로 바꿨다).
     const existed = draft.database.actors.some((entry) => entry.id === record.id);
+    // 새로 만든 액터에 걷기 시트(characterResourceId)가 비어 있으면(__MISSING 녹색 박스 방지, rom1-17)
+    // 주인공 또는 장르 기본 걷기 칩으로 안전하게 채워 둔다.
+    if (!existed && !record.characterResourceId?.trim()) {
+      const lead = draft.database.actors.find((entry) => entry.id === "actor_hero") ?? draft.database.actors[0];
+      if (lead?.characterResourceId?.trim()) {
+        record.characterResourceId = lead.characterResourceId;
+        record.characterIndex = lead.characterIndex ?? 0;
+      } else {
+        record.characterResourceId = draft.system.genreLock?.preset === "romance" ? "oprn-charset-modern1" : "oprn-charset-heroes1";
+        record.characterIndex = 0;
+      }
+      warnings.push(`새 액터 '${record.name}' 에 걷기 시트가 비어 있어 기본 걷기 시트(${record.characterResourceId}:${record.characterIndex})를 안전하게 채웠습니다.`);
+    }
     const twin = existed ? undefined : actorCurveTwin(draft.database.actors, record);
     if (twin && !("parameterCurves" in actorPatch)) {
       const roleHint = `${record.id} ${record.classId} ${record.name} ${record.nickname ?? ""}`;

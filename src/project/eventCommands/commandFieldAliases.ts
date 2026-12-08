@@ -510,15 +510,17 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       delete command.text;
       textFixes.push("text 의 중복 text 필드를 정리했습니다(정본은 body).");
     }
-    // 말풍선/화자 앵커 별칭(speakerEventId·target·actor·eventId)을 정본 speakerActor 로 옮긴다.
-    const SPEAKER_ACTOR_ALIASES = ["speakerEventId", "target", "actor", "eventId"] as const;
+    // 말풍선/화자 앵커 별칭(speakerEventId·target·actor·actorId·eventId·balloonTarget·speakerTarget·targetEventId·bubbleTarget)을 정본 speakerActor 로 옮긴다.
+    const SPEAKER_ACTOR_ALIASES = ["speakerEventId", "target", "actor", "actorId", "eventId", "balloonTarget", "speakerTarget", "targetEventId", "bubbleTarget"] as const;
     for (const alias of SPEAKER_ACTOR_ALIASES) {
       if (typeof command[alias] === "string" && (command[alias] as string).trim()) {
         if (typeof command.speakerActor !== "string" || !command.speakerActor.trim()) {
           const val = (command[alias] as string).trim();
-          command.speakerActor = val === "player" ? "@player" : val;
+          command.speakerActor = val === "player" || val === "hero" ? "@player" : val;
           textFixes.push(`text.${alias} 를 speakerActor:${JSON.stringify(command.speakerActor)} 로 옮겼습니다.`);
         }
+        delete command[alias];
+      } else if (alias in command) {
         delete command[alias];
       }
     }
@@ -600,6 +602,13 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
   }
   if (command.kind === "showEmote") {
     const fixes: string[] = [];
+    if ("eventId" in command) {
+      if ((command.target === undefined || command.target === null) && typeof command.eventId === "string" && command.eventId.trim()) {
+        command.target = command.eventId.trim();
+        fixes.push("eventId→target");
+      }
+      delete command.eventId;
+    }
     // showEmote.target 정규화: "player" | { eventId: string } — 문자열 이벤트 ID·"self"·"@player"·누락을 정본으로 변환.
     const rawTarget = command.target;
     if (rawTarget === undefined || rawTarget === null) {
@@ -680,6 +689,99 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     delete command.sources;
     return "setLighting 의 미지원 sources 필드를 정리했습니다(맵 광원은 set_map_lighting 사용).";
   }
+  if (command.kind === "stopAudio" && ("ms" in command || "fadeMs" in command)) {
+    const rawMs = typeof command.ms === "number" ? command.ms : typeof command.fadeMs === "number" ? command.fadeMs : undefined;
+    if (command.fadeOutMs === undefined && rawMs !== undefined && Number.isFinite(rawMs)) {
+      command.fadeOutMs = Math.max(0, Math.round(rawMs));
+    }
+    delete command.ms;
+    delete command.fadeMs;
+    return "stopAudio.ms/fadeMs 를 fadeOutMs 로 옮겼습니다.";
+  }
+  if (command.kind === "showPicture") {
+    const picFixes: string[] = [];
+    const dropped = (["width", "height"] as const).filter((k) => k in command);
+    for (const k of dropped) delete command[k];
+    if (dropped.length > 0) picFixes.push(`미지원 ${dropped.join("·")} 제거`);
+    // showPicture.scale 은 백분율(기본 100 = 1.0배)이다 — 모델이 배율 1(또는 0.5~4)로 보내 CG가 14×8px 점으로 쪼그라드는 사고 방지(rom4-22).
+    if (typeof command.scale === "number" && Number.isFinite(command.scale) && command.scale > 0 && command.scale <= 4) {
+      const prev = command.scale;
+      command.scale = Math.round(prev * 100);
+      picFixes.push(`scale ${prev}→${command.scale}%`);
+    }
+    if (picFixes.length > 0) return `showPicture 의 ${picFixes.join(" · ")} 를 정리했습니다.`;
+  }
+  if (command.kind === "choices" && "cancelIndex" in command) {
+    delete command.cancelIndex;
+    return "choices 의 미지원 cancelIndex 필드를 정리했습니다.";
+  }
+  if (command.kind === "moveEvent" && Array.isArray(command.moves) && (command.route === undefined || command.route === null)) {
+    // moveEvent 의 평면 moves 배열을 정본 route:{moves} 로 감싼다(rom4-23).
+    command.route = {
+      moves: command.moves,
+      ...(typeof command.repeat === "boolean" ? { repeat: command.repeat } : {}),
+      ...(typeof command.skippable === "boolean" ? { skippable: command.skippable } : {}),
+    };
+    delete command.moves;
+    delete command.repeat;
+    delete command.skippable;
+    return "moveEvent.moves 를 정본 route:{moves} 로 옮겼습니다.";
+  }
+  if (command.kind === "flash" || command.kind === "flashScreen") {
+    const flFixes: string[] = [];
+    if (command.kind === "flash") {
+      command.kind = "flashScreen";
+      flFixes.push('kind:"flash"→"flashScreen"');
+    }
+    if (command.flashColor !== undefined) {
+      if (command.color === undefined && typeof command.flashColor === "string" && command.flashColor.trim()) {
+        command.color = command.flashColor.trim();
+        flFixes.push("flashColor→color");
+      }
+      delete command.flashColor;
+      if (!flFixes.includes("flashColor→color")) flFixes.push("strip flashColor");
+    }
+    if (flFixes.length > 0) return `flashScreen 필드 정리(${flFixes.join("·")}).`;
+  }
+  if (command.kind === "fadeScreen" && typeof command.mode !== "string") {
+    const raw = (["direction", "fade", "type"] as const).map((k) => command[k]).find((v) => typeof v === "string" && v.trim()) as string | undefined;
+    if (raw) {
+      command.mode = /in|밝|열|복귀/iu.test(raw) ? "in" : "out";
+      delete command.direction; delete command.fade; delete command.type;
+      return `fadeScreen.mode 를 "${String(command.mode)}" 로 정리했습니다.`;
+    }
+    if (typeof command.mode === "number" || typeof command.mode === "boolean") {
+      command.mode = command.mode ? "out" : "in";
+      return `fadeScreen.mode 를 문자열 "${String(command.mode)}" 로 정리했습니다.`;
+    }
+  }
+  if (command.kind === "changeFace") {
+    const cfFixes: string[] = [];
+    const alias = (["portraitResourceId", "bustResourceId", "faceResourceId"] as const).find(
+      (k) => typeof command[k] === "string" && (command[k] as string).trim(),
+    );
+    if (alias) {
+      if (typeof command.resourceId !== "string" || !command.resourceId.trim()) {
+        command.resourceId = (command[alias] as string).trim();
+      }
+      delete command[alias];
+      cfFixes.push(`${alias}→resourceId`);
+    }
+    // appearanceId 와 resourceId 를 동시에 보내면 resourceId 가 외형 초상을 가려 말풍선 아바타가 빠진다(rom5-22).
+    if (typeof command.appearanceId === "string" && command.appearanceId.trim() && typeof command.resourceId === "string" && command.resourceId.trim()) {
+      delete command.resourceId;
+      cfFixes.push("appearanceId 우선(중복 resourceId 정리)");
+    }
+    if ("slot" in command) {
+      const slotVal = typeof command.slot === "string" ? command.slot.trim() : "";
+      if (!command.presentation && (slotVal === "face" || slotVal === "bust" || slotVal === "full")) {
+        command.presentation = slotVal;
+      }
+      delete command.slot;
+      cfFixes.push("slot→presentation");
+    }
+    if (cfFixes.length > 0) return `changeFace 의 ${cfFixes.join("·")} 필드를 정리했습니다.`;
+  }
   return undefined;
 }
 
@@ -694,10 +796,102 @@ function canonicalizeAmountField(command: RecordValue): string | undefined {
   return `${String(command.kind)}.${key} 를 amount 로 옮겼습니다(수치 명령의 양 칸은 amount).`;
 }
 
+const INLINE_TEXT_FACE_KEYS = ["face", "faceResourceId", "portrait", "portraitResourceId", "bust", "bustResourceId", "appearanceId"] as const;
+const INLINE_TEXT_FACE_META_KEYS = ["facePosition", "portraitMode", "portraitPosition"] as const;
+
+function liftInlineTextFace(command: RecordValue): { changeFace: RecordValue; note: string } | undefined {
+  if (command.kind !== "text") return undefined;
+  const present = INLINE_TEXT_FACE_KEYS.filter((k) => k in command);
+  const metaPresent = INLINE_TEXT_FACE_META_KEYS.filter((k) => k in command);
+  if (present.length === 0) {
+    for (const k of metaPresent) delete command[k];
+    return undefined;
+  }
+  const rawPos = command.facePosition ?? command.portraitPosition;
+  let position: "left" | "right" = rawPos === "right" ? "right" : "left";
+  const rawMode = command.portraitMode;
+  let presentation: "face" | "bust" | "full" | undefined =
+    rawMode === "face" || rawMode === "bust" || rawMode === "full" ? rawMode : undefined;
+  let resourceId = "";
+  let appearanceId: string | undefined;
+  let expression: string | undefined;
+  let flipHorizontally = false;
+
+  const primary = command.face ?? command.portrait ?? command.bust ?? command.faceResourceId ?? command.portraitResourceId ?? command.bustResourceId;
+  if (primary === null || primary === "") {
+    resourceId = "";
+  } else if (typeof primary === "string" && primary.trim()) {
+    const trimmed = primary.trim();
+    if (/^(?:none|clear|off)$/iu.test(trimmed)) resourceId = "";
+    else resourceId = trimmed;
+  } else if (isRecordValue(primary)) {
+    const rid = primary.resourceId ?? primary.id ?? primary.faceResourceId ?? primary.portraitResourceId ?? primary.bustResourceId;
+    if (typeof rid === "string" && rid.trim()) resourceId = rid.trim();
+    if (typeof primary.appearanceId === "string" && primary.appearanceId.trim()) appearanceId = primary.appearanceId.trim();
+    if (typeof primary.expression === "string" && primary.expression.trim()) expression = primary.expression.trim();
+    if (primary.position === "right") position = "right";
+    else if (primary.position === "left") position = "left";
+    if (primary.presentation === "face" || primary.presentation === "bust" || primary.presentation === "full") presentation = primary.presentation;
+    if (typeof primary.flipHorizontally === "boolean") flipHorizontally = primary.flipHorizontally;
+    else if (typeof primary.mirror === "boolean") flipHorizontally = primary.mirror;
+  }
+  if (!appearanceId && typeof command.appearanceId === "string" && command.appearanceId.trim()) {
+    appearanceId = command.appearanceId.trim();
+  }
+  if (!presentation && ("bust" in command || "bustResourceId" in command) && (resourceId || appearanceId)) {
+    presentation = "bust";
+  }
+  for (const k of present) delete command[k];
+  for (const k of metaPresent) delete command[k];
+
+  const changeFace: RecordValue = {
+    kind: "changeFace",
+    resourceId,
+    ...(appearanceId ? { appearanceId } : {}),
+    ...(expression ? { expression } : {}),
+    ...(presentation ? { presentation } : {}),
+    position,
+    flipHorizontally,
+  };
+  return {
+    changeFace,
+    note: `text.${present.join("+")} 를 앞선 changeFace(${appearanceId || resourceId || "해제"}) 명령으로 승격했습니다.`,
+  };
+}
+
+function expandTextLines(command: RecordValue): { extras: RecordValue[]; note: string } | undefined {
+  if (command.kind !== "text" || !Array.isArray(command.lines)) return undefined;
+  const rawLines = (command.lines as unknown[])
+    .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0);
+  delete command.lines;
+  if (typeof command.body === "string" && command.body.trim().length > 0) {
+    return { extras: [], note: "text 의 중복 lines 필드를 정리했습니다(정본은 body)." };
+  }
+  if (rawLines.length === 0) return undefined;
+  command.body = rawLines[0]!;
+  const extras = rawLines.slice(1).map((line) => ({ ...command, body: line }));
+  return { extras, note: `text.lines(${rawLines.length}줄) 를 순차 text 명령으로 펼쳤습니다.` };
+}
+
 /** 명령 목록과 모든 중첩 분기를 제자리에서 고친다. */
 export function canonicalizeCommandFieldAliases(commands: readonly unknown[] | undefined, onFix?: (message: string) => void): void {
   if (!Array.isArray(commands)) return;
-  for (const command of commands) {
+  const list = commands as unknown[];
+  for (let i = 0; i < list.length; i += 1) {
+    const command = list[i];
+    if (isRecordValue(command) && command.kind === "text") {
+      const lifted = liftInlineTextFace(command);
+      if (lifted) {
+        list.splice(i, 0, lifted.changeFace);
+        i += 1;
+        onFix?.(lifted.note);
+      }
+      const expanded = expandTextLines(command);
+      if (expanded) {
+        if (expanded.extras.length > 0) list.splice(i + 1, 0, ...expanded.extras);
+        onFix?.(expanded.note);
+      }
+    }
     const fixed = canonicalizeCommandFieldAlias(command);
     if (fixed) onFix?.(fixed);
     if (command && typeof command === "object" && typeof (command as RecordValue).kind === "string") {

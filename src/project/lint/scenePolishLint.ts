@@ -1730,14 +1730,12 @@ function checkMapSmallerThanScreen(project: Project, issues: LintIssue[]): void 
     const zoom = resolveMapCameraZoom(project.system, map);
     const covered = Math.min(1, (box.w * ts * zoom) / sw) * Math.min(1, (box.h * ts * zoom) / sh);
     const voidShare = 1 - covered;
+    // 오너 결정(2026-11-04 · 2026-12-07): 14×10 이상 일반 실내 방은 1× 자연 배율로 가운데 배치한다 — zoom:2 과대 확대를 유도하지 않는다.
+    if (box.w >= 14 && box.h >= 10) continue;
     if (voidShare <= MAX_VOID_SHARE) continue;
-    const canZoomTwo = zoom < 2 && Math.floor(Math.min(sw / (ts * 12), sh / (ts * 8))) >= 2;
-    const zoomHint = canZoomTwo
-      ? "거나, 방 맵에만 정수 배율 2배(set_map_properties의 zoom:2 — 소수·3배 이상·playResolution 변경 금지)를 건다."
-      : "다(이 해상도에서는 2배 확대 시 시야가 너무 좁아지므로 zoom·playResolution을 바꾸지 않는다).";
     issues.push({
       severity: "warning", code: "scene-map-smaller-than-screen", mapId: map.id,
-      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — 바깥 풍경·벽 줄을 덧대 화면 크기까지 넓히${zoomHint}`,
+      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 지나치게 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — zoom을 억지로 키우지 말고 바깥 풍경·벽·방 공간을 16×12 이상으로 넓힌다.`,
     });
   }
 }

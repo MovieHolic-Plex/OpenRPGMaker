@@ -283,10 +283,15 @@ export function graftSourceGeometry(graft: Pick<TileGraft, "sourceChipset" | "so
   };
 }
 
-/** 프로젝트에서 업로드 그림판 키를 쓰는 타일셋의 칸 배치. */
+/** 프로젝트에서 업로드 그림판 키를 쓰는 타일셋의 칸 배치. 지연 기본 번들 게터는 깨우지 않는다. */
 export function uploadedGraftGeometryIn(tilesets: Readonly<Record<string, TilesetDef>>, sourceChipset: string): GraftGeometry | null {
-  for (const tileset of Object.values(tilesets)) {
-    if (tileset.image.type === "uploaded" && tileset.image.id === sourceChipset) return { tileSize: tileset.tileSize, tilesPerRow: tileset.tilesPerRow };
+  for (const id of Object.keys(tilesets)) {
+    const desc = Object.getOwnPropertyDescriptor(tilesets, id);
+    if (desc?.get) continue;
+    const tileset = tilesets[id];
+    if (tileset?.image.type === "uploaded" && tileset.image.id === sourceChipset) {
+      return { tileSize: tileset.tileSize, tilesPerRow: tileset.tilesPerRow };
+    }
   }
   return null;
 }

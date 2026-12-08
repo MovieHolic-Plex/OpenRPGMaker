@@ -195,7 +195,7 @@
 
 .database-modal-backdrop .database-modal-window .db-filter-cluster {
   color: var(--db-light-text-3);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -394,7 +394,7 @@
   border: 1px solid var(--db-light-border-subtle);
   border-radius: 999px;
   color: var(--db-light-text-2);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
   padding: 0 8px;
 }
@@ -555,7 +555,7 @@
 
 .database-modal-backdrop .database-modal-window .db-effect-story-fact small {
   color: var(--db-light-text-3);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .database-modal-backdrop .database-modal-window .db-effect-story-fact strong {

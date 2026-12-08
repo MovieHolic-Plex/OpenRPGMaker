@@ -1054,12 +1054,20 @@
   grid-template-rows: minmax(0, 1fr) auto;
 }
 
+/* 이동 경로 설정 모달: editor-chrome.css 의 공통 overflow:visible 규칙보다 높은 특이도로
+   본문 스크롤 컨테이너를 보장해 경로 미리보기 썸네일이 하단 확인·취소 바 뒤로 새지 않게 한다. */
+.event-subdialog-backdrop .event-subdialog-window.wide:has(.move-route-editor) .event-command-edit-columns > .event-command-edit-body {
+  max-height: none;
+  min-height: 0;
+  overflow: auto;
+}
+
 .event-page-move-route-preview {
   background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent, var(--accent-border)));
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   margin-top: 6px;
-  max-height: 190px;
+  max-height: 240px;
   overflow: auto;
   padding: 6px;
 }
@@ -1067,6 +1075,33 @@
 .event-page-move-route-preview .ecp-move {
   display: grid;
   gap: 6px;
+}
+
+.move-route-editor .move-route-path-preview .ecp-move-grid-box,
+.event-page-move-route-preview .ecp-move-grid-box {
+  padding: 6px;
+}
+
+.move-route-editor .move-route-path-preview .ecp-move-grid,
+.event-page-move-route-preview .ecp-move-grid {
+  max-height: 84px;
+  width: auto;
+}
+
+.move-route-editor .move-route-path-preview .ecp-move-map-overlay,
+.event-page-move-route-preview .ecp-move-map-overlay {
+  max-height: 156px;
+  overflow: hidden;
+  padding: 6px 6px 18px;
+}
+
+.move-route-editor .move-route-path-preview .ecp-move-map-canvas,
+.event-page-move-route-preview .ecp-move-map-canvas {
+  height: auto;
+  max-height: 128px;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
 }
 
 /* --- 매개변수 리치 컨트롤 --- */

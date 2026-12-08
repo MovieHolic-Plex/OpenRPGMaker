@@ -19,8 +19,9 @@ export function koreanBuildingCatalog(pal: MCPalette): KRCand[] {
     if (country && country !== "country:kr") continue;
     const tag = (head: string) => tags.find((t) => t.startsWith(head))?.slice(head.length);
     if (id.startsWith("mc-bgen-")) {
-      const [bgenType, tier, program] = id === "mc-bgen-central-bank-arcade" ? ["kr-bank", "large", "bank"] as const
-        : id === "mc-bgen-metropolitan-city-hall" ? ["kr-guncheong", "xlarge", "office-floor"] as const
+      // 유럽 신고전주의 아케이드 은행(mc-bgen-central-bank-arcade)은 한국 서울 거리와 화풍·시대가 어긋나므로 제외한다(rom1-06/07).
+      if (id === "mc-bgen-central-bank-arcade") continue;
+      const [bgenType, tier, program] = id === "mc-bgen-metropolitan-city-hall" ? ["kr-guncheong", "xlarge", "office-floor"] as const
         : id === "mc-bgen-terrace-culture-complex" ? ["kr-convention", "xlarge", "lobby"] as const
         : id === "mc-bgen-grand-hotel-courtyard" ? ["kr-hotel", "xlarge", "lobby"] as const
         : id === "mc-bgen-twin-skybridge-plaza" ? ["kr-tower", "xlarge", "lobby"] as const

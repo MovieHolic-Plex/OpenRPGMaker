@@ -163,7 +163,7 @@ const DIALOGUE_CONFIRM_REPEAT_MS = 160;
 const WHEEL_OPEN_WINDOW_MS = 300;
 const WHEEL_OPEN_THRESHOLD = 40;
 /** 말풍선 본문 폭(논리 px). 넘으면 줄을 바꾸고, 세 줄을 넘으면 상자로 간다. */
-const DIALOGUE_BALLOON_TEXT_WIDTH = 150;
+const DIALOGUE_BALLOON_TEXT_WIDTH = 168;
 const DIALOGUE_BALLOON_MAX_LINES = 3;
 const DIALOGUE_BALLOON_EDGE = 4;
 const DIALOGUE_BALLOON_TAIL = 7;
@@ -982,12 +982,12 @@ export function createDialogueUI(
         box = dialogueBox("", "dialogue-box");
         const activeProject = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
         applyDialogueLook(overlay, box, look);
-        const rawVnLook = resolveVnLook(activeProject);
-        const effectiveVnLook = look.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
+        const rawVnLook = balloon ? undefined : resolveVnLook(activeProject);
+        const effectiveVnLook = !balloon && look.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
           ? resolveAuthoredVnLook({ version: 1, preset: DUAL_FULLBODY_VEIL_PRESET_ID }, "setting-default")
           : rawVnLook;
         const vnLook = applyVnLook(overlay, effectiveVnLook);
-        const isDualFullbodyVeil = look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID;
+        const isDualFullbodyVeil = !balloon && (look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID);
         const uiScale = isDualFullbodyVeil ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
         if (isDualFullbodyVeil) {
           overlay.dataset.dialogueStage = DUAL_FULLBODY_VEIL_PRESET_ID;
@@ -999,6 +999,15 @@ export function createDialogueUI(
         }
         const speakerName = nameplateSpeaker(request.speaker, request.textContext);
         const allowPortrait = !look.hideFace && !balloon && vnLookShowsPortraits(vnLook);
+        // 말풍선(balloon) 모드에서도 전용 흉상·업로드 초상이 명시 저작됐으면 본문 왼쪽에 콤팩트 아바타로 보여 준다(rom3-08·14·22·23).
+        const authoredBalloonFace = balloon && !look.hideFace && request.face?.resourceId
+          && (
+            request.face.presentation === "bust"
+            || request.face.resourceId.startsWith("appearance-bust_")
+            || Boolean(activeProject?.assets?.uploaded?.[request.face.resourceId])
+          )
+          ? request.face
+          : undefined;
         const stagedSpeakerFace = !wasOpen
           ? undefined
           : stageSlots.left && speakerKey !== "" && stageSlots.left.key === speakerKey
@@ -1045,6 +1054,17 @@ export function createDialogueUI(
         veilFaceEl = undefined;
         if (face && !isPortrait) {
           faceEl = renderFace(face);
+          content.append(faceEl);
+        } else if (authoredBalloonFace) {
+          const lineFaceId = faceForDialogueEmotion(activeProject, authoredBalloonFace.resourceId, look.emotion, look.expressionFace);
+          const resolvedBalloonFace: FaceGraphic = {
+            ...authoredBalloonFace,
+            presentation: "face",
+            resourceId: lineFaceId && lineFaceId !== authoredBalloonFace.resourceId ? lineFaceId : authoredBalloonFace.resourceId,
+          };
+          faceEl = renderFace(resolvedBalloonFace);
+          faceEl.classList.add("dialogue-balloon-face");
+          box.classList.add("has-balloon-face");
           content.append(faceEl);
         }
         const textColumn = el("div", { class: "dialogue-text-column" });
@@ -1119,15 +1139,17 @@ export function createDialogueUI(
           if (tallFull) {
             styleBehindPortrait(faceEl, logicalHostHeight(host), face, isDualFullbodyVeil);
             behindPortraits.push(faceEl);
-          if (isDualFullbodyVeil) {
-            veilFaceEl = renderVeilSpeakerFace(face);
-            if (veilFaceEl) {
-              box.classList.add("has-veil-speaker-face");
-              content.classList.add("has-veil-speaker-face");
-              content.prepend(veilFaceEl);
+          } else {
+            box.append(faceEl);
+            if (isDualFullbodyVeil) {
+              veilFaceEl = renderVeilSpeakerFace(face);
+              if (veilFaceEl) {
+                box.classList.add("has-veil-speaker-face");
+                content.classList.add("has-veil-speaker-face");
+                content.prepend(veilFaceEl);
+              }
             }
           }
-          } else box.append(faceEl);
           if (listenerPortrait) {
             const side: FaceGraphic["position"] = face.position === "right" ? "left" : "right";
             const other = renderFace({ ...listenerPortrait.face, position: side });
@@ -1210,12 +1232,12 @@ export function createDialogueUI(
             );
         const maxLines = balloon ? DIALOGUE_BALLOON_MAX_LINES : dialogueMaxLines(bodyEl);
         pages = paginateDialogueSegments(segmentsAll, { maxWidth: baseWidth, measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어진다. 실제로 붙여 보고
-        // 넘치면 폭을 조금씩 줄여 다시 나눈다(글이 소리 없이 잘리는 것보다 줄이 조금 일찍 접히는 편이 낫다).
+        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어지거나 어절이 깨진다.
+        // 말풍선과 대사창 모두 넘치면 폭을 조금씩 줄여 다시 나눈다.
+        for (let shrink = 1; shrink <= (balloon ? 6 : 8) && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
+          pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
+        }
         if (!balloon) {
-          for (let shrink = 1; shrink <= 8 && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
-            pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-          }
           // 페이지를 나눈 **뒤에** 높이를 줄인다 — 줄 수 계산이 상자 높이를 먼저 봐야 하므로 순서가 바뀌면 순환한다.
           if (!face) fitDialogueBoxToPages(overlay, box, bodyEl, pages);
         }
@@ -2134,13 +2156,14 @@ function placeBalloonNode(
   const width = node.offsetWidth;
   const height = node.offsetHeight;
   const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
-  const maxTop = Math.max(DIALOGUE_BALLOON_EDGE, hostHeight - height - DIALOGUE_BALLOON_EDGE);
+  const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
-  const below = top < DIALOGUE_BALLOON_EDGE;
+  const below = top < minTop;
   if (below) top = point.y + DIALOGUE_BALLOON_BELOW;
-  top = Math.min(maxTop, Math.max(DIALOGUE_BALLOON_EDGE, top));
+  top = Math.min(maxTop, Math.max(minTop, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;
   node.classList.toggle("tail-up", below);
@@ -2460,7 +2483,10 @@ function applyDialogueLook(overlay: HTMLElement, box: HTMLElement, look: Dialogu
   if (look.context !== "speech") box.dataset.dialogueContext = look.context;
   // 외침은 감정 흔들림과 같은 규칙을 탄다 — 움직임 줄이기 안전망도 그대로 받는다.
   if (look.shake) box.dataset.dialogueShake = "1";
-  if (look.font) box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  // 픽셀 격자 대화창에서는 픽셀 글꼴(galmuri9·galmuri11·neodgm) 지정만 덮어써서 부드러운 벡터 고딕(rounded)이 픽셀 맵 위에서 mixel 슬롭을 만들지 않게 한다(rom5-23).
+  if (look.font && (look.font === "galmuri9" || look.font === "galmuri11" || look.font === "neodgm" || look.style === "glass")) {
+    box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  }
 }
 
 const vnVarNames = new WeakMap<HTMLElement, readonly string[]>();
@@ -2615,7 +2641,12 @@ type PendingLinePortrait = { readonly url: string; readonly kind: "bust" | "face
  */
 function unsettledLinePortraits(request: DialogueTextRequest, look: DialogueLook, project: Project): PendingLinePortrait[] {
   if (runningUnderTest() || typeof window === "undefined" || typeof Image === "undefined") return [];
-  if (look.hideFace || look.container === "balloon") return [];
+  if (look.hideFace) return [];
+  if (look.container === "balloon") {
+    const rid = request.face?.resourceId;
+    const isAuthoredBust = Boolean(rid && (request.face?.presentation === "bust" || rid.startsWith("appearance-bust_") || project.assets?.uploaded?.[rid]));
+    if (!isAuthoredBust) return [];
+  }
   const faces: FaceGraphic[] = [];
   if (request.face?.resourceId) {
     faces.push(request.face);
