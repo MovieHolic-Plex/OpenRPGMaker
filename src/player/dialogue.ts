@@ -2154,13 +2154,14 @@ function placeBalloonNode(
   const width = node.offsetWidth;
   const height = node.offsetHeight;
   const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 10 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
-  const maxTop = Math.max(DIALOGUE_BALLOON_EDGE, hostHeight - height - DIALOGUE_BALLOON_EDGE);
+  const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
-  const below = top < DIALOGUE_BALLOON_EDGE;
+  const below = top < minTop;
   if (below) top = point.y + DIALOGUE_BALLOON_BELOW;
-  top = Math.min(maxTop, Math.max(DIALOGUE_BALLOON_EDGE, top));
+  top = Math.min(maxTop, Math.max(minTop, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;
   node.classList.toggle("tail-up", below);

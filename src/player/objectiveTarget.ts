@@ -381,15 +381,17 @@ export function objectiveShown(project: Pick<Project, "maps"> & { readonly syste
 const GENERIC_NAME = /^(?:ev[_-]|event|이벤트|npc\b|조사\s*지점$|조사$|단서$|지점$)/iu;
 
 /** 「Z 조사 · 책장」의 이름 부분 — 이벤트 이름(사람이 읽는 이름이면), 문이면 가는 맵 이름, 없으면 그 칸 가구 이름표. */
-export function promptTargetName(project: Pick<Project, "maps"> & { readonly database?: { readonly actors?: readonly { readonly name?: string }[] } }, view: RuntimeEventView | undefined, label: string | null, tileLabel?: string): string | undefined {
+export function promptTargetName(project: Pick<Project, "maps"> & { readonly database?: { readonly actors?: readonly { readonly id?: string; readonly name?: string }[] }; readonly system?: { readonly startActorIds?: readonly string[] } }, view: RuntimeEventView | undefined, label: string | null, tileLabel?: string): string | undefined {
   if (!view || !label) return undefined;
   const clip = (name: string): string => (name.length > 12 ? `${name.slice(0, 11)}…` : name);
-  // 사람 앞(「Z 대화」)의 이름은 그 사람 — 그 페이지 대사의 화자다(주인공 쪽 배우 이름이 아닌 첫 화자). 이벤트 이름은 단계·장면의 이름표일 수 있다
-  // (2026-11-13 r3b-fun: 촌장 앞에 「Z 대화 · 촌장 귀환」).
+  // 사람 앞(「Z 대화」)의 이름은 그 사람 — 주인공 본인 이름만 제외하고 첫 상대 화자를 고른다(공략 캐릭터가 database.actors 에 등록돼도 그 이름을 유지, rom4-22·rom4-25).
   if (label === "Z 대화") {
-    const actors = new Set((project.database?.actors ?? []).map((actor) => actor.name?.trim()).filter(Boolean));
+    const actorList = project.database?.actors ?? [];
+    const leadId = project.system?.startActorIds?.[0] ?? "actor_hero";
+    const leadActor = actorList.find((actor) => actor.id === leadId) ?? actorList[0];
+    const heroNames = new Set([leadActor?.name?.trim()].filter((n): n is string => Boolean(n)));
     const said = speakers(view.page?.commands);
-    const person = said.find((name) => !actors.has(name)) ?? said[0];
+    const person = said.find((name) => !heroNames.has(name)) ?? said[0];
     if (person) return clip(person);
   }
   if (label === "Z 이동") {

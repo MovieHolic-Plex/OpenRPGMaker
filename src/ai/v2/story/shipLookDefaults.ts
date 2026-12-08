@@ -277,12 +277,12 @@ export function pickChip(
   const modernPremise = !hasHistoricalOrFantasyTileset && (hasModernTileset || explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text)));
   const joseonPremise = !hasModernTileset && /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
   const nonHumanHero = /(고양이로\s*변한|고양이\s*탐정|고양이\s*주인공|슬라임이\s*된|슬라임이\s*되어|언데드\s*주인공|좀비\s*주인공|해골\s*주인공|몬스터\s*주인공|괴물\s*주인공)/iu.test(text);
-  const wantFemale = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|princess|girl|woman|female)/iu.test(text);
-  const wantMale = !wantFemale && /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|prince|boy|man|male)/iu.test(text);
+  const wantFemale = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|서현|수빈|연화|클라라|노바|엘레나|princess|girl|woman|female)/iu.test(text);
+  const wantMale = !wantFemale && /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|prince|boy|man|male)/iu.test(text);
   const eraQueries = modernPremise
     ? (wantFemale ? ["현대 소녀", "현대 여성", "현대 학생", "citizens", "modern"] : ["현대 학생", "현대 청년", "현대 여성", "회사원", "시민", "modern"])
     : joseonPremise
-      ? (wantFemale ? ["여성", "소녀", "아가씨", "무희", "협녀", "조선"] : ["조선", "선비", "무사", "협객", "상인"])
+      ? (wantFemale ? ["여협", "무협 여성", "한복 여성", "무희", "협녀", "조선", "여성"] : ["무협", "조선", "선비", "무사", "협객", "상인"])
       : wantFemale
         ? ["공주", "왕녀", "소녀", "젊은 여성", "마법사"]
         : [];
