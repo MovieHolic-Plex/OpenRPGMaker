@@ -160,25 +160,58 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
       });
     }
     for (const z of r.zones) addMapLocation(target, { name: z.name, x: z.rect.x, y: z.rect.y, w: z.rect.w, h: z.rect.h, note: `쓰임: ${z.use}`, tags: ["sky-island", COMPOSED_LAYOUT_TAG, `sky-${z.use}`] });
-    // 이미 연결된 실내를 replace:true 로 다시 깔아 출구 위치가 바뀐 경우(예: split-wing) 기존 출구 이동 이벤트와 타 맵의 들어오는 이동 좌표를 새 출구·시작 칸으로 맞춘다.
+    // 이미 연결된 실내를 replace:true 로 다시 깔아 출구 위치가 바뀐 경우(예: split-wing) 기존 출구 반환 이벤트와 타 맵의 들어오는 이동 좌표를 새 출구·시작 칸으로 맞춘다.
     const linkedMapIds: string[] = [];
     if (room && !untouched && r.exits.length > 0) {
-      const exitSet = new Set(r.exits.map((c) => `${c.x},${c.y}`));
-      const primaryExit = r.exits[0]!;
-      const usedExitKeys = new Set<string>();
-      for (const ev of target.events ?? []) {
-        const isOutgoingReturn = (ev.pages ?? []).some((pg) =>
+      const prevExitKeys = new Set(interiorExit(draft, map).cells.map((c) => `${c.x},${c.y}`));
+      const isReturnGateEvent = (ev: GameEvent): boolean => {
+        const hasExternalTransfer = (ev.pages ?? []).some((pg) =>
           (pg.commands ?? []).some((cmd) => cmd.kind === "transfer" && (cmd as { mapId?: string }).mapId && (cmd as { mapId?: string }).mapId !== mapId),
         );
-        if (!isOutgoingReturn) continue;
-        if (!exitSet.has(`${ev.x},${ev.y}`) || !walkable(next, target, ev.x, ev.y)) {
-          const nextExit = r.exits.find((c) => !usedExitKeys.has(`${c.x},${c.y}`)) ?? primaryExit;
-          ev.x = nextExit.x;
-          ev.y = nextExit.y;
-          usedExitKeys.add(`${nextExit.x},${nextExit.y}`);
+        if (!hasExternalTransfer) return false;
+        if (ev.id.startsWith("ev_si_exit_")) return true;
+        const isTouchGatePage = (pg: NonNullable<GameEvent["pages"]>[number]): boolean =>
+          pg.trigger?.kind === "playerTouch" && pg.graphic?.transparent === true;
+        const pureGate = (ev.pages ?? []).length > 0 && (ev.pages ?? []).every((pg) =>
+          isTouchGatePage(pg)
+          && (pg.commands ?? []).length === 1
+          && pg.commands[0]?.kind === "transfer"
+          && (pg.commands[0] as { mapId?: string }).mapId !== mapId,
+        );
+        const touchGateOnPrevExit = prevExitKeys.has(`${ev.x},${ev.y}`)
+          && (ev.pages ?? []).length > 0
+          && (ev.pages ?? []).every(isTouchGatePage);
+        return pureGate || touchGateOnPrevExit;
+      };
+      const exitSet = new Set(r.exits.map((c) => `${c.x},${c.y}`));
+      const returnEvents = (target.events ?? []).filter(isReturnGateEvent);
+      const returnEventSet = new Set(returnEvents);
+      const occupiedExitKeys = new Set<string>(
+        (target.events ?? [])
+          .filter((ev) => !returnEventSet.has(ev) && exitSet.has(`${ev.x},${ev.y}`))
+          .map((ev) => `${ev.x},${ev.y}`),
+      );
+      const usedExitKeys = new Set<string>(occupiedExitKeys);
+      const toRelocate: GameEvent[] = [];
+      for (const ev of returnEvents) {
+        const key = `${ev.x},${ev.y}`;
+        if (exitSet.has(key) && walkable(next, target, ev.x, ev.y) && !usedExitKeys.has(key)) {
+          usedExitKeys.add(key);
         } else {
-          usedExitKeys.add(`${ev.x},${ev.y}`);
+          toRelocate.push(ev);
         }
+      }
+      for (const ev of toRelocate) {
+        const nextExit = r.exits.find((c) => !usedExitKeys.has(`${c.x},${c.y}`));
+        if (!nextExit) {
+          throw new ToolError(
+            `실내 교체로 기존 출구 링크 ${ev.name ?? ev.id} 를 새 출구 칸으로 옮길 수 없다 — 사용 가능한 출구 칸이 부족하거나 다른 이벤트와 겹친다`,
+            { code: "exit-link-conflict", mapId },
+          );
+        }
+        ev.x = nextExit.x;
+        ev.y = nextExit.y;
+        usedExitKeys.add(`${nextExit.x},${nextExit.y}`);
       }
       for (const [otherId, otherMap] of Object.entries(next.maps)) {
         if (otherId === mapId) continue;

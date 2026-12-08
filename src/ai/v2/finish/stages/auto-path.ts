@@ -2,6 +2,7 @@
 import type { FinishStage } from "../types";
 import { BLUEPRINT_PATH_IDS, eventGives } from "../../story/blueprint";
 import { battleSites, healingSources } from "../../judge/combatChecks";
+import { worldOf } from "../../place/world";
 import type { Project } from "@/project/types";
 
 /** 모델이 이미 비-스캐폴딩(non-ev_chain_*) 이벤트나 공통 이벤트로 엔딩 호출(triggerEnding)을 직접 저작했는지 확인한다. */
@@ -41,8 +42,15 @@ export const stage: FinishStage = {
       return;
     }
     if (session.buildPath && !session.autoPathDone && (noHealing || walked.some((b) => BLUEPRINT_PATH_IDS.has(b.id)))) {
+      if (worldOf(env.ctx.project)?.staticOutdoor && walked.some((b) => b.id === "blueprint-place-missing")) {
+        done.push("정적 야외 맵(staticOutdoor)이 아직 없어 청사진 경로 자동 짓기를 보류했다 — 빠진 야외 맵을 spec.villageCanvas 로 먼저 지은 뒤 다시 진행한다.");
+        return;
+      }
       session.autoPathDone = true;
       const built = await session.buildPath([...walked.map((b) => b.id), ...(noHealing ? ["combat-no-healing"] : [])].join(","));
+      if (!built.ok && worldOf(env.ctx.project)?.staticOutdoor && walked.some((b) => b.id === "blueprint-place-missing")) {
+        session.autoPathDone = false;
+      }
       env.emit({ type: "execution_status", name: "v2.blueprint.auto_path", ok: built.ok, summary: `청사진 경로 자동 짓기 — ${built.summary.slice(0, 300)}` });
       done.push(built.ok ? `경로: ${built.summary.slice(0, 600)}` : `경로 짓기 실패: ${built.summary.slice(0, 400)} — 이 이유를 고친 뒤 build_blueprint_path 를 부른다.`);
     }

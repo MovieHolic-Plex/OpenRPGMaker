@@ -8,6 +8,7 @@ import type { PlaceBuildResult, PlaceRecord, PlaceSpec, Side } from "../shared/t
 import type { Project } from "@/project/types";
 import { DEAD_END_PREFIX } from "../place/deadEndRoads";
 import { blueprintMapFor } from "../story/blueprintPathNames";
+import { walkBlueprint } from "../story/blueprint";
 import { populateWorldPlace } from "../place/worldPopulate";
 import { planPrograms, programGaps, roleDoors, roomBehind } from "../place/program";
 import { layProgramRooms } from "../place/programRooms";
@@ -26,6 +27,15 @@ import type { VerbContext } from "./context";
 export function installSessionHooks(c: VerbContext) {
   const { env, session, task, run, runBlueprintPath, linkChild } = c;
   session.buildPath = async (why: string) => {
+    const world = worldOf(env.ctx.project);
+    if (world?.staticOutdoor) {
+      const stillMissing = walkBlueprint(env.ctx.project).blockers.filter((b) => b.id === "blueprint-place-missing");
+      if (stillMissing.length) {
+        const summary = `Path not built yet — ${stillMissing.length} outdoor place(s) in this ${world.name} blueprint still have no map. Author each missing outdoor map with make_place + spec.villageCanvas first, then call build_places and build_blueprint_path again.`;
+        recordWrite(env, run, `auto-path-${Date.now()}`, "build_blueprint_path", { auto: why }, false, summary, {});
+        return { ok: false, summary };
+      }
+    }
     const before = env.ctx.project;
     const result = runBlueprintPath([]);
     recordWrite(env, run, `auto-path-${Date.now()}`, "build_blueprint_path", { auto: why }, result.ok, result.summary, { eventIds: result.eventIds });
