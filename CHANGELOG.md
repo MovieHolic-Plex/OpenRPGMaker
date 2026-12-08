@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.550.0 — 2026-12-08
+
+### 주요 변경
+
+- **map-variety,modern-city** — seeded map variety, 10 Carbon Medium interior sprites, Law 3/9/11 lints, and blueprint stability fixes (#5817) (`968d485`)
+- **runtime,ai,video-vqa** — resolve JRPG R2 direct-MP4 UI/era/backdrop defects and record full Turn-1 combat (#5820) (`59027d1`)
+
+### 기능
+
+- **map-variety,modern-city** — seeded map variety, 10 Carbon Medium interior sprites, Law 3/9/11 lints, and blueprint stability fixes (#5817) (`968d485`)
+
+### 수정
+
+- **runtime,ai,video-vqa** — resolve JRPG R2 direct-MP4 UI/era/backdrop defects and record full Turn-1 combat (#5820) (`59027d1`)
+
 ## 0.549.0 — 2026-12-08
 
 ### 주요 변경
