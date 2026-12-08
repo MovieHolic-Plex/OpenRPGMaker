@@ -762,11 +762,14 @@ function ensureQaBarStyles(): void {
   style.id = "test-play-qa-bar-style";
   style.textContent = `
 .test-play-qa-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 32px;min-height:32px;
-  padding:3px 10px;background:var(--bg-elevated,var(--bg-surface,#1a1e2a));border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08));
+  padding:3px 104px 3px 10px;background:var(--bg-elevated,var(--bg-surface,#1a1e2a));border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08));
   color:var(--text-1,#e9ecf3);font:600 11px/1 var(--font-ui,system-ui,sans-serif);overflow-x:auto;scrollbar-width:none;z-index:29}
 .test-play-window[data-has-qa-bar="true"][data-window-mode="windowed"] .test-play-modal-body,
 .test-play-window[data-has-qa-bar="true"][data-window-mode="fullscreen"] .test-play-modal-body{height:calc(100% - 68px)}
 .test-play-window[data-has-qa-bar="true"] > .runtime-debug-panel[open]{top:68px}
+.test-play-window[data-has-qa-bar="true"] > .runtime-debug-panel:not([open]){top:40px;right:10px;bottom:auto;left:auto;box-shadow:none;border-color:var(--border-default,rgba(255,255,255,.14));background:var(--bg-raised,rgba(255,255,255,.04))}
+.test-play-window[data-has-qa-bar="true"] > .runtime-debug-panel:not([open]) summary{min-height:22px;padding:0 9px;font-size:11px}
+.test-play-window:not([data-has-qa-bar="true"]) > .runtime-debug-panel:not([open]){top:44px;right:10px;bottom:auto;left:auto}
 .test-play-qa-group{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .test-play-qa-sep{width:1px;height:16px;background:var(--border-default,rgba(255,255,255,.12));margin:0 3px;flex-shrink:0}
 .test-play-qa-seg{display:inline-flex;border:1px solid var(--border-default,rgba(255,255,255,.12));border-radius:var(--radius-s,6px);overflow:hidden;background:var(--bg-inset,#0c0e14)}

@@ -80,6 +80,25 @@ function projectStamp(project: Project): string {
   return stamp;
 }
 
+const RAW_INTERNAL_ID = /^(?:p|ev|evt|tp|sched|common|map|page|troop)_[a-z0-9_-]+$/i;
+
+function displayGroupLabel(line: DialogueLine): string {
+  const parts = line.groupLabel.split(" › ").map((segment) => {
+    const trimmed = segment.trim();
+    if (trimmed.startsWith("전투 중 ")) {
+      const tail = trimmed.slice("전투 중 ".length).trim();
+      if (RAW_INTERNAL_ID.test(tail)) {
+        return line.pageIndex !== undefined ? `전투 중 ${line.pageIndex + 1}쪽` : "전투 중 이벤트";
+      }
+    }
+    if (RAW_INTERNAL_ID.test(trimmed)) {
+      return line.pageIndex !== undefined ? `${line.pageIndex + 1}쪽` : "이벤트";
+    }
+    return trimmed;
+  });
+  return parts.join(" › ");
+}
+
 function matchesKind(line: DialogueLine, kind: KindFilter): boolean {
   if (kind === "line") return line.kind === "text";
   if (kind === "choice") return line.kind === "choiceOption" || line.kind === "choicePrompt" || line.kind === "presentPrompt";
@@ -192,7 +211,7 @@ function renderProposalRow(proposal: DialogueProposal, line: DialogueLine | unde
         class: "db-dialogue-proposal-meta",
         children: [
           el("span", { class: "db-dialogue-speaker", text: line ? speakerLabel(line) : "사라진 줄", attrs: { translate: "no" }, dataset: { i18nSkip: "" } }),
-          el("span", { class: "db-dialogue-where", text: line?.groupLabel ?? proposal.lineId, attrs: { translate: "no" }, dataset: { i18nSkip: "" } }),
+          el("span", { class: "db-dialogue-where", text: line ? displayGroupLabel(line) : "삭제된 대사", attrs: { translate: "no", title: line?.groupLabel ?? proposal.lineId }, dataset: { i18nSkip: "" } }),
           ...(stale ? [el("span", { class: "db-dialogue-stale", text: "원문이 바뀜 — 받을 수 없음" })] : []),
         ],
       }),
@@ -404,7 +423,7 @@ export function renderDialogueTab(host: HTMLElement, panelRoot: HTMLElement, rer
       currentGroup.append(el("div", {
         class: "db-dialogue-group-head",
         children: [
-          el("span", { class: "db-dialogue-group-label", text: line.groupLabel, attrs: { translate: "no" }, dataset: { i18nSkip: "" } }),
+          el("span", { class: "db-dialogue-group-label", text: displayGroupLabel(line), attrs: { translate: "no", title: line.groupLabel }, dataset: { i18nSkip: "" } }),
           ...(line.drafted ? [el("span", { class: "db-dialogue-stale", text: "이벤트 편집기에서 열림" })] : []),
         ],
       }));

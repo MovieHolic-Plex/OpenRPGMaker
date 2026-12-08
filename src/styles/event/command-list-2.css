@@ -290,7 +290,9 @@
   width: fit-content;
   max-width: 100%;
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 14px;
   margin: 4px 0 6px 12px;
   padding: 12px 12px 10px 14px;
@@ -313,9 +315,11 @@
 }
 
 .event-flow-branch {
+  align-content: start;
   display: grid;
+  flex: 0 0 auto;
   gap: 5px;
-  min-width: 130px;
+  min-width: 150px;
   position: relative;
 }
 

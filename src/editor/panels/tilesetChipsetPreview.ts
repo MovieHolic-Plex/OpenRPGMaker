@@ -634,6 +634,7 @@ function renderTileCell(
       layer: home,
       tile: String(index),
       unlabeled: unlabeled ? "1" : "0",
+      ...(model.mode === "passage" ? { passage: mark } : {}),
     },
     on: {
       click: (event) => handleTileClick(model, index, event),
@@ -801,7 +802,7 @@ function stopPassageDrag(): void {
  */
 export function passageGlyph(mark: PassageMark): string {
   if (mark === "star") return "★";
-  return mark === "o" ? "·" : "✕";
+  return mark === "o" ? "○" : "✕";
 }
 
 function paintPassageCell(tile: number, mark: PassageMark): void {
@@ -809,6 +810,7 @@ function paintPassageCell(tile: number, mark: PassageMark): void {
   if (!(cell instanceof HTMLElement)) return;
   cell.classList.remove("mark-o", "mark-x", "mark-star");
   cell.classList.add(`mark-${mark}`);
+  cell.dataset.passage = mark;
   cell.textContent = passageGlyph(mark);
   // 칠하는 즉시 접근 가능한 이름도 새 통행 상태로 바꾼다.
   const previous = sourceAttributeOf(cell, "aria-label") ?? "";

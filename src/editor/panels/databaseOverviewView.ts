@@ -161,7 +161,7 @@ function renderIdentityHeader(project: ReturnType<typeof store.getCurrent>, nav:
             class: "db-overview-identity",
             children: [
               el("span", { class: "db-overview-eyebrow", text: "게임 개요" }),
-              el("h2", { attrs: { "data-i18n-skip": "" }, text: project.meta.title || "새 프로젝트" }),
+              el("h2", { attrs: { translate: "no" }, text: project.meta.title || "새 프로젝트" }),
             ],
           }),
           el("div", {

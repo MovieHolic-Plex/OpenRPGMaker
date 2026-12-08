@@ -219,6 +219,24 @@
   transform: none;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .event-command-edit-action.primary:disabled,
+  :root:not([data-theme="light"]) .event-command-edit-action.primary[aria-disabled="true"] {
+    background: color-mix(in srgb, var(--accent) 26%, var(--bg-raised));
+    border-color: color-mix(in srgb, var(--accent) 44%, var(--border-default));
+    color: var(--text-1);
+    opacity: 0.85;
+  }
+}
+
+:root[data-theme="dark"] .event-command-edit-action.primary:disabled,
+:root[data-theme="dark"] .event-command-edit-action.primary[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--accent) 26%, var(--bg-raised));
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--border-default));
+  color: var(--text-1);
+  opacity: 0.85;
+}
+
 /* editor/palette-player.css:385-392 */
 .cmd-item .cmd-drag-handle {
   user-select: none;
@@ -247,6 +265,55 @@
 /* editor/palette-player.css:403-405 */
 .cmd-item.cmd-drop-after {
   box-shadow: 0 2px 0 0 var(--accent);
+}
+
+.cmd-item[hidden],
+.cmd-line-marker[hidden] {
+  display: none;
+}
+
+.cmd-branch-drop-zone {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.cmd-branch-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-1);
+  color: var(--text-3);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 11px;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 18px;
+}
+
+.cmd-branch-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.cmd-branch-toggle:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+}
+
+.cmd-branch-label-text {
+  line-height: 1.3;
+}
+
+.cmd-branch-collapsed-count {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 2px;
 }
 
 .event-page-move-route-command:focus-visible,

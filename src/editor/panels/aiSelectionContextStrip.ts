@@ -54,6 +54,11 @@ function unitGlyph(kind: UnitKind): string {
   return "●";
 }
 
+function friendlyEventName(ev: GameEvent): string {
+  const name = eventDisplayName(ev);
+  return name === ev.id ? "이름 없는 이벤트" : name;
+}
+
 function unitGraphic(ev: GameEvent): EventPageGraphic | null {
   if (!ev.pages?.length) return null;
   for (const page of ev.pages) {
@@ -170,12 +175,12 @@ export function mountAiSelectionContextStrip(
     const { map, event } = resolveContext(project, state);
     const modeLabel = layerModeLabel(state);
 
-    syncPillBadge(event ? eventDisplayName(event) : null);
+    syncPillBadge(event ? friendlyEventName(event) : null);
 
     const rawGraphic = event ? unitGraphic(event) : null;
     const resolvedGraphic = rawGraphic ? resolveEventAppearanceGraphic(project, rawGraphic) : null;
     const sig = event && map
-      ? `ev:${map.id}:${event.id}:${eventDisplayName(event)}:${classifyUnit(event)}:${triggerLabel(event.pages?.[0]?.trigger ?? event.trigger)}:${event.x},${event.y}:${resolvedGraphic?.sprite?.id ?? ""}:${resolvedGraphic?.pattern ?? ""}:${rawGraphic?.appearanceId ?? ""}`
+      ? `ev:${map.id}:${event.id}:${friendlyEventName(event)}:${classifyUnit(event)}:${triggerLabel(event.pages?.[0]?.trigger ?? event.trigger)}:${event.x},${event.y}:${resolvedGraphic?.sprite?.id ?? ""}:${resolvedGraphic?.pattern ?? ""}:${rawGraphic?.appearanceId ?? ""}`
       : map
         ? `map:${map.id}:${map.name}:${map.width}x${map.height}:${map.events.length}:${modeLabel}`
         : "none";
@@ -186,7 +191,7 @@ export function mountAiSelectionContextStrip(
 
     if (event && map) {
       const kind = classifyUnit(event);
-      const name = eventDisplayName(event);
+      const name = friendlyEventName(event);
       const trig = triggerLabel(event.pages?.[0]?.trigger ?? event.trigger);
       const graphic = resolvedGraphic;
 
@@ -284,7 +289,7 @@ export function mountAiSelectionContextStrip(
     if (!detail) return;
     teamPillState = detail;
     const { event } = resolveContext(store.getCurrent(), editorState.get());
-    syncPillBadge(event ? eventDisplayName(event) : null);
+    syncPillBadge(event ? friendlyEventName(event) : null);
   };
 
   aiPanel.addEventListener("oprn:ai-panel-collapse", syncPillVisibility);

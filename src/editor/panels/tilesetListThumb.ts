@@ -1,5 +1,5 @@
 import { readySharedTilesetBitmap } from "@/editor/decodedTilesetBitmap";
-import { tilesetImageUrl } from "@/editor/tilesetImage";
+import { tilesetBaseImageUrl, tilesetImageUrl } from "@/editor/tilesetImage";
 import type { TilesetDef } from "@/project/types";
 import { getThumb, peekThumb } from "@/editor/thumbCache";
 import { tilesetAssetHash } from "@/editor/thumbCache/tilesetAssetHash";
@@ -62,6 +62,22 @@ function sourceSize(source: CanvasImageSource): { readonly width: number; readon
   return { width: 0, height: 0 };
 }
 
+function hasVisiblePixels(context: CanvasRenderingContext2D, width: number, height: number): boolean {
+  try {
+    const data = context.getImageData(0, 0, width, height).data;
+    let opaque = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i]! > 24) {
+        opaque += 1;
+        if (opaque >= 16) return true;
+      }
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 function paintCrop(canvas: HTMLCanvasElement, source: CanvasImageSource): void {
   const context = canvas.getContext("2d");
   const { width, height } = sourceSize(source);
@@ -72,7 +88,23 @@ function paintCrop(canvas: HTMLCanvasElement, source: CanvasImageSource): void {
   context.imageSmoothingEnabled = false;
   const cropWidth = Math.min(width, 48);
   const cropHeight = Math.min(height, 64);
+  context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(source, 0, 0, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+  // 맨 위 왼쪽 48×64 구간이 비어 있는 덧그림/대형 시트는 앞쪽 격자를 훑어 실제 픽셀이 있는 구간을 대표 썸네일로 쓴다.
+  if (!hasVisiblePixels(context, canvas.width, canvas.height) && (width > cropWidth || height > cropHeight)) {
+    const maxCols = Math.min(6, Math.max(1, Math.floor(width / cropWidth)));
+    const maxRows = Math.min(6, Math.max(1, Math.floor(height / cropHeight)));
+    outer: for (let row = 0; row < maxRows; row += 1) {
+      for (let col = 0; col < maxCols; col += 1) {
+        if (row === 0 && col === 0) continue;
+        const sx = col * cropWidth;
+        const sy = row * cropHeight;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(source, sx, sy, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+        if (hasVisiblePixels(context, canvas.width, canvas.height)) break outer;
+      }
+    }
+  }
   canvas.dataset.thumb = "ready";
 }
 
@@ -85,19 +117,35 @@ function bakeCanvasFromSource(source: CanvasImageSource | null): HTMLCanvasEleme
   return canvas.dataset.thumb === "ready" ? canvas : null;
 }
 
+function renderCropViaFallback(url: string, baseUrl: string): Promise<HTMLCanvasElement | null> {
+  return new Promise((resolve) => {
+    loadSheetFallback(url, (image) => {
+      const baked = bakeCanvasFromSource(image);
+      if (baked || !baseUrl || baseUrl === url) {
+        resolve(baked);
+        return;
+      }
+      loadSheetFallback(baseUrl, (baseImage) => resolve(bakeCanvasFromSource(baseImage)));
+    });
+  });
+}
+
 /** 귀퉁이 한 장을 화면 밖 캔버스에 굽는다. 결과는 thumbCache 가 PNG 로 간직한다. */
 function renderCrop(tileset: TilesetDef): Promise<HTMLCanvasElement | null> {
   const url = tilesetImageUrl(tileset);
+  const baseUrl = tilesetBaseImageUrl(tileset);
   if (typeof createImageBitmap === "function" && typeof requestAnimationFrame === "function") {
     const ready = readySharedTilesetBitmap(url);
     if (ready instanceof Promise) {
-      return ready.then((source) => bakeCanvasFromSource(source), () => null);
+      return ready.then(
+        (source) => bakeCanvasFromSource(source) ?? renderCropViaFallback(url, baseUrl),
+        () => renderCropViaFallback(url, baseUrl),
+      );
     }
-    return Promise.resolve(bakeCanvasFromSource(ready));
+    const baked = bakeCanvasFromSource(ready);
+    return baked ? Promise.resolve(baked) : renderCropViaFallback(url, baseUrl);
   }
-  return new Promise((resolve) => {
-    loadSheetFallback(url, (image) => resolve(bakeCanvasFromSource(image)));
-  });
+  return renderCropViaFallback(url, baseUrl);
 }
 
 function buildReadyImg(url: string, tileset: TilesetDef, className: string): HTMLImageElement {
@@ -231,14 +279,28 @@ function watch(placeholder: HTMLElement, tileset: TilesetDef): void {
   }
   io.observe(placeholder);
   // 초기 뷰포트에 이미 들어온 항목은 IntersectionObserver 첫 배치를 기다리지 않고 즉시 채운다.
+  // 모달이 막 마운트돼 아직 레이아웃 전(rect 0×0)이면 다음 프레임에 한 번 더 확인한다.
+  let retries = 2;
   const probeVisible = (): void => {
-    if (started.has(placeholder) || !placeholder.isConnected) return;
+    if (started.has(placeholder)) return;
+    if (!placeholder.isConnected) {
+      if (retries > 0 && typeof requestAnimationFrame === "function") {
+        retries -= 1;
+        requestAnimationFrame(probeVisible);
+      }
+      return;
+    }
+    const rect = placeholder.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      if (retries > 0 && typeof requestAnimationFrame === "function") {
+        retries -= 1;
+        requestAnimationFrame(probeVisible);
+      }
+      return;
+    }
     if (isNearViewport(placeholder)) hydratePlaceholder(placeholder);
   };
-  queueMicrotask(() => {
-    if (placeholder.isConnected) probeVisible();
-    else if (typeof requestAnimationFrame === "function") requestAnimationFrame(probeVisible);
-  });
+  queueMicrotask(probeVisible);
 }
 
 /**

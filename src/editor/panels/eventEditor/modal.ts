@@ -272,6 +272,11 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     unregisterModal(backdrop);
     disposeFocusTrap();
     document.body.classList.remove("event-editor-modal-open");
+    const toastStack = document.querySelector<HTMLElement>(".toast-stack");
+    if (toastStack) {
+      toastStack.style.top = "";
+      toastStack.style.bottom = "";
+    }
     document.body.append(restoreChip);
     restoreChip.focus({ preventScroll: true });
   };
@@ -662,6 +667,11 @@ function openDraftEventEditorModal(request: OpenEventEditorRequest): void {
     restoreChip.remove();
     // A discard decision can settle after its document was detached or replaced.
     ownerDocument.body.classList.remove("event-editor-modal-open");
+    const toastStack = ownerDocument.querySelector<HTMLElement>(".toast-stack");
+    if (toastStack) {
+      toastStack.style.top = "";
+      toastStack.style.bottom = "";
+    }
     clearEventCommandNavigation();
     const saved = event instanceof CustomEvent && event.detail?.saved === true;
     disposeWindowFullscreen();

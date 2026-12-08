@@ -45,6 +45,13 @@ export function previewMoveRoute(cmd: Extract<Command, { kind: "moveEvent" }>): 
 
 // [P2] 실제 맵 크롭 위 경로 오버레이. 편집 중 이벤트(모달 dataset 우선, editorState 폴백)의
 // 위치에서 시작하는 절대 궤적을 폴리라인 + 종점 화살촉으로 그린다.
+function hasPaintedMapTiles(map: GameMap): boolean {
+  return (
+    map.lowerTiles.some((tile) => tile > 0)
+    || map.upperTiles.some((tile) => tile >= 0)
+  );
+}
+
 function renderMapTrajectoryOverlay(
   cmd: Extract<Command, { kind: "moveEvent" }>,
   points: readonly Pt[]
@@ -56,8 +63,10 @@ function renderMapTrajectoryOverlay(
   if (!context) return null;
   const { map, mapId, eventX, eventY } = context;
   const project = store.getCurrent();
+  if (!project.tilesets[map.tilesetId] || !hasPaintedMapTiles(map)) return null;
   const zoom = Math.max(0.15, Math.min(2, 220 / Math.max(1, map.width * map.tileSize)));
   const wrap = el("div", { class: "ecp-move-map-overlay", dataset: { testid: "ecp-move-map-overlay" } });
+  wrap.hidden = true;
   probe.className = "ecp-move-map-canvas";
   wrap.append(probe);
   wrap.append(el("div", { class: "ecp-map-caption", text: `맵 위 경로 — 시작 (${eventX}, ${eventY})` }));
@@ -68,9 +77,16 @@ function renderMapTrajectoryOverlay(
     selection: { x: eventX, y: eventY, zoom },
     isCurrent: () => probe.isConnected,
   })
-    .then(() => drawRouteOnMap(probe, map, eventX, eventY, points))
+    .then(() => {
+      if (!probe.isConnected || probe.width <= 0 || probe.height <= 0) {
+        wrap.remove();
+        return;
+      }
+      drawRouteOnMap(probe, map, eventX, eventY, points);
+      wrap.hidden = false;
+    })
     .catch(() => {
-      /* 타일셋 로드 실패 등 — 오버레이 생략 */
+      wrap.remove();
     });
   return wrap;
 }

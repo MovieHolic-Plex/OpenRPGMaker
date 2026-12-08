@@ -237,7 +237,10 @@
 }
 
 .actor-amount-preset-btn {
+  flex: 0 0 auto;
   min-height: 28px;
+  padding-inline: 10px;
+  white-space: nowrap;
 }
 
 .party-member-intent {
@@ -654,7 +657,17 @@
   writing-mode: horizontal-tb;
 }
 
-.event-command-edit-body .rich-segment-group,
+.event-command-edit-body .rich-segment-group {
+  align-items: center;
+  align-self: start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  justify-self: start;
+  max-width: 100%;
+  width: fit-content;
+}
+
 .event-command-edit-body .change-parameters-param-chips,
 .event-command-edit-body .actor-m2-chip-grid,
 .event-command-edit-body .actor-m2-presets {
@@ -664,14 +677,23 @@
   gap: 6px;
 }
 
+.actor-m2-hidden-select {
+  clip-path: inset(50%);
+  height: 1px;
+  inset: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .event-command-edit-columns > .event-command-edit-body:has(.change-equipment-command-body),
 .event-command-edit-columns > .event-command-edit-body:has(.change-parameters-command-body),
 .event-command-edit-columns > .event-command-edit-body:has(.actor-m2-command-body),
 .event-command-edit-columns > .event-command-edit-body:has(.page3-command-body),
 .event-command-edit-columns > .event-command-edit-body:has(.actor-amount-command-body) {
-  max-height: min(70vh, 680px);
+  max-height: min(64vh, 560px);
   overflow: auto;
-  padding-right: 2px;
+  padding-right: 4px;
 }
 
 /* ---- Actor/combat M2 + recover/name modern forms ---- */
@@ -699,6 +721,7 @@
   display: grid;
   gap: 10px;
   min-width: 0;
+  position: relative;
 }
 
 .actor-m2-field {

@@ -101,13 +101,11 @@ const LIGHTING_PRESETS = [
 ] as const;
 
 const WEATHER_PRESETS = [
-  { id: "clear", label: "맑음", weather: "none" as const, intensity: 0, transitionMs: 0 },
-  { id: "drizzle", label: "이슬비", weather: "rain" as const, intensity: 0.3, transitionMs: 400 },
-  { id: "storm", label: "폭풍", weather: "storm" as const, intensity: 0.85, transitionMs: 600 },
-  { id: "blizzard", label: "눈보라", weather: "snow" as const, intensity: 0.7, transitionMs: 500 },
-  { id: "mist", label: "안개", weather: "fog" as const, intensity: 0.55, transitionMs: 400 },
-  { id: "meteor", label: "유성우", weather: "meteor" as const, intensity: 0.75, transitionMs: 600 },
-  { id: "petals", label: "꽃잎", weather: "petals" as const, intensity: 0.65, transitionMs: 500 },
+  { id: "clear", label: "맑게 개기", weather: "none" as const, intensity: 0, transitionMs: 0 },
+  { id: "drizzle", label: "이슬비 · 30%", weather: "rain" as const, intensity: 0.3, transitionMs: 400 },
+  { id: "storm", label: "폭풍 · 85%", weather: "storm" as const, intensity: 0.85, transitionMs: 600 },
+  { id: "blizzard", label: "눈보라 · 70%", weather: "snow" as const, intensity: 0.7, transitionMs: 500 },
+  { id: "mist", label: "짙은 안개 · 55%", weather: "fog" as const, intensity: 0.55, transitionMs: 400 },
 ] as const;
 
 export function setLightingBody(
@@ -264,8 +262,8 @@ export function setLightingBody(
                 children: [colorPicker, color],
               })
             ),
-            fieldBlock("전환 시간", transitionStepper),
-            fieldBlock("프리셋", presets),
+            fieldBlock("전환 시간 (ms)", transitionStepper),
+            fieldBlock("빠른 분위기 (강도·전환 자동)", presets),
           ],
         }),
         preview,
@@ -680,8 +678,8 @@ export function setWeatherBody(
                 children: [intensitySlider, intensity],
               })
             ),
-            fieldBlock("전환 시간", transitionStepper),
-            fieldBlock("프리셋", presets),
+            fieldBlock("전환 시간 (ms)", transitionStepper),
+            fieldBlock("빠른 분위기 (강도·전환 자동)", presets),
           ],
         }),
         preview,
@@ -1406,7 +1404,7 @@ export function showPictureBody(
     dataset: { testid: "show-picture-preview" },
   });
   const presets = el("div", {
-    class: "actor-m2-presets",
+    class: "actor-m2-presets page3-pos-presets",
     dataset: { testid: "show-picture-position-presets" },
   });
 
@@ -1588,7 +1586,13 @@ export function showPictureBody(
             ),
             fieldBlock(
               "위치",
-              el("div", { class: "actor-m2-inline page3-coord-row", children: [x, y] })
+              el("div", {
+                class: "actor-m2-inline page3-coord-row",
+                children: [
+                  el("label", { class: "page3-labeled-input", children: [el("span", { text: "X" }), x] }),
+                  el("label", { class: "page3-labeled-input", children: [el("span", { text: "Y" }), y] }),
+                ],
+              })
             ),
             fieldBlock("위치 프리셋", presets),
             fieldBlock(
@@ -1604,7 +1608,13 @@ export function showPictureBody(
             ),
             fieldBlock(
               "크기 · 불투명도",
-              el("div", { class: "actor-m2-inline page3-coord-row", children: [scale, opacity] })
+              el("div", {
+                class: "actor-m2-inline page3-coord-row",
+                children: [
+                  el("label", { class: "page3-labeled-input", children: [el("span", { text: "크기(%)" }), scale] }),
+                  el("label", { class: "page3-labeled-input", children: [el("span", { text: "불투명도(%)" }), opacity] }),
+                ],
+              })
             ),
             fieldBlock("겹치기", blendMode),
             el("details", {
@@ -1876,7 +1886,7 @@ function intentCard(title: string, body: string, testId: string): HTMLElement {
 
 function humanizePictureId(id: string): string {
   const trimmed = id.trim();
-  if (!trimmed) return "(그림 선택)";
+  if (!trimmed) return "그림을 선택하세요";
   const slug = trimmed.replace(/^easyrpg-picture-/, "").replace(/^easyrpg-/, "").replace(/[-_]+/g, " ");
   const named: Record<string, string> = {
     cloud: "구름",

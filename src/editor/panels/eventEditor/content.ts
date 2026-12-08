@@ -1051,9 +1051,16 @@ function renderCommandToolbar(options: CommandToolbarOptions): CommandToolbar {
   const syncHistoryButtons = (): void => {
     const undo = element.querySelector<HTMLButtonElement>('[data-testid="event-command-toolbar-undo"]');
     const redo = element.querySelector<HTMLButtonElement>('[data-testid="event-command-toolbar-redo"]');
-    if (undo) setDisabled(undo, !canUndoEditorStep());
-    if (redo) setDisabled(redo, !canRedoEditorStep());
+    if (undo) {
+      undo.title = "되돌리기 (Ctrl+Z)";
+      setDisabled(undo, !canUndoEditorStep());
+    }
+    if (redo) {
+      redo.title = "다시 실행 (Ctrl+Y)";
+      setDisabled(redo, !canRedoEditorStep());
+    }
   };
+  syncHistoryButtons();
   return {
     element,
     syncSelection: () => { syncHistoryButtons(); syncEditTools(); },

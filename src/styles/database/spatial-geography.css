@@ -29,7 +29,7 @@
   overflow: visible;
   outline: none;
   background:
-    linear-gradient(180deg, rgba(255, 252, 245, 0.45), transparent 38%),
+    linear-gradient(180deg, color-mix(in srgb, var(--db-studio-surface) 35%, transparent), transparent 38%),
     var(--db-studio-well);
   box-shadow: var(--db-studio-shadow);
   border-radius: 8px;

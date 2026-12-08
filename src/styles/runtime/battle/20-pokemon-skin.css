@@ -771,17 +771,17 @@
   transform: none;
 }
 
-/* 비활성 행은 선택 표시와 반대 방향으로 — 판 없이 글자만 흐리게. 커서는 여전히 설 수 있다
-   (aria-disabled 경로, openwiki/runtime-battle.md 2026-09-15 절). */
+/* 비활성 행은 선택 표시와 반대 방향으로 — 판 없이 글자만 살짝 낮추되 다크 사선에서도 또렷한 대비를 지킨다.
+   커서는 여전히 설 수 있다(aria-disabled 경로, openwiki/runtime-battle.md 2026-09-15 절). */
 .battle-scene[data-battle-ui-style="pokemon"] .battle-command[data-battle-command-inert] {
   background: transparent;
   box-shadow: none;
-  opacity: 0.45;
+  opacity: 0.78;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-command[data-battle-command-inert][data-battle-command-cursor="true"] {
   background: transparent;
-  box-shadow: inset 0 0 0 3px rgba(228, 59, 68, 0.45);
-  opacity: 0.6;
+  box-shadow: inset 0 0 0 3px rgba(228, 59, 68, 0.55);
+  opacity: 0.9;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-command-text strong {
   font-size: 19px;
@@ -1260,18 +1260,18 @@
 .battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-panel {
   top: 44px;
   left: 0;
-  width: 302px;
+  width: 318px;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3px;
+  gap: 4px;
   background: linear-gradient(#2d343c 0 64%, #1d2328 64%);
   border-top: 4px solid #c1c5c1;
   border-bottom: 5px double #c1c5c1;
   box-shadow: 0 -3px #41484a;
   clip-path: polygon(0 0, 90% 0, 94% 82%, 100% 100%, 0 100%);
-  padding: 3px 35px 10px 7px;
+  padding: 4px 52px 10px 10px;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-name {
   font-size: 26px;
@@ -1387,12 +1387,12 @@
 .battle-scene[data-battle-ui-style="pokemon"] .battle-playback-status {
   color: #4c665b;
   background: transparent;
-  font-size: 10px;
+  font-size: 11px;
   padding: 0;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-command-tag {
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 11px;
   padding: 0 3px;
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-command-menu:has(.battle-submenu-header) {
@@ -1427,21 +1427,21 @@
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   background: #aaa36c;
   box-shadow: inset 2px 2px #ffffff66, inset -2px -2px #00000033;
   color: #fff;
-  font: 24px / 1 var(--runtime-pixel-font);
+  font: 18px / 1 var(--runtime-pixel-font);
 }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge[data-element-type="grass"] { background: #36ac28; }
-.battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge svg { width: 24px; height: 24px; }
+.battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge svg { width: 20px; height: 20px; }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge[data-element-type="poison"] { background: #a05ccf; }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge[data-element-type="bug"] { background: #a8ad16; }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge[data-element-type="fire"] { background: #d66032; }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-type-badge[data-element-type="water"] { background: #388ccb; }
 .battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-row { position: relative; }
-.battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-row .battle-type-badges { left: auto; right: 17px; top: 0; }
+.battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-row .battle-type-badges { left: auto; right: 14px; top: 4px; gap: 2px; }
 /* Keep the information chrome behind badges, so the slanted edge cannot clip them. */
 .battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-list-row,
 .battle-scene[data-battle-ui-style="pokemon"] .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status {
@@ -1857,4 +1857,9 @@
   background: rgb(26 20 15);
   border-color: rgb(201 166 91);
   color: rgb(246 236 213);
+}
+
+/* 모든 몬스터 대치 스킨에서 속성 배지(.battle-type-badges)가 적 HP 바를 덮지 않도록 우측 여백 확보 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-look] .battle-enemy-list-row:has(.battle-type-badges) {
+  padding-right: 52px;
 }

@@ -434,13 +434,17 @@
  * 되돌리기·다시 실행 = Ctrl+Z/Y, 페이지 ⋯ = 페이지 탭 우클릭, 머리 ? = ⋯ 안 도움말,
  * 미리보기 이전·다음 = 자동 재생·처음으로, 「전체 맥락 보기」 = 위 무대 스크롤. 코드·testid 는 그대로.
  */
-.event-editor-modal-window:has(.event-editor) [data-testid="event-command-toolbar-undo"],
-.event-editor-modal-window:has(.event-editor) [data-testid="event-command-toolbar-redo"],
 .event-editor-modal-window:has(.event-editor) [data-testid="event-page-more"],
 .event-editor-modal-window:has(.event-editor) [data-testid="event-script-live-prev"],
 .event-editor-modal-window:has(.event-editor) [data-testid="event-script-live-next"],
 .event-editor-modal-window:has(.event-editor) .event-script-live-context,
 .event-editor-modal-window:has(.event-editor) [data-testid="event-editor-help"] {
+  display: none;
+}
+
+/* 헤더 우측의 검증 종([data-testid="event-draft-validation"])이 이미 오류·경고 수를 보여주므로
+   페이지 바 우측의 중복 경고 카운터는 시각적으로 숨긴다(DOM testid 계약은 유지). */
+.event-editor-modal-window .pages-meta {
   display: none;
 }
 
@@ -1069,6 +1073,20 @@ body.event-editor-modal-open .canvas-toolbar {
   grid-template-columns: minmax(0, 1fr) auto;
   min-height: 38px;
   padding: 6px var(--space-3);
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-boolean-toggle {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.event-command-edit-dialog .event-command-edit-body .m2-boolean-hint {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .event-command-edit-dialog .event-command-edit-body input[type="checkbox"] {

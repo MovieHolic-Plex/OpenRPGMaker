@@ -83,7 +83,7 @@ export function renderTilesetsTab(host: HTMLElement, rerender: () => void): void
     ] }),
     selected ? el("section", { class: "tileset-library-detail", dataset: { testid: "db-detail-form" }, children: [
       el("header", { class: "tileset-library-heading", children: [
-        el("div", { children: [el("small", { text: "자료집 / 맵 / 타일" }), el("h2", { text: selected.name })] }),
+        el("div", { children: [el("small", { text: "자료집 / 공간 / 테마 팩 / 타일" }), el("h2", { text: selected.name })] }),
         el("span", { class: "tileset-library-chip", text: `${selected.tileSize}×${selected.tileSize}px · ${selected.count.toLocaleString()} 타일` }),
       ] }), ...renderAtlasPreview(selected), renderTilesetEditor(selected, rerender),
     ] }) : el("div", { class: "tileset-library-empty", text: "소재 관리자에서 타일셋을 가져오세요." }),

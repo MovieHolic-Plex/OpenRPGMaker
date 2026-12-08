@@ -533,4 +533,18 @@
   color: #fff !important;
 }
 
+/* Locale-aware labels for CSS-generated sidebar fold toggle (sidebar.css defaults to Korean). */
+html[data-locale="en"] .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::before {
+  content: "Show empty tabs (";
+}
+html[data-locale="en"] .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all[data-fold-kind="profile"]::before {
+  content: "Show hidden tabs (";
+}
+html[data-locale="ja"] .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all::before {
+  content: "空のタブを表示 (";
+}
+html[data-locale="ja"] .database-modal-backdrop .database-modal-window .database-modal-body .db-tab-fold-all[data-fold-kind="profile"]::before {
+  content: "非表示タブを表示 (";
+}
+
 /* Troop layout is owned by modern/troops.css, including container breakpoints. */

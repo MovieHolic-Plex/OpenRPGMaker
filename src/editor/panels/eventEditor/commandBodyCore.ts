@@ -1253,9 +1253,14 @@ function forkBody(context: CommandEditContext, cmd: Extract<Command, { kind: "fo
       }),
       conditionForm(cmd.condition, (condition) => {
         context.actions.replaceCommand(context.path, { ...latestFork(), condition });
-        // 종류가 그대로면 폼은 유지된다. 체크한 요일과 아래 문장이 어긋나지 않게 문장만 고친다.
-        const summary = wrap.querySelector<HTMLElement>('[data-testid="event-condition-eval-summary"]');
-        if (summary) summary.textContent = conditionPreviewSentence(condition);
+        // 종류가 그대로면 폼은 유지된다. 입력 중에도 판정 배지(충족/불충족)와 요약 문장이 함께 갱신되도록 평가 카드를 교체한다.
+        const evalCard = wrap.querySelector<HTMLElement>('[data-testid="event-condition-eval"]');
+        if (evalCard) {
+          evalCard.replaceWith(renderConditionEvalPreview(condition, editorState.get().currentMapId ?? undefined));
+        } else {
+          const summary = wrap.querySelector<HTMLElement>('[data-testid="event-condition-eval-summary"]');
+          if (summary) summary.textContent = conditionPreviewSentence(condition);
+        }
       }, context.path),
     ],
   });

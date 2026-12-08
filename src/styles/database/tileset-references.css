@@ -38,12 +38,17 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-prop-note { margin:0; padding:0 10px 10px; color:var(--text-3); font-size:11px; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-editor { display:flex; flex-direction:column; flex:1; min-height:0; min-width:0; overflow:hidden; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-editor > .tileset-section-tabs { display:flex; flex:none; flex-wrap:wrap; gap:4px; padding:0 18px; margin:0; border-bottom:1px solid var(--border-default); }
-.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-editor > .tileset-section-tabs > button { border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--text-2); font-size:12px; font-weight:500; padding:12px 10px; height:auto; margin:0; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-editor > .tileset-section-tabs > button { border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--text-2); font-size:12px; font-weight:500; min-width:0; padding:12px 10px; height:auto; margin:0; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-editor > .tileset-section-tabs > button.active { color:var(--accent); border-bottom-color:var(--accent); background:transparent; font-weight:700; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench { flex:1; min-height:0; min-width:0; overflow:auto; padding:16px; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-references > .tileset-library-workbench { display:flex; overflow:hidden; padding:0; }
-.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-properties { display:flex; flex-direction:column; max-width:620px; gap:18px; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-properties { display:flex; flex-direction:column; align-items:stretch; max-width:620px; gap:18px; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings fieldset { width:100%; min-width:0; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-name-field input { width:100%; max-width:none; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-graphic-field { display:block; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-graphic-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; margin-top:6px; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-graphic-value { min-width:0; min-height:32px; line-height:26px; padding:2px 10px; border:1px solid var(--border-default); border-radius:var(--radius-s); background:var(--bg-inset); color:var(--text-1); }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-tileset-geometry-summary { margin:0; color:var(--text-2); font-size:12px; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-section-settings .oprn-browse-button { width:auto; min-width:80px; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench > .tileset-db-edit-area { min-height:100%; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-empty { padding:20px; color:var(--text-3); }
@@ -131,3 +136,33 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-edit-area:has(> .tileset-autotile-toolbar) > .tileset-autotile-toolbar { grid-column:1 / -1; grid-row:1; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-edit-area:has(> .tileset-autotile-toolbar) > .tileset-db-preview-wrap { grid-column:1; grid-row:2; min-height:0; }
 .database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-edit-area:has(> .tileset-autotile-toolbar) > .tileset-db-edit-sidebar { grid-column:2; grid-row:2; min-height:0; }
+/* 통행·지형·레이어·배율·칸 편집 단추의 활성 상태를 라이트·다크 양쪽에서 선명하게 드러낸다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-layer-filter > button,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-preview-scale > button { background:var(--bg-raised); border:1px solid var(--border-default); border-radius:var(--radius-s); color:var(--text-1); cursor:pointer; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-layer-filter > button:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-preview-scale > button:hover { background:var(--bg-hover); }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-tools > button.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-passage-choice.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-layer-choice.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-backing-choice.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-layer-filter > button.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-preview-scale > button.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-unlabeled-queue-actions > button.active { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:700; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-tools > button.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-passage-choice.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-layer-choice.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-backing-choice.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-layer-filter > button.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-preview-scale > button.active:hover,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-unlabeled-queue-actions > button.active:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+/* 타일 정보 탭 왼쪽 인스펙터 열과 라벨 입력칸이 좁게 찌그러지지 않게 폭을 확보한다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-edit-area:not(.passage-paint):not(:has(> .tileset-autotile-toolbar)) { grid-template-columns:minmax(248px,288px) minmax(0,1fr); gap:12px; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-unlabeled-queue-header strong,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-unlabeled-queue-header span { white-space:nowrap; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-tile-meaning-edit .db-field { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; margin:0; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-tile-meaning-edit .db-field > span:empty { display:none; }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-tile-meaning-edit input { width:100%; min-width:140px; max-width:none; }
+/* 칸 편집 통행 기호(○/✕/★)가 밝은 배경에서도 또렷하게 읽히도록 고대비 외곽선과 틴트를 준다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-cell[data-passage="o"] { color:color-mix(in srgb, var(--white-soft) 92%, transparent); font-size:11px; line-height:1; font-weight:700; text-shadow:0 0 2px var(--black-soft), 0 1px 2px var(--black-soft), 1px 0 0 var(--black-soft), -1px 0 0 var(--black-soft), 0 -1px 0 var(--black-soft); }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-cell[data-passage="x"] { background:color-mix(in srgb, var(--danger) 30%, transparent); color:var(--white-soft); font-size:12px; line-height:1; font-weight:800; text-shadow:0 0 3px var(--black-soft), 0 1px 2px var(--black-soft), 1px 0 0 var(--black-soft), -1px 0 0 var(--black-soft), 0 -1px 0 var(--black-soft); }
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-library-workbench .tileset-db-cell[data-passage="star"] { background:color-mix(in srgb, var(--warning) 30%, transparent); color:var(--white-soft); font-size:12px; line-height:1; font-weight:800; text-shadow:0 0 3px var(--black-soft), 0 1px 2px var(--black-soft), 1px 0 0 var(--black-soft), -1px 0 0 var(--black-soft), 0 -1px 0 var(--black-soft); }

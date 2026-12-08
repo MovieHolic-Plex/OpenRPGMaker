@@ -397,7 +397,6 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const name = button.querySelector<HTMLElement>(".oprn-menu-item-label");
   name?.classList.add("studio-crumb-map-name");
   name?.setAttribute("translate", "no");
-  name?.setAttribute("data-i18n-skip", "");
   const crumb = el("span", {
     class: "studio-crumb-map",
     dataset: { testid: "topbar-crumb-map" },
@@ -406,7 +405,8 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const paint = (): void => {
     const next = currentMapName();
     if (name && name.textContent !== next) name.textContent = next;
-    const nextTitle = `${t("현재 맵")}: ${next}`;
+    const displayNext = next === "빈 맵" ? t(next) : next;
+    const nextTitle = `${t("현재 맵")}: ${displayNext}`;
     if (crumb.title !== nextTitle) crumb.title = nextTitle;
   };
   paint();
