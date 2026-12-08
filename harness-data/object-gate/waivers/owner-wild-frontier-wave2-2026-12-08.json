@@ -1,0 +1,2646 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-wild-frontier-wave2-2026-12-08",
+  "owner": "Wave 3 까지 진행 ㄱㄱ (야생의 대지 오픈월드 판타지 Wave 2: 사당 내부·동굴 4종·폐광·던전 풀 키트)",
+  "decidedAt": "2026-12-08",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-08)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Wild-Frontier Wave 2 확장 (5종 동굴·용암 64x64 47-블롭 오토타일 + 2종 16-마스크 시커 방벽/광차 레일 + 16종 사당 내부 벽·심연 모듈 + 65종 사당/동굴/폐광/던전 FX 기물, 신규 376 PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "55361e72deeff825957b04cf573f6d52e8292cfa971959885a495595310c859a",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/ice-cavern-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f55cbb6f6abd1c9d2155aa4dd94bd04bb3690bce5c4a7c82738e3086ea56eb74",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/lava-flow_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c49fd1ef9bed83ac36bbbba55001f00a3d723848296868de98860394be942061",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/limestone-cave-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3ea344db6b725cb9fe65a6b3639c0b894b91b471ee30e261bd0ace2bb176fb9b",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/mine-stone-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3a4ac433a8693856d03582f8c57b1c63c1dc54e351aa664d789ec6d0778c6536",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/volcanic-cave-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "471727d9baee74b14f85c7b386e49065fdeceed3f57692b40193d418e558fea5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4b1cc9bf530e746959a5ee1671b67a2912da59c12dd88eaefd05c7b905d71abb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d650504ff331bbf77383072f603a0dbf74c0a2db843450c15409ecf07a16a3bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8def6840bea1fb49176230ce88da074eec457e187f3190ab0d9d011207c157d2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9be3d27ae05810eb7544633dd651bf99f38a45a61ab42b09ee29d58a9bc752e3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "819a5a9c733a1c48028c3a6cfd4285c1f0dbfe99b9f11315dd286f2f75d71289",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6c9f9be0c16a5c466414a9935fb72b354cd9750611b0fa85073f37a77c9fd088",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f7db02b9dd2847b155b27394a6d3396ed08f5d0879a0b50aacc3105ba95ade9d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "951e06d42fda2db0b846768b8df25a2d08d7da5d5c54e6f7793f695a76524b4c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "229bdccd4ef2c62349224de8c0a7792dd8d6d09b0e341f0050b108e614efbb94",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4650f60bf4e5ef2501f96978744fea76cd30520c7df4e836bf4168355f2652b8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e40b8b275fd6ca24c0e679d20e4f50dc130a2d8071dc2b89da4a638d59f9f6a9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ae808d57647155dbbb209776ff16785e48a7b9113ab577084cd4b013ab6709cb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d9b29f07746264861e3e099634c561909130466abe9fb16ec52869db86733fa3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b934be4f07e15101b9acd25c1c74910a14a5c2596f6142dcfbc8473414e5bf98",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "006647039e8fd922fafcb9bac39f294cd7ff082b4f36affe58e0d7a73a80fe20",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fc82184ffcfbe5ff519c4c0cc6d454c2b16c4be2eb1197173f3d67a4f0ef9b4c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ce17942a0df34f04a7544482d03571967f9a20669c03613a818668deb15f7eba",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cfe22a6c642269286de1c5d5ea7676d1e957da19b36a565dd7776c32efdbd629",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "18124a76b695c99d20e22dd3bf31e7088581e043204c8168a496756e99c17b3e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ba2a0998e87b7b84da72cb37e430b6d53fb64ae096cbe482997b533cad72fdf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5e91ff408ddf6b00e994931e5b0367579a6e9fb824fd685baf6e89a9a120791c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "535678bd451b8412c7a07ae66f3f10aa58436c6ece806cc3be92204141ff0a4a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "483daee8367f984a62884aca253ed6e2b8bc0e3dc662cb3030da54a09f7c43f0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "538b146b6135107eb70b419c90e1ce8827edba797b334eb792a09be1f3d8f9b8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6b6d7a4eca5bffd1cd077ae8156524a32a15d12ae064380835788f3d8ec57031",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d32cef2595e6ebd0d9018a8b4eb532843c5c25be0c381f3a6952e7defa2c2f6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "af5f6cfffebc861768e711400b5c62141a6b44e70bccfd8288e60306a3ed6e81",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fcbe4f11efb6c497389d755dae44656399188d12f507d8e6701e9ae2db65e09f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "52ea2ff042d4c544179b3d8401da2f4a4c98700aaa0d976c24f0384e612ccba9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e194e9031c21e8426cad9de1baa4a56b4cf6b7f84ae59b9da41e7f155d212c41",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6faac7ba7e5d68ca078883169ee8a0297ce636d6d3d3f11c4dc411c09fed33c8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dd2589a90173cddf8d02b81590bd440ec3cc64209da204ded2ee4aad4cadae4b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "075a95bd9b00d3f7b7bd40102aaaaf87dce667b282c2e3cfbbab45617579b1a9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b53ebb07c708441bd46c7ce3e9f47f644386e6f7a24df97885105e17a1855e38",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "772b15d19d0648a75ad769cb0e7195fc334d6f84d1590e0701cf18926c4f4ec5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a10ac14f14ec8de86aa80c184924568551aca938f92f2fd94dc23adb2d4c5dbb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "06fe7a75f9a879416a85fbf2447674b95c99330f2e15917630639fb957408050",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "337f3d7656a7d6d10e8ee565e6331797947c48c19178c66bf8db6c356fdfa9f0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "311655c75c4d157193735a87f7f67211fb5f2cb599cbf268dbbafdb889685256",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d347be132969c1f0774e53b17d414267279d5eca110b79c27235803b85056880",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "331b4ab21cfc0244ff3cab9a8398c350fb2613a35b25d78df5bad9632ba11898",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0126a13d4c96433d896eecc3599e64212a317117be368cc9b31e05b871598aa4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "79d24304d58ed2a19b64e13f76b6310e1879975caeb1bf9d86b1ca612530c0bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ca92ba0524b0038d679e9c82d758cfa755c6464c7cd16777ba68a2ca76800197",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8f4e5458f0c27943f7a9fd55491b250bbe6ce0393fd0340376ecf8b3df4b1ebc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6585f52a85d418659c65ea4abd92e6584a4a2165c2c682827ef819a0c0e5ace3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2fa15e01c4bb26f8845b760d6cd410e4c992bfdbbd408f2ccce980b9bcdf56d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/outer",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f2e8a9dc931e7b33fa205f5d4eefe88e5536a523aca2cfd9146ea82a5c2e9808",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "87a3e159de5879aa422e16975f7700e76d3a5dcbf6d51de84c00c5841fb09229",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0dae1dbc5d03d2dc81daa6cb2e78903005669075f825168d3955ae7f4195d273",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fac1b904f048ad431e60ec555c897ad3d4542cc377a4b84ba06ec7d7af821bbe",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/ice-cavern-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e6c08f32183a579ddb6cd80c15461c62234dbc6e963792e7c7cdf4235646a09b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "44af82b7703d9a16f154777cdfd1556a2fc68711f88af47a2d9cb6173694f82a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d2ff3ab4d1b494311e9bab47ee6f75fb4aa5ab90f6befb9b926cbfede658e19a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "60f6506386cba512ead5ed4c7ec302626aabe4ebfb666d8971584e9a624829e3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "11f8fe8d7487357b5818cf1287833dc306106c141f2bb7c987061d85cf0b6d13",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8fc7c1793e2f8754081d5c0ede42ead0eccd1a3a0c07e7f7f8ee372adda99b5f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "63789f0753457ef637f20a22f7d0a0eb33439560c919d0512e6ba08a0e0af217",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "370f3204388a2944abe334b8d255ea77afa2dae71ca62c1f87c8c3004a66bd2c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "34fd1f387a73fe5f1649bbbff79650bdbb80f36887b92b1663c3b3919e01ed9b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2ae5ccfc94764db6a5a25e61fdae9f0b8cb375981b18c418f00dfb29b658d4a6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "601fcd258a18cf5bdfc8be4f15dde8807fe02378b117ccdb6f428c1cb46e4f6f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ce4aba051431a966ef67cf3e052659f3f1d8b7c1ed088458449b7ae4c13c165a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2267a7286f50910a55c5f6142011aead020d45ba0a2a00e0d2641c314bc358a6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6ee11dc9fda95b700e507c110b2d5776cc57585c7d1b5aa5344e360e4a183f69",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3148553ccf419b510d01c86426f4d9b2cf1df1f1d3b8ee660828eb61667ecc38",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "039a394fbe61325ba5d1fd435ddcbf1acc9e4f2fc15cf239738821214b7e37f2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "60657514a3d95c969e67ea27be220a4b1253b5c9cc441733b9eea14bbdea3aa1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dd26e2a60226cd1865b134a0df831fb97b818dd1317e33c641f71e0d238bda7f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6aec41bedf0e3d08df956f76df4cf48145eab2613636b6f4d6029bf0b06e9428",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a69fd3dbc03158d3cf628a2a126f6fdd87807954309756e3c41704a34ca15275",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "283aecdfdca1775d0e56ea72cc6756d2b31c21dc8a1a9816e3611b5f5ad77ab3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6550974e496e7fa576b4c31c78bf2ffeb76b545c2a96fe550d83331c9d7bfcc4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f44084f400e4855193298f94a0f814a1143ba3f5b54d3f07c09bb0250b2fad74",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "384ccf67796a98336053b555e403c915e7634095a6871e94e9fc12d5d05a0162",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d3147fed451a7720b1e956f4c81c6bc0913782badcca43fb672bff3e86a05820",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "175348ceae783cd159b9d06263b2f9e719b1dd2beb779e96a0a2edf3c2d0a0c3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "579bef176163d804ae8dee5448a1f5b82f7480ec269adda1d5e424c1c32f03e7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "667427dbc501e77959c78dada3cc6b37d81e3f451a113be2837a3f3b7a66cb3a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "04d1b862d370ce64c031f2b8f416254176ea35f203b50cc3d7808c82d1e99865",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "86d83863a48a6f11c7fcddbd3740522c5a998ccd2ea3d6c27550ca69fc63bb05",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "abadc78158cdba0973f56062d0f1047be803a364c7ffe7c13cf15f0360206c1b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b841827871a8929fe5beaf7fb4461a9f100b156810e22a88faff3df1708168d1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1eb153930284bf53bac57def26af86c54be0614e46f2e0be06c41ce23c596d21",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6d391a9ba3f4fa27391cf0f7b9d12c5099e9d15e49d58d6fe5c9dac5ee277e21",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "185c4e7a65cfbfa8f55135445bff5bdd6ef7e16d30013e677fd2cd198f3b5b99",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2bbe9dbcf773dd69d5d2c3251b615ebf32754c490c7723908e52754a37099fb5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f3d160328ea40d92927691e38976629d1ca185669386e0b368559939e630e280",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3cd2cd5eb88ec6b3f31dd9306a530194c1fc7113cfc4794890e0957b1c4461a1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3afce75a31497bc504b6f7bb8708ef72c9ea595ff8969ff3279201ee3c3fdd08",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "84f61ebaa4d8dc697fc69ce84d266619c327b8b5a866b1f915c06480896dce43",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "74851c9b6e5a2084068bc744f5a62a29ad5d3f7f6c1f9b3d41828bb887b5538a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "75e78366b92af23a3e416eeab80e6015dfd60858ac46cd9e2a320a9684238945",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7f918096b6952601d46bd6d37b3f7a5d0525678c7a4b4d6b07eb0e3b0b7e3ab5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f8e407bb1390c2eec72e09d100696fa08661e4d4f8a4b7d820079ad98b64e9a3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "73f15666f2c2ec47149b89675fd73201d7c0e7ed8f4be7887e681f4e765deb2a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4e7012a6c9dda4cc0e9159f1c5a3da3fd291ab259d3b0d08395fccbeb4d3e6c2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7e63a8e5da58cabf618502e8f01d73d4d7adbc93996899115efa71085e1d499",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "46b2393375229c40977f09b83f49ed3b6136686415fe7b4a52be4257834756a2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a69beb21f2d197d93b0a6d4a720106f5d3abcfe99759df4cf0567ca0767ad929",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7604595ac6681a744a35d03bb3f2c097bf95d45bf63e05d96656debb4d35f28d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "11be2ecf27390a2c1424b8fb9a85e332173e75754f09889f1d6068a65c771524",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/lava-flow/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "02fc1e69247bb6cec772aa735a3b9061491664c04503f399208f41d1f2401f42",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bae6256e5d6a36daacb5d8392f9bf7748e26c330e55110ddb8a0710bbb6a420e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "68571c819a5c26fed2a410a002456fe5c7b302aadb466a0de0993e364e4976df",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b6a350140032e627a109e31f44888d6d15c4e55527bcd9637e3f0a7df9f9c98f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "21aa282610ab78df75122b1758a11f292dcc2a37dcc8ea3f63770478b2d70d94",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "051f0ee5d927129d8a6c9a135e290d8821e5cf6a59239bec49d52b08d057245d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ddf78e9f35403eefd28850070d2f4f9ec0acea87e7979e7cc2b9c15feb18c2ee",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67472494b5ef23b8e43b264cbbcf4a4fa22fb49f79c6785d5cf152c83ac4a533",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7a4b79ba1009819c75c91a5912d96f7e6e5c3df4ebdab5d794255ef8eadb258a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "881ead49f789a90463529be58cc691aacf1b69cf1663021356b88ebbd0181787",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e41c2b16a245dd14ae5cb7e279ffb5524178e7abe82997cc6eef4d7efa7a8418",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a9b07fc7a1ba1a01df9a423d3136cddf5950c39ce488d64cc6426c99a05572a9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "933951cd0c4656660ecec3152b13f3c4231d27087c6823c68ee3ea64b7af9a8e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e8273e2fcce2329a852b308a5eede864f8bb80549dd9e2d63e322fccf666b8e7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3ea7e48890b28d02665896f241ee91178c0a6d9d5436e13fd08af33109cfe082",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "46f3d544f3493ca94264064700c1f5609b805ae7f76fce9c2a42eb90655b82e0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ae0dda8d16e50b7682dc6b11333e8e613f12d059e4b8c2a1ff8a67c8178be18a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d89dc6d92036c8f451513140207837019e602cf45312724f2a6fb4f1a14b6f22",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a5078215b60f36e84cbeae8baa1c9c6c3d3c90fd7bb93b399f593b0f1adee88e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e72367cbbe2a340eaf746c20c576f41bddeafee6e6029e802e26226e6c3d741a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7760427f0626cb2114a026432efa92141b275d8a15d263a09fb2f37ef88023cc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b4793ad229f213cc8255510d42cc64376272c723ed312cba887ad11e8e6aa470",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf33eee043c64ce9622e40972d6bd56718f52bcfde108998424eb21a7fed312f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ca9081d8dc725a22049f881fa24824a14f8b891120ee5a03e02bdf3282831933",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "08a9b715f82e8bb309ac086215ade3399107dad09e62224a906ffb08825673b1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0df4ad21013efeb132fea45ee0320e7113e818ee4ba600cc93544e594af9010a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a0f82ce2caa90b1711af4bfc518fcbc01b66e21d528a562018b7e632c42225b6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "74d4478c723d43448d02bce9d5d2cb30b19246bc2b74c9b324c5788e5e3d0cd9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4571f29108b1fdc83930f2b89383ff899f6a60779ceba3d396b4f0aae620c850",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5087b6149654cb159fc12983d8b24e9d30595476ee304d2e7141f8fe5581e43b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a55053d863d5945db97e91e27decdea12d63dab2ae73bc735792bdfc4a755cc5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6f02787dfa807720812812e4ce66773586f0d203708763c409c48deae7cbdb45",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a06f52a647f34c347ad8c81ba6b4bd2cc6ce8c61b85b1c8053501c54460d07aa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e70808f7172545f662fc2fd678babe7a4ba18aff8c1392ccac9cc90012951292",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "baaa190b10125056066b926c695d4ffe3a58dae3554c04d90f11ecb9f5200c9a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a2a56caeb6493d84e9d7ab33a8834abfbc43505703aae79e85af39da633c5562",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4720c0457f4b0181ae1f1968b9401301ce86a337845b9e558c21f70cf579b6ba",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "480b7b533797298214714118ea84908d76521d711bdfe9199f678541543c2023",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7985444c4330359a0d6b3bd7ce46645e98a28532d9beda4afecfd07aa479aa43",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2581b6e3b89552adc40cc4a8b05450477b6e7664950cfa2ffd49dbb0e2f3f8ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5fdc8a1e879994a73c4ef2f9113a7e7b57cd72c5ed8dcf561ae301af761c40b0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "83a6f111f53645efc0997a8a4de65e6ac6a7d842938adcd2167dc3b785afd096",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3dcef5b05a02dcd3154a3678640ecc5a7ce7c8e00e6008dff9ed41c1403c54d9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c4cca3422f7519ea8a62b0ed40bda3936e2dfe9ffd6065d798f5ff1bca40e681",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a97c7398c5b1fa669e648e3361094c8d4f9006c71c57b2b638d8a61997254c23",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2b59335f1d729da246507790b74b6685ad8c4d4ac1bf16d2773f46235af153b8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ccd1a44541798e42cbfdae9f9f3016f7e3b56c32682c8a515e2e7d837c9e6265",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fd0bbb0970815d7caa39339c0de400a4344ba5678ef86610b5b09ffbe7321180",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/outer",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "987af5c598dee96d8401782ddef5658ec1012c2c5a0be4e7f183efe0228ffaf3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1aa14609481a20f64ed430803ae40c8d1aeb2e62fc89e1842b91e8be9be6a7d1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "35999fbe02aa3c7a35a3983faf36ed7e426e106509b2fc6b8e91b16d4d6bf8f1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "94ddfa200cb77eaaa3aa5813712f8bb5716faae3574533af5dc56fa8e71ac096",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/limestone-cave-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1e18ecd3b280979bd69a555e04bc94c6390bd02e310136bd3f0dfd75df030b15",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6feea4316d1cbe58adc88c0f02b31f2cf1bc127efcca52211c8e6c2844afc5e3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f6e3358a54cb4137a05d520caf100e14f8ea3fae4c72068e68400d3e3831ccb7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "74c342f4ecdd0366b4d2a8ed3d8e16f18bf8b8d9f2abff9dc8d7ab85bebd5f28",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d3220b04e782e6178813ea8e7d5dcb6987a897c00bf1b88069b662626800af4e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4dc5df679fdda1c71f205ab689209ad6c6abb0879c845079b1d9d32b43189a85",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f39f0314545955f243d790deb95430c7b14c76e443eb6e8a5c41e6f79bf4bb5b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fe61d4ca79ae29191e28d67a578477364c5aeb544547ac5e465fa95811056b5a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8c4638d93939cf742ce0234821edacdbc69caf65b54492cf187ed0ef55adfe10",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "40656e0cba76cac8fd5917daf902dbec3055f110426fe544c7379b6d995e905a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c704fc60c60143235ffacf629d51819f16f4c7ba3d64f034d47833647f3b142d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "815cb1b413b743dc28c26db5e6e5595e659e3a84d94837d8517973d34db6b956",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e32738007e604d519f52376ffeec52cbddc1b28a415d5cb0ebd924ce0866a3fa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "365454cd63dd8f677d266c058703d8a28504b60c12bfca9fef32b39fc614c81c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d493807ecd79462dd5e94c3004c18c4371cbab89f8b9e1ab9ff02bc49ef9925d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dca79000150553fc2d93b0af0e6569bd5eb16b789f08851f25c17042e4fcc55d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85812944a1572ecac15cd51ff925ff2c2073dcc16c69f5af565f350f7472f45e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ff9f27662abcfbdaf69646cac3ddf248094e837e8e9150df142096b5327b234",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1b44a5e894cdfcb78e049a14ba22e5aeec3fbb98a95133fe6de2f8f81071882d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f2f1694280209b2cc6e0df6d7e4bf4a223f51f4d8fb66a530885caa52b721596",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "44d93118b0fb9411c36400d790725c1905631c1c835f1eaa36e62ce63d5e45bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4c45a65cd6e58882dac804b23e4956104928b3fb665531790c93d262f564896d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a55e481bff6e18aa80289fbce4e3cfdf34b47683a5e49a854e87948dc3f05e81",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8dd10ef0799df89446313f9bf05a6f6224e549d3242ab18ff13efc9b46eb4d7a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e70294302c01bb69f7e2c6d09480689ea39f948d8e9d0cda746d2a0e5877008c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "edd7a66fb7a75e6e12ed12d10fb613070288dcad9fb9a76601f6a63ecb2a2003",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6ebe3fc51c176c79328341b70707a91af9a3cb376885be86ff3d3e4493f49ea2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "75686501d5d8c896317d8eeac8d69aa5826ea8b2621389392072e66623cea6b2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c702eb12172f6195d6117427e2533d887f0bfd9f4bbbee5cc1774033eff62179",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b70ed0b43bd8035b6f947848ad684c2e9ad99c25067fad3e19b77baff9ddd40a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67542e8d62fcf7f0f9e03c6ac319bc9af72c59f250fdf8ed1540014cc183f8a3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e567d898cf6eae21852c317e11f516443fa70b9aa496980fa65233235e82e539",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "48e109a97100db3016bee256945fdca46aecf8e43787515bef6939de2bce0b4a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c5f5783e20497a54d7a7677b7b04df6213c944a706b0d966ad7b06415255370b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7e0fed1ca95674ae39abcdb591e387e60f9fa2768e0fab859df867ac15565715",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5d897b4a631ba2c215f891d5864963b1b9989e7d604e017c2c6abbd6a6f10862",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "65e49ff2b440fedf285d00bf10ad45e45dc0df3d24f6e6133621fb1a389c337c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "53d29cd453d519d02b96cd7776c263d3fdf872131e956f4cdd673b7d869bd299",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0ad66cefc709c5fbd9a242b9398675a2af4f8ff605e6865e64630c1b28401007",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2f35d0bcdffe4a0eec4951790f091b0ed11c9231bbd1c6abf3d60925f9c2da19",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "56bd2c3d3ef2280cea2ebd3fd43e0282ad01870757a9374e3edcdc67e7f326c5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "417f0f522a92050b913f4d3eef61dd6d5169ceebbe4a8132b0da4e2d0d170680",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "706c1b2903d6008a9fe4d2c41a5f4ef8d04c6379929d5ef6375a6bbddf986a57",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb45398e80d04f5c2d790ded9fa0bd5839066e786e35b6df26d1d605aa5cdec6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "807fc8717f9b97d97297bf8e70ca8b260948b4376aeafd8494cb38adf76e0e48",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8a3ebb33f014ffd5c8e725fd9cb9fe2ca19fad67c204a39b55b32a9d767506c3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7b935b55b5282d7267ee24ad87313ac7d9b6ce6777a23b9e33349716e717c379",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "423321140d2dbc9b7319ee07fc3dc72621d6d47eca037852a5fe8cd0a9f7a1a1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/outer",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "20c1ff05bc85390e354ba1ccc6b636f3eec602a7eecb033dfcc46da65dcb5fdf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "66315f56677ff5ecc80035ae5aa7eaba98b888eb79966d8f02b36646bacc7656",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a54e66f96db14f58798f389cf0d3a4aaa9563c7caf7b5e3744c273a73981e9b6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7aa7385e4d234a427757a96bac8d97bd3f89e7752761299892b889258360aec",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/mine-stone-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "35bb0a64d6b5f27ed0c5a38d01d189c2217bb0da593e8499219d385802f4a827",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "78f258fb67f8c9a6aa9a27fb462f08c642805adb185aafd305af58b93acd88e6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f2497a304bad162b429f6132111c0f399c7af64e5c98a1ef6bb79761e465b8b9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "01c30d05cc82cad3ee8baf17ea44ebbf334f2cd2a96b6b7a5fdf3af8a9988b84",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9848816abfb8238250d58028c9bfd1eea62654bb2f770eafa0e45b0b071471ff",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1769b66a2efc15c5da3f0d087a6699368cb946554ba8ddd46415aca7ff95ec61",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cbcfabac4e93c6548760aaa201a4a207a7c0b09992d0b9933749d21a5ee764c0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ac16bfaba7279170f6b9173665cecbfa634b5e7365f4870a28fbfca3a558173",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a0a39feff9874eb4614974f237de75c18812d952f997bb2d2b042f27ddd6a7cb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8166742d04aa5016a7e4337e6e24a7be7da11f99f8fd8fc4a28a3c80b81b8a50",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b98a951e97b077012dd167da564decb7c3ced07cacacff335360f4fd9bede17",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bce5a239e9c78973ab289bfb15118d95e446d108562d71cfaf6ba835b1cabc46",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "16d1876df3d0e7a296efe8d7e5d893ba8968330a6c8183f76799bf2e9d5c50d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "64c87662a48e1c1df966aa09fa139443d32d139609cf8afe5ca07b079b0d2651",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2b407a6348b01bb150286b015adb9d689b811e4ce0a3b24245503b5c25b4c103",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6e1b09133fbae0c973a24bf259fbf0b3b9e1ce01ae9bb3e3193c37e4de7a719d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9df4c13cd8fb11668f9b603e6e1d7c519fda4b973ce5ee94f75f2d9b9878c57a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "61b9e9375ed63a2d63b95db20d44c4b64661d76ad06d3345205571c0e8095a8c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5b96f9db2c1bddc13d97d0551b77a74de3983373360e873df4e01067b6c3b13d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6954335e246c8a8c8febd9475537c9bbaa15fffe6233d08051bbcc6a0e83b7b6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d7c48816e19bd542e143c6ff8d2ff331ab21a2e207240b447233ec189aaf0283",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "193f5402f75ef0c1691f783e2456d23acd66f91fc8017134f7f5305c26daaa28",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85562ceaa2f23475f620c00c08c9697d6ca1b805b7f7db85c683ebf1bfe8f996",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7662a488b5d7ce1e5fd364c9f08623229571d82f5944df4389b70dff9260eac6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dd155b8b0069191ffdc449b9763e3bd44be9b8342a0c0083fffefeea8d642a59",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3ecf6bb865c84bc6c27178bfc53b3e868b37aeccdf75770a448ee305519978c5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "306720bd2280558269ab99a8de22353012d5635ebd5091970c548b9773225b65",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1be03fcff5d59d87795100093e70cda331e2a7f0abd677900d64b61cccffed62",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2b5eb195e4e15fb837c2174374da88e2a58dd28b1fb77f86fa1873df459080cb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2d88e53443ba70f40bc99be6050e094168e81784a79ab31a4e1dbbbf7dca97c0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6243297d33e8dc10df06868edeb78be5a5cb118f138d79e9f4ce4948184698d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "42c367b3246de5a58c1d8b9d73e7ac06b8601c295f4294c1e2c793ed961bbb25",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "be14843aa2eef5c846b7303275737e056081dd786cd1b4c44df5d1a9804193de",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9ecca396f1abfd24d5be249384855ea83dfca79a011703581ce794b90ba154e5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e355027c1d65f921a0e1c4e68293a8e5cb34aefe9d3d5e25453b9c3e992e15fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "91ddc860fa51f04023d0449855d1ab040eddaa9ee163719e074a4c03bc8feb16",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5f54a92b45f6b0a8d4f444104b18c479e4af696bbd325aa4bc4a281e45ffcccd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aaa83f9c4ed09588b3af66681787a5c09b29fd6863b9b704c9706bdd79cc3713",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4b147a95f506382743dafc7be1129dd26910eabc9ceae4058d86bfca905c0f0f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6bdcb495ab94e28e44d9c02139cbe3906cf0ad158af9804f997a7116323233eb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "807f539fe4fa6373047f3ded1d74878ef0b0d318d81f221c91c3a0e07865f4d4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "865f5757a0c514b27cf68dd6040ca6ef315db5678abb15658e598a9dbabaa138",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "228cb679fd1d0989a9bd96932c43347adc051113285f1b45bb70c0b1a512aff9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2cf590579ee1e698dc066601e74f3eecf683d0cc04fb0ecd3978d5656b50e5f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7feeeb900abb00045bc8b7c0157fb8ae53074e1d123048fe3000fab94de267c1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "732cb50696dbc92eda7e1609823ef3f791eaafe4640e99107222947756809554",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ff5eb08997041ea8a0f643062baca9227f9bc44993a66d0e1904c7d7604e7b12",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b10fa7d82cdd0d818ec08c3f08dfce7953222261047871b8dc5471e6e8e4f794",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b34a42d52bb6b7f98bfdee9be0108619d98e7de68eafca513d1971a2743f68d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "371f0100057fb8c503b6f8e6d9230508cfd082e1beacaf12eb3ab2aca88e6b8d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d428a87022db7e5a682dc59aaddf5aff9219efb78df56e3eb38c7416f027e67c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/volcanic-cave-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "35f654aa0690a090e00d9905511aa0930dcef4c76ebb998986e0e71964da23b0",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/abyss-rim-e",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2ad7fea89ec7c1745ed2e13b8be5298c48c8fbc12f2cca7bcd0c651e738e2f8b",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/abyss-rim-n",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "df2053dc8cdfd1499f4a462187c9fa5631891a7685ce6b66ea753323970a03ab",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/abyss-rim-s",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6cd6bf6798fd270be734bd5f5f62b58e57fbc48242ae39b1d2f4acf56fa26b66",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/abyss-rim-w",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5038ae94fc1f870b25b244109512594cc9d683463ac20d9a2acc97c7d0e3638b",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-e",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a38f0ade41961046f585931073e785413b18e1aeffbabfdd50b5ebc03542c0ce",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-mid",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f12a1b2fb89054cccc365706b4be6b8cc5ba0ec2a8ab4029e963bbab85017f31",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-n",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2a51e69c81c3621ca9620c57cfc64a365edd658ff82bd0023384846f6f714125",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-ne",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "557458806e2011a6a3ef56327d7f99db9a1881cc6e4f160eef0ac6916a09b18f",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-nw",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b2be82356b5745756dfe18c187a746b8894cc426e5517b7f455d1ae6617a974",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-s",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bedf920d53e0c12d9aca8630dc51a9e98c09bbf3b08466ab84226be0f098d0e8",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-se",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0e390c4136edbbf027d5d44fa0907bac3316522dd66bca8865d7f48044044bec",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-sw",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5b25ffb90f562150f5ec6caf38bbf118cabc70846665e3a0043535df7b199e9a",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-cap-w",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d0082e1590bcd07ee97304061107afd92a4b8739ee11c91a4d928e449dcb7ca7",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-face-plain",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6ec6259100aacaf8dbcbd51fa0f3348910630deefa1807527ff94f450b8b2051",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-face-rune-amber",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f9eee71a9492b261a7c6235efebb2d235c78a70b0874cd2c787916aadf4d8a73",
+      "kind": "structure",
+      "label": "wild_frontier/walls/shrine-interior/wall-face-rune-cyan",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a369051b32f23356eaf95c19ea08df4cc37890ae738737b63c73a30066c3d220",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "31398fbc806486883d12fbdd8ccc862a1f803c87489afad2ebf7c545da2d2ba4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6d0e931a4129c7ac4d187cd4aa64ee2ed496db617b2c190fc1506c28b5b1e107",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "83850eb7785a24f7d47fd4925bf0a23d229a37a391ec6fc2ee3432ccb00c0a09",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7722c110903520e3188495f165d9c9597f02abc9e6407a39d59b89382fc09094",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ad211933e643bef158727076ce929478e0335d90ef67e1aaeb45f0ef8bf652fb",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "425d23c61fc40fec4bc273b50767c3a9b91bcf2fac3328bd583faa8a5a9d73a7",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a256e7a268c378b89be79c9999bd392a643fa91cc23c1e18bef4a95d54ff7fa1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c9492a03aefb31014c642732a9a37e5878cc96db3d3909d7bf74e99527753251",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dddd0eee7269d701bcf874f3a8b02cf7943058cd3fe3e6af991e9e2c0d417f3c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1042a7117dec7fb243b1e98420a291661edaa5d55e58232f0511d1ddae474bc5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a09ca25e6e33b51215d8432f05eb129b2b0ce85c7644707fc1960c8f337f2959",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "92c34c3e32770075502b4bd3a832cd6160bcf7da7649ad6af6bf054696cb417d",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7ce7178e1f17049d9c14d1ea3c50d9ecc1102c6583c328d35cb67b7ac5de578",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3794696e4fc4af2fcbc84546eb0bfc1cb8bbd5e52284531cf5db2bb21b4bdc2b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d7c57ff123f32b03e3bc276a30fd9ff0f19d9da39de1b65bf310d2999ae9a6e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/shrine-glass-barrier/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "356aaaf7dd6fab6dde1d0b48cbc2223159c0191d6909aa7e91ed177e9387f775",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eb51b571953f13f3e4fc5ff7b53677cf45d72fcd8d550112053a4b51b336e962",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "982d8fbc07dd8329bec772ca02035619d4cba710845220a8805e744f7d993d3e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d0af5d9c8022540440777cfe375f9884711149a4e96ec1eda9c60d8c41edc54f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "84bfc0409fbb8ff798d3272f3ea47d501972a4b65a010de2145da55da028ca2c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "12409b864b5cea3e2dd143608382dd57deb883f4a328b1dc8afaa1c401b5658f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "03c56566ba6c93f9a9704a7ba439fff137f708ba6d5e57c5d31d3b631650ba16",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c2e1142e5a8e18942a27407e0a83d2541613a7c320430c825d06df5c1492fec3",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "573dccd0db4413c5fce55dd4c957db3b59de22a11158fc692b939150ab814031",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "64ad444753a363900ab71bc8f3c6968c7e63141d8f90facd824c49db5b9f6f78",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a8e922c331edf976cc4aff7f78f40e1d0fb9b488a861574ce595aa1d79975b87",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8c09b6d49203a286bee21fb17d9f24158b5985888b2b9263db3453c3322e2ed1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a81230a8492aa16bb12f5778e4a41e67fd0a6c689ebf01ab80a675bf65dbf09a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7efbe688ab2b7c4300bcdcebe8a77eaffa4672b7acccc2808e8cdb67d3ddd93a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a13457a5ea91824dd05b4d8eefa8859990bad6fe248d185bff02c9ea14b51d52",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d000c66662b85abd7afd029f2062e94033de012ab22409578c083f00b5e466cf",
+      "kind": "structure",
+      "label": "wild_frontier/fences/mine-cart-track/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "48e8d73eca17be5c562e37b22320d4a11936b20949dd840136f7e59769fd7c50",
+      "kind": "structure",
+      "label": "wild_frontier/props/shrine-interior/shrine-laser-gate-on",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "65ce169c80d1c585c509c348ecf3be9601993f95ef99c6142bcdae27227fd35e",
+      "kind": "structure",
+      "label": "wild_frontier/props/shrine-interior/shrine-laser-gate-off",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "70985457ccd5eee8bb70ff27f3d4f6e7942025a62d360258e0bea9e5d19ab213",
+      "kind": "structure",
+      "label": "wild_frontier/props/shrine-interior/shrine-elevator-platform",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f607120b744026140575889392f17b456381be3b2630b9f695fac601757c428f",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-conveyor-h",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "118418453d7958bba71180589da857c8df776ebb873d2831e33de38d04248004",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-conveyor-v",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "71b7fd49cc686dce226cae587921dafa410374564bce60b1b16cad88c86dbf50",
+      "kind": "structure",
+      "label": "wild_frontier/props/shrine-interior/shrine-monk-barrier-cage",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fa4a67155b9afb3ce7a4ed5b63d2cb5ab508ee71c4e539b482cbfacae8b259fc",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-terminal-console",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7e313af28239bd78c5aef8ecb36e24d46f63234bdef5e3f037c05e427d0ff210",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-crystal-switch-amber",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "935b8391a1b8eb544eadd0243264e7470990d820a5ea418e81f59ba6cb5f47da",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-crystal-switch-cyan",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2cf97d085156bb61b02266edae3c57562e500e36e0e04993c5ca104145225284",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-laser-emitter",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a2e180a1dfe36c9aac1cc255330387bbe68ab120b7597bf3773831c7cdca8fa2",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-laser-beam-h",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9e8f6e739b821575da8a25d08b8c36868c3441a6398df4b50b2beb52c3b559c3",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-laser-beam-v",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "41729614984dcf3ba3fa67952febe2362f852f91fa69987a061e8f212aaff12a",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-boulder-dispenser",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "84adcd3f0e96e1002f199395cc0323a666a672827aa0b7eb6ab04a67ae24e472",
+      "kind": "container",
+      "label": "wild_frontier/props/shrine-interior/shrine-metal-cube-block",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8406a7d53ba24088454e21a65f9756271af4d3db2d714f0aac854e1d1cfe71b3",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-stone-orb-large",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a7f476dbc494984a198355bab9223f8999cd0b1fd51cc28c32c137558b44b685",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-floor-spike-up",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "529e3c5caa2d42f3e31863af552136cd333b4b8f8dbe01b70c36675b842c2723",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-floor-spike-down",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7561b1dd748182d4d1d9de0d1f2a5751e0e21a1cbf52c6d3e3fbf3cb85fa6227",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-fan-turbine",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "407f143b04a434848f38a7f7377794f93a0556a03435374ae0fe7bdf4fe0213c",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-mirror-pedestal",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b6b3f471a148dd716c946179e83a93555ba5fc57694ebb9134c9e4087cc6f2ea",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/shrine-interior/shrine-guardian-scout-statue",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3ffed2e45245045f6259c2d46681a41d7dc1bb9c4681922fc3b314770ebce018",
+      "kind": "structure",
+      "label": "wild_frontier/props/cave-dungeon/cave-arch-limestone",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1babb1d8acbe1e37cabdaffa38f2e547ad1a8070e7c42df8645a0c38839e2969",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/stalagmite-tall",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2017d126ccfc5e66d6f9945c13cffeb788f17053331917d1c8f78a5931e524f9",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/stalagmite-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ef069b7813c4892597e6634336ce38f60c1ed20beeb4fd7045872d32988a3cb3",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/limestone-pillar",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "167089927ac2ba1633e387d392d186db2ac827339050e0272c0b0df64626cdb5",
+      "kind": "structure",
+      "label": "wild_frontier/props/cave-dungeon/cave-arch-volcanic",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ac0494dc0c9f4618d56fb6d590b7c14b64a2895f785dfee67f4608cfa459506b",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/basalt-column-cluster",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e15d6d2354273a9c9a67a0468b0c60d302aa42d5cc9f72300e1f061be86715a2",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/magma-vent-fissure",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "18e38066a3b5ead0ac36a1e1437ba2d3e658577f58e6f90dea4a1650c747d4c0",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/obsidian-spire",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d7cdd534760dfaeb6851eda099552605d75963946530d4dc57351b023e06da7a",
+      "kind": "structure",
+      "label": "wild_frontier/props/cave-dungeon/cave-arch-ice",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bcf60cfcea0766f32f078d213d9ee8e6e6e604b0d9345274a83b4786a26d3f74",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/ice-crystal-spire",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b36eef0eeda818efeb0a3759aca096e497580c3ec080fd5b9c8989b223ad69e9",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/frozen-waterfall-wall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "04069a8e0d31dfb552ba53a4abee8d7faf6e6d20c5770ad81741d99469cf7d28",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/icicle-cluster-ground",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "38924471f7afcaf88516f95e58e161205c748df1557b35a03af0b1afc18c03f2",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/luminous-crystal-giant",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d67bcbc8cb62fcade45d9597b320f7356f6cd066ab2fdd69b8c5c6e58ac2f03e",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/glow-mushroom-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d5354cb0003b5d8c9dba1e7ed13a2b6906f2d46fdd77ebd5de6762adab5082a2",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/brightbloom-giant-bud",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ba5908a3f00886ba53dd1141b9d588a07f8a46ec1dcfe1479ab81ffa6bd00524",
+      "kind": "organic",
+      "label": "wild_frontier/props/cave-dungeon/cave-waterfall-pool",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6b94febcb0272920b53b19234621a6eb7ac8d189a23c3f184019b5bbd8ad6796",
+      "kind": "structure",
+      "label": "wild_frontier/props/mine-dungeon/mine-support-arch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "06ab2ba3497a677d9fdd6af5f4952881dceb05fe6b58c157ae156375ac65e81c",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/mine-timber-post",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5a4803118fb5a509c64ba6593e6cfa3d50302c034517dbecc51271cb9901196b",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/mine-cart-empty",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "40518f52fe9dcd8c3dd6ab48c36f6954d3b7f64d9acb4c397b66dada23aff016",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/mine-cart-ore",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7beba73cf20b3ae3b718cd5cffa06b3d0e2c783b65e1f6bea9888483baa341e9",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/mine-track-bumper",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1693aae868d60bdb828f04c728dd1fb9c4a43fdb593a622416a34d45e531c4b5",
+      "kind": "structure",
+      "label": "wild_frontier/props/mine-dungeon/ore-crusher-chute",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "80a082afdd466cfd0ff38f29baa42dba77ce998d8adefe3be1e0ae8b0a690882",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/mine-lantern-post",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "35e7e2d80b1892be27ad884b25de803ef33bf6ea722a3740dca100f2e0a02528",
+      "kind": "container",
+      "label": "wild_frontier/props/mine-dungeon/dynamite-crate-stack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0e44fe489475ef0c6f0ce438989b6d39d867c65d5ea169e833c5bae2bb701d70",
+      "kind": "structure",
+      "label": "wild_frontier/props/mine-dungeon/wooden-mine-scaffold",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c5d3bba844f1a79d31320b4651c9ecceccba6d772ce648361fcf3ea7d13d950c",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/underground-camp-bedroll",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c988abccad9fd2bcd7f1ef5c5061d8bc80aaa84f2031787b4fafd7cb45f8e174",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/pickaxe-bucket-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c6759eb5aa311fa75df2e3913ffb5b5ffbdfd6537269baa619da75659aaba730",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/mine-dungeon/cave-rope-ladder",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ff8bff80a4eec781bf0f91d96621fabade0b51134ba655bd5996e9ab1f8ae647",
+      "kind": "structure",
+      "label": "wild_frontier/props/mine-dungeon/ancient-dungeon-sarcophagus",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3d8e64819b9a4fe0b244d5d6dd917736a165798012b2af9ede838a99a130bdde",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/cave-skylight-beam",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "492a362ee8a0e30c56dc8683b8b1fcb96605878163315e1daa0516782514a79a",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/shrine-cyan-light-pillar",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2e13054a622a387d020e6f3cf7b84d212151b84597d84e54730ecf2e633af030",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-wall-torch-lit",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "93f6b968c85ebb2ec308456843179b93b4df647de8c57fe61a3e979a3a621f13",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-brazier-bowl",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "23734f41452316670b6e746de6b393390dd792e4b7d01bc065bc355962016168",
+      "kind": "structure",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-portcullis-closed",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1a9272426e649027822aba3af10c7453e1bcdbba7ab86e93846fcf8c91547e02",
+      "kind": "structure",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-portcullis-open",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8261080aac418c6a53473bb0e91610d4bd5a00e76f1a1733c24dd57ba6dd105e",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-key-pedestal",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0a44a2ad0256fb74e9738385ccd3dcad914aa70037e3a1abcd3f56b91a189800",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-pressure-plate-stone",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "583961a0dbc6404838abd2e2dbfb6f8762faad89cab7741afafdc6974ae0a34c",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/cave-puddle-shallow",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2573fc1214a03c13a691aafda482eca7fccd1c72f820c4f43c1a3ae6bab46ec8",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/cave-moss-carpet",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "75db2a6c0b943b52fc1991857730f02ba70689272e7b0ef0415d9ac96b50304d",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/cave-cobweb-corner-nw",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "15ed1d8c2e47f5949cef208cbbd338a5dea0c1a7894ef528c8cd265553e734fd",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/cave-cobweb-corner-ne",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7fb42eb5b1e747c4978e6cbc676b187a0c52119f65028982793e8a5617f00432",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-rubble-pile",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "402fa8d1b1ba85baba5c5a460571d229c08814c31704cccf92d2dff3a29780d1",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-bone-pile",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "26018fb426c8597af7de784ef1d5df5b1c9cbb66937ce730fcf3f43cd978fd54",
+      "kind": "organic",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-cracked-floor",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d8e4ceea9ee137a239cf08df85638639840eddaf20374e2721359cca6e36ce1c",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/dungeon-fx/dungeon-iron-grate",
+      "width": 32,
+      "height": 32
+    }
+  ]
+}
