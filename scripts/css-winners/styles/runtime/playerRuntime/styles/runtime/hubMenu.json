@@ -277,7 +277,7 @@
   "888c7766349d": "[runtime] 0",
   "8940336717a7": "[runtime] flex",
   "89b23c70bd74": "[runtime] none",
-  "89c216d07e40": "[runtime] clip",
+  "89c216d07e40": "[runtime] ellipsis",
   "8a7464ede211": "[runtime] inset 0 0 0 1px var(--hub-faint)",
   "8abf32170214": "[runtime] 400 10px/12px var(--font-pixel-small)",
   "8adfa21e96c2": "[runtime] 1",
