@@ -18,8 +18,10 @@ import { fitRequiredBattlesToStarters } from "./monsterRequiredBattles";
 import { equipMonsterCampaign } from "./monsterCampaignGifts";
 import { beginFitBudget, enterFastFit, FitBudgetExceeded, rememberFitCache, restoreFitState, snapshotFitState } from "./monsterFitBudget";
 import { redressHeroTwins } from "./heroTwins";
+import { dedupeBossSpritesIn } from "./currentFoes";
+import { applyThemeBackdrop } from "../place/placeTheme";
 import { fillBattleSeCues } from "./shipBattleSe";
-import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer } from "./shipLookDefaults";
+import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer, pruneUnusedFactoryDummies } from "./shipLookDefaults";
 import { moveEntrancesOntoArt, fillStaleObjectives, moveRepeatingStartObjective, pullBackStartObjective, fillGymArrivalObjectives, hasFinal, quietFieldGuides } from "./shipObjectiveDefaults";
 import { endsAtMvp, MVP_REACHED_SWITCH } from "../judge/blueprintScale";
 
@@ -97,6 +99,8 @@ export function applyShipDefaults(project: Project, _task = project.gameBlueprin
 export function applyLookDefaults(project: Project, story = "", lookSeed = ""): string[] {
   // 청사진 없는 v1 게임은 요청 글(story)을 이야기로 읽는다 — 제목만으로는 성별·장르를 못 고른다.
   const applied: string[] = [];
+  // 커스텀 파티·적이 이미 저작됐다면 미사용 공장 더미(actor_hero·enemy_slime)를 먼저 정리해 후속 기본값 채우기가 더미에 낭비되지 않게 한다.
+  applied.push(...pruneUnusedFactoryDummies(project));
   const left = new Set(editorDefaultsLeft(project).map((b) => b.id));
   if (left.has("battle-bgm")) applied.push(...fillBattleBgm(project, story));
   applied.push(...fillBattleSeCues(project));
@@ -106,6 +110,15 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
     if (!filled.length) break;
     applied.push(...filled);
   }
+  // 탑다운 맵 폴백(battle-scenery-field)으로 남아 있지만 세계 테마에 전용 측면 전투 배경이 있는 맵은 승격한다(04 조선·06 사이버 등).
+  for (const map of Object.values(project.maps)) {
+    if (map.battleBackground === "battle-scenery-field") {
+      const upgraded = applyThemeBackdrop(project, map.id);
+      if (upgraded.note) applied.push(upgraded.note);
+    }
+  }
+  // 보스가 잡몹과 동일한 전투 시트를 중복 사용하지 않도록 고유 보스 5×4 시트를 우선 배정한다(JRPG R4).
+  applied.push(...dedupeBossSpritesIn(project));
   applied.push(...fillEnemyHpLook(project));
   if (left.has("hero-look") || left.has("party-faces")) applied.push(...fillPartyLooks(project, story));
   // 주인공의 모습이 정해진 뒤에야 알 수 있다 — 먼저 선 사람이 주인공과 같은 사람으로 보이면 그 사람을 다시 입힌다.

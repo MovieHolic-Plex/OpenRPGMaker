@@ -185,19 +185,28 @@ try {
   await page.screenshot({ path: resolve(outDir, 'still-1-title.png') });
   stills.title = resolve(outDir, 'still-1-title.png');
 
-  // New Game -> Opening -> Wait until opening AND initial auto-cutscene dialogue finish
+  // New Game -> Opening -> Wait until opening AND initial auto-cutscene (ev_v2cut_start) finish completely
   await page.keyboard.press('Enter');
   await page.waitForTimeout(2000);
-  for (let i = 0; i < 16; i++) {
-    const freeField = await page.evaluate(() => {
+  for (let i = 0; i < 20; i++) {
+    const state = await page.evaluate(() => {
       const st = window.__oprnDebug?.readState?.();
-      const opening = document.querySelector('.cinematic-sequence');
-      const dlg = document.querySelector('.dialogue-overlay .dialogue-box, .dialogue-overlay.choices-active, .dialogue-overlay.balloon-active');
-      return Boolean(st?.currentMapId) && !opening && !dlg;
-    }).catch(() => false);
-    if (freeField) break;
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(700);
+      const opening = Boolean(document.querySelector('.cinematic-sequence'));
+      const dlg = Boolean(document.querySelector('.dialogue-overlay .dialogue-box, .dialogue-overlay.choices-active, .dialogue-overlay.balloon-active'));
+      const cutHint = Boolean(document.querySelector('[data-testid="cutscene-skip-hint"]:not([hidden])'));
+      return { free: Boolean(st?.currentMapId) && !opening && !dlg && !cutHint, cutHint, dlg, opening };
+    }).catch(() => ({ free: false, cutHint: false, dlg: false, opening: false }));
+    if (state.free) break;
+    if (state.cutHint && !state.dlg && !state.opening && i >= 8) {
+      // Wait/pan cutscene still running without dialogue — double-Escape skips cleanly to cutscene_end
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(180);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(600);
+    } else {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(700);
+    }
   }
   await page.waitForTimeout(1200);
   await page.screenshot({ path: resolve(outDir, 'still-2-field-map1.png') });

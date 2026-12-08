@@ -233,3 +233,123 @@ export function namedFoeArt(project: Project, text: string): string | undefined 
   const [best, next] = scored;
   return best && (!next || next.hits < best.hits || next.art === best.art) ? best.id : undefined;
 }
+
+/** 세계 타일셋별 고유 보스 5×4 시트 우선 목록(잡몹 스프라이트를 185% 확대 중복하는 현상 방지 — JRPG R4). */
+const WORLD_BOSS_SHEETS: Readonly<Record<string, readonly string[]>> = {
+  steampunk_city: ["generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-security-bot", "generated-enemy-golem-crystal"],
+  pirate_isles: ["generated-enemy-kraken", "generated-enemy-fallen-commander", "generated-enemy-wraith-dark", "generated-enemy-eel-electric"],
+  snow_north: ["generated-enemy-lich-sovereign", "generated-enemy-fallen-commander", "generated-enemy-yeti-frost", "generated-enemy-golem-crystal"],
+  joseon_baram: ["generated-enemy-gumiho", "generated-enemy-dokkaebi-club", "generated-enemy-jiangshi", "generated-enemy-baram-bear"],
+  murim_wuxia: ["generated-enemy-fallen-commander", "generated-enemy-dokkaebi-club", "generated-enemy-gumiho", "generated-enemy-jiangshi"],
+  cyberpunk_city: ["generated-enemy-security-bot", "generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-archdemon"],
+  sf_station: ["generated-enemy-security-bot", "generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-archdemon"],
+  desert_east: ["generated-enemy-mummy-priest", "generated-enemy-lich-sovereign", "generated-enemy-gargoyle-sentinel", "generated-enemy-golem-stone"],
+  gothic_manor: ["generated-enemy-lich-sovereign", "generated-enemy-archdemon", "generated-enemy-gargoyle-sentinel", "generated-enemy-fallen-commander"],
+  wizarding_world: ["generated-enemy-lich-sovereign", "generated-enemy-archdemon", "generated-enemy-gargoyle-sentinel", "generated-enemy-dragon-blue"],
+};
+
+const DEFAULT_BOSS_SHEETS: readonly string[] = [
+  "generated-enemy-golem-crystal",
+  "generated-enemy-fallen-commander",
+  "generated-enemy-lich-sovereign",
+  "generated-enemy-dragon-blue",
+  "generated-enemy-archdemon",
+  "generated-enemy-steam-golem",
+  "generated-enemy-kraken",
+];
+
+const BOSS_NAME_RE = /(?:boss|final|chronos|kraken|lord|king|emperor|sovereign|guardian|omega|보스|최종|군주|수호자|거신|마왕|여왕|대장|선장|크라켄|구미호|오메가)/iu;
+
+/**
+ * 게임 안에서 보스 적이 잡몹(순찰/필드 적)과 같은 전투 스프라이트를 중복 사용(예: 스팀펑크 보스가 clockwork-soldier 를 185% 확대 재사용)하면
+ * 해당 세계의 미사용 고유 보스 5×4 시트(steam-golem·kraken·gumiho·lich-sovereign·security-bot 등)로 교체한다.
+ */
+export function dedupeBossSpritesIn(project: Project): string[] {
+  const bossEnemyIds = new Set<string>();
+  const mobEnemyIds = new Set<string>();
+  const enemyMapTileset = new Map<string, string>();
+  const troopsById = new Map(project.database.troops.map((t) => [t.id, t]));
+
+  const addTroopEnemies = (troopId: string, isBossFight: boolean, tilesetId: string): void => {
+    const troop = troopsById.get(troopId);
+    if (!troop) return;
+    const ids = [...new Set([...(troop.members ?? []).map((m) => m.enemyId), ...(troop.enemyIds ?? [])])];
+    for (const enemyId of ids) {
+      if (!enemyMapTileset.has(enemyId)) enemyMapTileset.set(enemyId, tilesetId);
+      const enemy = enemyOf(project, enemyId);
+      const looksBoss = isBossFight
+        || enemy?.role === "boss"
+        || isBossId(enemyId)
+        || isBossId(troopId)
+        || (ids.length === 1 && BOSS_NAME_RE.test(`${enemy?.id ?? ""} ${enemy?.name ?? ""} ${troop.name ?? ""}`));
+      if (looksBoss) bossEnemyIds.add(enemyId);
+      else mobEnemyIds.add(enemyId);
+    }
+  };
+
+  for (const map of Object.values(project.maps)) {
+    const ts = map.tilesetId ?? "";
+    for (const enc of map.encounterTable ?? []) if (enc.troopId) addTroopEnemies(enc.troopId, false, ts);
+    for (const sp of map.fieldSpawns ?? []) if (sp.troopId) addTroopEnemies(sp.troopId, false, ts);
+    for (const ev of map.events ?? []) {
+      walk(ev.pages ?? [], (c) => {
+        if ((c.kind === "battleProcessing" || c.kind === "battle") && typeof c.troopId === "string") {
+          const isBossFight = c.canEscape === false || isBossId(ev.id) || isBossId(c.troopId);
+          addTroopEnemies(c.troopId, isBossFight, ts);
+        }
+      });
+    }
+  }
+  for (const enemy of project.database.enemies) {
+    if (enemy.role === "boss") bossEnemyIds.add(enemy.id);
+  }
+  // 보스로도 지정된 적은 잡몹 집합에서 제외
+  for (const id of bossEnemyIds) mobEnemyIds.delete(id);
+  if (bossEnemyIds.size === 0) return [];
+
+  const mobArts = new Set<string>();
+  for (const id of mobEnemyIds) {
+    const a = artOf(project, id);
+    if (a) mobArts.add(a);
+  }
+
+  const usedBossArts = new Set<string>();
+  const notes: string[] = [];
+  for (const bossId of bossEnemyIds) {
+    const enemy = enemyOf(project, bossId) as (ReturnType<typeof enemyOf> & { monsterResourceId?: string; scale?: number }) | undefined;
+    if (!enemy) continue;
+    const curArt = enemy.monsterResourceId ?? "";
+    // 업로드된 커스텀 그림은 건드리지 않는다.
+    if (curArt && project.assets?.uploaded?.[curArt]) {
+      usedBossArts.add(curArt);
+      continue;
+    }
+    const duplicatedMob = Boolean(curArt && mobArts.has(curArt));
+    const duplicatedBoss = Boolean(curArt && usedBossArts.has(curArt));
+    if (!duplicatedMob && !duplicatedBoss) {
+      if (curArt) usedBossArts.add(curArt);
+      continue;
+    }
+    const ts = enemyMapTileset.get(bossId) ?? project.maps[project.startMapId]?.tilesetId ?? "";
+    const curTail = stripPrefix(curArt, "generated-enemy-").replaceAll("-", "_");
+    const kinSheets = (BOSS_KIN[curTail] ?? []).map((t) => `generated-enemy-${t.replaceAll("_", "-")}`);
+    const candidates = [
+      ...(WORLD_BOSS_SHEETS[ts] ?? []),
+      ...kinSheets,
+      ...DEFAULT_BOSS_SHEETS,
+    ];
+    const replacement = candidates.find((art) => isCurrentMonsterArt(art) && !mobArts.has(art) && !usedBossArts.has(art));
+    if (!replacement) {
+      if (curArt) usedBossArts.add(curArt);
+      continue;
+    }
+    enemy.monsterResourceId = replacement;
+    // 잡몹 시트를 보스처럼 보이게 억지로 키운 배율(예: 185%)은 고유 대형 보스 5×4 시트에 맞게 원복한다.
+    if (typeof enemy.scale === "number" && enemy.scale > 1.45) {
+      delete enemy.scale;
+    }
+    usedBossArts.add(replacement);
+    notes.push(`보스 '${enemy.name}' 스프라이트 중복 해소: ${curArt} → ${replacement}`);
+  }
+  return notes;
+}

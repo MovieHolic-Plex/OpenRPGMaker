@@ -56,7 +56,9 @@ import { drainPendingLocationTransitions } from "@/player/playSceneLocationTrans
 import { applyStoredCameraState } from "@/player/playSceneCamera";
 import {
   CUTSCENE_HUD_HIDDEN_CLASS,
+  endCutsceneControl,
   isCutsceneHudHidden,
+  isCutsceneInputLocked,
 } from "@/player/cutsceneControl";
 import { runCommands } from "@/player/playSceneInterpreter";
 import { abortHop, clearAllHopScales, PLAYER_SHADOW_KEY } from "@/player/characterHopRuntime";
@@ -271,6 +273,15 @@ export function loadMap(scene: PlaySceneContext, mapId: MapId, options: { readon
   }
   scene.map = mapWithCommittedEvents(map);
   scene.session.currentMapId = mapId;
+  // 앞선 맵에서 끊긴 컷신이 남긴 잠금·레터박스가 새 맵에서 ESC 메뉴를 막지 않도록 비실행 중 잔여 상태를 정리한다(jrpg4-03).
+  if (!scene.running && isCutsceneInputLocked(scene.session)) {
+    endCutsceneControl(scene.session);
+    if (scene.session.m2Runtime?.screen?.letterbox) {
+      delete scene.session.m2Runtime.screen.letterbox;
+      scene.session.m2Runtime.screen.letterboxDurationMs = 0;
+    }
+    scene.clearRuntimeOverlay("cutscene-skip-hint");
+  }
   if (options.applyDefaultLighting !== false) applyMapDefaultLighting(scene.session, scene.map);
   // 세이브 복원 경로는 저장된 BGM 을 resumeAudioState 가 되살리므로 맵 기본값으로 덮지 않는다.
   if (options.applyMapBgm !== false) { startMapBgm(project, scene.session, mapId); startMapBgs(project, scene.session, mapId); }
