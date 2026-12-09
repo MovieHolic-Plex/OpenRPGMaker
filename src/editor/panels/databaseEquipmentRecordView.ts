@@ -18,6 +18,7 @@ import { equipmentEsperFields, equipmentEsperHasContent } from "@/editor/panels/
 import { iconChangeButton, openDatabaseResourcePickerDialog, resourcePickerControl } from "@/editor/panels/databaseResourcePickerDialog";
 import { actorDerivedStats } from "@/battle/battleBattlers";
 import { normalizeActorRecord } from "@/project/actorModel";
+import { isActionWeaponArchetype, type ActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { DEFAULT_SWING_COOLDOWN_MS, DEFAULT_SWING_RANGE } from "@/project/actionCombat";
 import {
   canEquip,
@@ -956,9 +957,18 @@ function toggleId(source: readonly string[], id: string, checked: boolean): stri
   return source.filter((entry) => entry !== id);
 }
 
+const ACTION_WEAPON_ARCHETYPE_OPTIONS: readonly { readonly id: ActionWeaponArchetype; readonly name: string }[] = [
+  { id: "sword", name: "한손검 · 3단 콤보" },
+  { id: "spear", name: "창·폴암 · 2칸 직선 찌르기" },
+  { id: "dagger", name: "단검 · 4연타 & 배후 백스탭" },
+  { id: "heavy", name: "중무기·대검 · 광폭 & 벽격돌" },
+  { id: "ranged", name: "원거리·활 · 조준 사격" },
+];
+
 function actionWeaponFields(record: EquipmentRecord): HTMLElement[] {
   const profile = record.actionWeapon;
-  const patch = (key: keyof ActionWeaponProfile, fallback: number, value: number): void => {
+  type NumericWeaponKey = "swingRange" | "swingCooldownMs" | "swingDamageBonus";
+  const patch = (key: NumericWeaponKey, fallback: number, value: number): void => {
     // 폼 전역 재렌더 없이 연속 편집해도 이전 필드가 사라지지 않도록 살아 있는 레코드를 읽는다.
     const next: ActionWeaponProfile = { ...(currentEquipment(record).actionWeapon ?? {}) };
     if (value === fallback) delete next[key];
@@ -967,7 +977,22 @@ function actionWeaponFields(record: EquipmentRecord): HTMLElement[] {
       actionWeapon: Object.keys(next).length > 0 ? next : undefined,
     });
   };
+  const patchArchetype = (raw: string): void => {
+    const next: ActionWeaponProfile = { ...(currentEquipment(record).actionWeapon ?? {}) };
+    if (isActionWeaponArchetype(raw)) next.archetype = raw;
+    else delete next.archetype;
+    updateDatabaseRecord("equipment", record.id, {
+      actionWeapon: Object.keys(next).length > 0 ? next : undefined,
+    });
+  };
   return [
+    selectField(
+      "액션 무기 방식 (없음: 이름 자동 추론)",
+      "db-field-equipment-action-weapon-archetype",
+      profile?.archetype ?? "",
+      ACTION_WEAPON_ARCHETYPE_OPTIONS,
+      patchArchetype,
+    ),
     numberField(
       "스윙 범위",
       "db-field-equipment-action-weapon-swing-range",

@@ -89,6 +89,8 @@ export interface GameMap {
   safeZones?: Rect[];
   // system.actionCombat.enabled 일 때 이 맵의 필드 스폰 접촉을 턴제 대신 실시간 액션으로 라우팅.
   actionCombat?: boolean;
+  /** 액션 아레나/방 클리어 규칙: 맵 안 적대 액션 적 전멸 시 스위치를 켜고 배너를 띄운다. */
+  actionArena?: ActionArenaDef;
   /** 이 맵 전용 현장 커맨드 전투 프리셋(① classic · ② tacticalMove · ③ terrainPhysics · off=표준 전투 강제). 생략 시 system.fieldCommand 를 따른다. */
   fieldCommandPreset?: import("./database").FieldCommandMapMode;
   /**
@@ -643,6 +645,11 @@ export interface ProjectFactions {
   relations: FactionRelationDef[];
   /** 플레이어의 NPC 처치가 평판에 번지는 규칙. 필드가 없으면 기존처럼 자동 변화가 전혀 없다. */
   playerKillReputation?: PlayerKillReputationConfig;
+}
+
+export interface ActionArenaDef {
+  onClearSwitchId?: string;
+  clearBannerText?: string;
 }
 
 export interface FieldSpawnDef {

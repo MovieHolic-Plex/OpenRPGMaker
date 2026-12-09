@@ -51,6 +51,19 @@ src/battle/action/
 └── stagger.ts           # Enemy hit stagger and windup/dash cancellation
 ```
 
+### Phase 1–2 weapon combo, parry & hybrid weapon pivot (2026-12-08)
+
+- **`src/battle/action/weaponArchetypes.ts`**:
+  Resolves five weapon archetypes (`sword | spear | dagger | heavy | ranged`) from explicit `ActionWeaponProfile.archetype` or weapon ID/name, drives multi-hit combo chains (`advanceComboSwing`, `COMBO_GRACE_AFTER_COOLDOWN_MS = 520`), spear 2-tile narrow thrust hitbox + tip sweet-spot (`1.25x`), dagger rear backstab (`1.4x`), heavy/finisher wall-slam bonus (`+35%`), and ranged bow/wand basic bolts.
+- **`src/battle/action/parry.ts`**:
+  Evaluates `PARRY_WINDOW_MS = 145` Just Guard (0 damage, +18 stamina, attacker `PARRY_GROGGY_MS = 1150` groggy with `1.35x` incoming vulnerability, and `1.4x` enemy projectile reflection) and `PERFECT_DODGE_WINDOW_MS = 125` Perfect Dodge (+15 stamina refund + `COUNTER_EMPOWER_MS = 2200` `1.35x` counter strike while still emitting `"dodge-rejection"` for QA proof).
+- **`src/player/actionWeaponRig.ts`** (Hybrid Option #2):
+  `Actor1(0~7)` keeps its built-in 4-direction `ActorPoses17~40` combat sheets (with combo reverse-frame playback), while all non-Actor1 characters (`FantasyPeople1~25` and custom charsets) render the equipped `32×32` weapon/shield icon (`EquipmentRecord.imageResourceId` / `iconResourceId`) with auto-detected diagonal hilt pivot and 4-direction Z-order switching (`depth - 0.5` behind the back when facing `up`, `depth + 0.5` in front otherwise). Dodge rolls use an edge-armed latch (`isDodgeArmed` / `consumeDodgeArm`) with `1.55x` burst step speed and 3 ghost afterimages so holding `Shift` to sprint no longer drains stamina continuously.
+- **`src/battle/action/bossPhase.ts` & Direct Event Enemies (`EventPage.actionEnemy`)**:
+  Map event pages may bind `actionEnemy: { enemyId, boss?, factionId?, onDefeatSwitchId?, onDefeatSelfSwitch? }` directly without `Enemy → Troop → FieldSpawn` indirection. Boss profiles (`boss`, `bossTitle`, `maxPoise`, `phaseThresholds`) maintain super-armor poise until depleted (`BOSS_BREAK_DURATION_MS = 3400`, `1.6x` break vulnerability), step up attack tempo across phase thresholds, render on the top-center `ActionHud` boss bar (`[data-testid="action-boss-hud"]`), and flip `GameMap.actionArena.onClearSwitchId` when all hostiles on the map are defeated.
+- **`src/player/actionVfx.ts` & `src/project/defaults/actionCombatDemoProject.ts`**:
+  Renders directional diamond pixel bolts with fading wake trails, hit spark bursts, and parry/phase/break shockwave rings. Canvas right-click (`eventLayerContextMenu.ts`) and `make_action_enemy.eventPlacement` place direct action enemies and multi-phase bosses in one step; `createActionCombatDemoProject` / `createActionCombatShowcaseProject` build the canonical ruin & boss-arena demo project.
+
 ### Rule module responsibilities
 
 - **`attackWindow.ts`**:

@@ -15,6 +15,8 @@ import { eventAtPoint, eventBodyFitsMap, eventBodyRect } from "@/project/eventFo
 import { findStructureKit } from "@/editor/structurePlacementActions";
 import { rectsOverlap } from "@/project/footprint";
 import { structurePlacementAt } from "@/project/structurePlacements";
+import { normalizeActionCombatConfig } from "@/project/actionCombat";
+import { normalizeEnemyRecord } from "@/project/databaseEnemyTroopRecordModel";
 import { store } from "@/project/store";
 import type { Command, EventPage, GameEvent, MapId } from "@/project/types";
 import { genId } from "@/util/id";
@@ -59,7 +61,13 @@ export function openEventLayerContextMenu(request: OpenEventLayerContextMenuRequ
 }
 
 /** 그 칸에 새 이벤트를 놓는 항목 — 이미 이벤트가 있는 칸에서는 거절되므로 보이지 않는다(refuseOccupiedCell). */
-const CREATES_ON_CELL: ReadonlySet<string> = new Set(["create-event", "create-transfer-event", "vehicle-start"]);
+const CREATES_ON_CELL: ReadonlySet<string> = new Set([
+  "create-event",
+  "create-action-enemy",
+  "create-action-boss",
+  "create-transfer-event",
+  "vehicle-start",
+]);
 
 /**
  * 메뉴에 실제로 그리는 항목.
@@ -122,6 +130,13 @@ function placementObjectMenuItem(target: EventLayerContextMenuTarget): MapContex
 
 export function eventLayerContextMenuItems(target: EventLayerContextMenuTarget): readonly MapContextMenuItem[] {
   const existing = eventAtTarget(target);
+  const project = store.getCurrent();
+  const map = project.maps[target.mapId];
+  const showActionPlacement = !existing && Boolean(
+    project.system.actionCombat?.enabled === true
+    || project.system.genre === "action-rpg"
+    || map?.actionCombat === true,
+  );
   return [
     // 2026-09-28: 빈 칸의 AI 는 편집기를 열지 않는다. 칸 옆 한 줄 입력창 → 작업함에 맡기고 곧바로
     // 다음 칸으로 간다(eventAiQueue). 이벤트가 있는 칸은 기존대로 편집기의 명령 도크로 고친다.
@@ -145,6 +160,28 @@ export function eventLayerContextMenuItems(target: EventLayerContextMenuTarget):
       shortcut: "Enter",
       testId: "event-layer-create-event",
     },
+    ...(showActionPlacement ? [
+      {
+        action: () => {
+          if (refuseOccupiedCell(target)) return;
+          createDirectActionEnemyAt(target, false);
+        },
+        icon: "event",
+        id: "create-action-enemy",
+        label: "액션 적 바로 배치",
+        testId: "event-layer-create-action-enemy",
+      } satisfies MapContextMenuItem,
+      {
+        action: () => {
+          if (refuseOccupiedCell(target)) return;
+          createDirectActionEnemyAt(target, true);
+        },
+        icon: "spark",
+        id: "create-action-boss",
+        label: "액션 보스 배치 (2페이즈·강인도)",
+        testId: "event-layer-create-action-boss",
+      } satisfies MapContextMenuItem,
+    ] : []),
     // 이벤트가 있는 칸: 편집기를 AI 명령 도크를 **펼친 채로** 열어 그 페이지를 고친다.
     // 자동 실행은 하지 않는다 — 의도와 다른 초안에 호출을 쓰지 않기 위해서다.
     ...(existing ? [{
@@ -393,6 +430,107 @@ function setPlayerStartingPosition(target: EventLayerContextMenuTarget): void {
   recordProjectSnapshot();
   setStartMap(target.mapId);
   setStartPos(target.x, target.y);
+}
+
+function createDirectActionEnemyAt(target: EventLayerContextMenuTarget, isBoss: boolean): void {
+  recordProjectSnapshot();
+  let createdEventId = "";
+  let label = "";
+  store.update((draft) => {
+    const map = draft.maps[target.mapId];
+    if (!map || !inBounds(target, map)) return;
+    map.actionCombat = true;
+    draft.system.actionCombat = normalizeActionCombatConfig({
+      ...(draft.system.actionCombat ?? {}),
+      enabled: true,
+      hud: { stamina: true, ...(draft.system.actionCombat?.hud ?? {}) },
+    });
+
+    const targetEnemyId = isBoss ? "enemy_action_ruin_boss" : "enemy_action_sentry";
+    let enemy = draft.database.enemies.find((entry) => entry.id === targetEnemyId);
+    if (!enemy) {
+      enemy = normalizeEnemyRecord({
+        id: targetEnemyId,
+        name: isBoss ? "고대 유적 거신" : "유적 파수병",
+        stats: isBoss
+          ? { maxHp: 220, maxMp: 30, attack: 22, defense: 6, mind: 14, agility: 12 }
+          : { maxHp: 48, maxMp: 0, attack: 14, defense: 4, mind: 6, agility: 10 },
+        rewards: isBoss
+          ? { exp: 120, gold: 80, dropRatePercent: 0 }
+          : { exp: 18, gold: 12, dropRatePercent: 0 },
+        actionProfile: isBoss
+          ? {
+              boss: true,
+              bossTitle: "고대 유적의 수호자",
+              maxPoise: 90,
+              phaseThresholds: [60],
+              knockbackResist: 1,
+              aggroRange: 9,
+              moveIntervalMs: 420,
+              attack: { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 450, damage: 18, range: 1, cooldownMs: 1100 },
+              extraAttacks: [
+                { kind: "melee", shape: "circle", windupMs: 720, recoverMs: 520, damage: 22, range: 2, cooldownMs: 1500, hpBelowPercent: 60 },
+                { kind: "projectile", windupMs: 480, recoverMs: 380, damage: 15, range: 7, cooldownMs: 1200, projectileSpeedTilesPerSec: 7 },
+              ],
+            }
+          : {
+              aggroRange: 7,
+              moveIntervalMs: 460,
+              attack: { kind: "melee", shape: "arc", windupMs: 520, recoverMs: 440, damage: 12, range: 1, cooldownMs: 1250 },
+            },
+      });
+      draft.database.enemies.push(enemy);
+    }
+
+    const evId = genId(isBoss ? "ev_boss" : "ev_foe");
+    const combatPage: EventPage = {
+      id: genId("page"),
+      name: isBoss ? "보스 교전" : "액션 적 교전",
+      conditions: [],
+      graphic: {
+        sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" },
+        direction: "down",
+        pattern: 1,
+        ...(isBoss ? { scale: 1.35, scaleMode: "manual" } : {}),
+      },
+      ...(isBoss ? { footprint: { width: 2, height: 2 }, passRows: 1 } : {}),
+      trigger: { kind: "action" },
+      priority: "same",
+      actionEnemy: {
+        enemyId: enemy.id,
+        ...(isBoss ? { boss: true } : {}),
+        onDefeatSelfSwitch: "A",
+      },
+      movement: { type: "approach", speed: isBoss ? 3 : 4, frequency: 5, sightRange: isBoss ? 9 : 7 },
+      commands: [],
+    };
+    const defeatedPage: EventPage = {
+      id: genId("page"),
+      name: "처치됨",
+      conditions: [{ kind: "selfSwitch", key: "A", value: true }],
+      graphic: { transparent: true },
+      trigger: { kind: "action" },
+      priority: "below",
+      overlapForbidden: false,
+      movement: { type: "fixed", speed: 3, frequency: 3 },
+      commands: [],
+    };
+    map.events.push({
+      id: evId,
+      name: enemy.name,
+      x: target.x,
+      y: target.y,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [combatPage, defeatedPage],
+    });
+    createdEventId = evId;
+    label = enemy.name;
+  });
+  if (createdEventId) {
+    editorState.set({ selectedEventId: createdEventId, selectedEventPageId: null });
+    toast(`${label} 배치 완료 (실시간 액션 전투 옵트인)`, "ok");
+  }
 }
 
 function eventAtTarget(target: EventLayerContextMenuTarget): GameEvent | undefined {

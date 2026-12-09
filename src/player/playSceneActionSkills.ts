@@ -17,13 +17,13 @@ type Status = { remainingMs: number; tickMs: number };
 type Trap = { x: number; y: number; remainingMs: number; profile: ActionSkillProfile; elementId?: string;
   object: ReturnType<PlaySceneContext["add"]["circle"]> };
 type Dash = { route: PlayerRouteState; profile: ActionSkillProfile; elementId?: string; facing: Dir; hit: Set<string>; remainingMs: number };
-type Skills = { detachShutdown?: () => void; cooldownMs: number; traps: Trap[]; dash?: Dash;
+type Skills = { detachShutdown?: () => void; cooldownMs: number; totalCooldownMs: number; traps: Trap[]; dash?: Dash;
   statuses: Map<ActionEnemyState, { poison?: Status; slow?: Status; mover?: object }> };
 const states = new WeakMap<PlaySceneContext, Skills>();
 function stateFor(scene: PlaySceneContext): Skills {
   let state = states.get(scene);
   if (!state) {
-    state = { cooldownMs: 0, traps: [], statuses: new Map() };
+    state = { cooldownMs: 0, totalCooldownMs: 0, traps: [], statuses: new Map() };
     states.set(scene, state);
     const cleanup = (): void => clearActionSkills(scene);
     scene.events.once("shutdown", cleanup);
@@ -46,7 +46,15 @@ export function canCastActionProfile(scene: PlaySceneContext, profile: ActionSki
     && (profile.kind !== "trap" || state.traps.length < 16);
 }
 export function markActionCast(scene: PlaySceneContext, profile: ActionSkillProfile): void {
-  stateFor(scene).cooldownMs = profile.cooldownMs ?? 350;
+  const s = stateFor(scene);
+  const cd = profile.cooldownMs ?? 350;
+  s.cooldownMs = cd;
+  s.totalCooldownMs = Math.max(1, cd);
+}
+export function actionSkillCooldownRatio(scene: PlaySceneContext): number {
+  const s = states.get(scene);
+  if (!s || s.cooldownMs <= 0 || s.totalCooldownMs <= 0) return 0;
+  return Math.max(0, Math.min(1, s.cooldownMs / s.totalCooldownMs));
 }
 export function applyActionFieldStatus(scene: PlaySceneContext, enemy: ActionEnemyState, profile: ActionSkillProfile): void {
   if (!profile.fieldStatus || enemy.hp <= 0 || enemy.dying) return;

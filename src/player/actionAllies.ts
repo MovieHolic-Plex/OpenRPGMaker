@@ -7,6 +7,7 @@
  * 판정(누구를 언제 때리나)은 순수 함수 planAllyStrikes 이고, 씬 연결은 updateActionAlliesForScene 이 한다.
  */
 import { computeSwingDamage } from "@/battle/action/combatMath";
+import { effectiveWeaponReach, inferWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { actorDerivedStats } from "@/battle/battleBattlers";
 import { normalizeActorRecord } from "@/project/actorModel";
 import { effectiveActorEquipment } from "@/project/equipmentRules";
@@ -31,6 +32,7 @@ export interface AllyCombatant {
   readonly actorId: string;
   readonly x: number;
   readonly y: number;
+  readonly reachTiles?: number;
 }
 
 export interface EnemyTarget {
@@ -63,9 +65,10 @@ export function planAllyStrikes(
     cooldowns.set(ally.actorId, remaining);
     if (remaining > 0) continue;
     let best: { eventId: string; distance: number } | undefined;
+    const allyReach = ally.reachTiles ?? reach;
     for (const enemy of enemies) {
       const distance = Math.max(Math.abs(Math.round(enemy.x) - ally.x), Math.abs(Math.round(enemy.y) - ally.y));
-      if (distance > reach) continue;
+      if (distance > allyReach) continue;
       if (!best || distance < best.distance || (distance === best.distance && enemy.eventId < best.eventId)) {
         best = { eventId: enemy.eventId, distance };
       }
@@ -82,6 +85,17 @@ function actorAlive(project: Project, session: PlaySession, actorId: string): bo
   return (session.actorVitals[actorId]?.hp ?? 0) > 0;
 }
 
+function allyReachForActor(project: Project, session: PlaySession, actorId: string): number {
+  const actor = project.database.actors.find((entry) => entry.id === actorId);
+  if (!actor) return DEFAULT_ALLY_REACH_TILES;
+  const classId = effectiveActorClassId(project, session, actorId);
+  const weaponId = effectiveActorEquipment(project, actor, session.actorEquipment?.[actorId], classId).weapon;
+  const weapon = weaponId ? project.database.equipment.find((entry) => entry.id === weaponId) : undefined;
+  const archetype = inferWeaponArchetype(weapon?.id, weapon?.name, weapon?.actionWeapon?.archetype);
+  if (archetype === "ranged") return Math.max(3, Math.min(5, weapon?.actionWeapon?.swingRange ?? 4));
+  return effectiveWeaponReach(archetype, weapon?.actionWeapon?.swingRange, DEFAULT_ALLY_REACH_TILES);
+}
+
 /** 필드에 서 있는 살아 있는 파티 동료(선두 제외)와 그 칸. */
 export function partyAllyCombatants(project: Project, session: PlaySession, map: PlaySceneContext["map"]): AllyCombatant[] {
   const party = new Set(session.partyActorIds.slice(1));
@@ -90,7 +104,7 @@ export function partyAllyCombatants(project: Project, session: PlaySession, map:
     const actorId = position.follower.eventId;
     if (!actorId || position.follower.kind === "monster" || !party.has(actorId)) continue;
     if (!actorAlive(project, session, actorId)) continue;
-    out.push({ actorId, x: position.x, y: position.y });
+    out.push({ actorId, x: position.x, y: position.y, reachTiles: allyReachForActor(project, session, actorId) });
   }
   return out;
 }
@@ -141,10 +155,12 @@ export function updateActionAlliesForScene(
   deltaMs: number,
   enemyPosition: (eventId: string) => { x: number; y: number } | null,
   hit: (enemy: ActionEnemyState, damage: number, x: number, y: number) => void,
+  onLeaderSwitched?: () => void,
 ): void {
   const project = store.getCurrent();
   if (!actionAlliesEnabled(project.system.actionCombat)) return;
-  if (scene.input_.consumeLeaderSwitchEdge() && rotateActionLeader(project, scene.session)) {
+  if (scene.input_.consumeLeaderSwitchEdge?.() && rotateActionLeader(project, scene.session)) {
+    onLeaderSwitched?.();
     scene.refreshRuntimeSurfaces();
   }
   const allies = partyAllyCombatants(project, scene.session, scene.map);

@@ -5,7 +5,7 @@ import { computeContactDamage, computeSwingDamage } from "@/battle/action/combat
 import { isolateTimers } from "./mergedTeardown";
 import { ATTACK_BUFFER_LIFETIME_MS, bufferAttackPress, createAttackBuffer, tickAttackBuffer } from "@/battle/action/attackWindow";
 import { resolveDodgeStep, tickDodgeIframes } from "@/battle/action/dodge";
-import { normalizeActionCombatConfig, resolveActionCombatConfig, DEFAULT_DODGE_IFRAMES_MS, DEFAULT_DODGE_STAMINA_COST, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, normalizeEnemyActionProfile, normalizeEnemyActionAttack } from "@/project/actionCombat";
+import { normalizeActionCombatConfig, resolveActionCombatConfig, resolveRuntimeEnemyActionProfile, DEFAULT_DODGE_IFRAMES_MS, DEFAULT_DODGE_STAMINA_COST, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, normalizeEnemyActionProfile, normalizeEnemyActionAttack } from "@/project/actionCombat";
 import { createBlankProject } from "@/project/defaults";
 import { guardedDamage, resolveGuardStep } from "@/battle/action/guard";
 import { RuntimeKeyHoldTracker } from "@/player/input";
@@ -20,6 +20,9 @@ import { DEFAULT_STAGGER_MS, canActInMode, resolveStaggerOnHit, tickStagger, typ
 import { attackIsEligible, pickEnemyAttack, MAX_ENEMY_KIT_EXTRA_ATTACKS } from "@/battle/action/enemyKit";
 import { enemyMeleeCells, telegraphAlpha } from "@/battle/action/areaPattern";
 import { swingArcCellsFromBody, swingArcCells, cellInArc, swingArcOverlapsPoint } from "@/battle/action/hitbox";
+import { advanceComboSwing, createComboTracker, effectiveWeaponReach, inferWeaponArchetype, isBehindFacing, tickComboTracker, weaponSwingOverlapsBody } from "@/battle/action/weaponArchetypes";
+import { advanceGuardHoldWindow, evaluateActionDefense, PARRY_WINDOW_MS, PERFECT_DODGE_WINDOW_MS } from "@/battle/action/parry";
+import { applyBossPoiseDamage, checkBossPhaseTransition, createBossRuntimeState, tickBossRuntimeState } from "@/battle/action/bossPhase";
 import { footprintBounds } from "@/project/footprint";
 import { resolveHostileTarget, resolveNpcDamage, type FactionCombatantRef } from "@/battle/action/factionTargeting";
 import { adjustEffectiveFactionStance, effectiveFactionStance, factionStancePairKey } from "@/project/factionRuntime";
@@ -1647,6 +1650,154 @@ describe("hitbox", () => {
         expect(swingArcOverlapsPoint("down", ORIGIN.x, ORIGIN.y, 2, 5, 7.49)).toBe(true);
         expect(swingArcOverlapsPoint("down", ORIGIN.x, ORIGIN.y, 2, 4.49, 7)).toBe(false);
       });
+    });
+  });
+
+  describe("weaponArchetypes and parry", () => {
+    it("infers archetypes from Korean/English weapon names and honors explicit override", () => {
+      expect(inferWeaponArchetype("eq_iron_spear", "철창")).toBe("spear");
+      expect(inferWeaponArchetype("eq_hunter_bow", "사냥꾼 활")).toBe("ranged");
+      expect(inferWeaponArchetype("eq_scout_dagger", "단검")).toBe("dagger");
+      expect(inferWeaponArchetype("eq_war_axe", "전투도끼")).toBe("heavy");
+      expect(inferWeaponArchetype("eq_steel_sword", "강철검")).toBe("sword");
+      expect(inferWeaponArchetype("eq_steel_sword", "강철검", "heavy")).toBe("heavy");
+    });
+
+    it("advances sword 3-hit combo with reverse sweep on 2nd hit and resets after expiry", () => {
+      const tracker = createComboTracker();
+      const s1 = advanceComboSwing(tracker, "sword", 300);
+      expect(s1.stepIndex).toBe(0);
+      expect(s1.reverseSweep).toBe(false);
+      const s2 = advanceComboSwing(tracker, "sword", 300);
+      expect(s2.stepIndex).toBe(1);
+      expect(s2.reverseSweep).toBe(true);
+      const s3 = advanceComboSwing(tracker, "sword", 300);
+      expect(s3.stepIndex).toBe(2);
+      expect(s3.finisher).toBe(true);
+      expect(s3.damageMultiplier).toBeGreaterThan(s1.damageMultiplier);
+
+      const tracker2 = createComboTracker();
+      advanceComboSwing(tracker2, "sword", 300);
+      tickComboTracker(tracker2, 5000);
+      expect(advanceComboSwing(tracker2, "sword", 300).stepIndex).toBe(0);
+    });
+
+    it("grants spears 2-tile narrow forward reach and detects dagger backstabs", () => {
+      expect(effectiveWeaponReach("spear", undefined, 1)).toBe(2);
+      expect(weaponSwingOverlapsBody("spear", "right", 5, 5, 2, 7, 5, { width: 1, height: 1 })).toBe(true);
+      expect(weaponSwingOverlapsBody("spear", "right", 5, 5, 2, 6, 6, { width: 1, height: 1 })).toBe(false);
+      expect(isBehindFacing(5, 6, 5, 5, "up")).toBe(true);
+      expect(isBehindFacing(5, 4, 5, 5, "up")).toBe(false);
+    });
+
+    it("evaluates just-guard parry and perfect-dodge within their timing windows", () => {
+      const held0 = advanceGuardHoldWindow(-1, true, 16);
+      expect(held0).toBe(0);
+      const parry = evaluateActionDefense({
+        incomingDamage: 30,
+        guarding: true,
+        guardHeldMs: PARRY_WINDOW_MS - 10,
+        guardDamageFn: (d) => Math.round(d * 0.5),
+        dodgeIframesMs: 0,
+        dodgeTotalMs: 300,
+        stamina: 50,
+        staminaMax: 100,
+      });
+      expect(parry.kind).toBe("parry");
+      expect(parry.damageDealt).toBe(0);
+      expect(parry.stamina).toBeGreaterThan(50);
+
+      const normalGuard = evaluateActionDefense({
+        incomingDamage: 30,
+        guarding: true,
+        guardHeldMs: PARRY_WINDOW_MS + 50,
+        guardDamageFn: (d) => Math.round(d * 0.5),
+        dodgeIframesMs: 0,
+        dodgeTotalMs: 300,
+        stamina: 50,
+        staminaMax: 100,
+      });
+      expect(normalGuard.kind).toBe("guard");
+      expect(normalGuard.damageDealt).toBe(15);
+
+      const perfectDodge = evaluateActionDefense({
+        incomingDamage: 30,
+        guarding: false,
+        guardHeldMs: -1,
+        guardDamageFn: (d) => d,
+        dodgeIframesMs: 300 - (PERFECT_DODGE_WINDOW_MS - 15),
+        dodgeTotalMs: 300,
+        stamina: 40,
+        staminaMax: 100,
+      });
+      expect(perfectDodge.kind).toBe("perfect-dodge");
+      expect(perfectDodge.damageDealt).toBe(0);
+      expect(perfectDodge.empowerCounterMs).toBeGreaterThan(0);
+    });
+
+    it("tracks boss super-armor poise break and phase transitions", () => {
+      const boss = createBossRuntimeState({ boss: true, bossTitle: "수호자", maxPoise: 50, phaseThresholds: [60, 30] });
+      expect(boss).toBeDefined();
+      const firstHit = applyBossPoiseDamage(boss!, 20);
+      expect(firstHit.superArmorHeld).toBe(true);
+      expect(firstHit.triggeredBreak).toBe(false);
+      const breakHit = applyBossPoiseDamage(boss!, 35);
+      expect(breakHit.triggeredBreak).toBe(true);
+      expect(boss!.brokenMs).toBeGreaterThan(0);
+
+      const phase2 = checkBossPhaseTransition(boss!, 55, 100);
+      expect(phase2.transitioned).toBe(true);
+      expect(phase2.phase).toBe(2);
+      expect(phase2.tempoScale).toBeLessThan(1);
+
+      tickBossRuntimeState(boss!, 5000);
+      expect(boss!.brokenMs).toBe(0);
+      expect(boss!.poise).toBe(50);
+    });
+
+    it("synthesizes fallback action kits for un-authored DB monsters while preserving authored profiles", () => {
+      const authored = resolveRuntimeEnemyActionProfile({
+        id: "enemy_custom",
+        name: "커스텀 슬라임",
+        level: 1,
+        stats: { maxHp: 50, maxMp: 0, attack: 12, defense: 4, mind: 6, agility: 8 },
+        actionProfile: { contactDamage: 3 },
+      });
+      expect(authored).toEqual({ contactDamage: 3 });
+
+      const slime = resolveRuntimeEnemyActionProfile({
+        id: "enemy_slime",
+        name: "슬라임",
+        level: 1,
+        stats: { maxHp: 80, maxMp: 10, attack: 20, defense: 6, mind: 10, agility: 12 },
+      });
+      expect(slime.attack?.kind).toBe("melee");
+
+      const archer = resolveRuntimeEnemyActionProfile({
+        id: "enemy_skeleton_archer",
+        name: "해골 궁수",
+        level: 12,
+        stats: { maxHp: 120, maxMp: 10, attack: 35, defense: 12, mind: 35, agility: 24 },
+      });
+      expect(archer.attack?.kind).toBe("projectile");
+
+      const wolf = resolveRuntimeEnemyActionProfile({
+        id: "enemy_wolf_grey",
+        name: "회색 늑대",
+        level: 8,
+        stats: { maxHp: 95, maxMp: 0, attack: 28, defense: 10, mind: 12, agility: 36 },
+      });
+      expect(wolf.extraAttacks?.some((a) => a.kind === "dash")).toBe(true);
+
+      const dragon = resolveRuntimeEnemyActionProfile({
+        id: "enemy_dragon",
+        name: "붉은 드래곤",
+        level: 40,
+        stats: { maxHp: 1176, maxMp: 40, attack: 192, defense: 43, mind: 192, agility: 67 },
+      });
+      expect(dragon.boss).toBe(true);
+      expect(dragon.maxPoise).toBeGreaterThanOrEqual(40);
+      expect(dragon.extraAttacks?.some((a) => a.shape === "circle")).toBe(true);
     });
   });
 });

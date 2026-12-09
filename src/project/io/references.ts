@@ -1374,6 +1374,10 @@ function validateMapRecords(
       }
     }
     validateStructurePlacements(map, issues);
+    if (map.actionArena?.onClearSwitchId) {
+      collectExistingIdIssues(`map ${map.id}: actionArena.onClearSwitchId`, [map.actionArena.onClearSwitchId], switchIds, issues);
+    }
+    const knownEnemyIds = new Set(project.database.enemies.map((enemy) => enemy.id));
     for (const [eventIndex, event] of map.events.entries()) {
       validateNpcScheduleReferences(project, hostMapId, event, eventIndex, issues);
       capture(issues, () => validateOptionalResource(`event ${event.id}: sprite`, event.sprite?.id, resourceIds));
@@ -1385,6 +1389,20 @@ function validateMapRecords(
       }
       capture(issues, () => validateCommands(event.commands, context));
       capture(issues, () => validateEventPages(event.pages ?? [], context));
+      for (const [pageIndex, page] of (event.pages ?? []).entries()) {
+        if (!page.actionEnemy) continue;
+        if (!knownEnemyIds.has(page.actionEnemy.enemyId)) {
+          issues.push(`map ${map.id}: event ${event.id}.pages[${pageIndex}].actionEnemy.enemyId does not exist: ${page.actionEnemy.enemyId}`);
+        }
+        if (page.actionEnemy.onDefeatSwitchId) {
+          collectExistingIdIssues(
+            `map ${map.id}: event ${event.id}.pages[${pageIndex}].actionEnemy.onDefeatSwitchId`,
+            [page.actionEnemy.onDefeatSwitchId],
+            switchIds,
+            issues,
+          );
+        }
+      }
     }
   }
   validateCharacterGiftPreferenceReferences(project, context.itemIds, issues);

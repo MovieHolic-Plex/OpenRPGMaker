@@ -108,6 +108,7 @@ import { cropGraphicStages } from "@/project/farmModel";
 import { SCARLOXY_CHIPSET_ASSETS } from "@/assets/scarloxyPack";
 import { EMERALD_MONSTER_KIT_CHIPSET_ASSETS, emeraldMonsterKitSheet } from "@/assets/emeraldMonsterKitAssets";
 import { EMOTE_ASSET_PATH, EMOTE_FRAME_SIZE, EMOTE_KINDS, EMOTE_TEXTURE_KEY } from "@/project/emotes";
+import { ACTION_DEFAULT_RIG_TEXTURE_KEYS } from "@/player/actionWeaponRig";
 import { PLACEABLE_OVERLAY_IMAGE_ASSETS, PLACEABLE_OVERLAY_TEXTURE_KEYS, PLACEABLE_TREE_FRAME, PLACEABLE_TREE_TEXTURE_KEY } from "@/player/placeableOverlayGraphics";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { bundledChipsetTileSize, bundledChipsetTilesPerRow } from "./bundledChipsetGeometry";
@@ -1578,6 +1579,13 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   }
   for (const asset of EASYRPG_PICTURE_ASSETS) {
     if (objectIds.has(asset.id)) keys.add(asset.id);
+  }
+  if (project.system.actionCombat?.enabled || Object.values(project.maps).some((m) => m.actionCombat === true)) {
+    for (const eq of project.database.equipment) {
+      if (eq.imageResourceId) objectIds.add(eq.imageResourceId);
+      if (eq.iconResourceId) objectIds.add(eq.iconResourceId);
+    }
+    for (const rigKey of ACTION_DEFAULT_RIG_TEXTURE_KEYS) objectIds.add(rigKey);
   }
   for (const asset of CC0_ICON_ASSETS) {
     if (objectIds.has(asset.id)) keys.add(asset.id);
