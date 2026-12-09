@@ -172,6 +172,19 @@ export const PIXEL_ENEMY_SHEETS: readonly PixelEnemySheet[] = [
   { resourceId: "generated-enemy-cyber-drone", path: "assets/generated/pixel-enemies/cyber-drone.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 170 },
   { resourceId: "generated-enemy-cyber-enforcer", path: "assets/generated/pixel-enemies/cyber-enforcer.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 180 },
   { resourceId: "generated-enemy-omega-mech", path: "assets/generated/pixel-enemies/omega-mech.png", cell: 128, grid: "5x4", motion: "shoot", idleFrameMs: 200 },
+  // 3대 장르 빈칸 증설 12종 (사막 동방 · 황무지 폐허 · 마법 세계, 2026-12-09 battle-gen gif20 + Claude Opus 5.5 검수 통과, 5×4 20칸)
+  { resourceId: "generated-enemy-dune-raider", path: "assets/generated/pixel-enemies/dune-raider.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 175 },
+  { resourceId: "generated-enemy-scarab-beetle", path: "assets/generated/pixel-enemies/scarab-beetle.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-anubis-guard", path: "assets/generated/pixel-enemies/anubis-guard.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-sun-pharaoh", path: "assets/generated/pixel-enemies/sun-pharaoh.png", cell: 128, grid: "5x4", motion: "shoot", idleFrameMs: 195 },
+  { resourceId: "generated-enemy-rust-marauder", path: "assets/generated/pixel-enemies/rust-marauder.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 175 },
+  { resourceId: "generated-enemy-rad-scorpion", path: "assets/generated/pixel-enemies/rad-scorpion.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 175 },
+  { resourceId: "generated-enemy-scrap-hound", path: "assets/generated/pixel-enemies/scrap-hound.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-ruin-behemoth", path: "assets/generated/pixel-enemies/ruin-behemoth.png", cell: 128, grid: "5x4", motion: "stomp", idleFrameMs: 195 },
+  { resourceId: "generated-enemy-dark-wizard", path: "assets/generated/pixel-enemies/dark-wizard.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 185 },
+  { resourceId: "generated-enemy-rune-warden", path: "assets/generated/pixel-enemies/rune-warden.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 185 },
+  { resourceId: "generated-enemy-cursed-grimoire", path: "assets/generated/pixel-enemies/cursed-grimoire.png", cell: 96, grid: "5x4", motion: "float", idleFrameMs: 175 },
+  { resourceId: "generated-enemy-elder-chimera", path: "assets/generated/pixel-enemies/elder-chimera.png", cell: 128, grid: "5x4", motion: "shoot", idleFrameMs: 195 },
 ];
 
 /** 3×3 기본 시트(공방·파티원 9칸)의 칸 좌표. 확장 격자(4×4·5×4)는 `pixelEnemyFrame(sheet, cell)` 을 쓴다. */

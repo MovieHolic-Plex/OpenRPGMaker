@@ -182,6 +182,22 @@ export const NATIVE_ENEMY_FIELD_CELL_BY_SLUG: Readonly<Record<string, NativeEnem
   "chronos-colossus": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 5, label: "태엽 거신" },
   "cyber-drone": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 6, label: "사이버 드론" },
   "omega-mech": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 7, label: "오메가 메카" },
+
+  // 사막·폐허·마법 괴수·보스 (Monster11#0~7)
+  "scarab-beetle": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 0, label: "황금 스카라베" },
+  "anubis-guard": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 1, label: "아누비스 수호병" },
+  "sun-pharaoh": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 2, label: "태양 파라오" },
+  "rad-scorpion": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 3, label: "방사능 전갈" },
+  "scrap-hound": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 4, label: "고철 사냥개" },
+  "ruin-behemoth": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 5, label: "폐허 거수" },
+  "cursed-grimoire": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 6, label: "저주받은 마도서" },
+  "elder-chimera": { textureKey: "tex_easyrpg_charset_monster11", characterIndex: 7, label: "마도 키메라" },
+
+  // 사막·폐허·마법 인간형 적 (Monster12#0~3)
+  "dune-raider": { textureKey: "tex_easyrpg_charset_monster12", characterIndex: 0, label: "사막 약탈자" },
+  "rust-marauder": { textureKey: "tex_easyrpg_charset_monster12", characterIndex: 1, label: "폐허 약탈자" },
+  "dark-wizard": { textureKey: "tex_easyrpg_charset_monster12", characterIndex: 2, label: "어둠 마법사" },
+  "rune-warden": { textureKey: "tex_easyrpg_charset_monster12", characterIndex: 3, label: "룬 갑주병" },
 };
 
 /**

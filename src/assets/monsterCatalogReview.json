@@ -1001,6 +1001,126 @@
       "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 53480437-269d-48da-a27d-ba6cb04f3cce))",
       "cell": 128,
       "grid": "5x4"
+    },
+    "generated-enemy-dune-raider": {
+      "url": "/assets/generated/pixel-enemy-portraits/dune-raider.png",
+      "nativeSheet": "assets/generated/pixel-enemies/dune-raider.png",
+      "nativeSheetSha256": "0e3cc9b1d7d2ec28451d2c078f567a30a1f0257f4ff1573cab5ca683129f9bb8",
+      "sha256": "944490d4309594113faad023f28d102f43f25145915178af954ae783107b8669",
+      "observation": "모래빛 터번과 남색 복면, 황토 조끼와 진홍 허리띠 차림으로 쌍곡도를 휘두르는 사막 약탈자.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-073511-motion20-a03fd2 (run 404be2cc-ca62-46e9-8138-7bcb7346ebba))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-scarab-beetle": {
+      "url": "/assets/generated/pixel-enemy-portraits/scarab-beetle.png",
+      "nativeSheet": "assets/generated/pixel-enemies/scarab-beetle.png",
+      "nativeSheetSha256": "2144abd2008af505fb3d5971d13143fbac704b5747d18548ffdce68e8edbe9c4",
+      "sha256": "b374b5e7072a6c0414b21e9ed8a5846dc909736157a88de5d467bc53ffc2aa4d",
+      "observation": "청록 태양 문양이 상감된 황금 등딱지와 굽은 황금 뿔 큰턱으로 돌진하는 거대 사막 스카라베.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070632-motion20-43512e (run e3974904-10bb-4ec5-8872-bec38c099745))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-anubis-guard": {
+      "url": "/assets/generated/pixel-enemy-portraits/anubis-guard.png",
+      "nativeSheet": "assets/generated/pixel-enemies/anubis-guard.png",
+      "nativeSheetSha256": "615ab5e8c3e133f43f2707378f3f6011e8938b8933e192e704a8b2711347782f",
+      "sha256": "1c6de3307ffcaf359272817bc6094d939638e462711577dc23ba910effe045f4",
+      "observation": "흑요석 자칼 머리와 파랑·금색 네메스 두건, 청동 방패와 황금 코페시 곡도를 든 무덤 수호병.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070632-motion20-43512e (run e3974904-10bb-4ec5-8872-bec38c099745))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-sun-pharaoh": {
+      "url": "/assets/generated/pixel-enemy-portraits/sun-pharaoh.png",
+      "nativeSheet": "assets/generated/pixel-enemies/sun-pharaoh.png",
+      "nativeSheetSha256": "aeffa9389abe64f5da01074c321b9fcc9b97dd4b099398876c46f288968a9265",
+      "sha256": "871b9d69e6865e3941bc1864ca9a6e17b873d0740a6dbb538ea6d5934108889f",
+      "observation": "금색·코발트 네메스 왕관과 흑요석 가면, 흰 왕실 킬트 차림으로 태양 앙크 지팡이를 휘두르는 파라오 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-080350-motion20-dcc61b (run c7701ae8-f701-4189-bc86-0ce19f89013c))",
+      "cell": 128,
+      "grid": "5x4"
+    },
+    "generated-enemy-rust-marauder": {
+      "url": "/assets/generated/pixel-enemy-portraits/rust-marauder.png",
+      "nativeSheet": "assets/generated/pixel-enemies/rust-marauder.png",
+      "nativeSheetSha256": "885ef3dff4799a10dfa61e5b799fc1ed4234a67a37d647e680aaf16fa2652ea4",
+      "sha256": "9a4a427a273a4bc1cd67062597d49f2b3ba0a00825495f3bdcf64ff14392e112",
+      "observation": "시안그린 고글 방독면과 황토 후드, 노란·주황 고철 견갑 차림으로 톱니 고철 대검을 휘두르는 폐허 약탈자.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-080912-motion20-51b7ce (run de4a1993-7185-440c-baa8-61c291ac6086))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-rad-scorpion": {
+      "url": "/assets/generated/pixel-enemy-portraits/rad-scorpion.png",
+      "nativeSheet": "assets/generated/pixel-enemies/rad-scorpion.png",
+      "nativeSheetSha256": "7140f181b79f32a5f216187b6be5dffe1ca9677fa1a96eb928b64087a37f1efd",
+      "sha256": "f691d0a68525b48b5392b6fed27b0063a4746c588066b2060a801a27f7dd92cb",
+      "observation": "적갈색 마디 갑각과 거대한 앞 집게발, 형광 연두빛 독침 꼬리를 치켜든 황무지 방사능 전갈.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070839-motion20-8606b7 (run 5856ff63-8780-4228-979b-87b9b23e189d))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-scrap-hound": {
+      "url": "/assets/generated/pixel-enemy-portraits/scrap-hound.png",
+      "nativeSheet": "assets/generated/pixel-enemies/scrap-hound.png",
+      "nativeSheetSha256": "9937f4edbabd959e71721831b039be4aba7bd72dd5a05f004127c0eb255d1065",
+      "sha256": "87dac7b1c80c307febf0548daa6c4d72b6aa1a9ef455b744e31ea5155336861d",
+      "observation": "노란 경고 줄무늬 용접 고철 어깨 장갑과 강철 턱을 두르고 돌진하는 네 발 황무지 고철 사냥개.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070839-motion20-8606b7 (run 5fb5c75a-3c4a-4517-942a-e3e49f4a3344))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-ruin-behemoth": {
+      "url": "/assets/generated/pixel-enemy-portraits/ruin-behemoth.png",
+      "nativeSheet": "assets/generated/pixel-enemies/ruin-behemoth.png",
+      "nativeSheetSha256": "65f791840ffcbec2623a8528c9c6c2e1b98d625aafbec67a7c139c4a2e70ff3d",
+      "sha256": "4b021242441a7acb77ad5a4155edddc0cbf9a4092ff3d4424287b702e3268ecc",
+      "observation": "뿔 달린 흑철 투구와 녹색 흉부 통풍구, 노란 불도저 견갑을 두르고 콘크리트 해머를 내려찍는 폐허 거수 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070839-motion20-8606b7 (run 5856ff63-8780-4228-979b-87b9b23e189d))",
+      "cell": 128,
+      "grid": "5x4"
+    },
+    "generated-enemy-dark-wizard": {
+      "url": "/assets/generated/pixel-enemy-portraits/dark-wizard.png",
+      "nativeSheet": "assets/generated/pixel-enemies/dark-wizard.png",
+      "nativeSheetSha256": "62bfa23b2e3e835328ab616fe5e8735bb564be90254a65c1a2f245959f43a40c",
+      "sha256": "23b162ed541327cf40cbd4577c78511c71cd6f7d6799efcb20d7b9631d59b948",
+      "observation": "창백한 귀족 얼굴과 금장 하이칼라 남색 고딕 코트 차림으로 에메랄드 마탄을 쏘는 어둠 마법사.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-073511-motion20-a03fd2 (run 404be2cc-ca62-46e9-8138-7bcb7346ebba))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-rune-warden": {
+      "url": "/assets/generated/pixel-enemy-portraits/rune-warden.png",
+      "nativeSheet": "assets/generated/pixel-enemies/rune-warden.png",
+      "nativeSheetSha256": "659df8a2285fd413d305b3435c5e5f0e357c888c8e904897f3b1cd6ab869f595",
+      "sha256": "6687a2d598864cd64b94ffd8fd82cf4c7fba470f1142f3f161ce5fef2612c2bd",
+      "observation": "뿔 달린 은색·코발트 투구와 시안 바이저, 진홍 휘장 갑옷과 파란 십자 방패, 룬 대검을 든 마법 성채 갑주병.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-074834-motion20-7d08bb (run a840c6c1-4b4b-48ce-8155-53ab3a9588a9))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-cursed-grimoire": {
+      "url": "/assets/generated/pixel-enemy-portraits/cursed-grimoire.png",
+      "nativeSheet": "assets/generated/pixel-enemies/cursed-grimoire.png",
+      "nativeSheetSha256": "e1cd92376fcb0d89f32c04fe2a60d820ae3d39c27ccb733c16cb1016d84148f8",
+      "sha256": "6932134f2597ce0cf0158e66aeeb6c9418a405eceafb9d7f930bf169a0428ece",
+      "observation": "금색 눈 문장이 박힌 진홍 표지를 펼치고 이빨 돋은 양피지 입과 에메랄드 마법을 뿜는 저주받은 마도서.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-074813-motion20-4f498a (run 3bed59ae-755e-4e7d-ba2b-b47e415bb65d))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-elder-chimera": {
+      "url": "/assets/generated/pixel-enemy-portraits/elder-chimera.png",
+      "nativeSheet": "assets/generated/pixel-enemies/elder-chimera.png",
+      "nativeSheetSha256": "1b8a3f0fe4430791a30c073bed77bfdabb16ea776e97f07669c9f24bfd330450",
+      "sha256": "edf7744f1805bf1247e7c0dd61d32ce38305fae027cbf22d75dc0bff1b308c82",
+      "observation": "황금 갈기와 숫양 뿔 사자 몸통에 청록 용 날개와 뱀 머리 꼬리를 지니고 마법 화염을 뿜는 마도 키메라 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261209-070915-motion20-4f041b (run f2ce82aa-b05b-4be6-8e3c-09f8f28bd890))",
+      "cell": 128,
+      "grid": "5x4"
     }
   },
   "nativeArtCommits": [
@@ -1009,7 +1129,7 @@
     "f6f857eeb77750f2fcfe604acd11976d978220cd"
   ],
   "sourceWorkingTree": true,
-  "refreshDate": "2026-10-03",
+  "refreshDate": "2026-12-09",
   "metadataReview": {
     "date": "2026-10-05",
     "scope": "160 selectable monster portraits; names, tags and descriptions compared with original pixels independently.",

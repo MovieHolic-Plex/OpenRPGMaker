@@ -9,8 +9,9 @@
 import { PIXEL_ENEMY_SHEETS } from "@/assets/pixelEnemySheets";
 import type { Project } from "@/project/types";
 
-/** 현행 괴물 세트의 리소스 id 85종(번들 5×4 정본 중 폴른 스타 전용 인간형 적·보스 10종을 뺀 것). */
+/** 현행 괴물 세트의 리소스 id 97종(번들 5×4 정본 중 폴른 스타 전용 인간형 적·보스 10종을 뺀 것). */
 export const CURRENT_MONSTER_ART_IDS: readonly string[] = [
+  "generated-enemy-anubis-guard",
   "generated-enemy-archdemon",
   "generated-enemy-assassin",
   "generated-enemy-bandit-archer",
@@ -40,13 +41,17 @@ export const CURRENT_MONSTER_ART_IDS: readonly string[] = [
   "generated-enemy-clockwork-soldier",
   "generated-enemy-corsair-raider",
   "generated-enemy-crab-rock",
+  "generated-enemy-cursed-grimoire",
   "generated-enemy-cyber-drone",
   "generated-enemy-cyber-enforcer",
   "generated-enemy-cyber-punk",
+  "generated-enemy-dark-wizard",
   "generated-enemy-dokkaebi-club",
   "generated-enemy-dragon-blue",
   "generated-enemy-dragon-whelp",
+  "generated-enemy-dune-raider",
   "generated-enemy-eel-electric",
+  "generated-enemy-elder-chimera",
   "generated-enemy-eye-floating",
   "generated-enemy-fallen-commander",
   "generated-enemy-frost-knight",
@@ -78,6 +83,12 @@ export const CURRENT_MONSTER_ART_IDS: readonly string[] = [
   "generated-enemy-pirate-deckhand",
   "generated-enemy-pirate-gunner",
   "generated-enemy-plant-carnivore",
+  "generated-enemy-rad-scorpion",
+  "generated-enemy-ruin-behemoth",
+  "generated-enemy-rune-warden",
+  "generated-enemy-rust-marauder",
+  "generated-enemy-scarab-beetle",
+  "generated-enemy-scrap-hound",
   "generated-enemy-security-bot",
   "generated-enemy-slime-green",
   "generated-enemy-snake-01",
@@ -87,6 +98,7 @@ export const CURRENT_MONSTER_ART_IDS: readonly string[] = [
   "generated-enemy-spirit-water",
   "generated-enemy-steam-drone",
   "generated-enemy-steam-golem",
+  "generated-enemy-sun-pharaoh",
   "generated-enemy-triceratops",
   "generated-enemy-troll-cave",
   "generated-enemy-well-olm",

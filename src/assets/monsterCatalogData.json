@@ -1549,5 +1549,173 @@
       "drone"
     ],
     "description": "건메탈 삼각 스텔스 날개와 전기 시안 스캐너 바이저로 침입자를 요격하는 사이버 드론."
+  },
+  "generated-enemy-dune-raider": {
+    "name": "사막 약탈자",
+    "tags": [
+      "사막",
+      "약탈자",
+      "터번",
+      "곡도",
+      "인간형",
+      "근접",
+      "dune",
+      "raider"
+    ],
+    "description": "모래빛 터번과 남색 복면, 황토 조끼와 진홍 허리띠 차림으로 쌍곡도를 휘두르는 사막 약탈자."
+  },
+  "generated-enemy-scarab-beetle": {
+    "name": "황금 스카라베",
+    "tags": [
+      "사막",
+      "스카라베",
+      "딱정벌레",
+      "황금",
+      "갑충",
+      "절지류",
+      "scarab",
+      "beetle"
+    ],
+    "description": "청록 태양 문양이 상감된 황금 등딱지와 굽은 황금 뿔 큰턱으로 돌진하는 거대 사막 스카라베."
+  },
+  "generated-enemy-anubis-guard": {
+    "name": "아누비스 수호병",
+    "tags": [
+      "사막",
+      "아누비스",
+      "수호병",
+      "자칼",
+      "피라미드",
+      "방패",
+      "anubis",
+      "guard"
+    ],
+    "description": "흑요석 자칼 머리와 파랑·금색 네메스 두건, 청동 방패와 황금 코페시 곡도를 든 무덤 수호병."
+  },
+  "generated-enemy-sun-pharaoh": {
+    "name": "태양 파라오",
+    "tags": [
+      "사막",
+      "파라오",
+      "보스",
+      "언데드",
+      "피라미드",
+      "태양",
+      "sun",
+      "pharaoh"
+    ],
+    "description": "금색·코발트 네메스 왕관과 흑요석 가면, 흰 왕실 킬트 차림으로 태양 앙크 지팡이를 휘두르는 파라오 보스."
+  },
+  "generated-enemy-rust-marauder": {
+    "name": "폐허 약탈자",
+    "tags": [
+      "황무지",
+      "폐허",
+      "약탈자",
+      "방독면",
+      "고철",
+      "인간형",
+      "rust",
+      "marauder"
+    ],
+    "description": "시안그린 고글 방독면과 황토 후드, 노란·주황 고철 견갑 차림으로 톱니 고철 대검을 휘두르는 폐허 약탈자."
+  },
+  "generated-enemy-rad-scorpion": {
+    "name": "방사능 전갈",
+    "tags": [
+      "황무지",
+      "폐허",
+      "전갈",
+      "방사능",
+      "독침",
+      "절지류",
+      "rad",
+      "scorpion"
+    ],
+    "description": "적갈색 마디 갑각과 거대한 앞 집게발, 형광 연두빛 독침 꼬리를 치켜든 황무지 방사능 전갈."
+  },
+  "generated-enemy-scrap-hound": {
+    "name": "고철 사냥개",
+    "tags": [
+      "황무지",
+      "폐허",
+      "사냥개",
+      "고철",
+      "야수",
+      "돌연변이",
+      "scrap",
+      "hound"
+    ],
+    "description": "노란 경고 줄무늬 용접 고철 어깨 장갑과 강철 턱을 두르고 돌진하는 네 발 황무지 고철 사냥개."
+  },
+  "generated-enemy-ruin-behemoth": {
+    "name": "폐허 거수",
+    "tags": [
+      "황무지",
+      "폐허",
+      "거수",
+      "베히모스",
+      "보스",
+      "돌연변이",
+      "ruin",
+      "behemoth"
+    ],
+    "description": "뿔 달린 흑철 투구와 녹색 흉부 통풍구, 노란 불도저 견갑을 두르고 콘크리트 해머를 내려찍는 폐허 거수 보스."
+  },
+  "generated-enemy-dark-wizard": {
+    "name": "어둠 마법사",
+    "tags": [
+      "마법",
+      "마법사",
+      "어둠",
+      "고딕",
+      "지팡이",
+      "인간형",
+      "dark",
+      "wizard"
+    ],
+    "description": "창백한 귀족 얼굴과 금장 하이칼라 남색 고딕 코트 차림으로 에메랄드 마탄을 쏘는 어둠 마법사."
+  },
+  "generated-enemy-rune-warden": {
+    "name": "룬 갑주병",
+    "tags": [
+      "마법",
+      "갑주병",
+      "기사",
+      "갑옷",
+      "성채",
+      "방패",
+      "rune",
+      "warden"
+    ],
+    "description": "뿔 달린 은색·코발트 투구와 시안 바이저, 진홍 휘장 갑옷과 파란 십자 방패, 룬 대검을 든 마법 성채 갑주병."
+  },
+  "generated-enemy-cursed-grimoire": {
+    "name": "저주받은 마도서",
+    "tags": [
+      "마법",
+      "마도서",
+      "책",
+      "미믹",
+      "부유",
+      "도서관",
+      "cursed",
+      "grimoire"
+    ],
+    "description": "금색 눈 문장이 박힌 진홍 표지를 펼치고 이빨 돋은 양피지 입과 에메랄드 마법을 뿜는 저주받은 마도서."
+  },
+  "generated-enemy-elder-chimera": {
+    "name": "마도 키메라",
+    "tags": [
+      "마법",
+      "키메라",
+      "보스",
+      "마수",
+      "사자",
+      "화염",
+      "elder",
+      "chimera"
+    ],
+    "description": "황금 갈기와 숫양 뿔 사자 몸통에 청록 용 날개와 뱀 머리 꼬리를 지니고 마법 화염을 뿜는 마도 키메라 보스."
   }
 }

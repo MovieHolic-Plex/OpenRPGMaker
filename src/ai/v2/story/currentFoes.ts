@@ -151,18 +151,21 @@ export function settleCurrentArtIn(project: Project): { readonly notes: string[]
 
 /** 보스 그림이 이미 쓰였을 때 대신 설 가까운 종(적 id 의 enemy_ 뺀 꼬리, 앞이 가깝다). */
 const BOSS_KIN: Readonly<Record<string, readonly string[]>> = {
-  dragon_blue: ["archdemon", "dragon_whelp", "spirit_fire", "basilisk"],
-  archdemon: ["fallen_commander", "lich_sovereign", "dragon_blue", "wraith_dark"],
-  lich_sovereign: ["winter_archon", "wraith_dark", "mummy_priest", "hex_witch", "fallen_commander"],
+  dragon_blue: ["elder_chimera", "archdemon", "dragon_whelp", "spirit_fire", "basilisk"],
+  archdemon: ["elder_chimera", "fallen_commander", "lich_sovereign", "dragon_blue", "wraith_dark"],
+  lich_sovereign: ["sun_pharaoh", "winter_archon", "wraith_dark", "mummy_priest", "hex_witch", "fallen_commander"],
   wraith_dark: ["ghost_captain", "lich_sovereign", "jiangshi", "eye_floating", "ghost_pale"],
   ghost_captain: ["kraken", "corsair_raider", "eel_electric", "jelly_lantern"],
   winter_archon: ["yeti_frost", "frost_knight", "lich_sovereign", "golem_crystal"],
-  chronos_colossus: ["steam_golem", "bronze_golem", "clockwork_soldier", "omega_mech"],
+  chronos_colossus: ["ruin_behemoth", "steam_golem", "bronze_golem", "clockwork_soldier", "omega_mech"],
   omega_mech: ["security_bot", "cyber_enforcer", "chronos_colossus", "steam_golem"],
-  steam_golem: ["chronos_colossus", "bronze_golem", "clockwork_soldier", "security_bot"],
+  sun_pharaoh: ["mummy_priest", "anubis_guard", "lich_sovereign", "gargoyle_sentinel", "golem_stone"],
+  ruin_behemoth: ["steam_golem", "chronos_colossus", "troll_cave", "golem_iron", "security_bot"],
+  elder_chimera: ["dragon_blue", "archdemon", "lich_sovereign", "gargoyle_sentinel", "dragon_whelp"],
+  steam_golem: ["ruin_behemoth", "chronos_colossus", "bronze_golem", "clockwork_soldier", "security_bot"],
   security_bot: ["omega_mech", "cyber_enforcer", "cyber_drone", "steam_golem", "clockwork_soldier"],
-  golem_iron: ["chronos_colossus", "steam_golem", "bronze_golem", "clockwork_soldier", "golem_stone"],
-  golem_stone: ["gargoyle_sentinel", "golem_crystal", "troll_cave", "golem_clay"],
+  golem_iron: ["ruin_behemoth", "chronos_colossus", "steam_golem", "bronze_golem", "clockwork_soldier", "golem_stone"],
+  golem_stone: ["ruin_behemoth", "gargoyle_sentinel", "golem_crystal", "troll_cave", "golem_clay"],
   golem_crystal: ["winter_archon", "golem_stone", "gargoyle_sentinel", "yeti_frost"],
   yeti_frost: ["winter_archon", "frost_knight", "blizzard_wolf", "bear_brown", "wolf_dire"],
   kraken: ["ghost_captain", "eel_electric", "jelly_lantern", "crab_rock", "spirit_water"],
@@ -247,12 +250,17 @@ const WORLD_BOSS_SHEETS: Readonly<Record<string, readonly string[]>> = {
   murim_wuxia: ["generated-enemy-fallen-commander", "generated-enemy-dokkaebi-club", "generated-enemy-gumiho", "generated-enemy-jiangshi"],
   cyberpunk_city: ["generated-enemy-omega-mech", "generated-enemy-security-bot", "generated-enemy-steam-golem", "generated-enemy-archdemon"],
   sf_station: ["generated-enemy-omega-mech", "generated-enemy-security-bot", "generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-archdemon"],
-  desert_east: ["generated-enemy-mummy-priest", "generated-enemy-lich-sovereign", "generated-enemy-gargoyle-sentinel", "generated-enemy-golem-stone"],
+  desert_east: ["generated-enemy-sun-pharaoh", "generated-enemy-mummy-priest", "generated-enemy-anubis-guard", "generated-enemy-lich-sovereign", "generated-enemy-gargoyle-sentinel", "generated-enemy-golem-stone"],
+  wasteland_ruins: ["generated-enemy-ruin-behemoth", "generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-troll-cave"],
+  wasteland: ["generated-enemy-ruin-behemoth", "generated-enemy-steam-golem", "generated-enemy-golem-iron", "generated-enemy-troll-cave"],
   gothic_manor: ["generated-enemy-lich-sovereign", "generated-enemy-archdemon", "generated-enemy-gargoyle-sentinel", "generated-enemy-fallen-commander"],
-  wizarding_world: ["generated-enemy-lich-sovereign", "generated-enemy-archdemon", "generated-enemy-gargoyle-sentinel", "generated-enemy-dragon-blue"],
+  wizarding_world: ["generated-enemy-elder-chimera", "generated-enemy-lich-sovereign", "generated-enemy-archdemon", "generated-enemy-gargoyle-sentinel", "generated-enemy-dragon-blue"],
 };
 
 const DEFAULT_BOSS_SHEETS: readonly string[] = [
+  "generated-enemy-sun-pharaoh",
+  "generated-enemy-ruin-behemoth",
+  "generated-enemy-elder-chimera",
   "generated-enemy-chronos-colossus",
   "generated-enemy-omega-mech",
   "generated-enemy-winter-archon",
@@ -266,7 +274,7 @@ const DEFAULT_BOSS_SHEETS: readonly string[] = [
   "generated-enemy-kraken",
 ];
 
-const BOSS_NAME_RE = /(?:boss|final|chronos|kraken|lord|king|emperor|sovereign|guardian|omega|보스|최종|군주|수호자|거신|마왕|여왕|대장|선장|크라켄|구미호|오메가)/iu;
+const BOSS_NAME_RE = /(?:boss|final|chronos|kraken|lord|king|emperor|sovereign|guardian|omega|pharaoh|behemoth|chimera|보스|최종|군주|수호자|거신|거수|마왕|여왕|대장|선장|크라켄|구미호|오메가|파라오|키메라)/iu;
 
 /**
  * 게임 안에서 보스 적이 잡몹(순찰/필드 적)과 같은 전투 스프라이트를 중복 사용(예: 스팀펑크 보스가 clockwork-soldier 를 185% 확대 재사용)하면
