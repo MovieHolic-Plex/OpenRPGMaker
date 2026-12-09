@@ -441,13 +441,17 @@ export const WORLDS: readonly WorldSetting[] = [
   },
   {
     id: "wild_frontier", tilesetId: "wild_frontier", name: "Wild Frontier · Open-World Highlands", ko: "야생의 대지", pool: "fantasy", named: worldNamed("wild_frontier"),
-    pitch: "Sunlit limestone plateaus, ancient Sheikah shrines and towers, 4-biome caves and mines, Bokoblin camps, and three distinct villages (Kakariko mountain village, Hateno Ancient Lab town, Lurelin coastal stilt village).",
+    pitch: "Sunlit limestone plateaus, ancient Sheikah shrines and towers, 4-biome caves and mines, three villages (Kakariko, Hateno Ancient Lab, Lurelin coast), and four iconic tribal domains (Zora's luminous water palace, Goron volcanic iron-dome city, Gerudo sandstone oasis citadel, and Rito alpine cliff village).",
     staticOutdoor: true,
     kinds: [
       classic("highland-frontier", "하이랄 고원·마구간", "open-world grassy plateau with 45-degree limestone cliffs, Sheikah tower/shrine, traveler stable and monster camp (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("kakariko-village", "카카리코 산골 마을", "mountain Sheikah village with Impa's manor, thatched inn/shop, red torii gate, plum blossoms and bamboo fences (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("hateno-village", "하테노·고대 연구소 마을", "alpine timber village with Hateno Ancient Tech Lab dome, dye shop, cobbled road, windmill and farm silo (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("lurelin-coast", "우오토리 해안 수상마을", "sunlit sandy beach fishing village with boat-roof tavern, coastal stilt houses, sailboats and hammocks (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("zora-domain", "조라의 도메인 수상왕궁", "luminous silver-blue coral-stone water domain with Zora palace sanctum, canal inn, waterfall chute, crystal balustrades and champion statue (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("goron-city", "고론 시티 화산 광산도시", "volcanic basalt and iron-dome mountain city with chief hall, magma forge smithy, mineral hot-spring inn, lava bridges and ore crates (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("gerudo-town", "겔드 타운 오아시스 성채", "sun-baked sandstone desert citadel with Gerudo palace hall, silk-canopy bazaar arcade, oasis canteen, palm groves and turquoise aqueducts (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("rito-village", "리토 마을 고산 절벽누각", "snowy alpine cedar cliff-deck village with Rito elder lodge, Swallow's Roost inn, fletching shop, wing totems, rope bridges and glider deck (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("ancient-shrine", "고대 시커 사당 내부", "Sheikah trial shrine chamber with carved walls, abyss ledges, laser gates, hovering lifts and monk sanctuary (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
       classic("frontier-cave", "동굴·폐광 지하 던전", "limestone, volcanic lava, glacial ice, or abandoned mine-cart cavern dungeon (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
       classic("inn", "여관 안", "cozy village inn and hearth parlor interior", { type: "interior" }, { indoor: true }),
