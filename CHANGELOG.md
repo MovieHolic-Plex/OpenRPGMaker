@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.560.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+### 기능
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
 ## 0.559.0 — 2026-12-09
 
 ### 주요 변경
