@@ -45,6 +45,8 @@ WAIVER_ID = "owner-wild-frontier-wave1-2026-12-08"
 WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{WAIVER_ID}.json"
 W2_WAIVER_ID = "owner-wild-frontier-wave2-2026-12-08"
 W2_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W2_WAIVER_ID}.json"
+W3_WAIVER_ID = "owner-wild-frontier-wave3-2026-12-08"
+W3_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W3_WAIVER_ID}.json"
 PAL_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 TILEDATA = ROOT / "tiledata" / "wild-frontier"
 PINS_PATH = TILEDATA / "pins-wild-frontier.json"
@@ -146,6 +148,43 @@ TERRAIN_47_SPECS = [
         "tags": ["광산", "폐광", "동굴", "흙", "바닥", "오토타일", "폐광석 돌바닥 오토타일"],
         "desc": "다져진 광산 갱도의 흙·자갈 바닥 47-블롭 오토타일.",
     },
+    # --- Wave 3: 4 Village & Interior 47-Blob Terrains ---
+    {
+        "slug": "village-cobble-road",
+        "at_id": "wf-at-village-cobble",
+        "name": "마을 둥근 돌포장길 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["마을", "길", "포석", "돌길", "광장", "오토타일", "마을 둥근 돌포장길 오토타일"],
+        "desc": "하테노·카카리코 마을의 따뜻한 둥근 돌포장길 47-블롭 오토타일 (무후광).",
+    },
+    {
+        "slug": "coastal-sand-beach",
+        "at_id": "wf-at-coastal-sand",
+        "name": "우오토리 해안 백사장 모래 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["해변", "모래", "해안", "우오토리", "마을", "오토타일", "우오토리 해안 백사장 모래 오토타일"],
+        "desc": "남국 우오토리 해안의 바람결 백사장 모래 47-블롭 오토타일 (무후광).",
+    },
+    {
+        "slug": "village-wood-floor",
+        "at_id": "wf-at-village-wood-floor",
+        "name": "마을 민가·여관 참나무 마루 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["실내", "바닥", "마루", "목재", "여관", "민가", "오토타일", "마을 민가·여관 참나무 마루 오토타일"],
+        "desc": "아늑한 마을 여관·민가 실내의 따뜻한 참나무 널빤지 바닥 47-블롭 오토타일.",
+    },
+    {
+        "slug": "tatami-floor",
+        "at_id": "wf-at-tatami-floor",
+        "name": "카카리코 실내 다다미 바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["실내", "바닥", "다다미", "카카리코", "동양", "여관", "오토타일", "카카리코 실내 다다미 바닥 오토타일"],
+        "desc": "카카리코 동양 산골 저택·여관 실내의 엮은 짚 다다미 바닥 47-블롭 오토타일.",
+    },
 ]
 
 # 2) 16-Mask Cardinal Autotile Fences / Walls / Tracks (N=1, E=2, S=4, W=8)
@@ -192,6 +231,25 @@ FENCE_16_SPECS = [
         "passable": True,
         "tags": ["광산", "레일", "선로", "폐광", "동굴", "오토타일", "폐광 광차 레일"],
         "desc": "동굴·폐광 바닥 위에 깔아 직선·곡선·분기점을 자동 연결하는 통행 가능 광차 선로.",
+    },
+    # --- Wave 3: Village Fences ---
+    {
+        "slug": "bamboo-village-fence",
+        "at_id": "wf-at-bamboo-fence",
+        "name": "카카리코 대나무 울타리 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["카카리코", "마을", "대나무", "울타리", "담장", "오토타일", "카카리코 대나무 울타리"],
+        "desc": "카카리코 마을 밭과 민가 둘레를 감싸는 밧줄 결속 대나무 울타리 4방 연결 오토타일.",
+    },
+    {
+        "slug": "white-picket-stone-wall",
+        "at_id": "wf-at-hateno-wall",
+        "name": "하테노 석재·목책 마을 담장 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["하테노", "마을", "울타리", "담장", "석재", "오토타일", "하테노 석재·목책 마을 담장"],
+        "desc": "하테노 마을 정원과 골목 경계를 이루는 낮은 석축 기단 목책 울타리 4방 연결 오토타일.",
     },
 ]
 
@@ -448,6 +506,73 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "dungeon-fx", "slug": "dungeon-bone-pile", "name": "지하 던전 해골·뼈 무더기 (2×1)", "mode": "flat", "og": "organic", "tags": ["던전", "뼈", "해골", "데칼"]},
     {"sub": "dungeon-fx", "slug": "dungeon-cracked-floor", "name": "갈라진 던전 바닥 균열 (2×2)", "mode": "flat", "og": "organic", "tags": ["던전", "균열", "바닥", "데칼"]},
     {"sub": "dungeon-fx", "slug": "dungeon-iron-grate", "name": "던전 바닥 철제 배수 격자 (2×2)", "mode": "flat", "og": "front_prop", "tags": ["던전", "격자", "바닥", "데칼"]},
+
+    # --- Wave 3: 3-Village Outdoor & Coastal Life Props (24) ---
+    {"sub": "village-outdoor", "slug": "kakariko-torii-gate", "name": "카카리코 주홍 토리이 문 (3×3)", "mode": "arch", "og": "structure", "tags": ["카카리코", "마을", "토리이", "아치", "문", "랜드마크"]},
+    {"sub": "village-outdoor", "slug": "stone-lantern-toro", "name": "카카리코 이끼 석등 (토로·1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["카카리코", "마을", "석등", "조명"]},
+    {"sub": "village-outdoor", "slug": "cucco-coop-pen", "name": "카카리코 꼬꼬 닭장 우리 (3×2)", "mode": "landmark", "og": "structure", "tags": ["카카리코", "마을", "꼬꼬", "농장", "동물"]},
+    {"sub": "village-outdoor", "slug": "plum-blossom-tree", "name": "카카리코 분홍 매화나무 (3×4)", "mode": "tree", "og": "organic", "tags": ["카카리코", "마을", "나무", "매화", "벚꽃", "자연"]},
+    {"sub": "village-outdoor", "slug": "carrot-garden-bed", "name": "카카리코 당근·호박 계단 텃밭 (3×2)", "mode": "solid", "og": "organic", "tags": ["카카리코", "마을", "텃밭", "농장", "당근"]},
+    {"sub": "village-outdoor", "slug": "wooden-waterwheel", "name": "산골 마을 목조 물레방아 (2×3)", "mode": "landmark", "og": "structure", "tags": ["카카리코", "마을", "물레방아", "물"]},
+    {"sub": "village-outdoor", "slug": "bamboo-shishi-fountain", "name": "대나무 시시오도시 정원 수반 (2×2)", "mode": "solid", "og": "front_prop", "tags": ["카카리코", "마을", "대나무", "분수", "정원"]},
+    {"sub": "village-outdoor", "slug": "kakariko-parasol-stall", "name": "카카리코 붉은 지우산 찻집 노점 (3×3)", "mode": "landmark", "og": "structure", "tags": ["카카리코", "마을", "우산", "노점", "상점"]},
+    {"sub": "village-outdoor", "slug": "hateno-dye-vats", "name": "하테노 삼색 염색통·염색천 걸이 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["하테노", "마을", "염색", "공방", "통"]},
+    {"sub": "village-outdoor", "slug": "farm-grain-silo", "name": "하테노 목장 곡물 사일로 탑 (3×4)", "mode": "building", "og": "structure", "tags": ["하테노", "마을", "농장", "사일로", "건물"]},
+    {"sub": "village-outdoor", "slug": "apple-produce-stand", "name": "하테노 사과·호박·치즈 가판대 (3×2)", "mode": "landmark", "og": "structure", "tags": ["하테노", "마을", "상점", "가판대", "사과"]},
+    {"sub": "village-outdoor", "slug": "flower-planter-box", "name": "마을 길가 목조 화단 상자 (2×1)", "mode": "solid", "og": "organic", "tags": ["하테노", "마을", "꽃", "화단", "거리"]},
+    {"sub": "village-outdoor", "slug": "village-street-lamp", "name": "하테노 꽃바구니 마을 가로등 (1×3)", "mode": "tall_1w", "og": "front_prop", "tags": ["하테노", "마을", "가로등", "조명"]},
+    {"sub": "village-outdoor", "slug": "farm-scarecrow", "name": "밀짚모자 농장 허수아비 (1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["하테노", "마을", "농장", "허수아비"]},
+    {"sub": "village-outdoor", "slug": "stone-village-well", "name": "마을 돌우물·지붕 도르래 (2×2)", "mode": "landmark", "og": "structure", "tags": ["하테노", "마을", "우물", "광장"]},
+    {"sub": "village-outdoor", "slug": "village-notice-board", "name": "마을 나무 게시판·전단지 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["하테노", "마을", "게시판", "표지판"]},
+    {"sub": "village-outdoor", "slug": "coastal-sailboat-moored", "name": "우오토리 해안 정박 돛단배 (3×2)", "mode": "landmark", "og": "structure", "tags": ["우오토리", "해변", "배", "돛단배", "물"]},
+    {"sub": "village-outdoor", "slug": "palm-hammock-set", "name": "해변 유목 기둥 해먹 (4×2)", "mode": "landmark", "og": "front_prop", "tags": ["우오토리", "해변", "해먹", "휴식"]},
+    {"sub": "village-outdoor", "slug": "drying-fish-rack", "name": "해안 대나무 생선 건조대 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["우오토리", "해변", "어부", "생선"]},
+    {"sub": "village-outdoor", "slug": "fishing-net-buoys", "name": "어망·유리 부표·생선 바구니 (2×2)", "mode": "solid", "og": "front_prop", "tags": ["우오토리", "해변", "어부", "그물"]},
+    {"sub": "village-outdoor", "slug": "tropical-tiki-torch", "name": "남국 대나무 티키 횃불 (1×2)", "mode": "tall_1w", "og": "front_prop", "tags": ["우오토리", "해변", "횃불", "조명"]},
+    {"sub": "village-outdoor", "slug": "surf-oar-rack", "name": "해변 노·작살 대나무 거치대 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["우오토리", "해변", "어부", "노"]},
+    {"sub": "village-outdoor", "slug": "beach-bonfire-pit", "name": "해변 유목 모닥불·꼬치 화덕 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["우오토리", "해변", "모닥불", "불"]},
+    {"sub": "village-outdoor", "slug": "coastal-shell-coral", "name": "분홍 산호·소라·불가사리 군락 (2×1)", "mode": "flat", "og": "organic", "tags": ["우오토리", "해변", "산호", "조개", "자연"]},
+
+    # --- Wave 3: Cozy Village Indoor Furniture & Ancient Tech Lab Props (20) ---
+    {"sub": "village-interior", "slug": "inn-quilt-bed", "name": "여관 퀼트 이불 참나무 침대 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "침대", "여관", "민가"]},
+    {"sub": "village-interior", "slug": "kakariko-futon-bed", "name": "카카리코 남색 다다미 요·이불 (2×2)", "mode": "flat", "og": "front_prop", "tags": ["실내", "가구", "침대", "이불", "카카리코"]},
+    {"sub": "village-interior", "slug": "hearth-fireplace", "name": "석조 벽난로·주전자 화덕 (3×3)", "mode": "landmark", "og": "structure", "tags": ["실내", "가구", "벽난로", "여관", "불"]},
+    {"sub": "village-interior", "slug": "inn-reception-counter", "name": "여관·상점 참나무 접수 카운터 (4×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "카운터", "여관", "상점"]},
+    {"sub": "village-interior", "slug": "oak-dining-table-set", "name": "농가 식탁·빵·수프·벤치 세트 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "식탁", "테이블", "민가"]},
+    {"sub": "village-interior", "slug": "tavern-round-table", "name": "주점 원형 탁자·맥주잔·촛불 (2×2)", "mode": "solid", "og": "front_prop", "tags": ["실내", "가구", "테이블", "주점"]},
+    {"sub": "village-interior", "slug": "wooden-bookshelf", "name": "민가 참나무 대형 책장 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "책장", "민가"]},
+    {"sub": "village-interior", "slug": "kakariko-scroll-shelf", "name": "카카리코 두루마리·다기 선반 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "선반", "카카리코"]},
+    {"sub": "village-interior", "slug": "wall-weapon-rack", "name": "벽걸이 검·방패·활 무기 거치대 (2×2)", "mode": "overhang_all", "og": "front_prop", "tags": ["실내", "가구", "무기", "장식"]},
+    {"sub": "village-interior", "slug": "cottage-cooking-stove", "name": "민가 석조 아궁이·스튜 솥 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "주방", "요리"]},
+    {"sub": "village-interior", "slug": "shop-display-counter", "name": "상점 물약·사과·옷감 진열대 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "상점", "진열대"]},
+    {"sub": "village-interior", "slug": "wooden-wardrobe", "name": "참나무 양문 옷장 장롱 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "옷장", "민가"]},
+    {"sub": "village-interior", "slug": "woven-village-rug", "name": "마을 전통 직조 문양 카펫 (3×2)", "mode": "flat", "og": "organic", "tags": ["실내", "가구", "카펫", "러그", "바닥"]},
+    {"sub": "village-interior", "slug": "wooden-stool-chair", "name": "참나무 둥근 의자·스툴 (1×1)", "mode": "solid", "og": "front_prop", "tags": ["실내", "가구", "의자", "주점"]},
+    {"sub": "village-interior", "slug": "ancient-lab-furnace", "name": "고대 연구소 푸른불꽃 시커 용광로 (3×3)", "mode": "landmark", "og": "structure", "tags": ["실내", "고대연구소", "시커", "용광로", "푸른불꽃"]},
+    {"sub": "village-interior", "slug": "purah-research-desk", "name": "푸라 고대 연구 책상·시커 모니터 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "고대연구소", "시커", "책상"]},
+    {"sub": "village-interior", "slug": "ancient-blueprint-board", "name": "가디언·시커타워 청사진 칠판 (3×2)", "mode": "overhang_all", "og": "front_prop", "tags": ["실내", "고대연구소", "시커", "칠판"]},
+    {"sub": "village-interior", "slug": "elixir-alchemy-shelf", "name": "연금술 물약·약초 유리병 선반 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "물약", "상점", "고대연구소"]},
+    {"sub": "village-interior", "slug": "dye-fabric-loom", "name": "염색공방 목조 베틀·색실 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "가구", "염색", "공방", "하테노"]},
+    {"sub": "village-interior", "slug": "sheikah-guidance-pedestal-mini", "name": "실내 시커 스톤 업그레이드 단말 (2×2)", "mode": "landmark", "og": "front_prop", "tags": ["실내", "고대연구소", "시커", "단말기"]},
+]
+
+# 5b) Wave 3: 3-Village Modular `building-gen` Assembled Buildings (12 Non-Boxy Buildings, 16x16 Tile-Hash Deduplicated!)
+VILLAGE_BUILDING_SPECS: list[dict[str, Any]] = [
+    # Kakariko (4)
+    {"village": "kakariko", "slug": "kakariko-impa-manor", "name": "카카리코 임파의 대저택 (조립식·9×7)", "door": (2, 6, 2), "tags": ["카카리코", "마을", "건물", "저택", "시커", "조립식", "랜드마크"]},
+    {"village": "kakariko", "slug": "kakariko-inn", "name": "카카리코 마을 여관 (조립식·7×6)", "door": (1, 5, 2), "tags": ["카카리코", "마을", "건물", "여관", "숙소", "조립식"]},
+    {"village": "kakariko", "slug": "kakariko-shop", "name": "카카리코 방어구·만물상 (조립식·6×5)", "door": (3, 4, 2), "tags": ["카카리코", "마을", "건물", "상점", "노렌", "조립식"]},
+    {"village": "kakariko", "slug": "kakariko-cottage", "name": "카카리코 산골 초가 민가 (조립식·5×5)", "door": (2, 4, 2), "tags": ["카카리코", "마을", "건물", "민가", "집", "조립식"]},
+    # Hateno (4)
+    {"village": "hateno", "slug": "hateno-ancient-lab", "name": "하테노 고대 연구소 (조립식·9×7)", "door": (3, 5, 2), "tags": ["하테노", "마을", "건물", "고대연구소", "시커", "천문대", "조립식", "랜드마크"]},
+    {"village": "hateno", "slug": "hateno-inn-store", "name": "하테노 여관·만물상 (조립식·8×6)", "door": (5, 5, 2), "tags": ["하테노", "마을", "건물", "여관", "상점", "조립식"]},
+    {"village": "hateno", "slug": "hateno-dye-shop", "name": "하테노 코치 염색공방 (조립식·6×6)", "door": (2, 5, 1), "tags": ["하테노", "마을", "건물", "염색", "공방", "상점", "조립식"]},
+    {"village": "hateno", "slug": "hateno-house", "name": "하테노 이층 박공 민가 (조립식·5×5)", "door": (2, 4, 1), "tags": ["하테노", "마을", "건물", "민가", "집", "조립식"]},
+    # Lurelin (4)
+    {"village": "lurelin", "slug": "lurelin-boat-tavern", "name": "우오토리 배지붕 주점·보물집 (조립식·8×6)", "door": (3, 4, 2), "tags": ["우오토리", "해변", "마을", "건물", "주점", "배지붕", "조립식", "랜드마크"]},
+    {"village": "lurelin", "slug": "lurelin-chief-pavilion", "name": "우오토리 촌장의 수상 저택 (조립식·8×7)", "door": (1, 3, 2), "tags": ["우오토리", "해변", "마을", "건물", "저택", "수상가옥", "조립식"]},
+    {"village": "lurelin", "slug": "lurelin-stilt-hut", "name": "우오토리 해변 수상 오두막 (조립식·5×5)", "door": (1, 3, 2), "tags": ["우오토리", "해변", "마을", "건물", "민가", "수상가옥", "조립식"]},
+    {"village": "lurelin", "slug": "lurelin-fisherman-lodge", "name": "우오토리 어부의 부두 작업장 (조립식·6×5)", "door": (2, 3, 2), "tags": ["우오토리", "해변", "마을", "건물", "어부", "부두", "조립식"]},
 ]
 
 
@@ -504,14 +629,15 @@ def cell_rules(mode: str, w: int, h: int, rx: int, ry: int) -> tuple[bool, str]:
 
 
 def write_owner_waiver(pal: Any) -> int:
-    """Verify every source PNG against fable-city.json and write incremental Wave 2 owner-waive receipt.
-    Wave 1 waiver (`owner-wild-frontier-wave1-2026-12-08.json`) stays frozen untouched!
+    """Verify every source PNG against fable-city.json and write incremental Wave 3 owner-waive receipt.
+    Wave 1 & Wave 2 waivers stay frozen untouched!
     """
-    existing_w1: set[tuple[str, str]] = set()
-    if WAIVER_PATH.is_file():
-        w1_doc = json.loads(WAIVER_PATH.read_text(encoding="utf-8"))
-        for it in w1_doc.get("items", []):
-            existing_w1.add((str(it["pixelSha256"]), str(it["kind"])))
+    existing_prev: set[tuple[str, str]] = set()
+    for wp in (WAIVER_PATH, W2_WAIVER_PATH):
+        if wp.is_file():
+            wdoc = json.loads(wp.read_text(encoding="utf-8"))
+            for it in wdoc.get("items", []):
+                existing_prev.add((str(it["pixelSha256"]), str(it["kind"])))
 
     items: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
@@ -520,7 +646,7 @@ def write_owner_waiver(pal: Any) -> int:
         check_palette_strict(path, pal, label)
         im = Image.open(path).convert("RGBA")
         sha = OG.pixel_sha256(im)
-        if (sha, kind) in existing_w1:
+        if (sha, kind) in existing_prev:
             return
         if (sha, kind) not in seen:
             seen.add((sha, kind))
@@ -565,17 +691,29 @@ def write_owner_waiver(pal: Any) -> int:
         p = TILEDATA / "props" / ps["sub"] / f"{ps['slug']}.png"
         reg(p, ps["og"], f"{BUNDLE_ID}/props/{ps['sub']}/{ps['slug']}")
 
-    W2_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    W2_WAIVER_PATH.write_text(
+    # Wave 3 Modular Village Buildings (assembled + parts)
+    bldg_root = TILEDATA / "buildings"
+    if bldg_root.is_dir():
+        for vdir in sorted(bldg_root.iterdir()):
+            if not vdir.is_dir():
+                continue
+            for sub in ("parts", "assembled"):
+                sdir = vdir / sub
+                if sdir.is_dir():
+                    for p in sorted(sdir.glob("*.png")):
+                        reg(p, "structure", f"{BUNDLE_ID}/buildings/{vdir.name}/{sub}/{p.stem}")
+
+    W3_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    W3_WAIVER_PATH.write_text(
         json.dumps(
             {
                 "schema": "oprn-object-gate-owner-waiver/1",
-                "id": W2_WAIVER_ID,
-                "owner": "Wave 3 까지 진행 ㄱㄱ (야생의 대지 오픈월드 판타지 Wave 2: 사당 내부·동굴 4종·폐광·던전 풀 키트)",
+                "id": W3_WAIVER_ID,
+                "owner": "Wave 3 까지 진행 ㄱㄱ (야생의 대지 오픈월드 판타지 Wave 3: 카카리코·하테노·우오토리 3대 마을 조립 건축 & 생활 소품)",
                 "decidedAt": "2026-12-08",
-                "recordedBy": "Antigravity (gemini-4-carbon, medium + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-08)",
+                "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-08)",
                 "contexts": ["bundle", "shared"],
-                "note": f"Wild-Frontier Wave 2 확장 (5종 동굴·용암 64x64 47-블롭 오토타일 + 2종 16-마스크 시커 방벽/광차 레일 + 16종 사당 내부 벽·심연 모듈 + 65종 사당/동굴/폐광/던전 FX 기물, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+                "note": f"Wild-Frontier Wave 3 확장 (3대 마을 building-gen 조립식 62부품→12채 16x16 타일 중복제거 + 4종 마을/실내 47-블롭 오토타일 + 2종 16-마스크 마을 울타리 + 44종 야외·해안·실내/고대연구소 기물, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
                 "items": items,
             },
             ensure_ascii=False,
@@ -590,7 +728,7 @@ def write_owner_waiver(pal: Any) -> int:
 def main() -> None:
     pal = load_palette(PAL_PATH)
     waived_count = write_owner_waiver(pal)
-    print(f"[wild_frontier] Verified & wrote Wave 2 owner waiver ({waived_count} new unique PNGs) -> {W2_WAIVER_PATH.name}")
+    print(f"[wild_frontier] Verified & wrote Wave 3 owner waiver ({waived_count} new unique PNGs) -> {W3_WAIVER_PATH.name}")
 
     # Load append-only deterministic tile pins
     prev_pins = json.loads(PINS_PATH.read_text(encoding="utf-8")) if PINS_PATH.is_file() else {}
@@ -1283,6 +1421,8 @@ def main() -> None:
         "cave-dungeon": ("4대 동굴 바이옴 16종 (석회·화산·빙하 아치·석순·주상절리·야광석·조명꽃)", "prop"),
         "mine-dungeon": ("폐광·지하묘지 13종 (갱도 아치·광차·호퍼·발판·화약·왕가 석관)", "prop"),
         "dungeon-fx": ("던전 빛기둥·철격자문·함정·바닥 데칼 16종 (천장광·횃불·물웅덩이·거미줄)", "prop"),
+        "village-outdoor": ("3대 마을 야외·해안 생활 소품 24종 (토리이·매화·꼬꼬장·염색통·사일로·돛단배·해먹)", "prop"),
+        "village-interior": ("여관·민가 실내 가구 & 고대 연구소 20종 (침대·다다미요·벽난로·푸른불꽃 용광로·푸라 책상)", "prop"),
     }
     for sub, (gname, grole) in SUB_GROUP_LABELS.items():
         tids = sorted(set(tids_by_sub.get(sub, [])))
@@ -1299,6 +1439,111 @@ def main() -> None:
                 "source": "bundled-default",
                 "confidence": "high",
             })
+
+    # ------------------------------------------------------------------
+    # 6b. Wave 3: 3-Village Modular `building-gen` Buildings (16x16 Tile-Hash Deduplicated!)
+    # ------------------------------------------------------------------
+    VILLAGE_GROUP_LABELS = {
+        "kakariko": "카카리코 마을 조립식 건축 4채 (임파 대저택·여관·만물상·산골 민가)",
+        "hateno": "하테노 마을·고대 연구소 조립식 건축 4채 (고대연구소·여관상점·염색공방·민가)",
+        "lurelin": "우오토리 해안 수상마을 조립식 건축 4채 (배지붕 주점·촌장 저택·수상 민가·어부 작업장)",
+    }
+    tids_by_village: dict[str, list[int]] = {}
+    bldg_raw_cells = 0
+    bldg_unique_keys: set[str] = set()
+
+    for bs in VILLAGE_BUILDING_SPECS:
+        village = bs["village"]
+        slug = bs["slug"]
+        ko = bs["name"]
+        btags = bs["tags"]
+        ddx, ddy, dw = bs["door"]
+
+        im = Image.open(TILEDATA / "buildings" / village / "assembled" / f"{slug}.png").convert("RGBA")
+        why = OG.refusal(im, kind="structure", context="bundle")
+        assert why is None, f"ObjectGate refused building/{village}/{slug}: {why}"
+        w, h = im.width // T, im.height // T
+        krows = []
+        for ry in range(h):
+            los = [-1] * w
+            ups = [-1] * w
+            for rx in range(w):
+                cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                if cell_is_empty(cell):
+                    continue
+                bldg_raw_cells += 1
+                # Top roof overhang row is passable+upper; ground door/stair cells are passable+lower; body is solid
+                is_roof_overhang = (ry == 0)
+                is_door_step = (ry == ddy and ddx <= rx < ddx + dw)
+                is_pass = is_roof_overhang or is_door_step
+                prio = "upper" if is_roof_overhang else "lower"
+                cell_sha = OG.pixel_sha256(cell)[:12]
+                dedup_key = f"{PREFIX}:bldg:{village}:h:{cell_sha}:{'p' if is_pass else 's'}:{'u' if prio == 'upper' else 'l'}"
+                bldg_unique_keys.add(dedup_key)
+                tid = alloc_slot(
+                    dedup_key,
+                    cell,
+                    PASS if is_pass else SOLID,
+                    prio,
+                    {
+                        "label": f"{VILLAGE_GROUP_LABELS[village].split(' ')[0]} 조립 건축 타일 ({cell_sha[:6]})",
+                        "description": f"{ko} building-gen 조립식 중복제거 타일. (3/4 관문 미통과 — 오너 면제 {W3_WAIVER_ID})",
+                        "role": "building",
+                        "passage": "passable" if is_pass else "solid",
+                        "defaultLayer": "upper",
+                        "layerBacking": "none",
+                        "tags": [PREFIX, "building-gen", village, "조립식", "건물", *btags],
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "fixed",
+                    },
+                )
+                ups[rx] = tid
+                tids_by_village.setdefault(village, []).append(tid)
+            krows.append({"tiles": los, "upperTiles": ups})
+
+        structure_kits.append({
+            "id": f"{PREFIX}-{slug}",
+            "kind": "section",
+            "name": ko,
+            "width": w,
+            "height": h,
+            "tileSize": 16,
+            "rows": krows,
+            "parts": [{"id": "door", "kind": "entrance", "dx": ddx, "dy": ddy, "w": dw, "h": 1, "note": "출입구"}],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{ko} (building-gen 16×16 타일 중복제거 조립식) — 3/4 관문 미통과 — 오너 면제({W3_WAIVER_ID}).",
+                "placementRules": "남향 출입구 아래 접근칸을 마을 돌길·백사장 길에 연결해 배치한다.",
+                "tags": [PREFIX, "building-gen", village, *btags],
+                "role": "building",
+                "repeatability": "fixed",
+                "layerHome": "upper",
+                "themes": [THEME_KO],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": 0, "dy": h - 1},
+                "access": [{"dx": ddx + k, "dy": ddy + 1} for k in range(dw)],
+            },
+        })
+
+    for village, gname in VILLAGE_GROUP_LABELS.items():
+        tids = sorted(set(tids_by_village.get(village, [])))
+        if tids:
+            tile_groups.append({
+                "id": f"{PREFIX}:village-{village}",
+                "name": gname,
+                "role": "building",
+                "defaultLayer": "upper",
+                "layerHome": "upper",
+                "tileIds": tids,
+                "description": f"{THEME_KO} — {gname} (16×16 타일 해시 중복제거).",
+                "placementRules": "조립식 건물 키트 단위로 배치하고 남향 출입구를 마을 길에 잇는다.",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+    print(f"[wild_frontier] Wave 3 village buildings dedup: {bldg_raw_cells} non-empty cells -> {len(bldg_unique_keys)} unique 16x16 tiles")
 
     # ------------------------------------------------------------------
     # 7. Render Atlas Sheet + Write JSONs & Pins
@@ -1362,7 +1607,8 @@ def main() -> None:
                         "2) 고원 지형은 45° 석회암 절벽 키트(rim 8종 + 2단 암벽 + 45° 사선 모서리 + 계단·폭포·동굴 입구)로 다단 지형을 쌓는다.\n"
                         "3) 담장·가시 목책·가시덤불은 위층(upper) 16-마스크 오토타일로 그리며, 나무·마구간·사당·시커 타워·대요정의 샘·다리·코록 퍼즐은 조립 키트 단위로 배치한다.\n"
                         "4) [Wave 2 지하·사당·동굴] 사당 내부는 wf-at-shrine-floor + 사당 벽·심연 16모듈 + 시커 에너지 방벽(16방) + 레이저문/승강기/컨베이어/도사 성소/퍼즐 20종으로 구성한다.\n"
-                        "5) [Wave 2 동굴 4종·폐광] 석회(wf-at-limestone-cave)·화산(wf-at-volcanic-cave)·용암류(wf-at-lava-flow)·빙하(wf-at-ice-cavern)·폐광(wf-at-mine-floor) 오토타일 위에 48×48 동굴 아치·광차 레일(wf-at-mine-track)·천장 빛줄기·철격자문을 조합한다."
+                        "5) [Wave 2 동굴 4종·폐광] 석회(wf-at-limestone-cave)·화산(wf-at-volcanic-cave)·용암류(wf-at-lava-flow)·빙하(wf-at-ice-cavern)·폐광(wf-at-mine-floor) 오토타일 위에 48×48 동굴 아치·광차 레일(wf-at-mine-track)·천장 빛줄기·철격자문을 조합한다.\n"
+                        "6) [Wave 3 3대 마을 조립 건축 & 실내] 카카리코(임파 저택·여관·만물상·민가 + 다다미·대나무 울타리·토리이·매화)·하테노(고대연구소·여관상점·염색공방·민가 + 돌포장길·석재목책·염색통·사일로)·우오토리(배지붕 주점·촌장 수상저택·수상 민가·어부 작업장 + 백사장·돛단배·해먹)와 실내 마루·여관/고대연구소 가구 20종을 조합한다."
                     ),
                 }
             ],

@@ -10,6 +10,7 @@
 //      광고하는 스키마만 느슨해지고, 실제 검증은 v1 레지스트리(runToolDefinition validateArgs)가 원래 스키마로 한다 — 받던 인자는 계속 받는다.
 // 실행기(scripts/lib/piAgentRuntime.ts)는 env.declareTool 로 실은 도구를 다음 모델 호출부터 선언하고, 이름만 부른 호출은 options.v2.lazyTool 로 이 사본을 찾는다.
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
+import { isParallelWrapperToolName, PARALLEL_WRAPPER_REJECTION_HINT_EN } from "@/ai/parallelToolCallUnpack";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { TILESET_REFERENCE_READ_TOOLS, TILESET_REFERENCE_TILE_CHOOSERS } from "@/editor/tools/tilesetReferenceTools";
 import { DB_UPSERT_TOOLS } from "@/editor/tools/dbUpsertEnvelope";
@@ -38,7 +39,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "lock_door", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
   "simulate_battle", "upsert_actor", "generate_character_appearance", "generate_battle_backdrop", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
-  "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
+  "get_opening", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
   // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
   "audit_terrain", "repair_terrain", "polish_terrain",
@@ -465,6 +466,9 @@ function loadableByDomain(names: readonly string[]): string {
 
 /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글(실행기가 v2 에서 «tool not found» 대신 쓴다). */
 export function unknownToolText(name: string, lazy: ReadonlyMap<string, PiToolShape>): string {
+  if (isParallelWrapperToolName(name)) {
+    return `Rejected: there is no tool named "${name}". ${PARALLEL_WRAPPER_REJECTION_HINT_EN}`;
+  }
   const near = [...lazy.keys()].filter((n) => n.includes(name.split("_").pop() ?? name) || name.includes(n.split("_").pop() ?? n)).slice(0, 6);
   return `Rejected: there is no tool named "${name}". Use a tool from your tool list${lazy.size ? `, or load one with load_tools{names:[…]}${near.length ? ` — similar names: ${near.join(", ")}` : ""}` : ""}.`;
 }

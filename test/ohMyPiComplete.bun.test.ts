@@ -7,7 +7,7 @@ const dir = mkdtempSync(join(tmpdir(), "rpgzzu-oh-my-pi-c-"));
 process.env.OPRN_OH_MY_PI_AUTH_PATH = join(dir, "auth.json");
 delete process.env.OPRN_OH_MY_PI_TEST_STUB;
 
-const { completeProvider } = await import("../scripts/lib/ohMyPiPiAiRuntime.ts");
+const { assistantToOpenAI, completeProvider } = await import("../scripts/lib/ohMyPiPiAiRuntime.ts");
 const { generateProviderImage } = await import("../scripts/lib/ohMyPiImageRuntime.ts");
 const {
   publicProviderStatus,
@@ -96,5 +96,30 @@ describe("pi-ai complete (real @earendil-works/pi-ai + mock fetch)", () => {
 
   test("지원 목록에 없는 모델은 다른 모델로 대체하지 않고 400 으로 거절한다", async () => {
     await expect(completeProvider("openai-codex", { model: "unknown-selected-model", messages: [{ role: "user", content: "hi" }] })).rejects.toThrow("대체하지 않았습니다");
+  });
+
+  test("assistantToOpenAI 는 Codex Responses 의 multi_tool_use.parallel 래퍼를 개별 tool_calls 로 언팩한다", () => {
+    const completion = assistantToOpenAI({
+      model: "gpt-6.2-sol",
+      stopReason: "toolUse",
+      content: [
+        {
+          type: "toolCall",
+          id: "call_codex_1|fc_item_9",
+          name: "parallel",
+          namespace: "multi_tool_use",
+          arguments: {
+            tool_uses: [
+              { recipient_name: "functions.get_opening", parameters: {} },
+              { recipient_name: "functions.list_opening_media", parameters: { kind: "image" } },
+            ],
+          },
+        },
+      ],
+    });
+    const calls = completion.choices[0]?.message.tool_calls ?? [];
+    expect(calls.map((c) => c.function.name)).toEqual(["get_opening", "list_opening_media"]);
+    expect(calls.map((c) => c.id)).toEqual(["call_codex_1_0", "call_codex_1_1"]);
+    expect(JSON.parse(calls[1]!.function.arguments)).toEqual({ kind: "image" });
   });
 });

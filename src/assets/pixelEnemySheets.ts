@@ -155,6 +155,23 @@ export const PIXEL_ENEMY_SHEETS: readonly PixelEnemySheet[] = [
   { resourceId: "generated-enemy-baram-dokkaebi", path: "assets/generated/pixel-enemies/baram-dokkaebi.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 180 },
   { resourceId: "generated-enemy-baram-ghost", path: "assets/generated/pixel-enemies/baram-ghost.png", cell: 96, grid: "5x4", motion: "float", idleFrameMs: 190 },
   { resourceId: "generated-enemy-baram-bandit", path: "assets/generated/pixel-enemies/baram-bandit.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 180 },
+  // 4대 장르 빈칸 증설 16종 (해적 군도 · 북방 설원 · 스팀펑크 도시 · 사이버펑크 도시, 2026-12-08 battle-gen gif20 + Claude Opus 5.5 검수 통과, 5×4 20칸)
+  { resourceId: "generated-enemy-pirate-deckhand", path: "assets/generated/pixel-enemies/pirate-deckhand.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-pirate-gunner", path: "assets/generated/pixel-enemies/pirate-gunner.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-corsair-raider", path: "assets/generated/pixel-enemies/corsair-raider.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-ghost-captain", path: "assets/generated/pixel-enemies/ghost-captain.png", cell: 128, grid: "5x4", motion: "float", idleFrameMs: 200 },
+  { resourceId: "generated-enemy-blizzard-wolf", path: "assets/generated/pixel-enemies/blizzard-wolf.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-frost-wraith", path: "assets/generated/pixel-enemies/frost-wraith.png", cell: 96, grid: "5x4", motion: "float", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-frost-knight", path: "assets/generated/pixel-enemies/frost-knight.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-winter-archon", path: "assets/generated/pixel-enemies/winter-archon.png", cell: 128, grid: "5x4", motion: "float", idleFrameMs: 200 },
+  { resourceId: "generated-enemy-steam-drone", path: "assets/generated/pixel-enemies/steam-drone.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-furnace-trooper", path: "assets/generated/pixel-enemies/furnace-trooper.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-bronze-golem", path: "assets/generated/pixel-enemies/bronze-golem.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-chronos-colossus", path: "assets/generated/pixel-enemies/chronos-colossus.png", cell: 128, grid: "5x4", motion: "stomp", idleFrameMs: 210 },
+  { resourceId: "generated-enemy-cyber-punk", path: "assets/generated/pixel-enemies/cyber-punk.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-cyber-drone", path: "assets/generated/pixel-enemies/cyber-drone.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-cyber-enforcer", path: "assets/generated/pixel-enemies/cyber-enforcer.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-omega-mech", path: "assets/generated/pixel-enemies/omega-mech.png", cell: 128, grid: "5x4", motion: "shoot", idleFrameMs: 200 },
 ];
 
 /** 3×3 기본 시트(공방·파티원 9칸)의 칸 좌표. 확장 격자(4×4·5×4)는 `pixelEnemyFrame(sheet, cell)` 을 쓴다. */

@@ -1,0 +1,2527 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-wild-frontier-wave3-2026-12-08",
+  "owner": "Wave 3 까지 진행 ㄱㄱ (야생의 대지 오픈월드 판타지 Wave 3: 카카리코·하테노·우오토리 3대 마을 조립 건축 & 생활 소품)",
+  "decidedAt": "2026-12-08",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-08)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Wild-Frontier Wave 3 확장 (3대 마을 building-gen 조립식 62부품→12채 16x16 타일 중복제거 + 4종 마을/실내 47-블롭 오토타일 + 2종 16-마스크 마을 울타리 + 44종 야외·해안·실내/고대연구소 기물, 신규 359 PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "629035131dc1b2776f7d737ac2372a0b96c627ee993ed09c7cdb1952e0a957da",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/coastal-sand-beach_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5455c995cb0543e228041845b0361718e388528a0b00d7131026529027d9eeac",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/tatami-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9d93219f2a34c2f5fa63a454958dfed375a36c145381aaca4b67ed0a1ce3b6ef",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/village-cobble-road_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e2dfde318caf092063066e71407900d08633383701e712e62d7467a5de1a5b22",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/village-wood-floor_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f4a3768e46b37b3a80e87fcc5c77d3b88e672c1295951a53869aca1390c64e95",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "387bc4c21825b62b6cf146a916fd5ada08bf838ecc4fd8933b3ea40d8f8f66fb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fc4f3d43f8375767f50790514cdf23f886da268c7d7c3ce412b19a3ccd7baa9b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d65f5c895f0cf4b5bb0221a621b264ad42b0dbea199a30df448689eff75cad9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dab2b0114753a65049bfad011a63079bb4af46bf1357bd1771926646ad6b507d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "29dbe264107fe858b973904a82c076437d3020cdde9a588744a484dd986c0e9c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d0fe169672e4ebdc40083fe1c25aa3b3f60ea44823e14f8e82acd4445f08af51",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "21e408651280234fdb7c0635a50123172997df468ba8c339f627974a10336429",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4a187dc9dd7e1690a5c65129f429b21ce4bc388d26cc0287f8f721f62a9a9950",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "de36e19fd32be791e79eb0c43c9f72d1521425fedf96650ac81b1edb50ea7f2a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4f3db0fa1384c5cbd9e4f5993851fa06e2a2f55694e7ba66a52425356a02acd1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f912799aee1b70458c9b89beb6b91d6d5dfd4dd67a46415397eb06bd86cff672",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "54eb62c26039b1987e6bf0e3195afc2b5ffbc07e823ac4344793306224112a77",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f88e9136a97ea2bdbc32ebd0c4170419012c5537557eeff7d82cecb03239fd31",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "99ff814538b4802f0e7fe74d06e5128f2b818bd2dfd400f8e11fc157ab1ed885",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c400fdad19958381f91a4124a439e5e1cc061de82fe4f21f8a795fb5b03dee22",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a8d2a3d6ff720994497ad729d31896ef58dc946fbd7191d79d8e7dc0d98c732f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7d0c248da18f2590bc0e2620e75cd7aeebc36c011c16aaab2801fcaa77d9253a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ae1495d9e1c01194bc378bc6c25e4733d80e53afcd156e6f6afa22170bc1cf4c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "312a7a03cc4d6e7877f9f70679809a6ca07465008fbc9a39141d83e8a7550fbb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "974e54ead306dffbf64bb4a9eda34798fe5d16d7945f94d26e7c1da6c774c8d1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2c80c26725c03893781c19ff5de0db83b71ea8315aaa101fa28c69c3e3cb7f04",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67cbb36ea3538977430126dbf74ea8a5ac3dc18233d41a495d8cff8a8f67fd05",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3252a3487c8033bd0805a0cdeebc7efb731f7d53f2de780790d54e1e8194705a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7146282b41f696489bb54c12eed7d6953c02fd893fe5999f0187181abb2d579f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3e73061a0dbbdfbfb3d32e937fc198592c912372f3971ee2099c9aff942d2af6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4605e4147c40417f6d5074a85cf15590708a401649453b667be46d17e8b793c5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4a7e30eb9e9c065610f9d49dc680f8fa83c0cc7d9981fd2278470f0f36355f1a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3340f992383d6ea288f4b144237b58ac58f79df4a0f78cce5ba2a68757e4abed",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9b5b3b2b413fab9bc56d33fbfaefc69757c6bb191f1adff6d138d275388f8afa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e36b80607043c60b9f6815582e4a5026e47356b69c1cdb1c65c8c3eb20261fb3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "24c5eb79faa946b8dd1812d5dfb50f71e787c98fb64c015ec165c29fb909ab71",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "74998b46a463806eb9863993004cb01309e734b1c4e4078ae97ecf18d813012f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fc257583c10829b9703ac829da77d53505c9bb868134f80392199f5a19a3f944",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "24c95920d0a7f8c8137638f7906cab3b39d3ffcb9c01e4092f8c70e35691cabe",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7153233b58fd093d58730ad19416169dd244a8a2133cd884a7ad785d28aac4d3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "786b0623200e74bd02ce5f16eca50620c5f2cd393b83fe60b91de281e17ac4fc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5dc00dab962d995ba8d62771c6d3fa2f165c30e342d2ea064288b1b9b1b166a2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "69c872714236728bc8660b68079da9d6454526db8ef1be4d7062cc003411f255",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "97fbc74513a0ce2ee79880bd38f348675018d85f4f06f4e58444a13e95c67fe6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3f5e61da199072c9e9bc35eee525cd751da3d8ff142689b91d66c4b70ab71a02",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c3842a19f9cbc780792ca2364079712f5b020b13ad5d057bf99503a45848c91a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cbdc4524c66d21f22d06e11f65e13d3cc1a3e9111f014bdc3f48e878e55efe89",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ee65788f96fc2612c0aebcc8243182cb6bc54f5573b9eb9128a4688e3ad7a3b4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ec34a0a2805e8a20bde272ee24a3a881cb578986a33f47c1ead8770f4ab37309",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ccfb4bda5316a56fca7e088cd21d2dc8a1138215a777f0e97cd32547692382fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "17a395a0277059fc6ba647341be5232d5657339a4192daf08dfa7ea2e7b41608",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "512d6f8aeeca8d10b25c9e57aebf7f5c42d60685212dfb60f28ee00c2a0ee5a8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/outer",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67f0ca0dc4f34c54a9e44975f00018f2307dd4327c5e2d70e62c7789d7f0fdb8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "223fd1e8ee968b687ef51289d7f7760b5502bff267f820d6a9d0ce10254447ac",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d29956d98a538114f5dbcfaa9f42f30a3ff2a74f95466c3da51768653e1a7665",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "73d6dcb83ea2ec29c74f91877bd0d4fe1cb1e2fe6b1265f0a8cb06ca6b5238fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/coastal-sand-beach/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "57a30b14e030b087dd8acd991959d20e51de6118818057b1eb0075cc93737188",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8909fca45c65bb445407b8bfeb2df3c186159acc1b05e40b477be26f7189e513",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b3a9f8dd781937eb0c341d6f09588f2e4ff0aab5f05bf0a7c6dfbceb33678be5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4b50d678f7e5ad69b90a61cdcd00f3a0bffbdc747c498ae6f147b74061399f50",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "679fca836c4b48d513f5c4759802d5ebef7948a917382a7ec42a376e159eeb74",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b806b46a2e3c33f076fe22f05bbf4e2e91b7d08bd1391af35cb4af34478b393f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a4a93de67d56fece0022853acb6c04794c5f2368c289443f2ea926f782dda7d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a7634fb29121cd3572339bcdbefdb7cba34e805b2e0ee972138b89dba416f3cb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f5192ea00e51d5207f34a18aba1e6d3947acb4c71b0e9c954ece93bc08bd61bb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "039275c5c00ee05172564addd5e948587bb446bde68fb7f2afd7c2e45bc3a53c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2a6ef515b98ac04f9de18a61ab964277db3b901f2e7307ddbe4aedba63e807ba",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "30b4d0350ee4a021a108c4684bc789bf3ac4271e24afa8623424ffeb57e66ba6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "352fc9be24133d14518a06a5f35007e2d97c18ce26100e2f6b12d5a6e5fe0c42",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b8f6facdaa8da896d531b6664793eb61224568240c1bd05081b386da918a3677",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ffa8710bbcdc499803aa4fd2673bbe0d80f62ebe65f38b4f204469df0f1495db",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b4fbd046690be3179e281a140f35d264b4654df6e72ebc079223e8d1a3ef2874",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3287c8e18daa4275b3954c348a45f1c12661963a7d9018f556aed32ffdd1bde7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e96a7358c552878d9d9525ea0063c2c0111841e05c720f9287bc831ba37545c2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "41731a9a8527b34b35c10d6c0bbc77f3059772706b2c72452f84f36f41f51102",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cbf466d1e40dc105f5c1cbbd9f94654acbcea950760f90ed4559ca1503b8bf34",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85bf3b140caabb88e042733fd4c0fb2b0e67e5fc218946229aab047ac8df85d1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9ada9fd2338085b1ae081a1889eef046d56f2103aa7be0290600462c7204a118",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "40495df81a7b55d2bd497c3a5b7171700c7ee42145e2b00bde32b12fa513ce64",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "40cc3a3fbc87a651247402e7d4b470e20926bebaa5ce0fea029f4cd34c00922c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "31670f777088b49656926164f4678d4676430ec49e67b1854c4a462cb175591e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "54e28457e8cd20e6628b0b8766ba71049cc8f58ea98d8aede391c83c21b56731",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b9d684bf8ccc6b0b11c1637492ac0b6ac583c711f35b24156217d8f0b49049fb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e47e50f26beb0e365bb7415ea15b439da974f3e85fb67cde4ae6ddbea7b5ef06",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4fc9a940800fa0bde86fba5488c87437e4f515f5c1e3eef58d8cacfe7b51056d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c5751f72b38e791fca424108030db8c95f50eae59fba7c8df610321781a08740",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "72e6115a236961a1a344512faff48dd95a4a51adb4ace0ab8ba5153ae9f0f486",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "09ba2616c443a4fc2d7dd0cecf631847480f397c5e50bab99c5b62ca047524ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a5184efe96f0be546b75feb9be81a09511861d1520cda32baa73d274e22deceb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7636293730d8214c43ced7c779c6d2cbcbfe6b9859a26a3508119bb0d79c6024",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aea0fdf4ced92f07a03a6452a66026c123da7b42bb13366e4a98a33cab6d2638",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "18e5042262f7773f8c6de5038c215220a10a7b6138b61fae14e6609cd743d184",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "04ffbb7eb39acbed18de316870d4afc2cd5eb7771e8cfe58e23d0f7035bed4ad",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7a427531d2c8a09096b13ab289e967252240acdbda2af9b29ffc2c14f876f8b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "450205cb859db2c74be524a52cad37a865b66d1aee828271d7c44f4e23c0420b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ad23b80ba151d2a9763c2de34c0b4b4beaeecae415780b6722c355172fce55a3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "050bfb087b4c51c44a64801350f0763e8b5d0554426f683fb07bf3c37b8c45c9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "96d54250869e868d9dadbf718ea498488060a6b72cdf52604429ef71d7153af7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b9ba4e278fd65531f3d00d3efa7c5182c406a8e279972716be0467b9b304a170",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "75232397207e8f28e0a1d7c5c68e79db12de78331b22dfe737a71c11ad496fd2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "90681d0077ac5c3879cb6a05dd1f2623f7bfea28948c34430993fac6214f81f6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7d0e01dae6fa9e8ab495d694e71ee67710d4669d5b7b2e4b1b326af0f4ecd155",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5baed47d357aea90111da7da11dbcb7e9561e25003f55c2084e922be7723d80e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0cec9b453d7f142647f717a5b2c0ccb2faff83e88eb882d80db6755d37c5bc7e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "42d0c5dac087f87c53077108d2bc6265eaa3b0d0696cdc799121f86a3de6235e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3cbc09064956fc96ace3f73b923608f922e205f6d72f665318368089abfdccf0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "88434b04e9046d0092661f618184e35aaf6ca5e997f46d3760e1e3352fdc6dcb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/tatami-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "16e9d2f97cd786c047c73fb3c54cab646ddfda61d765c11d54858d93648409e0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9b76db9beef7d8225fa6d32afe0196396cd65543bd1d5e9fac8726f80310dc87",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "496ad00cb14543ea015727d2b45c96353b5db36ac1acc8a890a42a9e31486270",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "beeaf0dc9bfb2f2860ee416f3d35185725a790d5bf202d76f0474b4a78752dc4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c334548eb37de77944cee1e640017f5d4cf27229ed31d2a2ff11d05c59d12d19",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d3c8108797dfa61e48e7f0ff109c91220db6e7df2dc3abc4e3dfd65bdd687627",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1dc114d3dfb158dd29d38cc502e4f9a5c1dde2c703ab95bdaabb961176ee6a36",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a2b5de2dd7ed254eb8e36b764ba392fd9964271da2e4cd3d46b0796a8db2edca",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b185a51cefff3daebc877cf0db5250707f7daddf08ff283ef1906557905d65fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "90c2c8e25b324fda1541f52e2b95cabcea9e1148f1c4eae1ce45353c30d05742",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5b93329c9a082688fab1b1de1882f4177f87c81294260da95492cfffb5519d06",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "078d621a5705f379ef3767e4f7d33c4a12525c0449868999b2755bdbe40e9c0f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5ef623ead83fd3e69a81c50c2d319287c87da537688175b66d2ecbd7e6e2bdb3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a6f03d0a7f819c557222c553af887c9137cd9dd643a6ffbe5c22a98ba3175f64",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "70abfe80f6a40fb00127b8e9e0296612a12a5839cf5c67fe496b804b7e520fcf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a6565598f60d93aaf32d72f724c120b1d5a54457cf232ff33018dc784254e5d7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f6ee11b6baf24b85133a25963422c7e9096883fd2b651086700c82c289b81dc0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a037173c369ca0658380c78019a3b614ba181bde605f7baefb2788b76f18942b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "00d3f224c49da679984a14ffbc6c40da07e1ed58b837cc089784cc846a00a981",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3f7f940bff7ee4981d853a79c90356cd782e6d404e20622c773b7b4767e06841",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e05c25872036d313749017a90bded5310941f76427665e6990d1b3fe64652c7f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a96083d8db8b0ab2c121f0cf85792941b29ce7c76b2df5be4f507d807c67b7be",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f167599bdda3eef004411611770bb12d368b88bd4655141a65e03d84f4663e13",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "265d990e3323418f79d37c5a7735093ed5c9c6abd4dfce8f71542316e94ca4f8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e3a79acf0fa6330620e8fcb775ce787e9864967bcdc13addab5ebea1878e5d38",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0858d6d510cab38265fe4426c0ef4e826127ad5abdaf2a0f8a6051a6980eb44c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "24fc088795a631fccffbe6f3329623213aefd82ad18734edd27991bba08b616e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7a8031cf341a11454a2cc5a2fd66ed121fbf64ee9c4e13bda73a69db33adbf89",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0fd3c53018af175ac569c5e1715069ab2e8e8bc5c7aa4be8a495a7bf874c9f4b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a7d5bf3dbd47be6bcec7be20c865612fc6614b708bbc27c3967061d8ae72c4f1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4a4c22913c6166deaed170b15918aff344a1a18bc193c09e3dae939e4a7bf25b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3270ba6640ad15e8034949670c47200d9350b818b946935951958bffebd2a069",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "21ab7350a83eaa74cb468e1d0275b62573222addd342b555b04ed98639c5f8e1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "76a8c8b26f8df8698ec47f27527a23910b8306414140074ab01ab0f671465956",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8299f027d9c7d0ecdf3da3a8abea049d03990fc61f872c768c5f740d6a09b0df",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e50018f6a82d23da425940ff5ce046c05b2e3a4c17b76cff259ada0d6212fa4a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5ba7d6c84add07f511b8c0b85847fc3266d2834c7738fec63e6c91281f407dd4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2c623906beddc92b4780fc87d60587365f5073a82c18964903e5001ad1db580d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "402795b3447620f14a5f5069ed334b864ce47fc17087a528fe530bbc1cb1fcbd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1efb3f42ca7e9b5944304de8a257db047f4e24bef440e530b397036a7ce604e3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "98b57c645921c1d87e8252ec76b73b7a0bce48079d906f901a40c9edbe15745a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "13fe55cc62dff68725dc7af8f87664e82a0ab5d42d5f8c6afcfcfc143e74f1bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7b2b499155dac6e9ccd9022402cc81736d90567e550ba6bc14265e225caa04b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "319e3d05f89076b3270bc86b318073ca10556fa76adc81d4c895164429c4e91a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "80439cc3a30958b688ed9bb576b486bdd154351123fc4d0f6777fc37ad82edf0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0301aa5666e384936e9dccdd7e87b4c2d733abf882ad2454be7ddb19b8d9ef8c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "54299cb94515bc800837fdc92cccdd4cc61ece951c734d8193336add5be3c098",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a5b3dc782adbe98ec000091c9560c7fd770c63a1090279393832254e9885bd5f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "517ed13f93a660f4596b1167cc4bc8f5407a6146bc0b0fbaf8a39d5fcfbc1fe7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5d22a5aafb567771746a73f85cf5aae06cff269665d04946c71647c028cac981",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a8e303b6dccfa42594d74e8ab9f9254730ba79aa5c81cf6da372674b61546238",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-cobble-road/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0dc346b51b6d651813a7a301288376de89f342210775471f72bf8fac7c4eddad",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "be565c6df686d2579e811081d86ddb9f7c5730acbc5d683072593e8d04af4220",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c81a4ecddf5c3ed60dadae7b4f1a3ac6525ad8f6ab42ee59f02bd67b760f3aa7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ec99ba4f542145552a8516675d2b82173a17577bdc1c4b706f0fdba74f340fe0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1a68244e84e02e286900c631caf2d65ca44a3a1466e81c5fb233f3c648ca450a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c33585f33cc5653ac09eba3d90d3f8864f14504d54f297867caf2db6d39c5d06",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5dd9bb0d7282dfdfefaba62b895f907b41d9efeb319916709299f8f8244e8f95",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8378afcc8e64c1fc4ca40457530d32e33fbdf0cb892de05b79a7405c3a43002a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dda6be127644e06a8d5d01b3fb9289361eaf1f5ddfb22ceac0fb827315bf98ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e2563b01db85878928a1d3397e84c694344775ba876a15b794469d903364f495",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fe7c49f1bec60035e2e3949d106ffc05bb9d17cb78e5a05bf2db33e3d02a323c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "08238d14805dd7d64fd3676c2cf5cdc5a031a942d3b5ab2baf9672510d7a7e69",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5bd01996f3ee8b4dbb84ad4c71c5f43610365447b4dd82beaae25c1bcea97352",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c4044aa831e4b0576118822a55ada6b17af54cacb6f41692480cf947d0c7c695",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f669ebac9d653183520937ded6845a0181ed78bed9a68e379738f03d034763e4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "089a2fa4ec1db034f77755a783f05b06d108f002df9f6f3112d236f63be61d3a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "09e35db1a54b8c53836717b168d26ef1937ea6e5ba90b48ce5921c8a2fd34f22",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f691121919da8612e64d14696ece518f828cb7b353cc30f2924b4edcb82145d2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a22c1cd060c5fbd3fd69c8d2c812c10278c0d171418c7f5861092fce2669301d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c21b3f4c8c83a800020f79933783cdfb567d541a4e3a3d80cc180dbc453f859d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "30cab925dddd1f7c7eb3eb75a860e7e56c1027ded041b3bc61df14b3e17c829e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a07e7ff4d3efeb6f37b91100c22602f9f5359a6d7cca371b89974c8c52e70c6b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "003bfd834dd5199b566a54592215bbfe2171d0e12e53b39093209eca02db8d79",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f41685d5b3a60e5a5684b8150e4f6f74c537457d2b8e1dc58c1ce322a880a8ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cd6a2a955c931bf7fc570ea47401da907a56365146fbe64bd0ead21790a7cad4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a6afd8a71f1229498d64aeed841076096c67c879413d5a98e5206f78267ab225",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "72afe20dfdd5c0dfd9d4675dcfdcd874a1a77c9d967886c5e162950092ed1016",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d70734de57ee1db560a1f1b90bf72ce472a7b61bd76648a2238cf21bdf542149",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1b1c4fc15d8823079ba687b2c5f7ce9166ae6b28b05d8056b1337ce33e53e075",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "707b6078b8e5f21ec9d0a0c6f8da6e49e03fbfa5993ebfd4f95a6ea8a4104390",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "449751c615fcd411c4784295f785ba78f20bbf2a94f3aba179f30c45f8a10b1a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb079a39c05b3c1a917258281d5f079c1b8b9bddc1f7de40ce3cdfc88b50d9a3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "673b6661b6011315c6b51552a46740ae05e5552cc7358884b4b4d232768848fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dc165384743bc56a49df347475eaf28536a270e5ce069223a75959da92199315",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b5ee5e8655e0a5309304993354a3a65f92053b91f9653d6738673ac93d66c798",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5682f84e8eebab320dcdc76711b0b49dc986b49a372285cf6234ffc94b493e1b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dd9df79d8525b5caed346764572337b73e0e51383c775f4ee1ab0ef7806511d1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5a80ce33934d7026f25f8fce104261787c19bd6d90aefb969d366cfdd3bd3e5d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cb40107e17a0699e838d7fab335f4b3dd8b484a92e8f8417aa255e94bea7be68",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8314708fd6abb904d6da8f417dafe4128896d1c26444616162a7c6be1cfe886a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "52441fa0d2d1ff3c5cfed00f7d4846a71d48299335bb308df7ff3c8993d1d664",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2ad639ca8069e13668706397b6e3cb3c04ccc24bc20c76fdffddff01c6f54e98",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b07af2f983dcde6b5404ce2bce6d9035a7f7ea6dee646fc0646cc966107814a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3fb182e46501f76e4b6c48415bd848d8b3c977453e83fa26786fab96089211aa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b6e1782516db7f5ee521d49d9465353d7f7c4d0932aa87820adcfd72f3528714",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "812313f5901ba3ff89e9c491671b579e2fda81a4969ff03858a9a25ec592df53",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fdb0522f38ec0ff5e11bb4c4ac17067b007b559a3a673342138b12899e8944c9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5f368696f6886221d08400693339eb780e10a97f11847a8b5742b0651709fb24",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ab9fd1837223aa928264d24e15f9ca06e71e20e7ba41d9f8a3caab4b28e1cba7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2a15ba177dd7288249bd6e8971e5c40615670944518cf4c56bcced3a924bacfc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5380f8763c845e99409d188569d7a015f705b4b52720195a250337b4391c5c2e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/village-wood-floor/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "00bc950691051a3ac06bb195fd7cf2bec1338a4716f53321ad6be09093b147b9",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b9e51fc4d1e4e2a00fd07e075d91aa7e095aef6245b8080a23de92dc530fe4c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7adacee547716a17744d928b4b369d2a4ffe46eb08d0f2a94a0c2e9e1895949",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9855c7fe052ffabfa7770eb2a1f90dadf54f80653a3cd3a11b067165651da780",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6064ee6c4c3933f68670423e722c6763e8efb89142bad47aa02dc2d60778daf5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e9b7fc712754acdae23b3f6b66f7128d1d7ca0b844236bdcdd41a1e833e960d3",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "41d474e7ad730b04befe837fdb7e285e3e466a468b9959763ff8ee2428dddbcf",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "40650c6249b0b24b4c4ef1a78d673c83def468bc160eb6f34c1cbbff99aa9f01",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "21ee711193e9edcdf7aa1a1baa7657a4bf53626ed07fc22b7b141d47315bacdc",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b5aba28314adae18c788d40b5481f54d8a8b7d05e447b958b67d46113585757",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4868793a1a94f3255ae3bcfcd9a91d74b668bd1820d71456b97b0da2634be773",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "59931f257c8d397e56f5b32f16b83b9e92d4dec86c7ab65781c8045b76939b5a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "884999d492641c8c58681fbf9530aadaf77b2578748bd6c2ad9f5e76bf627962",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ea26262bb0237b5049e5df3a582d508d775b54533995e0152ef4a4e2ffef15a6",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f614f63b94fa024862f4e173c874b298074769aa4e0ed937dd97cb43e77a14f4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ab0cc6b55c985f1bd616e8f6b7dae35cbf29137c9f95bb6fe29d621a2b287ac0",
+      "kind": "structure",
+      "label": "wild_frontier/fences/bamboo-village-fence/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "06791dae1190ee58c9d3be438d0dd5a1d135f8907797875f58a343acd2a30517",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d083a1369b1a40670f49d8a20d8df7a7e73596fe27aee031c1d18dbcc0d82996",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7961ff0f4400b000a9ccf3e92aa341b156882a110c06fd383413f959f3ec9ffe",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2f1aff28ca0167ca6c1e7c08d14adb941c90107fa7e0154c0491164d7df27f07",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "61c65b4eeb1eab18052b180b755045c527dd0968e8e12c8e5510bd6e528c65e4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2e61845b9152a953ba11a391f2fec50a72b491aa7ec21f73e3e12f1277fc866d",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "626bc5312bf02c6446443911c3c6d3e3d2face8c66bb6e524cf687609b3168be",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d96840c6785c84ffe72f31b5759c22ccddb0efab3865b2804042fab8ad085ab3",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7d0f000e210aca374e75e2a9d8597ae3ccc336758f59616dd86ebf14bad1ef8",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2f4eb9e878bbf052f94991ed53fbd1de83749307248656ab56c49da00a93e038",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4ddf980ac8890d06870abe6188f2ad5c04fa5e97c9b762234b77add2fd5f927b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "efef46bc3f44f5f1d1dc6478a3f3fad34592a976d301a93f0ebddb55b7c609ec",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "193e8af3859b3324d03a46bb72d3b3885d0db5dc6f80fb2ed05e4530cdaf7089",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b0f7c4ca8f855e62400b6750470e4eb712bec3239f436a11d2863f8655e68877",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67015813c5b633e1764a41bb3d5083ee4f25d8323d5980dd0d7af0bdd3192fd6",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fcbb44032c06bea01d4e6942d5dc67861e2ba271e3089606f3f5f390c7a8dcdb",
+      "kind": "structure",
+      "label": "wild_frontier/fences/white-picket-stone-wall/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1bba67007967a2a78a9d23fa8a9df0ed9f646e7836a53f8d64bc2639523e2cdc",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/kakariko-torii-gate",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "92816218ff6f243b86829cea9cff477c22c0ea492e7ec917bd159f8a90c1f41b",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/stone-lantern-toro",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0f7c146e2de32ffa8c4a02e0603afcdae52c8db9c146b2834bf6fcbe4f64c179",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/cucco-coop-pen",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f0fde182c16d8904208f027bfeefd1f43575e94e3c88a8015555c8f902dbdd7",
+      "kind": "organic",
+      "label": "wild_frontier/props/village-outdoor/plum-blossom-tree",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d86c9654a00e14baa81136d1c20668cede7e1f884e57af6a4f7dc53b799c0636",
+      "kind": "organic",
+      "label": "wild_frontier/props/village-outdoor/carrot-garden-bed",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "407c719209ea38bf1b31218f591984aa396edc72a9b0f9e7bb77c8cd4751015a",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/wooden-waterwheel",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "751b2fa89eb28692a3423b9c419bf0cd600a91cc8b5535407cc685caf35b4032",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/bamboo-shishi-fountain",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9bc14671a9e503cc9e5a4f8b322a899b29b35ea9e911d6adf51e6dcc464b1057",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/kakariko-parasol-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cc7b273f1d99815519144ee5d84dfcbde172ca78333ca7c22b5cb9025af67c59",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/hateno-dye-vats",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b71c76d44a9613d0ab0ed0607fbff97ce5c40cad0257a7eacf9760c6e73a754a",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/farm-grain-silo",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ad3677c49841692d36c13a0f30d13e5433e0c6c888a55e7797c931c04fa24e5a",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/apple-produce-stand",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c7913401012df47d68855247c197e99b5348cbb6653c74b8e4f5e7f37d17fb51",
+      "kind": "organic",
+      "label": "wild_frontier/props/village-outdoor/flower-planter-box",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "167f4092879085e07f7e9121c1d782e33c094bed8793a1d5b78b28294143ba15",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/village-street-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "65c07744407ee23a5fe1e6c29a5d8b407b6fca2c496299ac9c7fee09268e3fab",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/farm-scarecrow",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7be451de93c7963ef847410c9666a5a579bdce2f5029b399d0e7d63dcf6fa9af",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/stone-village-well",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "768dba59d55f108a534647618c44917f326fde74fcf6b7d83e816697072b1dd6",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/village-notice-board",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c534c7d89160a1d3069762b244756c50229ce0bb13c5518859ff5dfb921f46f9",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-outdoor/coastal-sailboat-moored",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "33d58aeebfd0db7c881993a91ed3b48a046b00dc6afd2f07bfefe3a8892d04c3",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/palm-hammock-set",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f386dbdb0d7be3d6a43e4e2ec03483222f53306e571c8c1a232614fac7bf159e",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/drying-fish-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3c18cd4af462f4bad5bd64d60d0fa6474c329698c5d58600967536defc1f1f4b",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/fishing-net-buoys",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f9f9f7867eee5bc9b93e53e70e0e77c283941aee5acf4b94d39c24a658f5084",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/tropical-tiki-torch",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a9fb61f5eff8b2b46e0c2d34ceb7372d5fce9fb3ca2c4e620ff71ea0df701c04",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/surf-oar-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f6ce517b23b3d0e0c38765a41424ac2e2b06cba42e92db8a0598d221efea4af7",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-outdoor/beach-bonfire-pit",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3ba3e2ac0c3cca0ff2f7e0cf5832dbef0fb48a39952ba95cded1aae74db5fea9",
+      "kind": "organic",
+      "label": "wild_frontier/props/village-outdoor/coastal-shell-coral",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "08926835eb26da1195db840f321d6c2429a652dfa398f174a96a8d8cf8239a3f",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/inn-quilt-bed",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8c49232581a6256b485782f642414248b2e6e598a028879b55cf6c9944bb3371",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/kakariko-futon-bed",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "87bcd91920c704658fee9cf31690c14d53270c69c14a80e258eff39eb0b59a6d",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-interior/hearth-fireplace",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c1f48de1ae37fca88549a616ea78db35fc6e84fe0481bf5509fff626be9b0c58",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/inn-reception-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "86736276ec730f97baf1cfdf1de0f6c8bff3e01158c55810aeeef17b71296014",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/oak-dining-table-set",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "94754aa8f53508cecd5bd8a6d06019536cfb82386b9536875be8e7417a59b93b",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/tavern-round-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a08db61efd53fe3978034f6b98157b13d44353bdf77737c5492723580892d885",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/wooden-bookshelf",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ae0b45d3627e42c7ae49a27dfe087a8230fb7bddb168f614dfcd45a638a7d886",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/kakariko-scroll-shelf",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "416cf2c8a684b64a5d8d6039c3bf54254fe6d6656ad0a480e6cd6ea27527e799",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/wall-weapon-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ba3757ef7fe9c4874d5e130498b82b90baed971caeb9e07ecd837792b94f49de",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/cottage-cooking-stove",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b4c1ab09bf6ba637c26761ff9820cac03da3481ad6258a9662ee05109cd3839a",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/shop-display-counter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "20439d955c19efd304d002fe4db7915fd5cb32126880105f1b3fde534f7f1b14",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/wooden-wardrobe",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3bc18df6f6b566c58c19fbfd3260ec044f4b0057d0b5cad3d4f835205cf7a045",
+      "kind": "organic",
+      "label": "wild_frontier/props/village-interior/woven-village-rug",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1972fde13dfcaa85f32b1264668d11873be79609f529f9f31633d026a0e51915",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/wooden-stool-chair",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "61cf113a85da0d8c3a0e70f618921691cb20cbefa19664a85fc82007a8bce743",
+      "kind": "structure",
+      "label": "wild_frontier/props/village-interior/ancient-lab-furnace",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f26f08a82c06a199c9c3c16433167fff8d0a7f9b1642e264d8a512253ce465e3",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/purah-research-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1dc4089a5c378d3267a10dff42411c17253cb9a74c56ae4960af6b7cbf1d37e2",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/ancient-blueprint-board",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0728deb0f5d84537e1f369ff6d7cea2380286ad4cddb57706b08cc955213c9dc",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/elixir-alchemy-shelf",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0cc2f05752278f05dac89c6585ab11d1629bb9737931b4e8f32f72895ca807d9",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/dye-fabric-loom",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "381fccffba74be16856efc928cb62f5a6e967b81309eee2cdb61572009b7b924",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/village-interior/sheikah-guidance-pedestal-mini",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "99b526f4bb62ae6dc78f03b24179228e654e5d2ffdaf0d7bb7e309ef79e44c83",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/chimney_topdown",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "89524d88c3e0259cc24120b6682bdea009ff3abb32803b335ccfa393dd91e453",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/cottage_door_bay",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d264d93743adbb5064263d5c36165b182f22a1c3c333fd48dcda6d922d35561b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/gable_front",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2a77652239a4a8093e3a541b524c10587ee8423b3c3a412cb10932b45e270a3e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/gable_slope",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "538fd6ba40c6131a3f963d15882d474ffe445bbb3cb06a7596534494cc3bd893",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/gable_valley",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "974372e694a764d08fb0d5844222d72b0840e6118610f615bf4be24d1b66f242",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/grand_portal_oak",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0dbe55f191a72efddc30e1e57c3086567e5d7c246bddf2f5f5765eeb49fbb697",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/lab_sheikah_dome_roof",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ab772b4a7ccf80d610435a0d665eaf497140d55f4dcf411268bd451e7dc24556",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/porch_column",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "25d3c826bbcf7b8e0b7447436c12cc71d3deade87090fba12debf9b2914f71d6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_slate_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b08569c7f893a025dcd2d5898a9f43f1068674cb0440596fea31db656d19059c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_slate_m",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "87d4f67044fe1b0d7eed43cf6e4dc2b6e06ff8bf17d08ffe4e1fe0845d5f7196",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_slate_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "17ca82de0726f1c7067d0bd1563be3ef186819a704a820d65e9b965cfc6bb2c7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_terra_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f2046545ef9af23b4a39fcbac523882afb360aac5baa05ac7e321edb2d79b9dd",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_terra_mA",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6f7f57711853f724116c7e3c58a2a844b3d49653855eec47110b9ca9c7e88445",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_terra_mB",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ec3d53ac5340773d62243fba2db883796a4bec6d7be3ae77230a58eb2e828f64",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/roof_terra_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "aa3797c947fa67513aab6261fd702d3d0605cb5352b5670298cc54bf969283cb",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/shop_awning_bay",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ffd9a0ad9ad0e9d76c4ca05e1de9102a6220ee2116802572e13f90881df40a71",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/terrace_stair",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "66f4c496a4d6035a900068e0acda6fb71c3a787c2b446217164f9080e62afb97",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/wall_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "665a35e701278a475677827996599e792fe00627223a79a6d03009a5f3320994",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/wall_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3b57f2a1cf4cc497ef33e4f1531c3effeb25770b38c79c522ade4ac6660e54bf",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/wall_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bd7edccd4a9df3df8081d247419bf08d21381d2ce36e6863781cd0397986edd0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/parts/wall_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d2903ec39c8154f64a48b28c85c0b50457249e409e9e8fbf3e83b5a54042b089",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/assembled/hateno-ancient-lab",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "422be941c1163b7a931d9ca92bb50251cfc6ced3b96e2500545a40795336996e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/assembled/hateno-dye-shop",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "5545852309d4124cbb0fe99fe19e56cb2c476c5e662ad22591e9bead39adb5dc",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/assembled/hateno-house",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "24fabc07c3a4e8df843029cd50befdfcbed98d4e6a0f05831384ff79d8991405",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hateno/assembled/hateno-inn-store",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "0be2901cdd1a78f5e1ba4ad529ec925fb5c5317cdd7f1f02b5e06537d80134a2",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/eave_lantern",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "57493a7bd534c3f3114cd2fc12f19385efe2e3673e3c664dab9ddcb800297da5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/engawa_deck_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d3e6dc665ab3a5d31abb63fcbbd8898e485c6abc9466ae22f478c6c9a18222cf",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/engawa_deck_m",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bfba5dffd2f96ae4eaaa9e4d6dc89c64968546bfbae40b9352b74a0c66ee5f9f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/engawa_deck_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3cde4c0ba0758ced8d3aec3389690c63da9c23a93a37b809de24e1644a9df24b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/gable_front",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5377c4c608aaf374b570d967d3d938d28901e033f656a511982b7b427e438bbd",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/gable_slope",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ce43d7a3ec84527d8270e03ff06385e1b64fb5c52f6f9f6154f331a62f6523e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/gable_valley",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ce2b6526dc25aec2473e7e8acc107ad87fab1e712783af93431c016e8ab453ca",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/grand_portal_shoji",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e46f9bf8e4f189705be97c4b82098c06d5a954782f9ac4b4a090092f3f3ed2be",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/porch_column",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "36606f04ad3b57c91f6368cd3575a3849fb5d728dd717537c17a058becf56ac8",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/roof_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2a586a96643d00fc2081e92fb07cefccce3b7c9213551213da2164bd3bbe9733",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/roof_mA",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "24284c47404868ba734ebba60019f16c1c059fc35fbd496123aa2fd1eb239091",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/roof_mB",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "389172261779c240c698e19ff994ab1478b9b3246045f32084903c31f5903709",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/roof_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5e32eada835f4f9673b3e18b6fe5dc90558ef01bc88e70ae6f1d8daf7a8c812f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/roof_ridge_crown",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4ebf42fd43803b8b511369a4e212c03d392f4135fdcae4858fc10283d987204e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/shop_noren",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "30efbbaec9d40a9242ac0ed6d8f7cb1b61b00fe6de3cf500945f6386fa5b7518",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/terrace_stair",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "063b1dd67e39bea9e574b8d6127f2ed72259762275d35bf207a4017b41d3428f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/wall_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ba135164e837aca8e8450ea09143b3d69af048564fdec4f12e9d8c4cb362a6c4",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/wall_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c73ec6dcf71295b682ab5451b0f6ba216f26ac1812dc1ee8cede7b7035abbbab",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/wall_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6dc9bc9fffab11992cecab2f48849fb1a805c5d322732965f6837427aad8e039",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/wall_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "92a92ce0a0dc53259eb5698b244ef2685b1c5d0a4afaacd04cbfc9d54254c8a6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/parts/window_shoji",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d086081dce516b62d36145f0b33dc79222e415fa72b371f115e1219a1b8fba44",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/assembled/kakariko-cottage",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "27f168361aa8ef09b2dd2f9610e2e241d2c0248e3ac252a96123009a16223425",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/assembled/kakariko-impa-manor",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "480a31b53e258e3c8898b9aebb6852acdda7700c3765e83ca533ac78e452875b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/assembled/kakariko-inn",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "7c0ae6077379e61ca0581e0d4c7ed27349af947c7f40269906a444e890028422",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/kakariko/assembled/kakariko-shop",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "da58bfce7eb4be09a031b3ec8ae91fb860e6e71b03b6f6b750aa2dd60eb56333",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/arcade_fish_rack_bay",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5e7d744552e33bad7d0995a64edcc0f1afc7b40c7a16fdf56c3e62e4c642d36e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/boat_hull_roof_crown",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d3a19331529e024f06a79b30a6b08d30130ee1cbe1a34698c9077eafc3795aeb",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/deck_veranda_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a65c6a21530cc08361f8fec300045696e81ca6e0a0edf2cd8ba052a9c234f7ba",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/deck_veranda_m",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7b67a8a141dd68b4db1c3aeccf9841995632bf97a2fbf93b86c00072a3d3f092",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/deck_veranda_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "030e6743429bb7c90f31c80a47775cb8950509abfa05484591f2fbb7c2ce86f5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/gable_palm_front",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "60b7b519fbe5ec33f532217e43c5c9a8dfaddccf9a4f0f05c54ca343ec57d3b7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/gable_palm_slope",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5d50c515c81bf1044540960d3eda7ec8ae67851cb968957601b151aa26107a9d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/gable_palm_valley",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9dab7e6a3aa6e4d73c31e785b33e3824fd28a57676a431fb43edb0cb1314b8e6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/porch_column",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4d10442cd2444c79a287c232afa6b12377ed18b9aaf8002b75decf5f9e170fd9",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/ramp_stair_overbite",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cb1c13d258a244a541b20e4d7450ba6b1a7b66b1d27327ca0b9f472680f77ec3",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/stilt_piloti_bay",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0907e268554541b0eee4d8f9e02a75707cd2fc9481e6f15c05af8c94fdbfccaf",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/thatch_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4943552fa4c21fe4528260fca505aa75fd656e5fecf5a532e3eaa6a704f88a75",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/thatch_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9edef8bf3665b383fc7796954d2feba9448d33a085b176acdfe8fff07bb2700b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/thatch_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e098c08f0a7bf1a49aeae161a029358a4eae6c34b00c5dc6bc2c239c4687e9b2",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/thatch_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2593ea442415d5bdc804a8d44f2fc69da7da0d4971d26db7f5c6f9b979fd8852",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/tropical_door_portal",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "56b3d8ee335754aaa0ec4588882737c6148574bf9e6e07c6351641096a22afd1",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/wall_bamboo_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9e251a289a08279ea62cddfe22d91bc52daf05e281c8f8960906080a70bbff6c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/wall_bamboo_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "37e51aa9578f59fad72a86b71a3537611f8ec6f68d398406e30ea87f24d4f060",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/wall_bamboo_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4bf229abd775ab9dcdf0ca539224f22e4f2c78921eb487e60674c5eba773d3e5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/parts/wall_bamboo_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "60554125ae48b8133d440c9d2935122c6d647f189cd5e490a2b2a2a4252d0e45",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/assembled/lurelin-boat-tavern",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "e26ffbbbf350cd76f8035abd978ce4d85e361a72f1f5786e7c4102a898d0d4eb",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/assembled/lurelin-chief-pavilion",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "fa05fa46179ceece095347c6890274c1ac0b7cf7b01253150c9f103dea48c953",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/assembled/lurelin-fisherman-lodge",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "caf5dc30771f6c675ff6a29ea1e35f081a128ba15a42e2b58ba5dabc513ee2e7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/lurelin/assembled/lurelin-stilt-hut",
+      "width": 80,
+      "height": 80
+    }
+  ]
+}

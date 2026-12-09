@@ -1,0 +1,159 @@
+{
+  "code": "J13",
+  "slug": "j13_ramen_izakaya_sushi",
+  "nameKo": "라멘·이자카야·스시·야키토리·오코노미야키",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j13_b01": {
+      "title": "라멘집(라멘야)·식권기·카운터·육수솥 (10)",
+      "items": [
+        { "id": "jp-j13-ramen-ticket-mch", "nameKo": "라멘집 버튼식 식권 자판기", "w": 2, "h": 3, "formClass": "A", "brief": "Classic cream-and-red Japanese ramen shop entrance meal-ticket vending machine (shokkenki) with rows of illuminated colorful dish buttons and coin slot." },
+        { "id": "jp-j13-ramen-counter-rd", "nameKo": "빨간 L자 라멘 카운터와 스툴", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned classic crimson-topped Japanese ramen shop wooden counter with three round stools, steaming ramen bowls, water pitcher and chopstick box. NO people." },
+        { "id": "jp-j13-ramen-noodle-vat", "nameKo": "라멘 면 삶기 솥과 테보 체", "w": 4, "h": 2, "formClass": "B", "brief": "Stainless-steel ramen kitchen boiling noodle boiler steaming with five hooked mesh tebo noodle strainers and hanging ceramic bowls." },
+        { "id": "jp-j13-ramen-broth-pots", "nameKo": "돈코츠 육수 대형 들통 2개", "w": 3, "h": 2, "formClass": "B", "brief": "Pair of towering simmering stainless-steel tonkotsu pork-bone soup stockpots bubbling over heavy gas burners with long metal ladle." },
+        { "id": "jp-j13-ramen-noren-red", "nameKo": "라멘집 빨간 노렌 출입구", "w": 3, "h": 2, "formClass": "A", "brief": "Vibrant crimson Japanese ramen shop doorway cloth noren curtain with crisp white brush calligraphy hanging beneath timber eaves. Open walkthrough, NO people." },
+        { "id": "jp-j13-ramen-wall-menu", "nameKo": "나무 패 라멘 메뉴판 벽면", "w": 3, "h": 2, "formClass": "A", "brief": "Warm weathered cedar ramen-shop wall lined with vertical wooden menu plaques (shoyu, miso, tonkotsu, gyoza) and price tags." },
+        { "id": "jp-j13-ramen-gyoza-grl", "nameKo": "교자(군만두) 철판 찜기", "w": 3, "h": 2, "formClass": "B", "brief": "Compact stainless-steel Japanese ramen-shop gyoza griddle sizzling with crisp golden pan-fried dumplings, metal lid and soy/chili oil bottles." },
+        { "id": "jp-j13-ramen-topping-bar", "nameKo": "차슈·맛계란·파 토핑 쇼케이스", "w": 3, "h": 2, "formClass": "B", "brief": "Countertop chilled glass prep showcase holding stainless trays of sliced chashu pork, marinated soft-boiled eggs, bamboo menma and green scallions." },
+        { "id": "jp-j13-ramen-lantern-rd", "nameKo": "라멘집 입구 빨간 대형 초롱", "w": 2, "h": 3, "formClass": "A", "brief": "Glowing tall red oval Japanese ramen-shop outdoor akachochin lantern hanging beside a timber corner post." },
+        { "id": "jp-j13-ramen-water-self", "nameKo": "셀프 얼음물 정수기와 컵 선반", "w": 2, "h": 3, "formClass": "A", "brief": "Compact Japanese ramen-shop self-service chilled water dispenser station with stacked blue/clear plastic tumblers and tissue box." }
+      ]
+    },
+    "j13_b02": {
+      "title": "회전초밥·에도마에 스시 카운터·수조 (10)",
+      "items": [
+        { "id": "jp-j13-sushi-hinoki-cnt", "nameKo": "히노키 스시 카운터와 네타 쇼케이스", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned pale hinoki cypress traditional Edomae sushi bar counter with glass refrigerated neta case displaying red tuna, salmon, shrimp and wooden stools. NO people." },
+        { "id": "jp-j13-sushi-conveyor-ln", "nameKo": "회전초밥 벨트 레인과 컬러 접시", "w": 4, "h": 2, "formClass": "B", "brief": "Japanese kaiten-zushi conveyor-belt sushi counter carrying colorful red, blue and gold plates of nigiri sushi and maki rolls along a chrome track. NO people." },
+        { "id": "jp-j13-sushi-conveyor-tb", "nameKo": "회전초밥 박스석·태블릿·녹차 탭", "w": 4, "h": 2, "formClass": "B", "brief": "Modern conveyor-sushi booth table with touch ordering tablet, hot-water matcha tap, green tea tin, pickled ginger jar and cushioned benches. NO people." },
+        { "id": "jp-j13-sushi-fish-wall", "nameKo": "스시집 한자 생선 이름 나무패 벽", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional Japanese sushi-shop wall decorated with vertical cypress fish-name kanji plaques and a framed blue ukiyo-e sea-bream print." },
+        { "id": "jp-j13-sushi-hangiri-tb", "nameKo": "스시밥 나무 통(한기리) 작업대", "w": 3, "h": 2, "formClass": "B", "brief": "Sushi chef wooden prep station holding a wide copper-banded cedar hangiri rice tub, bamboo uchiwa fan, gleaming yanagiba knife and bamboo rolling mat." },
+        { "id": "jp-j13-sushi-aquarium-lv", "nameKo": "스시집 활어·도미·전복 수조", "w": 3, "h": 3, "formClass": "A", "brief": "Illuminated cyan-blue glass Japanese sushi-restaurant live seafood aquarium tank housing swimming sea bream, flounder and bubbling air stone." },
+        { "id": "jp-j13-sushi-noren-navy", "nameKo": "스시집 남색 'すし' 노렌 출입구", "w": 3, "h": 2, "formClass": "A", "brief": "Crisp deep-indigo Japanese sushi-bar split fabric noren curtain printed with clean white crest and sushi calligraphy. Open walkthrough, NO people." },
+        { "id": "jp-j13-sushi-sign-lantern", "nameKo": "스시집 입구 나무 입간판과 백등", "w": 2, "h": 3, "formClass": "A", "brief": "Traditional Japanese sushi restaurant illuminated rectangular white standing box-lantern sign framed in dark cedar." },
+        { "id": "jp-j13-sushi-plate-stack", "nameKo": "회전초밥 색깔별 접시 탑", "w": 2, "h": 2, "formClass": "B", "brief": "Neat tabletop stacks of colorful price-coded kaiten-zushi plates (red, blue, silver, gold) beside a capsule-prize return slot." },
+        { "id": "jp-j13-sushi-private-rm", "nameKo": "고급 스시집 좌탁과 초밥 배(후나모리)", "w": 4, "h": 2, "formClass": "B", "brief": "Lacquered low Japanese tatami dining table centered with an extravagant wooden boat platter (funamori) piled with sashimi and nigiri, flanked by zabuton cushions. NO people." }
+      ]
+    },
+    "j13_b03": {
+      "title": "심야 이자카야·아카초친·사케·생맥주 (10)",
+      "items": [
+        { "id": "jp-j13-izakaya-counter-w", "nameKo": "원목 이자카야 카운터와 생맥주", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned warm aged-cedar Japanese izakaya bar counter with glowing wood stools, frothy golden draft beer mugs, edamame bowl and small plates. NO people." },
+        { "id": "jp-j13-izakaya-sake-wall", "nameKo": "일본주·소주 일승병 진열벽", "w": 4, "h": 3, "formClass": "A", "brief": "Dark-wood backlit Japanese izakaya liquor shelving crammed with 1.8L green and amber glass nihonshu sake and shochu bottles with white brush labels." },
+        { "id": "jp-j13-izakaya-beer-tap", "nameKo": "생맥주 2구 탭 서버와 조끼 잔", "w": 3, "h": 2, "formClass": "B", "brief": "Gleaming chrome Japanese izakaya twin-spout draft beer dispenser tower resting on a steel counter beside chilled glass beer mugs." },
+        { "id": "jp-j13-izakaya-horigotat", "nameKo": "이자카야 호리고타츠 좌식 회식 테이블", "w": 4, "h": 2, "formClass": "B", "brief": "Cozy sunken-floor Japanese izakaya group dining table spread with sashimi plate, karaage chicken, beer pitchers and warm cushions. NO people." },
+        { "id": "jp-j13-izakaya-oden-pot", "nameKo": "이자카야 사각 황동 오뎅 솥", "w": 3, "h": 2, "formClass": "B", "brief": "Warm steaming rectangular divided brass Japanese oden simmering pot filled with daikon radish, konnyaku triangles, boiled eggs and chikuwa fishcakes." },
+        { "id": "jp-j13-izakaya-menu-wall", "nameKo": "벽면 가득한 붓글씨 단자쿠 메뉴", "w": 3, "h": 2, "formClass": "A", "brief": "Aged plaster-and-wood izakaya interior wall covered in dozens of handwritten vertical cream and yellow paper tanzaku dish strips." },
+        { "id": "jp-j13-izakaya-bottle-kp", "nameKo": "단골 이름표 붙은 보틀킵 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Neighborhood Japanese izakaya wooden bottle-keep cubby rack packed with half-full shochu bottles wearing white paper regular-customer neck tags." },
+        { "id": "jp-j13-izakaya-crate-st", "nameKo": "맥주 궤짝 야외 간이 테이블과 의자", "w": 3, "h": 2, "formClass": "B", "brief": "Authentic Japanese alley tavern outdoor makeshift table made from stacked yellow and red plastic beer crates topped with plywood and mugs. NO people." },
+        { "id": "jp-j13-izakaya-taru-sake", "nameKo": "이자카야 입구 대형 사케 술통", "w": 2, "h": 3, "formClass": "A", "brief": "Decorative straw-wrapped traditional Japanese komodaru ceremonial sake barrels stacked two-high with bold red-white crest labels." },
+        { "id": "jp-j13-izakaya-noren-ent", "nameKo": "이자카야 붉은 초롱과 노렌 입구", "w": 3, "h": 2, "formClass": "A", "brief": "Inviting Japanese tavern entrance framed with dark indigo rope/cloth noren curtain and a glowing crimson paper akachochin lantern. Open walkthrough, NO people." }
+      ]
+    },
+    "j13_b04": {
+      "title": "야키토리(닭꼬치)·로바타야키·야키니쿠 (10)",
+      "items": [
+        { "id": "jp-j13-yakitori-grill-lg", "nameKo": "숯불 야키토리 꼬치 화로와 후드", "w": 4, "h": 2, "formClass": "B", "brief": "Long rectangular Japanese yakitori charcoal grill glowing with orange binchotan embers, neatly lined skewered chicken negima and overhead steel smoke hood." },
+        { "id": "jp-j13-yakitori-skewer-c", "nameKo": "꼬치 냉장 쇼케이스와 타레 항아리", "w": 3, "h": 2, "formClass": "B", "brief": "Yakitori counter glass chilled skewer display filled with raw chicken/leek skewers beside a glossy dark-glazed tare dipping sauce crock." },
+        { "id": "jp-j13-yakitori-stand-tb", "nameKo": "타치노미(서서 마시는) 원형 탁자", "w": 3, "h": 2, "formClass": "B", "brief": "Compact tall Japanese standing-bar (tachinomi) round barrel-wood table topped with highball glasses, yakitori plate and bamboo skewer cup. NO people." },
+        { "id": "jp-j13-robata-hearth-cnt", "nameKo": "로바타야키 화로와 긴 나무 주걱", "w": 4, "h": 2, "formClass": "B", "brief": "Traditional Japanese robatayaki sunken sand charcoal hearth surrounded by skewered grilled fish, fresh vegetables on ice and a long wooden serving paddle. NO people." },
+        { "id": "jp-j13-charcoal-bincho", "nameKo": "비장탄 숯 상자와 집게·부채", "w": 2, "h": 2, "formClass": "B", "brief": "Sturdy cardboard and wooden binchotan white-charcoal box beside long iron tongs and a soot-smudged bamboo fanning uchiwa." },
+        { "id": "jp-j13-yakiniku-table-gr", "nameKo": "야키니쿠 숯불 매립 테이블과 덕트", "w": 4, "h": 2, "formClass": "B", "brief": "Japanese yakiniku BBQ dining booth with recessed glowing round tabletop roaster grill, hanging silver exhaust duct pipe, meat platters and tongs. NO people." },
+        { "id": "jp-j13-yakiniku-meat-cs", "nameKo": "야키니쿠 마블링 소고기 유리장", "w": 3, "h": 2, "formClass": "B", "brief": "Chilled glass butcher/yakiniku showcase displaying marbled red-and-pink wagyu beef slices, short ribs and wooden grade plaques." },
+        { "id": "jp-j13-yakitori-smoke-fn", "nameKo": "꼬치 골목 낡은 환풍기와 배기관", "w": 3, "h": 3, "formClass": "A", "brief": "Weathered back-alley yakitori tavern wall fitted with a greasy galvanized metal exhaust duct, whirring box fan and faint wisps of savory smoke." },
+        { "id": "jp-j13-izakaya-sign-lamp", "nameKo": "'やきとり' 빨간 초롱 스탠드와 칠판", "w": 2, "h": 3, "formClass": "A", "brief": "Yakitori alley entrance stand combining a glowing red cylindrical lantern and handwritten daily skewer special chalkboard." },
+        { "id": "jp-j13-motsunabe-table", "nameKo": "모츠나베·전골 버너 세팅 좌탁", "w": 3, "h": 2, "formClass": "B", "brief": "Low Japanese izakaya table with a portable gas stove simmering a brimming steel hotpot of cabbage, chives and tofu with ladles and bowls. NO people." }
+      ]
+    },
+    "j13_b05": {
+      "title": "오코노미야키·몬자야키·타코야키·철판 (10)",
+      "items": [
+        { "id": "jp-j13-okonomi-teppan-tb", "nameKo": "오코노미야키 철판 내장 부스 테이블", "w": 4, "h": 2, "formClass": "B", "brief": "Japanese okonomiyaki restaurant wooden booth table inlaid with a sizzling central dark steel griddle cooking two sauce-drizzled savory pancakes with spatulas. NO people." },
+        { "id": "jp-j13-okonomi-counter-g", "nameKo": "오사카풍 긴 철판구이 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned long gleaming black-steel Osaka teppanyaki counter sizzling with okonomiyaki and yakisoba, metal hera spatulas and squeeze mayo bottles. NO people." },
+        { "id": "jp-j13-takoyaki-shop-win", "nameKo": "오사카 타코야키 전문점 창구", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned cheerful red-and-yellow Osaka street takoyaki storefront window with dimpled iron ball-griddle, steaming octopus balls and bold shop banner. NO people." },
+        { "id": "jp-j13-monja-teppan-set", "nameKo": "쓰키시마 몬자야키 철판과 미니 주걱", "w": 3, "h": 2, "formClass": "B", "brief": "Tokyo Tsukishima monjayaki steel griddle table showing a cabbage-ring dote batter wall, tiny metal monja-bera eating spatulas and sauce pitcher." },
+        { "id": "jp-j13-kushikatsu-fryer", "nameKo": "오사카 쿠시카츠 튀김 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Shinsekai-style kushikatsu counter with golden deep-fried skewers on wire tray, stainless dipping-sauce tub ('No double dipping!') and fresh cabbage bowl. NO people." },
+        { "id": "jp-j13-teppan-condiment", "nameKo": "오코노미 소스·마요·가쓰오부시 선반", "w": 3, "h": 2, "formClass": "B", "brief": "Compact wooden teppan condiment station holding dark okonomi sauce jar with brush, red-cap mayo bottle, green aonori shaker and bonito flake tin." },
+        { "id": "jp-j13-octopus-neon-sgn", "nameKo": "입체 빨간 문어 타코야키 간판", "w": 3, "h": 2, "formClass": "A", "brief": "Vibrant Osaka Dotonbori-style playful 3D bright-red cartoon octopus wall signboard mounted over a glowing yellow takoyaki plaque." },
+        { "id": "jp-j13-taiyaki-iron-st", "nameKo": "붕어빵(타이야키) 주물 틀 가판대", "w": 3, "h": 2, "formClass": "B", "brief": "Warm nostalgic Japanese taiyaki street-shop counter with hinged black cast-iron fish-shaped waffle molds and golden red-bean taiyaki lined on a cooling rack." },
+        { "id": "jp-j13-okonomi-noren-ent", "nameKo": "오코노미야키 노렌과 주걱 출입구", "w": 3, "h": 2, "formClass": "A", "brief": "Festive warm orange-and-brown okonomiyaki diner entrance noren curtain paired with a decorative giant wooden spatula plaque. Open walkthrough, NO people." },
+        { "id": "jp-j13-grease-floor-mat", "nameKo": "주방·철판 앞 미끄럼방지 고무 매트", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a dark perforated rubber commercial kitchen anti-fatigue drainage floor mat." }
+      ]
+    },
+    "j13_b06": {
+      "title": "규동·우동·소바·카레·정식집(쇼쿠도) (10)",
+      "items": [
+        { "id": "jp-j13-gyudon-u-counter", "nameKo": "규동 체인점 카운터와 생강 통", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned bright orange-and-wood Japanese gyudon beef-bowl fast-food counter with round stools, red pickled ginger jars, shichimi spice and beef bowls. NO people." },
+        { "id": "jp-j13-soba-noodle-stone", "nameKo": "전통 소바집 맷돌과 나무 반죽판", "w": 3, "h": 2, "formClass": "B", "brief": "Artisan Japanese soba noodle-making showcase table featuring a turning grey stone buckwheat mill, flour-dusted wooden kneading board and long rolling pin." },
+        { "id": "jp-j13-udon-self-line", "nameKo": "사누키 셀프 우동 레일과 튀김대", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned self-serve Sanuki udon cafeteria stainless tray slide lined with golden shrimp/vegetable tempura baskets, tongs and green onion bowl. NO people." },
+        { "id": "jp-j13-curry-shop-countr", "nameKo": "일본 카레 전문점 은그릇 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned cozy Japanese katsu-curry bar counter displaying silver gravy boats, steaming curry rice plates, red fukujinzuke pickles and brass water pitchers. NO people." },
+        { "id": "jp-j13-teishoku-deli-cs", "nameKo": "대중식당(쇼쿠도) 반찬 유리 진열장", "w": 4, "h": 2, "formClass": "B", "brief": "Retro Showa taishu-shokudo diner glass self-pick side-dish cabinet holding small ceramic plates of grilled mackerel, potato salad, rolled omelet and spinach." },
+        { "id": "jp-j13-tonkatsu-fry-cnt", "nameKo": "돈까스 전문점 구리 튀김솥 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned warm cypress tonkatsu shop counter featuring a gleaming copper tempura/katsu frying vat, golden crispy pork cutlets and shredded cabbage bowls. NO people." },
+        { "id": "jp-j13-shokudo-table-4p", "nameKo": "쇼쿠도 4인 원목 테이블과 정식 쟁반", "w": 3, "h": 2, "formClass": "B", "brief": "Clean homey Japanese neighborhood diner wooden table set with two lacquer teishoku trays (rice, miso soup, grilled fish, pickles) and chairs. NO people." },
+        { "id": "jp-j13-soba-noren-indigo", "nameKo": "소바·우동집 쪽빛 노렌과 대나무 발", "w": 3, "h": 2, "formClass": "A", "brief": "Refined traditional Japanese soba shop entrance with deep indigo cloth noren and rolled reed sudare sunblind. Open walkthrough, NO people." },
+        { "id": "jp-j13-unagi-grill-win", "nameKo": "장어덮밥(우나주) 숯불 굽기 창구", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional Japanese unagi eel restaurant street-facing glass grill window showing lacquered amber grilled eel skewers over glowing charcoal and rising steam." },
+        { "id": "jp-j13-food-sample-shkd", "nameKo": "대중식당 정식·돈까스 밀랍 모형장", "w": 3, "h": 3, "formClass": "A", "brief": "Illuminated Japanese diner entrance glass display cabinet displaying appetizing plastic food replicas of katsudon, curry rice, omurice and ramen with price tags." }
+      ]
+    },
+    "j13_b07": {
+      "title": "패밀리레스토랑·말차카페·도시락가게 (10)",
+      "items": [
+        { "id": "jp-j13-famires-booth-rd", "nameKo": "패밀리레스토랑 빨간 가죽 부스석", "w": 4, "h": 2, "formClass": "B", "brief": "Classic Japanese family-restaurant (famires) bright red-vinyl diner booth facing a light-wood table with hamburg steak plates, water glasses and push-button call bell. NO people." },
+        { "id": "jp-j13-famires-drink-bar", "nameKo": "패밀리레스토랑 드링크·커피바", "w": 4, "h": 3, "formClass": "A", "brief": "Self-serve Japanese famires unlimited drink-bar station with soda fountain, espresso machine, colorful tea-bag boxes, ice bin and mug racks." },
+        { "id": "jp-j13-famires-salad-bar", "nameKo": "패밀리레스토랑 얼음 샐러드바", "w": 4, "h": 2, "formClass": "B", "brief": "Chilled stainless-steel Japanese family-restaurant salad & dessert bar filled with fresh lettuce, cherry tomatoes, corn, pasta salad and fruit jelly bowls." },
+        { "id": "jp-j13-famires-register", "nameKo": "패밀리레스토랑 계산대와 장난감 매대", "w": 3, "h": 2, "formClass": "B", "brief": "Unmanned Japanese family restaurant front checkout counter with POS terminal, breath mints and colorful hanging kids' toy rack beside it. NO people." },
+        { "id": "jp-j13-matcha-cafe-cnt", "nameKo": "교토풍 말차 파르페·다과 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned refined Kyoto-style dark-wood & bamboo matcha dessert cafe counter showcasing vibrant green matcha parfaits, warabi-mochi and ceramic whisks. NO people." },
+        { "id": "jp-j13-pancake-cafe-tbl", "nameKo": "수플레 팬케이크·과일산도 테이블", "w": 3, "h": 2, "formClass": "B", "brief": "Bright modern Tokyo cafe round wooden table set with tall fluffy golden souffle pancakes, strawberry cream fruit-sando and iced lattes. NO people." },
+        { "id": "jp-j13-bento-shop-window", "nameKo": "동네 도시락가게(벤토야) 픽업 창구", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned cheerful neighborhood Japanese takeout bento shop storefront window with colorful photo menu board, warm pickup shelf and stacked bento boxes. NO people." },
+        { "id": "jp-j13-onigiri-showcase", "nameKo": "수제 오니기리 삼각김밥 유리 진열대", "w": 3, "h": 2, "formClass": "B", "brief": "Warm cedar Japanese specialty onigiri shop glass display lined with plump nori-wrapped rice balls topped with salmon, tuna-mayo and umeboshi." },
+        { "id": "jp-j13-melonpan-truck-s", "nameKo": "갓구운 멜론빵·크레페 푸드 카운터", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned cute cream-and-yellow Japanese street food-cart kiosk window displaying golden crusty melonpan buns, mini oven and pastel awning. NO people." },
+        { "id": "jp-j13-wait-list-stand", "nameKo": "맛집 입구 대기자 명부 스탠드와 의자", "w": 2, "h": 3, "formClass": "A", "brief": "Japanese restaurant entrance wooden podium holding a clipboard waiting-list sheet and pen beside a neat folding waiting stool." }
+      ]
+    },
+    "j13_b08": {
+      "title": "심야식당·업소용 주방·설비·식자재 (10)",
+      "items": [
+        { "id": "jp-j13-comm-gas-range-6", "nameKo": "업소용 6구 대형 가스레인지와 웍", "w": 4, "h": 2, "formClass": "B", "brief": "Heavy stainless-steel Japanese restaurant commercial 6-burner gas stove holding a seasoned black iron wok, soup pot and glowing blue gas flames." },
+        { "id": "jp-j13-comm-exhaust-hood", "nameKo": "업소용 스테인리스 대형 배기 후드", "w": 4, "h": 2, "formClass": "A", "brief": "Brushed metallic commercial Japanese kitchen wall-mounted exhaust canopy hood with angled grease baffle filters and bright underside work lights." },
+        { "id": "jp-j13-comm-double-sink", "nameKo": "업소용 2조식 스테인리스 개수대", "w": 4, "h": 2, "formClass": "B", "brief": "Commercial restaurant stainless-steel double-basin scullery sink with high gooseneck faucet, green scrub sponge and wire dish drying rack." },
+        { "id": "jp-j13-comm-fridge-tall", "nameKo": "업소용 4도어 스테인리스 냉장고", "w": 3, "h": 3, "formClass": "A", "brief": "Tall gleaming industrial 4-door stainless-steel Japanese commercial kitchen upright refrigerator-freezer with digital temperature readout." },
+        { "id": "jp-j13-comm-prep-table", "nameKo": "업소용 스테인리스 조리대와 식칼 랙", "w": 4, "h": 2, "formClass": "B", "brief": "Commercial stainless kitchen worktable topped with white cutting board, chef knives, metal mixing bowls and stacked prep trays underneath." },
+        { "id": "jp-j13-comm-rice-warmer", "nameKo": "업소용 대형 가스 밥솥과 보온통", "w": 3, "h": 2, "formClass": "B", "brief": "Japanese diner stainless counter holding a huge commercial gas rice cooker beside a wood-grain electric rice warmer jar and wooden shamoji paddle." },
+        { "id": "jp-j13-comm-dish-rack", "nameKo": "식당 주방 라멘그릇·접시 철제 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Open stainless wire kitchen storage shelving stacked neatly with red-trimmed ramen bowls, ceramic donburi, lacquer trays and sake carafes." },
+        { "id": "jp-j13-comm-oil-soy-tins", "nameKo": "업소용 18L 식용유·간장 깡통과 미소", "w": 3, "h": 2, "formClass": "B", "brief": "Restaurant pantry cluster of shiny square 18-liter Japanese ittokan tin cans of cooking oil and soy sauce beside a white plastic miso tub." },
+        { "id": "jp-j13-comm-noodle-crate", "nameKo": "제면소 나무 면 상자(멘바코) 더미", "w": 3, "h": 2, "formClass": "B", "brief": "Authentic stacked shallow cedar Japanese noodle-factory delivery trays (menbako) stamped with crimson shop ink outside a ramen kitchen." },
+        { "id": "jp-j13-kitchen-drain-gr", "nameKo": "업소용 주방 바닥 트렌치 배수로", "w": 4, "h": 1, "formClass": "C", "brief": "Walkable ground decal of a horizontal stainless-steel slatted commercial Japanese kitchen floor drainage trench grate." }
+      ]
+    },
+    "j13_b09": {
+      "title": "먹자골목(요코초)·하카타 야타이·배달 (10)",
+      "items": [
+        { "id": "jp-j13-hakata-ramen-yti", "nameKo": "후쿠오카 하카타 야타이 라멘 포장마차", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned iconic Fukuoka Hakata riverside wooden mobile ramen yatai stall with glowing warm bulbs, billowing red noren, steaming pot and wooden bench. NO people." },
+        { "id": "jp-j13-yokocho-arch-sign", "nameKo": "먹자골목(요코초) 복고 조명 아치", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic warm-lit Japanese drinking-alley (yokocho) wooden-and-metal entrance arch topped with glowing red-and-amber signboard and hanging lanterns. Open walkthrough, NO people." },
+        { "id": "jp-j13-delivery-cub-box", "nameKo": "라멘·소바 배달 오카모치 스쿠터", "w": 3, "h": 2, "formClass": "B", "brief": "Classic green-and-cream Japanese Super-Cub delivery moped fitted with a rear chrome spring-suspended aluminum okamochi noodle delivery box." },
+        { "id": "jp-j13-okamochi-stack", "nameKo": "알루미늄 배달통(오카모치)과 그릇", "w": 2, "h": 2, "formClass": "B", "brief": "Silver brushed-aluminum Japanese noodle delivery box (okamochi) resting beside neatly stacked empty ceramic ramen bowls wrapped for pickup." },
+        { "id": "jp-j13-chalkboard-lunch", "nameKo": "점심 특선 메뉴 A형 칠판 입간판", "w": 2, "h": 3, "formClass": "A", "brief": "Wooden A-frame Japanese cafe/bistro sidewalk chalkboard signboard decorated with colorful chalk illustrations of lunch specials and prices." },
+        { "id": "jp-j13-restaurant-flag-n", "nameKo": "'영업중·라멘·생맥주' 노보리 깃발", "w": 2, "h": 3, "formClass": "A", "brief": "Pair of crisp vertical Japanese restaurant street nobori banner flags (one crimson, one amber-white) standing on weighted plastic water bases." },
+        { "id": "jp-j13-umbrella-stand-r", "nameKo": "식당 입구 우산꽂이와 비닐우산", "w": 2, "h": 2, "formClass": "B", "brief": "Compact stainless-steel Japanese diner entrance umbrella rack holding four clear vinyl umbrellas and one red folded umbrella." },
+        { "id": "jp-j13-salt-mound-ent", "nameKo": "식당 현관 액막이 소금(모리지오)", "w": 2, "h": 2, "formClass": "B", "brief": "Traditional Japanese restaurant doorway purification white salt cone (morijio) on a tiny white saucer beside a neat welcome coir doormat." },
+        { "id": "jp-j13-grease-trap-back", "nameKo": "식당 뒷문 LPG 가스통 2개와 계량기", "w": 3, "h": 2, "formClass": "B", "brief": "Pair of chained grey-white Japanese commercial LP propane gas cylinders standing against a concrete service wall with copper pressure regulator." },
+        { "id": "jp-j13-menu-ticket-wall", "nameKo": "유명인 사인 색지(시키시) 벽면", "w": 3, "h": 2, "formClass": "A", "brief": "Beloved local Japanese ramen/izakaya wood wall proudly displaying a grid of gold-edged white celebrity autograph shikishi boards." }
+      ]
+    },
+    "j13_b10": {
+      "title": "일본 음식·술·식기 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j13-tonkotsu-gyoza", "nameKo": "돈코츠 라멘 그릇·교자·젓가락", "w": 2, "h": 1, "formClass": "C", "brief": "Steaming red-rimmed bowl of tonkotsu ramen with egg and naruto swirl beside a plate of crispy gyoza dumplings." },
+        { "id": "jp-j13-sushi-geta-set", "nameKo": "나무 초밥판 모둠초밥·녹차", "w": 2, "h": 1, "formClass": "C", "brief": "Wooden geta sushi board topped with vibrant tuna, salmon, shrimp and tamago nigiri beside soy dish and green teacup." },
+        { "id": "jp-j13-yakitori-beer-mg", "nameKo": "야키토리 꼬치·생맥주·에다마메", "w": 2, "h": 1, "formClass": "C", "brief": "Plate of glazed chicken yakitori skewers beside a frothy golden glass beer mug and green edamame bowl." },
+        { "id": "jp-j13-katsudon-miso-tr", "nameKo": "가츠동 덮밥·미소시루·단무지", "w": 2, "h": 1, "formClass": "C", "brief": "Lacquer tray holding a hearty golden pork katsudon bowl, black-red miso soup bowl and yellow takuan pickles." },
+        { "id": "jp-j13-okonomi-tako-pl", "nameKo": "오코노미야키·타코야키 배접시", "w": 2, "h": 1, "formClass": "C", "brief": "Sauced-and-mayo okonomiyaki pancake beside a wooden boat tray of six hot takoyaki octopus balls." },
+        { "id": "jp-j13-sake-tokkuri-cup", "nameKo": "사케 도쿠리·오초코·오뎅 꼬치", "w": 2, "h": 1, "formClass": "C", "brief": "Ceramic white-blue sake tokkuri flask, tiny ochoko cup and a steaming skewered oden plate." },
+        { "id": "jp-j13-bento-box-tea", "nameKo": "마쿠노우치 도시락·녹차 페트병", "w": 2, "h": 1, "formClass": "C", "brief": "Open compartmentalized Japanese makunouchi bento lunchbox with rice, salmon and veggies beside a green bottled tea." },
+        { "id": "jp-j13-onigiri-karaage", "nameKo": "삼각김밥 오니기리·가라아게·계란말이", "w": 2, "h": 1, "formClass": "C", "brief": "Two crisp nori-wrapped triangular onigiri rice balls beside golden fried karaage chicken and yellow tamagoyaki." },
+        { "id": "jp-j13-matcha-parfait-d", "nameKo": "교토 말차 파르페·당고·호지차", "w": 2, "h": 1, "formClass": "C", "brief": "Tall layered green Kyoto matcha parfait glass beside a skewer of three-color hanami dango and warm roasted tea." },
+        { "id": "jp-j13-condiment-tray-j", "nameKo": "간장·라유·식초·시치미 양념통", "w": 2, "h": 1, "formClass": "C", "brief": "Japanese ramen-counter wooden caddy holding red-cap soy sauce, chili oil bottle, shichimi shaker and toothpick jar." }
+      ]
+    }
+  }
+}

@@ -21,7 +21,39 @@ export function projectWithRecordStates(
 ): Project {
   if (changes.length === 0) return project;
   const database: Record<string, unknown> = { ...(project.database as unknown as Record<string, unknown>) };
+  let system = project.system;
   for (const change of changes) {
+    if (change.collection === "opening") {
+      const target = side === "before" ? change.before : change.after;
+      if (change.id === "__settings__") {
+        if (target === null) {
+          const nextSystem = { ...system };
+          delete nextSystem.opening;
+          system = nextSystem;
+        } else {
+          const base = system.opening ?? { enabled: true, skippable: true, scenes: [] };
+          const nextOpening: Record<string, unknown> = { ...base };
+          for (const key of ["enabled", "skippable", "musicResourceId", "entry", "stage"] as const) {
+            if (target[key] === undefined) delete nextOpening[key];
+            else nextOpening[key] = structuredClone(target[key]);
+          }
+          system = { ...system, opening: nextOpening as unknown as NonNullable<Project["system"]["opening"]> };
+        }
+        continue;
+      }
+      const base = system.opening ?? { enabled: true, skippable: true, scenes: [] };
+      const scenes = [...base.scenes] as unknown[];
+      const index = scenes.findIndex((record) => recordId(record) === change.id);
+      if (target === null) {
+        if (index >= 0) scenes.splice(index, 1);
+      } else if (index >= 0) {
+        scenes[index] = structuredClone(target);
+      } else {
+        scenes.push(structuredClone(target));
+      }
+      system = { ...system, opening: { ...base, scenes: scenes as NonNullable<Project["system"]["opening"]>["scenes"] } };
+      continue;
+    }
     const current = database[change.collection];
     const list = Array.isArray(current) ? [...(current as unknown[])] : [];
     const target = side === "before" ? change.before : change.after;
@@ -35,5 +67,5 @@ export function projectWithRecordStates(
     }
     database[change.collection] = list;
   }
-  return { ...project, database: database as unknown as Project["database"] };
+  return { ...project, system, database: database as unknown as Project["database"] };
 }

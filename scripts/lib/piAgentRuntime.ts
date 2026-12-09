@@ -44,6 +44,7 @@ import { mergeMapBundles } from "../../src/ai/piAgent/mapBundle.ts";
 import type { PiProjectCheckpoint } from "../../src/ai/piAgent/protocol.ts";
 import { createWriterTool } from "./piWriterTool.ts";
 import { completeProvider } from "./ohMyPiPiAiRuntime.ts";
+import { expandPiContentParallelToolCalls } from "../../src/ai/parallelToolCallUnpack.ts";
 import { findRegionWriteViolation } from "../../src/ai/piAgent/regionWriteGuard.ts";
 import { mapRunRegion } from "../../src/ai/piAgent/mapRunLocks.mjs";
 import { guardLeadChat, resolveSplitConfig } from "../../src/ai/v2/turn/split.ts";
@@ -2483,6 +2484,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     if (event.type !== "message_end" || !activeAgentContext?.tools) return;
     const msg = event.message as { role?: string; content?: { type?: string; name?: string }[] } | undefined;
     if (msg?.role !== "assistant" || !Array.isArray(msg.content)) return;
+    expandPiContentParallelToolCalls(msg.content);
     for (const block of msg.content) {
       if (block?.type !== "toolCall" || typeof block.name !== "string") continue;
       if (activeAgentContext.tools.some((entry) => entry.name === block.name)) continue;

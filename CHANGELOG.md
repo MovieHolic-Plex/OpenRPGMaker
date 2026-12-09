@@ -6,6 +6,91 @@
 
 <!-- releases -->
 
+## 0.560.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+### 기능
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+## 0.559.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+## 0.558.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+## 0.557.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 16 Web GPT 5x4 battle sheets and Monster9-10 field sprites for 4 genres (#5836) (`ff2769a`)
+
+</details>
+
+## 0.557.0 — 2026-12-08
+
+### 주요 변경
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+### 기능
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J10–J12 (300 sprites, 3 store packs, strict append-only bake) (#5835) (`4131720`)
+
+</details>
+
+## 0.556.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+
+### 수정
+
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+## 0.555.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+### 기능
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
 ## 0.554.0 — 2026-12-08
 
 ### 주요 변경

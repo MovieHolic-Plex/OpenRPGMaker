@@ -1,0 +1,159 @@
+{
+  "code": "J10",
+  "slug": "j10_akihabara_otaku_maid",
+  "nameKo": "아키하바라·오타쿠·게임샵·가챠·메이드카페",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j10_b01": {
+      "title": "레트로 게임샵·소프트 진열·카드샵 (10)",
+      "items": [
+        { "id": "jp-j10-retro-game-shelf", "nameKo": "레트로 게임팩 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "Akihabara retro game shop yellow-and-wood shelving packed with colorful Famicom/Super Famicom cartridges and boxed RPGs." },
+        { "id": "jp-j10-console-glass-case", "nameKo": "희귀 게임기 유리 진열장", "w": 3, "h": 2, "formClass": "B", "brief": "Illuminated Akiba glass display cabinet showcasing vintage white-red and grey retro game consoles, handhelds and controllers with price tags." },
+        { "id": "jp-j10-game-demo-kiosk", "nameKo": "매장 게임 시연대 키오스크", "w": 3, "h": 3, "formClass": "A", "brief": "Bright retail arcade-style game demo kiosk with glowing screen showing a pixel RPG battle and two wired controllers. NO people." },
+        { "id": "jp-j10-bargain-bin-games", "nameKo": "500엔 중고 게임 덤핑 박스", "w": 3, "h": 2, "formClass": "B", "brief": "Red-and-yellow Akiba sidewalk discount wagon overflowing with bargain used game cases and a bold yellow sale price POP sign." },
+        { "id": "jp-j10-strategy-guide-rk", "nameKo": "공략집·게임잡지 진열 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Tall metal bookstore rack displaying colorful retro RPG strategy guides, gaming magazines and sealed collector boxes." },
+        { "id": "jp-j10-game-shop-counter", "nameKo": "게임샵 매입·계산대 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Akiba retro game store register counter with barcode scanner, buyback price board and stacked console boxes. NO people." },
+        { "id": "jp-j10-crt-retro-monitor", "nameKo": "레트로 브라운관 TV와 게임기", "w": 2, "h": 2, "formClass": "B", "brief": "Chunky beige-grey 14-inch CRT television displaying a colorful pixel-art title screen beside a plugged-in retro console and cartridges." },
+        { "id": "jp-j10-import-poster-wall", "nameKo": "신작 게임 예약 포스터 벽판", "w": 3, "h": 2, "formClass": "A", "brief": "Storefront promotional display wall plastered with vibrant JRPG release posters, countdown banner and pre-order cards." },
+        { "id": "jp-j10-trading-card-case", "nameKo": "트레이딩 카드 유리 쇼케이스", "w": 4, "h": 2, "formClass": "B", "brief": "Long brightly lit Akiba TCG shop glass display counter neatly lined with rare holographic foil trading cards in sleeves and price tags. NO people." },
+        { "id": "jp-j10-duel-table-mat", "nameKo": "카드샵 듀얼 대전 테이블", "w": 3, "h": 2, "formClass": "B", "brief": "Card shop wooden tournament table laid with two colorful playmats, deck boxes, dice and life counters. NO people." }
+      ]
+    },
+    "j10_b02": {
+      "title": "게임센터(오락실)·아케이드·UFO 캐처 (10)",
+      "items": [
+        { "id": "jp-j10-arcade-candy-cab", "nameKo": "일본 캔디 캐비닛 아케이드", "w": 2, "h": 3, "formClass": "A", "brief": "Classic white-and-blue Japanese Astro-style sit-down arcade cabinet with glowing fighting-game screen, pink/green buttons and small stool. NO people." },
+        { "id": "jp-j10-arcade-cab-pair", "nameKo": "오락실 대전 아케이드 2열", "w": 4, "h": 3, "formClass": "A", "brief": "Twin linked Japanese sit-down arcade cabinets side by side showing vibrant shoot-'em-up and fighting screens with joystick decks. NO people." },
+        { "id": "jp-j10-ufo-catcher-plush", "nameKo": "인형뽑기 UFO 캐처 머신", "w": 3, "h": 3, "formClass": "A", "brief": "Bright pink-and-white Japanese claw crane machine with chrome gantry claw hovering over pastel plushies behind clear glass." },
+        { "id": "jp-j10-ufo-catcher-fig", "nameKo": "피규어 박스 크레인 게임기", "w": 3, "h": 3, "formClass": "A", "brief": "Blue-and-white Japanese arcade crane machine displaying boxed anime figures balanced on acrylic prize bars." },
+        { "id": "jp-j10-rhythm-arcade-cab", "nameKo": "리듬게임 발광 아케이드 기기", "w": 3, "h": 3, "formClass": "A", "brief": "Flashy neon-lit Japanese music rhythm game cabinet with sloped illuminated button/touch deck, top speakers and vibrant screen. NO people." },
+        { "id": "jp-j10-taiko-arcade-cab", "nameKo": "태고 리듬 북 아케이드 기기", "w": 3, "h": 3, "formClass": "A", "brief": "Cheerful red-and-yellow Japanese drum rhythm arcade machine featuring twin round white taiko drums and wooden bachi sticks. NO people." },
+        { "id": "jp-j10-purikura-booth", "nameKo": "스티커사진 프리쿠라 부스", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned pastel-pink illuminated Japanese purikura photo sticker booth with patterned entry curtain and heart-framed sample prints. NO people." },
+        { "id": "jp-j10-medal-coin-changer", "nameKo": "오락실 100엔 동전 교환기", "w": 2, "h": 3, "formClass": "A", "brief": "Slim metallic blue-and-yellow arcade 1000-yen bill-to-100-yen coin changer machine with glowing indicator panel." },
+        { "id": "jp-j10-racing-sit-cab", "nameKo": "레이싱 시트 아케이드 기기", "w": 3, "h": 3, "formClass": "A", "brief": "Red-and-black sit-down arcade racing simulator cabinet with steering wheel, gear shifter, bucket seat and glowing track screen. NO people." },
+        { "id": "jp-j10-arcade-neon-sign", "nameKo": "게임센터 네온 간판", "w": 3, "h": 2, "formClass": "A", "brief": "Vivid electric-blue and magenta Akiba game-center wall signboard reading 'GAME' with glowing pixel stars and arrow." }
+      ]
+    },
+    "j10_b03": {
+      "title": "가챠폰(캡슐토이)·피규어·프라모델샵 (10)",
+      "items": [
+        { "id": "jp-j10-gacha-bank-3col", "nameKo": "가챠폰 2단 3열 머신 뱅크", "w": 3, "h": 3, "formClass": "A", "brief": "Colorful stacked two-tier bank of six Japanese capsule-toy gachapon machines packed with red, yellow, blue and pink plastic balls." },
+        { "id": "jp-j10-gacha-single-twr", "nameKo": "매장 앞 가챠폰 2단 스탠드", "w": 2, "h": 3, "formClass": "A", "brief": "Narrow two-high white-and-red gachapon capsule dispenser tower with chrome coin crank and colorful display cards." },
+        { "id": "jp-j10-capsule-recycle-bn", "nameKo": "빈 캡슐 수거함", "w": 2, "h": 2, "formClass": "B", "brief": "Bright yellow Akiba gacha-hall empty plastic capsule recycling bin overflowing with colorful half-shells." },
+        { "id": "jp-j10-figure-acrylic-twr", "nameKo": "LED 피규어 유리 쇼케이스", "w": 3, "h": 3, "formClass": "A", "brief": "Tall illuminated glass collector display tower showcasing colorful scale anime/mecha statuettes on tiered acrylic risers." },
+        { "id": "jp-j10-gunpla-box-wall", "nameKo": "프라모델·메카 박스 진열 벽", "w": 4, "h": 3, "formClass": "A", "brief": "Tall Akiba hobby shop wall stacked high with vivid mecha plastic-model boxes in blue, red, white and gold box art." },
+        { "id": "jp-j10-model-paint-rack", "nameKo": "모형 도료·공구 진열대", "w": 3, "h": 3, "formClass": "A", "brief": "Hobby shop stepped paint rack stocked with tiny color-coded lacquer paint jars, nippers, glue bottles and brushes." },
+        { "id": "jp-j10-diorama-display-cs", "nameKo": "프라모델 디오라마 전시 케이스", "w": 3, "h": 2, "formClass": "B", "brief": "Tabletop glass hobby display case housing a miniature city-and-mecha battle diorama with tiny top spotlight." },
+        { "id": "jp-j10-rental-box-wall", "nameKo": "위탁판매 아크릴 렌탈쇼케이스", "w": 3, "h": 3, "formClass": "A", "brief": "Classic Akiba grid of 9 clear numbered consignment rental display cubes stuffed with mini figures, keychains and rare collectibles." },
+        { "id": "jp-j10-plush-claw-shelf", "nameKo": "봉제인형·쿠지 경품 진열대", "w": 3, "h": 3, "formClass": "A", "brief": "Bright store shelving filled with cute pastel mascot plushies and lottery prize tickets." },
+        { "id": "jp-j10-gacha-floor-mat", "nameKo": "가챠샵 알록달록 입구 매트", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a cheerful colorful capsule-icon patterned welcome floor mat for a gacha shop." }
+      ]
+    },
+    "j10_b04": {
+      "title": "메이드카페·컨셉카페 인테리어 (10)",
+      "items": [
+        { "id": "jp-j10-maid-cafe-table", "nameKo": "메이드카페 레이스 원탁과 오므라이스", "w": 3, "h": 2, "formClass": "B", "brief": "Round white lace-draped Akiba maid-cafe table set with ketchup-heart omurice, strawberry parfait, ribbon napkin and two pink chairs. NO people." },
+        { "id": "jp-j10-maid-counter-bar", "nameKo": "메이드카페 파스텔 바 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned pastel-pink and cream scalloped maid-cafe service counter with espresso machine, tiered cake dome and checkered menu board. NO people." },
+        { "id": "jp-j10-maid-live-stage", "nameKo": "메이드카페 미니 라이브 무대", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned tiny pink-curtained maid-cafe corner stage with glowing heart backdrop, pink floor spotlights and ribboned microphone stand. NO people." },
+        { "id": "jp-j10-maid-cake-showcase", "nameKo": "메이드카페 디저트 쇼케이스", "w": 3, "h": 2, "formClass": "B", "brief": "Refrigerated glass bakery showcase displaying bear-shaped pancakes, rainbow parfaits, strawberry shortcakes and pastel macarons." },
+        { "id": "jp-j10-maid-cheki-wall", "nameKo": "메이드카페 체키 폴라로이드 게시판", "w": 3, "h": 2, "formClass": "A", "brief": "Pink-framed velvet corkboard pinned with colorful decorated instant cheki photo cards, ribbons and fairy lights." },
+        { "id": "jp-j10-maid-easel-menu", "nameKo": "메이드카페 길거리 입간판", "w": 2, "h": 3, "formClass": "A", "brief": "Cute heart-topped pink wooden A-frame sidewalk signboard showing illustrated omurice, parfait and menu chart." },
+        { "id": "jp-j10-maid-velvet-sofa", "nameKo": "메이드카페 핑크 벨벳 부스 소파", "w": 3, "h": 2, "formClass": "B", "brief": "Plush tufted pastel-pink Victorian-style cafe booth sofa with cream lace trim and heart cushion. NO people." },
+        { "id": "jp-j10-maid-ribbon-arch", "nameKo": "메이드카페 리본 입구 아치", "w": 4, "h": 3, "formClass": "A", "brief": "Ornate cream-and-pink decorative indoor entryway arch trimmed with crimson ribbons, roses and tiny glowing chandelier. Open walkthrough center, NO people." },
+        { "id": "jp-j10-maid-merch-shelf", "nameKo": "메이드카페 굿즈·브로마이드 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "White scalloped boutique shelf holding ribboned photo albums, acrylic stands, glowing lightsticks and gift tins." },
+        { "id": "jp-j10-maid-check-carpet", "nameKo": "메이드카페 핑크 체크 러그", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a charming pastel pink-and-cream checkered cafe floor rug edged with lace trim." }
+      ]
+    },
+    "j10_b05": {
+      "title": "만화방·동인지 서점·애니굿즈샵 (10)",
+      "items": [
+        { "id": "jp-j10-manga-store-rack", "nameKo": "대형 만화·라노벨 신간 진열대", "w": 4, "h": 3, "formClass": "A", "brief": "Tall Akiba manga shop display shelving lined with colorful anime book covers, yellow POP tags and stacked volumes." },
+        { "id": "jp-j10-doujin-table-disp", "nameKo": "동인지 신간 평대 진열 테이블", "w": 4, "h": 2, "formClass": "B", "brief": "Long white-clothed doujinshi bookstore display table arranged with upright illustrated zines, price cards and stack dividers. NO people." },
+        { "id": "jp-j10-acrylic-stand-rk", "nameKo": "아크릴 스탠드·캔배지 굿즈 벽", "w": 3, "h": 3, "formClass": "A", "brief": "Illuminated pegboard anime goods display rack hung with rows of colorful character acrylic stands, badges and clear files." },
+        { "id": "jp-j10-dakimakura-rack", "nameKo": "태피스트리·포스터 벽면 행거", "w": 3, "h": 3, "formClass": "A", "brief": "Tall shop display frame hanging three colorful vertical anime art tapestries and rolled poster tubes below." },
+        { "id": "jp-j10-manga-cafe-booth", "nameKo": "만화카페(넷카페) 1인 부스", "w": 3, "h": 3, "formClass": "A", "brief": "Unmanned Japanese internet/manga cafe partitioned private booth with desk PC monitor, cushioned reclining chair and manga stack. NO people." },
+        { "id": "jp-j10-drink-bar-netcafe", "nameKo": "넷카페 무제한 드링크바 기계", "w": 3, "h": 3, "formClass": "A", "brief": "Japanese manga-cafe self-serve stainless drink-bar dispenser with juice/soda taps, ice chute, soft-serve spout and cup stack." },
+        { "id": "jp-j10-cd-bluray-listen", "nameKo": "애니송 CD·블루레이 청음대", "w": 3, "h": 2, "formClass": "B", "brief": "Akiba music shop listening station displaying anime soundtrack CDs, headphones on hooks and mini player buttons." },
+        { "id": "jp-j10-vinyl-cosplay-rack", "nameKo": "코스프레 의상·가발 매장 행거", "w": 3, "h": 3, "formClass": "A", "brief": "Akiba cosplay boutique display rack with vibrant wigs on foam heads and neatly hung fantasy/sailor costume outfits." },
+        { "id": "jp-j10-bookshop-basket-st", "nameKo": "서점 노란 장바구니 스탠드", "w": 2, "h": 2, "formClass": "B", "brief": "Neat stack of bright yellow Akiba bookstore shopping baskets resting on a compact wheeled metal frame." },
+        { "id": "jp-j10-comic-new-banner", "nameKo": "신간 코믹·특전 안내 입간판", "w": 3, "h": 2, "formClass": "A", "brief": "Bright red-and-yellow Akiba anime store promotional banner rack advertising new manga volumes and bonus art cards." }
+      ]
+    },
+    "j10_b06": {
+      "title": "아키하바라 전자상가·부품골목·PC샵 (10)",
+      "items": [
+        { "id": "jp-j10-parts-bin-counter", "nameKo": "라디오회관 전자부품 소분함 매대", "w": 4, "h": 2, "formClass": "B", "brief": "Classic Akihabara Radio-Center electronic parts stall packed with dozens of tiny drawer bins of resistors, LEDs, switches and cables. NO people." },
+        { "id": "jp-j10-pc-gpu-showcase", "nameKo": "커스텀 게이밍 PC·그래픽카드 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "Neon-lit RGB gaming PC showroom shelf displaying glowing glass-side desktop towers, graphics card boxes and mechanical keyboards." },
+        { "id": "jp-j10-junk-pc-wagon", "nameKo": "아키바 중고 정크 PC·케이블 매대", "w": 3, "h": 2, "formClass": "B", "brief": "Cluttered Akihabara back-alley junk electronics sidewalk cart filled with used laptops, tangled AC adapters, motherboards and red JUNK price tag." },
+        { "id": "jp-j10-retro-audio-stack", "nameKo": "빈티지 앰프·스피커 오디오 샵", "w": 3, "h": 3, "formClass": "A", "brief": "Warm wood-and-silver vintage Japanese hi-fi audio stack with turntable, VU-meter amplifier, cassette deck and big speakers." },
+        { "id": "jp-j10-camera-lens-case", "nameKo": "중고 카메라·렌즈 유리 진열장", "w": 3, "h": 2, "formClass": "B", "brief": "Akiba camera shop glass cabinet neatly arranged with classic silver film SLRs, telephoto lenses and yellow price stickers." },
+        { "id": "jp-j10-led-strip-display", "nameKo": "네온·LED 부품 테스트 벽판", "w": 3, "h": 3, "formClass": "A", "brief": "Electronics stall demo pegboard glowing with multicolored LED strips, digital 7-segment displays, toggle switches and coiled hookup wires." },
+        { "id": "jp-j10-cable-bundle-rack", "nameKo": "HDMI·오디오 케이블 걸이 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Tall metal Akiba electronics shop pegboard hung densely with coiled black, blue and red USB/HDMI/power cables." },
+        { "id": "jp-j10-solder-repair-desk", "nameKo": "전자공작 수리 작업대와 오실로스코프", "w": 3, "h": 2, "formClass": "B", "brief": "Compact Akiba repair bench topped with green-wave oscilloscope, soldering iron, multimeter and disassembled circuit board. NO people." },
+        { "id": "jp-j10-electronics-arch", "nameKo": "아키바 전기상가 복도 네온 아치", "w": 4, "h": 3, "formClass": "A", "brief": "Retro Akihabara Radio-Department narrow arcade corridor overhead sign arch with yellow/blue Japanese electronics signage. Open walkthrough center, NO people." },
+        { "id": "jp-j10-shipping-carton-pc", "nameKo": "전자상가 부품 골판지 박스 더미", "w": 2, "h": 2, "formClass": "B", "brief": "Neatly stacked brown cardboard electronics import cartons labeled with fragile arrows and shrink-wrapped component trays." }
+      ]
+    },
+    "j10_b07": {
+      "title": "오타쿠 원룸·게이밍 방·스트리머 셋업 (10)",
+      "items": [
+        { "id": "jp-j10-otaku-pc-triple", "nameKo": "오타쿠 트리플 모니터 게이밍 데스크", "w": 4, "h": 2, "formClass": "B", "brief": "Wide dark desk with triple glowing monitors, RGB mechanical keyboard, condenser mic on boom arm, colorful desktop wallpaper and plush mascot. NO people." },
+        { "id": "jp-j10-gaming-chair-rgb", "nameKo": "게이밍 버킷 체어", "w": 2, "h": 2, "formClass": "B", "brief": "Black-and-crimson ergonomic high-back racing gaming chair on caster wheels. NO people." },
+        { "id": "jp-j10-otaku-figure-bed", "nameKo": "애니 쿠션·담요 덮인 싱글 침대", "w": 3, "h": 2, "formClass": "B", "brief": "Cozy Japanese studio bed with pastel character pillow, folded blanket and bedside handheld game charger. NO people." },
+        { "id": "jp-j10-otaku-manga-wall", "nameKo": "천장까지 꽉 찬 만화책·BD 책장", "w": 4, "h": 3, "formClass": "A", "brief": "Packed floor-to-ceiling wooden otaku apartment bookcase crammed with numbered manga series, Blu-ray box sets and mini figures." },
+        { "id": "jp-j10-otaku-ita-shelf", "nameKo": "최애 굿즈 제단(이타 선반)", "w": 3, "h": 3, "formClass": "A", "brief": "Illuminated white otaku oshi-shrine display shelf arranged symmetrically with heart-framed character standees, badges, fairy lights and plushies." },
+        { "id": "jp-j10-streamer-ring-light", "nameKo": "버튜버·스트리머 링라이트와 삼각대", "w": 2, "h": 3, "formClass": "A", "brief": "Tall glowing white ring-light on tripod stand paired with green-screen roll and desktop capture camera." },
+        { "id": "jp-j10-retro-crt-corner", "nameKo": "레트로 콘솔 컬렉션 TV 장식장", "w": 3, "h": 2, "formClass": "B", "brief": "Low TV console holding a small boxy CRT monitor wired to three stacked vintage consoles and neatly lined game boxes." },
+        { "id": "jp-j10-mini-fridge-energy", "nameKo": "에너지드링크 가득한 미니 냉장고", "w": 2, "h": 3, "formClass": "A", "brief": "Compact black glass-door gaming-room mini fridge glowing cool blue inside and stocked with green and cyan energy drink cans." },
+        { "id": "jp-j10-sound-foam-wall", "nameKo": "방음 흡음재·네온사인 방 벽면", "w": 3, "h": 2, "formClass": "A", "brief": "Dark charcoal acoustic diamond-foam wall panel accented with a glowing cyan/pink pixel lightning neon sign and headset hook." },
+        { "id": "jp-j10-cup-ramen-trash-s", "nameKo": "밤샘 작업 컵라면·캔 쓰레기통", "w": 2, "h": 2, "formClass": "B", "brief": "Small overflowing studio deskside trash bin beside stacked instant cup-ramen containers and empty energy drink cans." }
+      ]
+    },
+    "j10_b08": {
+      "title": "지하 아이돌·라이브 굿즈·아키바 거리 (10)",
+      "items": [
+        { "id": "jp-j10-idol-goods-booth", "nameKo": "아이돌 라이브 굿즈 판매 부스", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned colorful Japanese idol concert merch tent/counter displaying glowing penlights, printed T-shirts, muffler towels and CD stacks. NO people." },
+        { "id": "jp-j10-idol-flower-stand", "nameKo": "라이브장 축하 화환 플라워 스탠드", "w": 2, "h": 3, "formClass": "A", "brief": "Extravagant Japanese concert congratulatory floral stand bursting with pink and yellow roses, balloons and calligraphy ribbon banner." },
+        { "id": "jp-j10-idol-poster-kiosk", "nameKo": "아키바 역전 대형 애니 전광판", "w": 3, "h": 3, "formClass": "A", "brief": "Tall illuminated Akihabara street glass billboard kiosk showcasing vibrant anime/idol concert posters with bright LED trim." },
+        { "id": "jp-j10-akiba-street-flag", "nameKo": "아키하바라 중앙대로 가로등 배너", "w": 2, "h": 3, "formClass": "A", "brief": "Tall dark-steel Akiba Chuo-dori streetlight pole flying colorful twin vertical anime festival street banners." },
+        { "id": "jp-j10-akiba-vending-otk", "nameKo": "아키바 특산 캔오뎅·굿즈 자판기", "w": 3, "h": 3, "formClass": "A", "brief": "Iconic Akihabara quirky vending machine bank selling hot canned oden, rare sodas and mystery boxed collectibles with glowing display." },
+        { "id": "jp-j10-akiba-kebab-cart", "nameKo": "아키바 명물 케밥 포장마차", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned vibrant red-and-yellow Akihabara sidewalk doner-kebab kiosk with rotating vertical meat spit, menu photos and sauce bottles. NO people." },
+        { "id": "jp-j10-akiba-ped-sign", "nameKo": "보행자천국 통행금지 바리케이드", "w": 2, "h": 2, "formClass": "B", "brief": "Red-and-white Japanese Pedestrian Paradise folding road barrier stand with blue directional sign." },
+        { "id": "jp-j10-akiba-ticket-shop", "nameKo": "아키바 이벤트 티켓 자판기 부스", "w": 3, "h": 3, "formClass": "A", "brief": "Compact Akiba discount ticket & live-event voucher kiosk covered in colorful yellow and red price strips." },
+        { "id": "jp-j10-itasha-bicycle", "nameKo": "애니 데칼 이타샤 로드바이크", "w": 3, "h": 2, "formClass": "B", "brief": "Parked sleek Japanese road bicycle with vibrant anime-art solid rear disc wheel and colorful decals." },
+        { "id": "jp-j10-akiba-neon-totem", "nameKo": "아키바 다층 세로 네온 간판 기둥", "w": 2, "h": 4, "formClass": "A", "brief": "Iconic tall stacked vertical Akihabara neon building pylon bursting with red, yellow, cyan and pink shop signs." }
+      ]
+    },
+    "j10_b09": {
+      "title": "코스프레 스튜디오·캡슐호텔·VR·아키바 시설 (10)",
+      "items": [
+        { "id": "jp-j10-cosplay-backdrop", "nameKo": "코스프레 촬영 스튜디오 백드롭", "w": 4, "h": 3, "formClass": "A", "brief": "Professional Japanese photo studio seamless backdrop frame with softbox studio strobes on tripods and reflective umbrella. NO people." },
+        { "id": "jp-j10-cosplay-vanity-mir", "nameKo": "분장실 조명 화장대와 가발 스탠드", "w": 3, "h": 3, "formClass": "A", "brief": "Brightly lit Hollywood-bulb cosplay dressing room mirror table lined with makeup palette, hairspray and colorful wig heads. NO people." },
+        { "id": "jp-j10-coin-locker-akiba", "nameKo": "아키바 역전 대형 코인로커", "w": 3, "h": 3, "formClass": "A", "brief": "Blue-and-silver Japanese station coin locker bank with touch payment screen, numbered doors and one open empty compartment." },
+        { "id": "jp-j10-akiba-guide-map", "nameKo": "아키하바라 전자상가 안내 지도판", "w": 3, "h": 3, "formClass": "A", "brief": "Freestanding backlit Akihabara district tourist map kiosk displaying color-coded shopping zones and station exits." },
+        { "id": "jp-j10-tax-free-kiosk", "nameKo": "면세(TAX FREE) 안내 카운터", "w": 3, "h": 2, "formClass": "B", "brief": "Unmanned red-and-white Japanese electronics store TAX FREE service desk with passport scanner and stacked shopping bags. NO people." },
+        { "id": "jp-j10-anime-collab-cafe", "nameKo": "애니 콜라보 카페 마스코트 패널", "w": 3, "h": 3, "formClass": "A", "brief": "Freestanding illustrated cardboard promo standee frame featuring a cute chibi slime/cat mascot cutout and colorful collab cafe menu poster. NO people." },
+        { "id": "jp-j10-capsule-hotel-pod", "nameKo": "아키바 2단 캡슐호텔 수면 포드", "w": 4, "h": 3, "formClass": "A", "brief": "Clean futuristic white-and-navy stacked two-level Japanese capsule hotel sleeping pods with soft cyan interior glow and ladder. NO people." },
+        { "id": "jp-j10-vr-booth-stand", "nameKo": "VR 체험 존 스탠드와 헤드셋", "w": 3, "h": 3, "formClass": "A", "brief": "Compact dark-and-cyan Akiba VR demo booth with wall-mounted VR headset, motion controllers and glowing neon floor grid. NO people." },
+        { "id": "jp-j10-claw-prize-cart", "nameKo": "오락실 경품 보충용 투명 카트", "w": 3, "h": 2, "formClass": "B", "brief": "Wheeled wire arcade utility cart loaded with wrapped pastel plushies and boxed figures ready for restocking." },
+        { "id": "jp-j10-akiba-manhole-cvr", "nameKo": "아키바 일러스트 컬러 맨홀 뚜껑", "w": 2, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a colorful ornate circular Japanese anime-district commemorative street manhole cover." }
+      ]
+    },
+    "j10_b10": {
+      "title": "아키하바라·오타쿠·메이드카페 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j10-famicom-cart-set", "nameKo": "레트로 게임팩·컨트롤러 세트", "w": 2, "h": 1, "formClass": "C", "brief": "Two colorful vintage pixel game cartridges and a classic red-gold corded gamepad." },
+        { "id": "jp-j10-gacha-capsules-p", "nameKo": "가챠 캡슐과 미니 피규어", "w": 2, "h": 1, "formClass": "C", "brief": "Scattered red, blue and yellow plastic gachapon capsules with a tiny opened chibi robot toy." },
+        { "id": "jp-j10-omurice-parfait", "nameKo": "케첩 하트 오므라이스와 파르페", "w": 2, "h": 1, "formClass": "C", "brief": "Maid-cafe plate of golden omurice with red ketchup heart beside a tall pink strawberry cream parfait." },
+        { "id": "jp-j10-penlights-towel", "nameKo": "응원봉 3개와 슬로건 타월", "w": 2, "h": 1, "formClass": "C", "brief": "Three glowing neon pink, cyan and yellow concert glowstick penlights beside a folded idol live towel." },
+        { "id": "jp-j10-ita-bag-badges", "nameKo": "캔배지 가득한 투명 이타백", "w": 2, "h": 1, "formClass": "C", "brief": "Pastel tote bag with clear front window packed with shiny character tin badges and mascot charm." },
+        { "id": "jp-j10-tcg-deck-sleeves", "nameKo": "트레이딩 카드 덱박스와 홀로카드", "w": 2, "h": 1, "formClass": "C", "brief": "Blue plastic TCG deck box beside fanned shiny holographic trading cards and tiny dice." },
+        { "id": "jp-j10-gunpla-runner-np", "nameKo": "프라모델 런너·니퍼·도료병", "w": 2, "h": 1, "formClass": "C", "brief": "Plastic model parts sprue runner frame, blue hobby nippers and tiny red/white paint jar." },
+        { "id": "jp-j10-cheki-polaroids", "nameKo": "데코 체키 사진과 형광펜", "w": 2, "h": 1, "formClass": "C", "brief": "Fanned instant polaroid cheki photos decorated with pink and yellow hearts beside glitter markers." },
+        { "id": "jp-j10-arcade-tokens-glv", "nameKo": "오락실 100엔 동전탑과 리듬장갑", "w": 2, "h": 1, "formClass": "C", "brief": "Neat stack of silver 100-yen arcade coins beside white rhythm-game knit gloves and IC card." },
+        { "id": "jp-j10-manga-energy-cn", "nameKo": "신간 만화책·클리어파일·에너지캔", "w": 2, "h": 1, "formClass": "C", "brief": "Two colorful thick manga tankobon volumes, illustrated plastic clear-file and cyan energy drink can." }
+      ]
+    }
+  }
+}

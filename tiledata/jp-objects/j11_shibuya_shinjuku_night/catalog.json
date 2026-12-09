@@ -1,0 +1,159 @@
+{
+  "code": "J11",
+  "slug": "j11_shibuya_shinjuku_night",
+  "nameKo": "시부야·신주쿠·라이브하우스·교번·유흥가",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j11_b01": {
+      "title": "시부야 스크램블·하치코·도심 랜드마크 (10)",
+      "items": [
+        { "id": "jp-j11-shibuya-dog-statue", "nameKo": "시부야 충견 동상(하치코풍)", "w": 2, "h": 3, "formClass": "A", "brief": "Iconic bronze seated Akita dog statue mounted on a stepped granite stone plinth outside a bustling Tokyo station plaza." },
+        { "id": "jp-j11-scramble-signal-pl", "nameKo": "시부야 스크램블 대형 신호등", "w": 2, "h": 4, "formClass": "A", "brief": "Tall galvanized steel Tokyo intersection traffic signal gantry with horizontal vehicle lights, pedestrian walk signals and street name plaque." },
+        { "id": "jp-j11-shibuya-led-screen", "nameKo": "대형 교차로 전광판 스크린", "w": 4, "h": 3, "formClass": "A", "brief": "Massive bright LED Tokyo urban crossing billboard screen displaying vibrant neon music-video graphics and scrolling news ticker." },
+        { "id": "jp-j11-metro-exit-stairs", "nameKo": "도쿄 메트로 지하철 출구 계단", "w": 4, "h": 3, "formClass": "A", "brief": "Glass-and-steel Tokyo subway street entrance staircase descending underground with glowing blue-and-yellow metro exit sign. NO people." },
+        { "id": "jp-j11-shibuya-smoking-bx", "nameKo": "유리벽 도심 흡연부스", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned Tokyo plaza glass-partitioned outdoor designated smoking enclosure with steel ashtrays and blue smoking pictogram sign. NO people." },
+        { "id": "jp-j11-street-fashion-rnk", "nameKo": "스트리트 패션샵 행거·스니커 벽", "w": 3, "h": 3, "formClass": "A", "brief": "Trendy Shibuya streetwear boutique clothing rack displaying colorful hoodies, graphic tees, caps and backlit sneaker shelf." },
+        { "id": "jp-j11-boba-crepe-window", "nameKo": "시부야·하라주쿠 크레페 테이크아웃 창구", "w": 3, "h": 3, "formClass": "A", "brief": "Unmanned colorful Harajuku/Shibuya street crepe & boba takeout window lined with plastic crepe food samples and neon menu board. NO people." },
+        { "id": "jp-j11-city-guide-pillar", "nameKo": "도쿄 다국어 거리 안내 기둥", "w": 2, "h": 3, "formClass": "A", "brief": "Sleek dark-grey illuminated Tokyo metropolitan sidewalk wayfinding totem with glowing district map and directional arrows." },
+        { "id": "jp-j11-scramble-zebra-dc", "nameKo": "스크램블 교차로 횡단보도 데칼", "w": 4, "h": 2, "formClass": "C", "brief": "Walkable ground decal of crisp worn white painted Japanese urban pedestrian crosswalk zebra stripes on dark asphalt." },
+        { "id": "jp-j11-bollard-chain-row", "nameKo": "시부야 보도 스테인리스 볼라드 열", "w": 3, "h": 2, "formClass": "B", "brief": "Row of three polished stainless-steel Tokyo sidewalk pedestrian bollards linked with dark safety chains and reflective red bands." }
+      ]
+    },
+    "j11_b02": {
+      "title": "신주쿠 가부키초·네온 골목·환락가 간판 (10)",
+      "items": [
+        { "id": "jp-j11-kabuki-neon-arch", "nameKo": "가부키초 붉은 네온 진입 아치", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic glowing crimson-red illuminated Shinjuku entertainment-district overhead street archway with bright white glowing characters. Open walkthrough center, NO people." },
+        { "id": "jp-j11-neon-sign-tower-r", "nameKo": "신주쿠 세로 네온 간판 탑 (적·황)", "w": 2, "h": 4, "formClass": "A", "brief": "Tall stacked vertical Shinjuku night-district projecting neon sign tower glowing crimson, amber and white with bold stylized typography." },
+        { "id": "jp-j11-neon-sign-tower-b", "nameKo": "신주쿠 세로 네온 간판 탑 (청·자홍)", "w": 2, "h": 4, "formClass": "A", "brief": "Tall stacked vertical Shinjuku night-district projecting neon sign tower glowing electric cyan, magenta and purple." },
+        { "id": "jp-j11-golden-gai-facade", "nameKo": "골든가이 좁은 목조 바 출입구", "w": 4, "h": 3, "formClass": "A", "brief": "Atmospheric Shinjuku Golden-Gai weathered dark-wood micro-bar storefront with glowing amber transom lamp, hand-painted menu and tiny door. NO people." },
+        { "id": "jp-j11-host-club-board", "nameKo": "가부키초 네온 랭킹 간판 보드", "w": 3, "h": 3, "formClass": "A", "brief": "Glitzy gold-and-purple illuminated Shinjuku nightlife club signboard displaying stylized crown emblems, champagne icons and neon borders. NO people." },
+        { "id": "jp-j11-velvet-rope-stanch", "nameKo": "클럽 VIP 입구 붉은 벨벳 로프", "w": 3, "h": 2, "formClass": "B", "brief": "Pair of gleaming gold-brass nightclub queue stanchions linked with draped crimson velvet rope beside a black VIP floor sign." },
+        { "id": "jp-j11-neon-alley-lantern", "nameKo": "오모이데요코초 연등 줄", "w": 3, "h": 2, "formClass": "A", "brief": "Overhead wire strung with five warm glowing red-and-cream Japanese izakaya alley chochin paper lanterns." },
+        { "id": "jp-j11-night-alley-trash", "nameKo": "유흥가 골목 쓰레기봉투·파란 그물망", "w": 3, "h": 2, "formClass": "B", "brief": "Authentic Tokyo back-alley collection pile of tied translucent/black garbage bags tucked beneath a bright blue anti-crow protective net." },
+        { "id": "jp-j11-ac-unit-alley-stk", "nameKo": "골목 2단 실외기와 배관 파이프", "w": 2, "h": 3, "formClass": "A", "brief": "Rust-streaked stacked pair of beige Japanese building air-conditioner outdoor condenser units mounted on a steel rack with taped drainage pipes." },
+        { "id": "jp-j11-wet-neon-puddle", "nameKo": "밤 네온 반사 아스팔트 물웅덩이", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a glossy rain-slicked dark asphalt street puddle shimmering with cyan and magenta neon reflections." }
+      ]
+    },
+    "j11_b03": {
+      "title": "시모키타자와·시부야 라이브하우스·인디 밴드 (10)",
+      "items": [
+        { "id": "jp-j11-livehouse-stage-r", "nameKo": "라이브하우스 조명 트러스 무대", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned intimate Tokyo underground livehouse rock stage framed by dark steel lighting truss, colored LED pars, drum kit and vocal mic. NO people." },
+        { "id": "jp-j11-marshall-amp-wall", "nameKo": "대형 2단 기타 앰프 스택 벽", "w": 3, "h": 3, "formClass": "A", "brief": "Twin towering black-and-gold rock guitar full-stack amplifier cabinets with glowing amber power switches and coiled instrument cables." },
+        { "id": "jp-j11-livehouse-pa-booth", "nameKo": "객석 뒤 음향·조명 믹서 부스", "w": 3, "h": 2, "formClass": "B", "brief": "Compact livehouse sound-engineer booth holding a glowing multi-channel audio mixing console, DMX light faders and studio headphones. NO people." },
+        { "id": "jp-j11-livehouse-bar-cnt", "nameKo": "라이브하우스 원드링크 바 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned gritty underground livehouse drink counter with beer tap, glowing mini cooler, plastic cup stack and drink-ticket tray. NO people." },
+        { "id": "jp-j11-livehouse-poster-w", "nameKo": "인디 밴드 포스터 덕지덕지 벽", "w": 3, "h": 3, "formClass": "A", "brief": "Shimokitazawa stairwell concrete wall layered densely with colorful indie rock gig flyers, band stickers and live schedule posters." },
+        { "id": "jp-j11-livehouse-door-in", "nameKo": "방음 철문과 ON AIR 램프", "w": 3, "h": 3, "formClass": "A", "brief": "Heavy sticker-covered dark steel soundproof livehouse entrance door topped with a glowing red ON AIR / LIVE box lamp. NO people." },
+        { "id": "jp-j11-dj-turntable-booth", "nameKo": "클럽 네온 DJ 턴테이블 부스", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Shibuya nightclub glowing neon-trimmed DJ booth equipped with dual vinyl turntables, mixer, laptop stand and monitor speakers. NO people." },
+        { "id": "jp-j11-stage-monitor-row", "nameKo": "무대 앞 플로어 모니터 스피커 3열", "w": 3, "h": 2, "formClass": "B", "brief": "Three angled black wedge stage-monitor loudspeakers aligned along a livehouse stage lip with taped XLR mic cables." },
+        { "id": "jp-j11-backstage-gear-cs", "nameKo": "투어 하드케이스와 케이블 릴", "w": 3, "h": 2, "formClass": "B", "brief": "Sticker-plastered aluminum-edged band flight equipment cases stacked beside a heavy orange/black stage power cable reel." },
+        { "id": "jp-j11-disco-floor-light", "nameKo": "클럽 LED 발광 댄스플로어 타일", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of glowing cyan, magenta and amber geometric illuminated nightclub dance-floor light tiles." }
+      ]
+    },
+    "j11_b04": {
+      "title": "가라오케 박스·재즈바·스낵바·라운지 (10)",
+      "items": [
+        { "id": "jp-j11-karaoke-sofa-tbl", "nameKo": "가라오케 룸 소파와 유리 테이블", "w": 4, "h": 2, "formClass": "B", "brief": "Plush burgundy-and-black Japanese karaoke box booth sofa facing a low glass table with songbook tablet, tambourine and soda glasses. NO people." },
+        { "id": "jp-j11-karaoke-tv-rack", "nameKo": "가라오케 대형 모니터·앰프 세트", "w": 3, "h": 3, "formClass": "A", "brief": "Japanese karaoke room widescreen TV cabinet glowing with lyrics display, DAM-style song receiver amp, glowing disco ball and twin charging mics." },
+        { "id": "jp-j11-karaoke-front-dsk", "nameKo": "가라오케 프런트 접수 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned bright neon-trimmed Japanese karaoke reception counter with room status monitor, rate chart and mic basket. NO people." },
+        { "id": "jp-j11-cocktail-bar-back", "nameKo": "위스키·양주병 조명 백바 선반", "w": 4, "h": 3, "formClass": "A", "brief": "Warm backlit mahogany Tokyo jazz-bar liquor wall shelving lined with amber whisky bottles, colorful liqueurs and hanging wineglasses." },
+        { "id": "jp-j11-cocktail-bar-cnt", "nameKo": "마호가니 바 카운터와 하이 스툴", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned polished dark-wood cocktail bar counter lined with three leather barstools, brass rail, crystal glasses and cocktail shaker. NO people." },
+        { "id": "jp-j11-jazz-upright-piano", "nameKo": "재즈바 검은 업라이트 피아노", "w": 3, "h": 3, "formClass": "A", "brief": "Glossy dark upright jazz-club piano with warm brass banker lamp, open sheet music and padded wooden piano bench. NO people." },
+        { "id": "jp-j11-darts-arcade-cab", "nameKo": "다트바 전자 LED 다트 머신", "w": 2, "h": 3, "formClass": "A", "brief": "Sleek black-and-cyan Japanese darts-bar electronic soft-tip dartboard cabinet with glowing target ring and top score monitor." },
+        { "id": "jp-j11-pool-billiard-tbl", "nameKo": "바 라운지 초록 포켓볼 당구대", "w": 4, "h": 2, "formClass": "B", "brief": "Classic emerald-felt bar billiard pool table with wooden rails, racked colored balls, white cue ball and two resting cues." },
+        { "id": "jp-j11-snackbar-velvet-st", "nameKo": "쇼와 스낵바 벨벳 부스와 얼음통", "w": 3, "h": 2, "formClass": "B", "brief": "Retro Showa Japanese snack-bar crimson velvet booth seat and small table topped with kept shochu bottle, silver ice bucket and glass. NO people." },
+        { "id": "jp-j11-neon-cocktail-sgn", "nameKo": "칵테일잔 네온사인 벽 장식", "w": 3, "h": 2, "formClass": "A", "brief": "Glowing cyan-and-pink bar wall neon tube sign shaped like a martini cocktail glass with olive and 'BAR' lettering." }
+      ]
+    },
+    "j11_b05": {
+      "title": "도쿄 교번(파출소)·치안·야간 공사장 (10)",
+      "items": [
+        { "id": "jp-j11-koban-red-lamp", "nameKo": "일본 교번 붉은 경광등 기둥", "w": 2, "h": 3, "formClass": "A", "brief": "Iconic Japanese neighborhood police box (Koban) entrance post topped with a glowing crimson round globe lamp and golden police crest plaque." },
+        { "id": "jp-j11-koban-desk-radio", "nameKo": "파출소 근무 책상과 무전기", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned Japanese Koban interior steel duty desk with district street map, black desk phone, radio handset, logbook and teapot. NO people." },
+        { "id": "jp-j11-koban-wanted-brd", "nameKo": "파출소 앞 수배·교통안전 게시판", "w": 3, "h": 2, "formClass": "A", "brief": "Glass-enclosed Japanese police box outdoor noticeboard displaying traffic safety stats, local alert flyers and neighborhood map." },
+        { "id": "jp-j11-koban-patrol-bike", "nameKo": "교번 흰색 경찰 순찰 자전거", "w": 3, "h": 2, "formClass": "B", "brief": "Classic white Japanese police patrol utility bicycle (mamachari) fitted with front wire basket and rear white storage lockbox." },
+        { "id": "jp-j11-police-tape-barr", "nameKo": "사건 현장 노란 폴리스라인", "w": 4, "h": 2, "formClass": "B", "brief": "Pair of yellow-and-black Japanese police crime-scene folding barricades strung with bold yellow KEEP OUT tape and flashing red beacon." },
+        { "id": "jp-j11-night-roadwork-lt", "nameKo": "야간 도로공사 이동식 투광 조명탑", "w": 3, "h": 3, "formClass": "A", "brief": "Tall glowing white balloon/LED portable Japanese nighttime street construction floodlight tower on yellow wheeled generator cart." },
+        { "id": "jp-j11-roadwork-cone-bar", "nameKo": "붉은 라바콘과 흑황 안전 바리케이드", "w": 3, "h": 2, "formClass": "B", "brief": "Two bright red Japanese reflective safety traffic cones connected by a bold yellow-and-black striped construction crossbar." },
+        { "id": "jp-j11-traffic-arrow-led", "nameKo": "야간 공사 LED 화살표 안내판", "w": 3, "h": 3, "formClass": "A", "brief": "Freestanding blue-and-yellow Japanese night roadwork signboard flashing a bright amber LED directional arrow." },
+        { "id": "jp-j11-fire-hydrant-box", "nameKo": "일본 붉은 옥외 소화전 기둥함", "w": 2, "h": 3, "formClass": "A", "brief": "Tall bright crimson Japanese street fire-hydrant standpipe and emergency alarm box topped with a round red indicator lamp." },
+        { "id": "jp-j11-emergency-phone-bx", "nameKo": "도심 녹색 공중전화 부스", "w": 2, "h": 3, "formClass": "A", "brief": "Classic Tokyo glass-walled urban telephone booth housing an iconic emerald-green Japanese payphone and glowing roof sign. NO people." }
+      ]
+    },
+    "j11_b06": {
+      "title": "파칭코·볼링장·배팅센터·도심 레저 (10)",
+      "items": [
+        { "id": "jp-j11-pachinko-row-3", "nameKo": "파칭코 네온 발광 머신 3열", "w": 4, "h": 3, "formClass": "A", "brief": "Row of three dazzling neon-lit Japanese pachinko parlor machines with colorful glass playfields, chrome ball trays and stools. NO people." },
+        { "id": "jp-j11-pachislot-row-3", "nameKo": "파치슬롯 릴 머신 3열과 메달통", "w": 4, "h": 3, "formClass": "A", "brief": "Row of three flashy Japanese pachislot reel cabinets glowing with 777 displays and stacked silver coin baskets underneath. NO people." },
+        { "id": "jp-j11-pachinko-prize-cn", "nameKo": "파칭코 경품 교환 카운터", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned sleek Japanese amusement parlor prize redemption counter displaying neatly stacked snack boxes, electronics and gold prize plaques. NO people." },
+        { "id": "jp-j11-bowling-ball-ret", "nameKo": "볼링장 볼 리턴 머신과 컬러 볼", "w": 3, "h": 2, "formClass": "B", "brief": "Retro-modern Japanese bowling alley ball-return console loaded with glossy blue, red, purple and neon-yellow bowling balls." },
+        { "id": "jp-j11-bowling-pins-lane", "nameKo": "볼링 레인 끝 10핀과 네온 점수판", "w": 3, "h": 3, "formClass": "A", "brief": "Polished wood bowling lane pin-deck showing ten crisp white red-neck pins beneath a glowing retro-blue overhead scoring display." },
+        { "id": "jp-j11-batting-cage-net", "nameKo": "옥상 배팅센터 피칭·그물 부스", "w": 4, "h": 3, "formClass": "A", "brief": "Classic Tokyo rooftop batting-center green steel-mesh cage enclosure with home plate, bat rack, helmet and glowing pitch-speed sign. NO people." },
+        { "id": "jp-j11-mahjong-auto-tbl", "nameKo": "마작장 자동 마작탁과 의자 4개", "w": 3, "h": 2, "formClass": "B", "brief": "Square green-felt Japanese parlor automatic mahjong table with neat tile walls, red/white scoring sticks and four tucked-in chairs. NO people." },
+        { "id": "jp-j11-donki-discount-rk", "nameKo": "대형 잡화점(돈키풍) 압축 진열대", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic chaotic Japanese mega-discount store floor-to-ceiling compressed merchandise rack bursting with bright yellow/red hand-lettered POP price tags." },
+        { "id": "jp-j11-capsule-vending-n", "nameKo": "신주쿠 야간 음료·아이스크림 자판기", "w": 3, "h": 3, "formClass": "A", "brief": "Glowing nighttime pair of Tokyo street vending machines: one blue/white hot-cold drinks machine beside a colorful Seventeen-style ice cream dispenser." },
+        { "id": "jp-j11-bowling-gutter-dc", "nameKo": "볼링장 나무 레인 화살표 데칼", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a varnished maple bowling lane segment with dark aiming arrows and twin recessed side gutters." }
+      ]
+    },
+    "j11_b07": {
+      "title": "도심 오피스·탐정사무소·비즈니스 호텔 (10)",
+      "items": [
+        { "id": "jp-j11-detective-desk", "nameKo": "신주쿠 탐정사무소 책상과 사건 파일", "w": 4, "h": 2, "formClass": "B", "brief": "Noir Tokyo private-detective office oak desk cluttered with green banker lamp, case folders, rotary/office phone, coffee mug and magnifying glass. NO people." },
+        { "id": "jp-j11-detective-case-bd", "nameKo": "붉은 실 사건 수사 코르크보드", "w": 3, "h": 2, "formClass": "A", "brief": "Detective office wall corkboard pinned with Tokyo city map, clue photos, sticky notes and red yarn connecting suspects." },
+        { "id": "jp-j11-office-cubicle-pc", "nameKo": "도쿄 오피스 파티션 데스크", "w": 3, "h": 2, "formClass": "B", "brief": "Neat grey Japanese corporate office desk with flat monitor, stacked blue A4 ring binders, desk calendar and swivel chair. NO people." },
+        { "id": "jp-j11-office-copier-mfp", "nameKo": "사무실 대형 복합기·복사기", "w": 3, "h": 2, "formClass": "B", "brief": "Boxy white-and-grey Japanese office multifunction laser photocopier with paper trays, control screen and document feeder." },
+        { "id": "jp-j11-office-water-disp", "nameKo": "사무실 냉온수기와 종이컵 거치대", "w": 2, "h": 3, "formClass": "A", "brief": "Slim white office bottled water cooler topped with clear blue water jug and side paper-cup dispenser." },
+        { "id": "jp-j11-hotel-front-desk", "nameKo": "비즈니스 호텔 프런트와 룸키 선반", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned neat Japanese business-hotel wooden reception desk with keycard terminal, brass desk bell, city brochure rack and numbered mail slots. NO people." },
+        { "id": "jp-j11-hotel-single-bed", "nameKo": "비즈니스 호텔 싱글 침대와 조명", "w": 3, "h": 2, "formClass": "B", "brief": "Compact crisp white-duvet Japanese business-hotel single bed with warm wood headboard, reading lamp and folded yukata robe. NO people." },
+        { "id": "jp-j11-hotel-luggage-crt", "nameKo": "로비 황동 수하물 트롤리 카트", "w": 3, "h": 2, "formClass": "B", "brief": "Polished gold-brass arched hotel bellhop luggage trolley on red carpet base carrying two wheeled suitcases." },
+        { "id": "jp-j11-elevator-door-lux", "nameKo": "빌딩 스테인리스 엘리베이터 문", "w": 3, "h": 3, "formClass": "A", "brief": "Brushed metallic Tokyo office-building twin elevator doors with glowing orange floor indicator arrow and call button panel." },
+        { "id": "jp-j11-building-tenant-bd", "nameKo": "잡거빌딩 층별 테넌트 안내판", "w": 2, "h": 3, "formClass": "A", "brief": "Backlit Tokyo multi-tenant building lobby directory board showing colorful floor-by-floor 1F–6F bar and office strips." }
+      ]
+    },
+    "j11_b08": {
+      "title": "시부야·신주쿠 거리 상점·음반·약국·교통 (10)",
+      "items": [
+        { "id": "jp-j11-record-vinyl-bin", "nameKo": "시부야 레코드샵 LP 바이닐 진열통", "w": 4, "h": 2, "formClass": "B", "brief": "Warm wooden Shibuya record-shop browser bins packed with colorful 12-inch vinyl LP album jackets and bold yellow genre dividers." },
+        { "id": "jp-j11-drugstore-shelf-j", "nameKo": "일본 드럭스토어 황적 할인 매대", "w": 4, "h": 3, "formClass": "A", "brief": "Brightly lit Japanese city drugstore gondola shelf crammed with colorful medicine boxes, cosmetics and bold yellow-and-red discount price cards." },
+        { "id": "jp-j11-sneaker-wall-disp", "nameKo": "한정판 스니커즈 조명 진열 벽", "w": 3, "h": 3, "formClass": "A", "brief": "Sleek Shibuya boutique backlit sneaker display wall showcasing nine colorful high-top and retro running shoes on floating acrylic shelves." },
+        { "id": "jp-j11-tattoo-neon-chair", "nameKo": "빈티지 바버·스튜디오 가죽 의자", "w": 3, "h": 2, "formClass": "B", "brief": "Classic retro chrome-and-oxblood leather reclining studio/barber chair beside a wheeled stainless instrument tray. NO people." },
+        { "id": "jp-j11-coffee-roast-bar", "nameKo": "시부야 스페셜티 드립 커피 바", "w": 4, "h": 2, "formClass": "B", "brief": "Unmanned minimalist wood-and-tile Shibuya pour-over coffee bar counter with brass espresso machine, glass drippers and pastry dome. NO people." },
+        { "id": "jp-j11-street-bench-mod", "nameKo": "도심 스틸·우드 가로수 벤치", "w": 3, "h": 2, "formClass": "B", "brief": "Clean modern Tokyo boulevard slatted wood-and-dark-steel park bench paired with a sleek recycling bin. NO people." },
+        { "id": "jp-j11-bicycle-park-rack", "nameKo": "역전 유료 자전거 주차 거치대", "w": 4, "h": 2, "formClass": "B", "brief": "Japanese station-front coin-lock metal bicycle parking rack holding three neatly lined city bikes with a blue pay kiosk on the left." },
+        { "id": "jp-j11-taxi-stand-sign", "nameKo": "신주쿠 역전 택시 승강장 표지판", "w": 2, "h": 3, "formClass": "A", "brief": "Illuminated Tokyo station plaza blue-and-yellow TAXI stand totem pole with glowing taxi roof-lantern icon." },
+        { "id": "jp-j11-bus-shelter-tokyo", "nameKo": "도영버스 유리 정류장 셸터", "w": 4, "h": 3, "formClass": "A", "brief": "Modern dark-framed Tokyo metropolitan glass bus stop shelter with backlit route map, small bench and green Toei bus sign. NO people." },
+        { "id": "jp-j11-subway-vent-grate", "nameKo": "도심 보도 지하철 환풍구 그레이팅", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a heavy galvanized steel slatted Tokyo sidewalk subway ventilation grate framed in concrete." }
+      ]
+    },
+    "j11_b09": {
+      "title": "야간 고가도로·빌딩 옥상·뒷골목 소품 (10)",
+      "items": [
+        { "id": "jp-j11-rooftop-neon-bill", "nameKo": "빌딩 옥상 대형 철골 네온 광고판", "w": 4, "h": 3, "formClass": "A", "brief": "Steel-truss Tokyo building rooftop giant illuminated billboard glowing electric cyan, gold and crimson against the night skyline." },
+        { "id": "jp-j11-rooftop-hvac-unit", "nameKo": "빌딩 옥상 대형 공조기·덕트", "w": 4, "h": 2, "formClass": "B", "brief": "Industrial galvanized-steel Tokyo rooftop HVAC air-handling chiller box with dual dark exhaust fans and riveted metal ductwork." },
+        { "id": "jp-j11-rooftop-antenna-t", "nameKo": "도심 빌딩 옥상 통신 안테나 철탑", "w": 3, "h": 4, "formClass": "A", "brief": "Tall red-and-white lattice steel Tokyo rooftop microwave & cellular communications antenna mast with blinking red aviation beacon." },
+        { "id": "jp-j11-rooftop-helipad-h", "nameKo": "빌딩 옥상 노란 H 헬리패드 마킹", "w": 4, "h": 3, "formClass": "C", "brief": "Walkable ground decal of a bold yellow-and-white circled 'H' emergency rooftop helipad marking painted on weathered concrete." },
+        { "id": "jp-j11-fire-escape-stair", "nameKo": "잡거빌딩 뒷골목 철제 비상계단", "w": 3, "h": 3, "formClass": "A", "brief": "Weathered dark-teal industrial steel exterior Tokyo back-alley fire-escape landing and grated staircase." },
+        { "id": "jp-j11-alley-dumpster-lg", "nameKo": "빌딩 뒷골목 대형 금속 컨테이너", "w": 3, "h": 2, "formClass": "B", "brief": "Heavy scratched dark-green metal commercial alley waste dumpster with hinged black lid and warning stripe." },
+        { "id": "jp-j11-alley-milk-crates", "nameKo": "선술집 뒷문 맥주·우유 궤짝 더미", "w": 2, "h": 2, "formClass": "B", "brief": "Stacked yellow and red plastic Japanese beer bottle crates packed with amber glass bottles outside a tavern service door." },
+        { "id": "jp-j11-night-streetlamp", "nameKo": "도심 2구 아치형 LED 야간 가로등", "w": 2, "h": 4, "formClass": "A", "brief": "Tall sleek dark-steel modern Tokyo avenue twin-arm curved streetlight casting a crisp warm-white LED glow." },
+        { "id": "jp-j11-overpass-pillar-g", "nameKo": "고가도로 그래피티 콘크리트 교각", "w": 3, "h": 3, "formClass": "A", "brief": "Massive weathered grey concrete urban railway overpass support pillar decorated with vibrant cyan-and-orange street art graffiti tags." },
+        { "id": "jp-j11-rooftop-fence-wire", "nameKo": "빌딩 옥상 철망 난간과 경고 표지", "w": 4, "h": 2, "formClass": "A", "brief": "Galvanized steel chain-link Tokyo building rooftop perimeter safety fence with yellow danger plaque and steel posts." }
+      ]
+    },
+    "j11_b10": {
+      "title": "시부야·신주쿠·야간 도심 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j11-karaoke-mic-pad", "nameKo": "무선 가라오케 마이크와 선곡 패드", "w": 2, "h": 1, "formClass": "C", "brief": "Two cordless black/silver karaoke microphones beside a glowing touchscreen song-selection tablet." },
+        { "id": "jp-j11-cocktail-shaker-s", "nameKo": "칵테일 셰이커·마티니잔·온더록스", "w": 2, "h": 1, "formClass": "C", "brief": "Chrome cocktail shaker beside a triangular martini glass with olive and an amber whiskey rocks glass." },
+        { "id": "jp-j11-vinyl-headphones", "nameKo": "LP 레코드판·DJ 헤드폰·스티커", "w": 2, "h": 1, "formClass": "C", "brief": "Black 12-inch vinyl record peeking from a bright sleeve beside coiled DJ headphones." },
+        { "id": "jp-j11-detective-badge-f", "nameKo": "탐정 수첩·돋보기·열쇠·명함", "w": 2, "h": 1, "formClass": "C", "brief": "Open leather detective notebook, brass magnifying glass, white business card and silver key." },
+        { "id": "jp-j11-live-ticket-band", "nameKo": "라이브하우스 티켓·손목밴드·코인", "w": 2, "h": 1, "formClass": "C", "brief": "Printed rock livehouse paper ticket stub, neon wristband and metallic one-drink token." },
+        { "id": "jp-j11-mahjong-tiles-set", "nameKo": "마작패·점수봉·주사위 세트", "w": 2, "h": 1, "formClass": "C", "brief": "Ivory-and-green mahjong tiles lined neatly with spotted scoring sticks and tiny red-dot dice." },
+        { "id": "jp-j11-vinyl-umbrella-st", "nameKo": "비 온 밤 투명 비닐우산과 신문", "w": 2, "h": 1, "formClass": "C", "brief": "Classic Japanese clear plastic convenience-store vinyl umbrella lying folded beside a damp evening newspaper." },
+        { "id": "jp-j11-night-coffee-cig", "nameKo": "캔커피·재떨이·라이터·스마트폰", "w": 2, "h": 1, "formClass": "C", "brief": "Boss-style canned coffee, silver tabletop ashtray, red lighter and glowing night smartphone." },
+        { "id": "jp-j11-koban-flashlight", "nameKo": "경찰 손전등·호루라기·경광봉", "w": 2, "h": 1, "formClass": "C", "brief": "Glowing crimson traffic baton wand, heavy black patrol flashlight and silver police whistle." },
+        { "id": "jp-j11-street-flyers-can", "nameKo": "길거리 전단지·스프레이캔·음료컵", "w": 2, "h": 1, "formClass": "C", "brief": "Scattered colorful club flyers, cyan graffiti spray-paint can and iced cafe takeout cup." }
+      ]
+    }
+  }
+}

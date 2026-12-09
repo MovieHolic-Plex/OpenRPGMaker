@@ -39,9 +39,9 @@ const NO_BACKDROP = { backdrop: undefined, still: undefined, wantedBackdrop: und
  */
 const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indoor?: ThemeEntry; readonly kinds?: Readonly<Record<string, ThemeEntry>> }>> = {
   snow_north: {
-    base: { backdrop: B.snow, foes: ["yeti_frost", "wolf_grey", "bear_brown", "wolf_dire", "bird_hawk"], bosses: ["lich_sovereign", "fallen_commander", "yeti_frost", "golem_crystal"] },
-    indoor: { still: "ice-cave", wantedBackdrop: "log hall / ice shrine interior" },
-    kinds: { "ice-cave": { still: "ice-cave", wantedBackdrop: "ice cave interior", foes: ["yeti_frost", "wisp_blue", "bat_cave", "golem_crystal", "spirit_water"] } },
+    base: { backdrop: B.snow, foes: ["blizzard_wolf", "frost_wraith", "frost_knight", "yeti_frost", "wolf_dire", "bear_brown"], bosses: ["winter_archon", "lich_sovereign", "yeti_frost", "golem_crystal"] },
+    indoor: { still: "ice-cave", wantedBackdrop: "log hall / ice shrine interior", foes: ["frost_knight", "frost_wraith", "yeti_frost", "wisp_blue"] },
+    kinds: { "ice-cave": { still: "ice-cave", wantedBackdrop: "ice cave interior", foes: ["frost_wraith", "blizzard_wolf", "frost_knight", "yeti_frost", "wisp_blue", "golem_crystal"], bosses: ["winter_archon", "yeti_frost", "golem_crystal"] } },
   },
   desert_east: {
     base: { backdrop: B.desert, foes: ["mummy_priest", "basilisk", "scorpion_sand", "snake_viper", "bandit_archer"], bosses: ["mummy_priest", "basilisk", "gargoyle_sentinel", "golem_clay"] },
@@ -49,14 +49,14 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     kinds: { tomb: { still: "tomb", wantedBackdrop: "stone burial chamber", foes: ["mummy_priest", "bone_archer", "grave_ghoul", "ghost_pale", "spider_cave"], bosses: ["mummy_priest", "lich_sovereign", "golem_stone"] } },
   },
   pirate_isles: {
-    base: { still: "beach", wantedBackdrop: "tropical beach and sea", foes: ["bandit_archer", "bandit_mask", "crab_rock", "jelly_lantern", "assassin"], bosses: ["kraken", "fallen_commander", "wraith_dark", "eel_electric"] },
-    indoor: { still: "shipwreck", wantedBackdrop: "ship deck / tavern interior" },
+    base: { still: "beach", wantedBackdrop: "tropical beach and sea", foes: ["pirate_deckhand", "pirate_gunner", "corsair_raider", "crab_rock", "jelly_lantern"], bosses: ["ghost_captain", "kraken", "corsair_raider", "eel_electric"] },
+    indoor: { still: "shipwreck", wantedBackdrop: "ship deck / tavern interior", foes: ["pirate_deckhand", "pirate_gunner", "corsair_raider", "assassin"] },
     kinds: {
-      harbor: { ...NO_BACKDROP, still: "beach", wantedBackdrop: "harbor piers and plank houses" },
+      harbor: { ...NO_BACKDROP, still: "beach", wantedBackdrop: "harbor piers and plank houses", foes: ["pirate_deckhand", "pirate_gunner", "crab_rock", "bandit_archer"] },
       field: { ...NO_BACKDROP, backdrop: B.plains },
-      fort: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "stone fort with cannons" },
-      wreck: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "shipwreck on a reef", foes: ["bone_archer", "grave_ghoul", "ghost_pale", "crab_rock", "jelly_lantern"] },
-      cave: { backdrop: B.cave, foes: ["bat_cave", "crab_rock", "bone_archer", "well_olm", "spider_cave"] },
+      fort: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "stone fort with cannons", foes: ["pirate_gunner", "pirate_deckhand", "corsair_raider"], bosses: ["ghost_captain", "kraken"] },
+      wreck: { ...NO_BACKDROP, still: "shipwreck", wantedBackdrop: "shipwreck on a reef", foes: ["corsair_raider", "pirate_gunner", "bone_archer", "crab_rock", "jelly_lantern"], bosses: ["ghost_captain", "kraken"] },
+      cave: { backdrop: B.cave, foes: ["corsair_raider", "bat_cave", "crab_rock", "bone_archer", "well_olm"] },
     },
   },
   sky_island: {
@@ -65,11 +65,11 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     kinds: { "shrine-hall": { still: "sky-shrine", wantedBackdrop: "shrine inner hall" } },
   },
   steampunk_city: {
-    base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["clockwork_soldier", "bandit_archer", "assassin", "golem_iron", "eye_floating"], bosses: ["steam_golem", "golem_iron", "security_bot", "golem_crystal"] },
-    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
+    base: { still: "brick-street", wantedBackdrop: "brick street under factory smoke", foes: ["steam_drone", "furnace_trooper", "bronze_golem", "clockwork_soldier"], bosses: ["chronos_colossus", "steam_golem", "bronze_golem", "security_bot"] },
+    indoor: { wantedBackdrop: "inn / workshop interior", foes: ["steam_drone", "bronze_golem", "furnace_trooper", "clockwork_soldier"] },
     kinds: {
-      "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "centipede_fire", "golem_iron"] },
-      "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["clockwork_soldier", "spirit_fire", "eye_floating", "golem_iron"] },
+      "boiler-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["furnace_trooper", "bronze_golem", "steam_drone", "clockwork_soldier", "spirit_fire"], bosses: ["chronos_colossus", "steam_golem"] },
+      "engine-room": { still: "boiler-room", wantedBackdrop: "boiler / engine room interior", foes: ["bronze_golem", "steam_drone", "furnace_trooper", "clockwork_soldier"], bosses: ["chronos_colossus", "steam_golem"] },
     },
   },
   prehistoric: {
@@ -98,12 +98,12 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   cyberpunk_city: {
-    base: { still: "station", wantedBackdrop: "rain-slicked cyberpunk neon street", foes: ["clockwork_soldier", "assassin", "eye_floating", "hound_hell", "security_bot"], bosses: ["security_bot", "steam_golem", "golem_iron", "eye_floating"], wantedFoes: "cyber-gangs, security drones, combat cyborgs" },
-    indoor: { still: "station", wantedBackdrop: "neon cyberpunk club / netrunner bunker / ripperdoc clinic", foes: ["clockwork_soldier", "assassin", "eye_floating", "security_bot"] },
+    base: { still: "station", wantedBackdrop: "rain-slicked cyberpunk neon street", foes: ["cyber_punk", "cyber_drone", "cyber_enforcer", "security_bot", "assassin"], bosses: ["omega_mech", "security_bot", "cyber_enforcer"], wantedFoes: "cyber-gangs, security drones, combat cyborgs" },
+    indoor: { still: "station", wantedBackdrop: "neon cyberpunk club / netrunner bunker / ripperdoc clinic", foes: ["cyber_punk", "cyber_drone", "cyber_enforcer", "security_bot", "assassin"] },
     kinds: {
-      "kowloon-alley": { ...NO_BACKDROP, still: "station", wantedBackdrop: "crowded Kowloon back-alley under neon cables" },
-      "megacorp-plaza": { ...NO_BACKDROP, still: "station", wantedBackdrop: "sleek megacorp headquarters plaza" },
-      "canal-docks": { ...NO_BACKDROP, still: "station", wantedBackdrop: "neon drainage canal docks" },
+      "kowloon-alley": { ...NO_BACKDROP, still: "station", wantedBackdrop: "crowded Kowloon back-alley under neon cables", foes: ["cyber_punk", "cyber_drone", "assassin", "cyber_enforcer"] },
+      "megacorp-plaza": { ...NO_BACKDROP, still: "station", wantedBackdrop: "sleek megacorp headquarters plaza", foes: ["cyber_enforcer", "cyber_drone", "security_bot"], bosses: ["omega_mech", "security_bot"] },
+      "canal-docks": { ...NO_BACKDROP, still: "station", wantedBackdrop: "neon drainage canal docks", foes: ["cyber_punk", "cyber_drone", "cyber_enforcer", "security_bot"] },
     },
   },
   wasteland: {

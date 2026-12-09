@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j07-j09-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j13-j15-2026-12-08"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -70,6 +70,33 @@ DECAL_IDS: set[str] = {
     "jp-j09-pool-footbath-dip",
     "jp-j09-sandpit-longjump",
     "jp-j09-tug-of-war-rope",
+    "jp-j10-gacha-floor-mat",
+    "jp-j10-maid-check-carpet",
+    "jp-j10-akiba-manhole-cvr",
+    "jp-j11-scramble-zebra-dc",
+    "jp-j11-wet-neon-puddle",
+    "jp-j11-disco-floor-light",
+    "jp-j11-bowling-gutter-dc",
+    "jp-j11-subway-vent-grate",
+    "jp-j11-rooftop-helipad-h",
+    "jp-j12-brick-arcade-tile",
+    "jp-j12-kissaten-check-flr",
+    "jp-j12-hopscotch-chalk-d",
+    "jp-j12-park-sandbox-toy",
+    "jp-j13-grease-floor-mat",
+    "jp-j13-kitchen-drain-gr",
+    "jp-j14-konbini-entry-mt",
+    "jp-j14-konbini-wheel-st",
+    "jp-j14-konbini-wheel-dc",
+    "jp-j14-parking-flap-dc",
+    "jp-j14-road-manhole-jp",
+    "jp-j15-plat-tactile-ln",
+    "jp-j15-inaka-cracked-pl",
+    "jp-j15-train-floor-st",
+    "jp-j15-rail-track-str",
+    "jp-j15-rail-track-crs",
+    "jp-j15-guide-arrow-fl",
+    "jp-j15-crosswalk-st-d",
 }
 
 CAT_TAGS: dict[str, list[str]] = {
@@ -152,7 +179,7 @@ def solid_cells_for(it: dict) -> list[list[int]]:
         return [[w // 2, h - 1]]
     # Torii / arches / noren / open gates allow walking through center!
     sid = it["id"]
-    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren", "wood-gate-kabuki", "school-gate-brick", "classroom-door-sign", "clubroom-door-sign")):
+    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren", "wood-gate-kabuki", "school-gate-brick", "classroom-door-sign", "clubroom-door-sign", "ticket-gate-1w")):
         if w <= 2:
             return []
         return [[0, h - 1], [w - 1, h - 1]]

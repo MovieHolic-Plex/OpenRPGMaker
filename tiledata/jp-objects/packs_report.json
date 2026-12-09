@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
-  "totalPacks": 6,
-  "totalSprites": 600,
-  "totalTiles": 3816,
+  "totalPacks": 12,
+  "totalSprites": 1200,
+  "totalTiles": 8099,
   "packs": [
     {
       "category": "j04_matsuri_yatai",
@@ -87,6 +87,90 @@
       "sheetSha256": "71e8dc686ea2e6d24fdebd38e400b73caa4c8f1f42c727dc568d0440893793bb",
       "previewSha256": "5aeb7097875eabefc8bf54629c2bc91039307d3d976d90c5e5d4b40a0c140df1",
       "distDir": "tiledata/jp-objects/j09_school_clubs_pool_fest/dist-pack"
+    },
+    {
+      "category": "j10_akihabara_otaku_maid",
+      "packId": "jp-j10-akihabara-otaku-maid",
+      "nameKo": "아키하바라·오타쿠·게임샵·가챠·메이드카페",
+      "sprites": 100,
+      "tiles": 726,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "834d5f71059c26eb5c7ae508d776507a5f26eaf84fed72b7755919ff200d1ab3",
+      "previewSha256": "362b81aea32b200e8a992feb3ccd6ac86abb912ec2dcbf96348afce7a37df1df",
+      "distDir": "tiledata/jp-objects/j10_akihabara_otaku_maid/dist-pack"
+    },
+    {
+      "category": "j11_shibuya_shinjuku_night",
+      "packId": "jp-j11-shibuya-shinjuku-night",
+      "nameKo": "시부야·신주쿠·라이브하우스·교번·유흥가",
+      "sprites": 100,
+      "tiles": 739,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "c4a938c83eb575401f593ffc447e8f87d321dc71317afbfd371ad099e1eb751c",
+      "previewSha256": "012ccb3e978c95471a2d88fcf708495aa60dfeddbc08c0823f0594d6f5b42c50",
+      "distDir": "tiledata/jp-objects/j11_shibuya_shinjuku_night/dist-pack"
+    },
+    {
+      "category": "j12_showa_shotengai_kissaten",
+      "packId": "jp-j12-showa-shotengai-kissaten",
+      "nameKo": "쇼와 상점가·다가시야·킷사텐·추억의 동네",
+      "sprites": 100,
+      "tiles": 708,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "sheetSha256": "f4dcc2002d4ae06086d4a070b1a728d49fe2f6248c98f51b24c2977a76577484",
+      "previewSha256": "695d1388e6f3cec8ce9551353a394a1b7b85b709a1f22a82085a7c61388692ca",
+      "distDir": "tiledata/jp-objects/j12_showa_shotengai_kissaten/dist-pack"
+    },
+    {
+      "category": "j13_ramen_izakaya_sushi",
+      "packId": "jp-j13-ramen-izakaya-sushi",
+      "nameKo": "라멘·이자카야·스시·야키토리·오코노미야키",
+      "sprites": 100,
+      "tiles": 661,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "sheetSha256": "3547748b9911a04b8ac1decc321684f09300884cc044b56124196d5faf19f3cc",
+      "previewSha256": "094d88da837c20c793a9922738b2a7b193655aef12279d3edb937cb896c01f79",
+      "distDir": "tiledata/jp-objects/j13_ramen_izakaya_sushi/dist-pack"
+    },
+    {
+      "category": "j14_konbini_vending_infra",
+      "packId": "jp-j14-konbini-vending-infra",
+      "nameKo": "콘비니·편의점·자판기·생활인프라",
+      "sprites": 100,
+      "tiles": 684,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "sheetSha256": "121b30ab3932f0168d670cb07d7e9fe2fa253e6b400aa7b1715500d005a0c015",
+      "previewSha256": "cf0d03633609bd28f6996555e5bad135f29ff5ccfddac440dcc65b9650eff060",
+      "distDir": "tiledata/jp-objects/j14_konbini_vending_infra/dist-pack"
+    },
+    {
+      "category": "j15_train_station_interior",
+      "packId": "jp-j15-train-station-interior",
+      "nameKo": "전철·무인역·승강장·개찰구·객차",
+      "sprites": 100,
+      "tiles": 765,
+      "sheetSize": [
+        384,
+        512
+      ],
+      "sheetSha256": "28cf5dd7fc636797f13111c9b97ef8a5df9e76fb7b2afc3525fe49858b3071dc",
+      "previewSha256": "24df1b1df676c972a0f0c64a3ac243af03e210f9262551dfbf44ee2faa64d2ec",
+      "distDir": "tiledata/jp-objects/j15_train_station_interior/dist-pack"
     }
   ]
 }
