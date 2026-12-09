@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.561.0 — 2026-12-09
+
+### 주요 변경
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
+### 기능
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
 ## 0.560.0 — 2026-12-09
 
 ### 주요 변경
