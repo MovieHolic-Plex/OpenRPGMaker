@@ -19,6 +19,7 @@ import {
 } from "./composerPlacements";
 import type { StructureKitDef, StructurePlacement } from "./types";
 import { discoverComposerKits, resolveLatestKitId, type DiscoverKitsFilter } from "./kitAutoResolve";
+import steampunkRoomSpec from "@/assets/steampunkRoomSpec.json" with { type: "json" };
 
 export type SteampunkOutdoorStyle = "street" | "industrial" | "dock";
 export type SteampunkRoomStyle = "boiler-room" | "engine-room" | "workshop" | "lab" | "inn" | "tavern";
@@ -829,11 +830,334 @@ const ROOM_LOOK: Readonly<Record<SteampunkRoomStyle, RoomLook>> = {
 };
 const ROOM_NAME: Readonly<Record<SteampunkRoomStyle, string>> = { "boiler-room": "보일러실", "engine-room": "기관실", workshop: "기계 공방", lab: "연구실", inn: "여관 응접실", tavern: "선술집" };
 
+interface RoomLookV2 {
+  readonly floor: keyof typeof steampunkRoomSpec.floors;
+  readonly wall: keyof typeof steampunkRoomSpec.walls;
+  readonly ceiling: keyof typeof steampunkRoomSpec.ceilings;
+}
+const ROOM_LOOK_V2: Readonly<Record<SteampunkRoomStyle, RoomLookV2>> = {
+  "boiler-room": { floor: "sp-v2-flr-boiler-ironplate", wall: "sp-v2-iwall-riveted-boiler", ceiling: "sp-edge-iron" },
+  "engine-room": { floor: "sp-v2-flr-brass-inlay-stone", wall: "sp-v2-iwall-clockwork-arch", ceiling: "sp-edge-iron" },
+  workshop: { floor: "sp-v2-flr-workshop-plank", wall: "sp-v2-iwall-brick-pipe", ceiling: "sp-edge-brick" },
+  lab: { floor: "sp-v2-flr-victorian-checker", wall: "sp-v2-iwall-brass-wainscot", ceiling: "sp-edge-brass" },
+  inn: { floor: "sp-v2-flr-oak-herringbone", wall: "sp-v2-iwall-mahogany-pub", ceiling: "sp-edge-brass" },
+  tavern: { floor: "sp-v2-flr-velvet-pub-carpet", wall: "sp-v2-iwall-mahogany-pub", ceiling: "sp-edge-brass" },
+};
+
+/**
+ * Carbon v2 / OGv2 화풍 통일 실내 구성기(6종).
+ * - steampunkRoomSpec.json 의 4×4 심리스 v2 바닥·2줄 v2 벽면(그림자 포함)·테두리 천장 몰딩을 깐다.
+ * - 모든 기물은 쿨 빅토리아 화풍 통일 sp-ogv2-in-* / sp-ogv2-bgen-* 만 사용한다.
+ * - engine-room 은 이야기 기물 계약(sp-great-heart · sp-stop-lever · 큰 방 sp-engine)을 100% 보존한다.
+ */
+function composeRoomV2(b: Board, rng: () => number, style: SteampunkRoomStyle): SteampunkCell | null {
+  const look = ROOM_LOOK_V2[style];
+  const flr = steampunkRoomSpec.floors[look.floor];
+  const wal = steampunkRoomSpec.walls[look.wall];
+  const ceil = steampunkRoomSpec.ceilings[look.ceiling];
+  const corners = (steampunkRoomSpec.ceilingCorners as Readonly<Record<string, Readonly<Record<string, number>>>> | undefined)?.[look.ceiling];
+  if (!flr || !wal || !ceil || !b.pal.pass(flr.tiles[0]!) || !b.has("sp-ogv2-in-boiler-furnace-core")) return null;
+
+  const { W, H } = b;
+  const fx0 = 1, fx1 = W - 2, fy0 = 3, fy1 = H - 2;
+  const ex = Math.floor(W / 2) - 1;
+  const isInside = (x: number, y: number): boolean =>
+    (x >= fx0 && x <= fx1 && y >= 1 && y <= fy1) || (y === H - 1 && (x === ex || x === ex + 1));
+
+  // 1) 바닥·벽·천장 테두리(그림자·몰딩·안쪽 모서리 비트마스크 포함)
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const k = y * W + x;
+      if (isInside(x, y)) {
+        const west = isInside(x - 1, y) ? 0 : 1;
+        if (y === 1 || y === 2) {
+          const row = y - 1;
+          b.lower[k] = wal.tiles[(row * wal.cols + (x % wal.cols)) * 2 + west]!;
+          b.use[k] = "wall";
+        } else {
+          const sh = (y === fy0 ? 1 : 0) | (west ? 2 : 0);
+          b.lower[k] = flr.tiles[((y % flr.rows) * flr.cols + (x % flr.cols)) * 4 + sh]!;
+          b.use[k] = "floor";
+        }
+      } else {
+        const nv = y === 0 ? 1 : 0;
+        const oS = isInside(x, y + 1);
+        const oN = isInside(x, y - 1);
+        const oW = isInside(x - 1, y);
+        const oE = isInside(x + 1, y);
+        const bits = (oS ? 1 : 0) | (oN ? 2 : 0) | (oW ? 4 : 0) | (oE ? 8 : 0) | (16 * nv);
+        const diag =
+          (!oS && !oW && isInside(x - 1, y + 1) ? 1 : 0)
+          | (!oS && !oE && isInside(x + 1, y + 1) ? 2 : 0)
+          | (!oN && !oW && isInside(x - 1, y - 1) ? 4 : 0)
+          | (!oN && !oE && isInside(x + 1, y - 1) ? 8 : 0);
+        b.lower[k] = (diag ? corners?.[`${bits}:${diag}`] : undefined) ?? ceil[bits] ?? ceil[0]!;
+        b.use[k] = "ceil";
+      }
+    }
+  }
+
+  b.reserve({ x: ex, y: H - 3, w: 2, h: 3 });
+  b.zone(ROOM_NAME[style], style, { x: fx0, y: fy0, w: fx1 - fx0 + 1, h: fy1 - fy0 + 1 });
+  const start = { x: ex, y: H - 1 };
+  b.start = start;
+
+  const xs = (from: number, to: number) => {
+    const out: number[] = [];
+    for (let x = from; x <= to; x++) out.push(x);
+    return out;
+  };
+  const leftFirst = rng() < 0.5;
+  const sideXs = (w: number) => (leftFirst ? xs(fx0, fx1 - w + 1) : xs(fx0, fx1 - w + 1).reverse());
+  const cx = Math.floor((fx0 + fx1) / 2);
+
+  /** 북쪽 벽에 등을 대는 v2 기물(윗줄 row 0 이 벽면 아랫줄 y=2 에 겹쳐 자연스럽게 밀착한다). */
+  const backWall = (kit: string, xCandidates: readonly number[], margin = 0): { x: number; y: number } | null => {
+    if (!b.has(kit)) return null;
+    const s = b.kitSize(kit);
+    const y = s.h >= 2 ? fy0 - 1 : fy0;
+    for (const x of xCandidates) {
+      if (b.prop(kit, x, y, margin, ["floor"], y === fy0 - 1 ? ["wall"] : undefined)) {
+        return { x, y };
+      }
+    }
+    return null;
+  };
+  /** 벽면(y=1..2)에 거는 창문·설계판 — 가구 윗줄과 겹치지 않는 빈 벽 구간에만 건다. */
+  const wallHang = (kit: string, xCandidates: readonly number[]): boolean => {
+    if (!b.has(kit)) return false;
+    const s = b.kitSize(kit);
+    for (const x of xCandidates) {
+      if (b.free({ x, y: 1, w: s.w, h: s.h }, 0, ["wall"])) {
+        b.stamp(kit, x, 1, "wall");
+        b.props.push({ kit, x, y: 1 });
+        return true;
+      }
+    }
+    return false;
+  };
+  /** 방 구석(남서·남동)에 배치. */
+  const corner = (kit: string, preferLeft?: boolean): boolean => {
+    if (!b.has(kit)) return false;
+    const s = b.kitSize(kit);
+    const spots: [number, number][] = preferLeft === undefined
+      ? shuffle(rng, [[fx0, fy1 - s.h + 1], [fx1 - s.w + 1, fy1 - s.h + 1]])
+      : preferLeft
+        ? [[fx0, fy1 - s.h + 1], [fx1 - s.w + 1, fy1 - s.h + 1]]
+        : [[fx1 - s.w + 1, fy1 - s.h + 1], [fx0, fy1 - s.h + 1]];
+    return b.propNear(kit, spots, 0, ["floor"]);
+  };
+  /** 방 안쪽 자유 공간에 여백을 두고 배치. */
+  const anywhere = (kit: string, n: number, margin = 1): number => {
+    if (!b.has(kit)) return 0;
+    const s = b.kitSize(kit);
+    let k = 0;
+    const spots = shuffle(
+      rng,
+      xs(fx0, fx1 - s.w + 1).flatMap((x) => xs(fy0 + 2, fy1 - s.h + 1).map((y) => [x, y] as [number, number])),
+    );
+    for (const [x, y] of spots) {
+      if (k >= n) break;
+      if (b.prop(kit, x, y, margin, ["floor"])) k++;
+    }
+    return k;
+  };
+
+  switch (style) {
+    case "boiler-room": {
+      const bw = b.kitSize("sp-ogv2-in-boiler-furnace-core").w;
+      const bxs = leftFirst ? [cx - bw, cx - bw - 1, cx - bw + 1, fx0 + 1] : [cx + 1, cx, cx + 2, fx1 - bw];
+      const boiler = backWall("sp-ogv2-in-boiler-furnace-core", bxs);
+      if (boiler) {
+        b.reserve({ x: boiler.x, y: boiler.y + 3, w: bw, h: 2 });
+        // 보일러 옆 석탄 호퍼함 + 석탄 더미(Wave A)
+        const hopSpots: [number, number][] = [
+          [boiler.x + bw + 1, fy0 + 2],
+          [boiler.x - 3, fy0 + 2],
+          [boiler.x + bw + 1, fy0 + 1],
+          [boiler.x - 3, fy0 + 1],
+        ];
+        if (b.propNear("sp-ogv2-in-coal-hopper-bin", hopSpots, 0, ["floor"])) {
+          const c = b.props[b.props.length - 1]!;
+          b.propNear("sp-ogv2-bgen-coal-mound", [[c.x, c.y + 2], [c.x + 2, c.y], [c.x - 2, c.y]], 0, ["floor"]);
+        }
+      }
+      backWall("sp-ogv2-in-brass-pressure-manifold", leftFirst ? xs(cx + 1, fx1 - 2) : xs(fx0, cx - 3).reverse());
+      backWall("sp-ogv2-in-copper-condenser-vat", leftFirst ? xs(fx1 - 2, fx1 - 1).reverse() : xs(fx0, fx0 + 1));
+      backWall("sp-ogv2-in-tool-pegboard-cabinet", sideXs(2));
+      wallHang("sp-ogv2-in-porthole-sky-window", [cx, fx0 + 1, fx1 - 2, ...xs(fx0, fx1 - 1)]);
+      // 남쪽 구역: 제어 콘솔 + 화물 상자(Wave A)
+      const deskLeft = !leftFirst;
+      b.propNear(
+        "sp-ogv2-in-valve-control-desk",
+        deskLeft ? [[fx0 + 1, fy1 - 2], [fx0, fy1 - 1]] : [[fx1 - 3, fy1 - 2], [fx1 - 2, fy1 - 1]],
+        0,
+        ["floor"],
+      );
+      corner("sp-ogv2-bgen-crate-yard", !deskLeft);
+      if (W >= 18) anywhere("sp-ogv2-in-coal-hopper-bin", 1, 1);
+      break;
+    }
+
+    case "engine-room": {
+      // 이야기 기물 계약 보존(steampunkCityStoryObjects.test.ts):
+      // 대심장(sp-great-heart) 방 가운데 + 정지 레버(sp-stop-lever) 곁 + 큰 방(>=20x10) 옆 sp-engine
+      let heart = false;
+      if (b.has("sp-great-heart")) {
+        const hs = b.kitSize("sp-great-heart");
+        const hx = cx - Math.floor(hs.w / 2) + 1;
+        const hy = Math.max(fy0 + 1, Math.floor((fy0 + fy1) / 2) - 2);
+        if (b.propNear("sp-great-heart", [[hx, hy], [hx - 1, hy], [hx + 1, hy], [hx, hy + 1]], 1, ["floor"])) {
+          heart = true;
+          const p = b.props[b.props.length - 1]!;
+          b.reserve({ x: p.x, y: p.y - 1, w: hs.w, h: 1 });    // 기관 뒤 한 줄도 걷는다
+          b.reserve({ x: p.x, y: p.y + hs.h, w: hs.w, h: 1 }); // 기관 앞줄
+          if (b.has("sp-stop-lever")) {
+            const ls = b.kitSize("sp-stop-lever");
+            const ly = p.y + hs.h - ls.h;
+            const left: [number, number][] = [[p.x - 2, ly], [p.x - 1, ly]];
+            const right: [number, number][] = [[p.x + hs.w + 1, ly], [p.x + hs.w, ly]];
+            if (b.propNear("sp-stop-lever", leftFirst ? [...left, ...right] : [...right, ...left], 0, ["floor"])) {
+              const l = b.props[b.props.length - 1]!;
+              b.reserve({ x: l.x, y: l.y + ls.h, w: 1, h: 1 }); // 레버 당기는 자리
+            }
+          }
+        }
+      }
+      const ew = b.has("sp-engine") ? b.kitSize("sp-engine").w : 4;
+      const roomy = fx1 - fx0 + 1 >= 20 && fy1 - fy0 + 1 >= 10;
+      if (b.has("sp-engine") && !heart) {
+        b.propNear("sp-engine", [[cx - Math.floor(ew / 2), fy0 + 2], [cx - Math.floor(ew / 2) - 1, fy0 + 2]], 1, ["floor"]);
+      } else if (b.has("sp-engine") && roomy) {
+        b.propNear(
+          "sp-engine",
+          leftFirst
+            ? [[fx1 - ew - 1, fy0 + 2], [fx1 - ew, fy0 + 2], [fx1 - ew - 1, fy0 + 3], [fx1 - ew, fy0 + 3]]
+            : [[fx0 + 2, fy0 + 2], [fx0 + 1, fy0 + 2], [fx0 + 2, fy0 + 3], [fx0 + 1, fy0 + 3]],
+          1,
+          ["floor"],
+        );
+      }
+      // 주변 기물: 100% 통일 sp-ogv2-in-* / Wave A
+      backWall("sp-ogv2-in-brass-pressure-manifold", sideXs(3));
+      backWall("sp-ogv2-in-copper-condenser-vat", leftFirst ? xs(fx1 - 2, fx1 - 1).reverse() : xs(fx0, fx0 + 1));
+      backWall("sp-ogv2-in-tool-pegboard-cabinet", sideXs(2));
+      wallHang("sp-ogv2-in-porthole-sky-window", [cx - 1, fx0 + 1, fx1 - 2, ...xs(fx0, fx1 - 1)]);
+      corner("sp-ogv2-in-valve-control-desk", leftFirst);
+      corner("sp-ogv2-in-battery-jar-bank", !leftFirst);
+      if (roomy) anywhere("sp-ogv2-bgen-crate-yard", 1, 1);
+      break;
+    }
+
+    case "workshop": {
+      backWall("sp-ogv2-in-parts-pigeonhole-shelf", sideXs(3));
+      backWall("sp-ogv2-in-tool-pegboard-cabinet", leftFirst ? xs(cx - 1, fx1 - 2) : xs(fx0, cx - 1).reverse());
+      backWall("sp-ogv2-in-vertical-piston-press", leftFirst ? xs(fx1 - 2, fx1 - 1).reverse() : xs(fx0, fx0 + 1));
+      backWall("sp-ogv2-in-grandfather-gear-clock", xs(fx0, fx1));
+      wallHang("sp-ogv2-in-gear-blueprint-board", [cx - 1, ...xs(fx0, fx1 - 2)]);
+      wallHang("sp-ogv2-in-brass-arch-window", [cx, fx0 + 1, fx1 - 2, ...xs(fx0, fx1 - 1)]);
+      // 작업 구역: 시계공 작업대 + 기어 선반 + 오토마톤 조립대
+      b.propNear("sp-ogv2-in-clockmaker-workbench", leftFirst ? [[fx0 + 1, fy0 + 3], [fx0, fy0 + 3]] : [[fx1 - 3, fy0 + 3], [fx1 - 2, fy0 + 3]], 1, ["floor"]);
+      b.propNear("sp-ogv2-in-gear-lathe-machine", leftFirst ? [[cx + 1, fy0 + 3], [cx, fy0 + 3]] : [[cx - 3, fy0 + 3], [cx - 2, fy0 + 3]], 1, ["floor"]);
+      if (H >= 13) anywhere("sp-ogv2-in-automaton-assembly-frame", 1, 1);
+      corner("sp-ogv2-bgen-handcart", leftFirst);
+      corner("sp-ogv2-bgen-crate-yard", !leftFirst);
+      break;
+    }
+
+    case "lab": {
+      // 중앙 연금 증류대
+      b.propNear("sp-ogv2-in-alchemical-glass-distiller", [[cx - 1, fy0 + 3], [cx - 2, fy0 + 3], [cx, fy0 + 3]], 1, ["floor"]);
+      // 북쪽 벽: 분류 선반장 + 청사진 제도대 + 기송관 단말대
+      backWall("sp-ogv2-in-parts-pigeonhole-shelf", sideXs(3));
+      backWall("sp-ogv2-in-blueprint-drafting-table", leftFirst ? xs(cx, fx1 - 2) : xs(fx0, cx - 2).reverse());
+      backWall("sp-ogv2-in-pneumatic-tube-terminal", leftFirst ? xs(fx1 - 2, fx1 - 1).reverse() : xs(fx0, fx0 + 1));
+      wallHang("sp-ogv2-in-brass-arch-window", [cx - 1, fx0 + 1, fx1 - 2, ...xs(fx0, fx1 - 1)]);
+      wallHang("sp-ogv2-in-gear-blueprint-board", xs(fx0, fx1 - 2));
+      // 구석: 볼타 아크 방전 코일 + 라이덴 전지 뱅크 + 황동 혼천의
+      corner("sp-ogv2-in-voltaic-coil-rack", !leftFirst);
+      corner("sp-ogv2-in-battery-jar-bank", leftFirst);
+      anywhere("sp-ogv2-in-brass-orrery-globe", 1, 1);
+      break;
+    }
+
+    case "inn": {
+      // 접수 부스(북쪽 벽 근처, 앞 2칸 비움) + 주철 단지 난로 + 괘종시계 + 옷장
+      const booth = backWall("sp-ogv2-in-brass-ticket-booth", [cx - 1, cx - 2, cx, ...sideXs(3)]);
+      if (booth) b.reserve({ x: booth.x, y: booth.y + 3, w: 3, h: 2 });
+      backWall("sp-ogv2-in-cast-iron-potbelly-stove", leftFirst ? xs(fx0, cx - 3) : xs(cx + 2, fx1 - 1).reverse());
+      backWall("sp-ogv2-in-grandfather-gear-clock", leftFirst ? xs(cx + 2, fx1) : xs(fx0, cx - 2).reverse());
+      backWall("sp-ogv2-in-oak-wardrobe-trunk", sideXs(2));
+      wallHang("sp-ogv2-in-brass-arch-window", [fx0 + 2, fx1 - 3, ...xs(fx0, fx1 - 1)]);
+      // 중앙 빅토리아 양탄자(밟고 지나감)
+      b.propNear("sp-ogv2-in-gas-chandelier-rug", [[cx - 1, fy1 - 4], [cx - 2, fy1 - 4], [cx - 1, fy1 - 3]], 0, ["floor"]);
+      // 응접 소파·대합실 벤치·티 사모바르·축음기·여행 트렁크
+      b.propNear(
+        "sp-ogv2-in-leather-chesterfield-sofa",
+        leftFirst ? [[fx0 + 1, fy0 + 4], [fx0, fy0 + 4]] : [[fx1 - 3, fy0 + 4], [fx1 - 2, fy0 + 4]],
+        0,
+        ["floor"],
+      );
+      b.propNear(
+        "sp-ogv2-in-steam-tea-samovar",
+        leftFirst ? [[fx1 - 2, fy0 + 4], [fx1 - 3, fy0 + 4]] : [[fx0 + 1, fy0 + 4], [fx0, fy0 + 4]],
+        0,
+        ["floor"],
+      );
+      corner("sp-ogv2-in-luggage-steamer-stack", leftFirst);
+      corner("sp-ogv2-in-gramophone-horn-stand", !leftFirst);
+      if (W >= 20) anywhere("sp-ogv2-in-station-oak-bench", 1, 1);
+      break;
+    }
+
+    case "tavern": {
+      // 북쪽 벽 백바 진열장 + 한 칸 띄운 마호가니 바 카운터(바텐더 통로 확보)
+      const backbar = backWall("sp-ogv2-in-brass-beer-tap-backbar", [cx - 2, cx - 1, cx - 3, ...sideXs(4)]);
+      if (backbar) {
+        const barX = backbar.x;
+        const barY = backbar.y + 3; // y=5 (backbar y=2..4 바로 아래 한 칸 바텐더 통로? backbar solid y=3..4 -> bar overhang y=5, solid y=6!)
+        if (b.prop("sp-ogv2-in-mahogany-brass-bar", barX, barY, 0, ["floor"])) {
+          b.reserve({ x: barX, y: barY + 2, w: 4, h: 1 });
+        }
+      } else {
+        b.propNear("sp-ogv2-in-mahogany-brass-bar", [[cx - 2, fy0 + 1], [cx - 1, fy0 + 1]], 0, ["floor"]);
+      }
+      backWall("sp-ogv2-in-cast-iron-potbelly-stove", leftFirst ? xs(fx0, cx - 4) : xs(cx + 3, fx1 - 1).reverse());
+      backWall("sp-ogv2-in-grandfather-gear-clock", leftFirst ? xs(cx + 3, fx1) : xs(fx0, cx - 3).reverse());
+      wallHang("sp-ogv2-in-brass-arch-window", [fx0 + 1, fx1 - 2, ...xs(fx0, fx1 - 1)]);
+      // 홀 원탁 세트(의자·맥주잔·등불 포함) 2~3개 + 응접 소파
+      const tableCount = Math.max(2, Math.min(3, Math.floor((W * H) / 90)));
+      const tableSpots: [number, number][] = leftFirst
+        ? [[fx0 + 1, fy1 - 3], [fx1 - 3, fy1 - 3], [fx1 - 4, fy0 + 3], [fx0 + 1, fy0 + 3]]
+        : [[fx1 - 3, fy1 - 3], [fx0 + 1, fy1 - 3], [fx0 + 1, fy0 + 3], [fx1 - 4, fy0 + 3]];
+      let placedTables = 0;
+      for (const [tx, ty] of tableSpots) {
+        if (placedTables >= tableCount) break;
+        if (b.prop("sp-ogv2-in-pub-round-table-set", tx, ty, 0, ["floor"])) placedTables++;
+      }
+      if (placedTables < tableCount) anywhere("sp-ogv2-in-pub-round-table-set", tableCount - placedTables, 1);
+      b.propNear(
+        "sp-ogv2-in-leather-chesterfield-sofa",
+        leftFirst ? [[fx0 + 1, fy0 + 3], [fx0, fy0 + 3], [fx1 - 3, fy0 + 3]] : [[fx1 - 3, fy0 + 3], [fx1 - 2, fy0 + 3], [fx0 + 1, fy0 + 3]],
+        0,
+        ["floor"],
+      );
+      corner("sp-ogv2-in-gramophone-horn-stand", leftFirst);
+      corner("sp-ogv2-in-steam-tea-samovar", !leftFirst);
+      break;
+    }
+  }
+
+  return start;
+}
+
 /**
  * 방 한 칸: 바깥 테두리 천장, 맨 윗줄 안쪽 두 줄 벽면(위·아래), 바닥, 맨 아래 줄 가운데 출입구 틈(2칸).
  * 벽 장식은 벽면 두 줄에만, 가구는 바닥에만 놓는다.
  */
 function composeRoom(b: Board, rng: () => number, style: SteampunkRoomStyle): SteampunkCell {
+  const v2Start = composeRoomV2(b, rng, style);
+  if (v2Start) return v2Start;
   const { W, H } = b;
   const look = ROOM_LOOK[style];
   b.fill("ceiling", { x: 0, y: 0, w: W, h: H }, "ceil");
