@@ -1,0 +1,83 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "waiverId": "owner-sp-bgen-hero10-2026-12-09",
+  "issuedAt": "2026-12-09T06:02:00Z",
+  "issuedBy": "owner (standing Carbon/Fable waiver + explicit approval of 10 bgen-matched Steampunk hero props 2026-12-09)",
+  "note": "오너 승인(2026-12-09: sp-bgen 건물과 동일 팔레트 fable-city.json 실외 핵심 프롭 10종, 노란 황동 도배 0% · 주간 반사 유리). 3/4 관문 미통과 — 오너 면제 (bundle·shared 전용, store 출구 불가).",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "items": [
+    {
+      "pixelSha256": "f870d39a9a739a95c1003257911d388be6d4509dc0efe062dc6eae9e5c084427",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-locomotive",
+      "width": 112,
+      "height": 48
+    },
+    {
+      "pixelSha256": "79719478e76e2b7c18bb35e62d13a83e0c105a0b8d2ac61b3c3b4c81f413904c",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pullman-coach",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "42095f627dd46e95e3b2e4ab5bb8f4f3c17a3115ef8ed067d345d2d73833f1cd",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-airship-dirigible",
+      "width": 160,
+      "height": 80
+    },
+    {
+      "pixelSha256": "4821ada2a233054e32605e260eabbec9594623ad1bdb934085de99cede36408c",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-steam-carriage",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bf465b70be05083d688163a3e6be4799a81211effc7270a5ad981c8b17e15f24",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-market-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6b1b0954ffdbb2548e5ae26e7e26e3f354fc81cc9a1ebb95cfef40779f836841",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-gaslamp-pillar",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "30ec488f10064e771c1bef88f88259508ce00beadc130ecc3be2bd1f51ee88c5",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-tree-planter",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "2ceb820baeecd6c38927e7c3dceca06649bc427d983bbdb5e379d4bfbd28b195",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-gear-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "34c7bacb6777b867003a6a9c3db694ab501e8837748e48c038c6d254ff7efcb8",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-park-bench-set",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c8a46835702e744c2125fec7652b73c701da7f99e77ec97563fb9acb45ac995d",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-gantry-crane",
+      "width": 80,
+      "height": 80
+    }
+  ]
+}

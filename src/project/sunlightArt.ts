@@ -19,13 +19,22 @@ export function structureSunlightArt(map: GameMap, p: StructurePlacement, kit: S
   const r = SUN_ART_RESOLUTION, width = p.w * r, height = p.h * r;
   const mask = new Uint8Array(width * height);
   for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
-    const tile = kit.rows[y]?.upperTiles?.[x] ?? -1;
-    // baseTile: 집 벌(게임마다 다른 집 그림)로 찍힌 칸은 원본 킷의 같은 자리 칸으로 읽는다 — 그림자 윤곽은 실제로 찍힌 그림의 것.
-    const placed = map.upperTiles[(p.y + y) * map.width + p.x + x] ?? -1;
-    if (tile < 0 || baseTile(placed) !== tile) continue;
-    const alpha = source?.tileMask(placed);
-    for (let py = 0; py < r; py++) for (let px = 0; px < r; px++)
-      mask[(y * r + py) * width + x * r + px] = alpha ? alpha[py * r + px]! : 1;
+    const mapIdx = (p.y + y) * map.width + p.x + x;
+    const uTile = kit.rows[y]?.upperTiles?.[x] ?? -1;
+    const uPlaced = map.upperTiles[mapIdx] ?? -1;
+    const hasUpper = uTile >= 0 && baseTile(uPlaced) === uTile;
+    const lTile = kit.rows[y]?.tiles?.[x] ?? -1;
+    const lPlaced = map.lowerTiles[mapIdx] ?? -1;
+    const hasLower = lTile >= 0 && baseTile(lPlaced) === lTile;
+    if (!hasUpper && !hasLower) continue;
+    const uAlpha = hasUpper ? source?.tileMask(uPlaced) : null;
+    const lAlpha = hasLower ? source?.tileMask(lPlaced) : null;
+    for (let py = 0; py < r; py++) for (let px = 0; px < r; px++) {
+      const bit = (hasUpper && (uAlpha ? uAlpha[py * r + px]! : 1))
+        || (hasLower && (lAlpha ? lAlpha[py * r + px]! : 1))
+        ? 1 : 0;
+      if (bit) mask[(y * r + py) * width + x * r + px] = 1;
+    }
   }
   // A thin tip can touch the house's bottom pixels (the manor's statues do).
   // Separate a narrow trailing prop at the broad body's ground line as well.

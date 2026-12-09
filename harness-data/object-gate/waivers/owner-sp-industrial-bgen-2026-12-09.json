@@ -1,0 +1,300 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "waiverId": "owner-sp-industrial-bgen-2026-12-09",
+  "issuedAt": "2026-12-09T04:05:00Z",
+  "issuedBy": "owner (standing Carbon/Fable waiver + explicit pilot approval with lit-window overlays 2026-12-09)",
+  "note": "오너 승인(2026-12-09: 스팀펑크 산업·비행선 공창 파일럿 8건물 주간 유리창본 + 독립 upper 점등 창문 오버레이 2종 별도 추가 후 굽기). 3/4 관문 미통과 — 오너 면제 (bundle·shared 전용, store 출구 불가).",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "items": [
+    {
+      "pixelSha256": "e6a36bbad1266fabc51a6300e641d4ddd24ccd60b9a19fcdeac7cef8c067e942",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_iron_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cbe1d8851ad2cb7ca2e69d42ad7e44abc48288a9b377424a1814e26282c8bb46",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_iron_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "10fe5b0451c09c742ab2e870869074af3090d0ef44d7bcc87a7c15b5de22c345",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_iron_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8ba0315389bde6f63eb9e74e1f349ca6c56aaab3786478ab290a792677de34e9",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_hangar_l",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "770efc751cb4bbe0dcc3515c590c4f51d618c90d49b97db3c543a2437514ed7f",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_hangar_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "203daeafa0f9e55270b3e6bae94c817212bbdc85cdb1f6642aa47e828d12e8db",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_roof_hangar_r",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3fda1b02e96de036820499447ed6d5fabca36e00c159c48d6bf143d3e690ae3d",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_gable_valley_3w",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f29a06fa9912faa85387a6c13bcfa840adf8824e815ebad475d41f98487bf99c",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_gable_slope_3w",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb624c07036c87232f5bc195fbf68c177b34a1c4c5f2ae68347f2026a2865ef2",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_gable_front_3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7bbf5ce02103d6c9275288e16e06dcfb55b1c241a7802a072d7e1b3f891573fe",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_foundry_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5714f9d888bf19ada0b1f9a3d078d70e3402890be39f0e83dc96efadd2b493f3",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_foundry_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2ddea7e49547bb9578bc00d9a9a94e4c39eefffce505ab2fde15452bb148ba26",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_foundry_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "34730ecef8c66bc46a42be00a5b68fc271008d15b49c5905b31839895a688272",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_dock_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cf03831cf7f15a69351ac4114da8f47bcf388585bd080e763e06a1961f08c07a",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_dock_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3484a61be7cb47944617f3aeaae44c9a9f6e30d063dd643b1b4aa89df1a2f806",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_wall_dock_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ef33ddc343da7a6507915e2d946ab4df331876dd848e11601c0cb558cc700815",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_band_girder_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c1581c5569bf4939d6a48ec25c6e2bea7be868fe88bc3081cb5f69f9dd474510",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_band_girder_m",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "691720399ed961d249b128a03fc5912a225d8f644f21fde553926abd9200dbc5",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_band_girder_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8c229f11a0f305b3e493fdc0c23b2917ab0156173576ade8797fb3c646739ff8",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_portal_hangar_3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a28f2a3f49ea09d36a06f23d3ed25f9996a331f19893b99d208e1bbe000c434d",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_portal_foundry_3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9c5994d65d7edd3eaedfbd891a64c5aaf45ba2c3e0b915bf9d9234404f3fc02f",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_canopy_loading_4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5821c27b1d6f75e6c54cf22fee73314945bac34206da4576d7da8d4f31794eb6",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_win_foundry_arch",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "06ac8d5d660dbf1bf3277fc9cbc68b5faba12d779315f2c761006ec8b8bd761a",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_win_workshop_bay",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4b299a2a566d13523e1326d902b62b7561c67cce2dc80202000daf00d51fc932",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_stair_dock_2w",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0f6f381e456e42b9d39fa2bc8ee1187f7be2f55190ca38b1af0b0e9591b92bcc",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_tower_beacon_top",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c0dc273152788055234c484309613071122820d473d05075f2e095654149a0b2",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_tower_beacon_shaft",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d05deeb88f5383b828765f580e0681fc4a55167895e0d312b762813cfec299d7",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_chimney_stack",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "711770ffdbcb28e6f8ae5b99a6ec6a100036351ee116a67ffcdc0a345bc4a998",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_dormer_turbine",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8827c1e8b8adcdba459dd9b5b2e2272d8f88dc03e217fa35188323c921f271db",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_prop_boiler_pipes",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1bac086f5b03a7f8aa04664bc630d4e8c6e8ff507941d5e4b73a30858e890f71",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_prop_sign_dock",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "26353d9850d4007bb98e03d70c63ba8b3cdb252a86ad144d7893448cb11c07d2",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_prop_crane_davit",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ae027c7cfb4d3653123082b1e58a1b727b4522bbb5a8837e8bb6fa38e20a0a41",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_win_foundry_arch_lit",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "472187970f0abb611e33dceb2eef54e03896c5a0f671fd2d8cb15933ecdf9801",
+      "kind": "prop",
+      "label": "steampunk_city/sp-bgen-part-spi2_win_workshop_bay_lit",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b7f94a1743cd78dfcf2ab0abb8b641e7f9a8c32436c5b8bf89f133f28de2b1e1",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-boiler-pumphouse",
+      "width": 80,
+      "height": 112
+    },
+    {
+      "pixelSha256": "5ce2477862ef92170d2b3eb101ea1eb7518df4c29c2b907de51ec6ca3834652f",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-foundry-smithy",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "b7b538eae2c4eb9061cb002a9b5e26da35b247504d24d1caccd025fc4c5ce19e",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-coal-depot",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "6ce1117718a1bd22d92d2eb98ae3e849762390d2bc570ee846b42436769b17c5",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-pressure-gauge-tower",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "4dc61f6870e118fb9fe1341c368e7a99f1a5a194f0664ac21a66aafb22bd1083",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-turbine-generator",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "b9e6c1319b54745a771cb6f7e83c1949b5f2df14810cdb314facd60fb5902780",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-airship-berth-office",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "261e746cd836905d6671cfb99adaae784ae9df072701f7733b46c55031ecaa83",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-zeppelin-hangar",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "f8da9a6401fa58def7044f2517e8bfe3bc96ed90580fbc21a206ed9c1030f595",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-guild-rail-foundry",
+      "width": 128,
+      "height": 128
+    }
+  ]
+}

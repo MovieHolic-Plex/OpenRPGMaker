@@ -94,7 +94,13 @@ export class SunlightField {
     for (const p of map.structurePlacements ?? []) {
       const kit = kits.get(p.kitId);
       if (kit?.kind !== "section") continue;
-      const isHouse = kit.parts?.some(part => part.kind === "entrance")
+      const tags = kit.ai?.tags ?? [];
+      const isBgenStructPart = tags.includes("building-gen") && tags.some((t) =>
+        /^part-role:(wall_|roof_|mansard_|gable_|portal|canopy_portal|tower_|band_)/.test(t)
+      );
+      const isHouse = kit.ai?.role === "building"
+        || isBgenStructPart
+        || kit.parts?.some(part => part.kind === "entrance")
         || /house|cottage|manor|집|주택|저택/i.test(`${kit.id} ${kit.name ?? ""}`);
       const isTree = !isHouse && /tree|나무|수목/i.test(`${kit.id} ${kit.name ?? ""}`);
       if (!isHouse && !isTree) continue;
@@ -326,7 +332,7 @@ const fields = new Map<GameMap, { tileset?: TilesetDef; artSource?: SunlightArtS
 export function sunlightField(map: GameMap, tileset?: TilesetDef, artSource?: SunlightArtSource): SunlightField | null {
   const params = normalizeSunlight(map.sunlight);
   if (!params.enabled || params.opacity === 0) return null;
-  const key = JSON.stringify([params, map.relief, map.structurePlacements, map.doodadGroups, map.upperTiles]);
+  const key = JSON.stringify([params, map.relief, map.structurePlacements, map.doodadGroups, map.lowerTiles, map.upperTiles]);
   const old = fields.get(map);
   if (old && old.tileset === tileset && old.artSource === artSource && old.key === key) return old.field.maxHeight > 0 ? old.field : null;
   const field = new SunlightField(map, tileset, artSource);
