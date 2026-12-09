@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j16-j18-2026-12-09"
+WAIVER_BATCH_ID = "owner-jp-objects-j19-j20-2026-12-09"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -120,6 +120,24 @@ DECAL_IDS: set[str] = {
     "jp-j18-ruin-weeds-crk",
     "jp-j18-ruin-puddle-oil",
     "jp-j18-urbex-chalk-arw",
+    "jp-j19-house-gutter-dc",
+    "jp-j19-danchi-sand-dc",
+    "jp-j19-roji-drain-dc",
+    "jp-j19-apato-mat-dc",
+    "jp-j19-room-rug-dc",
+    "jp-j19-roof-puddle-dc",
+    "jp-j19-roof-drain-dc",
+    "jp-j19-yard-brick-dc",
+    "jp-j19-park-chalk-dc",
+    "jp-j20-sakura-petal-dc",
+    "jp-j20-clover-turf-dc",
+    "jp-j20-rain-puddle-dc",
+    "jp-j20-bamboo-shd-dc",
+    "jp-j20-pebble-str-dc",
+    "jp-j20-autumn-leaf-dc",
+    "jp-j20-acorn-pine-dc",
+    "jp-j20-snow-track-dc",
+    "jp-j20-frost-cobble-dc",
 }
 
 CAT_TAGS: dict[str, list[str]] = {
