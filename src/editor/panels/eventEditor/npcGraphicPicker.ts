@@ -4,6 +4,7 @@ import { findCharsetSemantic, upsertCharsetLabelOverride } from "@/assets/charse
 import { findGiantBossCharsetAsset, findGiantBossCharsetSemantic, giantBossOccupiedSlots } from "@/assets/giantBossCharsets";
 import { findGiantAirshipCharsetAsset, findGiantAirshipCharsetSemantic, giantAirshipOccupiedSlots } from "@/assets/giantAirshipCharsets";
 import { fantasyRealmsOccupiedSlots } from "@/assets/fantasyRealmsCharsets";
+import { oprnMonsterOccupiedSlots } from "@/assets/oprnMonsterCharsets";
 import {
   CHARSET_CHARACTER_COUNT,
   CHARSET_FRAME_HEIGHT,
@@ -639,7 +640,8 @@ function occupiedSlotsFor(textureKey: string): readonly number[] | undefined {
   return sharedCharacterIndices(textureKey)
     ?? giantBossOccupiedSlots(textureKey)
     ?? giantAirshipOccupiedSlots(textureKey)
-    ?? fantasyRealmsOccupiedSlots(textureKey);
+    ?? fantasyRealmsOccupiedSlots(textureKey)
+    ?? oprnMonsterOccupiedSlots(textureKey);
 }
 
 function pickVehicleDirection(vehicle: TransitVehicleDef, preferred?: string): TransitDir {

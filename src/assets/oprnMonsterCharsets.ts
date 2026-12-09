@@ -46,3 +46,12 @@ export function resolveOprnMonsterCharsetUrl(resourceId: string): string | null 
   return asset ? `/${asset.path}` : null;
 }
 
+const PARTIAL_OPRN_MONSTER_OCCUPIED_SLOTS: Readonly<Record<string, readonly number[]>> = {
+  tex_easyrpg_charset_monster12: [0, 1, 2, 3],
+};
+
+/** 8칸 미만 부분 몬스터 칩셋의 실제 채워진 슬롯 번호 목록(예: 4종만 채워진 Monster12 는 [0,1,2,3]). */
+export function oprnMonsterOccupiedSlots(textureKey: string): readonly number[] | undefined {
+  return PARTIAL_OPRN_MONSTER_OCCUPIED_SLOTS[textureKey];
+}
+
