@@ -342,7 +342,9 @@ export function placeVerbs(c: VerbContext) {
       {
         const canvasTid = wantsOutdoorCanvas(spec, run.ctx.project, env.ctx.currentMapId);
         const noLegacyBuilder = !builderFor(spec);
-        const requireBespokeCanvas = noLegacyBuilder || (Boolean(env.contextEpoch) && canvasTid === "joseon_baram");
+        const requireBespokeCanvas = noLegacyBuilder
+          || canvasTid === "wild_frontier"
+          || (Boolean(env.contextEpoch) && canvasTid === "joseon_baram");
         const bounceKey = `outdoor-canvas:${canvasTid}:${spec.name}`;
         if (canvasTid && !(spec.mapId && session.places.has(spec.mapId)) && (requireBespokeCanvas || (env.contextEpoch && !layoutSession(session).cards.has(bounceKey)))) {
           const alreadyShown = layoutSession(session).cards.has(bounceKey);
