@@ -1,0 +1,860 @@
+{
+  "code": "J17",
+  "slug": "j17_jp_horror_grave_occult",
+  "nameKo": "공포·괴담·묘지·오컬트·저주",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j17_b01": {
+      "title": "일본 공동묘지·묘비·소토바·석등 (10)",
+      "items": [
+        {
+          "id": "jp-j17-grave-family-st",
+          "nameKo": "일본 가문 묘비와 꽃병·향로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional stepped grey granite Japanese family gravestone monument flanked by twin stone flower vases with white chrysanthemums and incense holder."
+        },
+        {
+          "id": "jp-j17-grave-mossy-old",
+          "nameKo": "이끼 낀 낡고 기울어진 옛 묘비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered crooked Edo-era Japanese stone tombstone heavily draped in dark green moss and tiny lichens."
+        },
+        {
+          "id": "jp-j17-grave-sotoba-rk",
+          "nameKo": "묘비 뒤 목제 탑파(소토바) 꽂이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Row of tall thin weathered wooden Japanese memorial sotoba tablets inscribed with brush calligraphy standing behind a stone grave."
+        },
+        {
+          "id": "jp-j17-grave-bucket-ld",
+          "nameKo": "묘지 입구 나무 물통·국자 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Japanese cemetery wooden rack holding stacked pale cedar water buckets (oke) and long bamboo ladles for grave cleansing."
+        },
+        {
+          "id": "jp-j17-grave-incense-b",
+          "nameKo": "묘지 앞 연기 피어오르는 향로와 꽃",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Granite Japanese cemetery offering dish holding smoldering green incense sticks sending thin pale smoke beside white floral twigs."
+        },
+        {
+          "id": "jp-j17-grave-water-wel",
+          "nameKo": "공동묘지 이끼 낀 석조 급수대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered stone Japanese temple cemetery water-tap trough with brass faucet, mossy basin and waiting wooden bucket."
+        },
+        {
+          "id": "jp-j17-grave-jizo-row",
+          "nameKo": "빨간 턱받이 6지장보살 석상 열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of four small weathered stone Japanese Jizo bodhisattva statues wearing faded crimson cloth bibs on a mossy stone ledge."
+        },
+        {
+          "id": "jp-j17-grave-gate-arch",
+          "nameKo": "공동묘지 녹슨 철제 문주 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie twilight Japanese hillside cemetery stone pillars and ajar rusted iron entrance gate arch with mossy lanterns. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j17-grave-lantern-m",
+          "nameKo": "이끼 낀 묘지 석등과 희미한 불빛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall moss-covered weathered Japanese stone cemetery toro lantern glowing with a dim pale-amber candle flame inside."
+        },
+        {
+          "id": "jp-j17-grave-petals-dc",
+          "nameKo": "묘지 자갈길에 떨어진 흰 국화와 잎",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of scattered wilted white chrysanthemum petals, damp grey gravel and fallen cedar needles."
+        }
+      ]
+    },
+    "j17_b02": {
+      "title": "저주받은 신사·부적(오후다)·봉인·요괴 (10)",
+      "items": [
+        {
+          "id": "jp-j17-cursed-torii-rk",
+          "nameKo": "부적 도배된 낡은 붉은 도리이",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered peeling vermilion Japanese mountain torii gate wrapped in frayed shimenawa rope and fluttering yellow exorcism ofuda slips. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j17-ofuda-sealed-dr",
+          "nameKo": "노란 부적(오후다)으로 봉인된 목조 문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark aged Japanese wooden sanctuary sliding door heavily crisscrossed with layers of yellow-and-red brush-written sealing ofuda talismans."
+        },
+        {
+          "id": "jp-j17-ofuda-pillar-bd",
+          "nameKo": "금줄과 부적 감긴 저주받은 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall weathered dark-cedar shrine pillar bound tightly with thick hemp shimenawa rope, white paper shide and yellow sealing talismans."
+        },
+        {
+          "id": "jp-j17-cursed-mirror-j",
+          "nameKo": "붉은 천 덮인 금간 고대 청동 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate antique Japanese pedestal shrine mirror with cracked misty glass and torn crimson silk cover."
+        },
+        {
+          "id": "jp-j17-warainingyo-tree",
+          "nameKo": "짚인형(와라닌교) 못 박힌 고목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ancient dark knotted Japanese shrine cedar tree trunk with a folklore straw curse doll (warainingyo) nailed to the bark in midnight gloom."
+        },
+        {
+          "id": "jp-j17-cursed-well-st",
+          "nameKo": "이끼 낀 음산한 석조 옛 우물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic J-horror mossy circular grey-stone forest well covered partly by rotting wooden planks and tangled rope."
+        },
+        {
+          "id": "jp-j17-shimenawa-rock",
+          "nameKo": "금줄과 부적으로 봉인된 거대 요괴 바위",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Towering cracked dark granite sacred sealing boulder bound with heavy white shimenawa rope, shide zigzags and yellow talismans."
+        },
+        {
+          "id": "jp-j17-fox-statue-crk",
+          "nameKo": "금가고 이끼 낀 이나리 여우 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie cracked mossy stone Japanese kitsune fox guardian statue wearing a frayed crimson scarf and gripping a scroll."
+        },
+        {
+          "id": "jp-j17-blood-offering-a",
+          "nameKo": "붉은 칠기 의식 제단과 흔들리는 촛불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ominous deep-crimson lacquered ritual offering stand topped with flickering tall white candles, brass bell and dark sake bowl."
+        },
+        {
+          "id": "jp-j17-salt-circle-dc",
+          "nameKo": "바닥에 뿌린 액막이 흰 소금 결계원",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a crisp protective white purification salt ring poured across dark wooden floorboards."
+        }
+      ]
+    },
+    "j17_b03": {
+      "title": "오컬트 의식·음양사·퇴마·점술 (10)",
+      "items": [
+        {
+          "id": "jp-j17-onmyoji-altar-w",
+          "nameKo": "음양사 퇴마 의식 제단과 오망성 족자",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark cedar Onmyoji exorcism altar holding brass incense burner, white paper gohei wands, talismans and hanging pentagram scroll."
+        },
+        {
+          "id": "jp-j17-kokkuri-board-t",
+          "nameKo": "코쿠리상(분신사바) 종이와 10엔 동전 좌탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low Japanese wooden table spread with a hand-drawn red-torii Kokkuri-san spirit-board sheet, copper 10-yen coin and flickering candle."
+        },
+        {
+          "id": "jp-j17-candle-pentagram",
+          "nameKo": "촛농 흐르는 의식용 양초 원진",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ring of five dripping tall white ritual candles arranged around an antique bronze handbell and folded paper talisman."
+        },
+        {
+          "id": "jp-j17-cursed-scroll-rk",
+          "nameKo": "고대 요괴 두루마리·금서 전시대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lacquered dark-wood stand unrolling an aged illustrated yokai-encyclopedia scroll beside sealed wooden scroll tubes."
+        },
+        {
+          "id": "jp-j17-spirit-box-chest",
+          "nameKo": "쇠사슬과 부적으로 묶인 봉인 궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy iron-bound black-lacquer Japanese heirloom chest bound with rusted steel chains, iron padlock and yellow sealing talismans."
+        },
+        {
+          "id": "jp-j17-exorcist-desk-j",
+          "nameKo": "퇴마사·괴담 연구가 작업 책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered dark-wood occult researcher desk strewn with brush-painted ofuda, inkstone, spirit photos, brass compass and rosary beads. NO people."
+        },
+        {
+          "id": "jp-j17-fortune-booth-n",
+          "nameKo": "심야 골목 점술가 테이블과 초롱",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Unmanned eerie midnight Japanese street fortune-teller folding table draped in purple cloth with glowing paper lantern and bamboo divination sticks. NO people."
+        },
+        {
+          "id": "jp-j17-shaman-drum-std",
+          "nameKo": "무녀 퇴마용 북(타이코)과 카구라 방울",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Aged crimson-and-wood ritual shrine drum mounted on a stand beside a tiered brass kagura exorcism bell with red ribbons."
+        },
+        {
+          "id": "jp-j17-cursed-mask-wall",
+          "nameKo": "한냐·여우·노멘 가면 전시 어두운 벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Shadowed dark-timber Japanese gallery wall hung with eerie Hannya demon, white Kitsune fox and pale Noh theatre masks."
+        },
+        {
+          "id": "jp-j17-summon-chalk-dc",
+          "nameKo": "바닥에 그려진 잿빛 오망성 마법진",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of an eerie pale chalk and ash geometric Japanese Seiman pentagram ritual circle on dark floor."
+        }
+      ]
+    },
+    "j17_b04": {
+      "title": "일본 저택 괴담·부쓰단·인형·거울 (10)",
+      "items": [
+        {
+          "id": "jp-j17-butsudan-altar",
+          "nameKo": "어두운 방의 검정·금박 일본 불단(부쓰단)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate black-lacquer and gold-leaf Japanese family Buddhist home altar (butsudan) with ancestral tablets, brass bell and tiny candle."
+        },
+        {
+          "id": "jp-j17-hinamatsuri-st",
+          "nameKo": "그림자 진 붉은 계단 히나인형 장식단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie dim-lit crimson-draped tiered traditional Japanese Hinamatsuri ornamental figurine display stand flanked by tiny paper lamps."
+        },
+        {
+          "id": "jp-j17-ichimatsu-case",
+          "nameKo": "유리장 속 기모노 이치마츠 인형",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-framed glass display case resting on a low chest enclosing an ornate traditional crimson-kimono Japanese display doll figurine."
+        },
+        {
+          "id": "jp-j17-haunted-fusuma",
+          "nameKo": "찢어진 후스마 미닫이문과 어둠",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Aged Japanese paper sliding fusuma door with jagged torn paper slats revealing pitch darkness and eerie smudges inside."
+        },
+        {
+          "id": "jp-j17-grandfather-clk",
+          "nameKo": "자정에 멈춘 쇼와 앤티크 괘종시계",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall dusty dark-mahogany Showa pendulum standing clock with faded dial stopped at midnight and cracked glass door."
+        },
+        {
+          "id": "jp-j17-creaky-stair-hl",
+          "nameKo": "어두운 다락으로 이어지는 삐걱 목조 계단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steep shadowy old Japanese wooden townhouse staircase ascending into deep pitch-black attic gloom."
+        },
+        {
+          "id": "jp-j17-attic-crawl-ht",
+          "nameKo": "살짝 열린 천장 다락문과 늘어진 끈",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Aged timber Japanese hallway ceiling attic hatch slid ominously ajar with a hanging pull-cord descending from darkness."
+        },
+        {
+          "id": "jp-j17-cursed-tv-static",
+          "nameKo": "치직거리는 노이즈 브라운관 TV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vintage boxy 1980s Japanese CRT television glowing eerie cyan-white static snow atop a dark wooden cabinet beside a VCR."
+        },
+        {
+          "id": "jp-j17-rotary-phone-bk",
+          "nameKo": "수화기 내려진 쇼와 검정 다이얼 전화기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic heavy black Showa Bakelite rotary telephone sitting on a lace doily with receiver lying ominously off-hook."
+        },
+        {
+          "id": "jp-j17-wet-footprint-dc",
+          "nameKo": "다다미·마루 위 젖은 어두운 발자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of an eerie trail of damp dark watery bare footprints crossing aged wooden floorboards."
+        }
+      ]
+    },
+    "j17_b05": {
+      "title": "학교 괴담·하나코상·인체모형·피아노 (10)",
+      "items": [
+        {
+          "id": "jp-j17-hanako-stall-3",
+          "nameKo": "화장실 세 번째 칸(하나코상) 반쯤 열린 문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie dim-lit Japanese school restroom wooden stall row with the third crimson-numbered stall door ominously cracked ajar."
+        },
+        {
+          "id": "jp-j17-anatomy-model-s",
+          "nameKo": "과학실 어둠 속 해부 인체모형 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie school science-room plastic medical anatomical torso display model standing on a dark wooden lab pedestal."
+        },
+        {
+          "id": "jp-j17-skeleton-stand",
+          "nameKo": "과학실 바퀴 달린 해골 표본 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dusty Japanese school biology-room anatomical bone skeleton model suspended on a chrome rolling lab stand."
+        },
+        {
+          "id": "jp-j17-music-piano-gh",
+          "nameKo": "밤의 음악실 덮개 열린 업라이트 피아노",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shadowy Japanese school music-room black upright piano with open ivory keys, dusty metronome and sheet music in moonlight. NO people."
+        },
+        {
+          "id": "jp-j17-beethoven-bust-w",
+          "nameKo": "음악실 벽면 어두운 작곡가 초상 액자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dim school music-room wooden wall lined with three shadowed classical composer framed portraits in antique gold frames."
+        },
+        {
+          "id": "jp-j17-cursed-chalkbd",
+          "nameKo": "분필 낙서·경고문 가득한 심야 칠판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark abandoned classroom green chalkboard covered in frantic white-and-red chalk tally marks and eerie warnings."
+        },
+        {
+          "id": "jp-j17-mirror-hall-crk",
+          "nameKo": "복도 끝 금간 대형 전신거울",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden-framed school corridor full-length mirror spiderweb-cracked and reflecting faint violet candlelight."
+        },
+        {
+          "id": "jp-j17-locked-inciner",
+          "nameKo": "학교 뒤뜰 낡은 벽돌 소각로와 불씨",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Soot-stained old Japanese schoolyard brick trash incinerator with rusted iron hatch glowing faintly amber inside."
+        },
+        {
+          "id": "jp-j17-red-crayon-dsk",
+          "nameKo": "시든 꽃병과 부적 붙은 외딴 학교 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lone scratched wooden school desk bearing a glass vase with a wilted white flower, red chalk scribbles and yellow talisman."
+        },
+        {
+          "id": "jp-j17-chalk-outline-dc",
+          "nameKo": "교실 바닥 흰 분필 결계와 흩어진 종이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of eerie white chalk ward markings and scattered torn paper talismans on dark floor."
+        }
+      ]
+    },
+    "j17_b06": {
+      "title": "심령 스팟·터널·폐공중전화·안개길 (10)",
+      "items": [
+        {
+          "id": "jp-j17-tunnel-arch-old",
+          "nameKo": "이끼 낀 심령 구(舊) 산악 터널 입구 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Moss-streaked weathered concrete old Japanese mountain tunnel mouth arch with a single flickering dim orange sodium lamp. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j17-haunted-phonebt",
+          "nameKo": "안개 숲길 푸른 빛 도는 폐공중전화 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Overgrown cracked glass Japanese forest roadside phone booth glowing sickly pale-green fluorescent light in midnight fog."
+        },
+        {
+          "id": "jp-j17-cursed-vending",
+          "nameKo": "산길 외딴 녹슨 심야 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted lonely Japanese mountain-road vending machine humming with one flickering pale white tube and dead moths."
+        },
+        {
+          "id": "jp-j17-keepout-tape-b",
+          "nameKo": "노란·검정 '출입금지' 폴리스라인 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Yellow-and-black Japanese police KEEP OUT barricade tape stretched across two rusted steel stanchions."
+        },
+        {
+          "id": "jp-j17-dead-end-sign-r",
+          "nameKo": "녹슬고 구부러진 산길 위험 표지판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted crooked yellow diamond warning sign and weathered red-and-white reflective guard post rising from forest mist."
+        },
+        {
+          "id": "jp-j17-cursed-busstop",
+          "nameKo": "괴담 '키사라기' 낡은 심야 버스정류장",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Crooked rusted lonely forest bus-stop pole sign beneath a dim flickering bare bulb and peeling timetable."
+        },
+        {
+          "id": "jp-j17-stone-cairn-jp",
+          "nameKo": "강가 돌탑(사이노카와라)과 작은 바람개비",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ominous stacked river-stone cairns beside a small faded crimson-and-white spinning pinwheel in dusk fog."
+        },
+        {
+          "id": "jp-j17-red-torii-fog",
+          "nameKo": "숲속 안개에 반쯤 잠긴 작은 붉은 도리이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered peeling vermilion miniature forest torii gate half-wrapped in creeping ivy and ghostly ground mist. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j17-spirit-willow",
+          "nameKo": "도깨비불(히토다마) 감도는 심야 수양버들",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "urbanClass": "tree-boulevard",
+          "brief": "Drooping moonlit Japanese weeping willow tree flanked by two eerie glowing cyan-white floating hitodama spirit wisps."
+        },
+        {
+          "id": "jp-j17-fog-wisp-decal",
+          "nameKo": "바닥을 기는 푸른 심령 안개 데칼",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of low creeping ghostly pale-blue mist wisps drifting across dark ground."
+        }
+      ]
+    },
+    "j17_b07": {
+      "title": "퇴마·고서점·골동품·수사 보드 (10)",
+      "items": [
+        {
+          "id": "jp-j17-occult-bookshf",
+          "nameKo": "민속학·괴담 고서적 가득한 어두운 책장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crammed dark-wood Japanese occult archive bookshelf packed with thread-bound folklore tomes, scrolls and sealed glass jars."
+        },
+        {
+          "id": "jp-j17-mystery-pinbd",
+          "nameKo": "붉은 실로 이어진 괴담·사건 수사 보드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Detective and occult investigation corkboard covered with clipped Japanese newspaper articles, monochrome photos and crimson yarn threads."
+        },
+        {
+          "id": "jp-j17-curio-glass-cab",
+          "nameKo": "골동품점 가면·청동거울·항아리 유리장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dusty antique-shop glass curio cabinet displaying wooden masks, bronze mirrors, ceremonial bells and sealed clay urns."
+        },
+        {
+          "id": "jp-j17-vhs-cursed-shf",
+          "nameKo": "라벨 없는 저주 VHS 테이프·캠코더 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Retro wooden shelf stacked with unmarked black VHS video cassettes, a dusty 90s camcorder and flickering tiny monitor."
+        },
+        {
+          "id": "jp-j17-ritual-brazier",
+          "nameKo": "푸른 영혼 불씨 타오르는 철제 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy cast-iron tripod Japanese ritual brazier burning eerie pale blue-violet spirit embers."
+        },
+        {
+          "id": "jp-j17-amulet-worktbl",
+          "nameKo": "부적(오후다) 붓글씨 제작 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Exorcist craft table spread with yellow brush-painted ofuda slips, vermilion cinnabar inkstone, bamboo brush and wooden stamp."
+        },
+        {
+          "id": "jp-j17-caged-spirit-jr",
+          "nameKo": "철창 속에 봉인된 푸른 영혼 유리병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark wrought-iron containment cage stand enclosing a glowing sealed cyan-flame glass spirit jar wrapped in rope."
+        },
+        {
+          "id": "jp-j17-bone-reliquary",
+          "nameKo": "보라 비단 덮인 사찰 목제 납골함",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark weathered Japanese temple wooden reliquary chest draped with deep purple brocade cloth and brass corner fittings."
+        },
+        {
+          "id": "jp-j17-spirit-camera-t",
+          "nameKo": "삼각대 고전 영혼 카메라(사영기)와 측정기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vintage tripod-mounted bellows film spirit camera standing beside a tiny glowing green EMF anomaly meter stand."
+        },
+        {
+          "id": "jp-j17-scattered-ofuda",
+          "nameKo": "바닥에 찢겨 흩어진 노란 부적 데칼",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of torn yellow-and-red Japanese exorcism paper talismans scattered across dusty boards."
+        }
+      ]
+    },
+    "j17_b08": {
+      "title": "요괴·민속·백귀야행·수호신 석상 (10)",
+      "items": [
+        {
+          "id": "jp-j17-tengu-shrine-st",
+          "nameKo": "붉은 텐구 가면 모신 산속 이끼 사당",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered mossy Japanese mountain stone shrine housing a bold crimson long-nosed Tengu mask and white feather fan."
+        },
+        {
+          "id": "jp-j17-kappa-pond-sign",
+          "nameKo": "'캇파 주의' 강가 목조 경고판과 오이 공물",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vintage wooden riverside warning sign beside mossy pond rocks and a tiny ceramic saucer offering fresh green cucumbers."
+        },
+        {
+          "id": "jp-j17-tanuki-statue-m",
+          "nameKo": "이끼 낀 도자기 너구리(타누키) 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Moss-covered ceramic Japanese tanuki raccoon-dog folk statue holding a sake flask under a weathered conical straw hat."
+        },
+        {
+          "id": "jp-j17-komainu-moss-st",
+          "nameKo": "이끼 덮인 고대 사자개(코마이누) 석상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ancient weathered stone Japanese shrine guardian lion-dog komainu statue overgrown with dark moss beside a dim lantern."
+        },
+        {
+          "id": "jp-j17-hyakki-lantern",
+          "nameKo": "외눈박이 요괴 등불(초친오바케) 안돈",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie tall wooden standing paper lantern painted with a glowing folklore single-eye paper-lantern yokai motif."
+        },
+        {
+          "id": "jp-j17-oni-stone-arch",
+          "nameKo": "오니 문양 청동판 박힌 산사 석조 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy carved stone mountain sanctuary entrance pillar arch fitted with aged bronze demon-warding plaques. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j17-paper-crane-bl",
+          "nameKo": "어두운 처마 아래 색바랜 천 마리 종이학",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie hanging cascade of a thousand faded white-and-crimson folded paper cranes suspended beneath weathered dark eaves."
+        },
+        {
+          "id": "jp-j17-cursed-bell-t",
+          "nameKo": "봉인 밧줄 감긴 이끼 낀 사찰 범종",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy bronze Japanese temple bell hanging inside a dark timber belfry tightly wound with white sealing hemp ropes."
+        },
+        {
+          "id": "jp-j17-spider-web-crn",
+          "nameKo": "어두운 목조 들보에 쳐진 짙은 거미줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Thick dusty silver cobweb drapery stretched between weathered dark wooden Japanese attic ceiling beams."
+        },
+        {
+          "id": "jp-j17-black-sludge-dc",
+          "nameKo": "바닥에 번지는 검은 먹물·저주 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of an ominous creeping dark ink and curse sludge puddle seeping across weathered floorboards."
+        }
+      ]
+    },
+    "j17_b09": {
+      "title": "심야 괴담 소품·봉인문·제단·촛대 (10)",
+      "items": [
+        {
+          "id": "jp-j17-sealed-iron-dr",
+          "nameKo": "쇠사슬·자물쇠·부적 봉인 지하 철문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted heavy basement iron door crisscrossed with heavy steel chains, brass padlocks and fluttering yellow talismans."
+        },
+        {
+          "id": "jp-j17-cursed-locker-r",
+          "nameKo": "부적 삐져나온 녹슨 괴담 철제 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted dented grey steel locker door slightly ajar with yellowed talismans and dark shadow seeping from inside."
+        },
+        {
+          "id": "jp-j17-blood-sink-mir",
+          "nameKo": "김 서린 금간 화장실 거울과 세면대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked dimly-lit vintage porcelain restroom sink beneath a fogged mirror showing eerie dark handprint smudges."
+        },
+        {
+          "id": "jp-j17-ritual-candles",
+          "nameKo": "사찰 철제 3구 촛대와 흔들리는 불꽃",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wrought-iron Japanese temple candlestick stand dripping ivory wax from three flickering warm flames."
+        },
+        {
+          "id": "jp-j17-ghost-lantern-r",
+          "nameKo": "이끼 바위 위 떠다니는 푸른 도깨비불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Eerie cluster of three luminous cyan-blue hitodama spirit flames hovering silently above dark mossy stones."
+        },
+        {
+          "id": "jp-j17-broken-jizo-hd",
+          "nameKo": "금간 이끼 지장보살과 시든 흰 국화",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered mossy stone Jizo statue with cracked shoulder, faded crimson bib and wilted white chrysanthemum."
+        },
+        {
+          "id": "jp-j17-cursed-mailbox",
+          "nameKo": "붉은 독촉장·봉투 넘치는 녹슨 우편함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Overflowing rusted Japanese residential mailbox stuffed tightly with crimson warning notices and yellowed unopened letters."
+        },
+        {
+          "id": "jp-j17-tape-recorder-t",
+          "nameKo": "심령 음성 녹음 릴테이프·헤드폰 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Eerie metal side table holding a spinning vintage reel-to-reel EVP ghost-voice tape recorder and coiled black headphones."
+        },
+        {
+          "id": "jp-j17-shadow-curtain",
+          "nameKo": "어두운 문간에 펄럭이는 찢어진 흰 커튼",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Torn faded white hospital or shrine doorway curtain billowing softly across a pitch-dark threshold."
+        },
+        {
+          "id": "jp-j17-broken-glass-dc",
+          "nameKo": "바닥에 깨져 흩어진 거울 유리 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of glittering shattered mirror and window glass shards scattered across dark tile."
+        }
+      ]
+    },
+    "j17_b10": {
+      "title": "공포·오컬트·퇴마 마이크로소품 (10)",
+      "items": [
+        {
+          "id": "jp-j17-ofuda-stack-br",
+          "nameKo": "노란 퇴마 부적 뭉치와 주사 인주함",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Bundle of yellow brush-written exorcism ofuda paper talismans resting beside a vermilion ink box."
+        },
+        {
+          "id": "jp-j17-cursed-vhs-tape",
+          "nameKo": "붉은 글씨 저주 VHS 테이프·카세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Unlabeled black VHS videotape with handwritten crimson stripe beside a cracked audio cassette."
+        },
+        {
+          "id": "jp-j17-juzu-beads-bell",
+          "nameKo": "흑단 염주(주즈)와 황동 퇴마 방울",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Dark wooden Buddhist prayer beads coiled beside a gleaming brass exorcism kagura bell."
+        },
+        {
+          "id": "jp-j17-straw-doll-nail",
+          "nameKo": "민속 짚인형(와라닌교)·망치·오촌못",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Miniature folklore straw doll resting beside a tiny iron hammer and dark iron nails."
+        },
+        {
+          "id": "jp-j17-emf-flashlight",
+          "nameKo": "녹색 EMF 심령 탐지기와 금속 손전등",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Handheld glowing green-bar EMF ghost detector beside a heavy metallic flashlight."
+        },
+        {
+          "id": "jp-j17-salt-sake-cup",
+          "nameKo": "액막이 소금 접시·제주·하얀 촛불",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Small white ceramic salt purification dish beside a ritual sake saucer and lit white candle."
+        },
+        {
+          "id": "jp-j17-kitsune-mask-s",
+          "nameKo": "흰 여우(키츠네) 가면과 붉은 한냐 가면",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Crisp white-and-crimson porcelain fox mask resting beside a dark Hannya demon mask."
+        },
+        {
+          "id": "jp-j17-old-diary-key",
+          "nameKo": "낡은 괴담 일기장·녹슨 열쇠·만년필",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Aged leather-bound mystery diary stained dark crimson beside a rusted antique skeleton key and fountain pen."
+        },
+        {
+          "id": "jp-j17-incense-matchbx",
+          "nameKo": "연기 나는 도자기 향꽂이와 쇼와 성냥갑",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Ceramic blue-white incense holder burning thin grey smoke beside a vintage Showa matchbox."
+        },
+        {
+          "id": "jp-j17-spirit-photo-cl",
+          "nameKo": "흩어진 흑백 심령사진과 금간 돋보기",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Scattered monochrome instant spirit photographs resting beside a cracked brass magnifying glass."
+        }
+      ]
+    }
+  }
+}

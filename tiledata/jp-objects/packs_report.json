@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
-  "totalPacks": 12,
-  "totalSprites": 1200,
-  "totalTiles": 8099,
+  "totalPacks": 15,
+  "totalSprites": 1500,
+  "totalTiles": 10333,
   "packs": [
     {
       "category": "j04_matsuri_yatai",
@@ -171,6 +171,48 @@
       "sheetSha256": "28cf5dd7fc636797f13111c9b97ef8a5df9e76fb7b2afc3525fe49858b3071dc",
       "previewSha256": "24df1b1df676c972a0f0c64a3ac243af03e210f9262551dfbf44ee2faa64d2ec",
       "distDir": "tiledata/jp-objects/j15_train_station_interior/dist-pack"
+    },
+    {
+      "category": "j16_jp_vehicles_keitora_cub",
+      "packId": "jp-j16-jp-vehicles-keitora-cub",
+      "nameKo": "차량·경트럭·파토카·택시·슈퍼커브",
+      "sprites": 100,
+      "tiles": 808,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "sheetSha256": "6454a1b3a212ebb7079ad80056b8d89bc015be0845e349a32be3bb8a501afe33",
+      "previewSha256": "884a3e9a36b9372410c3de94e1ca575b20f423c2b87799416a633caab31e246e",
+      "distDir": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/dist-pack"
+    },
+    {
+      "category": "j17_jp_horror_grave_occult",
+      "packId": "jp-j17-jp-horror-grave-occult",
+      "nameKo": "공포·괴담·묘지·오컬트·저주",
+      "sprites": 100,
+      "tiles": 703,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "sheetSha256": "3c48c01f143e33a3f45035f58b291838be6097f2e71020e878bb2e550ec0b800",
+      "previewSha256": "c81074b62f0683093ad7b27b7398e66fa8335432ca47387c970b97be98b9cf67",
+      "distDir": "tiledata/jp-objects/j17_jp_horror_grave_occult/dist-pack"
+    },
+    {
+      "category": "j18_exit8_abandoned_ruins",
+      "packId": "jp-j18-exit8-abandoned-ruins",
+      "nameKo": "8번출구·지하보도·폐교·폐병원·폐허",
+      "sprites": 100,
+      "tiles": 723,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "sheetSha256": "430f8febba040f0c894cd6ded6140873bcdc51c037811eb23aee69eb1fd6de1f",
+      "previewSha256": "4f2d3c45345848f2695d4f124e496e2ce921ff250671be18b8317a415e1a2946",
+      "distDir": "tiledata/jp-objects/j18_exit8_abandoned_ruins/dist-pack"
     }
   ]
 }

@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j13-j15-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j16-j18-2026-12-09"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -97,6 +97,29 @@ DECAL_IDS: set[str] = {
     "jp-j15-rail-track-crs",
     "jp-j15-guide-arrow-fl",
     "jp-j15-crosswalk-st-d",
+    "jp-j16-oil-stain-floor",
+    "jp-j16-road-stop-mark",
+    "jp-j16-road-zebra-jp",
+    "jp-j16-asphalt-tire-sk",
+    "jp-j17-grave-petals-dc",
+    "jp-j17-salt-circle-dc",
+    "jp-j17-summon-chalk-dc",
+    "jp-j17-wet-footprint-dc",
+    "jp-j17-chalk-outline-dc",
+    "jp-j17-fog-wisp-decal",
+    "jp-j17-scattered-ofuda",
+    "jp-j17-black-sludge-dc",
+    "jp-j17-broken-glass-dc",
+    "jp-j18-exit8-tactile-t",
+    "jp-j18-exit8-puddle-r",
+    "jp-j18-exit8-tile-crk",
+    "jp-j18-hosp-tile-stn",
+    "jp-j18-hosp-broken-t",
+    "jp-j18-school-leaf-fl",
+    "jp-j18-ruin-rubble-dc",
+    "jp-j18-ruin-weeds-crk",
+    "jp-j18-ruin-puddle-oil",
+    "jp-j18-urbex-chalk-arw",
 }
 
 CAT_TAGS: dict[str, list[str]] = {

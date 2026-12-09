@@ -1,0 +1,3306 @@
+{
+  "packId": "jp-j17-jp-horror-grave-occult",
+  "title": "일본 오브젝트 J17 — 공포·괴담·묘지·오컬트·저주 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (공포·괴담·묘지·오컬트·저주, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J17 (공포·괴담·묘지·오컬트·저주), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j17",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "공포",
+    "괴담",
+    "묘지",
+    "오컬트",
+    "저주"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j17-grave-family-st",
+      "name": "일본 가문 묘비와 꽃병·향로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 가문 묘비와 꽃병·향로 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Traditional stepped grey granite Japanese family gravestone monument flanked by twin stone flower vases with white chrysanthemums and incense holder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "일본 가문 묘비와 꽃병·향로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-mossy-old",
+      "name": "이끼 낀 낡고 기울어진 옛 묘비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 낡고 기울어진 옛 묘비 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Weathered crooked Edo-era Japanese stone tombstone heavily draped in dark green moss and tiny lichens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 낀 낡고 기울어진 옛 묘비"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-sotoba-rk",
+      "name": "묘비 뒤 목제 탑파(소토바) 꽂이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "묘비 뒤 목제 탑파(소토바) 꽂이 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Row of tall thin weathered wooden Japanese memorial sotoba tablets inscribed with brush calligraphy standing behind a stone grave.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "묘비 뒤 목제 탑파(소토바) 꽂이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-bucket-ld",
+      "name": "묘지 입구 나무 물통·국자 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "묘지 입구 나무 물통·국자 거치대 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Japanese cemetery wooden rack holding stacked pale cedar water buckets (oke) and long bamboo ladles for grave cleansing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "묘지 입구 나무 물통·국자 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-incense-b",
+      "name": "묘지 앞 연기 피어오르는 향로와 꽃",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "묘지 앞 연기 피어오르는 향로와 꽃 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Granite Japanese cemetery offering dish holding smoldering green incense sticks sending thin pale smoke beside white floral twigs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "묘지 앞 연기 피어오르는 향로와 꽃"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-water-wel",
+      "name": "공동묘지 이끼 낀 석조 급수대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공동묘지 이끼 낀 석조 급수대 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Weathered stone Japanese temple cemetery water-tap trough with brass faucet, mossy basin and waiting wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "공동묘지 이끼 낀 석조 급수대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-jizo-row",
+      "name": "빨간 턱받이 6지장보살 석상 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 턱받이 6지장보살 석상 열 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Row of four small weathered stone Japanese Jizo bodhisattva statues wearing faded crimson cloth bibs on a mossy stone ledge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "빨간 턱받이 6지장보살 석상 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-gate-arch",
+      "name": "공동묘지 녹슨 철제 문주 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공동묘지 녹슨 철제 문주 아치 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Eerie twilight Japanese hillside cemetery stone pillars and ajar rusted iron entrance gate arch with mossy lanterns. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "공동묘지 녹슨 철제 문주 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-lantern-m",
+      "name": "이끼 낀 묘지 석등과 희미한 불빛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 묘지 석등과 희미한 불빛 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Tall moss-covered weathered Japanese stone cemetery toro lantern glowing with a dim pale-amber candle flame inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 낀 묘지 석등과 희미한 불빛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grave-petals-dc",
+      "name": "묘지 자갈길에 떨어진 흰 국화와 잎",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "묘지 자갈길에 떨어진 흰 국화와 잎 (공포·괴담·묘지·오컬트·저주 · j17_b01) — Walkable ground decal of scattered wilted white chrysanthemum petals, damp grey gravel and fallen cedar needles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "묘지 자갈길에 떨어진 흰 국화와 잎"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-cursed-torii-rk",
+      "name": "부적 도배된 낡은 붉은 도리이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "부적 도배된 낡은 붉은 도리이 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Weathered peeling vermilion Japanese mountain torii gate wrapped in frayed shimenawa rope and fluttering yellow exorcism ofuda slips. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "부적 도배된 낡은 붉은 도리이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ofuda-sealed-dr",
+      "name": "노란 부적(오후다)으로 봉인된 목조 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 부적(오후다)으로 봉인된 목조 문 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Dark aged Japanese wooden sanctuary sliding door heavily crisscrossed with layers of yellow-and-red brush-written sealing ofuda talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "노란 부적(오후다)으로 봉인된 목조 문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ofuda-pillar-bd",
+      "name": "금줄과 부적 감긴 저주받은 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "금줄과 부적 감긴 저주받은 기둥 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Tall weathered dark-cedar shrine pillar bound tightly with thick hemp shimenawa rope, white paper shide and yellow sealing talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "금줄과 부적 감긴 저주받은 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-mirror-j",
+      "name": "붉은 천 덮인 금간 고대 청동 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 천 덮인 금간 고대 청동 거울 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Ornate antique Japanese pedestal shrine mirror with cracked misty glass and torn crimson silk cover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 천 덮인 금간 고대 청동 거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-warainingyo-tree",
+      "name": "짚인형(와라닌교) 못 박힌 고목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "짚인형(와라닌교) 못 박힌 고목 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Ancient dark knotted Japanese shrine cedar tree trunk with a folklore straw curse doll (warainingyo) nailed to the bark in midnight gloom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "짚인형(와라닌교) 못 박힌 고목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-well-st",
+      "name": "이끼 낀 음산한 석조 옛 우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 음산한 석조 옛 우물 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Iconic J-horror mossy circular grey-stone forest well covered partly by rotting wooden planks and tangled rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 낀 음산한 석조 옛 우물"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-shimenawa-rock",
+      "name": "금줄과 부적으로 봉인된 거대 요괴 바위",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금줄과 부적으로 봉인된 거대 요괴 바위 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Towering cracked dark granite sacred sealing boulder bound with heavy white shimenawa rope, shide zigzags and yellow talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "금줄과 부적으로 봉인된 거대 요괴 바위"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-fox-statue-crk",
+      "name": "금가고 이끼 낀 이나리 여우 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금가고 이끼 낀 이나리 여우 석상 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Eerie cracked mossy stone Japanese kitsune fox guardian statue wearing a frayed crimson scarf and gripping a scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "금가고 이끼 낀 이나리 여우 석상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-blood-offering-a",
+      "name": "붉은 칠기 의식 제단과 흔들리는 촛불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 칠기 의식 제단과 흔들리는 촛불 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Ominous deep-crimson lacquered ritual offering stand topped with flickering tall white candles, brass bell and dark sake bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 칠기 의식 제단과 흔들리는 촛불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-salt-circle-dc",
+      "name": "바닥에 뿌린 액막이 흰 소금 결계원",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 뿌린 액막이 흰 소금 결계원 (공포·괴담·묘지·오컬트·저주 · j17_b02) — Walkable ground decal of a crisp protective white purification salt ring poured across dark wooden floorboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥에 뿌린 액막이 흰 소금 결계원"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-onmyoji-altar-w",
+      "name": "음양사 퇴마 의식 제단과 오망성 족자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "음양사 퇴마 의식 제단과 오망성 족자 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Dark cedar Onmyoji exorcism altar holding brass incense burner, white paper gohei wands, talismans and hanging pentagram scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "음양사 퇴마 의식 제단과 오망성 족자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-kokkuri-board-t",
+      "name": "코쿠리상(분신사바) 종이와 10엔 동전 좌탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "코쿠리상(분신사바) 종이와 10엔 동전 좌탁 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Low Japanese wooden table spread with a hand-drawn red-torii Kokkuri-san spirit-board sheet, copper 10-yen coin and flickering candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "코쿠리상(분신사바) 종이와 10엔 동전 좌탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-candle-pentagram",
+      "name": "촛농 흐르는 의식용 양초 원진",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "촛농 흐르는 의식용 양초 원진 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Ring of five dripping tall white ritual candles arranged around an antique bronze handbell and folded paper talisman.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "촛농 흐르는 의식용 양초 원진"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-scroll-rk",
+      "name": "고대 요괴 두루마리·금서 전시대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 요괴 두루마리·금서 전시대 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Lacquered dark-wood stand unrolling an aged illustrated yokai-encyclopedia scroll beside sealed wooden scroll tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "고대 요괴 두루마리·금서 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-spirit-box-chest",
+      "name": "쇠사슬과 부적으로 묶인 봉인 궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇠사슬과 부적으로 묶인 봉인 궤짝 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Heavy iron-bound black-lacquer Japanese heirloom chest bound with rusted steel chains, iron padlock and yellow sealing talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "쇠사슬과 부적으로 묶인 봉인 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-exorcist-desk-j",
+      "name": "퇴마사·괴담 연구가 작업 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "퇴마사·괴담 연구가 작업 책상 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Cluttered dark-wood occult researcher desk strewn with brush-painted ofuda, inkstone, spirit photos, brass compass and rosary beads. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "퇴마사·괴담 연구가 작업 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-fortune-booth-n",
+      "name": "심야 골목 점술가 테이블과 초롱",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "심야 골목 점술가 테이블과 초롱 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Unmanned eerie midnight Japanese street fortune-teller folding table draped in purple cloth with glowing paper lantern and bamboo divination sticks. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "심야 골목 점술가 테이블과 초롱"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-shaman-drum-std",
+      "name": "무녀 퇴마용 북(타이코)과 카구라 방울",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무녀 퇴마용 북(타이코)과 카구라 방울 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Aged crimson-and-wood ritual shrine drum mounted on a stand beside a tiered brass kagura exorcism bell with red ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "무녀 퇴마용 북(타이코)과 카구라 방울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-mask-wall",
+      "name": "한냐·여우·노멘 가면 전시 어두운 벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "한냐·여우·노멘 가면 전시 어두운 벽 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Shadowed dark-timber Japanese gallery wall hung with eerie Hannya demon, white Kitsune fox and pale Noh theatre masks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "한냐·여우·노멘 가면 전시 어두운 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-summon-chalk-dc",
+      "name": "바닥에 그려진 잿빛 오망성 마법진",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 그려진 잿빛 오망성 마법진 (공포·괴담·묘지·오컬트·저주 · j17_b03) — Walkable ground decal of an eerie pale chalk and ash geometric Japanese Seiman pentagram ritual circle on dark floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥에 그려진 잿빛 오망성 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-butsudan-altar",
+      "name": "어두운 방의 검정·금박 일본 불단(부쓰단)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어두운 방의 검정·금박 일본 불단(부쓰단) (공포·괴담·묘지·오컬트·저주 · j17_b04) — Ornate black-lacquer and gold-leaf Japanese family Buddhist home altar (butsudan) with ancestral tablets, brass bell and tiny candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "어두운 방의 검정·금박 일본 불단(부쓰단)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-hinamatsuri-st",
+      "name": "그림자 진 붉은 계단 히나인형 장식단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "그림자 진 붉은 계단 히나인형 장식단 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Eerie dim-lit crimson-draped tiered traditional Japanese Hinamatsuri ornamental figurine display stand flanked by tiny paper lamps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "그림자 진 붉은 계단 히나인형 장식단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ichimatsu-case",
+      "name": "유리장 속 기모노 이치마츠 인형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리장 속 기모노 이치마츠 인형 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Dark-framed glass display case resting on a low chest enclosing an ornate traditional crimson-kimono Japanese display doll figurine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "유리장 속 기모노 이치마츠 인형"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-haunted-fusuma",
+      "name": "찢어진 후스마 미닫이문과 어둠",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 후스마 미닫이문과 어둠 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Aged Japanese paper sliding fusuma door with jagged torn paper slats revealing pitch darkness and eerie smudges inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "찢어진 후스마 미닫이문과 어둠"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-grandfather-clk",
+      "name": "자정에 멈춘 쇼와 앤티크 괘종시계",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "자정에 멈춘 쇼와 앤티크 괘종시계 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Tall dusty dark-mahogany Showa pendulum standing clock with faded dial stopped at midnight and cracked glass door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "자정에 멈춘 쇼와 앤티크 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-creaky-stair-hl",
+      "name": "어두운 다락으로 이어지는 삐걱 목조 계단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어두운 다락으로 이어지는 삐걱 목조 계단 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Steep shadowy old Japanese wooden townhouse staircase ascending into deep pitch-black attic gloom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "어두운 다락으로 이어지는 삐걱 목조 계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-attic-crawl-ht",
+      "name": "살짝 열린 천장 다락문과 늘어진 끈",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "살짝 열린 천장 다락문과 늘어진 끈 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Aged timber Japanese hallway ceiling attic hatch slid ominously ajar with a hanging pull-cord descending from darkness.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "살짝 열린 천장 다락문과 늘어진 끈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-tv-static",
+      "name": "치직거리는 노이즈 브라운관 TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "치직거리는 노이즈 브라운관 TV (공포·괴담·묘지·오컬트·저주 · j17_b04) — Vintage boxy 1980s Japanese CRT television glowing eerie cyan-white static snow atop a dark wooden cabinet beside a VCR.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "치직거리는 노이즈 브라운관 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-rotary-phone-bk",
+      "name": "수화기 내려진 쇼와 검정 다이얼 전화기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수화기 내려진 쇼와 검정 다이얼 전화기 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Classic heavy black Showa Bakelite rotary telephone sitting on a lace doily with receiver lying ominously off-hook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "수화기 내려진 쇼와 검정 다이얼 전화기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-wet-footprint-dc",
+      "name": "다다미·마루 위 젖은 어두운 발자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다다미·마루 위 젖은 어두운 발자국 (공포·괴담·묘지·오컬트·저주 · j17_b04) — Walkable ground decal of an eerie trail of damp dark watery bare footprints crossing aged wooden floorboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "다다미·마루 위 젖은 어두운 발자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-hanako-stall-3",
+      "name": "화장실 세 번째 칸(하나코상) 반쯤 열린 문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "화장실 세 번째 칸(하나코상) 반쯤 열린 문 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Eerie dim-lit Japanese school restroom wooden stall row with the third crimson-numbered stall door ominously cracked ajar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "화장실 세 번째 칸(하나코상) 반쯤 열린 문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-anatomy-model-s",
+      "name": "과학실 어둠 속 해부 인체모형 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과학실 어둠 속 해부 인체모형 스탠드 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Eerie school science-room plastic medical anatomical torso display model standing on a dark wooden lab pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "과학실 어둠 속 해부 인체모형 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-skeleton-stand",
+      "name": "과학실 바퀴 달린 해골 표본 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과학실 바퀴 달린 해골 표본 거치대 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Dusty Japanese school biology-room anatomical bone skeleton model suspended on a chrome rolling lab stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "과학실 바퀴 달린 해골 표본 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-music-piano-gh",
+      "name": "밤의 음악실 덮개 열린 업라이트 피아노",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "밤의 음악실 덮개 열린 업라이트 피아노 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Shadowy Japanese school music-room black upright piano with open ivory keys, dusty metronome and sheet music in moonlight. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "밤의 음악실 덮개 열린 업라이트 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-beethoven-bust-w",
+      "name": "음악실 벽면 어두운 작곡가 초상 액자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "음악실 벽면 어두운 작곡가 초상 액자 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Dim school music-room wooden wall lined with three shadowed classical composer framed portraits in antique gold frames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "음악실 벽면 어두운 작곡가 초상 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-chalkbd",
+      "name": "분필 낙서·경고문 가득한 심야 칠판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "분필 낙서·경고문 가득한 심야 칠판 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Dark abandoned classroom green chalkboard covered in frantic white-and-red chalk tally marks and eerie warnings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "분필 낙서·경고문 가득한 심야 칠판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-mirror-hall-crk",
+      "name": "복도 끝 금간 대형 전신거울",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "복도 끝 금간 대형 전신거울 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Tall wooden-framed school corridor full-length mirror spiderweb-cracked and reflecting faint violet candlelight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "복도 끝 금간 대형 전신거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-locked-inciner",
+      "name": "학교 뒤뜰 낡은 벽돌 소각로와 불씨",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 뒤뜰 낡은 벽돌 소각로와 불씨 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Soot-stained old Japanese schoolyard brick trash incinerator with rusted iron hatch glowing faintly amber inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "학교 뒤뜰 낡은 벽돌 소각로와 불씨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-red-crayon-dsk",
+      "name": "시든 꽃병과 부적 붙은 외딴 학교 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시든 꽃병과 부적 붙은 외딴 학교 책상 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Lone scratched wooden school desk bearing a glass vase with a wilted white flower, red chalk scribbles and yellow talisman.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "시든 꽃병과 부적 붙은 외딴 학교 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-chalk-outline-dc",
+      "name": "교실 바닥 흰 분필 결계와 흩어진 종이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 바닥 흰 분필 결계와 흩어진 종이 (공포·괴담·묘지·오컬트·저주 · j17_b05) — Walkable ground decal of eerie white chalk ward markings and scattered torn paper talismans on dark floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "교실 바닥 흰 분필 결계와 흩어진 종이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-tunnel-arch-old",
+      "name": "이끼 낀 심령 구(舊) 산악 터널 입구 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 심령 구(舊) 산악 터널 입구 아치 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Moss-streaked weathered concrete old Japanese mountain tunnel mouth arch with a single flickering dim orange sodium lamp. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 낀 심령 구(舊) 산악 터널 입구 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-haunted-phonebt",
+      "name": "안개 숲길 푸른 빛 도는 폐공중전화 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "안개 숲길 푸른 빛 도는 폐공중전화 부스 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Overgrown cracked glass Japanese forest roadside phone booth glowing sickly pale-green fluorescent light in midnight fog.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "안개 숲길 푸른 빛 도는 폐공중전화 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-vending",
+      "name": "산길 외딴 녹슨 심야 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산길 외딴 녹슨 심야 자판기 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Rusted lonely Japanese mountain-road vending machine humming with one flickering pale white tube and dead moths.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "산길 외딴 녹슨 심야 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-keepout-tape-b",
+      "name": "노란·검정 '출입금지' 폴리스라인 바리케이드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "노란·검정 '출입금지' 폴리스라인 바리케이드 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Yellow-and-black Japanese police KEEP OUT barricade tape stretched across two rusted steel stanchions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "노란·검정 '출입금지' 폴리스라인 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-dead-end-sign-r",
+      "name": "녹슬고 구부러진 산길 위험 표지판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슬고 구부러진 산길 위험 표지판 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Rusted crooked yellow diamond warning sign and weathered red-and-white reflective guard post rising from forest mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "녹슬고 구부러진 산길 위험 표지판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-busstop",
+      "name": "괴담 '키사라기' 낡은 심야 버스정류장",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "괴담 '키사라기' 낡은 심야 버스정류장 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Crooked rusted lonely forest bus-stop pole sign beneath a dim flickering bare bulb and peeling timetable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "괴담 '키사라기' 낡은 심야 버스정류장"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-stone-cairn-jp",
+      "name": "강가 돌탑(사이노카와라)과 작은 바람개비",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강가 돌탑(사이노카와라)과 작은 바람개비 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Ominous stacked river-stone cairns beside a small faded crimson-and-white spinning pinwheel in dusk fog.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "강가 돌탑(사이노카와라)과 작은 바람개비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-red-torii-fog",
+      "name": "숲속 안개에 반쯤 잠긴 작은 붉은 도리이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "숲속 안개에 반쯤 잠긴 작은 붉은 도리이 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Weathered peeling vermilion miniature forest torii gate half-wrapped in creeping ivy and ghostly ground mist. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "숲속 안개에 반쯤 잠긴 작은 붉은 도리이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-spirit-willow",
+      "name": "도깨비불(히토다마) 감도는 심야 수양버들",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "도깨비불(히토다마) 감도는 심야 수양버들 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Drooping moonlit Japanese weeping willow tree flanked by two eerie glowing cyan-white floating hitodama spirit wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "도깨비불(히토다마) 감도는 심야 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j17-fog-wisp-decal",
+      "name": "바닥을 기는 푸른 심령 안개 데칼",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥을 기는 푸른 심령 안개 데칼 (공포·괴담·묘지·오컬트·저주 · j17_b06) — Walkable ground decal of low creeping ghostly pale-blue mist wisps drifting across dark ground.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥을 기는 푸른 심령 안개 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-occult-bookshf",
+      "name": "민속학·괴담 고서적 가득한 어두운 책장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "민속학·괴담 고서적 가득한 어두운 책장 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Crammed dark-wood Japanese occult archive bookshelf packed with thread-bound folklore tomes, scrolls and sealed glass jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "민속학·괴담 고서적 가득한 어두운 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-mystery-pinbd",
+      "name": "붉은 실로 이어진 괴담·사건 수사 보드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 실로 이어진 괴담·사건 수사 보드 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Detective and occult investigation corkboard covered with clipped Japanese newspaper articles, monochrome photos and crimson yarn threads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 실로 이어진 괴담·사건 수사 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-curio-glass-cab",
+      "name": "골동품점 가면·청동거울·항아리 유리장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "골동품점 가면·청동거울·항아리 유리장 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Dusty antique-shop glass curio cabinet displaying wooden masks, bronze mirrors, ceremonial bells and sealed clay urns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "골동품점 가면·청동거울·항아리 유리장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-vhs-cursed-shf",
+      "name": "라벨 없는 저주 VHS 테이프·캠코더 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "라벨 없는 저주 VHS 테이프·캠코더 선반 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Retro wooden shelf stacked with unmarked black VHS video cassettes, a dusty 90s camcorder and flickering tiny monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "라벨 없는 저주 VHS 테이프·캠코더 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ritual-brazier",
+      "name": "푸른 영혼 불씨 타오르는 철제 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 영혼 불씨 타오르는 철제 화로 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Heavy cast-iron tripod Japanese ritual brazier burning eerie pale blue-violet spirit embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "푸른 영혼 불씨 타오르는 철제 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-amulet-worktbl",
+      "name": "부적(오후다) 붓글씨 제작 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부적(오후다) 붓글씨 제작 작업대 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Exorcist craft table spread with yellow brush-painted ofuda slips, vermilion cinnabar inkstone, bamboo brush and wooden stamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "부적(오후다) 붓글씨 제작 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-caged-spirit-jr",
+      "name": "철창 속에 봉인된 푸른 영혼 유리병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "철창 속에 봉인된 푸른 영혼 유리병 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Dark wrought-iron containment cage stand enclosing a glowing sealed cyan-flame glass spirit jar wrapped in rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "철창 속에 봉인된 푸른 영혼 유리병"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-bone-reliquary",
+      "name": "보라 비단 덮인 사찰 목제 납골함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보라 비단 덮인 사찰 목제 납골함 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Dark weathered Japanese temple wooden reliquary chest draped with deep purple brocade cloth and brass corner fittings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "보라 비단 덮인 사찰 목제 납골함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-spirit-camera-t",
+      "name": "삼각대 고전 영혼 카메라(사영기)와 측정기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 고전 영혼 카메라(사영기)와 측정기 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Vintage tripod-mounted bellows film spirit camera standing beside a tiny glowing green EMF anomaly meter stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "삼각대 고전 영혼 카메라(사영기)와 측정기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-scattered-ofuda",
+      "name": "바닥에 찢겨 흩어진 노란 부적 데칼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 찢겨 흩어진 노란 부적 데칼 (공포·괴담·묘지·오컬트·저주 · j17_b07) — Walkable ground decal of torn yellow-and-red Japanese exorcism paper talismans scattered across dusty boards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥에 찢겨 흩어진 노란 부적 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-tengu-shrine-st",
+      "name": "붉은 텐구 가면 모신 산속 이끼 사당",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 텐구 가면 모신 산속 이끼 사당 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Weathered mossy Japanese mountain stone shrine housing a bold crimson long-nosed Tengu mask and white feather fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 텐구 가면 모신 산속 이끼 사당"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-kappa-pond-sign",
+      "name": "'캇파 주의' 강가 목조 경고판과 오이 공물",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "'캇파 주의' 강가 목조 경고판과 오이 공물 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Vintage wooden riverside warning sign beside mossy pond rocks and a tiny ceramic saucer offering fresh green cucumbers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "'캇파 주의' 강가 목조 경고판과 오이 공물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-tanuki-statue-m",
+      "name": "이끼 낀 도자기 너구리(타누키) 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 도자기 너구리(타누키) 석상 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Moss-covered ceramic Japanese tanuki raccoon-dog folk statue holding a sake flask under a weathered conical straw hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 낀 도자기 너구리(타누키) 석상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-komainu-moss-st",
+      "name": "이끼 덮인 고대 사자개(코마이누) 석상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 덮인 고대 사자개(코마이누) 석상 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Ancient weathered stone Japanese shrine guardian lion-dog komainu statue overgrown with dark moss beside a dim lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 덮인 고대 사자개(코마이누) 석상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-hyakki-lantern",
+      "name": "외눈박이 요괴 등불(초친오바케) 안돈",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "외눈박이 요괴 등불(초친오바케) 안돈 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Eerie tall wooden standing paper lantern painted with a glowing folklore single-eye paper-lantern yokai motif.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "외눈박이 요괴 등불(초친오바케) 안돈"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-oni-stone-arch",
+      "name": "오니 문양 청동판 박힌 산사 석조 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오니 문양 청동판 박힌 산사 석조 아치 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Heavy carved stone mountain sanctuary entrance pillar arch fitted with aged bronze demon-warding plaques. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "오니 문양 청동판 박힌 산사 석조 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-paper-crane-bl",
+      "name": "어두운 처마 아래 색바랜 천 마리 종이학",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어두운 처마 아래 색바랜 천 마리 종이학 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Eerie hanging cascade of a thousand faded white-and-crimson folded paper cranes suspended beneath weathered dark eaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "어두운 처마 아래 색바랜 천 마리 종이학"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-bell-t",
+      "name": "봉인 밧줄 감긴 이끼 낀 사찰 범종",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "봉인 밧줄 감긴 이끼 낀 사찰 범종 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Mossy bronze Japanese temple bell hanging inside a dark timber belfry tightly wound with white sealing hemp ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "봉인 밧줄 감긴 이끼 낀 사찰 범종"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-spider-web-crn",
+      "name": "어두운 목조 들보에 쳐진 짙은 거미줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어두운 목조 들보에 쳐진 짙은 거미줄 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Thick dusty silver cobweb drapery stretched between weathered dark wooden Japanese attic ceiling beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "어두운 목조 들보에 쳐진 짙은 거미줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-black-sludge-dc",
+      "name": "바닥에 번지는 검은 먹물·저주 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 번지는 검은 먹물·저주 웅덩이 (공포·괴담·묘지·오컬트·저주 · j17_b08) — Walkable ground decal of an ominous creeping dark ink and curse sludge puddle seeping across weathered floorboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥에 번지는 검은 먹물·저주 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-sealed-iron-dr",
+      "name": "쇠사슬·자물쇠·부적 봉인 지하 철문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠사슬·자물쇠·부적 봉인 지하 철문 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Rusted heavy basement iron door crisscrossed with heavy steel chains, brass padlocks and fluttering yellow talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "쇠사슬·자물쇠·부적 봉인 지하 철문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-locker-r",
+      "name": "부적 삐져나온 녹슨 괴담 철제 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부적 삐져나온 녹슨 괴담 철제 사물함 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Rusted dented grey steel locker door slightly ajar with yellowed talismans and dark shadow seeping from inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "부적 삐져나온 녹슨 괴담 철제 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-blood-sink-mir",
+      "name": "김 서린 금간 화장실 거울과 세면대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "김 서린 금간 화장실 거울과 세면대 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Cracked dimly-lit vintage porcelain restroom sink beneath a fogged mirror showing eerie dark handprint smudges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "김 서린 금간 화장실 거울과 세면대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ritual-candles",
+      "name": "사찰 철제 3구 촛대와 흔들리는 불꽃",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사찰 철제 3구 촛대와 흔들리는 불꽃 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Tall wrought-iron Japanese temple candlestick stand dripping ivory wax from three flickering warm flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "사찰 철제 3구 촛대와 흔들리는 불꽃"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-ghost-lantern-r",
+      "name": "이끼 바위 위 떠다니는 푸른 도깨비불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 바위 위 떠다니는 푸른 도깨비불 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Eerie cluster of three luminous cyan-blue hitodama spirit flames hovering silently above dark mossy stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "이끼 바위 위 떠다니는 푸른 도깨비불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-broken-jizo-hd",
+      "name": "금간 이끼 지장보살과 시든 흰 국화",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금간 이끼 지장보살과 시든 흰 국화 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Weathered mossy stone Jizo statue with cracked shoulder, faded crimson bib and wilted white chrysanthemum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "금간 이끼 지장보살과 시든 흰 국화"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-mailbox",
+      "name": "붉은 독촉장·봉투 넘치는 녹슨 우편함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 독촉장·봉투 넘치는 녹슨 우편함 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Overflowing rusted Japanese residential mailbox stuffed tightly with crimson warning notices and yellowed unopened letters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 독촉장·봉투 넘치는 녹슨 우편함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-tape-recorder-t",
+      "name": "심령 음성 녹음 릴테이프·헤드폰 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "심령 음성 녹음 릴테이프·헤드폰 탁자 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Eerie metal side table holding a spinning vintage reel-to-reel EVP ghost-voice tape recorder and coiled black headphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "심령 음성 녹음 릴테이프·헤드폰 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-shadow-curtain",
+      "name": "어두운 문간에 펄럭이는 찢어진 흰 커튼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어두운 문간에 펄럭이는 찢어진 흰 커튼 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Torn faded white hospital or shrine doorway curtain billowing softly across a pitch-dark threshold.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "어두운 문간에 펄럭이는 찢어진 흰 커튼"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-broken-glass-dc",
+      "name": "바닥에 깨져 흩어진 거울 유리 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 깨져 흩어진 거울 유리 조각 (공포·괴담·묘지·오컬트·저주 · j17_b09) — Walkable ground decal of glittering shattered mirror and window glass shards scattered across dark tile.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "바닥에 깨져 흩어진 거울 유리 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j17-ofuda-stack-br",
+      "name": "노란 퇴마 부적 뭉치와 주사 인주함",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "노란 퇴마 부적 뭉치와 주사 인주함 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Bundle of yellow brush-written exorcism ofuda paper talismans resting beside a vermilion ink box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "노란 퇴마 부적 뭉치와 주사 인주함"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-cursed-vhs-tape",
+      "name": "붉은 글씨 저주 VHS 테이프·카세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "붉은 글씨 저주 VHS 테이프·카세트 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Unlabeled black VHS videotape with handwritten crimson stripe beside a cracked audio cassette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "붉은 글씨 저주 VHS 테이프·카세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-juzu-beads-bell",
+      "name": "흑단 염주(주즈)와 황동 퇴마 방울",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "흑단 염주(주즈)와 황동 퇴마 방울 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Dark wooden Buddhist prayer beads coiled beside a gleaming brass exorcism kagura bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "흑단 염주(주즈)와 황동 퇴마 방울"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-straw-doll-nail",
+      "name": "민속 짚인형(와라닌교)·망치·오촌못",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "민속 짚인형(와라닌교)·망치·오촌못 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Miniature folklore straw doll resting beside a tiny iron hammer and dark iron nails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "민속 짚인형(와라닌교)·망치·오촌못"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-emf-flashlight",
+      "name": "녹색 EMF 심령 탐지기와 금속 손전등",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "녹색 EMF 심령 탐지기와 금속 손전등 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Handheld glowing green-bar EMF ghost detector beside a heavy metallic flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "녹색 EMF 심령 탐지기와 금속 손전등"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-salt-sake-cup",
+      "name": "액막이 소금 접시·제주·하얀 촛불",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "액막이 소금 접시·제주·하얀 촛불 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Small white ceramic salt purification dish beside a ritual sake saucer and lit white candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "액막이 소금 접시·제주·하얀 촛불"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-kitsune-mask-s",
+      "name": "흰 여우(키츠네) 가면과 붉은 한냐 가면",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "흰 여우(키츠네) 가면과 붉은 한냐 가면 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Crisp white-and-crimson porcelain fox mask resting beside a dark Hannya demon mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "흰 여우(키츠네) 가면과 붉은 한냐 가면"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-old-diary-key",
+      "name": "낡은 괴담 일기장·녹슨 열쇠·만년필",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "낡은 괴담 일기장·녹슨 열쇠·만년필 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Aged leather-bound mystery diary stained dark crimson beside a rusted antique skeleton key and fountain pen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "낡은 괴담 일기장·녹슨 열쇠·만년필"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-incense-matchbx",
+      "name": "연기 나는 도자기 향꽂이와 쇼와 성냥갑",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "연기 나는 도자기 향꽂이와 쇼와 성냥갑 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Ceramic blue-white incense holder burning thin grey smoke beside a vintage Showa matchbox.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "연기 나는 도자기 향꽂이와 쇼와 성냥갑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j17-spirit-photo-cl",
+      "name": "흩어진 흑백 심령사진과 금간 돋보기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "흩어진 흑백 심령사진과 금간 돋보기 (공포·괴담·묘지·오컬트·저주 · j17_b10) — Scattered monochrome instant spirit photographs resting beside a cracked brass magnifying glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j17_jp_horror_grave_occult",
+        "일본",
+        "공포",
+        "괴담",
+        "묘지",
+        "오컬트",
+        "저주",
+        "흩어진 흑백 심령사진과 금간 돋보기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}
