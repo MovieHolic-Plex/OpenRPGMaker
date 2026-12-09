@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.563.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
+### 기능
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
 ## 0.562.0 — 2026-12-09
 
 ### 주요 변경
