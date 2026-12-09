@@ -441,7 +441,7 @@ export const WORLDS: readonly WorldSetting[] = [
   },
   {
     id: "wild_frontier", tilesetId: "wild_frontier", name: "Wild Frontier · Open-World Highlands", ko: "야생의 대지", pool: "fantasy", named: worldNamed("wild_frontier"),
-    pitch: "Sunlit limestone plateaus, ancient Sheikah shrines and towers, 4-biome caves and mines, three villages (Kakariko, Hateno Ancient Lab, Lurelin coast), and four iconic tribal domains (Zora's luminous water palace, Goron volcanic iron-dome city, Gerudo sandstone oasis citadel, and Rito alpine cliff village).",
+    pitch: "Complete 5-wave open-world fantasy kingdom: sunlit limestone plateaus, ancient Sheikah shrines and 4-biome caves, three villages (Kakariko, Hateno Ancient Lab, Lurelin coast), four tribal domains (Zora, Goron, Gerudo, Rito), and crowning finale landmarks (Hyrule Castle megastructure, Temple of Time, Great Deku Tree, Lost Woods & live environmental animations).",
     staticOutdoor: true,
     kinds: [
       classic("highland-frontier", "하이랄 고원·마구간", "open-world grassy plateau with 45-degree limestone cliffs, Sheikah tower/shrine, traveler stable and monster camp (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
@@ -452,6 +452,9 @@ export const WORLDS: readonly WorldSetting[] = [
       classic("goron-city", "고론 시티 화산 광산도시", "volcanic basalt and iron-dome mountain city with chief hall, magma forge smithy, mineral hot-spring inn, lava bridges and ore crates (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("gerudo-town", "겔드 타운 오아시스 성채", "sun-baked sandstone desert citadel with Gerudo palace hall, silk-canopy bazaar arcade, oasis canteen, palm groves and turquoise aqueducts (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("rito-village", "리토 마을 고산 절벽누각", "snowy alpine cedar cliff-deck village with Rito elder lodge, Swallow's Roost inn, fletching shop, wing totems, rope bridges and glider deck (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("hyrule-castle", "하이랄 성·왕도 성하마을", "grand cobalt-spired royal castle fortress with Sanctum megastructure, barbican gatehouse, bastion wing, observatory, moat bridges, battlements and Calamity Malice spires (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("temple-of-time", "시작의 대지 시간의 신전", "weathered moss-draped Gothic Temple of Time cathedral, Goddess sanctuary, ruined abbey, bronze bell pavilion and sacred cloister walls (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("korok-forest", "코록의 숲·데쿠나무 성역", "sacred mossy forest clearing with colossal cherry-blossom Great Deku Tree, Master Sword pedestal, Lost Woods twisted arches, Korok stump shops and drifting fairy/petal animations (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
       classic("ancient-shrine", "고대 시커 사당 내부", "Sheikah trial shrine chamber with carved walls, abyss ledges, laser gates, hovering lifts and monk sanctuary (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
       classic("frontier-cave", "동굴·폐광 지하 던전", "limestone, volcanic lava, glacial ice, or abandoned mine-cart cavern dungeon (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
       classic("inn", "여관 안", "cozy village inn and hearth parlor interior", { type: "interior" }, { indoor: true }),
