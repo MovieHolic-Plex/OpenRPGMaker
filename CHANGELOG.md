@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.565.0 — 2026-12-09
+
+### 주요 변경
+
+- **assets** — auto-reflect + Steampunk & Cyberpunk building-gen/OGv2 overhauls & aggressive legacy retirement (#5822) (`5efb710`)
+
+### 기능
+
+- **assets** — auto-reflect + Steampunk & Cyberpunk building-gen/OGv2 overhauls & aggressive legacy retirement (#5822) (`5efb710`)
+
 ## 0.564.0 — 2026-12-09
 
 ### 주요 변경
