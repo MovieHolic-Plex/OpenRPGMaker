@@ -161,6 +161,14 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
       "shaman-village": { ...NO_BACKDROP, backdrop: B.forest, wantedBackdrop: "mountain shaman shrine village under sacred dangsan tree", foes: ["baram_ghost", "baram_dokkaebi", "jiangshi", "hex_witch", "baram_snake"] },
     },
   },
+  wild_frontier: {
+    base: { backdrop: B.plains, foes: ["goblin_scout", "orc_warrior", "wolf_grey", "slime_green", "boar_tusk"], bosses: ["troll_cave", "golem_stone", "dragon_red", "fallen_commander"], wantedFoes: "고원 몬스터 야영지, 고대 가디언, 암석 골렘" },
+    indoor: { wantedBackdrop: "warm village inn / ancient Sheikah research lab interior", foes: ["slime_green", "bat_cave", "spider_cave", "gargoyle_sentinel"] },
+    kinds: {
+      "ancient-shrine": { ...NO_BACKDROP, wantedBackdrop: "glowing cyan-and-slate ancient Sheikah trial shrine chamber", foes: ["gargoyle_sentinel", "golem_crystal", "eye_floating", "wisp_blue"], bosses: ["golem_crystal", "fallen_commander"] },
+      "frontier-cave": { ...NO_BACKDROP, backdrop: B.cave, foes: ["bat_cave", "spider_cave", "golem_stone", "troll_cave", "slime_blue"], bosses: ["troll_cave", "dragon_red"] },
+    },
+  },
 };
 
 /**

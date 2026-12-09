@@ -439,6 +439,22 @@ export const WORLDS: readonly WorldSetting[] = [
       room("police-outpost", "파출소·방역 무기고 안", "barricaded police box dispatch room, gun locker and holding cell", [12, 14], ["checkpoint", "police", "fire"], { value: "oz-police-outpost", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
+  {
+    id: "wild_frontier", tilesetId: "wild_frontier", name: "Wild Frontier · Open-World Highlands", ko: "야생의 대지", pool: "fantasy", named: worldNamed("wild_frontier"),
+    pitch: "Sunlit limestone plateaus, ancient Sheikah shrines and towers, 4-biome caves and mines, Bokoblin camps, and three distinct villages (Kakariko mountain village, Hateno Ancient Lab town, Lurelin coastal stilt village).",
+    staticOutdoor: true,
+    kinds: [
+      classic("highland-frontier", "하이랄 고원·마구간", "open-world grassy plateau with 45-degree limestone cliffs, Sheikah tower/shrine, traveler stable and monster camp (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("kakariko-village", "카카리코 산골 마을", "mountain Sheikah village with Impa's manor, thatched inn/shop, red torii gate, plum blossoms and bamboo fences (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("hateno-village", "하테노·고대 연구소 마을", "alpine timber village with Hateno Ancient Tech Lab dome, dye shop, cobbled road, windmill and farm silo (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("lurelin-coast", "우오토리 해안 수상마을", "sunlit sandy beach fishing village with boat-roof tavern, coastal stilt houses, sailboats and hammocks (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("ancient-shrine", "고대 시커 사당 내부", "Sheikah trial shrine chamber with carved walls, abyss ledges, laser gates, hovering lifts and monk sanctuary (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("frontier-cave", "동굴·폐광 지하 던전", "limestone, volcanic lava, glacial ice, or abandoned mine-cart cavern dungeon (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("inn", "여관 안", "cozy village inn and hearth parlor interior", { type: "interior" }, { indoor: true }),
+      classic("house", "민가 안", "village cottage or tatami home interior", { type: "interior" }, { indoor: true }),
+      classic("lab", "고대 연구소 안", "Hateno ancient tech laboratory interior with blue-flame furnace and Sheikah slate desk", { type: "interior" }, { indoor: true }),
+    ],
+  },
 ];
 
 const WORLD_STYLE_PREFIX = "world:";
