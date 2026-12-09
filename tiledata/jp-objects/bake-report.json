@@ -1,32 +1,32 @@
 {
   "dry": false,
   "categories": [
-    "j13_ramen_izakaya_sushi",
-    "j14_konbini_vending_infra",
-    "j15_train_station_interior"
+    "j16_jp_vehicles_keitora_cub",
+    "j17_jp_horror_grave_occult",
+    "j18_exit8_abandoned_ruins"
   ],
   "gate": {
     "bundle_open": 300,
     "owner_waiver": {
-      "batch": "owner-jp-objects-j13-j15-2026-12-08",
+      "batch": "owner-jp-objects-j16-j18-2026-12-09",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 300
     }
   },
-  "kits_before": 4548,
-  "kits_after": 4848,
+  "kits_before": 4848,
+  "kits_after": 5148,
   "kits_added": 300,
   "tileGroups_added": 3,
-  "tiles_before": 46706,
-  "tiles_after": 48816,
-  "cells_baked": 2110,
+  "tiles_before": 48816,
+  "tiles_after": 51050,
+  "cells_baked": 2234,
   "sheet_size_before": [
     1536,
-    7792
+    8144
   ],
   "sheet_size_after": [
     1536,
-    8144
+    8512
   ],
   "prior_tiles_changed": 0
 }

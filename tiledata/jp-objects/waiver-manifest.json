@@ -1,1805 +1,1805 @@
 {
-  "note": "object-gate owner-waive manifest for owner-jp-objects-j13-j15-2026-12-08 (300 Carbon Medium 1-pass Japanese rural/shrine sprites).",
+  "note": "object-gate owner-waive manifest for owner-jp-objects-j16-j18-2026-12-09 (300 Carbon Medium 1-pass Japanese rural/shrine sprites).",
   "items": [
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-ticket-mch.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keitora-white-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-ticket-mch"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keitora-white-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-counter-rd.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keitora-white-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-counter-rd"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keitora-white-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-noodle-vat.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keitora-veg-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-noodle-vat"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keitora-veg-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-broth-pots.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keitora-farm-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-broth-pots"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keitora-farm-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-noren-red.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keitora-dump-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-noren-red"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keitora-dump-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-wall-menu.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keiban-courier-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-wall-menu"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keiban-courier-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-gyoza-grl.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keiban-bakery-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-gyoza-grl"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keiban-bakery-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-topping-bar.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keicar-boxy-yl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-topping-bar"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keicar-boxy-yl"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-lantern-rd.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keicar-boxy-mn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-lantern-rd"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keicar-boxy-mn"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b01/pieces/jp-j13-ramen-water-self.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b01/pieces/jp-j16-keicar-nose-pk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-ramen-water-self"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keicar-nose-pk"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-hinoki-cnt.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-patocar-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-hinoki-cnt"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-patocar-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-conveyor-ln.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-patocar-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-conveyor-ln"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-patocar-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-conveyor-tb.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-mini-patocar-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-conveyor-tb"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-mini-patocar-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-fish-wall.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-ambulance-jp-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-fish-wall"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-ambulance-jp-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-hangiri-tb.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-ambulance-jp-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-hangiri-tb"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-ambulance-jp-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-aquarium-lv.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-firetruck-jp-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-aquarium-lv"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-firetruck-jp-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-noren-navy.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-firetruck-mini.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-noren-navy"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-firetruck-mini"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-sign-lantern.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-postvan-red-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-sign-lantern"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-postvan-red-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-plate-stack.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-roadpatrol-yl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-plate-stack"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-roadpatrol-yl"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b02/pieces/jp-j13-sushi-private-rm.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b02/pieces/jp-j16-police-bike-wh.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-private-rm"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-police-bike-wh"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-counter-w.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-taxi-black-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-counter-w"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-taxi-black-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-sake-wall.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-taxi-green-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-sake-wall"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-taxi-green-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-beer-tap.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-taxi-jpn-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-beer-tap"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-taxi-jpn-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-horigotat.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-city-bus-jp-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-horigotat"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-city-bus-jp-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-oden-pot.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-city-bus-jp-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-oden-pot"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-city-bus-jp-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-menu-wall.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-comm-bus-mini.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-menu-wall"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-comm-bus-mini"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-bottle-kp.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-sedan-silver-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-bottle-kp"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-sedan-silver-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-crate-st.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-minivan-white-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-crate-st"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-minivan-white-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-taru-sake.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-hatchback-red-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-taru-sake"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-hatchback-red-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b03/pieces/jp-j13-izakaya-noren-ent.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b03/pieces/jp-j16-sedan-navy-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-noren-ent"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-sedan-navy-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakitori-grill-lg.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-jdm-ae86-panda.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakitori-grill-lg"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-jdm-ae86-panda"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakitori-skewer-c.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-jdm-gtr-sky-bl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakitori-skewer-c"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-jdm-gtr-sky-bl"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakitori-stand-tb.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-jdm-rx7-yellow.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakitori-stand-tb"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-jdm-rx7-yellow"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-robata-hearth-cnt.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-jdm-nsx-red-sd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-robata-hearth-cnt"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-jdm-nsx-red-sd"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-charcoal-bincho.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-retro-datsun-gn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-charcoal-bincho"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-retro-datsun-gn"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakiniku-table-gr.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-showa-3wheel-tr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakiniku-table-gr"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-showa-3wheel-tr"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakiniku-meat-cs.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-keivan-camper-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakiniku-meat-cs"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-keivan-camper-j"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-yakitori-smoke-fn.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-jdm-touge-ns.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakitori-smoke-fn"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-jdm-touge-ns"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-izakaya-sign-lamp.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-classic-wagon-w.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-izakaya-sign-lamp"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-classic-wagon-w"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b04/pieces/jp-j13-motsunabe-table.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b04/pieces/jp-j16-sport-coupe-wh.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-motsunabe-table"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-sport-coupe-wh"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-okonomi-teppan-tb.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-supercub-green.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-okonomi-teppan-tb"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-supercub-green"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-okonomi-counter-g.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-supercub-red-p.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-okonomi-counter-g"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-supercub-red-p"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-takoyaki-shop-win.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-supercub-blue.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-takoyaki-shop-win"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-supercub-blue"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-monja-teppan-set.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-scooter-retro-c.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-monja-teppan-set"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-scooter-retro-c"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-kushikatsu-fryer.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-delivery-3wheel.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-kushikatsu-fryer"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-delivery-3wheel"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-teppan-condiment.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-mamachari-cream.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-teppan-condiment"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-mamachari-cream"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-octopus-neon-sgn.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-mamachari-child.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-octopus-neon-sgn"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-mamachari-child"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-taiyaki-iron-st.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-school-bike-sv.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-taiyaki-iron-st"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-school-bike-sv"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-okonomi-noren-ent.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-road-bike-jp-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-okonomi-noren-ent"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-road-bike-jp-r"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b05/pieces/jp-j13-grease-floor-mat.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b05/pieces/jp-j16-kickboard-luup.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-grease-floor-mat"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-kickboard-luup"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-gyudon-u-counter.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-courier-truck-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-gyudon-u-counter"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-courier-truck-j"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-soba-noodle-stone.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-konbini-truck-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-soba-noodle-stone"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-konbini-truck-j"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-udon-self-line.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-garbage-truck-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-udon-self-line"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-garbage-truck-b"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-curry-shop-countr.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-dekotora-chrome.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-curry-shop-countr"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-dekotora-chrome"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-teishoku-deli-cs.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-dump-truck-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-teishoku-deli-cs"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-dump-truck-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-tonkatsu-fry-cnt.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-mini-excavator.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-tonkatsu-fry-cnt"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-mini-excavator"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-shokudo-table-4p.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-forklift-wh-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-shokudo-table-4p"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-forklift-wh-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-soba-noren-indigo.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-tow-truck-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-soba-noren-indigo"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tow-truck-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-unagi-grill-win.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-tanker-fuel-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-unagi-grill-win"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tanker-fuel-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b06/pieces/jp-j13-food-sample-shkd.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b06/pieces/jp-j16-tractor-red-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-food-sample-shkd"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tractor-red-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-famires-booth-rd.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-garage-car-lift.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-famires-booth-rd"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-garage-car-lift"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-famires-drink-bar.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-tire-rack-stack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-famires-drink-bar"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tire-rack-stack"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-famires-salad-bar.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-tool-chest-red.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-famires-salad-bar"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tool-chest-red"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-famires-register.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-air-compressor.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-famires-register"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-air-compressor"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-matcha-cafe-cnt.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-oil-drum-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-matcha-cafe-cnt"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-oil-drum-stand"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-pancake-cafe-tbl.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-bike-repair-std.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-pancake-cafe-tbl"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-bike-repair-std"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-bento-shop-window.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-car-battery-chg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-bento-shop-window"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-car-battery-chg"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-onigiri-showcase.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-garage-shutter.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-onigiri-showcase"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-garage-shutter"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-melonpan-truck-s.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-used-car-flags.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-melonpan-truck-s"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-used-car-flags"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b07/pieces/jp-j13-wait-list-stand.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b07/pieces/jp-j16-oil-stain-floor.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-wait-list-stand"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-oil-stain-floor"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-gas-range-6.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-traffic-light-h.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-gas-range-6"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-traffic-light-h"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-exhaust-hood.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-ped-signal-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-exhaust-hood"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-ped-signal-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-double-sink.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-etc-toll-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-double-sink"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-etc-toll-arch"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-fridge-tall.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-roadwork-barric.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-fridge-tall"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-roadwork-barric"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-prep-table.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-roadwork-sign-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-prep-table"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-roadwork-sign-j"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-rice-warmer.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-led-arrow-board.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-rice-warmer"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-led-arrow-board"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-dish-rack.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-highway-sign-gr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-dish-rack"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-highway-sign-gr"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-oil-soy-tins.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-speed-radar-orb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-oil-soy-tins"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-speed-radar-orb"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-comm-noodle-crate.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-road-stop-mark.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-comm-noodle-crate"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-road-stop-mark"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b08/pieces/jp-j13-kitchen-drain-gr.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b08/pieces/jp-j16-road-zebra-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-kitchen-drain-gr"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-road-zebra-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-hakata-ramen-yti.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-mech-park-gate.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-hakata-ramen-yti"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-mech-park-gate"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-yokocho-arch-sign.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-carport-roof-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yokocho-arch-sign"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-carport-roof-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-delivery-cub-box.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-coin-wash-bay.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-delivery-cub-box"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-coin-wash-bay"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-okamochi-stack.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-highway-pa-sign.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-okamochi-stack"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-highway-pa-sign"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-chalkboard-lunch.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-drivethru-menu.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-chalkboard-lunch"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-drivethru-menu"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-restaurant-flag-n.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-ev-charger-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-restaurant-flag-n"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-ev-charger-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-umbrella-stand-r.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-fishing-boat-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-umbrella-stand-r"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-fishing-boat-jp"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-salt-mound-ent.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-ferry-ramp-gate.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-salt-mound-ent"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-ferry-ramp-gate"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-grease-trap-back.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-bike-cage-rack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-grease-trap-back"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-bike-cage-rack"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b09/pieces/jp-j13-menu-ticket-wall.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b09/pieces/jp-j16-asphalt-tire-sk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-menu-ticket-wall"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-asphalt-tire-sk"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-tonkotsu-gyoza.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-wakaba-shoshin.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-tonkotsu-gyoza"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-wakaba-shoshin"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-sushi-geta-set.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-helmet-gloves-m.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sushi-geta-set"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-helmet-gloves-m"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-yakitori-beer-mg.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-plate-kei-white.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-yakitori-beer-mg"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-plate-kei-white"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-katsudon-miso-tr.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-gas-jerry-funnel.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-katsudon-miso-tr"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-gas-jerry-funnel"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-okonomi-tako-pl.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-spare-tire-jack.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-okonomi-tako-pl"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-spare-tire-jack"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-sake-tokkuri-cup.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-bicycle-lock-pm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-sake-tokkuri-cup"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-bicycle-lock-pm"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-bento-box-tea.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-car-wash-bucket.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-bento-box-tea"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-car-wash-bucket"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-onigiri-karaage.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-road-flare-cone.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-onigiri-karaage"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-road-flare-cone"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-matcha-parfait-d.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-dashcam-etc-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-matcha-parfait-d"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-dashcam-etc-box"
     },
     {
-      "png": "tiledata/jp-objects/j13_ramen_izakaya_sushi/j13_b10/pieces/jp-j13-condiment-tray-j.png",
+      "png": "tiledata/jp-objects/j16_jp_vehicles_keitora_cub/j16_b10/pieces/jp-j16-tire-chock-oil.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j13_ramen_izakaya_sushi/jp-j13-condiment-tray-j"
+      "label": "jp_city/jp_objects/j16_jp_vehicles_keitora_cub/jp-j16-tire-chock-oil"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-register.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-family-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-register"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-family-st"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-hot-snack.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-mossy-old.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-hot-snack"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-mossy-old"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-nikuman.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-sotoba-rk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-nikuman"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-sotoba-rk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-oden-case.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-bucket-ld.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-oden-case"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-bucket-ld"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-coffee-mc.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-incense-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-coffee-mc"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-incense-b"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-copy-fax.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-water-wel.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-copy-fax"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-water-wel"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-atm-booth.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-jizo-row.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-atm-booth"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-jizo-row"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-microwave.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-gate-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-microwave"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-gate-arch"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-eatin-bar.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-lantern-m.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-eatin-bar"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-lantern-m"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b01/pieces/jp-j14-konbini-basket-st.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b01/pieces/jp-j17-grave-petals-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-basket-st"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grave-petals-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-bento-ch.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-cursed-torii-rk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-bento-ch"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-torii-rk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-drink-wl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-ofuda-sealed-dr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-drink-wl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ofuda-sealed-dr"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-ice-chest.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-ofuda-pillar-bd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-ice-chest"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ofuda-pillar-bd"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-snack-gl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-cursed-mirror-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-snack-gl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-mirror-j"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-mag-rack.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-warainingyo-tree.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-mag-rack"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-warainingyo-tree"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-daily-rk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-cursed-well-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-daily-rk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-well-st"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-cig-wall.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-shimenawa-rock.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-cig-wall"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-shimenawa-rock"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-kuji-tbl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-fox-statue-crk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-kuji-tbl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-fox-statue-crk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-trash-3b.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-blood-offering-a.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-trash-3b"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-blood-offering-a"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b02/pieces/jp-j14-konbini-entry-mt.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b02/pieces/jp-j17-salt-circle-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-entry-mt"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-salt-circle-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-pole-sgn.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-onmyoji-altar-w.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-pole-sgn"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-onmyoji-altar-w"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-facade-w.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-kokkuri-board-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-facade-w"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-kokkuri-board-t"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-umbrella.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-candle-pentagram.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-umbrella"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-candle-pentagram"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-ash-bin.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-cursed-scroll-rk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-ash-bin"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-scroll-rk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-wheel-st.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-spirit-box-chest.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-wheel-st"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-spirit-box-chest"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-bike-rk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-exorcist-desk-j.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-bike-rk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-exorcist-desk-j"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-flag-ban.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-fortune-booth-n.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-flag-ban"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-fortune-booth-n"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-bug-zap.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-shaman-drum-std.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-bug-zap"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-shaman-drum-std"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-parcel-b.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-cursed-mask-wall.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-parcel-b"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-mask-wall"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b03/pieces/jp-j14-konbini-wheel-dc.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b03/pieces/jp-j17-summon-chalk-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-wheel-dc"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-summon-chalk-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-red-drk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-butsudan-altar.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-red-drk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-butsudan-altar"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-blue-tea.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-hinamatsuri-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-blue-tea"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-hinamatsuri-st"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-icecream.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-ichimatsu-case.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-icecream"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ichimatsu-case"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-hot-food.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-haunted-fusuma.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-hot-food"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-haunted-fusuma"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-frozen-r.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-grandfather-clk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-frozen-r"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-grandfather-clk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-beer-sk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-creaky-stair-hl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-beer-sk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-creaky-stair-hl"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-coffee-c.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-attic-crawl-ht.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-coffee-c"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-attic-crawl-ht"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-battery.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-cursed-tv-static.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-battery"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-tv-static"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-pair-bn.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-rotary-phone-bk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-pair-bn"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-rotary-phone-bk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b04/pieces/jp-j14-vending-can-bin.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b04/pieces/jp-j17-wet-footprint-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-vending-can-bin"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-wet-footprint-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-wash-row.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-hanako-stall-3.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-wash-row"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-hanako-stall-3"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-dryer-2t.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-anatomy-model-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-dryer-2t"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-anatomy-model-s"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-sneaker.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-skeleton-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-sneaker"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-skeleton-stand"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-fold-tbl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-music-piano-gh.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-fold-tbl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-music-piano-gh"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-change-m.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-beethoven-bust-w.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-change-m"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-beethoven-bust-w"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-bench-mg.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-cursed-chalkbd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-bench-mg"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-chalkbd"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-cart-wl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-mirror-hall-crk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-cart-wl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-mirror-hall-crk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-sign-gl.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-locked-inciner.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-sign-gl"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-locked-inciner"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-dryclean-counter.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-red-crayon-dsk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-dryclean-counter"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-red-crayon-dsk"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b05/pieces/jp-j14-laundry-detergnt.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b05/pieces/jp-j17-chalk-outline-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-detergnt"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-chalk-outline-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-postbox-red-sq.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-tunnel-arch-old.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-postbox-red-sq"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-tunnel-arch-old"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-postbox-round-r.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-haunted-phonebt.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-postbox-round-r"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-haunted-phonebt"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-phonebooth-green.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-cursed-vending.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-phonebooth-green"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-vending"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-payphone-pink-w.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-keepout-tape-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-payphone-pink-w"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-keepout-tape-b"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-postoffice-cnt.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-dead-end-sign-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-postoffice-cnt"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-dead-end-sign-r"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-bank-atm-corner.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-cursed-busstop.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-bank-atm-corner"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-busstop"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-koban-notice-bd.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-stone-cairn-jp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-koban-notice-bd"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-stone-cairn-jp"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-disaster-radio.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-red-torii-fog.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-disaster-radio"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-red-torii-fog"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-fire-hydrant-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-spirit-willow.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-fire-hydrant-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-spirit-willow"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b06/pieces/jp-j14-aed-wall-box.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b06/pieces/jp-j17-fog-wisp-decal.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-aed-wall-box"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-fog-wisp-decal"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-drugstore-shelf.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-occult-bookshf.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-drugstore-shelf"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-occult-bookshf"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-drugstore-basket.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-mystery-pinbd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-drugstore-basket"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-mystery-pinbd"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-100yen-shop-rk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-curio-glass-cab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-100yen-shop-rk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-curio-glass-cab"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-super-produce-b.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-vhs-cursed-shf.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-super-produce-b"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-vhs-cursed-shf"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-super-bento-dsc.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-ritual-brazier.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-super-bento-dsc"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ritual-brazier"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-super-register.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-amulet-worktbl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-super-register"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-amulet-worktbl"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-super-cart-row.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-caged-spirit-jr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-super-cart-row"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-caged-spirit-jr"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-clinic-recept.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-bone-reliquary.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-clinic-recept"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-bone-reliquary"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-dental-wait-sf.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-spirit-camera-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-dental-wait-sf"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-spirit-camera-t"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b07/pieces/jp-j14-pharmacy-bag-rk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b07/pieces/jp-j17-scattered-ofuda.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-pharmacy-bag-rk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-scattered-ofuda"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-coin-parking-sg.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-tengu-shrine-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-coin-parking-sg"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-tengu-shrine-st"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-coin-parking-py.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-kappa-pond-sign.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-coin-parking-py"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-kappa-pond-sign"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-parking-flap-dc.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-tanuki-statue-m.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-parking-flap-dc"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-tanuki-statue-m"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-util-pole-xfmr.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-komainu-moss-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-util-pole-xfmr"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-komainu-moss-st"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-curb-mirror-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-hyakki-lantern.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-curb-mirror-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-hyakki-lantern"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-guardrail-wh-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-oni-stone-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-guardrail-wh-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-oni-stone-arch"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-garbage-net-st.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-paper-crane-bl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-garbage-net-st"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-paper-crane-bl"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-meter-box-wall.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-cursed-bell-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-meter-box-wall"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-bell-t"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-ac-outdoor-stk.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-spider-web-crn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-ac-outdoor-stk"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-spider-web-crn"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b08/pieces/jp-j14-road-manhole-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b08/pieces/jp-j17-black-sludge-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-road-manhole-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-black-sludge-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-gas-pump-jp-red.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-sealed-iron-dr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-gas-pump-jp-red"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-sealed-iron-dr"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-gas-price-board.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-cursed-locker-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-gas-price-board"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-locker-r"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-gas-towel-rack.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-blood-sink-mir.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-gas-towel-rack"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-blood-sink-mir"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-gas-oil-display.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-ritual-candles.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-gas-oil-display"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ritual-candles"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-carwash-arch-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-ghost-lantern-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-carwash-arch-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ghost-lantern-r"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-bikeshare-dock.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-broken-jizo-hd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-bikeshare-dock"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-broken-jizo-hd"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-bike-shop-pump.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-cursed-mailbox.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-bike-shop-pump"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-mailbox"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-delivery-locker.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-tape-recorder-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-delivery-locker"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-tape-recorder-t"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-water-disp-sup.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-shadow-curtain.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-water-disp-sup"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-shadow-curtain"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b09/pieces/jp-j14-photo-booth-id.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b09/pieces/jp-j17-broken-glass-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-photo-booth-id"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-broken-glass-dc"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-konbini-bag-bnt.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-ofuda-stack-br.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-konbini-bag-bnt"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-ofuda-stack-br"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-famichiki-cup-n.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-cursed-vhs-tape.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-famichiki-cup-n"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-cursed-vhs-tape"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-nikuman-oden-cp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-juzu-beads-bell.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-nikuman-oden-cp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-juzu-beads-bell"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-soda-cans-pack.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-straw-doll-nail.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-soda-cans-pack"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-straw-doll-nail"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-laundry-basket.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-emf-flashlight.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-laundry-basket"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-emf-flashlight"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-parcel-cardboard.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-salt-sake-cup.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-parcel-cardboard"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-salt-sake-cup"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-clear-umbrella.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-kitsune-mask-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-clear-umbrella"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-kitsune-mask-s"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-traffic-cone-jp.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-old-diary-key.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-traffic-cone-jp"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-old-diary-key"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-gas-can-sponge.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-incense-matchbx.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-gas-can-sponge"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-incense-matchbx"
     },
     {
-      "png": "tiledata/jp-objects/j14_konbini_vending_infra/j14_b10/pieces/jp-j14-firstaid-exting.png",
+      "png": "tiledata/jp-objects/j17_jp_horror_grave_occult/j17_b10/pieces/jp-j17-spirit-photo-cl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j14_konbini_vending_infra/jp-j14-firstaid-exting"
+      "label": "jp_city/jp_objects/j17_jp_horror_grave_occult/jp-j17-spirit-photo-cl"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-ticket-gate-3l.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-sign-yl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-ticket-gate-3l"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-sign-yl"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-ticket-gate-1w.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-sign-0.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-ticket-gate-1w"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-sign-0"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-ticket-vending-2.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-rules-bd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-ticket-vending-2"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-rules-bd"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-fare-adjust-mch.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-poster-3.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-fare-adjust-mch"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-poster-3"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-station-office-w.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-metal-dr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-office-w"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-metal-dr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-route-map-board.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-cctv-cam.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-route-map-board"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-cctv-cam"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-depart-led-board.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-fluor-lg.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-depart-led-board"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-fluor-lg"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-coin-locker-bk.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-vent-gr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-coin-locker-bk"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-vent-gr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-stamp-rally-st.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-locker-w.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-stamp-rally-st"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-locker-w"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b01/pieces/jp-j15-station-clock-w.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b01/pieces/jp-j18-exit8-tactile-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-clock-w"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-tactile-t"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-platform-door-cl.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-fire-alm.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-platform-door-cl"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-fire-alm"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-door-arch.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-exit-grn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-door-arch"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-exit-grn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-name-hang.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-anom-pst.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-name-hang"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-anom-pst"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-bench-mod.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-anom-dr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-bench-mod"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-anom-dr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-kiosk-news.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-shutter.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-kiosk-news"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-shutter"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-soba-stand.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-stair-up.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-soba-stand"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-stair-up"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-vend-ic.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-bench-mt.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-vend-ic"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-bench-mt"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-mirror-drv.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-pipe-cl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-mirror-drv"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-pipe-cl"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-emer-btn.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-puddle-r.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-emer-btn"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-puddle-r"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b02/pieces/jp-j15-plat-tactile-ln.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b02/pieces/jp-j18-exit8-tile-crk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-plat-tactile-ln"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit8-tile-crk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-wood-bench.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-bed-rust.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-wood-bench"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-bed-rust"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-ic-pole.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-wheelchr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-ic-pole"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-wheelchr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-ticket-bx.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-med-cab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-ticket-bx"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-med-cab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-plat-sign.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-iv-stand.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-plat-sign"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-iv-stand"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-timetable.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-oper-lmp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-timetable"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-oper-lmp"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-station-nt.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-oper-tbl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-station-nt"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-oper-tbl"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-stove-wait.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-xray-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-stove-wait"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-xray-box"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-wood-arch.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-recept-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-wood-arch"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-recept-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-shelter-p.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-gurney-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-shelter-p"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-gurney-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b03/pieces/jp-j15-inaka-cracked-pl.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b03/pieces/jp-j18-hosp-tile-stn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-inaka-cracked-pl"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-tile-stn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-long-seat.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-chart-rk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-long-seat"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-chart-rk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-prior-seat.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-morgue-dr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-prior-seat"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-morgue-dr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-door-pair.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-privacy-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-door-pair"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-privacy-s"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-cab-desk.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-dental-ch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-cab-desk"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-dental-ch"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-window-ad.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-incu-lab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-window-ad"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-incu-lab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-straps-row.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-bio-bin.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-straps-row"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-bio-bin"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-gangway.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-phone-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-gangway"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-phone-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-box-seat.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-sign-dept.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-box-seat"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-sign-dept"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-fare-box.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-sink-scrb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-fare-box"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-sink-scrb"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b04/pieces/jp-j15-train-floor-st.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b04/pieces/jp-j18-hosp-broken-t.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-floor-st"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-hosp-broken-t"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-shinkansen-seat.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-desk-br.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-shinkansen-seat"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-desk-br"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-green-car-seat.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-chalk-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-green-car-seat"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-chalk-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-shinkansen-cart.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-locker-a.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-shinkansen-cart"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-locker-a"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-ekiben-shop-cnt.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-podium-a.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-ekiben-shop-cnt"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-podium-a"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-sleeper-bunk-2.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-window-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-sleeper-bunk-2"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-window-b"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-train-washbasin.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-clock-st.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-washbasin"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-clock-st"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-shinkansen-door.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-clean-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-shinkansen-door"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-clean-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-train-luggage-rk.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-gym-hoop.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-luggage-rk"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-gym-hoop"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-station-souvenir.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-water-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-souvenir"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-water-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b05/pieces/jp-j15-train-toilet-dr.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b05/pieces/jp-j18-school-leaf-fl.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-toilet-dr"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-school-leaf-fl"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-signal-3l.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-rust-drum.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-signal-3l"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-rust-drum"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-bumper-end.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-control-pn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-bumper-end"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-control-pn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-catenary-mast.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-boiler-tnk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-catenary-mast"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-boiler-tnk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-switch-box.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-conveyor-b.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-switch-box"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-conveyor-b"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-fumikiri-light.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-forklift-a.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-fumikiri-light"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-forklift-a"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-fumikiri-gate.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-chain-fnc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-fumikiri-gate"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-chain-fnc"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-relay-hut-rail.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-elec-box.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-relay-hut-rail"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-elec-box"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-speed-post.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-steel-beam.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-speed-post"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-steel-beam"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-track-str.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-crane-hook.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-track-str"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-crane-hook"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b06/pieces/jp-j15-rail-track-crs.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b06/pieces/jp-j18-ruin-rubble-dc.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-track-crs"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-rubble-dc"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-subway-exit-arch.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-ferris-cab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-subway-exit-arch"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-ferris-cab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-escalator-up.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-kiddie-rd.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-escalator-up"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-kiddie-rd"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-station-elev-dr.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-arcade-ab.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-elev-dr"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-arcade-ab"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-transfer-sign-h.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-hotel-desk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-transfer-sign-h"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-hotel-desk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-pillar-exit-map.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-sofa-torn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-pillar-exit-map"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-sofa-torn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-subway-vent-bl.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-vend-dead.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-subway-vent-bl"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-vend-dead"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-station-locker-s.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-shutter-gr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-locker-s"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-shutter-gr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-station-water-f.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-neon-brkn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-water-f"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-neon-brkn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-station-trash-4.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-car-wreck.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-trash-4"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-car-wreck"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b07/pieces/jp-j15-guide-arrow-fl.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b07/pieces/jp-j18-ruin-weeds-crk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-guide-arrow-fl"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-weeds-crk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-station-arch-f.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-gate-arch.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-arch-f"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-gate-arch"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-station-plaza-m.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-barricade.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-plaza-m"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-barricade"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-taxi-stand-pole.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-drain-pipe.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-taxi-stand-pole"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-drain-pipe"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-bus-rotary-stop.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-scaffold.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-bus-rotary-stop"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-scaffold"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-bike-parking-2t.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-danchi-mb.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-bike-parking-2t"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-danchi-mb"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-tourist-info-bt.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-trash-pile.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-tourist-info-bt"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-trash-pile"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-station-smoke-a.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-water-tnk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-smoke-a"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-water-tnk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-station-flower-b.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-stair-brk.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-flower-b"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-stair-brk"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-station-map-ksk.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-puddle-oil.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-map-ksk"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-puddle-oil"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b08/pieces/jp-j15-crosswalk-st-d.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b08/pieces/jp-j18-ruin-vine-wall.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-crosswalk-st-d"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-ruin-vine-wall"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-train-front-loc.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-work-lmp.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-front-loc"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-work-lmp"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-train-front-mod.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-gear-bag.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-front-mod"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-gear-bag"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-rail-handcar-mt.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-generator.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-handcar-mt"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-generator"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-rail-wheel-set.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-ladder-al.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-wheel-set"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-ladder-al"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-rail-sleeper-pk.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-board-up.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-sleeper-pk"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-board-up"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-depot-tool-cab.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-supply-cr.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-depot-tool-cab"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-supply-cr"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-retro-headmark.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-caution-p.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-retro-headmark"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-caution-p"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-station-bell-st.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-sandbags.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-bell-st"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-sandbags"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-lost-found-shf.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-hose-reel.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-lost-found-shf"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-hose-reel"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b09/pieces/jp-j15-station-mop-crt.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b09/pieces/jp-j18-urbex-chalk-arw.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-mop-crt"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-urbex-chalk-arw"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-ekiben-tea-set.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-crowbar-boltcut.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-ekiben-tea-set"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-crowbar-boltcut"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-suica-ticket-h.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-gas-mask-filter.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-suica-ticket-h"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-gas-mask-filter"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-station-hat-flg.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-radio-flashlight.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-hat-flg"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-radio-flashlight"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-suitcase-omiyg.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-medical-chart-s.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-suitcase-omiyg"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-medical-chart-s"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-commuter-brief.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-cracked-glasses.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-commuter-brief"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-cracked-glasses"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-train-strap-sp.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-padlock-chain.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-train-strap-sp"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-padlock-chain"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-rail-lantern-s.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-spray-paint-cn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-rail-lantern-s"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-spray-paint-cn"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-station-stamp-b.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-camera-polaroid.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-station-stamp-b"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-camera-polaroid"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-newspaper-bndl.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-canned-ration-w.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-newspaper-bndl"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-canned-ration-w"
     },
     {
-      "png": "tiledata/jp-objects/j15_train_station_interior/j15_b10/pieces/jp-j15-safety-vest-ht.png",
+      "png": "tiledata/jp-objects/j18_exit8_abandoned_ruins/j18_b10/pieces/jp-j18-exit-sign-brkn.png",
       "kind": "other",
       "chipset": "jp_city",
-      "label": "jp_city/jp_objects/j15_train_station_interior/jp-j15-safety-vest-ht"
+      "label": "jp_city/jp_objects/j18_exit8_abandoned_ruins/jp-j18-exit-sign-brkn"
     }
   ]
 }
