@@ -1,0 +1,979 @@
+{
+  "packId": "fantasy-ogv2-gemination-r027",
+  "title": "Gemination 판타지 기물 r027 (48종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 48종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "items": [
+    {
+      "id": "fa-camp-split-log-fire",
+      "name": "통장작 화덕",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "통장작 화덕",
+        "fa-camp-split-log-fire"
+      ],
+      "description": "통장작 화덕 — A single upright log has a black cross-shaped split across its cut top, with one amber flame rising from the center and a glowing seam down the bark front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-camp-foldout-pantry",
+      "name": "날개식 야영 찬장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "날개식 야영 찬장",
+        "fa-camp-foldout-pantry"
+      ],
+      "description": "날개식 야영 찬장 — A low pine pantry stands on four block feet with its two deep side compartments swung outward, exposing a cream bread loaf above three blue crock fronts.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b00-r0.py",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-camp-sling-log-carrier",
+      "name": "가죽 장작 멜가방",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가죽 장작 멜가방",
+        "fa-camp-sling-log-carrier"
+      ],
+      "description": "가죽 장작 멜가방 — A chestnut leather sling rests on its flat bottom with two broad loop handles above the load and three pale split-log ends showing through the open front. Reviewer rejected the previous drawing: reads as a creature in a frame. Draw a rectangular leather sling with two rope handles lying open on the ground, three split logs resting across it, bark and pale cut ends visible.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b00-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-camp-bed-of-boughs",
+      "name": "솔가지 잠자리",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "솔가지 잠자리",
+        "fa-camp-bed-of-boughs"
+      ],
+      "description": "솔가지 잠자리 — Three overlapping rows of dark fir boughs form a tapered bed with a tawny straw pillow across the wide head and green branch tips splayed at the foot. Reviewer rejected the previous drawing: reads as a hanging curtain. Draw a low flat bed lying on the ground seen from above: a rectangle of layered green pine boughs edged by two logs, a rolled blanket at one end.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b00-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-camp-socket-chair",
+      "name": "맞춤널 야영의자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "맞춤널 야영의자",
+        "fa-camp-socket-chair"
+      ],
+      "description": "맞춤널 야영의자 — A broad oak back plank leans diagonally through a second plank whose blunt end projects forward as the seat, leaving two widely spaced wooden feet below. Reviewer rejected the previous drawing: reads as two broken planks. Draw a simple two-board camp chair: one flat seat board with a slot, and a backrest board slid through it at an angle, standing on the ground so the seat top and the back are both clear.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b01-r1.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-camp-biscuit-iron",
+      "name": "원정대 빵굽이틀",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "원정대 빵굽이틀",
+        "fa-camp-biscuit-iron"
+      ],
+      "description": "원정대 빵굽이틀 — Two round black iron baking plates sit open like a book on short feet, with four golden biscuit domes on one half and four dark hollows on the other. Reviewer rejected the previous drawing: reads as binoculars. Draw a long-handled iron clamp mould lying on the ground, two round plates hinged together and slightly open showing a golden biscuit inside, the two long handles extending away.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b01-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-camp-leather-bath",
+      "name": "접이 가죽 욕통",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "접이 가죽 욕통",
+        "fa-camp-leather-bath"
+      ],
+      "description": "접이 가죽 욕통 — A wide oval of blue water fills a russet hide bath with crossed ash legs at either end and one deep fold down the sagging front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b02-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-camp-breakfast-bell",
+      "name": "야영 식사 삼각종",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "야영 식사 삼각종",
+        "fa-camp-breakfast-bell"
+      ],
+      "description": "야영 식사 삼각종 — A thick open iron triangle hangs from the inward hook of a forked oak stake, with clear space inside the triangle and a flat stone bracing the stake below.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b02-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-camp-reflector-oven",
+      "name": "반사판 빵화덕",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "반사판 빵화덕",
+        "fa-camp-reflector-oven"
+      ],
+      "description": "반사판 빵화덕 — A bright tin reflector folds around a shelf of golden rolls, its sloping upper and lower panels making a wide sideways V above two black feet.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b02-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-camp-wooden-canteen",
+      "name": "원반형 나무 수통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "원반형 나무 수통",
+        "fa-camp-wooden-canteen"
+      ],
+      "description": "원반형 나무 수통 — A flat oak canteen rests upright between two stones, with a cork jutting from its round shoulder and two dark bands crossing its disk-shaped front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b03-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-camp-pack-table",
+      "name": "궤짝뚜껑 야전탁",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "궤짝뚜껑 야전탁",
+        "fa-camp-pack-table"
+      ],
+      "description": "궤짝뚜껑 야전탁 — An olive travel chest stands open with its plank lid folded forward into a table on two short legs, exposing a wide ochre shelf behind the tabletop.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b03-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-camp-boulder-griddle",
+      "name": "돌판 귀리빵 구이",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "camp",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "돌판 귀리빵 구이",
+        "fa-camp-boulder-griddle"
+      ],
+      "description": "돌판 귀리빵 구이 — Three thick oatcakes sit along a long flat slate balanced on two squat red stones, with a dark gap visible beneath the chipped front edge.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b03-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-library-fan-bookcase",
+      "name": "부챗살 서가",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부챗살 서가",
+        "fa-library-fan-bookcase"
+      ],
+      "description": "부챗살 서가 — Five wedge-shaped oak compartments fan out from a single low foot, holding thick books at progressively steeper angles on either side of the upright center volume.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b04-r1.py",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-library-quill-sculpture",
+      "name": "황동 깃펜 조각상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "황동 깃펜 조각상",
+        "fa-library-quill-sculpture"
+      ],
+      "description": "황동 깃펜 조각상 — One oversized brass quill with a notched feather edge leans diagonally from a square black stone inkwell sculpture with a broad stepped foot.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b04-r1.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-library-folio-satchel",
+      "name": "펼친 장서 가방",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "펼친 장서 가방",
+        "fa-library-folio-satchel"
+      ],
+      "description": "펼친 장서 가방 — A broad chestnut satchel stands open with its flap spread onto the floor and three tall blue-bound folios projecting above the gusseted sides.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b04-r1.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-library-scroll-pyramid",
+      "name": "삼각 두루마리 꾸러미",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "삼각 두루마리 꾸러미",
+        "fa-library-scroll-pyramid"
+      ],
+      "description": "삼각 두루마리 꾸러미 — Six thick parchment rolls lie in a triangular bundle secured by a single broad blue belt, their cream spiral ends all facing forward. Reviewer rejected the previous drawing: still an unreadable white-and-blue pile. Make the scrolls large: five thick parchment rolls stacked 3-2 like logs, each end showing a clear dark spiral curl, two tied with red ribbons, on a plain wooden board.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-library-chaise-bookrest",
+      "name": "회전 독서판 긴의자",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "회전 독서판 긴의자",
+        "fa-library-chaise-bookrest"
+      ],
+      "description": "회전 독서판 긴의자 — A sloping plum chaise rests on two walnut runners with a broad hinged reading board swung across the seat from one thick side arm.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p2b01-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-library-pigeonhole-diamond",
+      "name": "마름칸 서신장",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마름칸 서신장",
+        "fa-library-pigeonhole-diamond"
+      ],
+      "description": "마름칸 서신장 — A diamond-shaped oak letter cabinet stands on a broad horizontal foot with four diagonal cubbies and cream envelope corners protruding from the lowest opening.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p2b01-r0.py",
+      "gateKind": "tall_furniture"
+    },
+    {
+      "id": "fa-library-popup-atlas",
+      "name": "산맥 입체 지도책",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "산맥 입체 지도책",
+        "fa-library-popup-atlas"
+      ],
+      "description": "산맥 입체 지도책 — Three folded teal paper mountains rise from the central crease of an open floor atlas, its ochre covers and thick cream page edges spread flat beneath them.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b06-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-library-nesting-bookboxes",
+      "name": "포개 넣는 책갑",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "포개 넣는 책갑",
+        "fa-library-nesting-bookboxes"
+      ],
+      "description": "포개 넣는 책갑 — Three rigid blue book slipcases nest halfway inside one another, forming a descending outline with thick gold-edged mouths facing forward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b06-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-library-scroll-bench",
+      "name": "두루마리 팔걸이 소파",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "두루마리 팔걸이 소파",
+        "fa-library-scroll-bench"
+      ],
+      "description": "두루마리 팔걸이 소파 — A cream two-seat settee curls into a fat parchment roll at either arm, with both spiral ends facing forward above a dark walnut base.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b06-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-library-atlas-ladder",
+      "name": "바퀴 달린 서가 사다리",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "바퀴 달린 서가 사다리",
+        "fa-library-atlas-ladder"
+      ],
+      "description": "바퀴 달린 서가 사다리 — A narrow walnut library ladder leans against a shelf, with four broad rungs, two hooked upper ends and a pair of brass wheels touching the floor.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b07-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-library-tablet-basket",
+      "name": "점토 서판 바구니",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "점토 서판 바구니",
+        "fa-library-tablet-basket"
+      ],
+      "description": "점토 서판 바구니 — A low rectangular reed basket holds four thick clay tablets leaning at different angles, their rounded ochre tops projecting above the dark woven front. Reviewer rejected the previous drawing: reads as a basket of baguettes. Draw a woven basket holding several flat square clay tablets standing upright, each with rows of tiny wedge marks; flat rectangles, not rounded loaves.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b02-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-library-bookbinder-rolls",
+      "name": "장정 가죽말이",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "library",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "장정 가죽말이",
+        "fa-library-bookbinder-rolls"
+      ],
+      "description": "장정 가죽말이 — Three broad sheets of burgundy, tan and blue bookbinding leather lie loosely rolled together with hollow ends and uneven flaps spreading over the floor.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b07-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-market-carrot-cones",
+      "name": "당근 다발 광주리",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "당근 다발 광주리",
+        "fa-market-carrot-cones"
+      ],
+      "description": "당근 다발 광주리 — Three tied carrot bunches lean over the front of a low willow basket, their chunky orange tapers pointing down beneath a single broad crown of green tops.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b08-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-market-braided-onions",
+      "name": "붉은 양파 타래",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "붉은 양파 타래",
+        "fa-market-braided-onions"
+      ],
+      "description": "붉은 양파 타래 — A thick straw braid lies curved on a low plank with five large red onions bulging alternately from its sides and a tied loop at the narrow end.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b08-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-market-mushroom-punnet",
+      "name": "느타리버섯 나무곽",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "느타리버섯 나무곽",
+        "fa-market-mushroom-punnet"
+      ],
+      "description": "느타리버섯 나무곽 — Two broad fans of oyster mushrooms fill a shallow pine punnet, their overlapping cream caps extending beyond its corners and their pale gills facing forward. Reviewer rejected the previous drawing: reads as a pie or sandwich. Draw a shallow square wooden box seen from above, full of grey-brown oyster mushrooms with fan-shaped caps clearly visible.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p11b03-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-market-pomegranate-halves",
+      "name": "석류 반쪽 진열판",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "석류 반쪽 진열판",
+        "fa-market-pomegranate-halves"
+      ],
+      "description": "석류 반쪽 진열판 — Two scarlet pomegranates flank a split half on a low oval board, with crown-shaped calyxes above and four bold ruby seed pockets exposed toward the front. Reviewer rejected the previous drawing: the cut halves still read as small faces. Show one whole round pomegranate with its crown, and next to it a single half lying cut side up showing a dense mass of many tiny red seeds with no white lines forming a pattern.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b03-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-market-cone-sugar-break",
+      "name": "쪼갠 흑설탕 고깔",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "쪼갠 흑설탕 고깔",
+        "fa-market-cone-sugar-break"
+      ],
+      "description": "쪼갠 흑설탕 고깔 — A dark brown sugarloaf stands on its opened blue wrapper with a large wedge broken away and the matching chunk lying against its pale granular front. Reviewer rejected the previous drawing: unreadable. Draw a tall cone-shaped sugarloaf wrapped in blue paper at its base, the top broken off showing the white sugar, a small iron sugar nipper and chunks lying beside it.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p11b04-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-market-pretzel-pole",
+      "name": "고리빵 꽂이대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "고리빵 꽂이대",
+        "fa-market-pretzel-pole"
+      ],
+      "description": "고리빵 꽂이대 — Three thick golden ring loaves encircle a stout upright dowel on a square wooden foot, with the top loaf tilted to show its open center.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b09-r1.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-market-olive-scoop-bin",
+      "name": "올리브 쌍칸 통",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "올리브 쌍칸 통",
+        "fa-market-olive-scoop-bin"
+      ],
+      "description": "올리브 쌍칸 통 — A low boat-shaped cedar bin holds one mound of green olives and one of purple olives, divided by a tall curved partition that rises above the rim.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b10-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-market-honeycomb-slabs",
+      "name": "벌집꿀 조각받침",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "벌집꿀 조각받침",
+        "fa-market-honeycomb-slabs"
+      ],
+      "description": "벌집꿀 조각받침 — Two thick amber honeycomb slabs lean against a short forked stand, their uneven upper edges and a few large dark cells visible above the wax pooled at the foot.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b10-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-market-chili-braid",
+      "name": "고추타래 진열목",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "고추타래 진열목",
+        "fa-market-chili-braid"
+      ],
+      "description": "고추타래 진열목 — A dense braid of broad red peppers folds over a waist-high forked display log, the pointed peppers overlapping down its front almost to the splayed roots.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b10-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-market-strawberry-cone",
+      "name": "딸기 종이고깔 바구니",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "딸기 종이고깔 바구니",
+        "fa-market-strawberry-cone"
+      ],
+      "description": "딸기 종이고깔 바구니 — Three cream paper cones stand point-down in a squat basket, each flared mouth holding a mound of red strawberries capped by broad green leaves.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b11-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-market-copper-jelly-molds",
+      "name": "구리 젤리틀 더미",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "구리 젤리틀 더미",
+        "fa-market-copper-jelly-molds"
+      ],
+      "description": "구리 젤리틀 더미 — Two overturned copper jelly molds sit on a dark board, one a tall fluted ring with an open center and the other a low six-lobed dome. Reviewer rejected the previous drawing: unreadable. Draw three shiny copper jelly moulds of different sizes upside down on a shelf board, each with fluted ridged sides and a round top, bright copper highlights.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p11b04-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-market-kite-rack",
+      "name": "마름모 연꽂이",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "market",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마름모 연꽂이",
+        "fa-market-kite-rack"
+      ],
+      "description": "마름모 연꽂이 — Three rigid diamond kites lean in a low slotted rack, their staggered red, cream and blue points rising above the rim and their broad tails folded over the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b11-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-temple-sunburst-emblem",
+      "name": "금빛 햇살 원반상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "금빛 햇살 원반상",
+        "fa-temple-sunburst-emblem"
+      ],
+      "description": "금빛 햇살 원반상 — A solid gilt sun disk stands on a squat red stone foot, with eight broad triangular rays cutting into its outline and a smooth amber boss on the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b12-r1.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-temple-peacock-statue",
+      "name": "청동 공작상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "청동 공작상",
+        "fa-temple-peacock-statue"
+      ],
+      "description": "청동 공작상 — A bronze peacock statue stands on a square plinth with a high scalloped fan of patinated tail feathers behind its small forward-projecting body.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b12-r1.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-temple-harvest-horn",
+      "name": "풍요의 뿔바구니",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "풍요의 뿔바구니",
+        "fa-temple-harvest-horn"
+      ],
+      "description": "풍요의 뿔바구니 — A golden wicker horn lies on its side with its tip curling upward behind a wide flared mouth spilling purple grapes and two red apples.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b12-r1.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-temple-water-clock",
+      "name": "제례 물시계",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "제례 물시계",
+        "fa-temple-water-clock"
+      ],
+      "description": "제례 물시계 — Two green copper bowls sit one above the other on a stepped oak stand, with a short spout projecting from the upper bowl over the lower bowl’s open rim.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b13-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-temple-moon-boat-lamp",
+      "name": "초승배 기름등",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "초승배 기름등",
+        "fa-temple-moon-boat-lamp"
+      ],
+      "description": "초승배 기름등 — A shallow brass lamp rests on a broad oval foot with both ends curled high like a crescent boat and a single flame at the higher prow.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b13-r1.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-temple-rice-sheaf-offering",
+      "name": "오곡 봉헌 볏단",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "오곡 봉헌 볏단",
+        "fa-temple-rice-sheaf-offering"
+      ],
+      "description": "오곡 봉헌 볏단 — A sheaf of golden rice fans outward from a tight red sash, with the cut stalks standing in a shallow black lacquer dish on the ground.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b13-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-temple-scallop-lamp",
+      "name": "가리비 쌍등잔",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가리비 쌍등잔",
+        "fa-temple-scallop-lamp"
+      ],
+      "description": "가리비 쌍등잔 — An open white ceramic scallop rests on three blue feet, its upright ribbed half framing two bright wicks set at opposite ends of the lower shell.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b14-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-temple-incense-coil",
+      "name": "나선향 걸이대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "나선향 걸이대",
+        "fa-temple-incense-coil"
+      ],
+      "description": "나선향 걸이대 — A thick terracotta incense coil hangs in three widening turns from a freestanding brass hook, with a matching round ash tray directly beneath its glowing tip.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b14-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-temple-prayer-slippers",
+      "name": "꽃코 순례 덧신함",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "꽃코 순례 덧신함",
+        "fa-temple-prayer-slippers"
+      ],
+      "description": "꽃코 순례 덧신함 — A shallow open cedar case holds two broad saffron felt slippers side by side, their upturned red toes rising above the cutaway front lip. Reviewer rejected the previous drawing: the slippers read as two owls. Draw the pair from the side: two long flat slippers lying side by side, each a thin sole with a curled pointed toe and a low embroidered upper, in a shallow open wooden tray.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p12b04-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-temple-rain-frog-statue",
+      "name": "빗물 받는 개구리상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "빗물 받는 개구리상",
+        "fa-temple-rain-frog-statue"
+      ],
+      "description": "빗물 받는 개구리상 — A squat green stone frog statue sits on a square plinth with a blue rain bowl carved into its back and two broad forefeet projecting over the front edge.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b15-r0.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-temple-crown-cushion",
+      "name": "햇살관 봉헌방석",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "햇살관 봉헌방석",
+        "fa-temple-crown-cushion"
+      ],
+      "description": "햇살관 봉헌방석 — A broad copper crown with five solid sun-ray points sits directly on a low square indigo cushion whose corners bulge beyond the metal band.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b15-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-temple-cymbal-cradle",
+      "name": "제례 바라 받침",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "temple",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "제례 바라 받침",
+        "fa-temple-cymbal-cradle"
+      ],
+      "description": "제례 바라 받침 — Two convex brass cymbals lean apart in a low red wooden cradle, showing one broad circular face, its raised central boss and the curved edge of its mate.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r027/p1b15-r0.py",
+      "gateKind": "frame"
+    }
+  ]
+}
