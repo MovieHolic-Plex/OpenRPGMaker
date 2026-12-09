@@ -1,0 +1,118 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "waiverId": "owner-sp-bgen-wave-b-2026-12-09",
+  "issuedAt": "2026-12-09T07:18:00Z",
+  "issuedBy": "owner (standing Carbon/Fable waiver + explicit full Steampunk unification approval 2026-12-09)",
+  "note": "오너 승인(2026-12-09: 스팀펑크 Wave B 고가철교·승강장·담장·철문 15종, fable-city.json 고정 · 노랑 0%). 3/4 관문 미통과 — 오너 면제 (bundle·shared 전용, store 출구 불가).",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "items": [
+    {
+      "pixelSha256": "ff42cfe864854974a4a567367d75b7b0f0a7c73fb09adec0da2fe70609c8ec98",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-grand-stairs",
+      "width": 80,
+      "height": 128
+    },
+    {
+      "pixelSha256": "237c014f8caf626d6664ab77b206c06eea58ca2cf5d401f79f1a1a4e74f91a09",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-arch-passage",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "3c0e21cd3962a7c7cfae30bc2ce0cddeb7849242ccd540bbe8969c7bb77ebd10",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-arch-workshop",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "82fb39ef9c8479363fe490579a582d0fcd4eb314836885bf45dbff900c082fa0",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-arch-depot",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "edbc72a1a62eccf9755025a3edd9de28268fa47fe410d62ac9aa8943bb8a418b",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-wall-ivy",
+      "width": 48,
+      "height": 128
+    },
+    {
+      "pixelSha256": "3f5815b3090a4eeb7da735e2567cd8516cc92dde42c1b9203d899dafde005bf1",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-platform-curb-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cf3276ed0af5442e7dd249952a0f678cc5c259e9fe8eef8809e6272e062d913b",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-platform-stairs",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "aff47bffb463d927d8f914d60cd0672aad31626f14e4179fce0d23f284441faa",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-compound-wall-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "136dd6657558ff81baf15ea8573766e59c70556106bbc98777964710bf3f97db",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-compound-wall-plain-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1ea83847bab506441f11a45c163e7f7aad7405cae9c25f1e6f122532cf956e9e",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-wall-end-pier-1w",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0d7679ef19c5b864de0561298635048821f75994bd6f587215722767f39f3575",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-ind-wall-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a6110102e668bc0684994d9f42ce1089faec9533267c69ebccf8d6df2b9cfc2f",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-ind-wall-ivy-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "96001fc0fd4b72e99058602e041c78272b3bd40a787c40e90225c0424adbdfdf",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-ind-wall-r-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "69e82bed3b944f37bceab74eb6cd83d09fab2975647b7ec922a374efaf29bbb0",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-ind-wall-r-ivy-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "26a222d4c9dfee469b59ca620b27c22b1eb80e6a67c249799c45315b1418bebd",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-iron-gear-gate",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

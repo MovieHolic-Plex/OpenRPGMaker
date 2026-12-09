@@ -1028,10 +1028,10 @@ const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   "guild-hall": ["sp-bgen-crystal-exhibition-portico", "sp-bgen-clockwork-parliament-spire", "sp-bgen-airship-berth-office"],
   "clock-tower": ["sp-bgen-clockwork-parliament-spire", "sp-bgen-pressure-gauge-tower", "sp-bgen-clockwork-workshop"],
   factory: ["sp-bgen-guild-rail-foundry", "sp-bgen-turbine-generator", "sp-bgen-foundry-smithy", "sp-bgen-boiler-foundry-courtyard"],
-  "boiler-house": ["sp-bgen-boiler-pumphouse", "sp-bgen-turbine-generator", "sp-v4-grand-copper-boiler", "sp-bgen-boiler-foundry-courtyard"],
+  "boiler-house": ["sp-bgen-boiler-pumphouse", "sp-bgen-turbine-generator", "sp-ogv2-bgen-grand-boiler", "sp-bgen-boiler-foundry-courtyard"],
   warehouse: ["sp-bgen-coal-depot", "sp-bgen-zeppelin-hangar", "sp-bgen-canal-warehouse", "sp-bgen-boiler-foundry-courtyard"],
   "dock-warehouse": ["sp-bgen-zeppelin-hangar", "sp-bgen-airship-berth-office", "sp-bgen-canal-warehouse", "sp-bgen-airship-gantry-skybridge"],
-  station: ["sp-bgen-steam-station-arcade", "sp-bgen-airship-berth-office", "sp-v4-viaduct-station"],
+  station: ["sp-bgen-steam-station-arcade", "sp-bgen-airship-berth-office", "sp-ogv2-bgen-viaduct-station"],
   workshop: ["sp-bgen-foundry-smithy", "sp-bgen-clockwork-workshop", "sp-bgen-pressure-gauge-tower"],
   lab: ["sp-bgen-royal-apothecary", "sp-bgen-pressure-gauge-tower", "sp-bgen-crystal-exhibition-portico"],
   "pump-house": ["sp-bgen-boiler-pumphouse", "sp-bgen-pressure-gauge-tower", "sp-bgen-canal-warehouse"],
@@ -1918,7 +1918,7 @@ function composeSteampunkV2Outdoor(
     b.zone("시립 증기 펌프장·압력탱크·하역 마당", "pumpworks-yard", { x: archPassX + 8, y: lowerMidY + 1, w: W - archPassX - 9, h: H - lowerMidY - 2 });
 
     // 1) Upper Tier Wall-to-Wall Diverse Civic & Shop Skyline
-    const defaultStationId = pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32";
+    const defaultStationId = pal.kit("sp-ogv2-bgen-viaduct-station") ? "sp-ogv2-bgen-viaduct-station" : "sp-bgen-steam-station-arcade";
     const requestedStation = wantQueue[0];
     const requestedStationY = requestedStation ? upperRoadY - 1 - (pal.kit(requestedStation)?.height ?? 6) : -1;
     let stationPlaced = requestedStation && requestedStationY >= 0
@@ -1936,7 +1936,7 @@ function composeSteampunkV2Outdoor(
       minWidth: 3,
       maxWidth: 7,
       maxHeight: 9,
-      excludeIds: new Set(["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-steam-station-arcade", "sp-v4-grand-copper-boiler", "sp-v4-sub-boiler-shed", "sp-v4-viaduct-station", "sp-v4-ind-gatehouse-10w"]),
+      excludeIds: new Set(["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-steam-station-arcade", "sp-ogv2-bgen-grand-boiler", "sp-ogv2-bgen-sub-boiler-shed", "sp-ogv2-bgen-viaduct-station", "sp-ogv2-bgen-ind-gatehouse"]),
     }) ?? [];
     const upperTownPools: readonly (readonly string[])[] = [
       ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-bgen-gaslamp-tavern", ...extraStreetBlds.slice(0, 2)],
@@ -1970,49 +1970,49 @@ function composeSteampunkV2Outdoor(
     b.finalizeGround();
 
     // ── Assemble 100% Edge-to-Edge 8-Tall Red-Brick Railway Viaduct (`x = 1..49`, ZERO overlap, ZERO end gaps!) ──
-    stampStructureSafe(b, "sp-v4-viaduct-grand-stairs", grandStairsX, viaductY, "arch");
-    stampStructureSafe(b, "sp-v4-viaduct-arch-passage", archPassX, viaductY, "arch");
+    stampStructureSafe(b, "sp-ogv2-bgen-viaduct-grand-stairs", grandStairsX, viaductY, "arch");
+    stampStructureSafe(b, "sp-ogv2-bgen-viaduct-arch-passage", archPassX, viaductY, "arch");
 
     const westCursor0 = grandStairsX + 5;
     const westSpanW = archPassX - westCursor0;
     if (westSpanW >= 15) {
-      stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", westCursor0, viaductY, "prop");
-      stampStructureSafe(b, "sp-v4-viaduct-arch-workshop", westCursor0 + 3, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", westCursor0, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-arch-workshop", westCursor0 + 3, viaductY, "prop");
       for (let wx = westCursor0 + 12; wx + 3 <= archPassX; wx += 3) {
-        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", wx, viaductY, "prop");
+        stampStructureSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", wx, viaductY, "prop");
       }
     } else if (westSpanW >= 9) {
-      stampStructureSafe(b, "sp-v4-viaduct-arch-workshop", westCursor0, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-arch-workshop", westCursor0, viaductY, "prop");
       for (let wx = westCursor0 + 9; wx + 3 <= archPassX; wx += 3) {
-        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", wx, viaductY, "prop");
+        stampStructureSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", wx, viaductY, "prop");
       }
     }
 
     const eastStart = archPassX + 8;
     const eastSpanW = W - eastStart;
     if (eastSpanW >= 15) {
-      stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", eastStart, viaductY, "prop");
-      stampStructureSafe(b, "sp-v4-viaduct-arch-depot", eastStart + 3, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", eastStart, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-arch-depot", eastStart + 3, viaductY, "prop");
       for (let ex = eastStart + 12; ex + 3 <= W; ex += 3) {
-        stampBackgroundWallSafe(b, "sp-v4-viaduct-wall-ivy", ex, viaductY, "prop");
+        stampBackgroundWallSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", ex, viaductY, "prop");
       }
-      stampStructureSafe(b, "sp-v2-prop-water-tower-rivet", W - 4, viaductY + 3, "prop", true);
+      stampStructureSafe(b, "sp-ogv2-bgen-water-tower", W - 4, viaductY + 3, "prop", true);
     } else if (eastSpanW >= 9) {
-      stampStructureSafe(b, "sp-v4-viaduct-arch-depot", eastStart, viaductY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-viaduct-arch-depot", eastStart, viaductY, "prop");
       for (let ex = eastStart + 9; ex + 3 <= W; ex += 3) {
-        stampBackgroundWallSafe(b, "sp-v4-viaduct-wall-ivy", ex, viaductY, "prop");
+        stampBackgroundWallSafe(b, "sp-ogv2-bgen-viaduct-wall-ivy", ex, viaductY, "prop");
       }
     }
 
     // Raised Granite Station Platform Curb (`1..4` & `8..19`) + Platform Stairs (`5..7`) + Unbroken Lower Rails + Forward Train!
-    if (pal.kit("sp-v4-platform-curb-4w")) {
-      stampStructureSafe(b, "sp-v4-platform-curb-4w", 1, upperRoadY, "prop");
-      stampStructureSafe(b, "sp-v4-platform-stairs", 5, upperRoadY, "arch");
-      stampStructureSafe(b, "sp-v4-platform-curb-4w", 8, upperRoadY, "prop");
-      stampStructureSafe(b, "sp-v4-platform-curb-4w", 12, upperRoadY, "prop");
-      stampStructureSafe(b, "sp-v4-platform-curb-4w", 16, upperRoadY, "prop");
+    if (pal.kit("sp-ogv2-bgen-platform-curb-4w")) {
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-curb-4w", 1, upperRoadY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-stairs", 5, upperRoadY, "arch");
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-curb-4w", 8, upperRoadY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-curb-4w", 12, upperRoadY, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-curb-4w", 16, upperRoadY, "prop");
     } else {
-      stampStructureSafe(b, "sp-v4-platform-stairs", 5, upperRoadY, "arch");
+      stampStructureSafe(b, "sp-ogv2-bgen-platform-stairs", 5, upperRoadY, "arch");
     }
     if (pal.kit("sp-v2-prop-railway-track-h")) {
       for (let rx = grandStairsX + 5; rx + 4 <= W; rx += 4) {
@@ -2026,28 +2026,28 @@ function composeSteampunkV2Outdoor(
     if (trainX + 19 <= W - 4) {
       stampStructureSafe(b, "sp-ogv2-bgen-pullman-coach", trainX + 13, railY - 1, "prop", true);
     }
-    stampStructureSafe(b, "sp-v4-rail-semaphore", W - 4, railY - 2, "prop", true);
+    stampStructureSafe(b, "sp-ogv2-bgen-rail-semaphore", W - 4, railY - 2, "prop", true);
 
     if (placedPump && pumpX + 16 <= W) {
       stampStructureSafe(b, "sp-v4-verdigris-tank-rig", pumpX + 10, rowFaceY - 6, "prop");
     }
 
-    // Alternating Ivy & Plain South Retaining Embankment Walls + Closing Red-Brick End Piers (`sp-v4-wall-end-pier-1w`)!
+    // Alternating Ivy & Plain South Retaining Embankment Walls + Closing Red-Brick End Piers (`sp-ogv2-bgen-wall-end-pier-1w`)!
     let lastLeftWallEnd = 0;
     for (let fx = 0, wi = 0; fx + 4 <= archPassX - 1; fx += 4, wi++) {
-      const wid = wi % 2 === 0 ? "sp-v4-compound-wall-4w" : "sp-v4-compound-wall-plain-4w";
+      const wid = wi % 2 === 0 ? "sp-ogv2-bgen-compound-wall-4w" : "sp-ogv2-bgen-compound-wall-plain-4w";
       if (stampStructureSafe(b, wid, fx, H - 3, "prop")) lastLeftWallEnd = fx + 4;
     }
     if (lastLeftWallEnd > 0 && lastLeftWallEnd < archPassX) {
-      stampStructureSafe(b, "sp-v4-wall-end-pier-1w", lastLeftWallEnd, H - 3, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-wall-end-pier-1w", lastLeftWallEnd, H - 3, "prop");
     }
     let lastRightWallEnd = 0;
     for (let fx = archPassX + 8, wi = 0; fx + 4 <= W - 1; fx += 4, wi++) {
-      const wid = wi % 2 === 1 ? "sp-v4-compound-wall-4w" : "sp-v4-compound-wall-plain-4w";
+      const wid = wi % 2 === 1 ? "sp-ogv2-bgen-compound-wall-4w" : "sp-ogv2-bgen-compound-wall-plain-4w";
       if (stampStructureSafe(b, wid, fx, H - 3, "prop")) lastRightWallEnd = fx + 4;
     }
     if (lastRightWallEnd > 0 && lastRightWallEnd < W) {
-      stampStructureSafe(b, "sp-v4-wall-end-pier-1w", lastRightWallEnd, H - 3, "prop");
+      stampStructureSafe(b, "sp-ogv2-bgen-wall-end-pier-1w", lastRightWallEnd, H - 3, "prop");
     }
 
     // Cast-Iron Victorian Gaslamps & London Plane Tree Planters!
@@ -2059,26 +2059,22 @@ function composeSteampunkV2Outdoor(
     b.placePropNearSafe("sp-ogv2-bgen-tree-planter", [[archPassX + 8, lowerMidY + 2], [archPassX + 8, rowFaceY + 3]], allowStreet, 0);
 
     // Residential Rowhouse Forecourt & Industrial Grate Yard (`bgen`-matched hero props)
-    b.placePropNearSafe("sp-v4-laundry-picket", [[2, forecourtRoadY + 1], [3, forecourtRoadY + 1]], allowStreet, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-shrub-bed", [[2, forecourtRoadY + 1], [3, forecourtRoadY + 1]], allowStreet, 0);
     b.placePropNearSafe("sp-ogv2-bgen-park-bench-set", [[7, forecourtRoadY + 1], [8, forecourtRoadY + 1]], allowStreet, 0);
     b.placePropNearSafe("sp-ogv2-bgen-market-stall", [[13, forecourtRoadY + 1], [12, forecourtRoadY + 1]], allowStreet, 0);
-    b.placePropNearSafe("sp-v4-shrub-flowerbed-3w", [[17, forecourtRoadY + 2], [2, forecourtRoadY + 3]], allowStreet, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-shrub-bed", [[17, forecourtRoadY + 2], [2, forecourtRoadY + 3]], allowStreet, 0);
     b.placePropNearSafe("sp-ogv2-bgen-steam-carriage", [[29, upperRoadY], [35, upperRoadY]], allowStreet, 0);
 
     b.placePropNearSafe("sp-ogv2-bgen-steam-carriage", [[W - 8, forecourtRoadY + 1], [pumpX + 9, forecourtRoadY + 1]], allowStreet, 0);
-    b.placePropNearSafe("sp-v4-crate-barrel-yard", [[W - 12, forecourtRoadY + 1], [pumpX + 6, forecourtRoadY + 1]], allowStreet, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[archPassX + 9, forecourtRoadY + 1], [pumpX, forecourtRoadY + 1]], allowStreet, 0);
-    b.placePropNearSafe("sp-v4-handcart-tools", [[pumpX + 2, forecourtRoadY + 2], [archPassX + 14, forecourtRoadY + 2]], allowStreet, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-crate-yard", [[W - 12, forecourtRoadY + 1], [pumpX + 6, forecourtRoadY + 1]], allowStreet, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-flywheel-skid", [[archPassX + 9, forecourtRoadY + 1], [pumpX, forecourtRoadY + 1]], allowStreet, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-handcart", [[pumpX + 2, forecourtRoadY + 2], [archPassX + 14, forecourtRoadY + 2]], allowStreet, 0);
 
     hugStorefrontClutter(
       b,
       allowStreet,
-      [
-        "sp-ogv2-v3-apothecary-vitrine",
-        "sp-ogv2-v3-fruit-crate-display",
-        "sp-ogv2-v3-pub-barrel-vignette",
-      ],
-      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-ogv2-bgen-gaslamp-pillar"],
+      ["sp-ogv2-bgen-crate-yard", "sp-ogv2-bgen-handcart"],
+      ["sp-ogv2-bgen-gaslamp-pillar", "sp-ogv2-bgen-shrub-bed"],
       seed,
     );
     sprinkleDiscoveredV2Props(b, allowStreet, "street", seed);
@@ -2150,30 +2146,30 @@ function composeSteampunkV2Outdoor(
 
     // 1) NW Industrial Gatehouse (`10×6` at `(1, 0..5)`)
     const nwGatehouse = wantQueue.shift() ?? (
-      W >= 52 && pal.kit("sp-v4-ind-gatehouse-10w")
-        ? "sp-v4-ind-gatehouse-10w"
+      W >= 52 && pal.kit("sp-ogv2-bgen-ind-gatehouse")
+        ? "sp-ogv2-bgen-ind-gatehouse"
         : pickOne(["sp-bgen-foundry-smithy", "sp-bgen-coal-depot"], 1)
     );
     if (nwGatehouse) {
       b.placeBuilding(nwGatehouse, 1, 0, 6, "cobbleCinder", allowInd, true, true);
     }
 
-    // 2) Monumental Central Burnished-Copper Steam Boiler (`10×8` at `(boilerX, 5)`, `singleRowApron = true` on `grate`!)
-    if (pal.kit("sp-v4-grand-copper-boiler")) {
-      b.placeBuilding("sp-v4-grand-copper-boiler", boilerX, boilerY, boilerY + 8, "grate", allowInd, true, true);
+    // 2) Monumental Central Riveted Gunmetal & Verdigris Steam Boiler (`10×8` at `(boilerX, 5)`, `singleRowApron = true` on `grate`!)
+    if (pal.kit("sp-ogv2-bgen-grand-boiler")) {
+      b.placeBuilding("sp-ogv2-bgen-grand-boiler", boilerX, boilerY, boilerY + 8, "grate", allowInd, true, true);
     }
 
     // 3) THREE Stacked Sub-Boiler Sheds (`7×5`)
     let placedShed1 = false;
     let placedShed2 = false;
     let placedShed3 = false;
-    if (has3Sheds && pal.kit("sp-v4-sub-boiler-shed") && pal.kit("sp-v4-pipe-cross-valve")) {
-      placedShed1 = Boolean(b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 7, 12, "cobbleCinder", allowInd, true, true));
-      placedShed2 = Boolean(b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 13, 18, "cobbleCinder", allowInd, true, true));
-      placedShed3 = Boolean(b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 19, courtyardRoadY, "cobbleCinder", allowInd, true, true));
-    } else if (pal.kit("sp-v4-sub-boiler-shed") && shedX + 7 < W - 1) {
-      placedShed1 = Boolean(b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 9, 14, "cobbleCinder", allowInd, true, true));
-      placedShed2 = Boolean(b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 16, courtyardRoadY, "cobbleCinder", allowInd, true, true));
+    if (has3Sheds && pal.kit("sp-ogv2-bgen-sub-boiler-shed") && pal.kit("sp-ogv2-bgen-pipe-cross-valve")) {
+      placedShed1 = Boolean(b.placeBuilding("sp-ogv2-bgen-sub-boiler-shed", shedX, 7, 12, "cobbleCinder", allowInd, true, true));
+      placedShed2 = Boolean(b.placeBuilding("sp-ogv2-bgen-sub-boiler-shed", shedX, 13, 18, "cobbleCinder", allowInd, true, true));
+      placedShed3 = Boolean(b.placeBuilding("sp-ogv2-bgen-sub-boiler-shed", shedX, 19, courtyardRoadY, "cobbleCinder", allowInd, true, true));
+    } else if (pal.kit("sp-ogv2-bgen-sub-boiler-shed") && shedX + 7 < W - 1) {
+      placedShed1 = Boolean(b.placeBuilding("sp-ogv2-bgen-sub-boiler-shed", shedX, 9, 14, "cobbleCinder", allowInd, true, true));
+      placedShed2 = Boolean(b.placeBuilding("sp-ogv2-bgen-sub-boiler-shed", shedX, 16, courtyardRoadY, "cobbleCinder", allowInd, true, true));
     }
 
     // 4) South-West Industrial Workshop/Smithy (`6×6` at `(2, canteenY)`)
@@ -2202,97 +2198,97 @@ function composeSteampunkV2Outdoor(
     b.finalizeGround();
 
     // ── 100% Exact-Fit North Factory Perimeter Wall + Clean L-Turned 6-Story East Wing! ──
-    stampStructureSafe(b, "sp-v4-perim-factory-arch", leftArchX, 0, "arch", true);
-    stampStructureSafe(b, "sp-v4-perim-factory-arch", rightArchX, 0, "arch", true);
+    stampStructureSafe(b, "sp-ogv2-bgen-perim-factory-arch", leftArchX, 0, "arch", true);
+    stampStructureSafe(b, "sp-ogv2-bgen-perim-factory-arch", rightArchX, 0, "arch", true);
     for (let px = 1; px + 6 <= leftArchX; px += 6) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-factory-seg", px, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-factory-seg", px, 0, "prop");
     }
     for (let px = leftArchX + 4; px + 6 <= rightArchX; px += 6) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-factory-seg", px, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-factory-seg", px, 0, "prop");
     }
     if (rightArchX - (leftArchX + 4) === 16) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-pilaster-4w", rightArchX - 4, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-pilaster-4w", rightArchX - 4, 0, "prop");
     }
     let eastWallX = rightArchX + 4;
     while (eastWallX + 6 <= W - 5) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-factory-seg", eastWallX, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-factory-seg", eastWallX, 0, "prop");
       eastWallX += 6;
     }
-    if (eastWallX + 4 <= W - 5 && pal.kit("sp-v4-perim-pilaster-4w")) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-pilaster-4w", eastWallX, 0, "prop");
+    if (eastWallX + 4 <= W - 5 && pal.kit("sp-ogv2-bgen-perim-pilaster-4w")) {
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-pilaster-4w", eastWallX, 0, "prop");
     }
-    if (H >= 44 && pal.kit("sp-v4-perim-east-wing-top") && pal.kit("sp-v4-perim-east-wing-base")) {
-      stampBackgroundWallSafe(b, "sp-v4-perim-east-wing-top", W - 5, 0, "prop");
-      stampBackgroundWallSafe(b, "sp-v4-perim-east-wing-base", W - 5, 9, "prop");
+    if (H >= 44 && pal.kit("sp-ogv2-bgen-perim-east-wing-top") && pal.kit("sp-ogv2-bgen-perim-east-wing-base")) {
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-east-wing-top", W - 5, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-east-wing-base", W - 5, 9, "prop");
     } else {
-      stampBackgroundWallSafe(b, "sp-v4-perim-east-wing", W - 5, 0, "prop");
+      stampBackgroundWallSafe(b, "sp-ogv2-bgen-perim-east-wing-top", W - 5, 0, "prop");
     }
 
-    // ── Boiler Pit Stone Staircases (aligned flush at `boilerY + 4 = 9..12`!) & 3-Valve Connected Copper Pipe Manifold! ──
-    stampStructureSafe(b, "sp-v4-pit-stairs-l", boilerX - 2, boilerY + 4, "arch");
-    stampStructureSafe(b, "sp-v4-pit-stairs-r", boilerX + 10, boilerY + 4, "arch");
+    // ── Boiler Pit Stone Staircases (aligned flush at `boilerY + 4 = 9..12`!) & 3-Valve Connected Verdigris Pipe Manifold! ──
+    stampStructureSafe(b, "sp-ogv2-bgen-pit-stairs-l", boilerX - 2, boilerY + 4, "arch");
+    stampStructureSafe(b, "sp-ogv2-bgen-pit-stairs-r", boilerX + 10, boilerY + 4, "arch");
 
     if (placedShed1) {
       for (let hx = boilerX + 10; hx + 2 <= pipeX; hx += 2) {
-        stampStructureSafe(b, "sp-v4-pipe-h-2w", hx, boilerY + 4, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-h-2w", hx, boilerY + 4, "prop", true);
       }
       if (has3Sheds && placedShed2 && placedShed3) {
-        stampStructureSafe(b, "sp-v4-pipe-cross-valve", pipeX, 9, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 11, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 13, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-tee-valve", pipeX, 15, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 17, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 19, "prop", true);
-        stampStructureSafe(b, "sp-v4-pipe-elbow-ne", pipeX, 21, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-cross-valve", pipeX, 9, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 11, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 13, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-tee-valve", pipeX, 15, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 17, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 19, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-elbow-ne", pipeX, 21, "prop", true);
       } else {
-        stampStructureSafe(b, "sp-v4-pipe-elbow-se", pipeX, boilerY + 4, "prop", true);
+        stampStructureSafe(b, "sp-ogv2-bgen-pipe-elbow-se", pipeX, boilerY + 4, "prop", true);
         if (placedShed2) {
-          stampStructureSafe(b, "sp-v4-pipe-tee-valve", pipeX, 11, "prop", true);
-          stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 13, "prop", true);
-          stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 15, "prop", true);
-          stampStructureSafe(b, "sp-v4-pipe-elbow-ne", pipeX, 18, "prop", true);
+          stampStructureSafe(b, "sp-ogv2-bgen-pipe-tee-valve", pipeX, 11, "prop", true);
+          stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 13, "prop", true);
+          stampStructureSafe(b, "sp-ogv2-bgen-pipe-v-2h", pipeX, 15, "prop", true);
+          stampStructureSafe(b, "sp-ogv2-bgen-pipe-elbow-ne", pipeX, 18, "prop", true);
         } else {
-          stampStructureSafe(b, "sp-v4-pipe-elbow-ne", pipeX, 11, "prop", true);
+          stampStructureSafe(b, "sp-ogv2-bgen-pipe-elbow-ne", pipeX, 11, "prop", true);
         }
       }
     }
 
     // ── West Coal Hopper + Gantry Crane + Coal Mounds + CINDER Spur Track + Courtyard Benches! ──
-    stampStructureSafe(b, "sp-v4-coal-hopper-conveyor", 1, 7, "prop");
+    stampStructureSafe(b, "sp-ogv2-bgen-coal-hopper", 1, 7, "prop");
     stampStructureSafe(b, "sp-ogv2-bgen-gantry-crane", 8, 8, "prop");
-    stampStructureSafe(b, "sp-v4-coal-mound-pair", 1, 13, "prop");
+    stampStructureSafe(b, "sp-ogv2-bgen-coal-mound", 1, 13, "prop");
     const spurKit = pal.kit("sp-v4-cinder-spur-track") ? "sp-v4-cinder-spur-track" : "sp-v2-prop-railway-track-h";
     if (pal.kit(spurKit) && leftArchX >= 11) {
       b.stampRaw(spurKit, 5, 14, "rail");
       b.props.push({ kit: spurKit, x: 5, y: 14 });
-      stampStructureSafe(b, "sp-ogv2-coal-hopper-cart", 6, 14, "prop", true);
-      stampStructureSafe(b, "sp-v2-prop-railway-buffer", 9, 14, "prop", true);
+      stampStructureSafe(b, "sp-ogv2-bgen-handcart", 6, 14, "prop", true);
+      stampStructureSafe(b, "sp-ogv2-bgen-rail-buffer", 9, 14, "prop", true);
     }
-    stampStructureSafe(b, "sp-v4-green-notice-board", 9, canteenY + 2, "prop");
+    stampStructureSafe(b, "sp-ogv2-bgen-notice-board", 9, canteenY + 2, "prop");
     b.placePropNearSafe("sp-ogv2-bgen-tree-planter", [[14, canteenY], [14, canteenY - 1]], allowInd, 0);
     b.placePropNearSafe("sp-ogv2-bgen-park-bench-set", [[2, courtyardRoadY + 1], [6, courtyardRoadY + 1]], allowInd, 0);
 
     // ── Curated Courtyard Machinery & Cargo Clusters ──
-    b.placePropNearSafe("sp-v2-prop-tesla-transformer", [[boilerX - 2, boilerY + 11], [boilerX - 1, boilerY + 11]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[boilerX + 9, boilerY + 11], [boilerX + 8, boilerY + 11]], allowInd, 0);
-    b.placePropNearSafe("sp-v2-prop-steam-pipe-run-h", [[boilerX - 2, boilerY + 15], [boilerX + 8, boilerY + 15]], allowInd, 0);
-    b.placePropNearSafe("sp-v4-crate-barrel-yard", [[15, 8], [boilerX - 2, boilerY + 16]], allowInd, 0);
-    b.placePropNearSafe("sp-v4-crate-barrel-yard", [[pipeX, 6], [pipeX - 1, courtyardRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-v4-handcart-tools", [[shedX + 1, courtyardRoadY + 1], [boilerX + 9, boilerY + 15]], allowInd, 0);
-    b.placePropNearSafe("sp-v4-shrub-flowerbed-3w", [[gateX - 5, gateY - 3], [gateX - 4, gateY - 3]], allowInd, 0);
-    b.placePropNearSafe("sp-v4-shrub-flowerbed-3w", [[gateX + 6, gateY - 3], [gateX + 5, gateY - 3]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-flywheel-skid", [[boilerX - 2, boilerY + 11], [boilerX - 1, boilerY + 11]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-flywheel-skid", [[boilerX + 9, boilerY + 11], [boilerX + 8, boilerY + 11]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-coal-mound", [[boilerX - 2, boilerY + 15], [boilerX + 8, boilerY + 15]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-crate-yard", [[15, 8], [boilerX - 2, boilerY + 16]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-crate-yard", [[pipeX, 6], [pipeX - 1, courtyardRoadY + 1]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-handcart", [[shedX + 1, courtyardRoadY + 1], [boilerX + 9, boilerY + 15]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-shrub-bed", [[gateX - 5, gateY - 3], [gateX - 4, gateY - 3]], allowInd, 0);
+    b.placePropNearSafe("sp-ogv2-bgen-shrub-bed", [[gateX + 6, gateY - 3], [gateX + 5, gateY - 3]], allowInd, 0);
 
     // ── Edge-to-Edge Sealed Industrial Compound Wall (`ind-wall` left + `ind-wall-r` right -> ZERO double pier & capped right end!) ──
-    stampStructureSafe(b, "sp-v4-iron-gear-gate", gateX, gateY - 1, "arch");
+    stampStructureSafe(b, "sp-ogv2-bgen-iron-gear-gate", gateX, gateY - 1, "arch");
     for (let wx = gateX - 4, wi = 0; wx >= -3; wx -= 4, wi++) {
-      const wid = wi % 2 === 0 ? "sp-v4-ind-wall-4w" : "sp-v4-ind-wall-ivy-4w";
+      const wid = wi % 2 === 0 ? "sp-ogv2-bgen-ind-wall-4w" : "sp-ogv2-bgen-ind-wall-ivy-4w";
       stampBackgroundWallSafe(b, wid, Math.max(0, wx), gateY - 1, "prop");
       if (wx <= 0) break;
     }
     for (let wx = gateX + 4, wi = 0; wx < W; wx += 4, wi++) {
-      const wid = pal.kit("sp-v4-ind-wall-r-4w")
-        ? (wi % 2 === 0 ? "sp-v4-ind-wall-r-4w" : "sp-v4-ind-wall-r-ivy-4w")
-        : (wi % 2 === 1 ? "sp-v4-ind-wall-4w" : "sp-v4-ind-wall-ivy-4w");
+      const wid = pal.kit("sp-ogv2-bgen-ind-wall-r-4w")
+        ? (wi % 2 === 0 ? "sp-ogv2-bgen-ind-wall-r-4w" : "sp-ogv2-bgen-ind-wall-r-ivy-4w")
+        : (wi % 2 === 1 ? "sp-ogv2-bgen-ind-wall-4w" : "sp-ogv2-bgen-ind-wall-ivy-4w");
       stampBackgroundWallSafe(b, wid, Math.min(wx, W - 4), gateY - 1, "prop");
       if (wx + 4 >= W) break;
     }
@@ -2304,12 +2300,12 @@ function composeSteampunkV2Outdoor(
         b.props.push({ kit: "sp-v2-prop-railway-track-h", x: rx, y: railY });
       }
     }
-    b.placePropSafe("sp-v2-prop-railway-buffer", 1, railY, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-ogv2-bgen-rail-buffer", 1, railY, ["cobbleCinder", "cinder", "rail"], 0, true);
     const indTrainX = gateX + 5;
     stampStructureSafe(b, "sp-ogv2-bgen-locomotive", indTrainX, railY - 1, "prop", true);
     stampStructureSafe(b, "sp-ogv2-bgen-pullman-coach", indTrainX + 7, railY - 1, "prop", true);
     if (indTrainX + 19 <= W - 1) {
-      stampStructureSafe(b, "sp-v4-rail-semaphore", indTrainX + 19, railY - 2, "prop", true);
+      stampStructureSafe(b, "sp-ogv2-bgen-rail-semaphore", indTrainX + 19, railY - 2, "prop", true);
     }
     b.placePropNearSafe("sp-ogv2-bgen-steam-carriage", [[6, southRoadY - 1], [13, southRoadY - 1]], allowInd, 0);
 
@@ -2319,8 +2315,8 @@ function composeSteampunkV2Outdoor(
     hugStorefrontClutter(
       b,
       allowInd,
-      ["sp-ogv2-v3-pub-barrel-vignette", "sp-v4-crate-barrel-yard"],
-      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w", "sp-v2-prop-brass-hydrant-meter"],
+      ["sp-ogv2-bgen-crate-yard", "sp-ogv2-bgen-flywheel-skid"],
+      ["sp-ogv2-bgen-gaslamp-pillar", "sp-ogv2-bgen-shrub-bed"],
       seed,
     );
     sprinkleDiscoveredV2Props(b, allowInd, "industrial", seed);
@@ -2351,8 +2347,8 @@ function composeSteampunkV2Outdoor(
     b.paint({ x: W - 18, y: bridgeY + 5, w: 16, h: 7 }, "grate");
   }
 
-  // Unified 8x4 Granite & Cast-Iron Canal Bridge (`x = canalX - 1 .. canalX + canalW`)
-  const bridgeKit = pal.kit("sp-v4-canal-iron-bridge-8w") ? "sp-v4-canal-iron-bridge-8w" : "sp-v2-prop-canal-iron-bridge";
+  // Unified 8x4 Basalt & Riveted Cast-Iron Canal Bridge (`x = canalX - 1 .. canalX + canalW`)
+  const bridgeKit = pal.kit("sp-ogv2-bgen-canal-bridge") ? "sp-ogv2-bgen-canal-bridge" : "sp-v4-canal-iron-bridge-8w";
   b.stampRaw(bridgeKit, canalX - 1, bridgeY, "bridge");
   b.props.push({ kit: bridgeKit, x: canalX - 1, y: bridgeY });
 
@@ -2403,41 +2399,41 @@ function composeSteampunkV2Outdoor(
     stampStructureSafe(b, "sp-v4-verdigris-tank-rig", eastPumpX + 10, northQuayY - 8, "prop");
   }
 
-  // Alternating Ivy & Plain South Embankment Walls + Closing Brick Piers (`sp-v4-wall-end-pier-1w`) all the way to Canal & East Border!
+  // Alternating Ivy & Plain South Embankment Walls + Closing Brick Piers (`sp-ogv2-bgen-wall-end-pier-1w`) all the way to Canal & East Border!
   let dockLeftWallEnd = 0;
   for (let fx = 2, wi = 0; fx + 4 <= canalX - 2; fx += 4, wi++) {
-    const wid = wi % 2 === 0 ? "sp-v4-compound-wall-4w" : "sp-v4-compound-wall-plain-4w";
+    const wid = wi % 2 === 0 ? "sp-ogv2-bgen-compound-wall-4w" : "sp-ogv2-bgen-compound-wall-plain-4w";
     if (stampStructureSafe(b, wid, fx, H - 3, "prop")) dockLeftWallEnd = fx + 4;
   }
   if (dockLeftWallEnd > 0 && dockLeftWallEnd <= canalX - 2) {
-    stampStructureSafe(b, "sp-v4-wall-end-pier-1w", dockLeftWallEnd, H - 3, "prop");
+    stampStructureSafe(b, "sp-ogv2-bgen-wall-end-pier-1w", dockLeftWallEnd, H - 3, "prop");
   }
   let dockRightWallEnd = 0;
   for (let fx = startX + 3, wi = 0; fx + 4 <= W - 1; fx += 4, wi++) {
-    const wid = wi % 2 === 1 ? "sp-v4-compound-wall-4w" : "sp-v4-compound-wall-plain-4w";
+    const wid = wi % 2 === 1 ? "sp-ogv2-bgen-compound-wall-4w" : "sp-ogv2-bgen-compound-wall-plain-4w";
     if (stampStructureSafe(b, wid, fx, H - 3, "prop")) dockRightWallEnd = fx + 4;
   }
   if (dockRightWallEnd > 0 && dockRightWallEnd < W) {
-    stampStructureSafe(b, "sp-v4-wall-end-pier-1w", dockRightWallEnd, H - 3, "prop");
+    stampStructureSafe(b, "sp-ogv2-bgen-wall-end-pier-1w", dockRightWallEnd, H - 3, "prop");
   }
   stampStructureSafe(b, "sp-v2-prop-iron-railing-h", canalX + canalW + 2, bridgeY - 2, "prop");
   stampStructureSafe(b, "sp-v2-prop-iron-railing-h", canalX - 5, bridgeY - 2, "prop");
 
   // NORTH–SOUTH (`3×6`) Canal Barges moored lengthwise alongside West & East quay walls (leaving 3 tiles of open water!)
-  if (pal.kit("sp-v4-canal-barge-ns-a") && pal.kit("sp-v4-canal-barge-ns-b")) {
-    b.placePropNearSafe("sp-v4-canal-barge-ns-a", [[canalX, 3], [canalX, 4]], ["canal"], 0);
-    b.placePropNearSafe("sp-v4-canal-barge-ns-b", [[canalX + 3, bridgeY + 6], [canalX + 3, bridgeY + 7]], ["canal"], 0);
+  if (pal.kit("sp-ogv2-bgen-canal-barge-a") && pal.kit("sp-ogv2-bgen-canal-barge-b")) {
+    b.placePropNearSafe("sp-ogv2-bgen-canal-barge-a", [[canalX, 3], [canalX, 4]], ["canal"], 0);
+    b.placePropNearSafe("sp-ogv2-bgen-canal-barge-b", [[canalX + 3, bridgeY + 6], [canalX + 3, bridgeY + 7]], ["canal"], 0);
   }
 
-  // Waterside Cargo Hoists right beside the moored N–S barges!
-  b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX + canalW, bridgeY + 7], [canalX + canalW, 5]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX - 2, 5], [canalX - 2, bridgeY + 6]], allowDock, 0);
+  // Waterside Cargo Cranes right beside the moored N–S barges!
+  b.placePropNearSafe("sp-ogv2-bgen-cargo-crane", [[canalX + canalW, bridgeY + 7], [canalX + canalW, 5]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-cargo-crane", [[canalX - 3, 5], [canalX - 3, bridgeY + 6]], allowDock, 0);
 
   // West Granite Coal Quay: Hopper + Gantry Crane + Coal Mounds + Crate Stack
-  stampStructureSafe(b, "sp-v4-coal-hopper-conveyor", 1, northQuayY, "prop");
+  stampStructureSafe(b, "sp-ogv2-bgen-coal-hopper", 1, northQuayY, "prop");
   stampStructureSafe(b, "sp-ogv2-bgen-gantry-crane", 8, northQuayY + 1, "prop");
-  b.placePropNearSafe("sp-v4-coal-mound-pair", [[2, northQuayY + 6], [8, northQuayY + 6]], allowDock, 0);
-  b.placePropNearSafe("sp-v4-crate-barrel-yard", [[9, northQuayY + 6], [7, northQuayY + 6]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-coal-mound", [[2, northQuayY + 6], [8, northQuayY + 6]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-crate-yard", [[9, northQuayY + 6], [7, northQuayY + 6]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-bgen-park-bench-set", [[2, H - 6], [6, H - 6]], allowDock, 0);
 
   // Bustling East Quayside Market Plaza (`bgen`-matched fountain, stalls, benches, plane tree)
@@ -2448,11 +2444,11 @@ function composeSteampunkV2Outdoor(
   b.placePropNearSafe("sp-ogv2-bgen-tree-planter", [[W - 6, northQuayY + 2], [W - 7, northQuayY + 2]], allowDock, 0);
 
   // Dedicated SE Cast-Iron Airship Mooring Pad (`grate`: Mooring Pylon + Storm-Grey Dirigible!)
-  b.placePropNearSafe("sp-v4-airship-mooring-pylon", [[W - 4, bridgeY + 5], [W - 5, bridgeY + 5]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-mooring-pylon", [[W - 4, bridgeY + 5], [W - 5, bridgeY + 5]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-bgen-airship-dirigible", [[W - 14, bridgeY + 5], [W - 15, bridgeY + 5]], allowDock, 0);
   // Road cargo vehicles & crates stay on the West/South brick cargo lane outside the grate landing pad!
-  b.placePropNearSafe("sp-v4-crate-barrel-yard", [[startX + 2, bridgeY + 5], [startX + 3, bridgeY + 5]], allowDock, 0);
-  b.placePropNearSafe("sp-v4-handcart-tools", [[startX + 2, bridgeY + 8], [startX + 3, bridgeY + 8]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-crate-yard", [[startX + 2, bridgeY + 5], [startX + 3, bridgeY + 5]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-handcart", [[startX + 2, bridgeY + 8], [startX + 3, bridgeY + 8]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-bgen-steam-carriage", [[startX + 2, H - 7], [startX + 3, H - 7]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-bgen-steam-carriage", [[startX + 10, H - 7], [startX + 11, H - 7]], allowDock, 0);
   b.placePropNearSafe("sp-ogv2-bgen-tree-planter", [[W - 6, H - 9], [W - 7, H - 9]], allowDock, 0);
@@ -2463,8 +2459,8 @@ function composeSteampunkV2Outdoor(
   hugStorefrontClutter(
     b,
     allowDock,
-    ["sp-ogv2-v3-pub-barrel-vignette", "sp-ogv2-v3-apothecary-vitrine", "sp-ogv2-v3-fruit-crate-display"],
-    ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v4-shrub-planter-1w"],
+    ["sp-ogv2-bgen-crate-yard", "sp-ogv2-bgen-handcart"],
+    ["sp-ogv2-bgen-gaslamp-pillar", "sp-ogv2-bgen-shrub-bed"],
     seed,
   );
   sprinkleDiscoveredV2Props(b, allowDock, "dock", seed);
@@ -2472,7 +2468,7 @@ function composeSteampunkV2Outdoor(
   return closeV2NorthRowBack(b);
 }
 
-const SP_OUTDOOR_AUTO_EXCLUDE_RE = /실내|indoor|interior|모듈 부품|modular-part|bgen-part|응접실|서재|객실|주점|카운터|침실|소파|축음기|연금|증류기|천체구의|차분연산기|자동인형|공압배관|망원경|보일러 기관|발전코일|-in-|-iwall-|chair|nightstand|wardrobe|bed|desk|cabinet|bookshelf|stool|sofa|crate-in|bar-counter|inn-counter|lathe|workbench|curio|furnace|anvil|drill-press|barge|boat|ship|airship|locomotive|tender|coach|tram|rail|viaduct|arch-gate|pipe-arch|stairs|fence|wall|decal|story|great-heart|hatch|room-door|ledger|lever/iu;
+const SP_OUTDOOR_AUTO_EXCLUDE_RE = /실내|indoor|interior|모듈 부품|modular-part|bgen-part|응접실|서재|객실|주점|카운터|침실|소파|축음기|연금|증류기|천체구의|차분연산기|자동인형|공압배관|망원경|보일러 기관|발전코일|-in-|-iwall-|chair|nightstand|wardrobe|bed|desk|cabinet|bookshelf|stool|sofa|crate-in|bar-counter|inn-counter|lathe|workbench|curio|furnace|anvil|drill-press|barge|boat|ship|airship|locomotive|tender|coach|tram|rail|viaduct|arch-gate|pipe|배관|platform|승강장|curb|perim|외벽|gear-gate|정문|stairs|fence|wall|bridge|다리|crane|hopper|boiler|보일러|decal|story|great-heart|hatch|room-door|ledger|lever/iu;
 
 function sprinkleDiscoveredV2Props(
   b: V2Board,
@@ -2486,7 +2482,7 @@ function sprinkleDiscoveredV2Props(
     : style === "dock"
       ? /ogv2|수레|가판|키오스크|차량|마차|테라스|벤치|통|상자|삼륜|옴니버스|쿠페|kiosk|carriage|terrace|tricycle|omnibus|coupe|bench/iu
       : /ogv2|키오스크|가판|테라스|마차|쿠페|삼륜|옴니버스|벤치|우체통|가로등|kiosk|terrace|carriage|coupe|tricycle|omnibus|bench|postbox/iu;
-  const discovered = b.pal.discover?.({
+  const discovered = (b.pal.discover?.({
     role: "prop",
     forbidEntrance: true,
     include: includeRe,
@@ -2496,7 +2492,7 @@ function sprinkleDiscoveredV2Props(
     minHeight: 1,
     maxHeight: 3,
     excludeIds: placed,
-  }) ?? [];
+  }) ?? []).filter((id) => id.startsWith("sp-ogv2-bgen-"));
   if (!discovered.length) return;
   const rng = mulberry(seed * 4871 + style.length * 919);
   const picks = shuffle(rng, discovered);

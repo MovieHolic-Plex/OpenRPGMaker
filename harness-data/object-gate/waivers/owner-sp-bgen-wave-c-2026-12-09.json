@@ -1,0 +1,132 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "waiverId": "owner-sp-bgen-wave-c-2026-12-09",
+  "issuedAt": "2026-12-09T07:25:00Z",
+  "issuedBy": "owner (standing Carbon/Fable waiver + explicit full Steampunk unification approval 2026-12-09)",
+  "note": "오너 승인(2026-12-09: 스팀펑크 Wave C 보일러 단지·기차역사·정문동·공장 외벽·배관 17종, fable-city.json 고정 · 노랑 0% · 주간 유리). 3/4 관문 미통과 — 오너 면제 (bundle·shared 전용, store 출구 불가).",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "items": [
+    {
+      "pixelSha256": "2e5741a217916dae0b4c6e6bd6b69a87e1c49cea6f3d0fbfcf48c2ae62902367",
+      "kind": "structure",
+      "label": "steampunk_city/sp-ogv2-bgen-viaduct-station",
+      "width": 160,
+      "height": 96
+    },
+    {
+      "pixelSha256": "0c5e86207815cc24e31ea2345b5ceb483ce21fcae2e523856ef8dcc69684af76",
+      "kind": "structure",
+      "label": "steampunk_city/sp-ogv2-bgen-ind-gatehouse",
+      "width": 160,
+      "height": 96
+    },
+    {
+      "pixelSha256": "2715d5b10623c83cd9bc9fa2ffe29156d39cae0e35ba133ab170af43d29036cb",
+      "kind": "structure",
+      "label": "steampunk_city/sp-ogv2-bgen-grand-boiler",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "1718e0bfe5308bace662b500241452c4b0874d29d1b5fe0a511fd146ec126be6",
+      "kind": "structure",
+      "label": "steampunk_city/sp-ogv2-bgen-sub-boiler-shed",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9fb51f759f117f48617cff2738a62e2d10251a334640ac3f853f5b88ed6434c2",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-perim-factory-seg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "4f14de93d24edd408be4b9e7064708477950697094d22e7acabdd503d795181a",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-perim-factory-arch",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "pixelSha256": "c056feedc24329af7fa4101a7ba0eaa5567bf0f0c8a95f42f3d3abb8ccec6ee4",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-perim-pilaster-4w",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "pixelSha256": "2cf6bda6fce6a0fb5c1659ef0394d73989faab9af709f617895565772daa617d",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-perim-east-wing-top",
+      "width": 80,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f85a05e1c3e7b8cd9cb822f285e52411cedf49569f94795c7145b3e6a221cd15",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-perim-east-wing-base",
+      "width": 80,
+      "height": 224
+    },
+    {
+      "pixelSha256": "a4576f74cda449c314c4cac9df59ca8b5d80126d098ed8da56a8c63696ec886f",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pit-stairs-l",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "474dc67e24d76bdd1dc81c2e135d960e23d70bd29a028768c7f84a71663a2e93",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pit-stairs-r",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3ed574550444ea214f89ec4c8e16f1a322eae48150242964abe8361a222fc25c",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-h-2w",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ca76a765d5a7df6028f7f326af15b51de7f1b264018ffadeecee6cc8197e3c06",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-v-2h",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b6dfaf493904471fbf34e4c547954fcf778da2cb0bfebd47a353ae21fdaa78c6",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-cross-valve",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "23e9c56e0cf91f875409b996956d7cac11f90fd7198b40d89a66f2742532e0c6",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-tee-valve",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a4c449c325c9408199c396876952c29e5196be8565d8b01c47749fc3129141f0",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-elbow-ne",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "aa591aceaa642fee9a08f44c5a116cc2fd070667c92ee3a94c5aafe5e862a67b",
+      "kind": "prop",
+      "label": "steampunk_city/sp-ogv2-bgen-pipe-elbow-se",
+      "width": 32,
+      "height": 32
+    }
+  ]
+}
