@@ -1,0 +1,3355 @@
+{
+  "packId": "jp-j20-jp-seasons-nature-vignette",
+  "title": "일본 오브젝트 J20 — 사계절·벚꽃·대숲·수국·눈사람 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (사계절·벚꽃·대숲·수국·눈사람, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J20 (사계절·벚꽃·대숲·수국·눈사람), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j20",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "사계절",
+    "벚꽃",
+    "대숲",
+    "수국",
+    "눈사람"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j20-sakura-weeping",
+      "name": "만개한 수양벚나무(시다레자쿠라)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "만개한 수양벚나무(시다레자쿠라) (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Lush full-bloom Japanese weeping cherry tree (shidarezakura) with cascading soft-pink blossom boughs and dark bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "만개한 수양벚나무(시다레자쿠라)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-sakura-yoshino",
+      "name": "만개한 소메이요시노 왕벚나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "만개한 소메이요시노 왕벚나무 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Iconic full-bloom Japanese Somei-Yoshino cherry blossom tree with multi-clustered pale-pink canopy clouds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "만개한 소메이요시노 왕벚나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-sakura-sapling",
+      "name": "가로수 어린 벚나무 묘목·지주목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "가로수 어린 벚나무 묘목·지주목 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Young blooming Japanese roadside cherry sapling braced neatly by a triangular bamboo tree-support frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가로수 어린 벚나무 묘목·지주목"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "jp-j20-hanami-blue-mt",
+      "name": "벚꽃놀이(하나미) 파란 돗자리·도시락",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "벚꽃놀이(하나미) 파란 돗자리·도시락 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Unmanned bright-blue hanami picnic tarp spread beneath blossoms with tiered bento box, tricolor dango, and tea thermos.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "벚꽃놀이(하나미) 파란 돗자리·도시락"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-sakura-bench",
+      "name": "벚꽃잎 소복이 쌓인 공원 나무벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "벚꽃잎 소복이 쌓인 공원 나무벤치 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Warm wooden Japanese park bench dusted across its slats and ground base with soft pink cherry-blossom petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "벚꽃잎 소복이 쌓인 공원 나무벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-sakura-canal-r",
+      "name": "벚꽃 가지 드리운 운하 돌난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "벚꽃 가지 드리운 운하 돌난간 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Traditional Japanese riverside stone balustrade railing (Meguro-style) draped with overhanging pink sakura twigs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "벚꽃 가지 드리운 운하 돌난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-nanohana-bed",
+      "name": "봄노랑 유채꽃(나노하나) 화단 군락",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "봄노랑 유채꽃(나노하나) 화단 군락 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Vibrant golden-yellow Japanese spring rapeseed (nanohana) flowerbed clustered with crisp leafy stems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "봄노랑 유채꽃(나노하나) 화단 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-spring-flower-arch",
+      "name": "봄 벚꽃 화환 목재 산책 아치(통과)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "봄 벚꽃 화환 목재 산책 아치(통과) (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Walkthrough wooden Japanese park garden arch twined with blooming pink cherry blossoms and open center passage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "봄 벚꽃 화환 목재 산책 아치(통과)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-hanami-lantern",
+      "name": "대나무 기둥 분홍·흰 벚꽃축제 초롱줄",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 기둥 분홍·흰 벚꽃축제 초롱줄 (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Pair of green bamboo poles suspending glowing pink-and-white Japanese hanami paper lanterns overhead.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "대나무 기둥 분홍·흰 벚꽃축제 초롱줄"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-sakura-petal-dc",
+      "name": "바람에 흩날린 분홍 벚꽃잎 융단(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 흩날린 분홍 벚꽃잎 융단(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b01) — Walkable ground decal of drifted soft-pink cherry-blossom petals carpeting a stone park path.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "바람에 흩날린 분홍 벚꽃잎 융단(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-koinobori-pole",
+      "name": "푸른 하늘 잉어 연(고이노보리) 장대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "푸른 하늘 잉어 연(고이노보리) 장대 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Tall bamboo pole topped with a spinning brass pinwheel flying colorful black, red, and blue Japanese koinobori carp streamers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "푸른 하늘 잉어 연(고이노보리) 장대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-nyugaku-board",
+      "name": "입학식 기념 목재 세로 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "입학식 기념 목재 세로 입간판 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Classic Japanese spring school entrance white wooden vertical welcome signboard framed by tiny cherry blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "입학식 기념 목재 세로 입간판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-tea-field-row",
+      "name": "시즈오카풍 둥근 계단식 녹차밭 이랑",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시즈오카풍 둥근 계단식 녹차밭 이랑 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Manicured rounded emerald-green Japanese green-tea bush hedgerows (chabatake) with crisp leaf highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "시즈오카풍 둥근 계단식 녹차밭 이랑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-azalea-steps",
+      "name": "진달래·철쭉(츠츠지) 핀 공원 돌계단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "진달래·철쭉(츠츠지) 핀 공원 돌계단 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Short mossy park stone stairs flanked on both sides by blooming magenta and coral Japanese azalea shrubs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "진달래·철쭉(츠츠지) 핀 공원 돌계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-spring-cart",
+      "name": "튤립·팬지 가득한 목재 꽃수레",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "튤립·팬지 가득한 목재 꽃수레 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Charming wooden wheeled garden flower cart overflowing with bright red, yellow, and purple spring tulips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "튤립·팬지 가득한 목재 꽃수레"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-viewpoint-bin",
+      "name": "언덕 전망대 나무난간·동전 망원경",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "언덕 전망대 나무난간·동전 망원경 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Timber hillside overlook fence paired with a classic silver Japanese coin-operated scenic binocular stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "언덕 전망대 나무난간·동전 망원경"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bamboo-fern-f",
+      "name": "대나무 사목 울타리(요츠메가키)·고사리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 사목 울타리(요츠메가키)·고사리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Traditional Japanese tied-bamboo lattice garden fence (yotsume-gaki) bordered by fresh unfurling green ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "대나무 사목 울타리(요츠메가키)·고사리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-park-map-kiosk",
+      "name": "목재 공원 안내지도 키오스크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "목재 공원 안내지도 키오스크 (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Shingled-roof timber Japanese park trail-map kiosk displaying a colorful walking route illustration.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "목재 공원 안내지도 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bonsai-rack",
+      "name": "정원 목재 분재 진열 선반(소나무·단풍)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 목재 분재 진열 선반(소나무·단풍) (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Two-tier cedar outdoor bonsai display bench holding three sculpted miniature pine and maple bonsai pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "정원 목재 분재 진열 선반(소나무·단풍)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-clover-turf-dc",
+      "name": "토끼풀·민들레 핀 봄 잔디 패치(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "토끼풀·민들레 핀 봄 잔디 패치(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b02) — Walkable ground decal of lush spring clover turf dotted with bright yellow dandelions and white blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "토끼풀·민들레 핀 봄 잔디 패치(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-ajisai-blue",
+      "name": "장마철 푸른·보라 수국(아지사이) 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장마철 푸른·보라 수국(아지사이) 덤불 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Lush rounded Japanese rainy-season hydrangea shrub bursting with sky-blue and periwinkle flower globes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "장마철 푸른·보라 수국(아지사이) 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-ajisai-pink",
+      "name": "사찰 담장 분홍·라벤더 수국 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사찰 담장 분홍·라벤더 수국 덤불 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Full garden hydrangea bush covered in soft pink and lavender blossom clusters amid dark green serrated leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "사찰 담장 분홍·라벤더 수국 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-ajisai-stairs",
+      "name": "수국 만발한 가마쿠라풍 이끼 돌계단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수국 만발한 가마쿠라풍 이끼 돌계단 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Kamakura-style mossy stone temple staircase bordered on both sides by blooming blue and violet hydrangeas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "수국 만발한 가마쿠라풍 이끼 돌계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-tsukubai-moss",
+      "name": "이끼 낀 돌 수반(츠쿠바이)·대나무 물통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 돌 수반(츠쿠바이)·대나무 물통 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Moss-draped carved Japanese garden stone water basin (tsukubai) fed by a slender bamboo spout and wooden dipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "이끼 낀 돌 수반(츠쿠바이)·대나무 물통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-rain-chain-kw",
+      "name": "처마 구리 빗물사슬(쿠사리도이)·물받이",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "처마 구리 빗물사슬(쿠사리도이)·물받이 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Traditional Japanese copper-cup rain chain (kusari-doi) descending gracefully into a pebble-filled stone catch basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "처마 구리 빗물사슬(쿠사리도이)·물받이"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-umbrella-rack",
+      "name": "알록달록 비닐우산 걸린 목재 건조대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "알록달록 비닐우산 걸린 목재 건조대 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Covered wooden porch rack hanging translucent clear, yellow, and indigo Japanese umbrellas drying in the rain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "알록달록 비닐우산 걸린 목재 건조대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-teruteru-beam",
+      "name": "처마 대들보에 매단 테루테루보즈 줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 대들보에 매단 테루테루보즈 줄 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Wooden veranda eaves beam strung with three charming white cloth teru-teru-bozu weather-charm dolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "처마 대들보에 매단 테루테루보즈 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-wet-stone-brg",
+      "name": "연못 위 이끼 젖은 아치형 돌다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "연못 위 이끼 젖은 아치형 돌다리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Rain-slicked curved grey stone Japanese garden footbridge flanked by green lotus pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "연못 위 이끼 젖은 아치형 돌다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-lotus-leaf-cl",
+      "name": "빗방울 맺힌 거대 연잎·토란 잎 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빗방울 맺힌 거대 연잎·토란 잎 군락 (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Cluster of broad emerald lotus and taro leaves glistening with bright rainwater droplets and a pale lotus bud.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "빗방울 맺힌 거대 연잎·토란 잎 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-rain-puddle-dc",
+      "name": "수국 꽃잎 뜬 빗물 파문 웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수국 꽃잎 뜬 빗물 파문 웅덩이(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b03) — Walkable ground decal of a rain-rippled dark stone puddle floating fallen blue hydrangea florets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "수국 꽃잎 뜬 빗물 파문 웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-bamboo-grove-t",
+      "name": "아라시야마풍 우뚝 솟은 푸른 대숲 군락",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "아라시야마풍 우뚝 솟은 푸른 대숲 군락 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Towering Arashiyama-style emerald Japanese bamboo stalk cluster with segmented culms and feathery sunlit canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "아라시야마풍 우뚝 솟은 푸른 대숲 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-bamboo-clump-s",
+      "name": "길가 아담한 청죽 대나무 무리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "길가 아담한 청죽 대나무 무리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Slender roadside clump of fresh green Japanese bamboo stalks with delicate arching leaf sprays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "길가 아담한 청죽 대나무 무리"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "jp-j20-bamboo-fence-a",
+      "name": "대숲 산책로 전통 대나무 울타리(타케가키)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대숲 산책로 전통 대나무 울타리(타케가키) (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Woven dry-bamboo Kyoto temple grove fence (kurobe-takegaki) bound cleanly with black palm-fiber knots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "대숲 산책로 전통 대나무 울타리(타케가키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-sunflower-row",
+      "name": "한여름 황금빛 해바라기(히마와리) 밭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "한여름 황금빛 해바라기(히마와리) 밭 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Tall radiant summer patch of golden-yellow Japanese sunflowers with rich dark-brown seed centers and broad leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "한여름 황금빛 해바라기(히마와리) 밭"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-asagao-trellis",
+      "name": "파란·보라 나팔꽃(아사가오) 덩굴 격자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "파란·보라 나팔꽃(아사가오) 덩굴 격자 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Bamboo-and-wood summer shade trellis lushly climbed by vivid cobalt and magenta Japanese morning glories.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "파란·보라 나팔꽃(아사가오) 덩굴 격자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-furin-eaves-arch",
+      "name": "유리 풍경(후린) 주렁주렁 여름 아치(통과)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 풍경(후린) 주렁주렁 여름 아치(통과) (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Walkthrough Kawagoe-style wooden summer wind-chime tunnel arch hung with colorful glass furin chimes and fluttering strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "유리 풍경(후린) 주렁주렁 여름 아치(통과)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-summer-engedai",
+      "name": "붉은 천 덮은 여름 평상(엔게다이)·부채",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 천 덮은 여름 평상(엔게다이)·부채 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Traditional Japanese wooden summer cooling bench draped in crimson cloth with a cold barley-tea carafe and bamboo fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "붉은 천 덮은 여름 평상(엔게다이)·부채"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-firefly-reeds",
+      "name": "반딧불이 깃든 계곡 갈대·이끼 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "반딧불이 깃든 계곡 갈대·이끼 바위 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Mossy stream-bank rocks and tall green reeds glowing softly with warm tiny golden firefly sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "반딧불이 깃든 계곡 갈대·이끼 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-watermelon-tub",
+      "name": "찬물 나무통에 띄운 여름 수박·우물가",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찬물 나무통에 띄운 여름 수박·우물가 (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Traditional wooden slat tub brimming with cool clear water chilling a striped green Japanese watermelon and ramune bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "찬물 나무통에 띄운 여름 수박·우물가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bamboo-shd-dc",
+      "name": "대나무 잎 떨어진 산책로 디딤돌(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 잎 떨어진 산책로 디딤돌(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b04) — Walkable ground decal of cool shaded bamboo-grove stone paving scattered with slender fallen green bamboo leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "대나무 잎 떨어진 산책로 디딤돌(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-nagashi-somen",
+      "name": "여름 계곡 대나무 유수면(나가시소멘) 수로",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "여름 계곡 대나무 유수면(나가시소멘) 수로 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Long split-green-bamboo Japanese summer flowing-noodle chute propped on crossed bamboo trestles with shimmering water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "여름 계곡 대나무 유수면(나가시소멘) 수로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-river-camp-dck",
+      "name": "계곡 목재 데크·접이식 캠핑 의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "계곡 목재 데크·접이식 캠핑 의자 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Compact riverside timber deck holding two olive canvas camp chairs, folding table, and lantern (unmanned).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "계곡 목재 데크·접이식 캠핑 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-beach-umb-mat",
+      "name": "줄무늬 여름 파라솔·왕골 돗자리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "줄무늬 여름 파라솔·왕골 돗자리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Bright blue-and-white striped summer sun umbrella shading a woven straw mat and beach tote bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "줄무늬 여름 파라솔·왕골 돗자리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-stream-wood-br",
+      "name": "맑은 계곡 위 소박한 통나무 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "맑은 계곡 위 소박한 통나무 다리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Rustic Japanese mountain-stream plank footbridge supported on rough timber beams with single rope rail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "맑은 계곡 위 소박한 통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-river-cairn-st",
+      "name": "계곡 평평한 바위와 소원 돌탑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "계곡 평평한 바위와 소원 돌탑 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Smooth grey river boulders topped with a delicately balanced stone cairn beside tufts of summer grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "계곡 평평한 바위와 소원 돌탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-summer-cedar-t",
+      "name": "매미 우는 한여름 울창한 삼나무 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "매미 우는 한여름 울창한 삼나무 거목 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Majestic dark-green Japanese summer mountain cedar tree (sugi) with rich layered foliage and reddish bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "매미 우는 한여름 울창한 삼나무 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-kakigori-bnch",
+      "name": "'氷' 깃발 걸린 여름 빙수 휴식 벤치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "'氷' 깃발 걸린 여름 빙수 휴식 벤치 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Shaded wooden summer rest bench beside a hanging white-and-blue '氷' shaved-ice pennant banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "'氷' 깃발 걸린 여름 빙수 휴식 벤치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-spring-wakimiz",
+      "name": "산속 약수터(와키미즈) 돌물통·바가지",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "산속 약수터(와키미즈) 돌물통·바가지 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Cool mossy rock mountain spring pouring clear water through a bamboo pipe into a wooden trough with ladle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "산속 약수터(와키미즈) 돌물통·바가지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bug-net-stump",
+      "name": "그루터기에 기댄 잠자리채·곤충 채집통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "그루터기에 기댄 잠자리채·곤충 채집통 (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Mossy cedar tree stump leaned against by a bamboo-handle green butterfly net and plastic insect keeper box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "그루터기에 기댄 잠자리채·곤충 채집통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-pebble-str-dc",
+      "name": "햇살 비치는 계곡 조약돌 여울(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "햇살 비치는 계곡 조약돌 여울(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b05) — Walkable ground decal of sun-dappled shallow river pebbles and crisp translucent water ripples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "햇살 비치는 계곡 조약돌 여울(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-momiji-tree-rd",
+      "name": "붉게 타오르는 교토풍 단풍나무(모미지)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "붉게 타오르는 교토풍 단풍나무(모미지) (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Fiery scarlet-and-crimson Japanese maple tree (momiji) with multi-clustered layered autumn foliage and gnarled trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "붉게 타오르는 교토풍 단풍나무(모미지)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-ginkgo-tree-gd",
+      "name": "황금빛 가로수 은행나무(이초)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금빛 가로수 은행나무(이초) (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Radiant golden-yellow Japanese ginkgo boulevard tree (icho) with dense sunlit fan-leaf crown and grey trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "황금빛 가로수 은행나무(이초)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-momiji-sapling",
+      "name": "정원 어린 주황 단풍나무 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 어린 주황 단풍나무 묘목 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Graceful slender young Japanese maple tree glowing in burnt-orange and vermilion autumn leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "정원 어린 주황 단풍나무 묘목"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "jp-j20-autumn-rail-v",
+      "name": "단풍 가지 드리운 붉은 사찰 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "단풍 가지 드리운 붉은 사찰 난간 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Vermilion-lacquered wooden temple veranda railing framed by overhanging crimson autumn maple branches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "단풍 가지 드리운 붉은 사찰 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-cosmos-bed-pk",
+      "name": "가을바람 흔들리는 코스모스 꽃밭",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "가을바람 흔들리는 코스모스 꽃밭 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Airy autumn flowerbed of delicate magenta, pale-pink, and white Japanese cosmos blossoms on slender green stems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가을바람 흔들리는 코스모스 꽃밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-susuki-plumes",
+      "name": "은빛 가을 억새(스스키) 무리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은빛 가을 억새(스스키) 무리 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Graceful arching clump of silvery-cream Japanese pampas grass (susuki) plumes glowing in autumn sunlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "은빛 가을 억새(스스키) 무리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-autumn-lantern",
+      "name": "붉은 낙엽 쌓인 정원 돌등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 낙엽 쌓인 정원 돌등롱 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Carved mossy grey stone Japanese garden lantern dusted on its roof and base with scarlet maple leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "붉은 낙엽 쌓인 정원 돌등롱"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-ginkgo-bench",
+      "name": "노란 은행잎 수북한 산책로 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 은행잎 수북한 산책로 벤치 (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Classic dark-wood park bench carpeted across its seat and surrounding stones with bright yellow ginkgo leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "노란 은행잎 수북한 산책로 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-autumn-maple-arch",
+      "name": "가을 단풍 터널 목재 아치(통과)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가을 단풍 터널 목재 아치(통과) (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Walkthrough Japanese autumn garden timber arch crowned with blazing crimson and amber maple boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가을 단풍 터널 목재 아치(통과)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-autumn-leaf-dc",
+      "name": "붉은 단풍·노란 은행 낙엽 카펫(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 단풍·노란 은행 낙엽 카펫(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b06) — Walkable ground decal of rich overlapping crimson maple and golden ginkgo fallen autumn leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "붉은 단풍·노란 은행 낙엽 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-persimmon-tree",
+      "name": "주황 홍시 주렁주렁 달린 시골 감나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "주황 홍시 주렁주렁 달린 시골 감나무 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Nostalgic rural Japanese persimmon tree (kaki) with sparse russet autumn leaves and bright orange hanging fruit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "주황 홍시 주렁주렁 달린 시골 감나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-hoshigaki-rack",
+      "name": "처마 밑 주황 곶감(호시가키) 건조대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "처마 밑 주황 곶감(호시가키) 건조대 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Traditional rural wooden eaves frame strung with neat rows of glowing orange peeled persimmons drying in autumn sun.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "처마 밑 주황 곶감(호시가키) 건조대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yakiimo-cart",
+      "name": "가을 골목 군고구마(야키이모) 나무 리어카",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가을 골목 군고구마(야키이모) 나무 리어카 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Nostalgic wooden-roof Japanese stone-roasted sweet-potato pushcart (yakiimo) with warm chimney and red banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가을 골목 군고구마(야키이모) 나무 리어카"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-leaf-bonfire",
+      "name": "군고구마 굽는 가을 낙엽 모닥불 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "군고구마 굽는 가을 낙엽 모닥불 더미 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Mound of raked amber autumn leaves smoldering gently with orange embers and foil-wrapped sweet potatoes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "군고구마 굽는 가을 낙엽 모닥불 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-otsukimi-stand",
+      "name": "추석 보름달(오츠키미) 경단·억새 제상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "추석 보름달(오츠키미) 경단·억새 제상 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Traditional Japanese wooden moon-viewing tray holding a white pyramid of tsukimi dango dumplings beside a vase of susuki.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "추석 보름달(오츠키미) 경단·억새 제상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-harvest-crates",
+      "name": "사과·밤·배 가득한 가을 수확 나무상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사과·밤·배 가득한 가을 수확 나무상자 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Stacked rustic wooden orchard harvest crates overflowing with crimson apples, golden pears, and glossy chestnuts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "사과·밤·배 가득한 가을 수확 나무상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-warabochi-stk",
+      "name": "가을 논두렁 원뿔형 볏짚단(와라보치)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가을 논두렁 원뿔형 볏짚단(와라보치) (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Conical golden Japanese autumn rice-straw sheaf stack (wara-bochi) tied tightly at the crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가을 논두렁 원뿔형 볏짚단(와라보치)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-mountain-sign",
+      "name": "단풍 고갯길 목재 등산 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "단풍 고갯길 목재 등산 이정표 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Weathered timber Japanese mountain trail directional signpost with two carved arrow boards amid autumn brush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "단풍 고갯길 목재 등산 이정표"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bamboo-rake-w",
+      "name": "돌담에 기댄 대나무 갈퀴·낙엽 바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돌담에 기댄 대나무 갈퀴·낙엽 바구니 (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Traditional splayed bamboo garden leaf rake leaning against a low mossy wall beside a woven basket of leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "돌담에 기댄 대나무 갈퀴·낙엽 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-acorn-pine-dc",
+      "name": "도토리·솔방울·마른 솔잎 바닥(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도토리·솔방울·마른 솔잎 바닥(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b07) — Walkable ground decal of forest-floor russet pine needles scattered with tiny acorns and brown pinecones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "도토리·솔방울·마른 솔잎 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-snow-pine-tree",
+      "name": "하얀 눈 소복이 얹힌 겨울 흑송 소나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "하얀 눈 소복이 얹힌 겨울 흑송 소나무 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Sculpted Japanese black pine tree heavily crowned with crisp white snow pillows atop dark evergreen boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "하얀 눈 소복이 얹힌 겨울 흑송 소나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-snow-cedar-tr",
+      "name": "눈 쌓인 설국 대형 삼나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "눈 쌓인 설국 대형 삼나무 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Tall conical snow-country Japanese cedar tree layered in bright white snowdrifts and deep teal-green needles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "눈 쌓인 설국 대형 삼나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-snow-sapling",
+      "name": "눈 덮인 공원 어린 소나무",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 덮인 공원 어린 소나무 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Compact snow-dusted evergreen pine sapling standing in a clean winter snow mound.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "눈 덮인 공원 어린 소나무"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "jp-j20-kamakura-dome",
+      "name": "촛불 은은한 겨울 눈집(카마쿠라)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "촛불 은은한 겨울 눈집(카마쿠라) (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Cozy Akita-style domed Japanese snow hut (kamakura) with arched entry glowing warmly from an interior candle altar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "촛불 은은한 겨울 눈집(카마쿠라)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yukidaruma-sn",
+      "name": "양동이 모자·빨간 목도리 일본 눈사람",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "양동이 모자·빨간 목도리 일본 눈사람 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Classic two-tier Japanese snowman (yukidaruma) wearing a tilted red tin bucket hat, red scarf, and charcoal eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "양동이 모자·빨간 목도리 일본 눈사람"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yukiusagi-try",
+      "name": "빨간 열매 눈·동백 귀 눈토끼(유키우사기) 쌍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 열매 눈·동백 귀 눈토끼(유키우사기) 쌍 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Pair of adorable miniature snow-rabbits (yukiusagi) with red nandina-berry eyes and green leaf ears on a cedar tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "빨간 열매 눈·동백 귀 눈토끼(유키우사기) 쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yukimi-lantern",
+      "name": "갓에 눈 쌓인 설견 돌등롱(유키미도로)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "갓에 눈 쌓인 설견 돌등롱(유키미도로) (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Wide-umbrella Japanese snow-viewing stone lantern (yukimi-doro) crowned with thick white snow and warm inner glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "갓에 눈 쌓인 설견 돌등롱(유키미도로)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-snow-red-brg",
+      "name": "하얀 눈 덮인 붉은 공원 나무다리 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "하얀 눈 덮인 붉은 공원 나무다리 난간 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Vermilion wooden garden footbridge railing capped with a crisp ridge of fresh winter snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "하얀 눈 덮인 붉은 공원 나무다리 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-icicle-eaves",
+      "name": "고드름 주렁주렁 달린 설국 나무 처마",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고드름 주렁주렁 달린 설국 나무 처마 (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Heavy timber snow-country eaves overhang laden with thick snow and shimmering translucent blue-white icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "고드름 주렁주렁 달린 설국 나무 처마"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-snow-track-dc",
+      "name": "신설 눈더미와 발자국 데칼(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "신설 눈더미와 발자국 데칼(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b08) — Walkable ground decal of fresh powdery winter snowdrifts marked with crisp boot footprints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "신설 눈더미와 발자국 데칼(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-yukizuri-pine",
+      "name": "가나자와풍 원뿔 밧줄 설해방지 소나무(유키즈리)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "가나자와풍 원뿔 밧줄 설해방지 소나무(유키즈리) (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Iconic Kanazawa Kenrokuen pine tree braced with a graceful golden cone of radiating snow-support ropes (yukizuri).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가나자와풍 원뿔 밧줄 설해방지 소나무(유키즈리)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j20-kadomatsu-pr",
+      "name": "새해 현관 장식 카도마츠(문송) 한 쌍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "새해 현관 장식 카도마츠(문송) 한 쌍 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Festive pair of traditional Japanese New Year kadomatsu gate ornaments with angled green bamboo, pine, and straw wraps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "새해 현관 장식 카도마츠(문송) 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-winter-bench",
+      "name": "눈 살짝 쌓인 겨울 공원 벤치·보온병",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 살짝 쌓인 겨울 공원 벤치·보온병 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Weathered timber winter park bench brushed clear on one side with a red thermos flask and knit scarf resting on it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "눈 살짝 쌓인 겨울 공원 벤치·보온병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-snow-pole-mk",
+      "name": "설국 도로변 적백 적설량 표지주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "설국 도로변 적백 적설량 표지주 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Tall red-and-white striped snow-country roadside snow-depth indicator pole with downward arrow reflector.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "설국 도로변 적백 적설량 표지주"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-snow-shovel-b",
+      "name": "제설용 노란 염화칼슘함·눈삽 거치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "제설용 노란 염화칼슘함·눈삽 거치 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Bright yellow roadside winter de-icing grit bin leaned against by a wide red snow-pusher shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "제설용 노란 염화칼슘함·눈삽 거치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-winter-illum-arch",
+      "name": "겨울밤 전구 일루미네이션 아치(통과)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "겨울밤 전구 일루미네이션 아치(통과) (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Walkthrough dark-iron winter park illumination archway sparkling with warm gold and icy-blue LED fairy lights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "겨울밤 전구 일루미네이션 아치(통과)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-frozen-pond-k",
+      "name": "가장자리 살얼음 낀 정원 비단잉어 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가장자리 살얼음 낀 정원 비단잉어 연못 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Small stone-rimmed Japanese winter garden pond fringed with pale ice revealing bright orange koi beneath clear center water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가장자리 살얼음 낀 정원 비단잉어 연못"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-winter-brazier",
+      "name": "겨울 야외 화로(히바치)·붉은 숯불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 야외 화로(히바치)·붉은 숯불 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Traditional glazed ceramic and iron outdoor winter brazier filled with white ash and glowing crimson charcoal embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "겨울 야외 화로(히바치)·붉은 숯불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-snow-woodpile",
+      "name": "눈 덮인 장작더미·방수포 쉼터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 덮인 장작더미·방수포 쉼터 (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Neatly stacked split cedar firewood logs sheltered under a snow-capped timber eaves rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "눈 덮인 장작더미·방수포 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-frost-cobble-dc",
+      "name": "서리 낀 겨울 돌바닥·살얼음 웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 낀 겨울 돌바닥·살얼음 웅덩이(바닥) (사계절·벚꽃·대숲·수국·눈사람 · j20_b09) — Walkable ground decal of frost-rimmed grey winter cobblestones with a pale frozen slush puddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "서리 낀 겨울 돌바닥·살얼음 웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j20-dango-matcha-s",
+      "name": "봄 삼색경단(하나미 당고)·말차 찻잔",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "봄 삼색경단(하나미 당고)·말차 찻잔 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop pair of pink-white-green hanami dango skewers on a wooden dish beside a steaming matcha tea bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "봄 삼색경단(하나미 당고)·말차 찻잔"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-furin-strip-s",
+      "name": "유리 풍경(후린)과 종이 단자쿠",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "유리 풍경(후린)과 종이 단자쿠 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of a painted glass Japanese summer wind chime resting beside its red-bordered paper strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "유리 풍경(후린)과 종이 단자쿠"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-watermelon-slc",
+      "name": "접시 위 조각 수박과 부채·풍령",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "접시 위 조각 수박과 부채·풍령 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of two crisp red Japanese summer watermelon wedges on a white ceramic plate beside a tiny salt shaker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "접시 위 조각 수박과 부채·풍령"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-bug-cage-mini",
+      "name": "초록 곤충 채집통과 밀짚모자",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "초록 곤충 채집통과 밀짚모자 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop pair of a classic green-lidded Japanese kid's summer insect cage and tiny red-ribboned straw hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "초록 곤충 채집통과 밀짚모자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-maple-chestnut",
+      "name": "가을 붉은 단풍잎·통밤 바구니",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "가을 붉은 단풍잎·통밤 바구니 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of glossy brown autumn chestnuts and pressed scarlet maple leaves in a woven bamboo tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "가을 붉은 단풍잎·통밤 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yakiimo-bag-s",
+      "name": "종이봉투 군고구마·따뜻한 캔커피",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "종이봉투 군고구마·따뜻한 캔커피 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of a steaming golden roasted sweet potato split open in a brown paper bag beside a warm coffee can.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "종이봉투 군고구마·따뜻한 캔커피"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-mittens-cocoa",
+      "name": "빨간 털장갑·김 나는 코코아 머그컵",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 털장갑·김 나는 코코아 머그컵 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of cozy red knit winter mittens laid beside a steaming ceramic mug of hot cocoa.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "빨간 털장갑·김 나는 코코아 머그컵"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-yukiusagi-mini",
+      "name": "나뭇잎 접시 위 미니 눈토끼·동백꽃",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "나뭇잎 접시 위 미니 눈토끼·동백꽃 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of a tiny white snow-rabbit (yukiusagi) with red berry eyes perched next to a crimson winter camellia.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "나뭇잎 접시 위 미니 눈토끼·동백꽃"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-kagamimochi-s",
+      "name": "새해 카가미모치(거울떡)·귤 장식",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "새해 카가미모치(거울떡)·귤 장식 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of a traditional Japanese New Year two-tier white kagami-mochi rice cake topped with a bright tangerine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "새해 카가미모치(거울떡)·귤 장식"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j20-pressed-book-s",
+      "name": "사계절 압화 수첩·도토리·솔방울",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "사계절 압화 수첩·도토리·솔방울 (사계절·벚꽃·대숲·수국·눈사람 · j20_b10) — Micro-prop of an open botanical nature notebook pressing a pink sakura flower beside acorns and pinecones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j20_jp_seasons_nature_vignette",
+        "일본",
+        "사계절",
+        "벚꽃",
+        "대숲",
+        "수국",
+        "눈사람",
+        "사계절 압화 수첩·도토리·솔방울"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema": "oprn-store-pack/1",
-  "totalPacks": 15,
-  "totalSprites": 1500,
-  "totalTiles": 10333,
+  "totalPacks": 17,
+  "totalSprites": 1700,
+  "totalTiles": 11926,
   "packs": [
     {
       "category": "j04_matsuri_yatai",
@@ -213,6 +213,34 @@
       "sheetSha256": "430f8febba040f0c894cd6ded6140873bcdc51c037811eb23aee69eb1fd6de1f",
       "previewSha256": "4f2d3c45345848f2695d4f124e496e2ce921ff250671be18b8317a415e1a2946",
       "distDir": "tiledata/jp-objects/j18_exit8_abandoned_ruins/dist-pack"
+    },
+    {
+      "category": "j19_jp_danchi_alley_rooftop",
+      "packId": "jp-j19-jp-danchi-alley-rooftop",
+      "nameKo": "주택가·단지·골목·옥상",
+      "sprites": 100,
+      "tiles": 791,
+      "sheetSize": [
+        384,
+        528
+      ],
+      "sheetSha256": "d2dfa5bcbca8d718040864fc55d88cf4c0f9894f145bea4a1f97d30bf19d7469",
+      "previewSha256": "66041264f99fdf34f9d29e1cdad56e84edead802464614ad8fe1f74e171a82c6",
+      "distDir": "tiledata/jp-objects/j19_jp_danchi_alley_rooftop/dist-pack"
+    },
+    {
+      "category": "j20_jp_seasons_nature_vignette",
+      "packId": "jp-j20-jp-seasons-nature-vignette",
+      "nameKo": "사계절·벚꽃·대숲·수국·눈사람",
+      "sprites": 100,
+      "tiles": 802,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "sheetSha256": "362006620e6254271387f6ca115f7609f7bcef53c523d56e3da7d643f93fa89e",
+      "previewSha256": "6838b9e47d2d57efebbbceb369d90d63130cffbc018dae02efdd9463c462c111",
+      "distDir": "tiledata/jp-objects/j20_jp_seasons_nature_vignette/dist-pack"
     }
   ]
 }
