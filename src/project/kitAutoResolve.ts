@@ -234,9 +234,11 @@ export function upgradeIndoorSpecObjects<
   const idx = buildIndex(tileset.structureKits);
   const out: Record<string, T> = {};
 
-  // 1) kitObjects 가운데 구형으로 대체되지 않은 것만 먼저 싣는다.
+  // 1) kitObjects 가운데 명시적 ai.supersededBy 로 퇴역한 킷만 숨긴다.
+  //    (다른 킷의 description 에 "대체: <id>" 만 적힌 경우 기존 id 계약(예: mc-in-opus-dept-luxury-island)을 깨지 않게 보존한다.)
   for (const [id, obj] of Object.entries(kitObjects)) {
-    if (idx.replacedIds.has(id)) continue;
+    const rawKit = idx.byId.get(id);
+    if (rawKit?.ai?.supersededBy) continue;
     out[id] = obj;
   }
 
