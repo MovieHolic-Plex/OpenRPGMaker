@@ -1,0 +1,532 @@
+{
+  "kit": "zora",
+  "theme": "wild_frontier",
+  "palette": "fable-city.json",
+  "tileSize": 16,
+  "unique_tiles_16x16": 79,
+  "parts": [
+    {
+      "id": "roof_fin_l",
+      "file": "parts/roof_fin_l.png",
+      "role": "roof_left",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "3/4 지느러미 청록 비늘 우진각 지붕 좌측"
+    },
+    {
+      "id": "roof_fin_mA",
+      "file": "parts/roof_fin_mA.png",
+      "role": "roof_mid",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "조라 청록 비늘 경사 지붕 중앙 A"
+    },
+    {
+      "id": "roof_fin_mB",
+      "file": "parts/roof_fin_mB.png",
+      "role": "roof_mid",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "조라 청록 비늘 경사 지붕 중앙 B (은빛 지느러미·야광석 골)"
+    },
+    {
+      "id": "roof_fin_r",
+      "file": "parts/roof_fin_r.png",
+      "role": "roof_right",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "3/4 지느러미 청록 비늘 우진각 지붕 우측"
+    },
+    {
+      "id": "zora_fluted_dome",
+      "file": "parts/zora_fluted_dome.png",
+      "role": "tower_top",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "3/4 조라 왕궁 청록 세로골 돔과 경사 은백 후레싱 드럼 (P7 radial_34)"
+    },
+    {
+      "id": "dome_flashing_collar",
+      "file": "parts/dome_flashing_collar.png",
+      "role": "prop_addon",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "조라 세로골 돔 하단 경사 은백·산호 후레싱 칼라 (y=32..33)"
+    },
+    {
+      "id": "spire_crystal_finial",
+      "file": "parts/spire_crystal_finial.png",
+      "role": "crown",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "청록 수정 끝 은·산호 지느러미 첨탑 상륜"
+    },
+    {
+      "id": "crest_ridge_fin",
+      "file": "parts/crest_ridge_fin.png",
+      "role": "crown",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "조라 등지느러미 물결 용마루 장식 크라운"
+    },
+    {
+      "id": "gable_valley",
+      "file": "parts/gable_valley.png",
+      "role": "gable_valley",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "전진 지느러미 지붕 `^` 골 결합부 (P4)"
+    },
+    {
+      "id": "gable_arch_canopy",
+      "file": "parts/gable_arch_canopy.png",
+      "role": "gable_front",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "청록 수정 문장 곡선 지느러미 아치 캐노피"
+    },
+    {
+      "id": "roof_wing_shadow",
+      "file": "parts/roof_wing_shadow.png",
+      "role": "prop_addon",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "상단 본채 지붕이 하단 날개 지붕에 드리우는 2~3px 램프 보존 투영 그림자"
+    },
+    {
+      "id": "wall_pearl_l",
+      "file": "parts/wall_pearl_l.png",
+      "role": "wall_left",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "은백색 조각 석벽·수로 기단 좌측 (2px 인셋, P8)"
+    },
+    {
+      "id": "wall_pearl_mA",
+      "file": "parts/wall_pearl_mA.png",
+      "role": "wall_mid",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "은백색 조각 석벽·야광 수로 부조 중앙 A (0-인셋, P8)"
+    },
+    {
+      "id": "wall_pearl_mB",
+      "file": "parts/wall_pearl_mB.png",
+      "role": "wall_mid",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "은백색·산호 기둥 부조 석벽 중앙 B (0-인셋, P8)"
+    },
+    {
+      "id": "wall_pearl_r",
+      "file": "parts/wall_pearl_r.png",
+      "role": "wall_right",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "은백색 조각 석벽·수로 기단 우측 (2px 인셋, P8)"
+    },
+    {
+      "id": "window_luminous_bay",
+      "file": "parts/window_luminous_bay.png",
+      "role": "window",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "은·산호 아치 야광석 창문 (2px 안전 인셋)"
+    },
+    {
+      "id": "grand_portal_sanctum",
+      "file": "parts/grand_portal_sanctum.png",
+      "role": "portal",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "영웅 스케일(24x28px 암색 개구부) 조라 성소 대형 아치문"
+    },
+    {
+      "id": "pavilion_open_arch",
+      "file": "parts/pavilion_open_arch.png",
+      "role": "portal",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "영웅 스케일(22x28px 암색 개구부) 산호 기둥 개방 아치·수반 베이"
+    },
+    {
+      "id": "balcony_water_piloti",
+      "file": "parts/balcony_water_piloti.png",
+      "role": "arcade_bay",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "산호·진주 인방 프리즈·따뜻한 객실 아치창·수로 아치 필로티 아케이드 베이"
+    },
+    {
+      "id": "water_cascade_plinth_l",
+      "file": "parts/water_cascade_plinth_l.png",
+      "role": "porch_left",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "3/4 은백색 난간 테라스와 청록 낙수 기단 좌측 마감 (2px 인셋, P8)"
+    },
+    {
+      "id": "water_cascade_plinth",
+      "file": "parts/water_cascade_plinth.png",
+      "role": "porch_mid",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "3/4 은백색 난간 테라스와 청록 낙수 기단 중앙 (P3, P8)"
+    },
+    {
+      "id": "water_cascade_plinth_r",
+      "file": "parts/water_cascade_plinth_r.png",
+      "role": "porch_right",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "3/4 은백색 난간 테라스와 청록 낙수 기단 우측 마감 (2px 인셋, P8)"
+    },
+    {
+      "id": "zora_column_piloti",
+      "file": "parts/zora_column_piloti.png",
+      "role": "porch_column",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "야광석 상감 은·산호 전경 통기둥 (42px 연속 기둥, P10/C5)"
+    },
+    {
+      "id": "curved_stone_stair",
+      "file": "parts/curved_stone_stair.png",
+      "role": "terrace_stair",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "부채꼴 곡선 은백색 광폭 돌계단 (오버바이트, C6/P8)"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "zora-palace-sanctum",
+      "slug": "zora-palace-sanctum",
+      "name": "Zora Palace Royal Sanctum",
+      "label": "조라의 마을 왕궁 성소 (9×7)",
+      "width": 9,
+      "height": 7,
+      "width_tiles": 9,
+      "height_tiles": 7,
+      "widthPx": 144,
+      "heightPx": 112,
+      "door_tile": [
+        4,
+        5
+      ],
+      "door": [
+        4,
+        5,
+        1
+      ],
+      "file": "assembled/zora-palace-sanctum.png",
+      "topology": "terrace_acropolis",
+      "openCellRatio": 0.175,
+      "parts_used": [
+        "roof_fin_l",
+        "roof_fin_mA",
+        "roof_fin_mB",
+        "roof_fin_r",
+        "spire_crystal_finial",
+        "gable_valley",
+        "dome_flashing_collar",
+        "gable_arch_canopy",
+        "zora_fluted_dome",
+        "wall_pearl_l",
+        "wall_pearl_mA",
+        "wall_pearl_mB",
+        "grand_portal_sanctum",
+        "wall_pearl_r",
+        "window_luminous_bay",
+        "water_cascade_plinth_l",
+        "water_cascade_plinth",
+        "water_cascade_plinth_r",
+        "zora_column_piloti",
+        "curved_stone_stair"
+      ],
+      "unique_tiles_16x16": 45,
+      "tags": [
+        "zora",
+        "palace",
+        "sanctum",
+        "royal",
+        "dome",
+        "luminous",
+        "building-gen"
+      ],
+      "description": "중앙 청록 세로골 왕궁 돔과 양측 수정 첨탑 지느러미 날개, 야광석 통기둥·낙수 테라스 기단·광폭 곡선 계단을 갖춘 조라 왕궁 성소."
+    },
+    {
+      "id": "zora-inn-plaza",
+      "slug": "zora-inn-plaza",
+      "name": "Zora Plaza Guest Inn",
+      "label": "조라 광장 수로 여관 (7×6)",
+      "width": 7,
+      "height": 6,
+      "width_tiles": 7,
+      "height_tiles": 6,
+      "widthPx": 112,
+      "heightPx": 96,
+      "door_tile": [
+        2,
+        4
+      ],
+      "door": [
+        2,
+        4,
+        1
+      ],
+      "file": "assembled/zora-inn-plaza.png",
+      "topology": "asymmetric_tower_l",
+      "openCellRatio": 0.143,
+      "parts_used": [
+        "roof_fin_mB",
+        "roof_fin_r",
+        "roof_wing_shadow",
+        "roof_fin_l",
+        "roof_fin_mA",
+        "crest_ridge_fin",
+        "wall_pearl_l",
+        "window_luminous_bay",
+        "grand_portal_sanctum",
+        "balcony_water_piloti",
+        "water_cascade_plinth_l",
+        "water_cascade_plinth",
+        "curved_stone_stair"
+      ],
+      "unique_tiles_16x16": 34,
+      "tags": [
+        "zora",
+        "inn",
+        "plaza",
+        "arcade",
+        "piloti",
+        "luminous",
+        "building-gen"
+      ],
+      "description": "비늘 청록 지붕과 등지느러미 크라운, 산호·진주 프리즈와 따뜻한 객실 아치창·수로 아치 필로티 날개를 갖춘 조라 여관."
+    },
+    {
+      "id": "zora-arch-pavilion",
+      "slug": "zora-arch-pavilion",
+      "name": "Zora Waterfront Arch Pavilion",
+      "label": "조라 수변 상점 아치 파빌리온 (6×5)",
+      "width": 6,
+      "height": 5,
+      "width_tiles": 6,
+      "height_tiles": 5,
+      "widthPx": 96,
+      "heightPx": 80,
+      "door_tile": [
+        2,
+        4
+      ],
+      "door": [
+        2,
+        4,
+        1
+      ],
+      "file": "assembled/zora-arch-pavilion.png",
+      "topology": "arcade_hall",
+      "openCellRatio": 0.133,
+      "parts_used": [
+        "wall_pearl_l",
+        "wall_pearl_mB",
+        "wall_pearl_r",
+        "roof_fin_l",
+        "roof_fin_mA",
+        "roof_fin_mB",
+        "roof_fin_r",
+        "spire_crystal_finial",
+        "gable_valley",
+        "gable_arch_canopy",
+        "pavilion_open_arch"
+      ],
+      "unique_tiles_16x16": 25,
+      "tags": [
+        "zora",
+        "pavilion",
+        "shop",
+        "market",
+        "arch",
+        "coral",
+        "building-gen"
+      ],
+      "description": "청록 수정 문장이 빛나는 지느러미 아치 캐노피와 조각 산호 기둥, 수반 진열대와 개방형 아치 출입구를 갖춘 조라 수변 상점 파빌리온."
+    },
+    {
+      "id": "zora-shrine-gazebo",
+      "slug": "zora-shrine-gazebo",
+      "name": "Zora Luminous Shrine Gazebo",
+      "label": "조라 팔각 수반 성소 정자 (5×5)",
+      "width": 5,
+      "height": 5,
+      "width_tiles": 5,
+      "height_tiles": 5,
+      "widthPx": 80,
+      "heightPx": 80,
+      "door_tile": [
+        2,
+        3
+      ],
+      "door": [
+        2,
+        3,
+        1
+      ],
+      "file": "assembled/zora-shrine-gazebo.png",
+      "topology": "cruciform_portico",
+      "openCellRatio": 0.2,
+      "parts_used": [
+        "wall_pearl_l",
+        "wall_pearl_r",
+        "roof_fin_l",
+        "roof_fin_mA",
+        "roof_fin_r",
+        "pavilion_open_arch",
+        "dome_flashing_collar",
+        "zora_fluted_dome",
+        "water_cascade_plinth_l",
+        "water_cascade_plinth",
+        "water_cascade_plinth_r",
+        "curved_stone_stair"
+      ],
+      "unique_tiles_16x16": 25,
+      "tags": [
+        "zora",
+        "shrine",
+        "gazebo",
+        "pavilion",
+        "dome",
+        "fountain",
+        "building-gen"
+      ],
+      "description": "팔각 윤곽의 은청색 정원 성소 정자로, 청록 세로골 돔과 경사 은백 후레싱 칼라, 산호 기둥 개방 아치, 낙수 테라스 기단과 곡선 돌계단이 조화를 이룬다."
+    }
+  ],
+  "deduplication": {
+    "totalGridCells": 160,
+    "nonEmpty16x16Cells": 150,
+    "unique16x16Tiles": 79,
+    "dedupSavedCells": 71,
+    "dedupSavingsPct": 47.3,
+    "perBuilding": {
+      "zora-palace-sanctum": {
+        "gridCells": 63,
+        "nonEmptyCells": 59,
+        "uniqueCellsWithinBuilding": 45
+      },
+      "zora-inn-plaza": {
+        "gridCells": 42,
+        "nonEmptyCells": 40,
+        "uniqueCellsWithinBuilding": 34
+      },
+      "zora-arch-pavilion": {
+        "gridCells": 30,
+        "nonEmptyCells": 26,
+        "uniqueCellsWithinBuilding": 25
+      },
+      "zora-shrine-gazebo": {
+        "gridCells": 25,
+        "nonEmptyCells": 25,
+        "uniqueCellsWithinBuilding": 25
+      }
+    }
+  }
+}
