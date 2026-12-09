@@ -841,6 +841,166 @@
       "nativeSheet": "assets/generated/pixel-enemies/baram-bandit.png",
       "sha256": "9bdda55221935a942e1049bbae5a399609d06e6956c32258d0af7096f8eb8988",
       "grid": "5x4"
+    },
+    "generated-enemy-pirate-deckhand": {
+      "url": "/assets/generated/pixel-enemy-portraits/pirate-deckhand.png",
+      "nativeSheet": "assets/generated/pixel-enemies/pirate-deckhand.png",
+      "nativeSheetSha256": "66416a19a790aefd9ae3fb425b1f2dd0d45dc6674e5072599595395072a2fcc5",
+      "sha256": "d676954ef73b0b0b6721ff6aeb6eedfcd04239d8e57da1eb44e069470a13b174",
+      "observation": "붉은 두건과 줄무늬 선원 조끼, 진홍 허리띠 차림으로 커틀러스를 휘두르며 돌진하는 해적 선원.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 52c01cd1-a3b7-4d90-af40-29466ba1c1a4))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-pirate-gunner": {
+      "url": "/assets/generated/pixel-enemy-portraits/pirate-gunner.png",
+      "nativeSheet": "assets/generated/pixel-enemies/pirate-gunner.png",
+      "nativeSheetSha256": "9a290979cea3ea2376d5aedd22342abca89958cb3322ad57a6cbca25f93dc9e3",
+      "sha256": "9f95244c8c116078a40878b121a42b28e915e032ff01ca02fd987dd638492e66",
+      "observation": "붉은 깃털 삼각모와 안대, 갈색 가죽 코트 차림으로 황동 나팔 화승총을 조준 사격하는 해적 포수.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 4e41dde3-569e-465b-b6c8-b6f05a80923e))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-corsair-raider": {
+      "url": "/assets/generated/pixel-enemy-portraits/corsair-raider.png",
+      "nativeSheet": "assets/generated/pixel-enemies/corsair-raider.png",
+      "nativeSheetSha256": "d0412930e48075207f7cffd2e27f0b533af15ded659709475857f5d1e1d28466",
+      "sha256": "712136ca5e27f279f71950329294adc4cd644670a98d06cab8bc07295447da88",
+      "observation": "남색 삼각모와 해적 조끼 아래 상아빛 갈비뼈를 드러내고 청록 안광을 빛내며 커틀러스로 베어내는 해골 갑판병.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-220308-motion20-b1904e (run 2d881e5b-6b3b-4ac8-9353-a300f4109097))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-ghost-captain": {
+      "url": "/assets/generated/pixel-enemy-portraits/ghost-captain.png",
+      "nativeSheet": "assets/generated/pixel-enemies/ghost-captain.png",
+      "nativeSheetSha256": "b55975e588bb723c1d36fa76241a825a8f4e69ddd3e41dd43d33dbd3899431c0",
+      "sha256": "fc2f301ab2203c3f05c3eb4d5f8ac001882a9e2cd821a35c7ad86c87bc1b5883",
+      "observation": "금테 삼각모와 청록 영혼 수염, 유령 등불과 영혼 커틀러스를 들고 바다 안개처럼 떠다니는 해적 유령 선장 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 5043d44c-ebc4-411c-9fec-592921d7dccc))",
+      "cell": 128,
+      "grid": "5x4"
+    },
+    "generated-enemy-blizzard-wolf": {
+      "url": "/assets/generated/pixel-enemy-portraits/blizzard-wolf.png",
+      "nativeSheet": "assets/generated/pixel-enemies/blizzard-wolf.png",
+      "nativeSheetSha256": "b48791f3a7205db8ab165bcd4983335bef1741c9bb758a225ff4873f2f64a84e",
+      "sha256": "722ece8b8b8a5637262694a87c168be58768f9b18727815047b15a301bbecb8b",
+      "observation": "어깨에 뾰족한 얼음 결정 갈기가 돋아나고 매서운 한기를 뿜으며 덮치는 북방 설원 눈보라 늑대.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-221024-motion20-b92782 (run d05956f1-c2b8-46d0-862a-0d357e9747c0))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-frost-wraith": {
+      "url": "/assets/generated/pixel-enemy-portraits/frost-wraith.png",
+      "nativeSheet": "assets/generated/pixel-enemies/frost-wraith.png",
+      "nativeSheetSha256": "e4e97374fa3675d3ce10f4a7550d4755a36fab2e02550227f7e9802182b579b5",
+      "sha256": "94f2115c031b4f1d53918d4fff74b1beb7ee5645722be04bda1642befbfc5bc2",
+      "observation": "얼음 결정 가면과 푸른 수정 어깨 갑주, 소용돌이 냉기 꼬리로 떠다니며 빙결 손톱을 휘두르는 서리 정령.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-221743-motion20-68718c (run 6e82759e-c50f-48ef-9db0-cf603822da0e))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-frost-knight": {
+      "url": "/assets/generated/pixel-enemy-portraits/frost-knight.png",
+      "nativeSheet": "assets/generated/pixel-enemies/frost-knight.png",
+      "nativeSheetSha256": "d4ea6343946796894ffd05412a9ac178c39bc218ab7dfb3ddf3c2f9087e6e5c8",
+      "sha256": "c387ac3c585c308f59d238f16f522e8332b45cd210908b88615781176263721a",
+      "observation": "뿔 달린 빙결 판금 투구와 얼음 결정 견갑, 눈꽃 방패와 빙결 대검으로 무장한 북방 성채의 빙결 기사.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 3e875575-bceb-418c-b80b-8ee3c6b5784f))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-winter-archon": {
+      "url": "/assets/generated/pixel-enemy-portraits/winter-archon.png",
+      "nativeSheet": "assets/generated/pixel-enemies/winter-archon.png",
+      "nativeSheetSha256": "9d9d83f7be2947c47396a29943770b5e572b44a2bd55d670e3f280a9f2748cff",
+      "sha256": "4da3a22cde81ef7a471f9f0f6a155aace274242f3e09ac1d13a5a10b812dd1db",
+      "observation": "얼음 결정 왕관과 서리 망토를 두르고 눈보라 위에 부유하며 빙결 홀로 한파를 부르는 혹한 대군주 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-221024-motion20-b92782 (run 0ca00c0f-2d51-49e2-aaa4-f4f7cbb96942))",
+      "cell": 128,
+      "grid": "5x4"
+    },
+    "generated-enemy-steam-drone": {
+      "url": "/assets/generated/pixel-enemy-portraits/steam-drone.png",
+      "nativeSheet": "assets/generated/pixel-enemies/steam-drone.png",
+      "nativeSheetSha256": "46c2d07b7b40c19eef1fdc1c08ca5d4e1c6f282e0e429ebd701e554de7dd5aa9",
+      "sha256": "cd1de5218de11107ce10501747883b08854e1261a71affcaea5becfa6b2124e7",
+      "observation": "황동·구리 장갑 날개와 돔 동체, 호박색 단안 렌즈를 빛내며 공중에서 증기 탄환을 사격하는 증기 드론.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-221539-motion20-68816e (run d0970f2f-6e8e-4705-b4fd-af0298d7c56f))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-furnace-trooper": {
+      "url": "/assets/generated/pixel-enemy-portraits/furnace-trooper.png",
+      "nativeSheet": "assets/generated/pixel-enemies/furnace-trooper.png",
+      "nativeSheetSha256": "ddd27b9d1f74d46109d6b408c32690e373cbd9f4bd6d8f22c1ae40b87c960f08",
+      "sha256": "fe0d8870d4daab7a7b286a320c64c60e5fd02984a40c878e19a6f6162486d45a",
+      "observation": "주황 고글 방독면과 등 뒤 구리 보일러 탱크를 메고 황동 화염포로 불길을 뿜어내는 용광로 화염병.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-214014-motion20-ddc76e (run b1b62793-0837-48ea-a57f-106cf2a25796))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-bronze-golem": {
+      "url": "/assets/generated/pixel-enemy-portraits/bronze-golem.png",
+      "nativeSheet": "assets/generated/pixel-enemies/bronze-golem.png",
+      "nativeSheetSha256": "7daf6704547225fa6e37b450323c8a31c3131708d4e7a9599479ded416bd71a7",
+      "sha256": "5cf4bfaac05f777c21d5ff99d96c69c0512acbf397247447425945fef16c54b0",
+      "observation": "호박색 바이저 청동 투구와 흉부 주황 화로 코어를 가동하며 묵직한 청동 건틀릿으로 내려찍는 청동 기갑병.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-220308-motion20-b1904e (run 9970fb22-485a-490f-9258-8f963606b847))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-chronos-colossus": {
+      "url": "/assets/generated/pixel-enemy-portraits/chronos-colossus.png",
+      "nativeSheet": "assets/generated/pixel-enemies/chronos-colossus.png",
+      "nativeSheetSha256": "ab322588174d15d4a2a1990287f1644481cfe6ef457d95206992da739091b848",
+      "sha256": "0a1b3452917788ca4b94c9b6100209411fe96064056b3dba04229a605699daa8",
+      "observation": "양어깨의 흑철 증기 굴뚝과 흉부 대형 시계 문자판 코어, 거대한 황동 피스톤 건틀릿으로 대지를 울리는 태엽 거신 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 52c01cd1-a3b7-4d90-af40-29466ba1c1a4))",
+      "cell": 128,
+      "grid": "5x4"
+    },
+    "generated-enemy-cyber-punk": {
+      "url": "/assets/generated/pixel-enemy-portraits/cyber-punk.png",
+      "nativeSheet": "assets/generated/pixel-enemies/cyber-punk.png",
+      "nativeSheetSha256": "c105c406206c331a2831f1250f0284b99078a60d30dd90409fde43fe8ad0c01a",
+      "sha256": "33189f3177b65702add30b5b493cbf737674a29bcb35bc52514a2d99aa506b97",
+      "observation": "뾰족한 밝은 주황 모호크 머리와 시안 광학 바이저, 크롬 의수와 시안 에너지 칼날을 휘두르는 사이버 갱.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 5043d44c-ebc4-411c-9fec-592921d7dccc))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-cyber-drone": {
+      "url": "/assets/generated/pixel-enemy-portraits/cyber-drone.png",
+      "nativeSheet": "assets/generated/pixel-enemies/cyber-drone.png",
+      "nativeSheetSha256": "3b276dde7d07e252a74c7d1a5e42b09d6d30c02dcaf9feabcbea6422edc1f840",
+      "sha256": "42099648ca27f1addd4fb96522311202fadd39895cc2caaec170ab1a7d015c5e",
+      "observation": "건메탈 삼각 스텔스 날개와 전기 시안 스캐너 바이저로 침입자를 요격하는 사이버 드론.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-214014-motion20-ddc76e (run 99674f5b-1063-45fc-bbb7-9d470c0a5ef1))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-cyber-enforcer": {
+      "url": "/assets/generated/pixel-enemy-portraits/cyber-enforcer.png",
+      "nativeSheet": "assets/generated/pixel-enemies/cyber-enforcer.png",
+      "nativeSheetSha256": "09488e52dad70c7db20f27ed955bbf95a5978ffeab5545a4360ce388fb0a5bba",
+      "sha256": "9177817697d922d7c107a48314344697fe8cb271d8058865462bf186f1aff5dc",
+      "observation": "진홍 광학 바이저와 시안 테두리 라이엇 방패, 전기 충격봉으로 무장한 메가코프 경비 사이보그.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 4e41dde3-569e-465b-b6c8-b6f05a80923e))",
+      "cell": 96,
+      "grid": "5x4"
+    },
+    "generated-enemy-omega-mech": {
+      "url": "/assets/generated/pixel-enemy-portraits/omega-mech.png",
+      "nativeSheet": "assets/generated/pixel-enemies/omega-mech.png",
+      "nativeSheetSha256": "fb5d66291ede1a2304a630f14fbe56970824e13e8f0a1ee81778ea874e90433d",
+      "sha256": "62ffa603483404f38e63d0fb3981756bac5d39d4f379976d928c793d006b9536",
+      "observation": "육중한 건메탈 이족보행 장갑 동체와 호박색 트림, 시안 원자로 코어와 팔 캐논을 퍼붓는 오메가 메카 보스.",
+      "inspectionMethod": "battle-gen gif20 + Claude Opus 5.5 blind counted pass (pass in batch 20261208-211049-motion20-18239b (run 53480437-269d-48da-a27d-ba6cb04f3cce))",
+      "cell": 128,
+      "grid": "5x4"
     }
   },
   "nativeArtCommits": [

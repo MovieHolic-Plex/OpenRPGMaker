@@ -50,7 +50,7 @@ def verify(check, isolated_store):
         editor_monsters = [a for a in assets if a['id'].startswith('easyrpg-charset-monster')]
         followers = [a for a in assets if a['id'].startswith('oprn-charset-harness-monster')]
         field_sheets = json.loads((CS.H.ROOT / 'src/assets/harnessMonsterBundle.json').read_text()).get('fieldSheets') or 0
-        check('catalog-reads-all-eight-editor-monster-sheets', len(editor_monsters) == 8)
+        check('catalog-reads-all-ten-editor-monster-sheets', len(editor_monsters) == 10)
         check('catalog-reads-harness-follower-sheets', len(followers) == field_sheets and all(
             a['group'] == 'Monster' and a['path'].endswith(f'chips-{n}.png') and a['textureKey'] == f'tex_oprn_charset_harness_monster{n}'
             for n, a in enumerate(followers, 1)))

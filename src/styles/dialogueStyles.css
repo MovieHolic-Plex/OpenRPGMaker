@@ -88,6 +88,132 @@
   color: var(--dlg-accent);
 }
 
+/* ── 시네마틱 흉상 · 베일 ── 양쪽 고해상도 흉상 위로 부드럽게 번지는 깊은 블랙 베일 + 매끈한 산세리프. */
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"],
+.dialogue-ambient-layer [data-dialogue-style="cinematic-bust-veil"] {
+  --runtime-dialogue-panel-height: 27%;
+  --runtime-choice-panel-height: 30%;
+  --runtime-dialogue-speaker-inset: clamp(18px, calc(12px * var(--dialogue-ui-scale, 1)), 54px);
+  --runtime-dialogue-font: "Pretendard", "Noto Sans KR", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --runtime-dialogue-font-size: clamp(9.5px, calc(6px * var(--dialogue-ui-scale, 1)), 28px);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: weight;
+  text-rendering: optimizeLegibility;
+  --dlg-bg: linear-gradient(
+    180deg,
+    rgba(6, 7, 12, 0.56) 0%,
+    rgba(6, 7, 12, 0.84) 48%,
+    rgba(5, 6, 10, 0.94) 100%
+  );
+  --dlg-border: 0 solid transparent;
+  --dlg-radius: 0;
+  --dlg-shadow: none;
+  --dlg-filter: none;
+  --dlg-hairline: transparent;
+  --dlg-text: rgba(244, 245, 250, 0.94);
+  --dlg-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92), 0 2px 8px rgba(0, 0, 0, 0.65);
+  --dlg-accent: rgb(226, 207, 159);
+  --dlg-name-bg: transparent;
+  --dlg-name-text: rgb(234, 224, 204);
+  --dlg-name-border: 0 solid transparent;
+  --dlg-name-radius: 0;
+  --dlg-name-shadow: none;
+  --dlg-select-bg: rgba(226, 207, 159, 0.18);
+  --dlg-tail: rgba(6, 7, 12, 0.9);
+  --dlg-weight: 400;
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"] .dialogue-box:not(.dialogue-balloon):not(.choices) {
+  height: 100%;
+  image-rendering: auto;
+  max-width: none;
+  min-height: 0;
+  padding-bottom: clamp(5px, calc(4.5px * var(--dialogue-ui-scale, 1)), 20px);
+  padding-inline: 7%;
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"]:not(.balloon-active) .dialogue-box:not(.transparent):not(.choices):not(.dialogue-balloon)::before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 12, 0) 0%,
+    rgba(6, 7, 12, 0.24) 55%,
+    rgba(6, 7, 12, 0.56) 100%
+  );
+  border: 0;
+  border-radius: 0;
+  bottom: 100%;
+  content: "";
+  display: block;
+  height: 78%;
+  inset: auto 0 100% 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"] .dialogue-box:not(.dialogue-balloon) .dialogue-content {
+  padding-top: clamp(4px, calc(3px * var(--dialogue-ui-scale, 1)), 12px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"] .dialogue-box:not(.dialogue-balloon) .body {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.52;
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"] .dialogue-box:not(.dialogue-balloon) .speaker.speaker-nameplate,
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"] .dialogue-box.bust-right:not(.dialogue-balloon) .speaker.speaker-nameplate {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--dialogue-speaker-color, rgb(234, 224, 204));
+  font-size: clamp(10.5px, calc(6.8px * var(--dialogue-ui-scale, 1)), 30px);
+  font-weight: 700;
+  height: auto;
+  justify-content: flex-start;
+  left: 7%;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 86%;
+  padding: 0 0 clamp(3px, calc(2.4px * var(--dialogue-ui-scale, 1)), 9px) 0;
+  right: 7%;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+  top: clamp(3px, calc(3px * var(--dialogue-ui-scale, 1)), 14px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"]:not(.balloon-active) .dialogue-page-cursor {
+  background: rgba(234, 224, 204, 0.86);
+  bottom: clamp(4px, calc(3px * var(--dialogue-ui-scale, 1)), 14px);
+  height: clamp(5px, calc(3px * var(--dialogue-ui-scale, 1)), 12px);
+  left: auto;
+  right: 7%;
+  width: clamp(7px, calc(4.2px * var(--dialogue-ui-scale, 1)), 16px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"].choices-active .choice-list {
+  gap: clamp(3px, calc(2.5px * var(--dialogue-ui-scale, 1)), 10px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"].choices-active .choice-list .choice-btn {
+  font-size: clamp(10px, calc(6px * var(--dialogue-ui-scale, 1)), 24px);
+  line-height: 1.4;
+  min-height: clamp(16px, calc(11px * var(--dialogue-ui-scale, 1)), 42px);
+  padding: clamp(3px, calc(2px * var(--dialogue-ui-scale, 1)), 10px) clamp(10px, calc(8px * var(--dialogue-ui-scale, 1)), 28px) clamp(3px, calc(2px * var(--dialogue-ui-scale, 1)), 10px) clamp(18px, calc(14px * var(--dialogue-ui-scale, 1)), 42px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"].choices-active .choice-list .choice-btn.selected::before {
+  font-size: clamp(8px, calc(5px * var(--dialogue-ui-scale, 1)), 18px);
+  left: clamp(6px, calc(5px * var(--dialogue-ui-scale, 1)), 16px);
+}
+
+.dialogue-overlay[data-dialogue-style="cinematic-bust-veil"].choices-active .choice-prompt-row {
+  font-size: clamp(10px, calc(6px * var(--dialogue-ui-scale, 1)), 24px);
+  margin-bottom: clamp(3px, calc(2.5px * var(--dialogue-ui-scale, 1)), 10px);
+  padding: clamp(2px, calc(2px * var(--dialogue-ui-scale, 1)), 8px) clamp(8px, calc(6px * var(--dialogue-ui-scale, 1)), 20px);
+}
+
 /* ── 양쪽 전신 · 반투명 베일 ── 양쪽 전신 스탠딩 초상 위로 부드럽게 번지는 다크 그라데이션 베일. */
 .dialogue-overlay[data-dialogue-style="dual-fullbody-veil"],
 .dialogue-ambient-layer [data-dialogue-style="dual-fullbody-veil"] {
@@ -874,7 +1000,8 @@
   width: 100%;
 }
 
-.dialogue-overlay.balloon-active[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.dialogue-balloon {
+.dialogue-overlay.balloon-active[data-dialogue-style="dual-fullbody-veil"] .dialogue-box.dialogue-balloon,
+.dialogue-overlay.balloon-active[data-dialogue-style="cinematic-bust-veil"] .dialogue-box.dialogue-balloon {
   background: rgba(14, 12, 22, 0.92);
   border: 1px solid rgba(243, 210, 140, 0.42);
   border-radius: 6px;

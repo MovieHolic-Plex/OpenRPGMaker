@@ -23,6 +23,7 @@ import type {
 import { el } from "@/util/dom";
 import { isEmeraldMonsterStyle } from '@/project/emeraldMonsterStyle';
 import { fitTitleSubtitle, fitTitleText, type TitleFit } from "@/player/titleTextFit";
+import { pickUiLook, uiLookById } from "@/project/uiLook";
 import type { SupportedLocale } from "@/i18n/locale";
 import { runtimeUiLocale, runtimeUiText, runtimeUiTextForLocale, type RuntimeUiKey } from "@/player/runtimeUiStrings";
 import { auditProjectAssetLicenses } from "@/project/assetLicenseAudit";
@@ -198,6 +199,229 @@ export function updateTitleSelection(title: HTMLElement, selectedIndex: number):
   focusSelectedTitleOption(title);
 }
 
+type TitleLayoutPreset =
+  | "crest-center"
+  | "parchment-left"
+  | "filigree-center"
+  | "hanji-right"
+  | "brass-right"
+  | "terminal-left";
+
+interface TitleLookTheme {
+  readonly layout: TitleLayoutPreset;
+  readonly defaultLogo: NonNullable<TitleScreenSettings["logoStyle"]>;
+  readonly vars: Readonly<Record<string, string>>;
+}
+
+/**
+ * 장르별 시작(타이틀) UI 테마 — 모든 게임이 같은 좌상단 제목·남색 박스 시작 화면으로 보이지 않도록
+ * UI Look 세트마다 레이아웃(중앙 문장·좌측 양피지·우측 한지 인장·우측 황동 계기판·좌측 네온 단말기),
+ * 창 재질, 테두리, 선택 커서, 강조색을 구분한다. CSS 예산 래칫 준수를 위해 변수는 TS에서 주입한다.
+ */
+const TITLE_LOOK_THEMES: Readonly<Record<string, TitleLookTheme>> = {
+  kingdom: {
+    layout: "crest-center",
+    defaultLogo: "metal",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(28, 56, 132, 0.94), rgba(12, 26, 74, 0.96))",
+      "--oprn-title-menu-border": "rgba(232, 198, 118, 0.88)",
+      "--oprn-title-menu-inner": "rgba(255, 240, 190, 0.28)",
+      "--oprn-title-menu-radius": "2px",
+      "--oprn-title-menu-ink": "#fff8e4",
+      "--oprn-title-menu-muted": "#cfdcf8",
+      "--oprn-title-menu-sel-bg": "rgba(242, 200, 96, 0.24)",
+      "--oprn-title-menu-sel-ink": "#fff4cc",
+      "--oprn-title-menu-accent": "#f6d272",
+      "--oprn-title-menu-shadow": "0 4px 16px rgba(4, 10, 32, 0.72)",
+      "--oprn-title-menu-text-shadow": "1px 1px 0 rgba(6, 12, 34, 0.92)",
+    },
+  },
+  storybook: {
+    layout: "parchment-left",
+    defaultLogo: "gold",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(244, 234, 206, 0.96), rgba(226, 208, 168, 0.96))",
+      "--oprn-title-menu-border": "rgba(120, 74, 34, 0.92)",
+      "--oprn-title-menu-inner": "rgba(168, 116, 56, 0.36)",
+      "--oprn-title-menu-radius": "4px",
+      "--oprn-title-menu-ink": "#2b1b0e",
+      "--oprn-title-menu-muted": "#5a3f26",
+      "--oprn-title-menu-sel-bg": "rgba(178, 56, 36, 0.16)",
+      "--oprn-title-menu-sel-ink": "#7e1e12",
+      "--oprn-title-menu-accent": "#b83a24",
+      "--oprn-title-menu-shadow": "0 4px 14px rgba(24, 14, 6, 0.52)",
+      "--oprn-title-menu-text-shadow": "none",
+    },
+  },
+  gilded: {
+    layout: "filigree-center",
+    defaultLogo: "gold",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(20, 18, 28, 0.94), rgba(10, 10, 18, 0.96))",
+      "--oprn-title-menu-border": "rgba(232, 194, 108, 0.86)",
+      "--oprn-title-menu-inner": "rgba(160, 212, 255, 0.22)",
+      "--oprn-title-menu-radius": "0px",
+      "--oprn-title-menu-ink": "#fbf2dc",
+      "--oprn-title-menu-muted": "#c6c0d4",
+      "--oprn-title-menu-sel-bg": "rgba(232, 194, 108, 0.22)",
+      "--oprn-title-menu-sel-ink": "#fff5d2",
+      "--oprn-title-menu-accent": "#f0c86a",
+      "--oprn-title-menu-shadow": "0 4px 18px rgba(0, 0, 0, 0.78)",
+      "--oprn-title-menu-text-shadow": "1px 1px 0 rgba(0, 0, 0, 0.9)",
+    },
+  },
+  hanji: {
+    layout: "hanji-right",
+    defaultLogo: "stone",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(242, 234, 214, 0.96), rgba(228, 216, 188, 0.96))",
+      "--oprn-title-menu-border": "rgba(52, 38, 26, 0.92)",
+      "--oprn-title-menu-inner": "rgba(180, 52, 36, 0.45)",
+      "--oprn-title-menu-radius": "1px",
+      "--oprn-title-menu-ink": "#221810",
+      "--oprn-title-menu-muted": "#584432",
+      "--oprn-title-menu-sel-bg": "rgba(180, 52, 36, 0.15)",
+      "--oprn-title-menu-sel-ink": "#942218",
+      "--oprn-title-menu-accent": "#b83424",
+      "--oprn-title-menu-shadow": "0 4px 14px rgba(18, 12, 8, 0.56)",
+      "--oprn-title-menu-text-shadow": "none",
+    },
+  },
+  "ink-night": {
+    layout: "hanji-right",
+    defaultLogo: "stone",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(22, 20, 26, 0.95), rgba(12, 11, 16, 0.97))",
+      "--oprn-title-menu-border": "rgba(210, 174, 108, 0.78)",
+      "--oprn-title-menu-inner": "rgba(196, 62, 46, 0.35)",
+      "--oprn-title-menu-radius": "1px",
+      "--oprn-title-menu-ink": "#f5ecd8",
+      "--oprn-title-menu-muted": "#bfb4a0",
+      "--oprn-title-menu-sel-bg": "rgba(196, 62, 46, 0.24)",
+      "--oprn-title-menu-sel-ink": "#ffe6be",
+      "--oprn-title-menu-accent": "#d95b43",
+      "--oprn-title-menu-shadow": "0 4px 18px rgba(0, 0, 0, 0.78)",
+      "--oprn-title-menu-text-shadow": "1px 1px 0 rgba(0, 0, 0, 0.9)",
+    },
+  },
+  rm2003: {
+    layout: "brass-right",
+    defaultLogo: "metal",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(16, 56, 66, 0.95), rgba(8, 32, 40, 0.97))",
+      "--oprn-title-menu-border": "rgba(218, 162, 86, 0.92)",
+      "--oprn-title-menu-inner": "rgba(124, 232, 240, 0.3)",
+      "--oprn-title-menu-radius": "2px",
+      "--oprn-title-menu-ink": "#f4efe2",
+      "--oprn-title-menu-muted": "#b2d6dc",
+      "--oprn-title-menu-sel-bg": "rgba(218, 162, 86, 0.24)",
+      "--oprn-title-menu-sel-ink": "#ffecc4",
+      "--oprn-title-menu-accent": "#eab25e",
+      "--oprn-title-menu-shadow": "0 4px 16px rgba(4, 14, 18, 0.76)",
+      "--oprn-title-menu-text-shadow": "1px 1px 0 rgba(4, 16, 20, 0.92)",
+    },
+  },
+  terminal: {
+    layout: "terminal-left",
+    defaultLogo: "glow",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(6, 18, 22, 0.94), rgba(4, 10, 14, 0.97))",
+      "--oprn-title-menu-border": "rgba(68, 242, 176, 0.86)",
+      "--oprn-title-menu-inner": "rgba(56, 216, 255, 0.28)",
+      "--oprn-title-menu-radius": "0px",
+      "--oprn-title-menu-ink": "#e4fff4",
+      "--oprn-title-menu-muted": "#7fd4b8",
+      "--oprn-title-menu-sel-bg": "rgba(68, 242, 176, 0.2)",
+      "--oprn-title-menu-sel-ink": "#9cffda",
+      "--oprn-title-menu-accent": "#46f0a8",
+      "--oprn-title-menu-shadow": "0 0 18px rgba(42, 220, 170, 0.28)",
+      "--oprn-title-menu-text-shadow": "0 0 6px rgba(68, 242, 176, 0.55)",
+    },
+  },
+  haunted: {
+    layout: "filigree-center",
+    defaultLogo: "stone",
+    vars: {
+      "--oprn-title-menu-bg": "linear-gradient(180deg, rgba(24, 18, 28, 0.94), rgba(12, 9, 16, 0.96))",
+      "--oprn-title-menu-border": "rgba(182, 148, 176, 0.7)",
+      "--oprn-title-menu-inner": "rgba(168, 62, 72, 0.32)",
+      "--oprn-title-menu-radius": "2px",
+      "--oprn-title-menu-ink": "#f2ebf4",
+      "--oprn-title-menu-muted": "#b4a6bc",
+      "--oprn-title-menu-sel-bg": "rgba(176, 62, 78, 0.24)",
+      "--oprn-title-menu-sel-ink": "#ffdede",
+      "--oprn-title-menu-accent": "#d96b78",
+      "--oprn-title-menu-shadow": "0 4px 18px rgba(0, 0, 0, 0.82)",
+      "--oprn-title-menu-text-shadow": "1px 1px 0 rgba(0, 0, 0, 0.92)",
+    },
+  },
+  soft: {
+    layout: "parchment-left",
+    defaultLogo: "plain",
+    vars: {
+      "--oprn-title-menu-bg": "rgba(250, 252, 255, 0.94)",
+      "--oprn-title-menu-border": "rgba(128, 154, 198, 0.72)",
+      "--oprn-title-menu-inner": "rgba(255, 255, 255, 0.6)",
+      "--oprn-title-menu-radius": "8px",
+      "--oprn-title-menu-ink": "#1c2840",
+      "--oprn-title-menu-muted": "#566886",
+      "--oprn-title-menu-sel-bg": "rgba(72, 128, 224, 0.14)",
+      "--oprn-title-menu-sel-ink": "#184ca8",
+      "--oprn-title-menu-accent": "#3e7ce0",
+      "--oprn-title-menu-shadow": "0 6px 18px rgba(20, 32, 58, 0.24)",
+      "--oprn-title-menu-text-shadow": "none",
+    },
+  },
+  cozy: {
+    layout: "parchment-left",
+    defaultLogo: "plain",
+    vars: {
+      "--oprn-title-menu-bg": "rgba(254, 248, 236, 0.95)",
+      "--oprn-title-menu-border": "rgba(188, 146, 98, 0.78)",
+      "--oprn-title-menu-inner": "rgba(255, 255, 255, 0.55)",
+      "--oprn-title-menu-radius": "8px",
+      "--oprn-title-menu-ink": "#38281c",
+      "--oprn-title-menu-muted": "#765d48",
+      "--oprn-title-menu-sel-bg": "rgba(218, 134, 72, 0.18)",
+      "--oprn-title-menu-sel-ink": "#8c3d16",
+      "--oprn-title-menu-accent": "#d47a38",
+      "--oprn-title-menu-shadow": "0 5px 16px rgba(48, 30, 14, 0.28)",
+      "--oprn-title-menu-text-shadow": "none",
+    },
+  },
+  handheld: {
+    layout: "crest-center",
+    defaultLogo: "plain",
+    vars: {
+      "--oprn-title-menu-bg": "rgba(246, 250, 254, 0.96)",
+      "--oprn-title-menu-border": "rgba(48, 68, 102, 0.92)",
+      "--oprn-title-menu-inner": "rgba(120, 152, 198, 0.35)",
+      "--oprn-title-menu-radius": "4px",
+      "--oprn-title-menu-ink": "#1a2438",
+      "--oprn-title-menu-muted": "#50607c",
+      "--oprn-title-menu-sel-bg": "rgba(28, 132, 98, 0.16)",
+      "--oprn-title-menu-sel-ink": "#106246",
+      "--oprn-title-menu-accent": "#1c8c64",
+      "--oprn-title-menu-shadow": "0 4px 14px rgba(10, 18, 34, 0.38)",
+      "--oprn-title-menu-text-shadow": "none",
+    },
+  },
+};
+
+function resolveTitleLook(project: Project): { readonly lookId: string; readonly theme?: TitleLookTheme } {
+  const explicit = uiLookById(project.system.uiLook)?.id;
+  const lookId = explicit ?? pickUiLook(project, project.meta.title || "").look.id;
+  return { lookId, theme: TITLE_LOOK_THEMES[lookId] };
+}
+
+function usesFactoryTitleLayout(layout: TitleScreenSettings["layout"]): boolean {
+  const def = defaultTitleScreenSettings().layout;
+  return layout.titleX === def.titleX
+    && layout.titleY === def.titleY
+    && layout.menuX === def.menuX
+    && layout.menuY === def.menuY;
+}
+
 export function renderTitleScreen(
   project: Project,
   actions: TitleScreenActions,
@@ -208,25 +432,35 @@ export function renderTitleScreen(
   const backgroundResourceId = settings.backgroundResourceId ?? project.system.titleResourceId;
   const options = listTitleMenuOptions(settings, { ...context, project });
   const clampedIndex = clampTitleMenuIndex(selectedIndex, options.length);
+  const { lookId, theme } = resolveTitleLook(project);
+  const effectiveLogoStyle = settings.logoStyle ?? theme?.defaultLogo;
+  const layoutPreset = theme && usesFactoryTitleLayout(settings.layout) ? theme.layout : undefined;
+  const centeredTitle = layoutPreset === "crest-center" || layoutPreset === "filigree-center";
+  const effectiveSettings: TitleScreenSettings = effectiveLogoStyle !== settings.logoStyle
+    ? { ...settings, logoStyle: effectiveLogoStyle }
+    : settings;
   const title = el("div", {
     class: "title-screen rm-title-screen rm-title-screen-editorial",
-    dataset: { testid: "title-screen" },
+    dataset: { testid: "title-screen", uiLook: lookId, ...(layoutPreset ? { titleLayout: layoutPreset } : {}) },
   });
+  if (theme) {
+    for (const [k, v] of Object.entries(theme.vars)) title.style.setProperty(k, v);
+  }
   if (isEmeraldMonsterStyle(project)) title.dataset.monsterStyle = 'emerald';
   applyTitleScreenBackground(title, backgroundResourceId, project, {
-    fit: settings.backgroundFit,
-    rendering: settings.backgroundRendering,
+    fit: effectiveSettings.backgroundFit,
+    rendering: effectiveSettings.backgroundRendering,
   });
   // 영역 효과(빛내림·물결·안개…)는 배경 그림을 직접 다시 그리는 WebGL canvas 다.
   // 어두운 막(::before, z1)보다 아래(z0)여야 하므로 fx 스택과 분리해 루트 첫 자식으로 둔다.
-  const effects = renderTitleEffectsLayer(settings, backgroundResourceId, project, context?.reuseEffects ?? null);
+  const effects = renderTitleEffectsLayer(effectiveSettings, backgroundResourceId, project, context?.reuseEffects ?? null);
   if (effects) title.append(effects);
   // opening-still:<컷>@<ms> 배경은 그 컷을 한 번 그려야 주소가 생긴다. 아직이면 그린 뒤 배경·효과 층을 다시 단다.
   if (parseOpeningStill(backgroundResourceId) && !openingStillReady(project, backgroundResourceId!)) {
     void prepareOpeningStill(project, backgroundResourceId).then((url) => {
       if (!url || !title.isConnected) return;
-      applyTitleScreenBackground(title, backgroundResourceId, project, { fit: settings.backgroundFit, rendering: settings.backgroundRendering });
-      const late = renderTitleEffectsLayer(settings, backgroundResourceId, project, title.querySelector<HTMLElement>("[data-testid='title-effects']"));
+      applyTitleScreenBackground(title, backgroundResourceId, project, { fit: effectiveSettings.backgroundFit, rendering: effectiveSettings.backgroundRendering });
+      const late = renderTitleEffectsLayer(effectiveSettings, backgroundResourceId, project, title.querySelector<HTMLElement>("[data-testid='title-effects']"));
       if (late && !late.isConnected) title.prepend(late);
     });
   }
@@ -235,44 +469,44 @@ export function renderTitleScreen(
   applyTitleMenuGraphic(title, project);
   // 배경 레이어 + 파티클 fx 스택 — 서명이 같은 재렌더에서는 기존 노드를 그대로 옮겨
   // canvas 상태(rAF/프레임)를 보존한다(방향키 전체 re-render 대응).
-  const fx = renderTitleFxStack(settings, project, context?.reuseFx ?? null);
+  const fx = renderTitleFxStack(effectiveSettings, project, context?.reuseFx ?? null);
   if (fx) title.append(fx);
   const firstEntry = context?.playIntro ?? true;
   // 입장 시퀀스가 있으면 레거시 intro 를 대신한다(둘을 겹치면 등장이 두 번 일어난다).
-  const playSequence = firstEntry && settings.sequence !== undefined;
-  const playIntro = firstEntry && !playSequence && settings.intro !== undefined;
-  const titleNodes = renderTitleNodes(settings, project);
-  if (settings.logoStyle) {
-    for (const node of titleNodes) node.dataset.logoStyle = settings.logoStyle;
-    title.dataset.logoStyle = settings.logoStyle;
+  const playSequence = firstEntry && effectiveSettings.sequence !== undefined;
+  const playIntro = firstEntry && !playSequence && effectiveSettings.intro !== undefined;
+  const titleNodes = renderTitleNodes(effectiveSettings, project, centeredTitle);
+  if (effectiveSettings.logoStyle) {
+    for (const node of titleNodes) node.dataset.logoStyle = effectiveSettings.logoStyle;
+    title.dataset.logoStyle = effectiveSettings.logoStyle;
   }
-  const titleFit = fitTitleTextNodes(titleNodes, settings);
-  if (playIntro) applyTitleIntroToLogoNodes(titleNodes, settings.intro);
+  const titleFit = fitTitleTextNodes(titleNodes, effectiveSettings, centeredTitle);
+  if (playIntro) applyTitleIntroToLogoNodes(titleNodes, effectiveSettings.intro);
   title.append(...titleNodes);
   // 조작 안내 줄은 그리지 않는다 — 키아트 하단을 가리고, 메뉴 커서가 이미 선택을 보여 준다.
   // 메뉴 위끝은 로고·부제 아래 — 항목이 늘면(이어하기) 메뉴를 위로 끌어올려 부제를 덮었다(2026-10-25 J28).
   // 부제는 로고 질감이 없어도 제목 아래에 그린다. 그때도 메뉴가 그 줄을 덮지 않게 같은 아래끝을 쓴다.
-  const authoredSubtitle = (settings.logoSubtitle ?? "").trim().length > 0;
-  const authoredTitle = settings.title.trim().length > 0 && settings.title !== defaultTitleScreenSettings().title;
-  const logoBottom = settings.logoStyle || authoredSubtitle ? titleBlockBottom(settings, titleFit) : undefined;
-  const menu = renderMenu(settings, options, clampedIndex, false, logoBottom, project);
+  const authoredSubtitle = (effectiveSettings.logoSubtitle ?? "").trim().length > 0;
+  const authoredTitle = effectiveSettings.title.trim().length > 0 && effectiveSettings.title !== defaultTitleScreenSettings().title;
+  const logoBottom = effectiveSettings.logoStyle || authoredSubtitle ? titleBlockBottom(effectiveSettings, titleFit) : undefined;
+  const menu = renderMenu(effectiveSettings, options, clampedIndex, false, logoBottom, project, layoutPreset);
   wireTitleOptionClicks(menu, options, actions);
-  if (playIntro) applyTitleIntroToMenu(menu, settings.intro);
+  if (playIntro) applyTitleIntroToMenu(menu, effectiveSettings.intro);
   title.append(menu);
   // 저자가 부제를 적었거나 로고 질감을 고르면, 키아트와 부딪히는 기본 문구 대신 그 부제만 쓴다.
   // 질감을 「기본」으로 둔 채 부제만 적어도 저장은 됐는데 화면에는 「A NEW ADVENTURE」가 남아 있었다.
-  if (settings.logoStyle || authoredSubtitle) {
-    if (authoredSubtitle) title.append(renderTitleLogoSubtitle(settings, titleFit));
+  if (effectiveSettings.logoStyle || authoredSubtitle) {
+    if (authoredSubtitle) title.append(renderTitleLogoSubtitle(effectiveSettings, titleFit, centeredTitle));
   } else if (!authoredTitle) {
     title.append(renderTitleEditorialCopy(project));
   }
   title.append(titleSelectionDebug(clampedIndex));
-  const logoAtMs = playSequence ? resolveTitleOpeningSequence(settings.sequence ?? {}).logoAtMs : 0;
-  applyTitleLogoShine(title, titleNodes, settings.logoShine, firstEntry, playSequence ? logoAtMs : 0);
-  if (playSequence) applyTitleOpeningSequence(title, titleNodes, menu, settings);
+  const logoAtMs = playSequence ? resolveTitleOpeningSequence(effectiveSettings.sequence ?? {}).logoAtMs : 0;
+  applyTitleLogoShine(title, titleNodes, effectiveSettings.logoShine, firstEntry, playSequence ? logoAtMs : 0);
+  if (playSequence) applyTitleOpeningSequence(title, titleNodes, menu, effectiveSettings);
   // PRESS START 관문은 처음 들어올 때만. 입장 시퀀스가 있으면 메뉴가 나올 때(menuAtMs) 글자가 뜬다.
-  if (settings.pressStart && firstEntry) {
-    applyTitlePressStart(title, menu, settings, playSequence ? resolveTitleOpeningSequence(settings.sequence ?? {}).menuAtMs : 0);
+  if (effectiveSettings.pressStart && firstEntry) {
+    applyTitlePressStart(title, menu, effectiveSettings, playSequence ? resolveTitleOpeningSequence(effectiveSettings.sequence ?? {}).menuAtMs : 0);
   }
   return title;
 }
@@ -565,21 +799,23 @@ export function renderTitleEffectsLayer(
   return canvas;
 }
 
-/** 제목 글자 크기·줄 수를 화면 폭에 맞춘다(J05). 글자 질감 로고(큰 제목)만 — 일반 편집 글꼴 제목은 CSS 폭 한도(72%)와 keep-all 줄바꿈이 맡는다. */
-function fitTitleTextNodes(nodes: readonly HTMLElement[], settings: TitleScreenSettings): TitleFit | null {
-  if (!settings.logoStyle) return null;
+/** 제목 글자 크기·줄 수를 화면 폭에 맞춘다(J05 · JRPG R5). 로고 질감 유무와 관계없이 긴 제목이 오른쪽 밖으로 잘리지 않게 한다. */
+function fitTitleTextNodes(nodes: readonly HTMLElement[], settings: TitleScreenSettings, centered = false): TitleFit | null {
   const node = nodes.find((candidate) => candidate.dataset.testid === "title-text");
   if (!node) return null;
-  const fit = fitTitleText(settings.title, { left: settings.layout.titleX, basePx: 27, letterSpacingEm: 0.06 });
+  const basePx = settings.logoStyle ? 25 : 22;
+  const fit = fitTitleText(settings.title, { left: centered ? 16 : settings.layout.titleX, basePx, letterSpacingEm: 0.05, centered });
   node.style.fontSize = `${fit.fontPx}px`;
-  // 부제 위치는 제목 높이 = 줄 수 × 글자 크기 × 1.1 로 계산한다 — 다른 규칙이 줄 높이를 1.5 로 덮으면(실측 40px) 두 줄 제목이 부제를 덮는다(jrpg-loop-1 D15).
-  node.style.lineHeight = "1.1";
+  // 부제 위치는 제목 높이 = 줄 수 × 글자 크기 × 1.15 로 계산한다 — 다른 규칙이 줄 높이를 1.5 로 덮으면 두 줄 제목이 부제를 덮는다.
+  node.style.lineHeight = "1.15";
+  // 긴 한글 제목은 white-space: nowrap + width: max-content 에서 오른쪽 끝이 잘렸다(JRPG R5 03·04).
+  // 항상 안전한 maxWidth(% 기준) 안에서만 그리고, 두 줄 이상이면 keep-all 줄바꿈을 켠다.
   node.style.whiteSpace = fit.lines > 1 ? "normal" : "nowrap";
-  node.style.maxWidth = `${fit.availablePx}px`;
-  node.style.width = "max-content";
-  // 한 줄로 어림한 제목은 줄을 바꾸지 않는다 — textWrap 은 줄바꿈 여부까지 정하는 단축 속성이라 «balance» 를 주면 바로 위의 nowrap 이 풀린다.
-  // 왜(2026-11-15 확인 빌드 r5): 어림 폭에 딱 맞던 «갈매기 포구의 꺼진 등대» 가 화면에서 두 줄로 접혔고, 한 줄 높이로 놓은 부제가 둘째 줄과 겹쳤다.
+  node.style.maxWidth = centered ? "90%" : `min(${fit.availablePx}px, calc(100% - var(--title-left, 0%) - 14px))`;
+  node.style.width = fit.lines > 1 ? (centered ? "90%" : `${fit.availablePx}px`) : "auto";
   node.style.textWrap = fit.lines > 1 ? "balance" : "nowrap";
+  node.style.wordBreak = "keep-all";
+  node.style.overflowWrap = "break-word";
   node.dataset.titleLines = String(fit.lines);
   // 「제목 — 부제」가 두 줄로 접히면 둘째 줄이 「—」로 시작했다(2026-10-25 J28). 줄을 대시 자리에서 끊고 대시는 뺀다.
   const dash = /\s+[—–―-]\s+/u;
@@ -591,21 +827,27 @@ function fitTitleTextNodes(nodes: readonly HTMLElement[], settings: TitleScreenS
   return fit;
 }
 
-function renderTitleLogoSubtitle(settings: TitleScreenSettings, titleFit: TitleFit | null): HTMLElement {
+function renderTitleLogoSubtitle(settings: TitleScreenSettings, titleFit: TitleFit | null, centered = false): HTMLElement {
   const node = el("div", {
     class: "rm-title-logo-subtitle",
     text: settings.logoSubtitle ?? "",
     dataset: { testid: "title-logo-subtitle", logoStyle: settings.logoStyle ?? "plain" },
   });
-  node.style.left = logicalX(settings.layout.titleX);
-  // 제목이 몇 줄이든 그 바로 아래 — 고정 3.4em 은 두 줄 제목과 겹친다. 제목 박스 높이 = 줄 수 × 글자 크기 × 1.1.
+  if (centered) {
+    node.style.left = "50%";
+    node.style.transform = "translateX(-50%)";
+    node.style.textAlign = "center";
+  } else {
+    node.style.left = logicalX(settings.layout.titleX);
+  }
+  // 제목이 몇 줄이든 그 바로 아래 — 고정 3.4em 은 두 줄 제목과 겹친다. 제목 박스 높이 = 줄 수 × 글자 크기 × 1.15.
   const lines = titleFit?.lines ?? 1;
-  const titleHeightPx = titleFit ? Math.round(titleFit.fontPx * 1.1 * lines) : 27;
-  node.style.top = `calc(${logicalY(settings.layout.titleY)} + ${titleHeightPx + 3}px)`;
-  const fit = fitTitleSubtitle(settings.logoSubtitle ?? "", { left: settings.layout.titleX, basePx: 8, baseSpacingEm: 0.32 });
+  const titleHeightPx = titleFit ? Math.round(titleFit.fontPx * 1.15 * lines) : 26;
+  node.style.top = `calc(${logicalY(settings.layout.titleY)} + ${titleHeightPx + 4}px)`;
+  const fit = fitTitleSubtitle(settings.logoSubtitle ?? "", { left: centered ? 16 : settings.layout.titleX, basePx: 8, baseSpacingEm: 0.32 });
   // 한글 부제에 영문 대문자용 넓은 자간(0.32em)을 주면 가는 획이 흩어져 배경에 묻혔다(장부 assembly #11·#28) — 한글은 0.06em 까지.
   node.style.letterSpacing = `${/[\uac00-\ud7a3]/u.test(settings.logoSubtitle ?? "") ? Math.min(fit.letterSpacingEm, 0.06) : fit.letterSpacingEm}em`;
-  node.style.maxWidth = `${fit.availablePx}px`;
+  node.style.maxWidth = centered ? "88%" : `${fit.availablePx}px`;
   if (fit.lines > 1) {
     node.style.whiteSpace = "normal";
     node.style.lineHeight = "1.35";
@@ -735,7 +977,7 @@ function applyTitleMenuGraphic(node: HTMLElement, project: Project): void {
   markClassicWindowSkin(node, project);
 }
 
-function renderTitleNodes(settings: TitleScreenSettings, project: Project): HTMLElement[] {
+function renderTitleNodes(settings: TitleScreenSettings, project: Project, centered = false): HTMLElement[] {
   const graphic = settings.titleGraphic;
   const mode = graphic?.mode ?? "text";
   const nodes: HTMLElement[] = [];
@@ -746,9 +988,16 @@ function renderTitleNodes(settings: TitleScreenSettings, project: Project): HTML
       text: settings.title,
       dataset: { testid: "title-text" },
     });
-    node.style.left = logicalX(settings.layout.titleX);
+    if (centered) {
+      node.style.left = "50%";
+      node.style.transform = "translateX(-50%)";
+      node.style.textAlign = "center";
+      node.style.setProperty("--title-left", "5%");
+    } else {
+      node.style.left = logicalX(settings.layout.titleX);
+      node.style.setProperty("--title-left", logicalX(settings.layout.titleX));
+    }
     node.style.top = logicalY(settings.layout.titleY);
-    node.style.setProperty("--title-left", logicalX(settings.layout.titleX));
     nodes.push(node);
   }
 
@@ -763,9 +1012,16 @@ function renderTitleNodes(settings: TitleScreenSettings, project: Project): HTML
       text: settings.title,
       dataset: { testid: "title-text" },
     });
-    fallback.style.left = logicalX(settings.layout.titleX);
+    if (centered) {
+      fallback.style.left = "50%";
+      fallback.style.transform = "translateX(-50%)";
+      fallback.style.textAlign = "center";
+      fallback.style.setProperty("--title-left", "5%");
+    } else {
+      fallback.style.left = logicalX(settings.layout.titleX);
+      fallback.style.setProperty("--title-left", logicalX(settings.layout.titleX));
+    }
     fallback.style.top = logicalY(settings.layout.titleY);
-    fallback.style.setProperty("--title-left", logicalX(settings.layout.titleX));
     nodes.push(fallback);
   }
 
@@ -877,14 +1133,24 @@ function renderMenu(
   hintVisible: boolean,
   minTop?: number,
   project?: Project,
+  layoutPreset?: TitleLayoutPreset,
 ): HTMLElement {
   const menu = el("div", {
     class: "rm-title-menu rm-title-menu-open",
     attrs: { "aria-label": runtimeUiText(project, "title.menuAriaLabel"), role: "listbox" },
   });
   if (settings.menuStyle) menu.dataset.menuStyle = settings.menuStyle;
+  if (layoutPreset) menu.dataset.titleLayout = layoutPreset;
   if (settings.menuFontPx) menu.style.setProperty("--rm-title-menu-font", `${settings.menuFontPx}px`);
-  menu.style.left = logicalX(settings.layout.menuX);
+  if (layoutPreset === "crest-center" || layoutPreset === "filigree-center") {
+    menu.style.left = "50%";
+    menu.style.transform = "translateX(-50%)";
+  } else if (layoutPreset === "hanji-right" || layoutPreset === "brass-right") {
+    menu.style.left = "auto";
+    menu.style.right = "7%";
+  } else {
+    menu.style.left = logicalX(settings.layout.menuX);
+  }
   let top = titleMenuTop(settings.layout.menuY, options.length, hintVisible);
   if (minTop !== undefined && top < minTop) {
     top = Math.min(minTop, TITLE_SCREEN_LOGICAL_HEIGHT - TITLE_MENU_BOTTOM_MARGIN - 40);

@@ -3,6 +3,7 @@ import {
   FIELD_BATTLE_BACKGROUND_ID,
   normalizeBattleFieldBackgroundId,
 } from "@/project/databaseEnemyTroopRecordModel";
+import { battleSceneryStill } from "@/assets/battleSceneryCatalog";
 import { terrainRecordAt } from "@/project/terrainAt";
 import { normalizeBattleBackdropAnimation } from "@/project/battleBackdropAnimation";
 import type { BattleBackdropAnimation, Project } from "@/project/types";
@@ -60,9 +61,13 @@ function resolveBattleBackdropId(input: {
   if (terrainBg) return terrainBg;
   // 맵에 저작한 전투 배경(set_map_properties battleBackground). 예전엔 에디터가 저장만 하고 런타임이 읽지 않아 늘 숲이 나왔다(jrpg-real-1 J08).
   const mapBg = authoredMapBattleBackground(input.project, input.location?.mapId);
-  if (mapBg) return mapBg;
+  const tilesetBg = tilesetBattleBackground(input.project, input.location?.mapId);
+  // 탑다운 맵 폴백(battle-scenery-field)이 저장돼 있더라도 타일셋 전용 측면 전투 배경 스틸(조선·사이버·스팀·해적 등)이 있으면 우선한다(JRPG R5 04·05·06).
+  if (mapBg && !(mapBg === FIELD_BATTLE_BACKGROUND_ID && tilesetBg)) return mapBg;
   const climateBg = climateBattleBackground(input.project, input.location?.mapId);
   if (climateBg) return climateBg;
+  // 세계관 타일셋(사이버펑크·스팀펑크·조선·해적·설원·사막·하늘섬)에 전용 측면 전투 배경이 있으면 동굴/숲 기본 폴백보다 먼저 쓴다.
+  if (tilesetBg) return tilesetBg;
   // 아무도 배경을 정하지 않은 던전·동굴 맵은 숲이 아니라 동굴이다(고대 지하묘지의 박쥐 전투가 숲에서 벌어졌다).
   const dungeonBg = dungeonBattleBackground(input.project, input.location?.mapId);
   if (dungeonBg) return dungeonBg;
@@ -72,6 +77,7 @@ function resolveBattleBackdropId(input: {
   // 실내 칩셋 맵(이름이 숲·사막·마을을 말하지 않는)의 전투가 기본값 숲에서 벌어지지 않게 — 겹 배경 다섯(숲·평원·동굴·눈·사막) 중 동굴이 가장 가깝다.
   const interiorBg = interiorBattleBackground(input.project, input.location?.mapId);
   if (interiorBg) return interiorBg;
+  if (mapBg) return mapBg;
   if (troopBg) return troopBg;
   return input.project.system.battleUiStyle === "pokemon"
     ? POKEMON_BATTLE_BACKDROP_ID
@@ -101,6 +107,55 @@ export function authoredMapBattleBackground(project: Project, mapId: string | un
   const raw = mapId ? project.maps[mapId]?.battleBackground : undefined;
   if (!raw || /^emerald:/u.test(raw)) return undefined;
   return normalizeBattleFieldBackgroundId(raw);
+}
+
+const STEAMPUNK_INDOOR_NAME = /시계탑|내부|보일러|기관실|공장|공방|연구실|실내|탑|tower|boiler|engine|interior|factory|clock/iu;
+const PIRATE_SHIP_NAME = /갑판|선실|해적선|난파|요새|성채|동굴|ship|deck|cabin|wreck|fort|cave/iu;
+const SNOW_INDOOR_NAME = /신전|동굴|지하|내부|성당|유적|shrine|temple|cave|interior|ruin/iu;
+const DESERT_TOMB_NAME = /묘실|피라미드|지하|신전|유적|동굴|tomb|pyramid|crypt|temple|cave/iu;
+const SKY_INDOOR_NAME = /신전|내부|성소|shrine|temple|sanctum|interior/iu;
+
+function stillIfBundled(key: string): string | undefined {
+  return battleSceneryStill(`battle-scenery-${key}`)?.resourceId;
+}
+
+/**
+ * 세계관 타일셋과 맵 이름에 맞는 번들 측면 전투 배경(Opus 검수 완료 12종 스틸 + 5종 바이옴).
+ * 사이버펑크 지하 금고가 판타지 종유석 동굴로, 스팀펑크 시계탑이 낮 초록 숲으로, 조선 폐사찰이 탑다운 맵 그대로 떨어지는
+ * 회귀(JRPG R5 02·04·05·06)를 런타임에서 근본 차단한다.
+ */
+export function tilesetBattleBackground(project: Project, mapId: string | undefined): string | undefined {
+  const map = mapId ? project.maps[mapId] : undefined;
+  if (!map) return undefined;
+  const ts = String(map.tilesetId ?? "").toLowerCase();
+  const name = map.name ?? "";
+  if (ts === "cyberpunk" || ts === "cyberpunk_city" || ts === "sf_station" || ts.includes("cyberpunk")) {
+    return stillIfBundled("station");
+  }
+  if (ts === "steampunk_city" || ts.includes("steampunk")) {
+    return STEAMPUNK_INDOOR_NAME.test(name)
+      ? (stillIfBundled("boiler-room") ?? stillIfBundled("brick-street"))
+      : (stillIfBundled("brick-street") ?? stillIfBundled("boiler-room"));
+  }
+  if (ts === "joseon_baram" || ts === "murim_wuxia" || ts === "sengoku_edo") {
+    if (DUNGEON_MAP_NAME.test(name) && !/사찰|폐사찰|절|성|저잣|마을/u.test(name)) return "battle-scenery-cave";
+    return stillIfBundled("edo-town");
+  }
+  if (ts === "pirate_isles") {
+    return PIRATE_SHIP_NAME.test(name) && !/해변|모래|beach/iu.test(name)
+      ? (stillIfBundled("shipwreck") ?? stillIfBundled("beach"))
+      : (stillIfBundled("beach") ?? stillIfBundled("shipwreck"));
+  }
+  if (ts === "snow_north") {
+    return SNOW_INDOOR_NAME.test(name) ? (stillIfBundled("ice-cave") ?? "battle-scenery-snow") : "battle-scenery-snow";
+  }
+  if (ts === "desert_east") {
+    return DESERT_TOMB_NAME.test(name) ? (stillIfBundled("tomb") ?? "battle-scenery-desert") : "battle-scenery-desert";
+  }
+  if (ts === "sky_island") {
+    return SKY_INDOOR_NAME.test(name) ? (stillIfBundled("sky-shrine") ?? stillIfBundled("cloud-sea")) : stillIfBundled("cloud-sea");
+  }
+  return undefined;
 }
 
 /** 던전·동굴 맵이면 동굴 겹 배경, 아니면 undefined. */

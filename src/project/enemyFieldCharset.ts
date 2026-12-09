@@ -162,6 +162,26 @@ export const NATIVE_ENEMY_FIELD_CELL_BY_SLUG: Readonly<Record<string, NativeEnem
   "unicorn-horn": { textureKey: "tex_easyrpg_charset_animal", characterIndex: 5, label: "유니콘" },
   "bandit-mask": { textureKey: "tex_easyrpg_charset_actor2", characterIndex: 0, label: "산적" },
   "mage-rogue": { textureKey: "tex_easyrpg_charset_monster3", characterIndex: 6, label: "붉은 마도사" },
+
+  // 장르 인간형·기갑 적 (Monster9#0~7)
+  "pirate-deckhand": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 0, label: "해적 선원" },
+  "pirate-gunner": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 1, label: "화승총 해적" },
+  "corsair-raider": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 2, label: "해골 갑판병" },
+  "frost-knight": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 3, label: "빙결 기사" },
+  "furnace-trooper": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 4, label: "용광로 화염병" },
+  "bronze-golem": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 5, label: "청동 기갑병" },
+  "cyber-punk": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 6, label: "사이버 갱" },
+  "cyber-enforcer": { textureKey: "tex_easyrpg_charset_monster9", characterIndex: 7, label: "경비 사이보그" },
+
+  // 장르 괴수·드론·보스 (Monster10#0~7)
+  "ghost-captain": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 0, label: "유령 선장" },
+  "blizzard-wolf": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 1, label: "눈보라 늑대" },
+  "frost-wraith": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 2, label: "서리 정령" },
+  "winter-archon": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 3, label: "혹한 대군주" },
+  "steam-drone": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 4, label: "증기 드론" },
+  "chronos-colossus": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 5, label: "태엽 거신" },
+  "cyber-drone": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 6, label: "사이버 드론" },
+  "omega-mech": { textureKey: "tex_easyrpg_charset_monster10", characterIndex: 7, label: "오메가 메카" },
 };
 
 /**

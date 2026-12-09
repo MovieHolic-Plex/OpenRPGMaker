@@ -1,0 +1,3442 @@
+{
+  "packId": "jp-j18-exit8-abandoned-ruins",
+  "title": "일본 오브젝트 J18 — 8번출구·지하보도·폐교·폐병원·폐허 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (8번출구·지하보도·폐교·폐병원·폐허, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J18 (8번출구·지하보도·폐교·폐병원·폐허), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j18",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "8번출구",
+    "지하보도",
+    "폐교",
+    "폐병원",
+    "폐허"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j18-exit8-sign-yl",
+      "name": "천장형 노란 '← 8번출구' 안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천장형 노란 '← 8번출구' 안내판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Iconic hanging bright-yellow and black Japanese underground passageway ceiling exit sign reading '← 8' with bold arrow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "천장형 노란 '← 8번출구' 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-sign-0",
+      "name": "천장형 노란 '← 0번출구' 루프 시작 안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천장형 노란 '← 0번출구' 루프 시작 안내판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Iconic hanging bright-yellow and black Japanese underground subway passage sign reading '← 0' marking the loop start.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "천장형 노란 '← 0번출구' 루프 시작 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-rules-bd",
+      "name": "지하보도 벽면 노란·흰 이용안내 규칙판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하보도 벽면 노란·흰 이용안내 규칙판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Clean white-and-yellow Japanese underground passage wall-mounted rules notice board framed on sterile white tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 벽면 노란·흰 이용안내 규칙판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-poster-3",
+      "name": "하얀 타일 지하보도 3연속 광고 포스터벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "하얀 타일 지하보도 3연속 광고 포스터벽 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Triad of sleek illuminated Japanese subway wall posters mounted cleanly along sterile white ceramic passageway tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "하얀 타일 지하보도 3연속 광고 포스터벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-metal-dr",
+      "name": "지하보도 회색 철제 설비 점검문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하보도 회색 철제 설비 점검문 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Sterile white-tiled Japanese subway corridor flush grey steel maintenance door with round silver knob and tiny peephole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 회색 철제 설비 점검문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-cctv-cam",
+      "name": "지하보도 천장 CCTV 보안 카메라",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지하보도 천장 CCTV 보안 카메라 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Clean white ceiling-mounted Japanese underground passage CCTV surveillance camera with glowing tiny crimson recording LED.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 천장 CCTV 보안 카메라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-fluor-lg",
+      "name": "지하보도 천장 직선형 백색 형광등 패널",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "지하보도 천장 직선형 백색 형광등 패널 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Crisp recessed linear bright-white LED ceiling fluorescent light panel strip from a liminal Japanese subway corridor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 천장 직선형 백색 형광등 패널"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-vent-gr",
+      "name": "지하보도 벽면 알루미늄 대형 환기구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하보도 벽면 알루미늄 대형 환기구 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Brushed-aluminum Japanese underground passageway wall air-return ventilation louver grille on white tile.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 벽면 알루미늄 대형 환기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-locker-w",
+      "name": "무채색 지하보도 코인락커(한 칸 살짝 열림)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무채색 지하보도 코인락커(한 칸 살짝 열림) (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Clean sterile white-and-grey underground passageway coin-locker bank with one dark compartment door slightly ajar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "무채색 지하보도 코인락커(한 칸 살짝 열림)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-tactile-t",
+      "name": "지하보도 하얀 타일과 노란 점자유도선",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하보도 하얀 타일과 노란 점자유도선 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b01) — Walkable ground decal of sterile light-grey Japanese underground passageway floor tiles bisected by a crisp yellow tactile guide line.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 하얀 타일과 노란 점자유도선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-exit8-fire-alm",
+      "name": "지하보도 벽면 빨간 소화전·비상벨함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하보도 벽면 빨간 소화전·비상벨함 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Bright crimson recessed Japanese subway corridor fire-hose cabinet with round red push-button alarm lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 벽면 빨간 소화전·비상벨함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-exit-grn",
+      "name": "녹색 피난 유도등(비상구 픽토그램)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹색 피난 유도등(비상구 픽토그램) (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Glowing emerald-green Japanese running-man emergency exit lightbox sign mounted over a clean white corridor lintel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "녹색 피난 유도등(비상구 픽토그램)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-anom-pst",
+      "name": "이상현상(눈동자·왜곡) 지하보도 포스터벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이상현상(눈동자·왜곡) 지하보도 포스터벽 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Uncanny liminal Japanese subway corridor poster wall where bold graphic patterns and stark eyes subtly distort in eerie contrast.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이상현상(눈동자·왜곡) 지하보도 포스터벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-anom-dr",
+      "name": "이상현상(어둠·붉은빛) 반쯤 열린 점검문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이상현상(어둠·붉은빛) 반쯤 열린 점검문 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Eerie cracked-open grey subway corridor maintenance steel door revealing pitch-black void and faint red glow inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이상현상(어둠·붉은빛) 반쯤 열린 점검문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-shutter",
+      "name": "지하보도 내려온 회색 방화 셔터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "지하보도 내려온 회색 방화 셔터 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Heavy lowered grey corrugated-steel Japanese subway passageway fire shutter gate with yellow hazard bottom bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하보도 내려온 회색 방화 셔터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-stair-up",
+      "name": "햇살 비치는 지상 'EXIT 8' 출구 계단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "햇살 비치는 지상 'EXIT 8' 출구 계단 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Bright sunlit white-tiled Japanese underground exit staircase ascending toward warm daylight beneath a yellow '8' exit header.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "햇살 비치는 지상 'EXIT 8' 출구 계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-bench-mt",
+      "name": "무기질 지하보도 스테인리스 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무기질 지하보도 스테인리스 벤치 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Sterile curved brushed stainless-steel Japanese underground passage bench bolted over white ceramic tiles. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "무기질 지하보도 스테인리스 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-pipe-cl",
+      "name": "지하 점검통로 노출 배관과 녹색 화살표",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 점검통로 노출 배관과 녹색 화살표 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Exposed industrial overhead conduit pipes, pressure gauges and glowing green exit arrow along a concrete service tunnel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하 점검통로 노출 배관과 녹색 화살표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit8-puddle-r",
+      "name": "하얀 타일 위 번지는 불길한 검붉은 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하얀 타일 위 번지는 불길한 검붉은 웅덩이 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Walkable ground decal of an uncanny dark crimson-black anomaly puddle spreading across sterile white underground tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "하얀 타일 위 번지는 불길한 검붉은 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-exit8-tile-crk",
+      "name": "깨지고 떨어진 지하보도 흰 세라믹 타일",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨지고 떨어진 지하보도 흰 세라믹 타일 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b02) — Walkable ground decal of cracked and missing white ceramic subway floor tiles exposing raw dark concrete beneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "깨지고 떨어진 지하보도 흰 세라믹 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-hosp-bed-rust",
+      "name": "폐병원 녹슨 철제 침대와 찢어진 매트리스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐병원 녹슨 철제 침대와 찢어진 매트리스 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Rusted old white-enamel Japanese hospital rolling metal bed with torn stained mattress and leaning IV pole. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 녹슨 철제 침대와 찢어진 매트리스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-wheelchr",
+      "name": "폐병원 복도 먼지 쌓인 접이식 휠체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐병원 복도 먼지 쌓인 접이식 휠체어 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Dusty abandoned folding chrome-and-navy hospital wheelchair parked askew in a shadowed corridor. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 복도 먼지 쌓인 접이식 휠체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-med-cab",
+      "name": "유리 깨진 폐병원 철제 약품 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 깨진 폐병원 철제 약품 진열장 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Cracked glass-front abandoned hospital steel medicine cabinet holding tipped amber bottles and unrolled bandages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "유리 깨진 폐병원 철제 약품 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-iv-stand",
+      "name": "기울어진 링거 거치대와 빈 수액백",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어진 링거 거치대와 빈 수액백 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Tilted stainless rolling hospital IV drip stand holding an empty plastic saline bag and dangling clear tubing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "기울어진 링거 거치대와 빈 수액백"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-oper-lmp",
+      "name": "폐수술실 천장 다등식 원형 무영등",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐수술실 천장 다등식 원형 무영등 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Ominous multi-bulb circular surgical operating-room overhead scialytic lamp fixture suspended in dim dust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐수술실 천장 다등식 원형 무영등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-oper-tbl",
+      "name": "폐수술실 스테인리스 수술대와 기구 트레이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐수술실 스테인리스 수술대와 기구 트레이 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Weathered stainless surgical operating table with aged leather straps beside a rusted surgical instrument tray. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐수술실 스테인리스 수술대와 기구 트레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-xray-box",
+      "name": "깜빡이는 벽면 엑스레이 필름 판독기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깜빡이는 벽면 엑스레이 필름 판독기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Flickering wall-mounted medical X-ray lightbox glowing pale cyan behind eerie chest and rib radiograph films.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "깜빡이는 벽면 엑스레이 필름 판독기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-recept-ab",
+      "name": "폐병원 유리 깨진 접수 창구와 차트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "폐병원 유리 깨진 접수 창구와 차트 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Unmanned dusty abandoned Japanese hospital reception counter with shattered glass window, tipped chart folders and dead monitor. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 유리 깨진 접수 창구와 차트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-gurney-ab",
+      "name": "구겨진 천 덮인 폐병원 이동 침대(거니)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "구겨진 천 덮인 폐병원 이동 침대(거니) (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Abandoned rolling hospital stretcher gurney draped with a rumpled faded green surgical sheet. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "구겨진 천 덮인 폐병원 이동 침대(거니)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-tile-stn",
+      "name": "얼룩지고 금간 폐병원 민트색 바닥 타일",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼룩지고 금간 폐병원 민트색 바닥 타일 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b03) — Walkable ground decal of stained cracked pale-green abandoned hospital linoleum floor tiles with scattered pills.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "얼룩지고 금간 폐병원 민트색 바닥 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-hosp-chart-rk",
+      "name": "환자 차트(카르테) 쏟아진 녹슨 철제 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "환자 차트(카르테) 쏟아진 녹슨 철제 선반 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Leaning rusted steel medical-records shelf overflowing with yellowed Japanese patient karute paper folders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "환자 차트(카르테) 쏟아진 녹슨 철제 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-morgue-dr",
+      "name": "폐병원 지하 영안실 스테인리스 냉장고",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "폐병원 지하 영안실 스테인리스 냉장고 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Cold brushed-steel mortuary cold-storage 4-drawer wall cabinet with one heavy steel drawer cracked slightly open.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 지하 영안실 스테인리스 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-privacy-s",
+      "name": "찢어지고 누렇게 바랜 3단 병실 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어지고 누렇게 바랜 3단 병실 파티션 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Dusty yellowed folding 3-panel hospital privacy screen with ripped faded fabric and rusted chrome frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "찢어지고 누렇게 바랜 3단 병실 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-dental-ch",
+      "name": "폐치과 녹슨 민트색 진료 의자와 조명암",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "폐치과 녹슨 민트색 진료 의자와 조명암 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Eerie dusty vintage mint-green dental examination chair with articulated overhead lamp and rusted tray arm. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐치과 녹슨 민트색 진료 의자와 조명암"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-incu-lab",
+      "name": "폐병원 임상검사 현미경·시험관 실험대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐병원 임상검사 현미경·시험관 실험대 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Abandoned clinical laboratory table holding a cracked microscope, dusty test-tube rack and yellowed specimen jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 임상검사 현미경·시험관 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-bio-bin",
+      "name": "노란 의료폐기물 통(바이오해저드)과 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 의료폐기물 통(바이오해저드)과 상자 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Weathered yellow biohazard medical-waste pedal bin standing beside damp stacked cardboard IV supply boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "노란 의료폐기물 통(바이오해저드)과 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-phone-ab",
+      "name": "폐병원 로비 수화기 매달린 공중전화",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "폐병원 로비 수화기 매달린 공중전화 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Dusty abandoned Japanese hospital lobby payphone booth with dangling green handset and torn directory.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 로비 수화기 매달린 공중전화"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-sign-dept",
+      "name": "폐병원 복도 천장 '수술실·제3병동' 안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐병원 복도 천장 '수술실·제3병동' 안내판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Hanging faded Japanese hospital corridor directional department sign pointing toward surgery, ward 3 and radiology.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 복도 천장 '수술실·제3병동' 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-sink-scrb",
+      "name": "이끼 낀 수술실 2구 스테인리스 손세척대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 수술실 2구 스테인리스 손세척대 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Rusted twin stainless surgical scrub sink with dripping gooseneck faucet and mossy dark drain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼 낀 수술실 2구 스테인리스 손세척대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-hosp-broken-t",
+      "name": "바닥에 흩어진 진료기록지·깨진 시험관",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 흩어진 진료기록지·깨진 시험관 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b04) — Walkable ground decal of scattered yellowed medical records, broken glass vials and muddy footprints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "바닥에 흩어진 진료기록지·깨진 시험관"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-school-desk-br",
+      "name": "쓰러지고 부서진 폐교 나무 책걸상과 덩굴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러지고 부서진 폐교 나무 책걸상과 덩굴 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Tipped and splintered old wooden Japanese school desk and rusted steel chair covered in dust and green ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "쓰러지고 부서진 폐교 나무 책걸상과 덩굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-chalk-ab",
+      "name": "금가고 색바랜 폐교 교실 칠판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금가고 색바랜 폐교 교실 칠판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Cracked dark-green abandoned Japanese classroom blackboard with faded chalk date, peeling notices and broken chalk ledge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "금가고 색바랜 폐교 교실 칠판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-locker-a",
+      "name": "이끼 낀 폐교 현관 목제 신발장(게타바코)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 폐교 현관 목제 신발장(게타바코) (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Moss-crept abandoned Japanese school wooden entrance shoe-cubby rack with broken slats and one lone dusty indoor slipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼 낀 폐교 현관 목제 신발장(게타바코)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-podium-a",
+      "name": "곰팡이 슨 교과서 쌓인 폐교 교탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "곰팡이 슨 교과서 쌓인 폐교 교탁 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Weathered abandoned classroom teacher's podium piled with damp yellowed textbooks and a cracked dusty globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "곰팡이 슨 교과서 쌓인 폐교 교탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-window-b",
+      "name": "덩굴 뻗어 들어온 깨진 폐교 목조 창문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 뻗어 들어온 깨진 폐교 목조 창문 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Broken wooden-frame abandoned classroom window pane overgrown with creeping emerald ivy tendrils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "덩굴 뻗어 들어온 깨진 폐교 목조 창문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-clock-st",
+      "name": "먼지와 거미줄 낀 멈춘 학교 벽시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "먼지와 거미줄 낀 멈춘 학교 벽시계 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Dusty cracked circular school hallway wall clock frozen at 4:44 draped with thin cobwebs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "먼지와 거미줄 낀 멈춘 학교 벽시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-clean-ab",
+      "name": "문 떨어진 폐교 교실 청소도구함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "문 떨어진 폐교 교실 청소도구함 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Tilted open wooden classroom cleaning locker spilling worn straw brooms, dustpan and rusted mop bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "문 떨어진 폐교 교실 청소도구함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-gym-hoop",
+      "name": "그물 찢어진 폐교 체육관 녹슨 농구대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "그물 찢어진 폐교 체육관 녹슨 농구대 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Rusted tilted abandoned school gymnasium wooden basketball backboard with frayed shredded rope net.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "그물 찢어진 폐교 체육관 녹슨 농구대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-water-ab",
+      "name": "낙엽·이끼 가득한 폐교 복도 타일 수돗가",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "낙엽·이끼 가득한 폐교 복도 타일 수돗가 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Mossy tiled abandoned Japanese school hallway multi-faucet drinking trough clogged with dry autumn leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "낙엽·이끼 가득한 폐교 복도 타일 수돗가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-school-leaf-fl",
+      "name": "폐교 마루에 흩어진 낙엽과 찢긴 공책",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐교 마루에 흩어진 낙엽과 찢긴 공책 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b05) — Walkable ground decal of windblown dry autumn leaves, torn notebook pages and dust on wooden school floorboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐교 마루에 흩어진 낙엽과 찢긴 공책"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-ruin-rust-drum",
+      "name": "찌그러지고 녹슨 폐공장 드럼통 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찌그러지고 녹슨 폐공장 드럼통 무더기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Cluster of dented rusted red-and-blue 200L abandoned factory oil drums leaking dark grime.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "찌그러지고 녹슨 폐공장 드럼통 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-control-pn",
+      "name": "계기판 깨진 쇼와 폐공장 철제 제어반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "계기판 깨진 쇼와 폐공장 철제 제어반 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Weathered Showa abandoned factory steel control console with broken analog dials, cracked glass gauges and dangling wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "계기판 깨진 쇼와 폐공장 철제 제어반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-boiler-tnk",
+      "name": "녹슨 리벳 철제 폐보일러 탱크와 배관",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 리벳 철제 폐보일러 탱크와 배관 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Corroded riveted iron industrial boiler tank wrapped in peeling insulated pipes and rusted pressure handwheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "녹슨 리벳 철제 폐보일러 탱크와 배관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-conveyor-b",
+      "name": "멈춰 녹슨 폐공장 롤러 컨베이어",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "멈춰 녹슨 폐공장 롤러 컨베이어 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Broken rusted factory roller conveyor belt strewn with crushed wooden crates and creeping weeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "멈춰 녹슨 폐공장 롤러 컨베이어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-forklift-a",
+      "name": "이끼 낀 방치된 노란 폐지게차",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 방치된 노란 폐지게차 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Rusted abandoned yellow factory forklift with flat tires and green moss growing across its hood. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼 낀 방치된 노란 폐지게차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-chain-fnc",
+      "name": "구멍 뚫리고 녹슨 철조망 울타리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "구멍 뚫리고 녹슨 철조망 울타리 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Bent rusted chain-link security fence topped with barbed wire and a torn crawl-through gap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "구멍 뚫리고 녹슨 철조망 울타리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-elec-box",
+      "name": "전선 늘어진 녹슨 폐배전반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전선 늘어진 녹슨 폐배전반 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Rusted open factory wall electrical breaker box hanging with frayed copper wires and yellow bolt emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "전선 늘어진 녹슨 폐배전반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-steel-beam",
+      "name": "무너진 녹슨 H빔 철골과 콘크리트 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무너진 녹슨 H빔 철골과 콘크리트 잔해 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Collapsed weathered red-oxide I-beam steel girders resting across broken concrete rubble chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "무너진 녹슨 H빔 철골과 콘크리트 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-crane-hook",
+      "name": "쇠사슬에 매달린 녹슨 공장 크레인 갈고리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠사슬에 매달린 녹슨 공장 크레인 갈고리 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Heavy rusted yellow-and-black striped industrial overhead crane hook dangling on a thick steel chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "쇠사슬에 매달린 녹슨 공장 크레인 갈고리"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-rubble-dc",
+      "name": "폐공장 바닥 부서진 콘크리트·철근 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐공장 바닥 부서진 콘크리트·철근 잔해 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b06) — Walkable ground decal of broken concrete chunks, rusted rebar and weeds across cracked factory floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐공장 바닥 부서진 콘크리트·철근 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-ruin-ferris-cab",
+      "name": "잡초 속 기울어진 폐유원지 관람차 곤돌라",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "잡초 속 기울어진 폐유원지 관람차 곤돌라 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Faded peeling pastel-blue abandoned amusement-park Ferris wheel gondola resting tilted in tall green weeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "잡초 속 기울어진 폐유원지 관람차 곤돌라"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-kiddie-rd",
+      "name": "칠 벗겨진 폐유원지 판다 동전 놀이기구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "칠 벗겨진 폐유원지 판다 동전 놀이기구 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Eerie weathered chipped-paint retro panda coin-operated rooftop kiddie ride with cracked visor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "칠 벗겨진 폐유원지 판다 동전 놀이기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-arcade-ab",
+      "name": "화면 깨진 먼지 쌓인 80년대 폐오락기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화면 깨진 먼지 쌓인 80년대 폐오락기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Dusty abandoned 1980s CRT arcade cabinet with shattered dark screen and sagging joystick.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "화면 깨진 먼지 쌓인 80년대 폐오락기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-hotel-desk",
+      "name": "폐온천호텔 로비 먼지 쌓인 프런트·열쇠장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "폐온천호텔 로비 먼지 쌓인 프런트·열쇠장 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Unmanned decayed abandoned Japanese hot-spring hotel lobby counter with dusty wooden key-cubby wall and cracked desk bell. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐온천호텔 로비 먼지 쌓인 프런트·열쇠장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-sofa-torn",
+      "name": "스프링 튀어나온 폐호텔 찢긴 벨벳 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "스프링 튀어나온 폐호텔 찢긴 벨벳 소파 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Sagging torn burgundy velvet Showa hotel lobby sofa with exposed foam springs and fallen plaster dust. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "스프링 튀어나온 폐호텔 찢긴 벨벳 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-vend-dead",
+      "name": "유리 깨지고 덩굴 감긴 방치된 폐자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 깨지고 덩굴 감긴 방치된 폐자판기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Dead rusted overgrown street vending machine with smashed plastic display front and empty drink slots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "유리 깨지고 덩굴 감긴 방치된 폐자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-shutter-gr",
+      "name": "낙서·낡은 전단 붙은 폐상점가 셔터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "낙서·낡은 전단 붙은 폐상점가 셔터 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Rusted closed Japanese abandoned shotengai storefront rolling shutter covered in weathered graffiti and faded posters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "낙서·낡은 전단 붙은 폐상점가 셔터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-neon-brkn",
+      "name": "전선 늘어진 부서진 스낵바 네온 간판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전선 늘어진 부서진 스낵바 네온 간판 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Crooked half-broken vintage Japanese snack-bar neon wall signboard dangling loose electrical wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "전선 늘어진 부서진 스낵바 네온 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-car-wreck",
+      "name": "이끼·풀 돋은 80년대 녹슨 폐세단 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·풀 돋은 80년대 녹슨 폐세단 잔해 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Rusted mossy abandoned 1980s Japanese sedan wreck with shattered windshield and green grass sprouting from its hood. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼·풀 돋은 80년대 녹슨 폐세단 잔해"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "urbanClass": "car-side"
+    },
+    {
+      "id": "jp-j18-ruin-weeds-crk",
+      "name": "금간 폐아스팔트를 뚫고 자란 잡초 데칼",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금간 폐아스팔트를 뚫고 자란 잡초 데칼 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b07) — Walkable ground decal of overgrown green weeds and dandelions bursting through cracked abandoned asphalt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "금간 폐아스팔트를 뚫고 자란 잡초 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-ruin-gate-arch",
+      "name": "덩굴 감긴 폐시설 녹슨 철문 진입 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감긴 폐시설 녹슨 철문 진입 아치 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Rusted ajar iron entrance gate arch of an abandoned facility with faded KEEP OUT plaque and creeping ivy. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "덩굴 감긴 폐시설 녹슨 철문 진입 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-barricade",
+      "name": "못 박힌 나무 판자 폐허 복도 바리케이드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "못 박힌 나무 판자 폐허 복도 바리케이드 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Weathered wooden planks nailed across rusted sawhorse barricades blocking a crumbling dark corridor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "못 박힌 나무 판자 폐허 복도 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-drain-pipe",
+      "name": "이끼 낀 콘크리트 지하 배수로 철창 입구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 콘크리트 지하 배수로 철창 입구 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Mossy concrete stormwater drainage culvert mouth with rusted iron grate bars and trickling dark water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼 낀 콘크리트 지하 배수로 철창 입구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-scaffold",
+      "name": "찢긴 방진망 걸린 녹슨 폐공사 비계",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "찢긴 방진망 걸린 녹슨 폐공사 비계 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Weathered rusted tubular steel construction scaffolding tower draped with a torn grey mesh safety sheet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "찢긴 방진망 걸린 녹슨 폐공사 비계"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-danchi-mb",
+      "name": "문 부서지고 전단 넘치는 폐단지 우편함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "문 부서지고 전단 넘치는 폐단지 우편함 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Rusted battered abandoned apartment-block entrance metal mailbox wall with hanging open doors and damp flyers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "문 부서지고 전단 넘치는 폐단지 우편함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-trash-pile",
+      "name": "폐브라운관·녹슨 의자·폐기물 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐브라운관·녹슨 의자·폐기물 더미 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Abandoned corner heap of broken CRT monitor, rusted folding chair, soggy cardboard boxes and black trash bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐브라운관·녹슨 의자·폐기물 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-water-tnk",
+      "name": "이끼 낀 옥상 녹슨 FRP 물탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 옥상 녹슨 FRP 물탱크 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Mossy peeling grey FRP rooftop water storage tank perched on rusted steel stilts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "이끼 낀 옥상 녹슨 FRP 물탱크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-stair-brk",
+      "name": "난간 녹슬고 무너진 콘크리트 외부 계단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "난간 녹슬고 무너진 콘크리트 외부 계단 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Crumbling concrete exterior stairwell with rusted iron handrail and fallen chunks of grey plaster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "난간 녹슬고 무너진 콘크리트 외부 계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-ruin-puddle-oil",
+      "name": "폐허 콘크리트 위 무지개 기름 빗물 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐허 콘크리트 위 무지개 기름 빗물 웅덩이 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Walkable ground decal of an iridescent dark rainwater and oil puddle pooled across cracked abandoned concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐허 콘크리트 위 무지개 기름 빗물 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-ruin-vine-wall",
+      "name": "금간 콘크리트 벽을 뒤덮은 짙은 담쟁이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금간 콘크리트 벽을 뒤덮은 짙은 담쟁이 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b08) — Thick creeping dark-green ivy vine drapery climbing across a weathered cracked grey concrete ruin wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "금간 콘크리트 벽을 뒤덮은 짙은 담쟁이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-work-lmp",
+      "name": "노란 삼각대 휴대용 LED 탐험 투광기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 삼각대 휴대용 LED 탐험 투광기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Bright yellow tripod-mounted portable LED construction floodlight illuminating a shadowy abandoned ruin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "노란 삼각대 휴대용 LED 탐험 투광기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-gear-bag",
+      "name": "폐허 탐험가 배낭·로프·안전모·무전기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐허 탐험가 배낭·로프·안전모·무전기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Urban-explorer rugged backpack resting beside coiled climbing rope, yellow helmet and portable radio. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐허 탐험가 배낭·로프·안전모·무전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-generator",
+      "name": "빨간 휴대용 발전기와 노란 전선 릴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 휴대용 발전기와 노란 전선 릴 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Compact red portable petrol field generator powering a coiled yellow heavy-duty extension-cord reel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "빨간 휴대용 발전기와 노란 전선 릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-ladder-al",
+      "name": "벽에 세워둔 알루미늄 탐험용 사다리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "벽에 세워둔 알루미늄 탐험용 사다리 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Extended lightweight aluminum folding exploration ladder leaning neatly against a ruined wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "벽에 세워둔 알루미늄 탐험용 사다리"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-board-up",
+      "name": "합판으로 급히 막아둔 폐허 문과 화살표",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "합판으로 급히 막아둔 폐허 문과 화살표 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Rough plywood planks hastily nailed across a broken ruin doorway marked with an orange spray-painted arrow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "합판으로 급히 막아둔 폐허 문과 화살표"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-supply-cr",
+      "name": "방수 장비 펠리칸 케이스와 식수통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방수 장비 펠리칸 케이스와 식수통 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Sturdy grey-and-orange waterproof hard equipment cases stacked beside clear emergency water jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "방수 장비 펠리칸 케이스와 식수통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-caution-p",
+      "name": "노란 위험 경고 기둥과 주황 점멸등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 위험 경고 기둥과 주황 점멸등 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Yellow reflective hazard warning post paired with a glowing amber battery-powered blinking beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "노란 위험 경고 기둥과 주황 점멸등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-sandbags",
+      "name": "지하 입구 침수방지 모래주머니 방벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 입구 침수방지 모래주머니 방벽 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Weathered stacked beige flood-control sandbags guarding an underground subway stair entrance.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "지하 입구 침수방지 모래주머니 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-hose-reel",
+      "name": "주황 배수 펌프 호스와 휴대 양수기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주황 배수 펌프 호스와 휴대 양수기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Heavy orange drainage pump hose coiled beside a muddy portable electric sump pump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "주황 배수 펌프 호스와 휴대 양수기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-urbex-chalk-arw",
+      "name": "바닥 탐험가 분필·스프레이 유도 화살표",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "바닥 탐험가 분필·스프레이 유도 화살표 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b09) — Walkable ground decal of bright orange spray-painted explorer directional arrows and exit marks on concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "바닥 탐험가 분필·스프레이 유도 화살표"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j18-crowbar-boltcut",
+      "name": "빨간 쇠지렛대(빠루)와 철조망 절단기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 쇠지렛대(빠루)와 철조망 절단기 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Red-painted iron pry crowbar resting beside heavy green steel bolt cutters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "빨간 쇠지렛대(빠루)와 철조망 절단기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-gas-mask-filter",
+      "name": "방진 마스크·노란 필터·보호고글",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "방진 마스크·노란 필터·보호고글 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Industrial black respirator dust mask beside a spare yellow filter cartridge and safety goggles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "방진 마스크·노란 필터·보호고글"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-radio-flashlight",
+      "name": "무전기·알루미늄 LED 손전등·건전지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "무전기·알루미늄 LED 손전등·건전지 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Rugged black walkie-talkie transceiver beside a bright aluminum LED flashlight and spare batteries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "무전기·알루미늄 LED 손전등·건전지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-medical-chart-s",
+      "name": "폐병원 환자 차트·유리 주사기·약병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "폐병원 환자 차트·유리 주사기·약병 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Scattered yellowed Japanese hospital patient clipboard, glass syringe and spilled amber pill bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "폐병원 환자 차트·유리 주사기·약병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-cracked-glasses",
+      "name": "금간 안경과 진흙 묻은 학교 실내화",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "금간 안경과 진흙 묻은 학교 실내화 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Dropped cracked eyeglasses resting beside a muddy lost Japanese indoor school uwabaki slipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "금간 안경과 진흙 묻은 학교 실내화"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-padlock-chain",
+      "name": "녹슨 황동 자물쇠·끊어진 쇠사슬·열쇠뭉치",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "녹슨 황동 자물쇠·끊어진 쇠사슬·열쇠뭉치 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Heavy rusted brass padlock tangled with cut iron chain links and a ring of old keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "녹슨 황동 자물쇠·끊어진 쇠사슬·열쇠뭉치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-spray-paint-cn",
+      "name": "주황·흰 스프레이 페인트 캔과 분필",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "주황·흰 스프레이 페인트 캔과 분필 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Pair of bright neon-orange and white spray-paint cans resting beside a chalk stick.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "주황·흰 스프레이 페인트 캔과 분필"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-camera-polaroid",
+      "name": "탐험가 디지털 카메라와 구겨진 지하 지도",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "탐험가 디지털 카메라와 구겨진 지하 지도 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Compact explorer digital camera resting beside a crumpled Japanese underground passageway map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "탐험가 디지털 카메라와 구겨진 지하 지도"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-canned-ration-w",
+      "name": "일본 비상식량 통조림빵과 생수병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "일본 비상식량 통조림빵과 생수병 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Emergency Japanese silver pull-tab bread ration can beside a half-full clear plastic water bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "일본 비상식량 통조림빵과 생수병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j18-exit-sign-brkn",
+      "name": "떨어진 녹색 비상구 판넬과 깨진 형광등",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "떨어진 녹색 비상구 판넬과 깨진 형광등 (8번출구·지하보도·폐교·폐병원·폐허 · j18_b10) — Fallen cracked green emergency exit sign plaque beside a flickering dead glass fluorescent tube.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j18_exit8_abandoned_ruins",
+        "일본",
+        "8번출구",
+        "지하보도",
+        "폐교",
+        "폐병원",
+        "폐허",
+        "떨어진 녹색 비상구 판넬과 깨진 형광등"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

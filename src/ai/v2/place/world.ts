@@ -439,6 +439,29 @@ export const WORLDS: readonly WorldSetting[] = [
       room("police-outpost", "파출소·방역 무기고 안", "barricaded police box dispatch room, gun locker and holding cell", [12, 14], ["checkpoint", "police", "fire"], { value: "oz-police-outpost", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
+  {
+    id: "wild_frontier", tilesetId: "wild_frontier", name: "Wild Frontier · Open-World Highlands", ko: "야생의 대지", pool: "fantasy", named: worldNamed("wild_frontier"),
+    pitch: "Complete 5-wave open-world fantasy kingdom: sunlit limestone plateaus, ancient Sheikah shrines and 4-biome caves, three villages (Kakariko, Hateno Ancient Lab, Lurelin coast), four tribal domains (Zora, Goron, Gerudo, Rito), and crowning finale landmarks (Hyrule Castle megastructure, Temple of Time, Great Deku Tree, Lost Woods & live environmental animations).",
+    staticOutdoor: true,
+    kinds: [
+      classic("highland-frontier", "하이랄 고원·마구간", "open-world grassy plateau with 45-degree limestone cliffs, Sheikah tower/shrine, traveler stable and monster camp (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("kakariko-village", "카카리코 산골 마을", "mountain Sheikah village with Impa's manor, thatched inn/shop, red torii gate, plum blossoms and bamboo fences (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("hateno-village", "하테노·고대 연구소 마을", "alpine timber village with Hateno Ancient Tech Lab dome, dye shop, cobbled road, windmill and farm silo (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("lurelin-coast", "우오토리 해안 수상마을", "sunlit sandy beach fishing village with boat-roof tavern, coastal stilt houses, sailboats and hammocks (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("zora-domain", "조라의 도메인 수상왕궁", "luminous silver-blue coral-stone water domain with Zora palace sanctum, canal inn, waterfall chute, crystal balustrades and champion statue (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("goron-city", "고론 시티 화산 광산도시", "volcanic basalt and iron-dome mountain city with chief hall, magma forge smithy, mineral hot-spring inn, lava bridges and ore crates (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("gerudo-town", "겔드 타운 오아시스 성채", "sun-baked sandstone desert citadel with Gerudo palace hall, silk-canopy bazaar arcade, oasis canteen, palm groves and turquoise aqueducts (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("rito-village", "리토 마을 고산 절벽누각", "snowy alpine cedar cliff-deck village with Rito elder lodge, Swallow's Roost inn, fletching shop, wing totems, rope bridges and glider deck (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("hyrule-castle", "하이랄 성·왕도 성하마을", "grand cobalt-spired royal castle fortress with Sanctum megastructure, barbican gatehouse, bastion wing, observatory, moat bridges, battlements and Calamity Malice spires (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("temple-of-time", "시작의 대지 시간의 신전", "weathered moss-draped Gothic Temple of Time cathedral, Goddess sanctuary, ruined abbey, bronze bell pavilion and sacred cloister walls (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("korok-forest", "코록의 숲·데쿠나무 성역", "sacred mossy forest clearing with colossal cherry-blossom Great Deku Tree, Master Sword pedestal, Lost Woods twisted arches, Korok stump shops and drifting fairy/petal animations (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }),
+      classic("ancient-shrine", "고대 시커 사당 내부", "Sheikah trial shrine chamber with carved walls, abyss ledges, laser gates, hovering lifts and monk sanctuary (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("frontier-cave", "동굴·폐광 지하 던전", "limestone, volcanic lava, glacial ice, or abandoned mine-cart cavern dungeon (author in spec.villageCanvas)", { type: "village", style: "wild_frontier" }, { danger: true }),
+      classic("inn", "여관 안", "cozy village inn and hearth parlor interior", { type: "interior" }, { indoor: true }),
+      classic("house", "민가 안", "village cottage or tatami home interior", { type: "interior" }, { indoor: true }),
+      classic("lab", "고대 연구소 안", "Hateno ancient tech laboratory interior with blue-flame furnace and Sheikah slate desk", { type: "interior" }, { indoor: true }),
+    ],
+  },
 ];
 
 const WORLD_STYLE_PREFIX = "world:";
@@ -609,10 +632,15 @@ export function worldCard(world: WorldSetting): string {
     `- Size: a new game is a first playable version (scale:"mvp", the default) — ${MVP_PLACES.min} to ${MVP_PLACES.max} places, one core loop, 5-10 minutes to the last step and no ending event; the user grows it later («다음 지역 만들어 줘» → build_places{add}). Only when the user explicitly asks for a big, long or full game send scale:"full" and list ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 places.`,
     `- In write_blueprint list places:[{name, kind, from?}] — ${MVP_PLACES.min} to ${MVP_PLACES.max} places (mvp) or ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 (full), at least ${Math.min(MVP_PLACES.min, minDistinct)} (mvp) or ${minDistinct} (full) different kinds, no kind more than ${MAX_SAME_KIND} times. The first place is where the game starts; each later place is entered from «from» (default: the place listed before it); an indoor place hangs off a door of its «from» place. Spread the steps over at least ${MVP_PLACES.min} places (mvp) or ${MIN_STEP_PLACES} (full).`,
     ...(world.staticOutdoor
-      ? [
-        `- Outdoor maps in ${world.name} MUST be authored uniquely (static outdoor snapshots are disabled for build_places so every Joseon game gets a distinct map): for each outdoor place in places[], call make_place({spec:{type:"village"|"street", name, style:"joseon"}}) first to receive the 28-autotile / 580-kit catalog & reference layout patterns, then call make_place again with spec.villageCanvas to build your own curved roads, rivers, walls, hanok clusters, ports, temples, or hunting grounds.`,
-        `- After your outdoor maps stand, call build_places once to create and auto-link the indoor rooms (${indoor.map((k) => k.id).join(" · ")}) onto the doors of your authored outdoor maps. Use a static spec.preset ONLY if the user explicitly asks to load that exact reference map (e.g. Gungnae-seong).`,
-      ]
+      ? world.id === "joseon_baram"
+        ? [
+          `- Outdoor maps in ${world.name} MUST be authored uniquely (static outdoor snapshots are disabled for build_places so every Joseon game gets a distinct map): for each outdoor place in places[], call make_place({spec:{type:"village"|"street", name, style:"joseon"}}) first to receive the 28-autotile / 580-kit catalog & reference layout patterns, then call make_place again with spec.villageCanvas to build your own curved roads, rivers, walls, hanok clusters, ports, temples, or hunting grounds.`,
+          `- After your outdoor maps stand, call build_places once to create and auto-link the indoor rooms (${indoor.map((k) => k.id).join(" · ")}) onto the doors of your authored outdoor maps. Use a static spec.preset ONLY if the user explicitly asks to load that exact reference map (e.g. Gungnae-seong).`,
+        ]
+        : [
+          `- Outdoor maps in ${world.name} MUST be authored uniquely with spec.villageCanvas: for each outdoor place in places[], call make_place({spec:{type:"village"|"street", name, style:"${world.id}"}}) first to receive the full autotile & modular kit catalog, then call make_place again with spec.villageCanvas to lay out roads, cliffs, rivers, plazas, villages, shrines, or caves directly.`,
+          `- After your outdoor maps stand, call build_places once to create and auto-link the indoor rooms (${indoor.map((k) => k.id).join(" · ")}) onto the doors of your authored outdoor maps.`,
+        ]
       : [
         `- For unique, prompt-tailored outdoor maps in this world (recommended — avoids repetitive fixed templates): call make_place({spec:{type:"village"|"street", name, style:"${world.id}"}}) to receive this chipset's exact terrain/kit catalog, then call make_place again with spec.villageCanvas to author your own curved roads, water, plazas, walls and buildings directly!`,
         `- Or call build_places once to scaffold remaining blueprint places and auto-link doors/roads${world.composer ? " (any outdoor place you already authored with make_place + spec.villageCanvas is kept as-is, and indoor rooms hang off its doors)" : " (to design a village, dungeon or interior yourself, call make_place with the same name first — build_places builds whatever is still missing)"}. To add a place later: build_places{add:[{name, kind, from}]} or make_place with style:"${world.id}" + spec.villageCanvas.`,

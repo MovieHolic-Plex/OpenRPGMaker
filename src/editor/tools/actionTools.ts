@@ -37,6 +37,10 @@ const actionProfileSchema: JsonSchema = {
     knockbackResist: { type: "number" },
     attack: actionAttackSchema,
     extraAttacks: { type: "array", maxItems: 3, items: actionAttackSchema, description: "attack에 더해 번갈아 쓰는 공격(최대 3개). 쓸 수 있는 공격이 여럿이면 직전 공격 다음 것부터 돈다. 한 몬스터가 근접+돌진+원거리를 섞거나, 반피 이하에서 패턴이 바뀌게 할 때 쓴다." },
+    boss: { type: "boolean", description: "보스 여부(상단 보스 체력/강인도 바 및 페이즈 전환 활성)." },
+    bossTitle: { type: "string", description: "상단 보스 바 칭호(예: 고대 유적의 수호자)." },
+    maxPoise: { type: "integer", description: "보스 최대 강인도(10..9999). 0 도달 시 3.4초 BREAK 그로기(받는 피해 1.6배)." },
+    phaseThresholds: { type: "array", items: { type: "integer" }, maxItems: 4, description: "페이즈 전환 체력 비율(%, 예: [65, 30])." },
   },
 };
 
@@ -60,6 +64,8 @@ const setActionCombat: ToolDefinition = {
       hearts: { type: "boolean" },
       stamina: { type: "boolean" },
       enemyHpBars: enemyHpBarsSchema,
+      arenaClearSwitchId: { type: "string", description: "mapId 지정 시, 해당 맵의 액션 적이 전멸했을 때 자동으로 켤 스위치 ID." },
+      arenaClearBannerText: { type: "string", description: "아레나 전멸 배너 문구." },
     },
     required: ["enabled"],
   },
@@ -88,6 +94,14 @@ const setActionCombat: ToolDefinition = {
     let mapNote = "";
     if (map) {
       map.actionCombat = args.enabled === true;
+      if (typeof args.arenaClearSwitchId === "string" && args.arenaClearSwitchId.trim().length > 0) {
+        map.actionArena = {
+          onClearSwitchId: args.arenaClearSwitchId.trim(),
+          ...(typeof args.arenaClearBannerText === "string" && args.arenaClearBannerText.trim().length > 0
+            ? { clearBannerText: args.arenaClearBannerText.trim() }
+            : {}),
+        };
+      }
       mapNote = `, 맵 '${map.name}' 액션 전투 ${map.actionCombat ? "옵트인" : "옵트아웃"}`;
     }
     return {
@@ -193,6 +207,20 @@ const makeActionEnemy: ToolDefinition = {
         },
         required: ["mapId", "area"],
       },
+      eventPlacement: {
+        type: "object",
+        description: "FieldSpawn 우회 없이 고정 좌표에 일반 맵 이벤트 적/보스(EventPage.actionEnemy)를 직접 배치한다.",
+        properties: {
+          mapId: { type: "string" },
+          x: { type: "integer" },
+          y: { type: "integer" },
+          eventId: { type: "string" },
+          boss: { type: "boolean" },
+          onDefeatSwitchId: { type: "string" },
+          onDefeatSelfSwitch: { type: "string", enum: ["A", "B", "C", "D"] },
+        },
+        required: ["mapId", "x", "y"],
+      },
     },
     required: ["enemyId", "actionProfile"],
   },
@@ -274,9 +302,81 @@ const makeActionEnemy: ToolDefinition = {
     const enemyIndex = draft.database.enemies.findIndex((entry) => entry.id === enemy.id);
     if (enemyIndex >= 0) draft.database.enemies[enemyIndex] = enemy;
     else draft.database.enemies.push(enemy);
+
+    const placement = args.eventPlacement as Record<string, unknown> | undefined;
+    let placedEventId: string | undefined;
+    if (placement && typeof placement === "object" && !Array.isArray(placement)) {
+      const map = requireMap(draft, placement.mapId as string);
+      const px = Math.trunc(placement.x as number);
+      const py = Math.trunc(placement.y as number);
+      if (px < 0 || py < 0 || px >= map.width || py >= map.height) {
+        throw new ToolError(`eventPlacement 좌표(${px},${py})가 맵 범위를 벗어납니다.`, { code: "out-of-bounds" });
+      }
+      const evId = typeof placement.eventId === "string" && placement.eventId.trim().length > 0
+        ? placement.eventId.trim()
+        : `ev_action_${enemy.id}_${px}_${py}`;
+      const selfSw = (placement.onDefeatSelfSwitch as "A" | "B" | "C" | "D" | undefined) ?? "A";
+      const isBoss = placement.boss === true || enemy.actionProfile?.boss === true;
+      const graphicSprite = { type: "bundled" as const, id: "tex_easyrpg_charset_monster1" };
+      const combatPage: import("@/project/types").EventPage = {
+        id: `${evId}_p1`,
+        name: isBoss ? "보스 교전" : "액션 적 교전",
+        conditions: [],
+        graphic: { sprite: graphicSprite, direction: "down", pattern: 1, ...(isBoss ? { scale: 1.35, scaleMode: "manual" as const } : {}) },
+        trigger: { kind: "action" },
+        priority: "same",
+        ...(isBoss ? { footprint: { width: 2, height: 2 }, passRows: 1 } : {}),
+        actionEnemy: {
+          enemyId: enemy.id,
+          ...(isBoss ? { boss: true } : {}),
+          onDefeatSelfSwitch: selfSw,
+          ...(typeof placement.onDefeatSwitchId === "string" && placement.onDefeatSwitchId.length > 0
+            ? { onDefeatSwitchId: placement.onDefeatSwitchId }
+            : {}),
+        },
+        movement: { type: "approach", speed: isBoss ? 3 : 4, frequency: 5, sightRange: enemy.actionProfile?.aggroRange ?? 7 },
+        commands: [],
+      };
+      const defeatedPage: import("@/project/types").EventPage = {
+        id: `${evId}_p2`,
+        name: "처치됨",
+        conditions: [{ kind: "selfSwitch", key: selfSw, value: true }],
+        graphic: { transparent: true },
+        trigger: { kind: "action" },
+        priority: "below",
+        overlapForbidden: false,
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [],
+      };
+      const newEvent: import("@/project/types").GameEvent = {
+        id: evId,
+        name: enemy.name,
+        x: px,
+        y: py,
+        trigger: { kind: "action" },
+        commands: [],
+        pages: [combatPage, defeatedPage],
+      };
+      const existingEvIdx = map.events.findIndex((entry) => entry.id === evId);
+      if (existingEvIdx >= 0) map.events[existingEvIdx] = newEvent;
+      else map.events.push(newEvent);
+      placedEventId = evId;
+      notes.push(`맵 '${map.name}' (${px},${py})에 직접 이벤트 ${isBoss ? "보스" : "적"} '${evId}' 배치`);
+      if (map.actionCombat !== true) {
+        map.actionCombat = true;
+      }
+      if (draft.system.actionCombat?.enabled !== true) {
+        draft.system.actionCombat = normalizeActionCombatConfig({
+          ...(draft.system.actionCombat ?? {}),
+          enabled: true,
+          hud: { stamina: true, ...(draft.system.actionCombat?.hud ?? {}) },
+        });
+      }
+    }
+
     return {
       summary: notes.join(" / "),
-      data: { enemyId: enemy.id, actionProfile: enemy.actionProfile ?? null, ...spawnChange },
+      data: { enemyId: enemy.id, actionProfile: enemy.actionProfile ?? null, ...spawnChange, ...(placedEventId ? { placedEventId } : {}) },
       ...(warnings.length > 0 ? { warnings } : {}),
     };
   },

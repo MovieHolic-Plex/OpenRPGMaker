@@ -6,6 +6,210 @@
 
 <!-- releases -->
 
+## 0.564.0 — 2026-12-09
+
+### 주요 변경
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
+### 기능
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
+## 0.563.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
+### 기능
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
+## 0.562.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
+## 0.561.0 — 2026-12-09
+
+### 주요 변경
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
+### 기능
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
+## 0.560.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+### 기능
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+## 0.559.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+## 0.558.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+## 0.557.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 16 Web GPT 5x4 battle sheets and Monster9-10 field sprites for 4 genres (#5836) (`ff2769a`)
+
+</details>
+
+## 0.557.0 — 2026-12-08
+
+### 주요 변경
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+### 기능
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J10–J12 (300 sprites, 3 store packs, strict append-only bake) (#5835) (`4131720`)
+
+</details>
+
+## 0.556.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+
+### 수정
+
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+## 0.555.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+### 기능
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+## 0.554.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
+### 기능
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+
+### 수정
+
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
+## 0.553.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J07–J09 (300 sprites, 3 store packs, strict append-only bake) (#5829) (`3e8ded1`)
+
+</details>
+
+## 0.553.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r019 46종 (적대적 VQA 통과) (#5827) (`bcb22ae`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r019 46종 (적대적 VQA 통과) (#5827) (`bcb22ae`)
+
+## 0.552.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r018 41종 (적대적 VQA 통과) (#5826) (`3b1d911`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r018 41종 (적대적 VQA 통과) (#5826) (`3b1d911`)
+
+## 0.551.1 — 2026-12-08
+
+### 주요 변경
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
+### 수정
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
+## 0.551.0 — 2026-12-08
+
+### 주요 변경
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+### 기능
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **css** — update css-winners baseline after #5823 (#5824) (`24c8209`)
+
+</details>
+
 ## 0.550.1 — 2026-12-08
 
 <details>

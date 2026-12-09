@@ -1,0 +1,231 @@
+[
+  {
+    "slug": "anim-campfire-cookpot",
+    "name": "야영 모닥불과 끓는 요리솥",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 7,
+    "mode": "landmark",
+    "og": "front_prop",
+    "tags": [
+      "야영",
+      "모닥불",
+      "요리솥",
+      "불",
+      "연기",
+      "애니메이션"
+    ],
+    "file": "anim-campfire-cookpot.png"
+  },
+  {
+    "slug": "anim-sheikah-blue-brazier",
+    "name": "시커 푸른 고대 불꽃 화로",
+    "width_tiles": 1,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 8,
+    "mode": "tall_1w",
+    "og": "front_prop",
+    "tags": [
+      "시커",
+      "푸른불꽃",
+      "화로",
+      "고대",
+      "퍼즐",
+      "애니메이션"
+    ],
+    "file": "anim-sheikah-blue-brazier.png"
+  },
+  {
+    "slug": "anim-royal-wall-torch",
+    "name": "하이랄 왕궁 금장 벽걸이 횃불",
+    "width_tiles": 1,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 8,
+    "mode": "tall_1w",
+    "og": "front_prop",
+    "tags": [
+      "왕궁",
+      "횃불",
+      "조명",
+      "불",
+      "벽걸이",
+      "애니메이션"
+    ],
+    "file": "anim-royal-wall-torch.png"
+  },
+  {
+    "slug": "anim-waterfall-cascade",
+    "name": "청록 절벽 폭포와 물보라 소",
+    "width_tiles": 2,
+    "height_tiles": 3,
+    "frames": 4,
+    "fps": 9,
+    "mode": "landmark",
+    "og": "structure",
+    "tags": [
+      "폭포",
+      "물",
+      "절벽",
+      "물보라",
+      "자연",
+      "애니메이션"
+    ],
+    "file": "anim-waterfall-cascade.png"
+  },
+  {
+    "slug": "anim-crystal-water-shimmer",
+    "name": "맑은 수면 윤슬 반짝임 오버레이",
+    "width_tiles": 1,
+    "height_tiles": 1,
+    "frames": 4,
+    "fps": 5,
+    "mode": "flat",
+    "og": "terrain",
+    "tags": [
+      "물",
+      "윤슬",
+      "물결",
+      "오버레이",
+      "자연",
+      "애니메이션"
+    ],
+    "file": "anim-crystal-water-shimmer.png"
+  },
+  {
+    "slug": "anim-lava-bubble-vent",
+    "name": "화산 용암 기포 분출구",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 6,
+    "mode": "landmark",
+    "og": "terrain",
+    "tags": [
+      "화산",
+      "용암",
+      "고론",
+      "분화구",
+      "위험",
+      "애니메이션"
+    ],
+    "file": "anim-lava-bubble-vent.png"
+  },
+  {
+    "slug": "anim-hotspring-steam",
+    "name": "온천 수증기 김 피어오름 오버레이",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 5,
+    "mode": "overhang_all",
+    "og": "organic",
+    "tags": [
+      "온천",
+      "수증기",
+      "안개",
+      "오버레이",
+      "자연",
+      "애니메이션"
+    ],
+    "file": "anim-hotspring-steam.png"
+  },
+  {
+    "slug": "anim-fairy-motes",
+    "name": "숲의 요정 반딧불이 선회 오버레이",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 6,
+    "fps": 7,
+    "mode": "overhang_all",
+    "og": "organic",
+    "tags": [
+      "요정",
+      "반딧불이",
+      "신성",
+      "숲",
+      "오버레이",
+      "애니메이션"
+    ],
+    "file": "anim-fairy-motes.png"
+  },
+  {
+    "slug": "anim-korok-petal-swirl",
+    "name": "코록 숲 벚꽃잎·나뭇잎 산들바람 소용돌이",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 6,
+    "fps": 7,
+    "mode": "overhang_all",
+    "og": "organic",
+    "tags": [
+      "코록",
+      "벚꽃",
+      "나뭇잎",
+      "바람",
+      "숲",
+      "오버레이",
+      "애니메이션"
+    ],
+    "file": "anim-korok-petal-swirl.png"
+  },
+  {
+    "slug": "anim-malice-eye-pulse",
+    "name": "재앙의 원념 눈알 맥동·깜빡임",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 6,
+    "mode": "landmark",
+    "og": "organic",
+    "tags": [
+      "원념",
+      "재앙",
+      "눈알",
+      "기믹",
+      "위험",
+      "애니메이션"
+    ],
+    "file": "anim-malice-eye-pulse.png"
+  },
+  {
+    "slug": "anim-windmill-blades",
+    "name": "하테노 목조·캔버스 풍차 날개 회전",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 4,
+    "fps": 6,
+    "mode": "overhang_all",
+    "og": "structure",
+    "tags": [
+      "풍차",
+      "하테노",
+      "마을",
+      "회전",
+      "건물",
+      "애니메이션"
+    ],
+    "file": "anim-windmill-blades.png"
+  },
+  {
+    "slug": "anim-shrine-teleporter-pad",
+    "name": "시커 고대 워프 트래블 메달리온 발판",
+    "width_tiles": 2,
+    "height_tiles": 2,
+    "frames": 6,
+    "fps": 8,
+    "mode": "flat",
+    "og": "structure",
+    "tags": [
+      "시커",
+      "워프",
+      "사당",
+      "룬",
+      "발판",
+      "애니메이션"
+    ],
+    "file": "anim-shrine-teleporter-pad.png"
+  }
+]

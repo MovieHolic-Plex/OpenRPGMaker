@@ -1,0 +1,483 @@
+{
+  "kit": "rito",
+  "theme": "wild_frontier",
+  "palette": "fable-city.json",
+  "tileSize": 16,
+  "unique_tiles_16x16": 63,
+  "parts": [
+    {
+      "id": "roof_cedar_l",
+      "file": "parts/roof_cedar_l.png",
+      "role": "roof_left",
+      "width_tiles": 2,
+      "height_tiles": 2,
+      "width": 2,
+      "height": 2,
+      "widthPx": 32,
+      "heightPx": 32,
+      "description": "3/4 알파인 삼나무 너와·직조 방풍천 지붕 좌측"
+    },
+    {
+      "id": "roof_cedar_mA",
+      "file": "parts/roof_cedar_mA.png",
+      "role": "roof_mid",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "알파인 삼나무 너와·직조 방풍천 지붕 중앙 A"
+    },
+    {
+      "id": "roof_cedar_mB",
+      "file": "parts/roof_cedar_mB.png",
+      "role": "roof_mid",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "깃털 용마루 조각 삼나무·방풍천 지붕 중앙 B"
+    },
+    {
+      "id": "roof_cedar_r",
+      "file": "parts/roof_cedar_r.png",
+      "role": "roof_right",
+      "width_tiles": 2,
+      "height_tiles": 2,
+      "width": 2,
+      "height": 2,
+      "widthPx": 32,
+      "heightPx": 32,
+      "description": "3/4 알파인 삼나무 너와·직조 방풍천 지붕 우측"
+    },
+    {
+      "id": "crown_wing_finial",
+      "file": "parts/crown_wing_finial.png",
+      "role": "crown",
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "width": 3,
+      "height": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "리토 새날개 조각 상층 2단 박공 용마루 크라운"
+    },
+    {
+      "id": "gable_wind_front",
+      "file": "parts/gable_wind_front.png",
+      "role": "gable_front",
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "width": 3,
+      "height": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "`^` 골 결합부 + 리토 매 문장 날개형 박공 정면"
+    },
+    {
+      "id": "chimney_alpine",
+      "file": "parts/chimney_alpine.png",
+      "role": "chimney_topdown",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "설상 산돌 테두리·연기 구멍 화덕 굴뚝 (P9)"
+    },
+    {
+      "id": "wall_cedar_l",
+      "file": "parts/wall_cedar_l.png",
+      "role": "wall_left",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "둥근 삼나무 통나무·산돌 기단 좌측 외벽 (4px 인셋, P8)"
+    },
+    {
+      "id": "wall_cedar_mA",
+      "file": "parts/wall_cedar_mA.png",
+      "role": "wall_mid",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "둥근 삼나무 통나무·결속 기둥 중앙 외벽 A (0-인셋, P8)"
+    },
+    {
+      "id": "wall_cedar_tapestry_mB",
+      "file": "parts/wall_cedar_tapestry_mB.png",
+      "role": "wall_mid",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "진홍·청록 리토 기하학 직조 태피스트리 통나무 외벽 B"
+    },
+    {
+      "id": "wall_cedar_r",
+      "file": "parts/wall_cedar_r.png",
+      "role": "wall_right",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "둥근 삼나무 통나무·산돌 기단 우측 외벽 (4px 인셋, P8)"
+    },
+    {
+      "id": "window_round_rito",
+      "file": "parts/window_round_rito.png",
+      "role": "window",
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "width": 1,
+      "height": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "따뜻한 벽난로 불빛의 원형 삼나무 창문"
+    },
+    {
+      "id": "portal_rito_curtain",
+      "file": "parts/portal_rito_curtain.png",
+      "role": "portal",
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "width": 3,
+      "height": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "영웅 스케일(22x27px 암실 개구부) 리토 직조 커튼 대문"
+    },
+    {
+      "id": "shop_fletching_canopy",
+      "file": "parts/shop_fletching_canopy.png",
+      "role": "arcade_bay",
+      "width_tiles": 2,
+      "height_tiles": 2,
+      "width": 2,
+      "height": 2,
+      "widthPx": 32,
+      "heightPx": 32,
+      "description": "직조 줄무늬 차양·활/화살통 간판·깃털 세공 발코니"
+    },
+    {
+      "id": "deck_cliff_l",
+      "file": "parts/deck_cliff_l.png",
+      "role": "porch_left",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "절벽 목조 데크·난간 & 완전 브레이스 필로티 좌측 (P8)"
+    },
+    {
+      "id": "deck_cliff_m",
+      "file": "parts/deck_cliff_m.png",
+      "role": "porch_mid",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "절벽 목조 데크·난간 & 완전 브레이스 필로티 중앙 (P3/P8)"
+    },
+    {
+      "id": "deck_cliff_r",
+      "file": "parts/deck_cliff_r.png",
+      "role": "porch_right",
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "width": 1,
+      "height": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "절벽 목조 데크·난간 & 완전 브레이스 필로티 우측 (P8)"
+    },
+    {
+      "id": "piloti_stilt_bay",
+      "file": "parts/piloti_stilt_bay.png",
+      "role": "piloti_bay",
+      "width_tiles": 2,
+      "height_tiles": 1,
+      "width": 2,
+      "height": 1,
+      "widthPx": 32,
+      "heightPx": 16,
+      "description": "산돌 주초석 브레이스 통나무 필로티 기둥 베이 (P6/P8)"
+    },
+    {
+      "id": "porch_column",
+      "file": "parts/porch_column.png",
+      "role": "porch_column",
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "width": 1,
+      "height": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "처마-데크 직결 전경 삼나무 통기둥 (41px 연속, P10/C5)"
+    },
+    {
+      "id": "stair_ramp_rito",
+      "file": "parts/stair_ramp_rito.png",
+      "role": "terrace_stair",
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "width": 3,
+      "height": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "오버바이트 목조 계단 램프 & 측면 필로티 지지대 (C6)"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "rito-elder-lodge",
+      "slug": "rito-elder-lodge",
+      "name": "리토 족장의 고산 절벽 대산장 (8×7)",
+      "label": "Rito Elder's Perched Lodge",
+      "width_tiles": 8,
+      "height_tiles": 7,
+      "width": 8,
+      "height": 7,
+      "widthPx": 128,
+      "heightPx": 112,
+      "door_tile": [
+        3,
+        4
+      ],
+      "door": [
+        3,
+        4,
+        1
+      ],
+      "file": "assembled/rito-elder-lodge.png",
+      "parts_used": [
+        "roof_cedar_l",
+        "roof_cedar_mA",
+        "roof_cedar_mB",
+        "roof_cedar_r",
+        "chimney_alpine",
+        "crown_wing_finial",
+        "gable_wind_front",
+        "wall_cedar_l",
+        "wall_cedar_tapestry_mB",
+        "portal_rito_curtain",
+        "wall_cedar_mA",
+        "window_round_rito",
+        "wall_cedar_r",
+        "deck_cliff_l",
+        "deck_cliff_m",
+        "deck_cliff_r",
+        "porch_column",
+        "stair_ramp_rito"
+      ],
+      "unique_tiles_16x16": 44,
+      "topology": "terrace_acropolis",
+      "openCellRatio": 0.393,
+      "tags": [
+        "rito",
+        "alpine",
+        "elder-lodge",
+        "cliff-deck",
+        "piloti",
+        "building-gen"
+      ],
+      "description": "새날개 조각 2단 박공 지붕과 화덕 굴뚝, 모든 기둥이 산돌 주초 필로티로 지지되는 감싸는 절벽 목조 데크와 중앙 계단을 갖춘 리토 족장의 대산장."
+    },
+    {
+      "id": "rito-inn-perch",
+      "slug": "rito-inn-perch",
+      "name": "리토 제비 둥지 고산 여관 (7×6)",
+      "label": "Swallow's Roost Alpine Inn",
+      "width_tiles": 7,
+      "height_tiles": 6,
+      "width": 7,
+      "height": 6,
+      "widthPx": 112,
+      "heightPx": 96,
+      "door_tile": [
+        4,
+        4
+      ],
+      "door": [
+        4,
+        4,
+        1
+      ],
+      "file": "assembled/rito-inn-perch.png",
+      "parts_used": [
+        "roof_cedar_l",
+        "roof_cedar_r",
+        "chimney_alpine",
+        "wall_cedar_l",
+        "wall_cedar_tapestry_mB",
+        "wall_cedar_mA",
+        "window_round_rito",
+        "deck_cliff_l",
+        "deck_cliff_m",
+        "porch_column",
+        "roof_cedar_mA",
+        "roof_cedar_mB",
+        "gable_wind_front",
+        "portal_rito_curtain",
+        "wall_cedar_r",
+        "piloti_stilt_bay",
+        "deck_cliff_r",
+        "stair_ramp_rito"
+      ],
+      "unique_tiles_16x16": 36,
+      "topology": "asymmetric_tower_l",
+      "openCellRatio": 0.357,
+      "tags": [
+        "rito",
+        "alpine",
+        "inn",
+        "swallows-roost",
+        "l-wing",
+        "piloti",
+        "building-gen"
+      ],
+      "description": "박공 L자 현관 날개와 진홍·청록 직조 태피스트리, 따뜻한 원형 창문과 튼튼한 주초 필로티 목조 베란다를 갖춘 제비 둥지 여관."
+    },
+    {
+      "id": "rito-fletching-shop",
+      "slug": "rito-fletching-shop",
+      "name": "리토 매의 날개 활·깃털 공방 상점 (6×6)",
+      "label": "Slippery Falcon Fletching Shop",
+      "width_tiles": 6,
+      "height_tiles": 6,
+      "width": 6,
+      "height": 6,
+      "widthPx": 96,
+      "heightPx": 96,
+      "door_tile": [
+        3,
+        3
+      ],
+      "door": [
+        3,
+        3,
+        1
+      ],
+      "file": "assembled/rito-fletching-shop.png",
+      "parts_used": [
+        "roof_cedar_l",
+        "roof_cedar_r",
+        "shop_fletching_canopy",
+        "portal_rito_curtain",
+        "wall_cedar_r",
+        "deck_cliff_l",
+        "deck_cliff_m",
+        "deck_cliff_r",
+        "porch_column",
+        "stair_ramp_rito"
+      ],
+      "unique_tiles_16x16": 30,
+      "topology": "arcade_hall",
+      "openCellRatio": 0.417,
+      "tags": [
+        "rito",
+        "alpine",
+        "shop",
+        "fletching",
+        "archery",
+        "awning",
+        "piloti",
+        "building-gen"
+      ],
+      "description": "측면 발코니 데크 위 화려한 직조 차양과 활·화살통 문장 간판, 튼튼한 통나무 기둥과 넓은 출입문을 갖춘 리토 활·깃털 공방."
+    },
+    {
+      "id": "rito-cliff-cabin",
+      "slug": "rito-cliff-cabin",
+      "name": "리토 절벽 통나무·방풍천 산장 오두막 (5×5)",
+      "label": "Rito Perched Cliff Cabin",
+      "width_tiles": 5,
+      "height_tiles": 5,
+      "width": 5,
+      "height": 5,
+      "widthPx": 80,
+      "heightPx": 80,
+      "door_tile": [
+        2,
+        3
+      ],
+      "door": [
+        2,
+        3,
+        1
+      ],
+      "file": "assembled/rito-cliff-cabin.png",
+      "parts_used": [
+        "roof_cedar_l",
+        "roof_cedar_r",
+        "chimney_alpine",
+        "wall_cedar_l",
+        "portal_rito_curtain",
+        "deck_cliff_l",
+        "deck_cliff_r",
+        "stair_ramp_rito"
+      ],
+      "unique_tiles_16x16": 22,
+      "topology": "cruciform_portico",
+      "openCellRatio": 0.48,
+      "tags": [
+        "rito",
+        "alpine",
+        "cabin",
+        "house",
+        "chimney",
+        "piloti",
+        "building-gen"
+      ],
+      "description": "깃털 마루가 솟은 가파른 삼나무·방풍천 지붕과 산돌 굴뚝, 모든 칸이 필로티로 받쳐진 절벽 데크와 목조 계단을 갖춘 리토 오두막."
+    }
+  ],
+  "deduplication": {
+    "totalGridCells": 159,
+    "nonEmpty16x16Cells": 141,
+    "unique16x16Tiles": 63,
+    "unique_tiles_16x16": 63,
+    "dedupSavedCells": 78,
+    "dedupSavingsPct": 55.3,
+    "perBuilding": {
+      "rito-elder-lodge": {
+        "gridCells": 56,
+        "nonEmptyCells": 48,
+        "uniqueCellsWithinBuilding": 44
+      },
+      "rito-inn-perch": {
+        "gridCells": 42,
+        "nonEmptyCells": 39,
+        "uniqueCellsWithinBuilding": 36
+      },
+      "rito-fletching-shop": {
+        "gridCells": 36,
+        "nonEmptyCells": 32,
+        "uniqueCellsWithinBuilding": 30
+      },
+      "rito-cliff-cabin": {
+        "gridCells": 25,
+        "nonEmptyCells": 22,
+        "uniqueCellsWithinBuilding": 22
+      }
+    }
+  }
+}

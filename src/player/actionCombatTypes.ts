@@ -1,9 +1,11 @@
 import type Phaser from "phaser";
 import type { AttackBufferState } from "@/battle/action/attackWindow";
+import type { BossRuntimeState } from "@/battle/action/bossPhase";
+import type { ComboTrackerState } from "@/battle/action/weaponArchetypes";
 import type { ResolvedActionCombatConfig } from "@/project/actionCombat";
 import type { ResolvedFactionTable } from "@/project/factions";
 import type { FactionStanceOverrides } from "@/project/factionRuntime";
-import type { CharacterFootprint, EnemyActionAttack } from "@/project/types";
+import type { CharacterFootprint, EnemyActionAttack, EventPageActionEnemy } from "@/project/types";
 import type { FieldSpawnRuntimeState } from "@/player/fieldSpawns";
 
 // "stagger" = 피겪 경직. 진행 중이던 선딜/돌진을 끊고 짧게 허점을 여는다(src/battle/action/stagger.ts).
@@ -35,6 +37,7 @@ export interface ActionProjectile {
   readonly flightHeight: number;
   readonly speedTilesPerMs: number;
   readonly damage: number;
+  readonly color: number;
   readonly elementId: string | undefined;
   traveledTiles: number;
   readonly maxRangeTiles: number;
@@ -44,6 +47,12 @@ export interface ActionProjectile {
 export interface ActionEnemyState {
   readonly eventId: string;
   readonly enemyId: string;
+  readonly enemyName?: string;
+  /** 스폰에서 나왔는가("spawn"), 일반 맵 이벤트 페이지에서 직접 바인딩됐는가("event"). */
+  readonly sourceKind?: "spawn" | "event";
+  readonly eventPageId?: string;
+  readonly eventBinding?: EventPageActionEnemy;
+  readonly bossState?: BossRuntimeState;
   /**
    * 적의 몸 크기. 전투 판정 전부(접촉·스윙·투사체·대시·점유)가 이 발자국의 **몸 사각**을 쓴다.
    * 발자국 없는 적은 1x1 이라 모든 판정이 앵커 한 칸으로 환원된다(항등).
@@ -89,6 +98,8 @@ export interface ActionEnemyState {
   /** 보복 래치 대상과 남은 시간. 태도와 무관하게 이 대상을 우선한다. */
   forcedTargetId?: string;
   forcedTargetMs: number;
+  /** 패링/강타 그로기 남은 시간(ms). 0보다 크면 받는 피해가 1.35배로 증폭된다. */
+  groggyMs?: number;
 }
 
 export interface ActionCombatSceneState {
@@ -102,13 +113,23 @@ export interface ActionCombatSceneState {
   playerIframesMs: number;
   /** 회피 성공으로 열린 단하한 무적 창의 남은 시간. */
   dodgeIframesMs: number;
+  /** 버스트 회피 롤 이동 가속 남은 시간(ms). */
+  dodgeRollMs: number;
   playerFlashMs: number;
   swingCooldownMs: number;
+  /** 무기 아키타입별 연타 콤보 상태. */
+  combo: ComboTrackerState;
   /** 쿨다운 중 눌린 공격을 기록하는 입력 버퍼 규칙 상태. */
   attackBuffer: AttackBufferState;
   stamina: number;
   /** 이번 프레임 홀드 가드가 서 있는가. */
   guarding: boolean;
+  /** 가드 키를 새로 누른 뒤 경과한 시간(ms). 떼면 -1. 저스트 가드(패링) 판정용. */
+  guardHeldMs: number;
+  /** 패링·극한 회피 성공으로 열린 카운터 강화 남은 시간(ms). */
+  counterEmpowerMs: number;
+  /** 방패 패링 섬광 연출 남은 시간(ms). */
+  parryFlashMs: number;
   /** 가드 중 피해 배수(1 = 감소 없음). */
   guardMultiplier: number;
   /** 배운 액션 스킬을 숬서대로 추린 슬롯. */
@@ -116,27 +137,54 @@ export interface ActionCombatSceneState {
   /** 현재 출려로 캐스트하는 슬롯 인덱스. */
   activeSkillSlot: number;
   /** 홀드 차지 중인 액션 스킬(chargeTiers 가 있는 슬롯). 떼는 순간 배율을 정해 발동한다. */
-  skillCharge?: { skillId: string; heldMs?: number };
+  skillCharge?: { skillId: string; actorId?: string; heldMs?: number };
+  /** 처치 스위치 없이도 활성 페이지가 유지되는 동안 같은 이벤트 페이지가 무한 부활하지 않게 막는 집합. */
+  defeatedEventPages?: Set<string>;
   hitstopMs: number;
   fieldSpawnRuntime?: FieldSpawnRuntimeState;
   barsGraphics?: Phaser.GameObjects.Graphics;
+  projectileGraphics?: Phaser.GameObjects.Graphics;
+  /** 아레나 전멸 판정용: 이번 맵에서 적대 액션 적이 최소 1마리 이상 존재했는가. */
+  arenaHadHostiles?: boolean;
+  arenaCleared?: boolean;
+  arenaBannerMs?: number;
+  arenaBannerText?: string;
   hud?: { update(model: ActionHudModel): void; destroy(): void; setHpVisible(visible: boolean): void };
   lastHudSignature: string;
   /** 동료(system.actionCombat.allies)마다 남은 공격 쿨다운. 동료가 처음 휘두를 때 만든다. */
   allyCooldowns?: Map<string, number>;
 }
 
-export interface ActionHudModel {
-  readonly weaponName?: string;
+export interface ActionBossHudModel {
+  readonly name: string;
+  readonly title?: string;
+  readonly phase: number;
   readonly hp: number;
   readonly maxHp: number;
+  readonly poise: number;
+  readonly maxPoise: number;
+  readonly brokenMs: number;
+  readonly thresholds: readonly number[];
+}
+
+export interface ActionHudModel {
+  readonly weaponName?: string;
+  readonly comboLabel?: string;
+  readonly counterReady?: boolean;
+  readonly hp: number;
+  readonly maxHp: number;
+  readonly mp?: number;
+  readonly maxMp?: number;
   readonly stamina: number;
   readonly staminaMax: number;
   readonly showStamina: boolean;
   /** 슬롯에 올라은 액션 스킬 이름(표시용). */
   readonly skillSlotNames: readonly string[];
+  readonly skillCooldownRatio?: number;
   readonly activeSkillSlot: number;
   readonly guarding: boolean;
+  readonly boss?: ActionBossHudModel;
+  readonly bannerText?: string;
 }
 
 export const ACTION_STAMINA_MAX = 100;

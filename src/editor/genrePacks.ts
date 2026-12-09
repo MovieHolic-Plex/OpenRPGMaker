@@ -423,11 +423,17 @@ function requirementConfigured(project: Project, kind: GenrePackRequirementKind)
     case "system-action-combat": return project.system.actionCombat?.enabled === true;
     case "action-map": return Object.values(project.maps).some((map) => isActionCombatMap(project, map));
     case "action-spawn": return Object.values(project.maps).some((map) => isActionCombatMap(project, map)
-      && (map.fieldSpawns ?? []).some((spawn) => {
-        const troop = project.database.troops.find((entry) => entry.id === spawn.troopId);
-        const enemyId = troop?.members?.[0]?.enemyId ?? troop?.enemyIds[0];
-        return project.database.enemies.some((enemy) => enemy.id === enemyId && enemy.actionProfile !== undefined);
-      }));
+      && (
+        (map.fieldSpawns ?? []).some((spawn) => {
+          const troop = project.database.troops.find((entry) => entry.id === spawn.troopId);
+          const enemyId = troop?.members?.[0]?.enemyId ?? troop?.enemyIds[0];
+          return project.database.enemies.some((enemy) => enemy.id === enemyId && enemy.actionProfile !== undefined);
+        })
+        || map.events.some((ev) => (ev.pages ?? []).some((page) =>
+          page.actionEnemy !== undefined
+          && project.database.enemies.some((enemy) => enemy.id === page.actionEnemy?.enemyId && enemy.actionProfile !== undefined)
+        ))
+      ));
     case "system-monster-collection": return project.system.monsterCollection === true || (project.system.monsterCollection === false && (project.system.monsterBattleParty === true || project.system.battleParty === "monsters"));
   }
 }

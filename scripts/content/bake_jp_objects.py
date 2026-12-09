@@ -40,7 +40,7 @@ TS_PATH = ROOT / "src" / "assets" / "jpCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "jpCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "jp-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-jp-objects-j04-j06-2026-12-08"
+WAIVER_BATCH_ID = "owner-jp-objects-j19-j20-2026-12-09"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
 
@@ -58,6 +58,86 @@ DECAL_IDS: set[str] = {
     "jp-j05-tidepool-starfish",
     "jp-j05-submerged-rail",
     "jp-j06-onsen-stone-bridge",
+    "jp-j07-stepping-stones-p",
+    "jp-j07-stepping-slab-ent",
+    "jp-j07-tatami-mat-spare",
+    "jp-j07-rotted-tatami-hl",
+    "jp-j07-drum-bridge-red",
+    "jp-j08-rooftop-drain-pdl",
+    "jp-j08-stair-13th-decal",
+    "jp-j08-sakura-petals-fl",
+    "jp-j09-pool-lane-divider",
+    "jp-j09-pool-footbath-dip",
+    "jp-j09-sandpit-longjump",
+    "jp-j09-tug-of-war-rope",
+    "jp-j10-gacha-floor-mat",
+    "jp-j10-maid-check-carpet",
+    "jp-j10-akiba-manhole-cvr",
+    "jp-j11-scramble-zebra-dc",
+    "jp-j11-wet-neon-puddle",
+    "jp-j11-disco-floor-light",
+    "jp-j11-bowling-gutter-dc",
+    "jp-j11-subway-vent-grate",
+    "jp-j11-rooftop-helipad-h",
+    "jp-j12-brick-arcade-tile",
+    "jp-j12-kissaten-check-flr",
+    "jp-j12-hopscotch-chalk-d",
+    "jp-j12-park-sandbox-toy",
+    "jp-j13-grease-floor-mat",
+    "jp-j13-kitchen-drain-gr",
+    "jp-j14-konbini-entry-mt",
+    "jp-j14-konbini-wheel-st",
+    "jp-j14-konbini-wheel-dc",
+    "jp-j14-parking-flap-dc",
+    "jp-j14-road-manhole-jp",
+    "jp-j15-plat-tactile-ln",
+    "jp-j15-inaka-cracked-pl",
+    "jp-j15-train-floor-st",
+    "jp-j15-rail-track-str",
+    "jp-j15-rail-track-crs",
+    "jp-j15-guide-arrow-fl",
+    "jp-j15-crosswalk-st-d",
+    "jp-j16-oil-stain-floor",
+    "jp-j16-road-stop-mark",
+    "jp-j16-road-zebra-jp",
+    "jp-j16-asphalt-tire-sk",
+    "jp-j17-grave-petals-dc",
+    "jp-j17-salt-circle-dc",
+    "jp-j17-summon-chalk-dc",
+    "jp-j17-wet-footprint-dc",
+    "jp-j17-chalk-outline-dc",
+    "jp-j17-fog-wisp-decal",
+    "jp-j17-scattered-ofuda",
+    "jp-j17-black-sludge-dc",
+    "jp-j17-broken-glass-dc",
+    "jp-j18-exit8-tactile-t",
+    "jp-j18-exit8-puddle-r",
+    "jp-j18-exit8-tile-crk",
+    "jp-j18-hosp-tile-stn",
+    "jp-j18-hosp-broken-t",
+    "jp-j18-school-leaf-fl",
+    "jp-j18-ruin-rubble-dc",
+    "jp-j18-ruin-weeds-crk",
+    "jp-j18-ruin-puddle-oil",
+    "jp-j18-urbex-chalk-arw",
+    "jp-j19-house-gutter-dc",
+    "jp-j19-danchi-sand-dc",
+    "jp-j19-roji-drain-dc",
+    "jp-j19-apato-mat-dc",
+    "jp-j19-room-rug-dc",
+    "jp-j19-roof-puddle-dc",
+    "jp-j19-roof-drain-dc",
+    "jp-j19-yard-brick-dc",
+    "jp-j19-park-chalk-dc",
+    "jp-j20-sakura-petal-dc",
+    "jp-j20-clover-turf-dc",
+    "jp-j20-rain-puddle-dc",
+    "jp-j20-bamboo-shd-dc",
+    "jp-j20-pebble-str-dc",
+    "jp-j20-autumn-leaf-dc",
+    "jp-j20-acorn-pine-dc",
+    "jp-j20-snow-track-dc",
+    "jp-j20-frost-cobble-dc",
 }
 
 CAT_TAGS: dict[str, list[str]] = {
@@ -138,9 +218,9 @@ def solid_cells_for(it: dict) -> list[list[int]]:
         return [[x, y] for y in range(max(0, h - 2), h) for x in range(w)]
     if uc in ("tree-boulevard", "tree-sidewalk"):
         return [[w // 2, h - 1]]
-    # Torii / arches / noren doorways allow walking through center!
+    # Torii / arches / noren / open gates allow walking through center!
     sid = it["id"]
-    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren")):
+    if any(k in sid for k in ("torii", "chinowa-ring", "-arch", "noren", "wood-gate-kabuki", "school-gate-brick", "classroom-door-sign", "clubroom-door-sign", "ticket-gate-1w")):
         if w <= 2:
             return []
         return [[0, h - 1], [w - 1, h - 1]]

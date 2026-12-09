@@ -3,8 +3,10 @@
 // timeSystem/monsterCollection과 같은 패턴: 생략 시 레거시(턴제 라우팅) 유지.
 
 import { isEnemyAttackShape } from "@/battle/action/areaPattern";
+import { normalizePhaseThresholds } from "@/battle/action/bossPhase";
 import { MAX_ENEMY_KIT_EXTRA_ATTACKS } from "@/battle/action/enemyKit";
 import { GUARD_MAX_DAMAGE_REDUCTION_PERCENT } from "@/battle/action/guard";
+import { isActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { normalizeChargeTiers } from "@/battle/battleInputSequence";
 
 import type {
@@ -13,6 +15,7 @@ import type {
   ActionWeaponProfile,
   EnemyActionAttack,
   EnemyActionProfile,
+  EnemyRecord,
   GameMap,
   Project,
   SystemActionCombat,
@@ -95,6 +98,7 @@ export const DEFAULT_PROJECTILE_SPEED_TILES_PER_SEC = 6;
 export function normalizeActionWeaponProfile(profile: Partial<ActionWeaponProfile> | undefined): ActionWeaponProfile | undefined {
   if (!profile || typeof profile !== "object") return undefined;
   const out: ActionWeaponProfile = {};
+  if (isActionWeaponArchetype(profile.archetype)) out.archetype = profile.archetype;
   if (profile.swingRange !== undefined) out.swingRange = clampInt(profile.swingRange, 1, 5, 1);
   if (profile.swingCooldownMs !== undefined) out.swingCooldownMs = clampInt(profile.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS);
   if (profile.swingDamageBonus !== undefined) out.swingDamageBonus = clampInt(profile.swingDamageBonus, 0, 9999, 0);
@@ -158,6 +162,15 @@ export function normalizeEnemyActionProfile(profile: Partial<EnemyActionProfile>
     ? profile.extraAttacks.slice(0, MAX_ENEMY_KIT_EXTRA_ATTACKS).map((entry) => normalizeEnemyActionAttack(entry)).filter((entry): entry is EnemyActionAttack => entry !== undefined)
     : [];
   if (attack && extras.length > 0) out.extraAttacks = extras;
+  if (profile.boss === true) out.boss = true;
+  if (typeof profile.bossTitle === "string" && profile.bossTitle.trim().length > 0) {
+    out.bossTitle = profile.bossTitle.trim().slice(0, 64);
+  }
+  if (profile.maxPoise !== undefined) out.maxPoise = clampInt(profile.maxPoise, 10, 9999, 100);
+  if (Array.isArray(profile.phaseThresholds) && profile.phaseThresholds.length > 0) {
+    const thresholds = normalizePhaseThresholds(profile.phaseThresholds, false);
+    if (thresholds.length > 0) out.phaseThresholds = thresholds;
+  }
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
@@ -184,5 +197,108 @@ export function resolveActionCombatConfig(project: Project): ResolvedActionComba
     guardStaminaDrainPerSec: clampInt(raw?.guardStaminaDrainPerSec, 0, 100, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC),
     enemyHpBars: raw?.hud?.enemyHpBars ?? "damaged",
     fourWayMovement: raw?.fourWayMovement === true,
+  };
+}
+
+const RANGED_ENEMY_RE =
+  /(?:궁수|사수|석궁|총잡이|저격|마도|마법|리치|주술|위저드|마녀|밴시|요정|정령|사제|네크로|사령|눈알|주시자|archer|bow|crossbow|sniper|gunner|mage|wizard|witch|lich|warlock|necromancer|shaman|priest|banshee|wisp|fairy|caster|eye)/iu;
+const SWIFT_ENEMY_RE =
+  /(?:박쥐|늑대|멧돼지|표범|호랑이|벌|말벌|거미|전갈|도적|암살|자객|닌자|하피|와이번|사냥개|구울|bat|wolf|hound|boar|panther|tiger|bee|wasp|hornet|spider|scorpion|rogue|assassin|ninja|harpy|ghoul)/iu;
+const BOSS_TIER_ENEMY_RE =
+  /(?:드래곤|화룡|골룡|마왕|대군주|군주|거신|타이탄|히드라|베히모스|아크데몬|데스\s*나이트|기마왕|여왕|황제|보스|수호신|dragon|dracolich|overlord|archfiend|archdemon|titan|colossus|hydra|behemoth|emperor|queen|boss)/iu;
+
+/**
+ * 런타임 전용 적 액션 프로필 해석기.
+ * - 저작된 `record.actionProfile` 이 있으면(접촉 전용 `{ contactDamage }` 픽스처 포함) 100% 그대로 존중한다.
+ * - `record.actionProfile` 이 아예 없는 일반 DB 몬스터(기본 100여 종 슬라임·늑대·언데드·조선 요괴·드래곤 등)를
+ *   액션 맵(FieldSpawn 또는 EventPage.actionEnemy)에 배치했을 때만 이름·스탯·보스 여부에 맞는 실시간 패턴을 합성한다.
+ */
+export function resolveRuntimeEnemyActionProfile(
+  record: Pick<EnemyRecord, "id" | "name" | "level" | "stats" | "actionProfile">,
+  forceBoss = false,
+): EnemyActionProfile {
+  if (record.actionProfile !== undefined) {
+    return record.actionProfile;
+  }
+  const rawAtk = record.stats?.attack ?? 0;
+  const rawMind = record.stats?.mind ?? 0;
+  // 공격·정신이 모두 0 이하인 더미/과녁 픽스처는 비공격 상태로 유지한다.
+  if (!forceBoss && rawAtk <= 0 && rawMind <= 0) {
+    return {};
+  }
+  const haystack = `${record.id} ${record.name}`;
+  const atk = Math.max(1, rawAtk || 16);
+  const mind = Math.max(1, rawMind || atk);
+  const agi = Math.max(1, record.stats?.agility ?? 12);
+  const maxHp = Math.max(1, record.stats?.maxHp ?? 60);
+  const level = record.level ?? 1;
+
+  // 턴제 공격력(30~200)을 액션 전투 1타 피해(8~34) 대역으로 부드럽게 압축한다.
+  const baseDamage = clampInt(Math.round(6 + Math.sqrt(atk) * 1.9), 7, 34, 12);
+  const isBoss = forceBoss || BOSS_TIER_ENEMY_RE.test(haystack) || level >= 35 || maxHp >= 750;
+
+  if (isBoss) {
+    const rangedPrimary = RANGED_ENEMY_RE.test(haystack);
+    return {
+      boss: true,
+      maxPoise: clampInt(Math.round(36 + Math.sqrt(maxHp) * 1.8), 40, 96, 60),
+      phaseThresholds: [55],
+      knockbackResist: 0.9,
+      aggroRange: 10,
+      moveIntervalMs: 400,
+      attack: rangedPrimary
+        ? { kind: "projectile", windupMs: 480, recoverMs: 380, damage: baseDamage, range: 8, cooldownMs: 1050, projectileSpeedTilesPerSec: 8 }
+        : { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 450, damage: baseDamage, range: 1, cooldownMs: 1020 },
+      extraAttacks: [
+        { kind: "melee", shape: "circle", windupMs: 680, recoverMs: 500, damage: Math.min(42, Math.round(baseDamage * 1.25)), range: 2, cooldownMs: 1350, hpBelowPercent: 55 },
+        rangedPrimary
+          ? { kind: "dash", windupMs: 520, recoverMs: 440, damage: baseDamage, range: 4, cooldownMs: 1400, hpBelowPercent: 55 }
+          : { kind: "projectile", windupMs: 480, recoverMs: 380, damage: Math.max(6, Math.round(baseDamage * 0.85)), range: 7, cooldownMs: 1150, projectileSpeedTilesPerSec: 7 },
+      ],
+    };
+  }
+
+  if (RANGED_ENEMY_RE.test(haystack) || mind >= atk * 1.22) {
+    return {
+      aggroRange: 9,
+      moveIntervalMs: 480,
+      knockbackResist: 0,
+      attack: {
+        kind: "projectile",
+        windupMs: 520,
+        recoverMs: 400,
+        damage: Math.max(6, Math.round(baseDamage * 0.9)),
+        range: 7,
+        cooldownMs: 1200,
+        projectileSpeedTilesPerSec: 7,
+      },
+    };
+  }
+
+  if (SWIFT_ENEMY_RE.test(haystack) || agi >= atk * 1.18) {
+    return {
+      aggroRange: 8,
+      moveIntervalMs: 320,
+      knockbackResist: 0,
+      attack: { kind: "melee", shape: "arc", windupMs: 400, recoverMs: 320, damage: Math.max(6, Math.round(baseDamage * 0.9)), range: 1, cooldownMs: 900 },
+      extraAttacks: [
+        { kind: "dash", windupMs: 460, recoverMs: 420, damage: baseDamage, range: 3, cooldownMs: 1350 },
+      ],
+    };
+  }
+
+  return {
+    aggroRange: 7,
+    moveIntervalMs: 440,
+    knockbackResist: maxHp >= 220 ? 0.45 : 0,
+    attack: {
+      kind: "melee",
+      shape: "arc",
+      windupMs: 500,
+      recoverMs: 420,
+      damage: baseDamage,
+      range: 1,
+      cooldownMs: 1100,
+    },
   };
 }

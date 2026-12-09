@@ -1,5 +1,6 @@
 import { charsetBattler, partyWalkChipBattler, RETRO_FALLBACK_PARTY_BATTLERS, resolvePartyBattleCharset } from "@/assets/charsetBattlers";
-import { BATTLE_SCENERY_CATALOG } from "@/assets/battleSceneryCatalog";
+import { BATTLE_SCENERY_CATALOG, battleSceneryStill } from "@/assets/battleSceneryCatalog";
+import { tilesetBattleBackground } from "@/battle/battleBackdrop";
 import { findOpeningStillPackEntry } from "@/assets/openingStillPackRuntime";
 import { openingStillPackUrl } from "@/assets/openingStillPackCdn";
 import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET, unusedGraftSourceTextureKeys } from "@/assets/bundled";
@@ -11,7 +12,7 @@ import {
   sharedPortraitExpressionSiblings,
   sharedPortraitId,
 } from "@/assets/sharedPortraitAssets";
-import { isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
+import { isCinematicBustVeilStyle, isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
 import { comboBustResourceId, comboMemberActorIds } from "@/project/comboBust";
 import { resolveBattleStaging } from "@/project/battleStaging";
 import { DEFAULT_GAME_OVER_BACKGROUND_RESOURCE_ID } from "./cinematicSettings";
@@ -84,9 +85,9 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);
   }
-  // 양쪽 전신(dual-fullbody-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
-  // (dialogue.ts promoteFaceToFullPortrait / resolveVeilCornerFaceResourceId).
-  if (isDualFullbodyVeilStyle(project)) {
+  // 양쪽 전신(dual-fullbody-veil)·시네마틱 흉상(cinematic-bust-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
+  // (dialogue.ts promoteFaceToFullPortrait / promoteFaceToBustPortrait / resolveVeilCornerFaceResourceId).
+  if (isDualFullbodyVeilStyle(project) || isCinematicBustVeilStyle(project)) {
     for (const id of [...ids]) {
       const setId = sharedExpressionSetIdOf(id);
       if (setId) {
@@ -121,6 +122,19 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // 종류 id(battle-scenery-*)의 단일 그림 — 몬스터 대치에서 이 id 를 고르면 이 한 장을 깐다(다섯 장 약 35KB).
   for (const entry of BATTLE_SCENERY_CATALOG) {
     assets.set(entry.preview, { kind: "public", sourcePath: entry.preview, zipPath: entry.preview });
+  }
+  // 맵에 battleBackground 가 비어 있거나 battle-scenery-field 일 때 런타임 타일셋 폴백이 고르는 측면 전투 배경 스틸도 내보낸다.
+  for (const map of Object.values(project.maps)) {
+    const fallbackBg = tilesetBattleBackground(project, map.id);
+    const still = fallbackBg ? battleSceneryStill(fallbackBg) : undefined;
+    if (still) {
+      assets.set(still.image, {
+        kind: "public",
+        sourcePath: still.image,
+        zipPath: still.image,
+        resourceId: still.resourceId,
+      });
+    }
   }
   const unusedGraftSources = unusedGraftSourceTextureKeys(project, ids);
   for (const key of unusedGraftSources) ids.delete(key);

@@ -1,0 +1,3359 @@
+{
+  "packId": "jp-j08-school-classroom-rooftop",
+  "title": "일본 오브젝트 J08 — 일본 학교 교실·신발장·보건실·옥상 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (일본 학교 교실·신발장·보건실·옥상, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J08 (일본 학교 교실·신발장·보건실·옥상), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j08",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "학교",
+    "교실",
+    "신발장",
+    "보건실",
+    "옥상"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j08-student-desk-sgl",
+      "name": "일본 학교 학생 책걸상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 학교 학생 책걸상 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Classic Japanese high school single wooden-top desk on grey steel tube legs with matching wooden chair tucked in and a dark leather school bag hanging on side hook. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "일본 학교 학생 책걸상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-student-desk-pair",
+      "name": "나란히 놓인 학생 책상 2조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나란히 놓인 학생 책상 2조 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Two Japanese classroom student desks placed side by side with open notebook, textbooks, pencil case and cloth shoe-bag hanging from hook. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "나란히 놓인 학생 책상 2조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-student-desk-lunch",
+      "name": "점심시간 도시락 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점심시간 도시락 책상 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Japanese student classroom desk at lunchtime topped with colorful bento box, carton of white milk with straw, chopsticks and folded cloth handkerchief. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "점심시간 도시락 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-teacher-podium-lg",
+      "name": "교탁과 나무 단상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교탁과 나무 단상 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Raised wooden Japanese classroom teaching dais platform with dark timber teacher lectern desk holding attendance roster, chalk box and wooden pointer. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교탁과 나무 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-chalkboard-green-lg",
+      "name": "교실 대형 녹색 칠판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 대형 녹색 칠판 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Wide dark-green Japanese classroom blackboard framed in oak with chalk tray, yellow-orange duster erasers, white chalk notes/math diagram and date/duty column on right.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 대형 녹색 칠판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-classroom-locker-r",
+      "name": "교실 뒤 학생 사물함 줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 뒤 학생 사물함 줄 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Long row of waist-high classroom cubby lockers in cream-grey steel with textbooks, gym bag and spare books tucked inside open compartments.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 뒤 학생 사물함 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-cleaning-locker-cl",
+      "name": "교실 청소도구함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 청소도구함 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Tall narrow Japanese classroom cleaning supply cabinet with door slightly ajar showing bamboo broom, floor mop, dustpan and blue water bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 청소도구함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-bulletin-board-cls",
+      "name": "교실 학급 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 학급 게시판 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Cork classroom noticeboard framed in wood pinned with class timetable, lunch menu, cultural festival flyer and colorful magnet pins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 학급 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-classroom-window-s",
+      "name": "교실 미닫이 창문과 흰 커튼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 미닫이 창문과 흰 커튼 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Tall Japanese school classroom sliding aluminum window panes with soft sheer white curtains billowing slightly inward in afternoon sunlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 미닫이 창문과 흰 커튼"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-tv-cart-school",
+      "name": "교실 이동식 TV·비디오 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 이동식 TV·비디오 카트 (일본 학교 교실·신발장·보건실·옥상 · j08_b01) — Tall wheeled steel school AV cart holding a boxy grey CRT television on upper tier and VHS/DVD player with tape cases on middle shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 이동식 TV·비디오 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-getabako-lockers-lg",
+      "name": "현관 학생 신발장 게타바코",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "현관 학생 신발장 게타바코 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Iconic Japanese school entrance shoe locker bank (getabako) with neat grid of cubbies holding white uwabaki indoor shoes, loafers and one white envelope love-letter sticking out of a cubby.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "현관 학생 신발장 게타바코"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-getabako-half-unit",
+      "name": "손님용 신발장과 슬리퍼 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "손님용 신발장과 슬리퍼 선반 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Compact wooden visitor shoe rack by school genkan lined with neatly paired green and tan vinyl guest slippers and small flower vase on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "손님용 신발장과 슬리퍼 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-hallway-sink-row",
+      "name": "복도 타일 세면대 줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 타일 세면대 줄 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Long white ceramic-tiled Japanese school corridor handwashing trough with four chrome faucets, bars of soap hanging in orange mesh nets and mop bucket underneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "복도 타일 세면대 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-fire-hydrant-box",
+      "name": "복도 붉은 소화전과 비상벨",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "복도 붉은 소화전과 비상벨 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Wall-mounted Japanese school corridor red metal fire hydrant cabinet with round red alarm bell, indicator lamp and white kanji panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "복도 붉은 소화전과 비상벨"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-trophy-case-hall",
+      "name": "현관 유리 트로피 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "현관 유리 트로피 진열장 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Tall oak-and-glass school entrance display cabinet glittering with golden championship cups, red-gold club pennant banner and framed awards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "현관 유리 트로피 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-umbrella-stand-sch",
+      "name": "현관 대형 철제 우산꽂이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 대형 철제 우산꽂이 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Grid steel school entrance umbrella rack packed full of clear plastic vinyl umbrellas, bright yellow student umbrellas and navy folding umbrellas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "현관 대형 철제 우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-hallway-bench-wood",
+      "name": "복도 나무 긴 의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 나무 긴 의자 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Classic slatted oak Japanese school hallway waiting bench with steel legs and a folded school newspaper resting on one end.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "복도 나무 긴 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-wall-speaker-clock",
+      "name": "복도 방송 스피커와 시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 방송 스피커와 시계 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Wall-mounted square cream school PA announcement speaker grille paired beside a round white-faced classroom corridor clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "복도 방송 스피커와 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-classroom-door-sign",
+      "name": "교실 미닫이문과 2-A 팻말",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 미닫이문과 2-A 팻말 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — Japanese school sliding wooden-glass classroom door slid open with overhanging horizontal classroom plate sign above. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교실 미닫이문과 2-A 팻말"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-stair-mirror-sign",
+      "name": "계단 참 거울과 안전 표어판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "계단 참 거울과 안전 표어판 (일본 학교 교실·신발장·보건실·옥상 · j08_b02) — School stairwell landing wall mirror flanked by a colorful student-drawn safety poster sign reading 'walk in halls' and fire escape map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "계단 참 거울과 안전 표어판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-infirmary-bed-curt",
+      "name": "보건실 침대와 흰 가림막 커튼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "보건실 침대와 흰 가림막 커튼 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Japanese school infirmary white steel single bed with crisp white sheets, soft mint blanket, pillow and overhead ceiling-track pale curtain half-drawn. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건실 침대와 흰 가림막 커튼"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-infirmary-bed-open",
+      "name": "보건실 간이 침대와 얼음주머니",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보건실 간이 침대와 얼음주머니 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Single white infirmary rest bed with neatly folded pale-blue blanket, white pillow and classic pleated cloth ice-pack resting on nightstand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건실 간이 침대와 얼음주머니"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-medicine-cabinet-gl",
+      "name": "보건실 유리 약품장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보건실 유리 약품장 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — White enameled steel medical glass cabinet stocked with green-cross first aid kits, amber antiseptic bottles, white gauze rolls and cotton jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건실 유리 약품장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-height-weight-scl",
+      "name": "신장계와 체중계 세트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신장계와 체중계 세트 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Classic Japanese school health-check wooden stadiometer height rod standing beside a cream analog step-on mechanical weight scale.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "신장계와 체중계 세트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-eye-chart-stand",
+      "name": "시력검사표와 가림막 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시력검사표와 가림막 스탠드 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Standing white Landolt-C vision test chart mounted on metal tripod stand with black plastic eye-occluder spoon hooked on the side.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "시력검사표와 가림막 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-nurse-desk-infirm",
+      "name": "보건 선생님 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보건 선생님 책상 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Clean white school nurse desk holding health ledger binder, red-cross first-aid box, thermometer cup, desk lamp and swivel chair. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건 선생님 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-folding-screen-med",
+      "name": "보건실 3폭 흰 칸막이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보건실 3폭 흰 칸막이 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Three-panel chrome-framed hospital privacy screen with crisp pale mint-white washable cloth panels on tiny rolling casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건실 3폭 흰 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-anatomy-model-sgl",
+      "name": "인체 골격·해부 모형 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "인체 골격·해부 모형 스탠드 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Classic school nurse/biology room standing white anatomical skeleton model mounted on a wheeled metal pole stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "인체 골격·해부 모형 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-handwash-sink-med",
+      "name": "보건실 세면대와 소독제",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보건실 세면대와 소독제 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Compact white porcelain clinic sink with chrome swan-neck faucet, pump disinfectant bottle, mirror and paper-towel box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "보건실 세면대와 소독제"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-first-aid-cart",
+      "name": "이동식 처치 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 처치 카트 (일본 학교 교실·신발장·보건실·옥상 · j08_b03) — Two-tier stainless-steel wheeled medical treatment trolley holding kidney tray, bandage rolls, medical scissors and spray bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "이동식 처치 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-staffroom-desk-cl",
+      "name": "교무실 서류 쌓인 교사 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교무실 서류 쌓인 교사 책상 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Cluttered grey steel Japanese teachers' room desk stacked with exam paper bundles, red grading pens, green tea mug, desk calendar and chair. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교무실 서류 쌓인 교사 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-mimeograph-copier",
+      "name": "교무실 인쇄기·복사기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교무실 인쇄기·복사기 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Boxy beige-grey school Risograph handout duplicator copier machine with stacks of freshly printed B4 exam sheets in the output tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교무실 인쇄기·복사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-staff-mailbox-wall",
+      "name": "교무실 학급별 출석부 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교무실 학급별 출석부 선반 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Tall wooden faculty room pigeonhole organizer labeled by class holding colored attendance binders, chalk boxes and notice envelopes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교무실 학급별 출석부 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-library-shelf-tall",
+      "name": "도서실 원목 대형 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도서실 원목 대형 책장 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Tall warm-oak school library bookshelf packed tightly with colorful hardcover novels, encyclopedias and white classification header labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "도서실 원목 대형 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-library-reading-tb",
+      "name": "도서실 열람 테이블과 스탠드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서실 열람 테이블과 스탠드 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Long wooden library study table topped with two classic emerald-shade reading lamps, open reference books and four wooden chairs neatly tucked. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "도서실 열람 테이블과 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-library-counter-un",
+      "name": "무인 도서실 대출 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무인 도서실 대출 카운터 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Unmanned wooden school library checkout desk with barcode scanner, book-return bin, date stamp, library card tray and monitor. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "무인 도서실 대출 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-book-return-cart",
+      "name": "도서실 철제 북카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도서실 철제 북카트 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Wheeled pale-grey steel two-shelf library book return trolley slanted with neatly lined colorful returned books.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "도서실 철제 북카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-broadcast-console",
+      "name": "방송실 믹싱 콘솔과 마이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방송실 믹싱 콘솔과 마이크 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Japanese school broadcasting club studio console desk with fader mixer board, gooseneck desk microphone, glowing ON-AIR sign and CD deck. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "방송실 믹싱 콘솔과 마이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-student-council-tb",
+      "name": "학생회실 대형 회의 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학생회실 대형 회의 테이블 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Long wooden student-council conference table strewn with budget binders, stamp box, teapot with teacups and six chairs around it. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학생회실 대형 회의 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-principal-sofa-set",
+      "name": "교장실 가죽 응접 소파 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교장실 가죽 응접 소파 세트 (일본 학교 교실·신발장·보건실·옥상 · j08_b04) — Formal principal office dark black vinyl-leather sofa behind a low glass coffee table with white doily and green tea cups. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교장실 가죽 응접 소파 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-fence-wire",
+      "name": "학교 옥상 높은 철망 펜스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 옥상 높은 철망 펜스 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Iconic tall anime school rooftop chain-link wire safety fence mounted on low concrete parapet ledge with galvanized steel posts and slight rust patina.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 옥상 높은 철망 펜스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-door-lock",
+      "name": "옥상 철제 출입문과 자물쇠",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 철제 출입문과 자물쇠 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Heavy weathered pale-blue steel school rooftop access door set in concrete stairwell bulkhead with padlock chain and red 'Keep Out' warning plate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 철제 출입문과 자물쇠"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-bench-view",
+      "name": "옥상 낡은 나무 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 낡은 나무 벤치 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Sun-bleached slatted wooden rooftop bench with steel frame holding a forgotten soda can and open paperback manga on the seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 낡은 나무 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-water-tank",
+      "name": "학교 옥상 원통형 급수탑",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "학교 옥상 원통형 급수탑 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Large elevated ivory-grey fiberglass cylindrical school rooftop water tank resting on steel girder frame with vertical iron maintenance ladder and pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 옥상 원통형 급수탑"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-ac-cluster",
+      "name": "옥상 대형 공조기·실외기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 대형 공조기·실외기 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Cluster of two boxy commercial school rooftop HVAC outdoor fan units joined by galvanized sheet-metal air ducts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 대형 공조기·실외기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-antenna-tv",
+      "name": "옥상 안테나와 기상 풍향계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 안테나와 기상 풍향계 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Galvanized roof mast bearing Yagi television antenna elements, lightning rod finial and spinning metal anemometer weather cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 안테나와 기상 풍향계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-planter-bx",
+      "name": "옥상 원예부 화분 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 원예부 화분 상자 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Long terracotta-brown plastic school gardening club planter trough growing bright yellow sunflowers and climbing morning glory trellises.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 원예부 화분 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-desk-pile",
+      "name": "옥상 버려진 낡은 책걸상 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 버려진 낡은 책걸상 더미 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Disordered corner pile of retired weathered wooden student desks and upside-down steel chairs stacked against rooftop concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 버려진 낡은 책걸상 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-vending-c",
+      "name": "옥상 입구 음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 입구 음료 자판기 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Compact white-and-blue school drink vending machine with glowing display rows beside a narrow plastic can recycling bin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 입구 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rooftop-drain-pdl",
+      "name": "옥상 배수구와 빗물 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 배수구와 빗물 웅덩이 (일본 학교 교실·신발장·보건실·옥상 · j08_b05) — Walkable ground decal of a concrete rooftop floor iron grate drain surrounded by a shallow sky-reflecting rainwater puddle and stray green leaf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "옥상 배수구와 빗물 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j08-school-gate-brick",
+      "name": "일본 학교 벽돌 정문과 철문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 학교 벽돌 정문과 철문 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Classic red-brick Japanese high school main gate pillars with wrought-iron double gates swung wide open and engraved bronze school nameplate. Open center, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "일본 학교 벽돌 정문과 철문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-school-gate-pillar",
+      "name": "콘크리트 교문 기둥과 현판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "콘크리트 교문 기둥과 현판 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Clean pale concrete Japanese school entrance post mounted with a vertical wooden school plaque, small security lamp and intercom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "콘크리트 교문 기둥과 현판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-sakura-tree-school",
+      "name": "교문 앞 만개한 왕벚나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "교문 앞 만개한 왕벚나무 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Lush full-bloom Japanese Somei-Yoshino sakura cherry blossom tree with dark-brown gnarled bark trunk and soft pastel-pink blossom canopy with falling petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교문 앞 만개한 왕벚나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j08-ginkgo-tree-school",
+      "name": "학교 운동장 황금 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "학교 운동장 황금 은행나무 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Tall autumn Japanese schoolyard ginkgo tree with straight grey-brown trunk and glowing golden-yellow fan-leaf crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 운동장 황금 은행나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j08-bike-shed-students",
+      "name": "학생 자전거 주차장과 통학 자전거",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "학생 자전거 주차장과 통학 자전거 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Corrugated translucent-roof Japanese school bicycle parking shed sheltering four neatly lined student mamachari commuter bikes with front baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학생 자전거 주차장과 통학 자전거"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-school-clock-tower",
+      "name": "교정 아날로그 시계탑 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "교정 아날로그 시계탑 기둥 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Tall cream-and-navy schoolyard commemorative clock pillar topped with a large round white analog clock face and twin brass chime bells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교정 아날로그 시계탑 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-ninomiya-statue",
+      "name": "교정 니노미야 킨지로 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교정 니노미야 킨지로 석상 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Traditional Japanese elementary school mossy granite memorial pedestal topped with weathered grey stone monument sculpture of firewood-bundle-and-book scholar emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교정 니노미야 킨지로 석상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-school-notice-case",
+      "name": "교문 유리 공지 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교문 유리 공지 게시판 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Roofed wooden schoolyard glass-front announcement board displaying exam schedule, club recruitment flyers and PTA news.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교문 유리 공지 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-flagpole-triple",
+      "name": "교정 3열 국기·교기 게양대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "교정 3열 국기·교기 게양대 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Concrete stepped schoolyard plinth with three tall white flagpoles flying white-red Japanese flag, navy school emblem flag and green club banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교정 3열 국기·교기 게양대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-flowerbed-tulip-sc",
+      "name": "교문 벽돌 튤립 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교문 벽돌 튤립 화단 (일본 학교 교실·신발장·보건실·옥상 · j08_b06) — Low red-brick bordered school entrance flowerbed blooming with rows of bright red, yellow and pink tulips and tiny white wooden plant sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교문 벽돌 튤립 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-school-kiosk-bread",
+      "name": "학교 매점 코바이부 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 매점 코바이부 창구 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Unmanned Japanese high school kobaibu bread kiosk counter window with glass display baskets full of yakisoba-pan, melon-pan, curry buns and price board above. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 매점 코바이부 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-milk-vending-sch",
+      "name": "학교 팩우유·요구르트 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 팩우유·요구르트 자판기 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Bright white-and-sky-blue school corridor carton-milk vending machine displaying mini white milk, coffee milk and strawberry milk cartons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 팩우유·요구르트 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-cafeteria-table-sc",
+      "name": "학생식당 긴 테이블과 식판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학생식당 긴 테이블과 식판 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Long laminated cream school cafeteria dining table with bolted stools and two plastic trays set with curry-rice, udon bowl and water glasses. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학생식당 긴 테이블과 식판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-lunch-wagon-metal",
+      "name": "급식 배식 스테인리스 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "급식 배식 스테인리스 카트 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Two-tier wheeled stainless steel Japanese kyushoku school lunch delivery wagon carrying silver soup can, bread basket and blue crate of milk cartons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "급식 배식 스테인리스 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-drinking-fountain",
+      "name": "교정 타일 식수대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교정 타일 식수대 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Outdoor Japanese schoolyard ceramic-tiled concrete drinking fountain basin with three chrome upward-arc bubbler spigots and sparkling water stream.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교정 타일 식수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-courtyard-bench-tr",
+      "name": "중정 화단 벤치와 꽃나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "중정 화단 벤치와 꽃나무 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Brick courtyard planter wrap-around wooden bench shaded by a small flowering shrub and dappled sunlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "중정 화단 벤치와 꽃나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-rabbit-hutch-sch",
+      "name": "학교 사육장 토끼 우리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 사육장 토끼 우리 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Classic Japanese elementary school wooden-and-wire-mesh rabbit hutch coop with pitched roof, straw bedding, orange carrots and two cute white & brown bunnies inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 사육장 토끼 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-incinerator-old-sc",
+      "name": "학교 뒤편 옛 소각로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 뒤편 옛 소각로 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Nostalgic retro Japanese schoolyard brick-and-iron trash incinerator firebox with tall cylindrical grey metal chimney pipe and ash hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 뒤편 옛 소각로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-trash-sorting-sch",
+      "name": "교내 분리수거함 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교내 분리수거함 3종 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Trio of color-coded Japanese school recycling bins (red burnable, blue non-burnable, green PET/cans) with crisp icon stickers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교내 분리수거함 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-vending-ice-school",
+      "name": "학교 17 아이스크림 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 17 아이스크림 자판기 (일본 학교 교실·신발장·보건실·옥상 · j08_b07) — Iconic pastel-blue-and-pink Japanese Seventeen Ice cone/bar vending machine with illuminated colorful ice-cream selection grid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학교 17 아이스크림 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-gym-stage-podium",
+      "name": "체육관 강당 무대 연단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "체육관 강당 무대 연단 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — School gymnasium assembly stage center with crimson velvet curtains parted, wooden lectern with microphone, potted pine/flowers and hanging school crest banner. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 강당 무대 연단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-grand-piano-school",
+      "name": "강당 검은 그랜드 피아노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강당 검은 그랜드 피아노 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Polished glossy dark-slate/ebony school auditorium grand piano with raised lid showing golden soundboard, crisp white-black keys and cushioned piano bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "강당 검은 그랜드 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-folding-chairs-row",
+      "name": "강당 파란 접이식 의자 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "강당 파란 접이식 의자 열 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Row of four neatly aligned classic Japanese school gymnasium blue vinyl-padded folding steel pipe chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "강당 파란 접이식 의자 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-gym-vault-box",
+      "name": "체육관 나무 뜀틀 토비바코",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 나무 뜀틀 토비바코 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Iconic 6-tier trapezoidal Japanese school PE wooden vaulting box (tobibako) with white canvas padded top cushion and red takeoff board in front.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 나무 뜀틀 토비바코"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-gym-mat-stack",
+      "name": "체육관 캔버스 매트 적재",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 캔버스 매트 적재 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Three thick cream-beige canvas school gym tumbling mats stacked neatly with red carry straps along the sides.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 캔버스 매트 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-ball-cage-gym",
+      "name": "체육관 이동식 공 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 이동식 공 바구니 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Wheeled blue-steel open wire mesh gym ball cart overflowing with orange basketballs and white-blue volleyballs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 이동식 공 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-basketball-hoop-g",
+      "name": "체육관 이동식 농구 골대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "체육관 이동식 농구 골대 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Indoor school gym basketball stanchion with padded navy support post, white framed glass backboard, orange rim and crisp white chain/cord net.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 이동식 농구 골대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-graduation-banner",
+      "name": "졸업 축하 입간판과 꽃장식",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "졸업 축하 입간판과 꽃장식 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Tall white upright Japanese graduation ceremony photo signboard at school gate decorated with pink sakura paper flowers and ribbon rosettes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "졸업 축하 입간판과 꽃장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-scoreboard-flip-g",
+      "name": "체육관 탁상용 넘김 점수판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 탁상용 넘김 점수판 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Portable A-frame PE flip scoreboard resting on a small folding table showing red vs blue score cards and set counters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육관 탁상용 넘김 점수판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-gym-storage-door",
+      "name": "체육창고 미닫이문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "체육창고 미닫이문 (일본 학교 교실·신발장·보건실·옥상 · j08_b08) — Wide wooden slatted gym equipment storeroom sliding double door pushed partially open showing orange traffic cones, vaulting springboard and rolled mats inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "체육창고 미닫이문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-desk-vase-bully",
+      "name": "국화 꽃병이 놓인 낡은 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "국화 꽃병이 놓인 낡은 책상 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Eerie scratched wooden student classroom desk holding a clear glass vase with fresh white chrysanthemums and faint chalk marks carved into the desktop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "국화 꽃병이 놓인 낡은 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-piano-midnight-rm",
+      "name": "심야 음악실 업라이트 피아노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "심야 음악실 업라이트 피아노 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Dusty dark mahogany music-room upright piano with open yellowed sheet music, wax candle stub and eerie moonlight sheen on the keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "심야 음악실 업라이트 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-anatomy-glow-night",
+      "name": "괴담 인체 모형 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "괴담 인체 모형 스탠드 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Spooky school-legend half-muscle half-bone anatomical model on wheeled stand with ominous tiny crimson glint in eye socket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "괴담 인체 모형 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-cracked-mirror-wc",
+      "name": "금 간 화장실 거울 괴담",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금 간 화장실 거울 괴담 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Old school restroom wall mirror fractured with spiderweb cracks over a stained ceramic sink and faint crimson handprint/mark on glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "금 간 화장실 거울 괴담"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-stair-13th-decal",
+      "name": "괴담 13번째 계단 표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "괴담 13번째 계단 표시 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Walkable decal of a dimly weathered concrete school stair step bearing chalk-scratched '13' warning mark and fallen paper talisman.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "괴담 13번째 계단 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j08-broken-blackboard",
+      "name": "낙서 가득한 낡은 칠판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "낙서 가득한 낡은 칠판 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Scratched dusty dark-green abandoned classroom blackboard covered in frantic overlapping white chalk scribbles and a broken chalk tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "낙서 가득한 낡은 칠판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-tipped-desks-bar",
+      "name": "쓰러진 책걸상 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 책걸상 바리케이드 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Jumbled barricade of overturned wooden student desks and tangled metal chairs piled hurriedly to block a classroom corridor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "쓰러진 책걸상 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-flicker-tv-school",
+      "name": "노이즈 화면 브라운관 TV 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "노이즈 화면 브라운관 TV 카트 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Dusty wheeled school AV cart whose CRT television glows with eerie blue-white static snow and jagged scanlines in the dark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "노이즈 화면 브라운관 TV 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-sealed-locker-sch",
+      "name": "테이프 봉인 사물함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "테이프 봉인 사물함 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Tall grey school steel locker crisscrossed with yellow caution tape, heavy iron padlock and faded paper talisman pasted across the seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "테이프 봉인 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-old-school-bell-b",
+      "name": "깨진 비상종 박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 비상종 박스 (일본 학교 교실·신발장·보건실·옥상 · j08_b09) — Weathered red corridor emergency fire-alarm box with cracked glass cover and gleaming red push button exposed inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "깨진 비상종 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-randoseru-bag-red",
+      "name": "빨간·검정 란도셀 한 쌍",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간·검정 란도셀 한 쌍 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Classic pair of boxy Japanese elementary school randoseru leather backpacks — one glossy crimson-red and one sleek dark navy-black.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "빨간·검정 란도셀 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-uwabaki-shoes-pr",
+      "name": "하얀 실내화 우와바키와 주머니",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "하얀 실내화 우와바키와 주머니 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Crisp pair of white Japanese school uwabaki indoor canvas shoes with blue toe bands beside a striped drawstring shoe bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "하얀 실내화 우와바키와 주머니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-bento-yakisoba-br",
+      "name": "도시락·야키소바빵·팩우유",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "도시락·야키소바빵·팩우유 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — School lunch spread: open red bento box, iconic yakisoba-pan noodle bun in clear wrapper and small white school milk carton with straw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "도시락·야키소바빵·팩우유"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-chalk-eraser-set",
+      "name": "분필 상자·지우개·출석부",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "분필 상자·지우개·출석부 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Small classroom desk set: colorful chalk box, orange-felt blackboard eraser and navy cloth-bound class attendance book.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "분필 상자·지우개·출석부"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-love-letter-env",
+      "name": "하트 러브레터 봉투와 메모",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "하트 러브레터 봉투와 메모 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Crisp white folded Japanese school love-letter envelope sealed with a tiny red heart sticker beside a pastel memo pad and pen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "하트 러브레터 봉투와 메모"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-textbook-stack-jp",
+      "name": "교과서 더미와 필통",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "교과서 더미와 필통 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Neat stack of colorful Japanese textbooks, open ring notebook and zippered canvas pencil case with pens peeking out.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "교과서 더미와 필통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-school-bag-loafer",
+      "name": "학생가방 스쿠바와 로퍼",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "학생가방 스쿠바와 로퍼 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Navy canvas Japanese high-school shoulder bag (sukuba) decorated with cute mascot charm beside polished brown school loafers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "학생가방 스쿠바와 로퍼"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-cleaning-bucket-r",
+      "name": "파란 청소 양동이와 걸레",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "파란 청소 양동이와 걸레 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Blue plastic school cleaning bucket filled with soapy water, wrung white floor rag draped over rim and small hand brush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "파란 청소 양동이와 걸레"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j08-sakura-petals-fl",
+      "name": "바닥 벚꽃잎 흩뿌림",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "바닥 벚꽃잎 흩뿌림 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Delicate walkable ground decal cluster of scattered pastel-pink and cream sakura cherry blossom petals drifted on school pavement.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "바닥 벚꽃잎 흩뿌림"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j08-recorder-melodica",
+      "name": "리코더·피아니카·악보집",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "리코더·피아니카·악보집 (일본 학교 교실·신발장·보건실·옥상 · j08_b10) — Cream soprano recorder flute, pastel-blue melodica pianica keyboard with tube and open school music songbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j08_school_classroom_rooftop",
+        "일본",
+        "학교",
+        "교실",
+        "신발장",
+        "보건실",
+        "옥상",
+        "리코더·피아니카·악보집"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

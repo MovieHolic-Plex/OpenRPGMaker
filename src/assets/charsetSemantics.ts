@@ -133,6 +133,26 @@ const CHARSET_SEMANTICS_RAW: readonly CharsetSemanticEntry[] = [
     [6, "모래 지렁이", ["몬스터", "지렁이", "샌드웜", "사막", "땅속", "sand worm"], { gender: "none" }],
     [7, "부유하는 눈", ["몬스터", "눈알", "마안", "비홀더", "촉수", "floating eye", "beholder"], { gender: "none" }],
   ]),
+  ...sheet("tex_easyrpg_charset_monster9", [
+    [0, "해적 선원", ["몬스터", "해적", "선원", "커틀러스", "바다", "pirate", "deckhand"], { gender: "male" }],
+    [1, "화승총 해적", ["몬스터", "해적", "화승총", "총잡이", "안대", "pirate", "gunner"], { gender: "male" }],
+    [2, "해골 갑판병", ["몬스터", "해골", "해적", "언데드", "갑판병", "corsair", "raider"], { gender: "none" }],
+    [3, "빙결 기사", ["몬스터", "기사", "설원", "얼음", "갑옷", "frost knight"], { gender: "none" }],
+    [4, "용광로 화염병", ["몬스터", "스팀펑크", "화염병", "방독면", "보일러", "furnace trooper"], { gender: "none" }],
+    [5, "청동 기갑병", ["몬스터", "스팀펑크", "오토마톤", "기갑병", "기계", "bronze golem"], { gender: "none" }],
+    [6, "사이버 갱", ["몬스터", "사이버펑크", "갱단", "모호크", "바이저", "cyber punk"], { gender: "male" }],
+    [7, "경비 사이보그", ["몬스터", "사이버펑크", "사이보그", "경비", "중장갑", "cyber enforcer"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster10", [
+    [0, "유령 선장", ["몬스터", "유령", "해적", "선장", "보스", "언데드", "ghost captain"], { gender: "none" }],
+    [1, "눈보라 늑대", ["몬스터", "늑대", "설원", "얼음", "야수", "blizzard wolf"], { gender: "none" }],
+    [2, "서리 정령", ["몬스터", "정령", "얼음", "설원", "빙결", "frost wraith"], { gender: "none" }],
+    [3, "혹한 대군주", ["몬스터", "대군주", "설원", "얼음", "보스", "마법사", "winter archon"], { gender: "none" }],
+    [4, "증기 드론", ["몬스터", "드론", "스팀펑크", "태엽", "비행", "steam drone"], { gender: "none" }],
+    [5, "태엽 거신", ["몬스터", "거신", "스팀펑크", "태엽", "골렘", "보스", "chronos colossus"], { gender: "none" }],
+    [6, "사이버 드론", ["몬스터", "드론", "사이버펑크", "해커", "비행", "cyber drone"], { gender: "none" }],
+    [7, "오메가 메카", ["몬스터", "메카", "사이버펑크", "로봇", "보스", "omega mech"], { gender: "none" }],
+  ]),
 
   // tex_easyrpg_charset_people1 — 일반 마을 주민.
   // 2026-07-27 사용자 확정 정정(0~5). 이전 라벨은 0 을 "청년 남성 주민", 4·5 를

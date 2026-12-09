@@ -560,8 +560,12 @@ export interface ActionChargeTier {
   multiplier: number;
 }
 
+export type ActionWeaponArchetypeId = "sword" | "spear" | "dagger" | "heavy" | "ranged";
+
 export interface ActionWeaponProfile {
-  /** 스윙 부채꼴 reach. 생략 시 시스템 기본(1). */
+  /** 무기 전투 아키타입. 생략 시 무기 ID·이름에서 자동 추론(검/창/단검/중무기/원거리). */
+  archetype?: ActionWeaponArchetypeId;
+  /** 스윙 부채꼴/찌르기 reach. 생략 시 아키타입 기본(창 2, 그 외 1). */
   swingRange?: number;
   /** 스윙 쿨다운. 생략 시 시스템 기본. */
   swingCooldownMs?: number;
@@ -994,6 +998,14 @@ export interface EnemyActionProfile {
   attack?: EnemyActionAttack;
   /** attack 에 더해 번갈아 쓰는 추가 공격(최대 3개). 쓸 수 있는 공격이 여럿이면 직전 공격 다음 것부터 돈다. */
   extraAttacks?: EnemyActionAttack[];
+  /** 보스 개체 여부(상단 전용 보스 체력·강인도 바 및 멀티페이즈 연출 활성). */
+  boss?: boolean;
+  /** 상단 보스 바에 함께 표시할 칭호/부제. */
+  bossTitle?: string;
+  /** 최대 강인도(10..9999). 0이 될 때까지 일반 경직을 버티고, 0 도달 시 BREAK 그로기에 빠진다. */
+  maxPoise?: number;
+  /** 페이즈 전환 체력 비율(%, 내림차순 예: [65, 30]). */
+  phaseThresholds?: number[];
 }
 
 export interface EnemyStats {

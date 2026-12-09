@@ -218,10 +218,11 @@ export function fillBattleBackgrounds(project: Project, evidence: string): strin
   const out: string[] = [];
   for (const mapId of [...new Set(evidence.split(",").map((s) => s.trim()).filter(Boolean))]) {
     const map = project.maps[mapId];
-    if (!map || map.battleBackground) continue;
+    if (!map || (map.battleBackground && map.battleBackground !== FIELD_BATTLE_BACKGROUND_ID)) continue;
     // 세계 장소는 그 장소의 테마가 먼저다 — 이름 낱말로는 「잠든 태양의 피라미드」 가 사막인지 모른다(숲 배경이 됐다).
     const themed = applyThemeBackdrop(project, mapId);
     if (themed.note) { out.push(themed.note); continue; }
+    if (map.battleBackground === FIELD_BATTLE_BACKGROUND_ID) continue;
     const id = sameKindBackground(project, mapId) ?? nearestDungeonAncestor(project, mapId) ?? FIELD_BATTLE_BACKGROUND_ID;
     map.battleBackground = id;
     out.push(`전투 배경 ${map.name || mapId} → ${id}`);
@@ -271,7 +272,7 @@ export function pickChip(
   const mapTilesets = Object.values(project?.maps ?? {}).map((m) => String(m?.tilesetId ?? ""));
   const hasModernTileset = mapTilesets.some((id) => /(?:modern_city|modern_campus|jp_city|sf_station|cyberpunk|hunter_gate|occult_zombie)/iu.test(id));
   const hasHistoricalOrFantasyTileset = !hasModernTileset && mapTilesets.some((id) =>
-    /(?:pirate_isles|beodeul|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
+    /(?:pirate_isles|beodeul|wild_frontier|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
   );
   const explicitModern = /(현대|도시|서울|강남|밤거리|상점가|번화가|편의점|24시|지하철|전철역|심야버스|버스|아파트|사무실|병원|스마트폰|사이버|해커|뒷골목|우주|기지|(?<![A-Za-z])SF(?![A-Za-z])|상담|심리|벙커|통제실|수경재배|빙하기|연구실|연구소|실험실|법정|변호사|재판|탐정|동아리|밴드|강당|포차|라멘|폐가|유튜버|생방송|좀비|아포칼립스|헌터|게이트|캠퍼스|대학교|고등학교|교복)/iu.test(text);
   const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가|해적|해적선|항해|선장|갑판|범선|보물섬|선원|대항해|pirate|galleon|ship|captain|중세|왕국|신전|사막|설원|선사|하늘섬|고딕|바이킹|스팀펑크)/iu.test(text);
@@ -392,16 +393,16 @@ export function fillPartyLooks(project: Project, story: string): string[] {
   const MALE_HERO_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|prince|boy|man|male)/iu;
   for (const actor of party) {
     const fa = fActors.get(actor.id);
-    if (!fa) continue;
     const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
     const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
     const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
     const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
       && (actor.characterIndex ?? 0) === 3
       && MALE_HERO_RE.test(actorOwn);
-    const lookDefault = (fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
+    if (!fa && !isStalePrincessOnMale) continue;
+    const lookDefault = (!!fa && fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
       || isStalePrincessOnMale;
-    const faceDefault = (!!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
+    const faceDefault = (!!fa && !!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId)
       || (isStalePrincessOnMale && actor.faceResourceId === "easyrpg-faceset-people2-03");
     if (lookDefault) {
       const pick = pickChip(`${actorOwn} ${premise}`, used, project.charsetLabels, project, actorOwn);
@@ -431,7 +432,7 @@ export function fillPartyLooks(project: Project, story: string): string[] {
       const pairedAppearance = findAppearanceForCharset(project, actor.characterResourceId, actor.characterIndex ?? 0);
       const paired = appearancePrimaryPortrait(pairedAppearance, "face")?.resourceId
         ?? sharedFaceForCharset(actor.characterResourceId ?? "", actor.characterIndex ?? 0)?.resourceId;
-      if (paired && paired !== fa.faceResourceId) {
+      if (paired && paired !== fa?.faceResourceId) {
         actor.faceResourceId = paired;
         if (pairedAppearance) actor.appearanceId = pairedAppearance.id;
         out.push(`${actor.name} 얼굴 → 지금 칩의 짝 얼굴 ${paired}`);
@@ -535,4 +536,154 @@ export function fillDialogueContainer(project: Project, story = ""): string[] {
     return ["대화 방식 → balloon(요청 반영 — 게임 전체 말풍선 통일)"];
   }
   return [];
+}
+
+// ── 미사용 공장 더미(actor_hero · enemy_slime) 정리 ─────────────────────────
+
+const FACTORY_SLIME_ENEMY_IDS: ReadonlySet<string> = new Set([
+  "enemy_slime",
+  "enemy_fit_field_slime",
+  "enemy_fit_midBoss_slime",
+  "enemy_fit_boss_slime",
+]);
+const FACTORY_SLIME_TROOP_IDS: ReadonlySet<string> = new Set([
+  "troop_slime",
+  "troop_fit_field_slime",
+  "troop_fit_midBoss_slime",
+  "troop_fit_boss_slime",
+]);
+
+function walkObjects(node: unknown, visit: (o: Obj) => void, depth = 0): void {
+  if (depth > 32 || !node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) walkObjects(item, visit, depth + 1);
+    return;
+  }
+  const obj = node as Obj;
+  visit(obj);
+  for (const val of Object.values(obj)) {
+    if (val && typeof val === "object") walkObjects(val, visit, depth + 1);
+  }
+}
+
+/**
+ * 새 게임 생성 과정에서 커스텀 파티·적·트룹이 저작된 뒤에도 남아 있는 미사용 공장 더미(`actor_hero`, `enemy_slime`/`troop_slime` 계열)를 정리한다.
+ * - `jrpg4-01/03/05`: 커스텀 배우가 있는데 `system.startActorIds` 에 기본 `actor_hero`(people3#3 공주)가 남아 오프닝·기본 장비 누출이 발생했다.
+ * - `jrpg4-02/03/04/05/06`: 실제 맵 전투에 쓰이지 않는 `enemy_slime` / `troop_slime` / `enemy_fit_*_slime` 이 DB 에 잔존했다.
+ * 실제 이벤트·파티·전투에서 참조 중인 레코드는 절대 삭제하지 않는다(예: `jrpg4-01` 동굴 슬라임).
+ */
+export function pruneUnusedFactoryDummies(project: Project): string[] {
+  const out: string[] = [];
+  const f = factory();
+  const factoryHero = f.database.actors.find((a) => a.id === "actor_hero");
+  const actorHero = project.database.actors.find((a) => a.id === "actor_hero");
+  const customActors = project.database.actors.filter((a) => a.id !== "actor_hero" && !a.id.startsWith("actor_cast_"));
+
+  if (actorHero && factoryHero && customActors.length > 0) {
+    const startIds = project.system.startActorIds ?? [];
+    const sessionIds = (project.session?.partyActorIds ?? []).filter((id) => project.database.actors.some((a) => a.id === id));
+    const heroIsStaleDefault =
+      (actorHero.characterResourceId === factoryHero.characterResourceId && (actorHero.characterIndex ?? 0) === (factoryHero.characterIndex ?? 0))
+      || actorHero.name === factoryHero.name;
+
+    // 1) session.partyActorIds 에 이미 커스텀 파티가 채워졌는데 startActorIds 만 ['actor_hero'] 로 남은 경우 동기화
+    if (startIds.length === 1 && startIds[0] === "actor_hero") {
+      if (sessionIds.length > 0 && !sessionIds.includes("actor_hero")) {
+        project.system.startActorIds = [...sessionIds];
+        out.push(`시작 파티 동기화: 미사용 actor_hero → [${sessionIds.join(", ")}]`);
+      } else if (heroIsStaleDefault) {
+        const promoted = customActors.slice(0, 4).map((a) => a.id);
+        project.system.startActorIds = promoted;
+        if (project.session && (sessionIds.length === 0 || (sessionIds.length === 1 && sessionIds[0] === "actor_hero"))) {
+          project.session.partyActorIds = [...promoted];
+        }
+        out.push(`미사용 기본 actor_hero 대신 커스텀 파티 [${promoted.join(", ")}] 로 시작 파티 승격`);
+      }
+    }
+
+    // 2) startActorIds·session·이벤트 어디에도 참조되지 않으면 actor_hero 더미를 DB 에서 제거
+    const inStart = (project.system.startActorIds ?? []).includes("actor_hero");
+    const inSession = (project.session?.partyActorIds ?? []).includes("actor_hero");
+    let referenced = inStart || inSession;
+    if (!referenced) {
+      const checkActorRef = (o: Obj): void => {
+        if (referenced) return;
+        if (o.actorId === "actor_hero" || o.leaderActorId === "actor_hero") referenced = true;
+      };
+      for (const map of Object.values(project.maps)) walkObjects(map.events ?? [], checkActorRef);
+      walkObjects(project.commonEvents ?? [], checkActorRef);
+      walkObjects(project.endings ?? [], checkActorRef);
+      walkObjects(project.database.troops.map((t) => t.battleEventPages ?? []), checkActorRef);
+    }
+    if (!referenced) {
+      project.database.actors = project.database.actors.filter((a) => a.id !== "actor_hero");
+      for (const eq of project.database.equipment ?? []) {
+        if (Array.isArray(eq.equippableActorIds)) eq.equippableActorIds = eq.equippableActorIds.filter((id) => id !== "actor_hero");
+      }
+      for (const item of project.database.items ?? []) {
+        if (Array.isArray(item.usableActorIds)) item.usableActorIds = item.usableActorIds.filter((id) => id !== "actor_hero");
+      }
+      for (const cls of project.database.classes ?? []) {
+        if (Array.isArray(cls.equipmentPermissions?.actorIds)) {
+          cls.equipmentPermissions.actorIds = cls.equipmentPermissions.actorIds.filter((id) => id !== "actor_hero");
+        }
+      }
+      out.push("미사용 기본 더미 actor_hero 정리");
+    }
+  }
+
+  // 3) 실제 전투(맵 이벤트·조우표·스폰·공통 이벤트)에 쓰이지 않는 기본 슬라임 적/트룹 더미 정리
+  const referencedTroopIds = new Set<string>();
+  const collectTroopRefs = (o: Obj): void => {
+    if ((o.kind === "battleProcessing" || o.kind === "battle") && typeof o.troopId === "string" && o.troopId) {
+      referencedTroopIds.add(o.troopId);
+    }
+  };
+  for (const map of Object.values(project.maps)) {
+    walkObjects(map.events ?? [], collectTroopRefs);
+    for (const enc of map.encounterTable ?? []) if (enc.troopId) referencedTroopIds.add(enc.troopId);
+    for (const id of map.troopIds ?? []) if (id) referencedTroopIds.add(id);
+    for (const sp of map.fieldSpawns ?? []) if (sp.troopId) referencedTroopIds.add(sp.troopId);
+  }
+  walkObjects(project.commonEvents ?? [], collectTroopRefs);
+
+  const activeCustomTroopId = [...referencedTroopIds].find(
+    (id) => !FACTORY_SLIME_TROOP_IDS.has(id) && project.database.troops.some((t) => t.id === id),
+  );
+  if (activeCustomTroopId) {
+    const initTroop = project.system.initialTroopId;
+    if (initTroop && FACTORY_SLIME_TROOP_IDS.has(initTroop) && !referencedTroopIds.has(initTroop)) {
+      project.system.initialTroopId = activeCustomTroopId;
+    }
+    const keptTroopIds = new Set<string>([...referencedTroopIds, ...(project.system.initialTroopId ? [project.system.initialTroopId] : [])]);
+    const beforeTroops = project.database.troops.length;
+    project.database.troops = project.database.troops.filter(
+      (t) => !FACTORY_SLIME_TROOP_IDS.has(t.id) || keptTroopIds.has(t.id),
+    );
+    const removedTroops = beforeTroops - project.database.troops.length;
+
+    const referencedEnemyIds = new Set<string>();
+    for (const t of project.database.troops) {
+      for (const id of t.enemyIds ?? []) referencedEnemyIds.add(id);
+      for (const m of t.members ?? []) if (m.enemyId) referencedEnemyIds.add(m.enemyId);
+    }
+    const collectEnemyRefs = (o: Obj): void => {
+      if (typeof o.enemyId === "string" && o.enemyId) referencedEnemyIds.add(o.enemyId);
+    };
+    for (const map of Object.values(project.maps)) {
+      walkObjects(map.events ?? [], collectEnemyRefs);
+      walkObjects(map.fieldSpawns ?? [], collectEnemyRefs);
+    }
+    walkObjects(project.quests ?? [], collectEnemyRefs);
+
+    const beforeEnemies = project.database.enemies.length;
+    project.database.enemies = project.database.enemies.filter(
+      (e) => !FACTORY_SLIME_ENEMY_IDS.has(e.id) || referencedEnemyIds.has(e.id),
+    );
+    const removedEnemies = beforeEnemies - project.database.enemies.length;
+    if (removedTroops > 0 || removedEnemies > 0) {
+      out.push(`미사용 기본 슬라임 더미 정리(적 ${removedEnemies}건 · 트룹 ${removedTroops}건)`);
+    }
+  }
+  return out;
 }

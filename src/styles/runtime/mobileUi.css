@@ -410,6 +410,9 @@
   left: calc((var(--panel-room-left) - var(--play-stage-left) - var(--battle-stage-offset-x) * var(--play-scale)) / (var(--play-scale) * var(--battle-stage-scale)));
   width: calc((var(--panel-room-w) * 0.45 - 3px) / var(--hud-zoom));
 }
+.player-layout .play-viewport[data-window-panel] .battle-scene[data-battle-ui-style="classic"][data-battle-skin-family="glass"] .battle-flow-status {
+  bottom: 2px;
+}
 .player-layout .play-viewport[data-window-panel] .battle-scene:is([data-battle-ui-style])[data-battle-skin][data-battle-skin-family][data-battle-layout] > .battle-party {
   left: calc((var(--panel-room-left) + var(--panel-room-w) * 0.45 + 3px - var(--play-stage-left) - var(--battle-stage-offset-x) * var(--play-scale)) / (var(--play-scale) * var(--battle-stage-scale)));
   width: calc((var(--panel-room-w) * 0.55 - 3px) / var(--hud-zoom));

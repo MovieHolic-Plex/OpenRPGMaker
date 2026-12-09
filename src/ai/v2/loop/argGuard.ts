@@ -420,7 +420,7 @@ const PRE_RULES: readonly PreRule[] = [
       const zoom = next.zoom;
       if (typeof zoom === "number" && Number.isFinite(zoom) && zoom > 1) {
         const res = resolvePlayResolution(project.system);
-        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && project.system?.dialogueStyle !== "cinematic-bust-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
           const snapped = pixelSnappedCameraZoom(zoom, project.system);
           const tile = projectReferenceTileSize(project);
@@ -480,7 +480,7 @@ const PRE_RULES: readonly PreRule[] = [
       if (rawRes) {
         const rh = rawRes.height as number;
         const rw = rawRes.width as number;
-        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && effectiveZoom <= 1.2) {
+        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && nextDialogueStyle !== "cinematic-bust-veil" && effectiveZoom <= 1.2) {
           return {
             reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
           };
@@ -488,7 +488,7 @@ const PRE_RULES: readonly PreRule[] = [
       }
       if ((hasExplicitZoom || rawRes) && effectiveZoom > 1) {
         const res = resolvePlayResolution(nextSystem);
-        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && nextDialogueStyle !== "cinematic-bust-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
           const snapped = pixelSnappedCameraZoom(effectiveZoom, nextSystem);
           const maxSafe = maxSafePixelZoom(res, tile);

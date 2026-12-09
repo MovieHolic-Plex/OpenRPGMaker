@@ -134,10 +134,39 @@ export const UI_LOOK_ERA_BY_FAMILY: Readonly<Record<string, UiLookEra>> = {
   "oprn-monster": "monster", "oprn-monster-emerald": "monster",
 };
 
+/** 특화 세계관 칩셋 id → 대표 UI 세트. 버들항(beodeul)은 기존 시드 분산(kingdom·storybook·gilded·rm2003)을 유지하고, 특화 세계는 각자 고유한 세트를 우선 연결한다. */
+const PREFERRED_LOOK_BY_TILESET: Readonly<Record<string, string>> = {
+  pirate_isles: "storybook",
+  snow_north: "gilded",
+  desert_east: "storybook",
+  joseon_baram: "hanji",
+  sengoku_edo: "hanji",
+  murim_wuxia: "ink-night",
+  steampunk_city: "rm2003",
+  cyberpunk: "terminal",
+  cyberpunk_city: "terminal",
+  sf_station: "terminal",
+  gothic_manor: "haunted",
+  wasteland_ruins: "haunted",
+};
+
+function preferredLookForMaps(project: LookProject): UiLookSet | undefined {
+  const startTileset = project.startMapId ? project.maps[project.startMapId]?.tilesetId : undefined;
+  const ids = [
+    ...(startTileset ? [startTileset] : []),
+    ...Object.values(project.maps).map((m) => m.tilesetId).filter((id): id is string => Boolean(id)),
+  ];
+  // 비-버들항(특화 세계) 타일셋이 있으면 우선한다.
+  const specific = ids.find((id) => id in PREFERRED_LOOK_BY_TILESET && !id.startsWith("beodeul"));
+  const chosen = specific ?? ids.find((id) => id in PREFERRED_LOOK_BY_TILESET);
+  return chosen ? uiLookById(PREFERRED_LOOK_BY_TILESET[chosen]) : undefined;
+}
+
 /** 칩셋 id 하나 → 시대. 황무지(wasteland_ruins)는 계열이 oprn-modern 이지만 현대 일상(soft·cozy)이 아니라 industrial(폐허·기계) 톤이다. */
 function eraOfTileset(project: LookProject, tilesetId: string | undefined): UiLookEra | undefined {
   if (!tilesetId) return undefined;
   if (tilesetId === "wasteland_ruins") return "industrial";
+  if (tilesetId === "cyberpunk" || tilesetId === "cyberpunk_city") return "future";
   return UI_LOOK_ERA_BY_FAMILY[tilesetFamily(project, tilesetId)];
 }
 
@@ -317,6 +346,13 @@ export function pickUiLook(project: LookProject, seed: string): { readonly look:
   const candidates = inEra.length ? inEra : withDialogue.length ? withDialogue : era;
   const best = Math.max(...candidates.map((look) => agreement(look, chosen)));
   const pool = candidates.filter((look) => agreement(look, chosen) === best);
+  // 아무 축도 미리 고르지 않았을 때는 타일셋별 대표 모습을 우선 골라 장르 간 UI 획일성을 없앤다.
+  if (best === 0 && !chosen.dialogue) {
+    const preferred = preferredLookForMaps(project);
+    if (preferred && candidates.includes(preferred)) {
+      return { look: preferred, by: "facts", facts, pool: pool.map((look) => look.id) };
+    }
+  }
   return { look: pool[lookHash(`ui-look|${seed}`) % pool.length]!, by: "facts", facts, pool: pool.map((look) => look.id) };
 }
 

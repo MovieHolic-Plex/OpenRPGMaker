@@ -405,7 +405,7 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
     if (!opening.scenes.some(sc => sc.kind === 'animatic') && opening.scenes.every(sc => (sc.kind === 'text' && isTitleCardNarration(sc.narration, p.system?.titleScreen?.title ?? p.meta?.title)) || isFactoryOpeningScene(sc))) {
       opening.scenes = [];
     }
-    const defaultSize = p.system?.playResolution || p.system?.dialogueStyle === 'dual-fullbody-veil' ? resolveOpeningStageSize(p) : { width: 1280, height: 720 };
+    const defaultSize = p.system?.playResolution || p.system?.dialogueStyle === 'dual-fullbody-veil' || p.system?.dialogueStyle === 'cinematic-bust-veil' ? resolveOpeningStageSize(p) : { width: 1280, height: 720 };
     const width = Number(args.width ?? defaultSize.width), height = Number(args.height ?? defaultSize.height);
     const rawBg = typeof args.background === 'string' ? args.background.trim() : '';
     const bgIsResource = Boolean(rawBg && !rawBg.startsWith('#') && hasOpeningImage(p, rawBg));

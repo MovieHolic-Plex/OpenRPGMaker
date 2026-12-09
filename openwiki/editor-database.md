@@ -958,8 +958,8 @@ enemy allowlist 에 `monsterResourceId` 를 더해 LLM 이 도트 몬스터 140�
   (`mapBundle.ts createdDatabaseEntries` → `createdById`) — 기존 레코드 수정(HP 튜닝)은 병합에서 사라진다.
   DB 표면을 Pi 로 옮기려면 DB 스코프 병합 경로를 먼저 만들어야 한다.
 - **카드 한 장 = 레코드 하나.** `diffDatabaseRecords`(`src/project/databaseRecordDiff.ts`)가 두 프로젝트의
-  `database` 를 컬렉션·레코드·필드 경로로 비교하고(중첩 2단까지 폄 — `stats.maxHp` 같은 점 경로),
-  `databaseAiChangeCards.ts` 가 그린다: 썸네일(적=`monsterResourceId` · 액터=`faceResourceId` ·
+  `database` 와 `system.opening`(설정 `__settings__` + 장면별 `scenes[]`)을 컬렉션·레코드·필드 경로로 비교하고(중첩 2단까지 폄 — `stats.maxHp` 같은 점 경로),
+  `projectWithRecordStates`(`src/project/databaseRecordRestore.ts`)가 개별 카드 빼기·되돌리기를 `database` 와 `system.opening` 모두에서 지원하며, `databaseModal.ts` `navigate` 도 `opening` 탭 이동을 처리한다. `databaseAiChangeCards.ts` 가 그린다: 썸네일(적=`monsterResourceId` · 액터=`faceResourceId` ·
   아이템=`iconResourceId`→`imageResourceId`) + 이름·id·동사 배지(변경/추가/삭제) + 필드별 `before → after`
   + 수치 델타 칩. 참조 id(드롭 아이템 등)는 `databaseRecordNameById` 로 사람 말이 된다
   (실측: 「드롭 아이템 없음 → 회복약」). changeLedger 를 안 쓰는 이유: 그쪽은 `이름: 이전 → 이후`
@@ -970,10 +970,11 @@ enemy allowlist 에 `monsterResourceId` 를 더해 LLM 이 도트 몬스터 140�
   아직 적용되지 않은 id 는 현재 프로젝트에 없어서 선택이 첫 레코드로 미끄러졌다(「동검」 → 「회복약」).
 - **그림이 바뀔 때만 두 장.** `*ResourceId`·`*CharsetId` 필드가 바뀐 레코드는 「지금 / 적용 후」를
   그리고(`database-ai-card-gfx`), 스탯만 바뀌면 썸네일 한 장이다. 삭제 카드는 그림 없이 슬림(`is-slim`).
-- **검토가 걸려 있는 동안에는 새 요청을 받지 않는다** — 초안이 덮여 쓰이면 사용자가 본 카드와 실제
-  적용되는 내용이 갈라진다. 토스트로 「적용하거나 버린 뒤」를 안내한다.
-- **상태줄 단계**(`data-phase`): thinking → working → **review** → done/error. review 에서는 입력·제안·
-  되돌리기를 숨기고 적용·버리기만 남긴다(검토 중에는 되돌릴 것이 없다). 적용 뒤에야 되돌리기가 나온다.
+- **비모달 우상단 팝오버 + AI 조수 방식 FIFO 대기열(2026-12-08):** 어두운 전체 가림막 없이 `말로 고치기` 단추 아래 우상단 비모달 팝오버(`background: transparent; pointer-events: none` 배경, 패널만 `pointer-events: auto`)로 떠서 작업·대기 중에도 뒤의 자료집 탭과 레코드를 바로 클릭·편집할 수 있다(바깥 `pointerdown` 시 팝오버만 접히고 클릭은 그대로 통과, 백그라운드 완료 시 토스트 알림). 작업 중(`busy`)이거나 검토 대기(`review`) 중에도 입력줄과 보내기 단추를 잠그지 않고 `대기열 추가`(`is-queueing`)로 전환해 요청을 FIFO 큐(`database-ai-queue`)에 쌓는다. 각 대기 항목은 제출 시점의 탭·선택 레코드 컨텍스트를 스냅샷해 보관하며, 개별 `빼기`·전체 `비우기`를 지원한다.
+  - 답변 전용 턴이 끝나거나 검토 중인 초안을 `적용`/`버리기`하면 직전 결과를 접이식 `이전 처리 N건`(`database-ai-history`)에 남기고 대기열의 다음 요청을 자동으로 실행한다(검토 중 초안은 덮어쓰지 않는다).
+  - 오류(`error`)로 끝나면 자동 진행을 일시 멈추고 `다음 실행` 단추를 띄운다. `중단`은 AI 조수(`abortThreadTurn`)와 마찬가지로 현재 턴과 대기열을 함께 비운다.
+  - 오버레이를 닫아도 백그라운드에서 큐가 이어지며, 헤더 `말로 고치기` 버튼에 라이브 상태 배지(`작업 중 · 대기 N` / `검토 대기 · 대기 N`)를 표시한다.
+- **상태줄 단계**(`data-phase`): thinking → working → **review** → done/error. review 에서는 제안 칩·되돌리기를 숨기고 적용·버리기 결정 단추를 노출하며, 입력줄은 대기열 예약을 위해 열어 둔다(검토 중에는 되돌릴 것이 없다). 적용 뒤에야 되돌리기가 나온다.
 - **「바꾼 것 N개」는 이 턴이 *실행한* 쓰기 툴 수이지 적용된 수가 아니다.** 적용 여부의 유일한 근거는
   `DatabaseAiTurnSummary.applied` 이고 되돌리기 단추도 그 값으로만 붙는다. 검토 게이트 턴이 초안을 돌려주지
   않으면(`pendingProposal` 없음) 쓰기 툴이 돌았어도 적용된 것이 없다 — `deferApply` 는 스토어를 건드리지

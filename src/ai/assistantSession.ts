@@ -323,6 +323,7 @@ import { retroChoreographyPreviewImages } from '@/assets/retroChoreographyPrevie
 import { pixelFxPreviewImages } from '@/pixelfx/previewSheet';
 import { ASSISTANT_TURN_RETRY_ATTEMPTS, appendTransientRetryGuidance, sleep } from "./session/transientRetry";
 import { completedWorkItemIdFromResult, findWorkItemById } from "./session/workItemLookup";
+import { expandOpenAiToolCalls } from "./parallelToolCallUnpack";
 import type {
   AssistantPhase,
   AssistantSessionOptions,
@@ -4936,6 +4937,9 @@ export class AssistantSession {
       return { assistantText, proposedCalls: this.finalizeProposals(proposedByKey), stoppedReason: "final" };
     };
 
+    const MAX_REPEATED_UNKNOWN_TOOL_FAILURES = 3;
+    const unknownToolFailures = new Map<string, number>();
+
     for (let round = 0; round < roundCap; round += 1) {
       // 라운드 예산만 갱신한다. 쓰기는 저작 결과가 바뀌는 tool_call 과 적용·저장·증명 경계가
       // 담당하고, 갱신된 예산은 그 다음 쓰기에 함께 실린다. 라운드마다 또 쓰면 같은 라운드에
@@ -5077,7 +5081,13 @@ export class AssistantSession {
       // 문자↔토큰 보정 관측(usage 없으면 조용히 스킵). review 단계 요청에는 tools가 없다.
       this.recordPromptUsage(result, toolsChars, requestMessages);
 
-      const assistantMsg = result.message;
+      const rawAssistantMsg = result.message;
+      const expandedToolCalls = rawAssistantMsg.tool_calls?.length
+        ? expandOpenAiToolCalls(rawAssistantMsg.tool_calls)
+        : undefined;
+      const assistantMsg = expandedToolCalls
+        ? { ...rawAssistantMsg, tool_calls: expandedToolCalls }
+        : rawAssistantMsg;
       // assistant 응답은 항상 문자열 content다(멀티모달 파트는 우리가 넣는 user 메시지 전용).
       const messageText = typeof assistantMsg.content === "string" ? assistantMsg.content : null;
       this.messages.push(
@@ -5236,6 +5246,7 @@ export class AssistantSession {
       const failedRecords = new Map<string, BatchRecordTarget>();
       const failedWriteTargets = new Map<string, string>();
       const successfulWriteTargets = new Set<string>();
+      let roundHadSuccessfulTool = false;
       // 각 tool_call 실행 → role:"tool" 메시지로 결과 반환.
       for (const call of toolCalls) {
         const parsedCall = parseToolCall(call);
@@ -5311,6 +5322,8 @@ export class AssistantSession {
             toolResult = deferredToolResult("work-dependency-failed", `이 응답에서 ${[...new Set(failedWriteTargets.values())].join(", ")} 실행이 실패하여 완료 처리를 보류했습니다. 실패를 교정한 뒤 완료하세요.`);
           } else if (this.repeatedToolFailureStall(toolRetryTarget(name, args))) {
             toolResult = deferredToolResult("tool-retry-exhausted", `${name}: 같은 대상의 실패 상한에 도달하여 실행을 보류했습니다. 사용자 지시가 필요합니다.`);
+          } else if (!tool && (unknownToolFailures.get(name) ?? 0) >= MAX_REPEATED_UNKNOWN_TOOL_FAILURES) {
+            toolResult = deferredToolResult("tool-retry-exhausted", `알 수 없는 툴(${name})이 반복 호출되어 실행을 보류했습니다.`);
           } else if (name === "correct_verification") {
             toolResult = await operation.wait(this.correctVerification(args, signal));
           } else if (VERIFICATION_TOOL_NAMES.has(name)) {
@@ -5542,6 +5555,15 @@ export class AssistantSession {
           this.publishAcceptance(publishToolEvent);
           this.noteToolRetryResult(name, args, toolResult);
           if (toolResult.ok) {
+            roundHadSuccessfulTool = true;
+          } else if (
+            !tool &&
+            !isDeferredToolResult(toolResult) &&
+            toolResult.issues?.some((issue) => issue.code === "unknown-tool")
+          ) {
+            unknownToolFailures.set(name, (unknownToolFailures.get(name) ?? 0) + 1);
+          }
+          if (toolResult.ok) {
             // 이 항목이 새로 만든 맵을 기록한다 — 산출물 게이트가 "만들고 안 채운 맵"을 여기서 잡는다.
             const createdMapId = createdMapIdFrom(name, args, toolResult.data);
             if (createdMapId) this.turnItemCreatedMapIds.add(createdMapId);
@@ -5772,6 +5794,33 @@ export class AssistantSession {
           this.pushAudit({
             kind: "status",
             text: `턴 종료(final) — 반복 실패로 중단 · 제안 ${proposedByKey.size}건 · 출력 토큰 ~${spentOutputTokens}`,
+          });
+          return { assistantText, proposedCalls: this.finalizeProposals(proposedByKey), stoppedReason: "final" };
+        }
+      }
+
+      // workPlan 없는 단발 턴(예: DB 「말로 고치기」)에서도 존재하지 않는 툴(parallel 등)이
+      // 연속 호출되면 예산 끝까지 공회전하지 않고 즉시 중단한다(2026-12-08 실측).
+      if (!roundHadSuccessfulTool) {
+        const stalledUnknown = [...unknownToolFailures.entries()].find(
+          ([, count]) => count >= MAX_REPEATED_UNKNOWN_TOOL_FAILURES,
+        );
+        if (stalledUnknown) {
+          const [badName, repeats] = stalledUnknown;
+          this.runExecution = "blocked";
+          this.pushAudit({
+            kind: "status",
+            text: `tool-failure:unknown-tool-stalled tool=${badName} repeats=${repeats}`,
+          });
+          onEvent({ type: "status", text: `알 수 없는 툴(${badName})이 ${repeats}회 반복되어 중단했습니다.` });
+          assistantText = [
+            assistantText.trim(),
+            `등록되지 않은 툴 \`${badName}\` 호출이 ${repeats}회 반복되어 작업을 멈췄습니다. 다시 요청하거나 다른 모델로 시도해 주세요.`,
+          ].filter(Boolean).join("\n\n");
+          onEvent({ type: "assistant_message", content: assistantText });
+          this.pushAudit({
+            kind: "status",
+            text: `턴 종료(final) — 알 수 없는 툴 반복 실패로 중단 · 제안 ${proposedByKey.size}건 · 출력 토큰 ~${spentOutputTokens}`,
           });
           return { assistantText, proposedCalls: this.finalizeProposals(proposedByKey), stoppedReason: "final" };
         }

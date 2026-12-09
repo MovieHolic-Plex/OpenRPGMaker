@@ -220,9 +220,10 @@ function framesForDuration(durationMs: number): number {
   return Math.max(1, Math.round(durationMs / LOGIC_TICK_MS));
 }
 
-function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
+function stepFrames(scene: Pick<PlaySceneContext, "actionCombatState" | "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
   const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
+  const rollBoost = (scene.actionCombatState?.dodgeRollMs ?? 0) > 0 ? 1.55 : 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / ((scene.dashing ? DASH_SPEED_FACTOR : 1) * rollBoost) / vehicleSpeedFactor(scene.session) / pluginSpeed);
   // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
   const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
   return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));
@@ -877,12 +878,16 @@ function performAction(
   // 1x1 에서는 (tileX + delta.x, tileY + delta.y) 와 항등이고, 2x2·3x3 큰 몸은 자기 몸 안쪽이 아닌 선행 모서리 앞 칸을 본다.
   const tx = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
   const ty = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
-  const event = findActionableEventAt(scene, world.project, tx, ty)
+  const rawEvent = findActionableEventAt(scene, world.project, tx, ty)
     ?? findActionEventAcrossCounter(scene, world.project, tx, ty, delta)
     ?? findRuntimeEventInScene(scene, tx, ty, "action")
     ?? findWalkerLeaving(scene, world.project, tx, ty)
     ?? findEventOnFacedObject(scene, world.project, tx, ty)
     ?? findFieldFoeFacing(scene, tx, ty);
+  // 액션 전투 맵에서 살아 있는 직접 바인딩 적/보스(page.actionEnemy) 앞에서는 대화가 아니라 공격(스윙)이 나가야 한다.
+  const event = rawEvent && isActionCombatMap(world.project, scene.map) && rawEvent.page?.actionEnemy !== undefined
+    ? undefined
+    : rawEvent;
   if (event) {
     if (event.page?.interaction?.kind === 'hiding') {
       const hid = toggleHiding(world, event);
