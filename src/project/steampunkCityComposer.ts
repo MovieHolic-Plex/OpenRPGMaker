@@ -1904,61 +1904,55 @@ function hugStorefrontClutter(
     const pyBot = pyTop + 1;
     if (pyBot >= b.H - 1) return;
 
-    if (c2.length > 0 && bld.rect.w >= 6) {
-      const id2 = c2[Math.abs(seed * 5 + bi * 3) % c2.length]!;
-      const lx = bld.rect.x;
-      const topA = pyTop * b.W + lx;
-      const topB = pyTop * b.W + lx + 1;
-      const botA = pyBot * b.W + lx;
-      const botB = pyBot * b.W + lx + 1;
-      if (
-        !doorXs.has(lx) && !doorXs.has(lx + 1) && !doorXs.has(lx + 2)
-        && b.fixedLower[topA] && b.fixedLower[topB]
-        && b.upper[topA]! < 0 && b.upper[topB]! < 0
-        && !b.reserved[botA] && !b.reserved[botB]
-        && allow.includes(b.use[botA]!) && allow.includes(b.use[botB]!)
-        && b.upper[botA]! < 0 && b.upper[botB]! < 0
-      ) {
-        const snap = [topA, topB, botA, botB].map((idx) => ({
-          idx, lo: b.lower[idx]!, up: b.upper[idx]!, fl: b.fixedLower[idx]!, u: b.use[idx]!,
-        }));
-        b.stampRaw(id2, lx, pyTop, "prop");
-        b.use[topA] = "building";
-        b.use[topB] = "building";
-        if (b.checkAllReachable()) {
-          b.props.push({ kit: id2, x: lx, y: pyTop });
-        } else {
-          for (const s of snap) {
-            b.lower[s.idx] = s.lo; b.upper[s.idx] = s.up; b.fixedLower[s.idx] = s.fl; b.use[s.idx] = s.u;
+    const tryClutter = (kitId: string, ox: number): boolean => {
+      const kit = b.pal.kit(kitId);
+      if (!kit || kit.height < 2) return false;
+      const kw = kit.width, kh = kit.height;
+      const y0 = pyBot - kh + 1;
+      if (ox < bld.rect.x || ox + kw > bld.rect.x + bld.rect.w) return false;
+      if (y0 < bld.rect.y || y0 + kh >= b.H) return false;
+      for (let dx = -1; dx <= kw; dx++) {
+        if (doorXs.has(ox + dx)) return false;
+      }
+      const snap: { idx: number; lo: number; up: number; fl: boolean; u: V2Use }[] = [];
+      for (let dy = 0; dy < kh; dy++) {
+        const y = y0 + dy;
+        const onBuilding = y <= pyTop;
+        for (let dx = 0; dx < kw; dx++) {
+          const x = ox + dx;
+          const idx = y * b.W + x;
+          if (b.upper[idx]! >= 0) return false;
+          if (onBuilding) {
+            if (!b.fixedLower[idx]) return false;
+          } else {
+            if (b.reserved[idx] || !allow.includes(b.use[idx]!)) return false;
           }
+          snap.push({ idx, lo: b.lower[idx]!, up: b.upper[idx]!, fl: b.fixedLower[idx]!, u: b.use[idx]! });
         }
       }
+      b.stampRaw(kitId, ox, y0, "prop");
+      for (const s of snap) {
+        const y = Math.floor(s.idx / b.W);
+        if (y <= pyTop) b.use[s.idx] = "building";
+      }
+      if (b.checkAllReachable()) {
+        b.props.push({ kit: kitId, x: ox, y: y0 });
+        return true;
+      }
+      for (const s of snap) {
+        b.lower[s.idx] = s.lo; b.upper[s.idx] = s.up; b.fixedLower[s.idx] = s.fl; b.use[s.idx] = s.u;
+      }
+      return false;
+    };
+
+    if (c2.length > 0 && bld.rect.w >= 6) {
+      const id2 = c2[Math.abs(seed * 5 + bi * 3) % c2.length]!;
+      tryClutter(id2, bld.rect.x);
     }
     if (c1.length > 0) {
       const id1 = c1[Math.abs(seed * 7 + bi * 5 + 1) % c1.length]!;
-      const rx = bld.rect.x + bld.rect.w - 1;
-      const topR = pyTop * b.W + rx;
-      const botR = pyBot * b.W + rx;
-      if (
-        !doorXs.has(rx) && !doorXs.has(rx - 1)
-        && b.fixedLower[topR] && b.upper[topR]! < 0
-        && !b.reserved[botR]
-        && allow.includes(b.use[botR]!)
-        && b.upper[botR]! < 0
-      ) {
-        const snap = [topR, botR].map((idx) => ({
-          idx, lo: b.lower[idx]!, up: b.upper[idx]!, fl: b.fixedLower[idx]!, u: b.use[idx]!,
-        }));
-        b.stampRaw(id1, rx, pyTop, "prop");
-        b.use[topR] = "building";
-        if (b.checkAllReachable()) {
-          b.props.push({ kit: id1, x: rx, y: pyTop });
-        } else {
-          for (const s of snap) {
-            b.lower[s.idx] = s.lo; b.upper[s.idx] = s.up; b.fixedLower[s.idx] = s.fl; b.use[s.idx] = s.u;
-          }
-        }
-      }
+      const k1 = b.pal.kit(id1);
+      if (k1) tryClutter(id1, bld.rect.x + bld.rect.w - k1.width);
     }
   });
 }
@@ -2750,8 +2744,8 @@ function composeSteampunkV2Outdoor(
   }
 
   // Waterside Cargo Cranes right beside the moored N–S barges!
-  b.placePropNearSafe("sp-ogv2-bgen-cargo-crane", [[canalX + canalW, bridgeY + 7], [canalX + canalW, 5]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-bgen-cargo-crane", [[canalX - 3, 5], [canalX - 3, bridgeY + 6]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-gantry-crane", [[canalX + canalW, bridgeY + 6], [canalX + canalW, 5]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-bgen-gantry-crane", [[canalX - 5, 5], [canalX - 5, bridgeY + 6]], allowDock, 0);
 
   // West Granite Coal Quay: Hopper + Gantry Crane + Coal Mounds + Crate Stack
   stampStructureSafe(b, "sp-ogv2-bgen-coal-hopper", 1, northQuayY, "prop");

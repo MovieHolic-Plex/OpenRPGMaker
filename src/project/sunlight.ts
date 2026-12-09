@@ -91,6 +91,9 @@ export class SunlightField {
     const casters: Caster[] = [];
     const kits = new Map(tileset?.structureKits?.map(k => [k.id, k]));
     const baseTile = kitBaseTile(tileset);
+    const isSolidLower = tileset?.passability?.length
+      ? (tile: number) => tile >= 0 && !tileset.passability[tile]?.up
+      : undefined;
     for (const p of map.structurePlacements ?? []) {
       const kit = kits.get(p.kitId);
       if (kit?.kind !== "section") continue;
@@ -104,7 +107,7 @@ export class SunlightField {
         || /house|cottage|manor|집|주택|저택/i.test(`${kit.id} ${kit.name ?? ""}`);
       const isTree = !isHouse && /tree|나무|수목/i.test(`${kit.id} ${kit.name ?? ""}`);
       if (!isHouse && !isTree) continue;
-      const silhouette = structureSunlightArt(map, p, kit, artSource, baseTile);
+      const silhouette = structureSunlightArt(map, p, kit, artSource, baseTile, isSolidLower);
       if (!silhouette.volumes.length) continue; // erased stamps do not cast ghost shadows
       const volumes = silhouette.volumes;
       const x = Math.min(...volumes.map(v => v.x)), y = Math.min(...volumes.map(v => v.y));

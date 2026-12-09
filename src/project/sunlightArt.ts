@@ -15,7 +15,8 @@ export interface SunlightArt {
 /** Recover a 2.5D silhouette from the still-present upper art. Detached props get
  * their own ground line; a statue in a stamp must not raise the entire house. */
 export function structureSunlightArt(map: GameMap, p: StructurePlacement, kit: SectionStructureKitDef,
-  source?: SunlightArtSource, baseTile: (tile: number) => number = tile => tile): SunlightArt {
+  source?: SunlightArtSource, baseTile: (tile: number) => number = tile => tile,
+  isSolidLower?: (tile: number) => boolean): SunlightArt {
   const r = SUN_ART_RESOLUTION, width = p.w * r, height = p.h * r;
   const mask = new Uint8Array(width * height);
   for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
@@ -25,7 +26,7 @@ export function structureSunlightArt(map: GameMap, p: StructurePlacement, kit: S
     const hasUpper = uTile >= 0 && baseTile(uPlaced) === uTile;
     const lTile = kit.rows[y]?.tiles?.[x] ?? -1;
     const lPlaced = map.lowerTiles[mapIdx] ?? -1;
-    const hasLower = lTile >= 0 && baseTile(lPlaced) === lTile;
+    const hasLower = lTile >= 0 && baseTile(lPlaced) === lTile && (!isSolidLower || isSolidLower(lPlaced));
     if (!hasUpper && !hasLower) continue;
     const uAlpha = hasUpper ? source?.tileMask(uPlaced) : null;
     const lAlpha = hasLower ? source?.tileMask(lPlaced) : null;

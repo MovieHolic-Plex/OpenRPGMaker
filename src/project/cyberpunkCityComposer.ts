@@ -1685,9 +1685,20 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       "cp-bgen-kowloon-ramen-block",
     ];
 
-    const atriumW = pal.kit("cp-bgen-megacorp-arcology-spire")?.width ?? 15;
+    const atriumCandidates = [
+      "cp-bgen-megacorp-arcology-spire",
+      "cp-bgen-corp-medimart",
+      "cp-bgen-drone-repair-garage",
+      "cp-bgen-netrunner-cafe",
+      "cp-bgen-ripperdoc-parlor",
+    ];
+    const atriumPick = atriumCandidates.find((id) => {
+      const k = pal.kit(id);
+      return Boolean(k && t1Y - k.height + 1 >= 0);
+    }) ?? "cp-bgen-ripperdoc-parlor";
+    const atriumW = pal.kit(atriumPick)?.width ?? 8;
     const atriumX = cx - Math.floor(atriumW / 2);
-    b.placeBuildingFlush(["cp-bgen-megacorp-arcology-spire", "cp-bgen-corp-medimart"], atriumX, t1Y, s1WalkY, "plaza", true);
+    b.placeBuildingFlush([atriumPick, ...atriumCandidates], atriumX, t1Y, s1WalkY, "plaza", true);
     b.packBlockRow([["cp-bgen-synth-bd-bar", "cp-bgen-corp-medimart", "cp-bgen-netrunner-cafe"]], MALL_INFILL, 2, atriumX - 1, t1Y, s1WalkY, "plaza", [0, 1]);
     b.packBlockRow([["cp-bgen-neon-konbini-24h", "cp-bgen-drone-repair-garage", "cp-bgen-netrunner-cafe"]], MALL_INFILL, atriumX + atriumW + 1, W - 3, t1Y, s1WalkY, "plaza", [1, 0]);
 

@@ -1,14 +1,14 @@
 {
  "schema": "oprn-object-gate-owner-waiver/1",
  "id": "owner-ogv2-steam-cyber-exp-2026-12-08",
- "owner": "상시 오너 면제(AGENTS.md 2026-11-12) + 사용자 대화 직접 지시(2026-12-08)",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다",
  "decidedAt": "2026-12-08",
- "recordedBy": "Antigravity (gemini-4-carbon medium workers) — Victorian palette re-tone",
+ "recordedBy": "Antigravity (owner explicit instruction 2026-12-08)",
  "contexts": [
   "bundle",
   "shared"
  ],
- "note": "object-gen-v2 steampunk(4, Victorian re-tone) + cyberpunk(6) indoor expansion 10종 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
+ "note": "Steampunk & Cyberpunk indoor OGv2 expansion (10 pieces, 3/4 관문 미통과 — 오너 면제)",
  "items": [
   {
    "pixelSha256": "01cc583774852471ab733e11fc9fdf6d63c8d937b61a5ea8a5633681676c2773",
