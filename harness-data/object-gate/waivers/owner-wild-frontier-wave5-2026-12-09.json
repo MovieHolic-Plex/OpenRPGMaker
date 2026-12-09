@@ -1,0 +1,2002 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-wild-frontier-wave5-2026-12-09",
+  "owner": "그래 (야생의 대지 오픈월드 판타지 Wave 5 피날레: 하이랄 성·시간의 신전·데쿠나무·미혹의 숲·환경 4~6f 애니메이션)",
+  "decidedAt": "2026-12-09",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 5/5 1차 PASS) — 사용자 대화 직접 지시 (2026-12-09)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Wild-Frontier Wave 5 피날레 확장 (하이랄 성 24부품→4채 + 시간의 신전 22부품→4채 16x16 중복제거 + 데쿠나무·마스터소드 제단·미혹의 숲·왕도 랜드마크 14종 + 왕도/이끼/카펫 47-블롭 지형 3종 + 16방 성벽/회랑/뿌리 생울타리 3종 + 환경 4~6프레임 애니메이션 12종, 신규 284 PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "ff7ac912a20c4f70d19fb4d4773577f387f4ea0a502e0048c9f47fb0c831c196",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/castle-carpet-hall_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2c2d9cfbd820d2309add1771baeb1faa2973351aa262d53aa71552552eaf6377",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/castle-royal-plaza_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "421147c4469b6352e099eb3572924700811dae0b005d2d5e1707cb59189f3d94",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/korok-moss-meadow_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "110893c89a426a7c033c3f1ec9e670fe00fa39cde0a8e04d1983bab040c9e27e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5bfd0fed0fd6ac8aa0f8d877d876f1c22f355313b89a8251f0a80feb3052ed1e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ddc481a348c24ec0649aaeb7c72361ff4226f18d829af5c385bdb412dd102278",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fe59afc35f0bcc73fbdb85c767357f21a5629db55101d9f7f88f6d83af62f170",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f512d9c700bc8c82d0008434c9b03fff3911cc80a5d9392f3f6affd12e4f262f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4cb281bf88830e22e4e928ac0ad742788483226e37018d101a0302c27870479d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "afc8600a8e1c5f401b37c7ca714b6b2cfed76ca6b9eb80468241c05cfddbf45b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1f98d9830af2b5450465d3456f1a7a6cf872d35e1fa145cb941d63eea1aefca0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5613394c2512cea19de5f743763742381cc9fb14905b83e3e5f96b8b932d1946",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "68496fab7140740965c547f6dd252b1c4297a2430801b66a86fad26560d2c705",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6a02777b4ec3c3c01d69a7bdd15945b91b222cbb623ba69281cb0d437b5b3dc1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c4cb4d3146ab604a2349134ed5f56f41ec06ca008986d5155a2a721dbcda4ea2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "38807aa48e2e85ceb26e7ba1c0366108f96e81e8ebb2535046d0a41102d061f1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "de9067b67caf6c015edd14cc52bd770da0b2d197a6d730be2e93bf0d0ef9988d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "01eb72d69d04bf4c696aeaf23a15d25f078d08f20fda13eee7409a0e4cda0d70",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9b4b52735f8f45a3c6974e5f76697c35b714d160e36c161cd59a1c5ff2ce7fbf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ff46bf4efaeb6165fdd6442468435fcaf9d0ce58acbb003bbf21d010d465b5e0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1f15273fbb72b87037f2243d34d0c84e1f969621abafb39e55141f645e5f8c0d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c2be27474b6ffba4973529842e6234d2030b1942b7250b77bdd18c7c7b8a628b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bd96ed17a847d41989c3dff034ed76f26a7f2cdf066cb9dc831fdc18622bc5b9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1e5158b222933d3b0c7014ba14b5a49d9dc0ae943046a949ed5f0974ffa15669",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "42917e083b30e01e9f6a11a60f3d636a1e4f9b0e69a8b448140654abde3d48ab",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "22bdd0c7783aaa91f6b1804626747e0858a0c469682444939b9d34c57af85a66",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bcd9022fe653750fe3888c702dee112dfb2984a98c4d96708c8357562b3896f8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "075069df95f48b961bd2e22c8a21d7df49a326c53ba181d0abe3c7b29c90be9f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cde317a454567a6c0d2df0531ebf91e8b65172effb55e685f34ca5c4bc21cce1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1686cd04b1cb3da66ddfb4ade7515ca2573773f6b0349133160abbf9014ed250",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6f0f3000659af2ea8bb16001f30975e8feddb8902b02ba7cda516acf5797ecfd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0438cd9f2ad599f935824314f2ae4f79050d7e507bb0eaf137536a737a9458e4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf4dbcfea8f78252c4074cae245aafbfb2bf8327892215af27d3c5310c0f1bae",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "95abe0506b75313eade9f4b02fc99a284137cc542c6b6f88bbeb8fa6f20ba6ed",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a96d430be0a16985335814900816b0df12311ad805d486400b2933cf24dfc040",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eaad5ae07e2f60994b161e5a7856b31d8cb5b1d0139db830c9ed5329c33f195f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c5c8217e5821cc198f2fc50a0e5ba42b67b977f4642d307c4c20cc8df95e760b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b351307359c5830390b6a4f7c0d4d39f094adfa91976342b6191c34448483552",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e64330dd1aca4a35f80c8ab39f25fd0d07e0c2727a6158f4312461265b7207e7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "afa76f125d08b48fdbb36c1bb4138b140663da66dc28976075e54a95e1829e0e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aa2297a86e0cc1efdf3ffca16408c71a1f9960ba5dbe6aa95b523ef497a359d3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "445e45c6fbb9708deb348c345954bf1c51dec02dbe706b6b5f254af510411dcd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fe8cc2d5c1f2f61ecae8e5e361ae13af1d57bbde6885eefb68d911619c003478",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f31dbbfdb5eddeb8b58b2357479cf92210d556d8df90ab40422093bdc5651e1c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b6de73e7c3e2f594221544f0ee9cb9ac68029a7d7f274b8c33efddc844119ba6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "48e7ac3b71531110f85cb2ac18617a3fcc790af1411f1152a19654b4554060dc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aba8e92bceebd8bb01e8b0981e69ab905e2a04a88ab7af54e0fe4e17c5980bb8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bbe977014e52d28ba6a6ed29f9769d4381fdbb4151238f33a709a2a0251ab6f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6116ce7c1e564dc7b613c4e3bc8be92622377d65061f6211ac39ad834760bcd1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7681db86034e0ca21f358ab27ef3aa3272b02d833e6aa01bec24486cc979e1d6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4cdf7e6258c2fbde5b3c435df4e57a092d037acf991b67c91620d3235d172ced",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e61732813efe3755a290b16f8377c1ff986cc5fe2fb145399cae5042caa8c7c2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "140b745a1d8dba5d4643820d7eb8972afcaa7aba1b7f43cac6f9888ebf1c7856",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3b40bd72ccd279cbe422ab8bd8efd9f48428777125464f28d267b43d8a8b2d72",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-carpet-hall/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b337c391344c8e508a01794a95a6b809d3dd19f65e9d4c30e4c1f2de9e24cd48",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3452e62e69dc10875cb8f4c5dc8691de012269b3d22d9f8992313cf17d748661",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9aa05527a6e351ec85fe27641d948b6261608220c4e06221629fe2037ac531c9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f8c4ae39bfc9e90ff2f3b05ea260948405dd782b02702a2b80dae7444ce53df9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1a0c6ee4c5a362539c9c91e4b53c0c8f2e73fa17b35e1e216f7f9146081082c5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a7f8716e50a9bb60f9586de538b885fa825db4a62d66a2e40f82e193b4d395ee",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f549696ec6c8a82be48d90995f2fc69ca7066e8583a82b1b73cdf9acc7ded1f2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "70b3a66fa583e93aba8047cffe0ebdff0bea13ac4d959c456b1868efa5b0dff2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a14d16cd68f42751ae3b0f88867e9b1fe5b280333fa725458af9ad435f69d3bc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "524f5ba9e41d02670ed0ca86758a7dde6a688e17b3b7422444ad610b00689a97",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "177cbe3c49a398bc4baebc6bb11246bf93f66686d250163af13043f11adfde36",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c8a8e592736e805e11244734dc7cfa0b1329a83a5a82a858113c12221df117bc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "33cc483a86197651300c6d5fc939666732de6787a7ce7896185089e0885e625c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4b753d7e2edb7205e5baa8a5b93d8449bb7ac945e5e9cab6a38180b60d3bf8c4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "56f591bfcf0e33834f639d26c1ec30eed57b2256a28188f3248f903b3475b9d3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "52bc3bad5b5af43f9df2e23b80dcfedb48d40c2a06583f39cad96c0dd59d5d50",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "51f7dde532f668c22b629b26f2add53281d52658da39b1bd6a4decb7f7c3b4ff",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8d75375fc054e97a289ff6c55627fe73d4eebd13275e3ba96381b2551d814cd8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0e30986ddcf7060d9baa5318849f76194bc486272f043123b1d29d356db602c6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "449c657f6699d06d00367bbdffaae57ae4285d2490b3ebc58d3a933247cc687a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2415d72c777a12d551c4e649801b7a7ef633ff9c33b6808927c5748b07b87c2d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6e62661e8a4d9a9eec28511e6a7294e66d08953310d845ea7eaf5bc1351ece5c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9302117ec1a0be1ca2badd7b48340025b3b5059628bd6efbfef5acc447be2c9e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e0fd5cf03f8aac57026d1b2b3bb0eea362019de6c8e98063cf08adce0088a40c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7abc2a68d82e78a4a9df7875d6f1f1cc4276740197480dee268659f7a5153baa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "685c09f1a2281b6a638bf80f5dd3b5c15d76177c834003b612a0dd1aa865da26",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e3487d03c76bc8fb938df3ec7572384b5be78d6c8d95073f569f47fc7fa84175",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2964476d69d3ea3356b450dd5ecf7a4c409d642885881862ff717624cacde705",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "657593a7e2c86a29726e5b8362453aea8778ac90d998238de52141f5869fcff0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fa48ab106b7aab716e82c43e7bf692a3f2f52c7f376129fd9f52aa11ac5eb498",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e7cff32ffdf1c88af2042699ea59bd00d73c34216ca3945d25f6174f12fb3966",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1b972e45cd2eed1e6450f0cd8bbe33263095a7bf5bee3a819eb90d98ae49123f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "830f48b92aa668979db4c5739471472e5fe7bfc217712dd3f3e856f7062280bc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ee416c4b40d80bece31ee0e301bf8b0aa87ddaf430d3b4f9961b212ea37aa9b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6ca360d6e1dc78760c7d4320ff500a23b9017f12e23459af014efbfab2f5029c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e07cb6c20731330071d585f3225c70b92503c8e9fe7a4e1c0321e01895b254fc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "96b75285a4024a0469e844915f724c2d5d909922a192fed8c87b69b5a1a5cd49",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a2060194fce26438516075cf17c4889d270ec2fd8ccb8b7f5b5b9afe4d10d555",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aeb24896b6cb34d56d14a503717233ca4c4699e270a3abf95b1c0f5c09311b01",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a16f7d350ff2c9c4d49cb95b01b2a011acc186e6c00e27e88f850197c2e4c21c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4eb72e23fa91a852305ba7b9b47ed6694040ae393438c8d0917b4fe8415e3eb1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8ce2b943641fa85cae1a5d9356d75747d2146a050858326d16f17d56f8bc74ff",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "91287165f9f0a9fad1f2237d960a2f78571e03f7188db59ac3e7d33452c5c795",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a1a8df14a1c82b5cec6029fbb67261a6d608b5b812f94f60454ee700a429ccf1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "841fcbe7db60d111c33221cc53d4c76ce5178c0c79b9c04e564a4fba943cd65c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1c05070380617e9e99bdc0b63e6ed4d778ea984629088e921602e4204e958c63",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0904bf348da7a3fa56a7e4c5d3d0de7fa2562002dc77ac96580f27867fcfb395",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eede1d18304831d30bfa966dbc1fef5ff0dcc9e9c387209a645356e83905adf4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dfb950883961e7d21bba4e9497ff32f83061d163c3d8ed442b8f326a134199e5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "50ace2c2f40244a70d633b9a87bc1027b75ee426404064bca9e016c35d7bac60",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b2a747c9a573346d3e240546bb86becb4e1f27dce26f78f61ac6558392bdaf2c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/castle-royal-plaza/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf4509169dacf1ab39f7e59197411b9f08d8b8d2e1426de98b203a5614260067",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d685be75dc732599beb8cdd05b90e04fbf6d3807fdce65133997faf211bfadf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "061f4a577f3e8af7a4e9eb5d565e8fd23d8fb1f8380e6a43056319c757fd4f04",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "65dbf72239020a027098caf671faf4e9e738528e7f5ad1b66cc83c3793325f15",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ca66f1b3619a8e41242072e353e9bd939b3d3aa128b779315ad4ed4255df8f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7764f5ccfea481a687cf3574accf32b1304d8897e7d17f3bd5b4792415b2bbbd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8ceac5f546cf8640df8ff9b23d99cc470c7ea7542405adbbc9538f1369f90c66",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "055469a619fc3802b64aa0f7b592f1603aa2d2c2b8c67f1a4392295c60dba73c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c25836ad6ce0da61fc92c28e0475e2117effa564f7a995c489c2f94d277e15ac",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eed1922f25c31bedbe3ca51525257696bb823cfeda0145112a7a65abaca7a0b4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a743d85211668d6e124712dd74f78796228f38b5db51bab827cca3a315081a8b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ef0c6c70900bc903b2be3b502ecce9e9b4145feb49c08ab554276043176aed61",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "11c13212ecff91f0d4be3befe92a8b63dc499ef850b52b705726bbbc0de1c853",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "73c315c2b3003906cb76eec710e1675b62471a119cac5ac1710891cf1f946297",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "873ba3c17c2138b1ce789552e35191c0b9b594f8558151e4351376a72facb388",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2d5b5c4df30a6d439bbc0f68488d08a6e27866de4dd56725b61dc290016368d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b31c2edacfc1600f08948875ff53f6dc3c4bc230f9c9071dd663f435d71507a0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fe8fdeaaa024b8d0cf79743b8e55e4d0c6af2d9f2196dbc4420da10fcbd2d6dd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ee08f3022d7f2fdd1350500f7baf66ae521e46bf2754189d24fd23fd3d9f4083",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f4c7ad8cc939dd9b16e0d07e31d4808f528c07b312a094575d168d67d1322a8e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8bd73824c8adc093fb9a2b9f7e28bee8ae4d5a8d57fd41542ac6b5e736d41c75",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "218b4ef1ed716918e7a7949d57bba9e9215ec9b8f10d87b54e74a036949d9ecf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "00cd3d9eedea6452bb0765c42b6ef83448c2b6482092349996edca4e389707c7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "693634b418e6871a0af35e0145b2bae5de0317c500a0361098a6d2a3c179db54",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c48876c997f2f18bace785eb630b209afaa09e016b862c018e1bc457ff0e254d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7107e31b96e6bbb851d52c0340bd8699641e37c9340f97705d9d71104d34227e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1959faf0e8aea97368b0619302c3c45a131abbf1b1355b649d1560e78be12c20",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2fb98be02f43b567cab818664f0c232a1e6699d31c2fa9d4718bdb81f187e611",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c47f8c5ae6903fb38532cd2d8c5f2bb8fb11c0357ec5f64ad72d525f547f7c02",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "38e720cc411d1400438710f560ec805377b4a8524dadb3b1187a0475d631af14",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a8dadfb0ac217276d9a0117c103e364fa5aacd6a7c18c2912fc73917dbe69920",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf5f70b0fb39561c59ea63e6f3e0eee7422258ae78da939365c2f1c7331e696d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6ff0c02f7fdddef7a67717a4e166162a8fcd1bb982238e91a417c71af6bcd213",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5f846496b930c56ca5c4c3c7a8b880c10c661d97285e300dbb9b1f8dc1ef7ad7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d7b9eea17803a1dfa56e92bec5f62546e6c21f7b6b1720bd42144fdf2bb591b3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b2437fc9f71cbf06909e4aa978121459c32b60459e56755a6e8c4de6ded8cc88",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "49ed0373b345f4a623468935fffe32cc3ccf3c457ff2ad8a51539f0c30eedff0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "64f7a0aacba6b87291564993fadfcc39f7b15e426d922e8523adf57afa6e208a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a92dc5d8146d068749c28739bb69f00a006ab1956c0a0f571eac91deb51f211d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0dd6aa878ae5132c2b9e88d8031fb21462856c675e06e871269a3ed86fc78055",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "31e374d2b8d9cc09250ca8d68c9fa2369699d21ea4012f3bd59d181b2888b43c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a348cd42bc88cbb7db970b933a480ad1312d7abb4c8e4789a7c4542eecef300a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6f8e2ad75be74caf97019b712e07a1c3ba399300106106a906d98751c1d937c6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85c12b8d3b3fb5bfcff1680c21924f7653ab807bfc04864fd5afda0ef6d4be4a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "38b99e65da6c478cd43a078a024796d68db5c14a37caf7d000a95e9848e7896e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1967334ec51844e97eeee40bc564289447cfda5ee8e36cd1a56662a3ad3b50a2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8488670393e8b20bf0a84976e2610420d7bbfe65f5e511eaa31a81bfdf7d9f5a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eedfa6d24b0c4afc50c6affbdf44b5c7e00f0ca1aaa8ea19e70e5f448fcf9930",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9a3d67c0cd3d9309a4e9cccf56abfcbaf37c5cfb0de5ee436c7715648cd38ea2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4bd383cb50834654afa4cd222b3814e906679f3ff131842275faca633cf46c48",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "17007799a8e03b1371a6e6cc1a5d92ee2ea65a2236aebf1d72d58a08238c26bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/korok-moss-meadow/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ab78b77dfe74ba423bb81e4763c71898a55d1d5b453b224d95175b596b4724e1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "da6f46ce07623a9c420f73cbf308cd4363ea8b7588b5f9d1825862dbde5c976f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "381f207a5dbcab13f6294e2bdc14ad4dec595a5787eeebfe21d8e6226fd3b81c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1157ac41959e55d0ed81faa375bafc3d9e058d0f67334896424427fe6641164c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "566326f95819b4fd2289af27c4dd3f97dce60f40a370e5246c1eb10955537504",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4467189abbad079030c77f1d74fc374c73ab0ba9b803968a3f0ae03a0db69a60",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c3cb75af98ecfbf06094f5d7f06b627cd5d9221b4c50b8109d42916db1b9548d",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e5ed1f30e1337f5dc7dbe79fbb481cf6d7d86e6dab8a2f2fba9df50aaab0aca4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8b7c623e9c3f994f1535469709d203c626607f5a055c56ccce73e542f3615857",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c3d9dc21831137cc810bd350b1b4d496ecd02cd71b7966ea7aa5d9a4308333bb",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "39b87e89abeaffcd0f39f0221fe7a164742ff93745a79909bbfd41c042301cff",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2df7df6a7ffc92693f1876970186d411b6b3d8aece99fb7eae08e59fb83d26f9",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0bf171d3b0e77e1d2fc272900db42993e4e95e81e69beacb379a1d77e6a1437d",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e6b43a77d90bb2298aa7f9cb6e3c9b30361d3da784a0d1830862b4db25da1931",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "559f06e4edc7f3cc3cfd26f321365204e95f6eeb08d4573a7b8f438dbe7974b4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "35c2c509bd0eef792e0d33ca9d1262cd20be01a616bc7dcf4a83308540836729",
+      "kind": "structure",
+      "label": "wild_frontier/fences/hyrule-castle-battlement/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "46428aa081a7560792de250b165320e721075775b326797dffe25498af966806",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c3ee1c1a4556e585ecbcbf4e7ff0069ed2330d7e8cef6ca17c399a84bbe50a7e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "56859a251fb8515444856a1b6a4d97ca3d3508b198a8b0e3e6fa486c80814098",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d08ad799777b741e24f3abdb86a8e61deb88d1e086ae9d7964879c2e4facace8",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "985ea1ee6fbdcb5d920fa847ace08e3491c89d45d684acf3250c4543a445bb71",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "51ef611db8bf3f56334cbda49551a7593c62aaf3bb01ff312f3ab61d72390a94",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e03177e81a3b04b91398c5b5671c6c1db914c61439d721844ccbb9c3001cc3d0",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6ed0d34cd3f4fffe4332e8ae1f2bb68c761c473970a070bee3c45101d8d8bbee",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "09e2fdf766a79e230b3cb63e114466ed402d605fc3f7df0e8183956c461a8022",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5ac91a3ab66baf0afbfa2b822c167945b462837ae7ac8ceea2d7351a50014697",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6dde964a18193c8477ae37085da0553f2c03b203a5e44fe4967ffb3831022805",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "940c5faad9e6b13311baf60fe58fe87d6cc6f2f5632a9432e6047a84bf657419",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "192880bf7c130deef89f08ce41259585c13073f27c1c519a7cd2aa54481e927b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7c76091de3f67fe577db266cbdd1bfcd1920e56b296b5d1b3a46123323198525",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d5512270d947cd11c8c6a246f5393c647472c30b3079d99d38a504f3359eebf",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ae516be4acb5dbc652e26d729cd2217af267de0f360bd5d01d0fffe8fc08f017",
+      "kind": "structure",
+      "label": "wild_frontier/fences/temple-mossy-colonnade/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7560d58a7963602f6bb804edf433f547e1df9dec1c498b4d478abe7629c1139f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d1cec3b78b16ef2838a14290137fd47e2e340c0281d1000ac6218ed3d8388b79",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1d3e3750e1fdae5b710aa435f1c6e5a84896444e3afb0d0f37e2261670a94eea",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3f8dc711c6e4f1545ad40a0d5f417959896aac3a512daadfa6535aba2833d677",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "39285aad4b0821f26d4de73856c530e29b710871d0123017372ea86562bc7943",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "27421a551fba1182ff65e85bf48a935210444f44360f31ab7c665cfa72ca13f7",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0a3be0f3f2b9ce30981c02b9b5514add1129b9176618098f65517eb0801cff11",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "18b9f6cc6dfe2256cbbb2b90d7c34c1fde60077e6d66b48ffd0cf9d10705820c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "218abb9ade754406beb22b339410779187157f388fcfa01e424245ceef080d9e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2845ea5704d66b2ccd6a9c157fe63c3df8031d278b2a0dfb6f6b451b15617156",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "225afa7f646406be8f1a1ebe5e9629c544d2f426c8c90c5472a866efe3fd06f9",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8664e33aeb02b0d84d1a8b95d2609395ffbcfa5f2f417a826f219ff40ff74df1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3288f7f4ed171e6c84e27f54ae7d03c18f0454646dd20bdb2435d9dccb7b6420",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0eed94bbde7b4d3415301d0643c073a04e39d65257b5318df217b6f0dc51366c",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "39937285058300cfbfc04e7128b7837212fa7c54e57a7d4138dc5843499e979f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "53c1afafe25b84c7b72ab083bff39d3ad5af76c337cfe1af87f422afe917457e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/korok-root-hedge/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "776b00acffde2b0ac45aefc480592c9884f94daeb3119399fe339450698abb93",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/great-deku-tree",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "90cd5b601273378e7e0166f198561c955b640d70afd5bfefff7f2513063ded23",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/master-sword-clearing-pedestal",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "673fa18ed7f2b94a61c631d11b89e8a9b9751be4813200a07f70dbdf62f04f9b",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/lost-woods-twisted-arch",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "73570b536c13414b2b12520079f2e8e751598f544ed853bff8a570c438ff45bf",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/sacred-forest/lost-woods-torch-pillar",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6dcf27dbe30576d13a0460dbae4e7932bb3723f43af5f3bf939ad3aca00e7903",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/korok-hollow-shop-stump",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "aaab6517516cf1f74e62acc5ff076a67a3a1e4327b7337c45a0b2de9eadacd33",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/sacred-forest/korok-leaf-bed-nook",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "02fca9280d9e79f038f9a80fd6a85ee8880ba2e9a7dde7f00e269a637caa30ad",
+      "kind": "organic",
+      "label": "wild_frontier/props/sacred-forest/korok-glowing-mushroom-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f4bad9c56b5de88a9ee2e19779134a64fe9f539f4ecc1687d9283962c331337e",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/sacred-forest/silent-princess-shrine-garden",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d963c04e5bb7b5cb8f927589801f6769a043a081e037a437a4184d98325c89a0",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/hyrule-castle-town-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "df63cf2563cdaddee27f9f425a650e02c2330c9f61280c1250d26f2b6fb96c84",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/royal-stone-bridge-arch",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f1e621eebab42a96860e512e820f97d1138baa91a5b4380bd1efe04f649d57df",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/calamity-malice-spire",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "879d5e9440d2e47aca7b8e04381464865b6571e296be7be8ee68e48aaf44a066",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/royal-guard-statue",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ac708f7c5d28ffcc10624b93f8d1b00c15412771b76041ddeaec64e1ec4da06b",
+      "kind": "structure",
+      "label": "wild_frontier/props/sacred-forest/royal-banner-archway",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4e1885a0d52f053727404ce46a876a6f93370e513910783ceb5943af8ddf7eee",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/sacred-forest/ancient-castle-cannon",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "babcc0ec8fd3ec2fe44b4b5370336b3e3da2468039b1f0baed149204dbaff570",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/balcony_stone_arched",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c058226708f6a3510e3f1f4df05485695535b1df2a5ca90819e00a19b4d89cfb",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/frieze_heraldic_crest",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "faaade2101625e1dfb13712b00a4c5fb9c2b7cf7599c3e94b5e626d73570da2c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/gable_cathedral_rose",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2bd45eca1b0cc1a00f410792cb52b2f8953dcf0354a3f4314c26ab7def17d7d6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/grand_portal_portcullis",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a0ce4a91c238816dca102a45c00cb4a90f0444227c77a6b82defe203e43811a6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/plinth_castle_terrace_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c5019a91261fd587e4ca5528738f22c5787aca15c210dc745ef323534de902d6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/plinth_castle_terrace_mid",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7d8b9b486abc89fa47b7f2d0abc94cea13efe707b7cad06076d2a027e1ea6987",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/plinth_castle_terrace_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a3ceedab4fdb4ad5e401fa85f7e0a3488abf455c242d4c07fa8ba2828f87161f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/rampart_parapet_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eceddb05ed4ae2741b22a6ed172d00de29e8aa9c647633fb95a363ec0c8ac0a0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/rampart_parapet_m",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "51c9e37e90fbf3dbc8854fd81aa59ae97aff9bfdd3476030f20b31079b68f0cd",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/rampart_parapet_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0924627ff6cb9ddc99ba3a2d973cba79a2476e6210f6df27e173a83f40969e23",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/roof_cobalt_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8c9f46d95fc756c8a48ef4a755b98641e73e5f74be5a33fbf905ebb5f271e747",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/roof_cobalt_mA",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "64eed24a2cb7a253817e28a60f4e51ca3011d5af2ca6045703df68cb0f39d9e3",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/roof_cobalt_mB",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e09d7d351ecd5cc1d3b083f5367e6812761c282aeffd67917143f4646d98c458",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/roof_cobalt_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "badac8244702e2656de24c08dbeaf546135a766da339c51c589e91a1657cad88",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/roof_wing_shadow",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2c0c1ef142b1f7f709dbf8993e6685dc03630e7c24a29c690f9d40bd51fb9252",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/royal_portal_arch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2e63b8511aa81a598f1e0e6deb310e6ee83dcec4a623925771260822420cbc2a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/spire_conical_cobalt",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "66c0751276fcdcffea09bd1dd75baa01d338cf8cd09f6239381887f14e169b50",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/spire_needle_cobalt",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d5f675cfdb426a89f56fcfab7febcb6ccad63fef4bc83b12921cb4d7dd143dbf",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/stair_royal_marble",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7031549cbb9e0fdfe690ac5895c2915f56ed205a7830e7f24c5df48896038324",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/wall_buttress_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "01fefe18023fda3f201170c8f183d6a96d747d90fcfd2ff4cf89275874fb2b92",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/wall_buttress_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a6bb551ea07c23653afb2d60540fe81437167e038f00dcd0281cd2f0b0a0612b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/wall_lancet_stained",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "932fe381bb7033699c5cd43e4dfb5f10cdd41190803212a3551c3d9b6bd83e2f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/wall_limestone_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "21778e1bfc8e61d5f449c34b5dbbe2da3d9fbc1dfb975580799ab64a6efc90a6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/parts/watchtower_mansard_cap",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "aa6fdbe142ece029c0ec02bcd91f1c774227b3fbca674a3a97b94b9b57d0eee1",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/assembled/hyrule-castle-bastion-wing",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "24695361611c71b3105cc0bdc947c4f9a65f6b5eade7efe9ca6265a2a8779a82",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/assembled/hyrule-castle-gatehouse",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "d9bd33c4bd24c2c525f80ed41c692ca0d70fd1ffff1edcc29694f414d6f9b022",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/assembled/hyrule-castle-observatory",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "d3d234508c3d5472e9e7ff95aea572e684ff13ddd1afabb17e5890f4653e3731",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/hyrule-castle/assembled/hyrule-castle-sanctum",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "c117c3151ed791f00e36445bc5f742bd612f622a16c21d0e5e0d8ad561fd39be",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/bay_lancet_window",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d20aa85e75384bd483f4ebf78ecfe1b73ac714545a840daa473b30f1c909d77e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/belfry_pavilion_crown",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1c1b65d5af246a4b45842f1c7a609197655abfa06d4de182068864424ada6ce0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/cloister_arch_bay",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2e4e81e71895f75551208a0be850299c1eae0984ec666befbf487270cc10ca01",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/frieze_solar_crest",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "407763ed370439f964d104756ad83639a20e30ddd2198e3fb5e0bd2c206cc80d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/gable_rose_window",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3a45673bc8d29bac02a04cf6fd407901a2a5c17e41e873d21d57a4ff9f9b9d7e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/gable_stepped_abbey",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "41bd0230c2333371d34e01507457b965c215807bbbe479a40377f3b1839382a9",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/grand_portal_temple",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7be706317deb7a526645c3b5ae9d413a22efeda2aa1bdd06dc58ed6d198ddc94",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/hanging_bronze_bell",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "92b5eafe947ba0659a3c80b2c183d11776388d432225e4526f9752d3efe059d3",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/plinth_moss_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ee1cd324efd61e5e29dd00018b046489ae7e8aefdc15c9a390c8f804368208d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/plinth_moss_mid",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9671ac8d02f265f84f0eb74ed021d05baee43bb85cef966d4a2ea24065d54e2f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/plinth_moss_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e1337dac968737f0cc90a2ffe9671fa2623f8e67dd09dd519b7fd34fa6deac2b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/portal_sacred_arch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f965dcda2cd3eba466310a225afb73e3792d32417ca10ca7757c3484b2ef55e7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/roof_gothic_l",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d410878e43233eaee0a0aa4cb18fdb9a81c9f19fb91c3bc02a3f41916a70697c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/roof_gothic_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7ebb98834b84e29b5e3ec512a23ba230f9f563240c58a888437173c9e17701af",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/roof_gothic_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "71e469336b2af53cf4b92214743d467a77aec8904ffe1f7e356e8f1c897f3b25",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/roof_gothic_r",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e6f984792ac9db70e1e877f7cdd736f29bc1fb1c5940c155004f030e56f23b71",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/spire_belltower",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "53ae5b2a195d500ca3252ce62c73721acf44dddf45b91bfc0f98398694ef5bc2",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/stair_temple_steps",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8d0ab242b5d8bae621c2873584fed69d09f9d31f27ebf93053ffe9d362156b88",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/wall_buttress_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bca69abd9c3f65608facb36adeb232894a2c5534024050fa8c94009ffeed6ad8",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/wall_gothic_ivy_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cdd95b8454d660bf56263ad40b6d5b19d6694db235be3373825c834145ed65d3",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/wall_gothic_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "06d83dfc34fceecfe4b8a148d34ab7233a388fc5a334166686cf9bd4b7229476",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/parts/wall_gothic_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6c4bc21dad9982f343d74ff110711c073f5bd0dfff42ae5cf08095a5dd14e254",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/assembled/royal-guard-chapel",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "337a6f1d288967f58be0078a2b4330bd4b8145e72d3ad4a108a7798457cca91e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/assembled/sacred-bell-pavilion",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "c725426094a3136ee39be18294e6f506582e4e968b2669fca8b9bd74baae4287",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/assembled/temple-of-time-cathedral",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "d35fc138754e316a4e88aaf203c3e58381a5df62455d57f0a32ed6ba59b0b6c3",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/temple-of-time/assembled/temple-ruin-sanctuary",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "7a41e0daeafe2c268e1fa8f6f5cd5b1d4044bce2bc1072322631b39a27c87701",
+      "kind": "front_prop",
+      "label": "wild_frontier/animations/anim-campfire-cookpot",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0e9a343d6ec7208e8e424e4e3105d9e8f65c56a151ce6fc5d6d3221996e3ab58",
+      "kind": "front_prop",
+      "label": "wild_frontier/animations/anim-sheikah-blue-brazier",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "091cf75950cf3d9790d5bbd19ec231cd505c3a8cbe352785a8ecbe8f8da9f58f",
+      "kind": "front_prop",
+      "label": "wild_frontier/animations/anim-royal-wall-torch",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0d43d744989d32ae7cbda959590d2b5a15ff1de5cee872d0e25d15e85790d1cd",
+      "kind": "structure",
+      "label": "wild_frontier/animations/anim-waterfall-cascade",
+      "width": 128,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c150447ca325085b80544a1a72a3bb0d2068765d8c58565abf3ca2169e0a05b2",
+      "kind": "terrain",
+      "label": "wild_frontier/animations/anim-crystal-water-shimmer",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1d071501796690f72bed6bb3b0f35652f6cd127115e1f9a83b9eda185f87fb66",
+      "kind": "terrain",
+      "label": "wild_frontier/animations/anim-lava-bubble-vent",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e330b9f483a6d817c58eec9aad5fb517cc05f92bb2756ecbcc12ff49d344175f",
+      "kind": "organic",
+      "label": "wild_frontier/animations/anim-hotspring-steam",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ff3367ea025440a995bab7d3ff20c7d7d321b87fbe2a27e085aaf2e94a1d96d8",
+      "kind": "organic",
+      "label": "wild_frontier/animations/anim-fairy-motes",
+      "width": 192,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0c85bd72a3135a7614ab4b3d09168577277cfc9b845164a1cb46462a36f32f3f",
+      "kind": "organic",
+      "label": "wild_frontier/animations/anim-korok-petal-swirl",
+      "width": 192,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3159e9e13788830a1b000c5c5a471e757b454f58251a09f2dcb73f29b8c56da6",
+      "kind": "organic",
+      "label": "wild_frontier/animations/anim-malice-eye-pulse",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e5c2eb4cad35bf042e8c340cb8835d3300dae8e80f75240c7aaa5bd765bc43b8",
+      "kind": "structure",
+      "label": "wild_frontier/animations/anim-windmill-blades",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2adbb1c45d1d53e6ac33ee1b334f4c7ce726c81e6ec057a0dcb6b80456a7ffae",
+      "kind": "structure",
+      "label": "wild_frontier/animations/anim-shrine-teleporter-pad",
+      "width": 192,
+      "height": 32
+    }
+  ]
+}

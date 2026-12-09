@@ -49,6 +49,8 @@ W3_WAIVER_ID = "owner-wild-frontier-wave3-2026-12-08"
 W3_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W3_WAIVER_ID}.json"
 W4_WAIVER_ID = "owner-wild-frontier-wave4-2026-12-09"
 W4_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W4_WAIVER_ID}.json"
+W5_WAIVER_ID = "owner-wild-frontier-wave5-2026-12-09"
+W5_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W5_WAIVER_ID}.json"
 PAL_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 TILEDATA = ROOT / "tiledata" / "wild-frontier"
 PINS_PATH = TILEDATA / "pins-wild-frontier.json"
@@ -224,6 +226,34 @@ TERRAIN_47_SPECS = [
         "tags": ["리토", "설원", "눈", "고산", "겨울", "바닥", "오토타일", "리토·헤브라 고산 설원 눈밭 오토타일"],
         "desc": "리토 마을과 헤브라 산맥의 햇살 어린 청보라 그늘 고산 설원 47-블롭 오토타일 (무후광).",
     },
+    # --- Wave 5: 3 Royal & Sacred-Forest 47-Blob Terrains ---
+    {
+        "slug": "castle-royal-plaza",
+        "at_id": "wf-at-castle-plaza",
+        "name": "하이랄 왕도 대리석 광장 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["하이랄성", "왕도", "광장", "석재", "대리석", "오토타일", "하이랄 왕도 대리석 광장 오토타일"],
+        "desc": "하이랄 성과 성하마을의 밝은 석회암·청회색 상감 왕실 광장 47-블롭 오토타일 (무후광).",
+    },
+    {
+        "slug": "korok-moss-meadow",
+        "at_id": "wf-at-korok-moss",
+        "name": "코록의 숲 이끼·꽃잎 융단 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["코록", "미혹의숲", "데쿠나무", "이끼", "숲", "오토타일", "코록의 숲 이끼·꽃잎 융단 오토타일"],
+        "desc": "데쿠나무 아래와 미혹의 숲을 덮는 비취빛 이끼와 벚꽃잎 바닥 47-블롭 오토타일.",
+    },
+    {
+        "slug": "castle-carpet-hall",
+        "at_id": "wf-at-castle-carpet",
+        "name": "왕궁 진홍·금장 카펫 회랑 바닥 오토타일",
+        "role": "terrain",
+        "passable": True,
+        "tags": ["하이랄성", "왕궁", "실내", "카펫", "회랑", "시간의신전", "오토타일", "왕궁 진홍·금장 카펫 회랑 바닥 오토타일"],
+        "desc": "하이랄 성 본전과 시간의 신전 실내를 잇는 진홍 융단·금장 테두리 47-블롭 오토타일.",
+    },
 ]
 
 # 2) 16-Mask Cardinal Autotile Fences / Walls / Tracks (N=1, E=2, S=4, W=8)
@@ -326,6 +356,34 @@ FENCE_16_SPECS = [
         "passable": False,
         "tags": ["리토", "설원", "목조", "난간", "데크", "오토타일", "리토 절벽 목조 데크 난간"],
         "desc": "리토 마을 삼나무 밧줄 결속 절벽 보드워크 난간 4방 연결 오토타일.",
+    },
+    # --- Wave 5: 3 Royal & Sacred-Forest 16-Mask Walls & Hedges ---
+    {
+        "slug": "hyrule-castle-battlement",
+        "at_id": "wf-at-castle-wall",
+        "name": "하이랄 성 요새 성벽·여장 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["하이랄성", "성벽", "요새", "성곽", "담장", "오토타일", "하이랄 성 요새 성벽·여장"],
+        "desc": "하이랄 성 외곽을 두르는 석회암 여장과 금장·청색 띠 요새 성벽 4방 연결 오토타일.",
+    },
+    {
+        "slug": "temple-mossy-colonnade",
+        "at_id": "wf-at-temple-wall",
+        "name": "시간의 신전 이끼 석조 회랑 담장 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["시간의신전", "유적", "담장", "석조", "이끼", "오토타일", "시간의 신전 이끼 석조 회랑 담장"],
+        "desc": "덩굴과 이끼가 감긴 고대 시간의 신전 석조 회랑 낮은 담장 4방 연결 오토타일.",
+    },
+    {
+        "slug": "korok-root-hedge",
+        "at_id": "wf-at-korok-hedge",
+        "name": "코록의 숲 고목 뿌리·꽃 생울타리 (16방 오토타일)",
+        "role": "wall",
+        "passable": False,
+        "tags": ["코록", "미혹의숲", "생울타리", "나무뿌리", "숲", "오토타일", "코록의 숲 고목 뿌리·꽃 생울타리"],
+        "desc": "뒤엉킨 고목 뿌리와 푸른 숲꽃이 어우러진 코록 숲 천연 경계 울타리 4방 연결 오토타일.",
     },
 ]
 
@@ -667,6 +725,21 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "regional-tribes", "slug": "rito-snow-pine-lantern", "name": "리토 설원 목조 등롱 가로등 (1×3)", "mode": "tall_1w", "og": "front_prop", "tags": ["리토", "설원", "가로등", "조명"]},
     {"sub": "regional-tribes", "slug": "rito-rope-cliff-bridge", "name": "리토 협곡 삼나무 밧줄 출렁다리 (3×2)", "mode": "bridge", "og": "structure", "tags": ["리토", "다리", "출렁다리", "협곡"]},
     {"sub": "regional-tribes", "slug": "rito-fletching-bench", "name": "리토 활·깃털 제작대·하프 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["리토", "공방", "활", "하프", "작업대"]},
+    # --- Wave 5: Great Deku Tree, Lost Woods & Royal Castle Landmarks (14) ---
+    {"sub": "sacred-forest", "slug": "great-deku-tree", "name": "위대한 데쿠나무 대수 (10×9)", "mode": "landmark", "og": "structure", "door": (4, 8, 2), "passable_door": True, "tags": ["데쿠나무", "코록", "미혹의숲", "거목", "벚꽃", "성역", "랜드마크"]},
+    {"sub": "sacred-forest", "slug": "master-sword-clearing-pedestal", "name": "마스터 소드 퇴마의 검 신성 제단 (6×5)", "mode": "landmark", "og": "structure", "tags": ["마스터소드", "성검", "제단", "코록", "고요한공주", "랜드마크"]},
+    {"sub": "sacred-forest", "slug": "lost-woods-twisted-arch", "name": "미혹의 숲 뒤틀린 고목 관문 아치 (4×4)", "mode": "arch", "og": "structure", "tags": ["미혹의숲", "아치", "고목", "문", "숲"]},
+    {"sub": "sacred-forest", "slug": "lost-woods-torch-pillar", "name": "미혹의 숲 길잡이 불꽃 그루터기 (2×3)", "mode": "landmark", "og": "front_prop", "tags": ["미혹의숲", "횃불", "조명", "이정표"]},
+    {"sub": "sacred-forest", "slug": "korok-hollow-shop-stump", "name": "코록 버섯 차양 그루터기 상점 (4×3)", "mode": "landmark", "og": "structure", "tags": ["코록", "상점", "그루터기", "버섯", "숲"]},
+    {"sub": "sacred-forest", "slug": "korok-leaf-bed-nook", "name": "코록 나뭇잎 쉼터 침대 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["코록", "침대", "쉼터", "여관", "숲"]},
+    {"sub": "sacred-forest", "slug": "korok-glowing-mushroom-cluster", "name": "코록 숲 야광 버섯 군락 (2×2)", "mode": "landmark", "og": "organic", "tags": ["코록", "버섯", "야광", "숲"]},
+    {"sub": "sacred-forest", "slug": "silent-princess-shrine-garden", "name": "고요한 공주 꽃 화단 석조 성소 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["고요한공주", "꽃", "화단", "신성", "숲"]},
+    {"sub": "sacred-forest", "slug": "hyrule-castle-town-fountain", "name": "하이랄 성하마을 팔각 왕실 분수대 (4×4)", "mode": "landmark", "og": "structure", "tags": ["하이랄성", "왕도", "분수", "광장", "랜드마크"]},
+    {"sub": "sacred-forest", "slug": "royal-stone-bridge-arch", "name": "하이랄 왕실 해자 쌍아치 석교 (5×3)", "mode": "bridge", "og": "structure", "tags": ["하이랄성", "다리", "석교", "해자", "왕도"]},
+    {"sub": "sacred-forest", "slug": "calamity-malice-spire", "name": "재앙 가논 원념 수정 첨탑 (4×5)", "mode": "landmark", "og": "structure", "tags": ["재앙", "원념", "하이랄성", "보스", "위험", "랜드마크"]},
+    {"sub": "sacred-forest", "slug": "royal-guard-statue", "name": "하이랄 왕실 근위기사 석상 (2×4)", "mode": "landmark", "og": "structure", "tags": ["하이랄성", "석상", "기사", "왕도"]},
+    {"sub": "sacred-forest", "slug": "royal-banner-archway", "name": "하이랄 성하마을 왕실 개선문 아치 (4×4)", "mode": "arch", "og": "structure", "tags": ["하이랄성", "왕도", "아치", "개선문", "깃발"]},
+    {"sub": "sacred-forest", "slug": "ancient-castle-cannon", "name": "하이랄 성 성벽 청동 대포 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["하이랄성", "대포", "성벽", "요새"]},
 ]
 
 # 5b) Wave 3 & Wave 4: Modular `building-gen` Assembled Buildings (28 Non-Boxy Buildings, 16x16 Tile-Hash Deduplicated!)
@@ -707,6 +780,17 @@ VILLAGE_BUILDING_SPECS: list[dict[str, Any]] = [
     {"village": "rito", "slug": "rito-inn-perch", "name": "리토 제비둥지 고산 여관 (조립식·7×6)", "door": (4, 4, 1), "tags": ["리토", "설원", "여관", "숙소", "건물", "조립식"]},
     {"village": "rito", "slug": "rito-fletching-shop", "name": "리토 매의 깃털 활·방어구 상점 (조립식·6×6)", "door": (3, 3, 1), "tags": ["리토", "설원", "상점", "활", "건물", "조립식"]},
     {"village": "rito", "slug": "rito-cliff-cabin", "name": "리토 절벽 삼나무 민가 (조립식·5×5)", "door": (2, 3, 1), "tags": ["리토", "설원", "민가", "집", "건물", "조립식"]},
+    # --- Wave 5: Hyrule Castle & Temple of Time Modular Megastructures (8 Grand Structures) ---
+    # Hyrule Castle (4)
+    {"village": "hyrule-castle", "slug": "hyrule-castle-sanctum", "name": "하이랄 성 중앙 왕궁 대성소 (조립식·11×9)", "door": (5, 7, 1), "tags": ["하이랄성", "왕궁", "대성소", "성", "건물", "조립식", "랜드마크"]},
+    {"village": "hyrule-castle", "slug": "hyrule-castle-gatehouse", "name": "하이랄 성 왕실 바비칸 정문 성루 (조립식·9×7)", "door": (4, 5, 1), "tags": ["하이랄성", "성문", "바비칸", "성루", "건물", "조립식", "랜드마크"]},
+    {"village": "hyrule-castle", "slug": "hyrule-castle-bastion-wing", "name": "하이랄 성 성벽 보루·근위병청 (조립식·7×6)", "door": (2, 4, 1), "tags": ["하이랄성", "보루", "성벽", "병영", "건물", "조립식"]},
+    {"village": "hyrule-castle", "slug": "hyrule-castle-observatory", "name": "왕녀의 연구실 첨탑 천문대 (조립식·6×7)", "door": (2, 5, 1), "tags": ["하이랄성", "천문대", "연구실", "첨탑", "건물", "조립식"]},
+    # Temple of Time (4)
+    {"village": "temple-of-time", "slug": "temple-of-time-cathedral", "name": "시작의 대지 시간의 신전 대성당 (조립식·10×9)", "door": (4, 7, 2), "tags": ["시간의신전", "대성당", "신전", "유적", "건물", "조립식", "랜드마크"]},
+    {"village": "temple-of-time", "slug": "temple-ruin-sanctuary", "name": "여신의 성소 예배당·후진 회랑 (조립식·7×6)", "door": (2, 4, 1), "tags": ["시간의신전", "성소", "예배당", "유적", "건물", "조립식"]},
+    {"village": "temple-of-time", "slug": "royal-guard-chapel", "name": "왕실 근위대 석조 수도원 예배당 (조립식·6×6)", "door": (2, 4, 1), "tags": ["시간의신전", "하이랄성", "수도원", "예배당", "건물", "조립식"]},
+    {"village": "temple-of-time", "slug": "sacred-bell-pavilion", "name": "고대 청동 대종 성소 종각 (조립식·5×6)", "door": (2, 4, 1), "tags": ["시간의신전", "종각", "성소", "유적", "건물", "조립식"]},
 ]
 
 
@@ -763,11 +847,11 @@ def cell_rules(mode: str, w: int, h: int, rx: int, ry: int) -> tuple[bool, str]:
 
 
 def write_owner_waiver(pal: Any) -> int:
-    """Verify every source PNG against fable-city.json and write incremental Wave 4 owner-waive receipt.
-    Wave 1, Wave 2 & Wave 3 waivers stay frozen untouched!
+    """Verify every source PNG against fable-city.json and write incremental Wave 5 owner-waive receipt.
+    Wave 1, Wave 2, Wave 3 & Wave 4 waivers stay frozen untouched!
     """
     existing_prev: set[tuple[str, str]] = set()
-    for wp in (WAIVER_PATH, W2_WAIVER_PATH, W3_WAIVER_PATH):
+    for wp in (WAIVER_PATH, W2_WAIVER_PATH, W3_WAIVER_PATH, W4_WAIVER_PATH):
         if wp.is_file():
             wdoc = json.loads(wp.read_text(encoding="utf-8"))
             for it in wdoc.get("items", []):
@@ -837,17 +921,25 @@ def write_owner_waiver(pal: Any) -> int:
                     for p in sorted(sdir.glob("*.png")):
                         reg(p, "structure", f"{BUNDLE_ID}/buildings/{vdir.name}/{sub}/{p.stem}")
 
-    W4_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    W4_WAIVER_PATH.write_text(
+    # Wave 5 Environmental 4-6f Animation Strips
+    anim_root = TILEDATA / "animations"
+    anim_manifest_path = anim_root / "manifest.json"
+    if anim_manifest_path.is_file():
+        for entry in json.loads(anim_manifest_path.read_text(encoding="utf-8")):
+            p = anim_root / entry["file"]
+            reg(p, entry["og"], f"{BUNDLE_ID}/animations/{entry['slug']}")
+
+    W5_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    W5_WAIVER_PATH.write_text(
         json.dumps(
             {
                 "schema": "oprn-object-gate-owner-waiver/1",
-                "id": W4_WAIVER_ID,
-                "owner": "누락과 버그는 고치고 다음 웨이브 진행해라 (야생의 대지 오픈월드 판타지 Wave 4: 조라·고론·겔드·리토 4대 지역 조립 건축·지형·난간·랜드마크)",
+                "id": W5_WAIVER_ID,
+                "owner": "그래 (야생의 대지 오픈월드 판타지 Wave 5 피날레: 하이랄 성·시간의 신전·데쿠나무·미혹의 숲·환경 4~6f 애니메이션)",
                 "decidedAt": "2026-12-09",
-                "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-09)",
+                "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 5/5 1차 PASS) — 사용자 대화 직접 지시 (2026-12-09)",
                 "contexts": ["bundle", "shared"],
-                "note": f"Wild-Frontier Wave 4 확장 (조라·고론·겔드·리토 4대 지역 building-gen 조립식 90부품→16채 16x16 타일 중복제거 + 4종 지역 47-블롭 오토타일 + 4종 지역 16-마스크 난간/담장 + 32종 지역 랜드마크·온천·폭포·문화 프롭, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+                "note": f"Wild-Frontier Wave 5 피날레 확장 (하이랄 성 24부품→4채 + 시간의 신전 22부품→4채 16x16 중복제거 + 데쿠나무·마스터소드 제단·미혹의 숲·왕도 랜드마크 14종 + 왕도/이끼/카펫 47-블롭 지형 3종 + 16방 성벽/회랑/뿌리 생울타리 3종 + 환경 4~6프레임 애니메이션 12종, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
                 "items": items,
             },
             ensure_ascii=False,
@@ -862,7 +954,7 @@ def write_owner_waiver(pal: Any) -> int:
 def main() -> None:
     pal = load_palette(PAL_PATH)
     waived_count = write_owner_waiver(pal)
-    print(f"[wild_frontier] Verified & wrote Wave 4 owner waiver ({waived_count} new unique PNGs) -> {W4_WAIVER_PATH.name}")
+    print(f"[wild_frontier] Verified & wrote Wave 5 owner waiver ({waived_count} new unique PNGs) -> {W5_WAIVER_PATH.name}")
 
     # Load append-only deterministic tile pins
     prev_pins = json.loads(PINS_PATH.read_text(encoding="utf-8")) if PINS_PATH.is_file() else {}
@@ -1487,6 +1579,10 @@ def main() -> None:
                 if cell_is_empty(cell):
                     continue
                 is_pass, prio = cell_rules(mode, w, h, rx, ry)
+                if ps.get("passable_door") and "door" in ps:
+                    ddx, ddy, dw = ps["door"]
+                    if ddy <= ry <= h - 1 and ddx <= rx < ddx + dw:
+                        is_pass, prio = True, "lower"
                 role_str = "building" if mode == "building" else "prop"
                 tid = alloc_slot(
                     f"{PREFIX}:kit:{slug}:{rx},{ry}",
@@ -1558,6 +1654,7 @@ def main() -> None:
         "village-outdoor": ("3대 마을 야외·해안 생활 소품 24종 (토리이·매화·꼬꼬장·염색통·사일로·돛단배·해먹)", "prop"),
         "village-interior": ("여관·민가 실내 가구 & 고대 연구소 20종 (침대·다다미요·벽난로·푸른불꽃 용광로·푸라 책상)", "prop"),
         "regional-tribes": ("4대 지역 랜드마크·온천·폭포·문화 프롭 32종 (조라 석상/폭포·고론 온천/대장간·겔드 바자르/오아시스·리토 토템/활공데크)", "prop"),
+        "sacred-forest": ("데쿠나무·마스터소드 제단·미혹의 숲·하이랄 왕도 랜드마크 14종 (대수·퇴마의검·쌍아치 석교·재앙 원념 첨탑)", "building"),
     }
     for sub, (gname, grole) in SUB_GROUP_LABELS.items():
         tids = sorted(set(tids_by_sub.get(sub, [])))
@@ -1586,8 +1683,11 @@ def main() -> None:
         "goron": "고론 시티 화산 철골돔 조립식 건축 4채 (반장 대회당·화산 대장간·온천 여관·현무암 돔 민가)",
         "gerudo": "겔드 타운 사암·비단 조립식 건축 4채 (성채 왕궁·비단 회랑 시장·노블 캔틴·사암 민가)",
         "rito": "리토 마을 고산 절벽 조립식 건축 4채 (족장 누각·제비둥지 여관·활 상점·절벽 민가)",
+        "hyrule-castle": "하이랄 성 대형 왕궁 조립식 건축 4채 (중앙 대성소·바비칸 정문·보루 근위병청·왕녀 천문대)",
+        "temple-of-time": "시간의 신전·고대 성소 조립식 건축 4채 (시간의 신전 대성당·여신 성소·근위 수도원·청동 종각)",
     }
     W4_TRIBES = {"zora", "goron", "gerudo", "rito"}
+    W5_TRIBES = {"hyrule-castle", "temple-of-time"}
     tids_by_village: dict[str, list[int]] = {}
     bldg_raw_cells = 0
     bldg_unique_keys: set[str] = set()
@@ -1620,7 +1720,7 @@ def main() -> None:
                 cell_sha = OG.pixel_sha256(cell)[:12]
                 dedup_key = f"{PREFIX}:bldg:{village}:h:{cell_sha}:{'p' if is_pass else 's'}:{'u' if prio == 'upper' else 'l'}"
                 bldg_unique_keys.add(dedup_key)
-                bldg_waiver = W4_WAIVER_ID if village in W4_TRIBES else W3_WAIVER_ID
+                bldg_waiver = W5_WAIVER_ID if village in W5_TRIBES else (W4_WAIVER_ID if village in W4_TRIBES else W3_WAIVER_ID)
                 tid = alloc_slot(
                     dedup_key,
                     cell,
@@ -1643,7 +1743,7 @@ def main() -> None:
                 tids_by_village.setdefault(village, []).append(tid)
             krows.append({"tiles": los, "upperTiles": ups})
 
-        bldg_waiver = W4_WAIVER_ID if village in W4_TRIBES else W3_WAIVER_ID
+        bldg_waiver = W5_WAIVER_ID if village in W5_TRIBES else (W4_WAIVER_ID if village in W4_TRIBES else W3_WAIVER_ID)
         structure_kits.append({
             "id": f"{PREFIX}-{slug}",
             "kind": "section",
@@ -1685,7 +1785,110 @@ def main() -> None:
                 "source": "bundled-default",
                 "confidence": "high",
             })
-    print(f"[wild_frontier] Wave 3+4 modular buildings dedup: {bldg_raw_cells} non-empty cells -> {len(bldg_unique_keys)} unique 16x16 tiles")
+    print(f"[wild_frontier] Wave 3+4+5 modular buildings dedup: {bldg_raw_cells} non-empty cells -> {len(bldg_unique_keys)} unique 16x16 tiles")
+
+    # ------------------------------------------------------------------
+    # 6c. Wave 5: 12 Environmental 4-6f Looping Tile Animations (`animationStrips`)
+    # ------------------------------------------------------------------
+    animation_strips: list[dict[str, Any]] = []
+    anim_tids_all: list[int] = []
+    anim_root = TILEDATA / "animations"
+    anim_manifest_path = anim_root / "manifest.json"
+    if anim_manifest_path.is_file():
+        anim_entries = json.loads(anim_manifest_path.read_text(encoding="utf-8"))
+        for ae in anim_entries:
+            slug = ae["slug"]
+            ko = ae["name"]
+            w = int(ae["width_tiles"])
+            h = int(ae["height_tiles"])
+            frames = int(ae["frames"])
+            fps = int(ae["fps"])
+            mode = ae["mode"]
+            og_kind = ae["og"]
+            atags = ae["tags"]
+            im = Image.open(anim_root / ae["file"]).convert("RGBA")
+            why = OG.refusal(im, kind=og_kind, context="bundle")
+            assert why is None, f"ObjectGate refused animation/{slug}: {why}"
+            assert im.width == w * T * frames and im.height == h * T, (
+                f"Animation strip size mismatch for {slug}: got {im.width}x{im.height}, expected {w*T*frames}x{h*T}"
+            )
+            krows = []
+            for ry in range(h):
+                los = [-1] * w
+                ups = [-1] * w
+                for rx in range(w):
+                    frame_cells = [
+                        im.crop(((fi * w + rx) * T, ry * T, (fi * w + rx + 1) * T, (ry + 1) * T))
+                        for fi in range(frames)
+                    ]
+                    if all(cell_is_empty(fc) for fc in frame_cells):
+                        continue
+                    is_pass, prio = cell_rules(mode, w, h, rx, ry)
+                    cell_tids: list[int] = []
+                    for fi, fc in enumerate(frame_cells):
+                        tid = alloc_slot(
+                            f"{PREFIX}:anim:{slug}:{rx},{ry}:f{fi}",
+                            fc,
+                            PASS if is_pass else SOLID,
+                            prio,
+                            {
+                                "label": f"{ko} ({rx+1},{ry+1}) f{fi+1}/{frames}",
+                                "description": f"{ko} {frames}프레임({fps}fps) 환경 애니메이션 타일. (3/4 관문 미통과 — 오너 면제 {W5_WAIVER_ID})",
+                                "role": "prop",
+                                "passage": "passable" if is_pass else "solid",
+                                "defaultLayer": "upper",
+                                "layerBacking": "none",
+                                "tags": [PREFIX, "animation", *atags, ko],
+                                "source": "bundled-default",
+                                "confidence": "high",
+                                "repeatability": "fixed",
+                            },
+                        )
+                        cell_tids.append(tid)
+                    assert cell_tids == list(range(cell_tids[0], cell_tids[0] + frames)), (
+                        f"Non-contiguous animation strip tiles for {slug} ({rx},{ry}): {cell_tids}"
+                    )
+                    animation_strips.append({"baseTile": cell_tids[0], "frames": frames, "fps": fps})
+                    ups[rx] = cell_tids[0]
+                    anim_tids_all.append(cell_tids[0])
+                krows.append({"tiles": los, "upperTiles": ups})
+            structure_kits.append({
+                "id": f"{PREFIX}-{slug}",
+                "kind": "section",
+                "name": f"{ko} ({w}×{h} · {frames}f@{fps}fps)",
+                "width": w,
+                "height": h,
+                "tileSize": 16,
+                "rows": krows,
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{ko} ({frames}프레임 {fps}fps 루프 애니메이션) — 3/4 관문 미통과 — 오너 면제({W5_WAIVER_ID}).",
+                    "placementRules": "위층(upper)에 키트 단위로 배치하면 런타임·에디터에서 자동으로 루프 재생된다.",
+                    "tags": [PREFIX, "animation", "object-gen-v2", *atags],
+                    "role": "prop",
+                    "repeatability": "fixed",
+                    "layerHome": "upper",
+                    "themes": [THEME_KO],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "snap": "floor",
+                    "anchor": {"dx": 0, "dy": h - 1},
+                },
+            })
+        if anim_tids_all:
+            tile_groups.append({
+                "id": f"{PREFIX}:env-animations",
+                "name": "환경 4~6프레임 루프 애니메이션 12종 (모닥불·시커불꽃·폭포·윤슬·용암·온천김·요정·벚꽃·원념눈·풍차·워프)",
+                "role": "prop",
+                "defaultLayer": "upper",
+                "layerHome": "upper",
+                "tileIds": sorted(set(anim_tids_all)),
+                "description": f"{THEME_KO} — 4~6프레임 환경 애니메이션 키트 기준 타일 모음 ({len(animation_strips)}개 타일 스트립).",
+                "placementRules": "조립 키트 단위로 배치하면 모든 칸이 동기화되어 자동 루프 애니메이션된다.",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+        print(f"[wild_frontier] Wave 5 animations: {len(anim_entries)} kits -> {len(animation_strips)} animated tile strips")
 
     # ------------------------------------------------------------------
     # 7. Render Atlas Sheet + Write JSONs & Pins
@@ -1728,7 +1931,7 @@ def main() -> None:
         "tileMeta": tile_meta,
         "tileGroups": tile_groups,
         "autotileGroups": autotile_groups,
-        "animationStrips": [],
+        "animationStrips": animation_strips,
         "structureKits": structure_kits,
     }
     TS_OUT.write_text(json.dumps(ts_doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -1751,7 +1954,8 @@ def main() -> None:
                         "4) [Wave 2 지하·사당·동굴] 사당 내부는 wf-at-shrine-floor + 사당 벽·심연 16모듈 + 시커 에너지 방벽(16방) + 레이저문/승강기/컨베이어/도사 성소/퍼즐 20종으로 구성한다.\n"
                         "5) [Wave 2 동굴 4종·폐광] 석회(wf-at-limestone-cave)·화산(wf-at-volcanic-cave)·용암류(wf-at-lava-flow)·빙하(wf-at-ice-cavern)·폐광(wf-at-mine-floor) 오토타일 위에 48×48 동굴 아치·광차 레일(wf-at-mine-track)·천장 빛줄기·철격자문을 조합한다.\n"
                         "6) [Wave 3 3대 마을 조립 건축 & 실내] 카카리코(임파 저택·여관·만물상·민가 + 다다미·대나무 울타리·토리이·매화)·하테노(고대연구소·여관상점·염색공방·민가 + 돌포장길·석재목책·염색통·사일로)·우오토리(배지붕 주점·촌장 수상저택·수상 민가·어부 작업장 + 백사장·돛단배·해먹)와 실내 마루·여관/고대연구소 가구 20종을 조합한다.\n"
-                        "7) [Wave 4 4대 지역 조립 건축·지형·랜드마크] 조라(wf-at-zora-stone + 수정 난간 + 왕궁 성소/수로 여관/파빌리온/성소 정자 + 영걸 석상/폭포/분수)·고론(wf-at-goron-ash + 강철 사슬 방책 + 반장 대회당/화산 대장간/온천 여관/돔 민가 + 화산 온천/용암 교량)·겔드(wf-at-gerudo-sand + 사암 성곽 담장 + 성채 왕궁/비단 회랑/노블 캔틴/사암 민가 + 바자르 천막/오아시스 야자)·리토(wf-at-rito-snow + 절벽 데크 난간 + 족장 누각/제비둥지 여관/활 상점/절벽 민가 + 날개 토템/활공 데크/출렁다리)를 spec.villageCanvas로 자유롭게 구성한다."
+                        "7) [Wave 4 4대 지역 조립 건축·지형·랜드마크] 조라(wf-at-zora-stone + 수정 난간 + 왕궁 성소/수로 여관/파빌리온/성소 정자 + 영걸 석상/폭포/분수)·고론(wf-at-goron-ash + 강철 사슬 방책 + 반장 대회당/화산 대장간/온천 여관/돔 민가 + 화산 온천/용암 교량)·겔드(wf-at-gerudo-sand + 사암 성곽 담장 + 성채 왕궁/비단 회랑/노블 캔틴/사암 민가 + 바자르 천막/오아시스 야자)·리토(wf-at-rito-snow + 절벽 데크 난간 + 족장 누각/제비둥지 여관/활 상점/절벽 민가 + 날개 토템/활공 데크/출렁다리)를 spec.villageCanvas로 자유롭게 구성한다.\n"
+                        "8) [Wave 5 피날레 — 하이랄 성·시간의 신전·데쿠나무·환경 애니메이션] 하이랄 성(wf-at-castle-plaza/carpet + 성벽 + 중앙 대성소/바비칸 정문/보루/왕녀 천문대 + 왕실 분수·쌍아치 석교·재앙 원념 첨탑)·시간의 신전(이끼 회랑 + 시간의 신전 대성당/여신 성소/근위 수도원/종각)·코록의 숲(wf-at-korok-moss + 뿌리 생울타리 + 위대한 데쿠나무/마스터소드 제단/미혹의 숲 아치) 위에 12종 환경 4~6f 루프 애니메이션(모닥불·시커 푸른 불꽃·폭포·윤슬·용암 기포·온천김·요정·벚꽃잎·원념 눈알·풍차 날개·워프 발판)을 얹는다."
                     ),
                 }
             ],
