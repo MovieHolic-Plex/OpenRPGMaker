@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.564.0 — 2026-12-09
+
+### 주요 변경
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
+### 기능
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
 ## 0.563.0 — 2026-12-09
 
 ### 주요 변경
