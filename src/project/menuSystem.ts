@@ -5,6 +5,7 @@
 import { backlogEnabled, mergeDialogueSystem, resolveDialogueSystem, validateDialogueSystem, type AuthoredDialogueSystem } from "./dialogueSystem";
 import { FIELD_MENU_COMMANDS, collectorFieldMenu, fieldMenu, romanceFieldMenu, storyFieldMenu, validateFieldMenu, type AuthoredFieldMenu, type FieldMenuCommand } from "./fieldMenu";
 import { isGalleryEnabled } from "./gallery";
+import { ensureHighResCinematicBustPlayResolution } from "./playResolution";
 import { galleryActive, listGallerySlots, mergeVnExtras, resolveVnExtras, validateVnExtras, type AuthoredVnExtras } from "./vnExtras";
 import { validateVnLook, type AuthoredVnLook } from "./vnLook";
 import type { Project } from "./types";
@@ -195,8 +196,10 @@ export function applyMenuSystemEdit(project: Project, edit: MenuSystemEdit): str
   if (edit.dialogue !== undefined) applyDialogueSystemAuthoring(project, edit.dialogue ?? undefined);
   if (edit.vn !== undefined) applyVnExtrasAuthoring(project, edit.vn ?? undefined);
   if (edit.look !== undefined) {
-    if (edit.look) project.meta.oprnVnLook = edit.look;
-    else delete project.meta.oprnVnLook;
+    if (edit.look) {
+      project.meta.oprnVnLook = edit.look;
+      if (edit.look.preset === "cinematic-bust-veil") ensureHighResCinematicBustPlayResolution(project.system);
+    } else delete project.meta.oprnVnLook;
   }
   if (edit.menu !== undefined) {
     const was = project.meta.oprnFieldMenu !== undefined;

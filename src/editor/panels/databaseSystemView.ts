@@ -1087,12 +1087,15 @@ function viewPresetField(rerender: SystemRefresh): HTMLElement {
  * (2026-10-21 전에는 480×320 이하를 고르면 말없이 1024×768 로 되돌아가 「해상도가 안 바뀐다」였다).
  */
 function veilResolutionNote(project: Project): HTMLElement {
+  const isCinematicBust = project.system.dialogueStyle === "cinematic-bust-veil";
   const note = el("p", {
     class: "db-system-resolution-help",
-    text: "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.",
+    text: isCinematicBust
+      ? "대화창이 「시네마틱 흉상 · 베일」이라 기본은 1280 × 720 · 배율 3 · Smooth 초상화입니다. 여기서 고른 크기가 그대로 쓰입니다."
+      : "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.",
     dataset: { testid: "db-system-resolution-veil-note" },
   });
-  note.hidden = project.system.dialogueStyle !== "dual-fullbody-veil";
+  note.hidden = project.system.dialogueStyle !== "dual-fullbody-veil" && !isCinematicBust;
   return note;
 }
 
@@ -4194,7 +4197,13 @@ function refreshSystemDerived(form: HTMLElement, kind: "values" | "effects"): vo
     portraitLayout.disabled = scaleMode !== "adaptive";
   }
   const veil = form.querySelector<HTMLElement>('[data-testid="db-system-resolution-veil-note"]');
-  if (veil) veil.hidden = project.system.dialogueStyle !== "dual-fullbody-veil";
+  if (veil) {
+    const isCinematicBust = project.system.dialogueStyle === "cinematic-bust-veil";
+    veil.textContent = isCinematicBust
+      ? "대화창이 「시네마틱 흉상 · 베일」이라 기본은 1280 × 720 · 배율 3 · Smooth 초상화입니다. 여기서 고른 크기가 그대로 쓰입니다."
+      : "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.";
+    veil.hidden = project.system.dialogueStyle !== "dual-fullbody-veil" && !isCinematicBust;
+  }
   refreshTimeSummary(form);
 }
 

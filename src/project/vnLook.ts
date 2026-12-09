@@ -19,7 +19,7 @@ export const VN_SETTINGS = ["campus", "cafe", "office", "seaside", "academy"] as
 export type VnSetting = (typeof VN_SETTINGS)[number];
 
 /** 대사창 프리셋. layout 이 상자 모양을, tokens 가 색·모서리를 정한다. */
-export const VN_PRESET_IDS = ["dual-fullbody-veil", "bar-tab", "sakura-card", "paper-note", "office-bar", "sea-glass", "night-glass", "nvl-page", "bubble"] as const;
+export const VN_PRESET_IDS = ["cinematic-bust-veil", "dual-fullbody-veil", "bar-tab", "sakura-card", "paper-note", "office-bar", "sea-glass", "night-glass", "nvl-page", "bubble"] as const;
 export type VnPresetId = (typeof VN_PRESET_IDS)[number];
 export const VN_LAYOUTS = ["bar", "card", "page", "bubble"] as const;
 export type VnLayout = (typeof VN_LAYOUTS)[number];
@@ -85,6 +85,14 @@ export type VnPresetDefinition = {
  * 대비: 본문 글자 ↔ 상자 배경은 모두 WCAG AA(4.5:1) 이상이 되게 골랐다(test/vnLook.test.ts 가 계산으로 확인한다).
  */
 export const VN_PRESETS: Readonly<Record<VnPresetId, VnPresetDefinition>> = {
+  "cinematic-bust-veil": {
+    id: "cinematic-bust-veil",
+    label: "시네마틱 흉상 · 베일",
+    description: "화면 양쪽 안쪽에 고해상도 흉상·반신을 세우고 화자만 밝게 비추며, 하단에는 테두리 없는 깊은 다크 그라데이션 베일과 부드러운 산세리프 대화창을 겹칩니다.",
+    fit: "비주얼 노벨 · 판타지/로맨스 스토리 컷신 · 양쪽 흉상 대화 장면",
+    layout: "bar", nameplate: "pill", choiceStyle: "bar", waitIcon: "arrow",
+    tokens: { bg: "rgba(6, 7, 12, 0.86)", bgStrong: "rgba(5, 6, 10, 0.94)", border: "rgba(255, 255, 255, 0.16)", text: "#f4f5fa", textRead: "#b8bfd4", textShadow: "0 1px 3px rgba(0, 0, 0, 0.92), 0 2px 8px rgba(0, 0, 0, 0.65)", nameBg: "transparent", nameText: "#eae0cc", accent: "#e2cf9f", accentText: "#161209", accentInk: "#eddcb3", stage: "rgba(6, 7, 12, 0.82)", radius: 0, borderWidth: 0, shadow: "none", blur: 0 },
+  },
   "dual-fullbody-veil": {
     id: "dual-fullbody-veil",
     label: "양쪽 전신 · 반투명 베일",

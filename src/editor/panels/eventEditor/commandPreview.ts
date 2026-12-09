@@ -369,8 +369,32 @@ function messageWindowMock(
   if (look) applyPreviewDialogueLook(overlay, win, look);
   if (presentation) applyPreviewPresentation(win, presentation.emotion, presentation.replay);
   // 런타임과 같은 골격: .dialogue-content > [.dialogue-face] + .dialogue-text-column > .body
-  const content = el("div", { class: "dialogue-content ecp-message-content" + (faceRight ? " face-right" : "") });
-  if (face) {
+  const isCinematicBust = look?.style === "cinematic-bust-veil" && look.container === "box" && !look.hideFace;
+  const content = el("div", { class: "dialogue-content ecp-message-content" + (!isCinematicBust && faceRight ? " face-right" : "") });
+  let cinematicBehindPortrait: HTMLElement | undefined;
+  if (face && isCinematicBust) {
+    const project = store.getCurrent();
+    const faceUrl = resolveAssetResourceUrl(face.resourceId, { project });
+    if (faceUrl) {
+      overlay.classList.add("has-bust-face");
+      win.classList.add("has-bust-face", "portrait-bust", "portrait-full-tall", faceRight ? "bust-right" : "bust-left");
+      cinematicBehindPortrait = el("div", {
+        class: [
+          "dialogue-face",
+          "dialogue-face-bust",
+          "dialogue-face-side-" + (faceRight ? "right" : "left"),
+          "dialogue-face-behind",
+          face.flipHorizontally ? "flipped" : "",
+        ].filter(Boolean).join(" "),
+        attrs: {
+          role: "img",
+          "aria-label": `흉상 미리보기 ${face.resourceId}`,
+          style: `background-image:url("${faceUrl}");--runtime-dialogue-full-height:112px;--runtime-dialogue-full-width:105px;--runtime-dialogue-full-drop:5px;image-rendering:auto;`,
+        },
+        dataset: { testid: "ecp-message-cinematic-bust", portraitRender: "smooth" },
+      });
+    }
+  } else if (face) {
     const slot = el("div", { class: "dialogue-face ecp-message-face" });
     slot.append(renderFacesetCrop({ ...face, displaySize: RUNTIME_FACE_SIZE }));
     content.append(slot);
@@ -391,6 +415,7 @@ function messageWindowMock(
   }
   win.append(el("div", { class: "dialogue-page-cursor", text: "▼", attrs: { "aria-hidden": "true" } }));
   overlay.append(win);
+  if (cinematicBehindPortrait) overlay.append(cinematicBehindPortrait);
   if (look && look.container !== "box") stageDialogueContainer(overlay, win, look, speakerName, shownBody, presentation?.simState);
   if (!authored) {
     frame.append(
@@ -470,7 +495,7 @@ function stageDialogueContainer(
 function applyPreviewDialogueLook(overlay: HTMLElement, win: HTMLElement, look: DialogueLook): void {
   overlay.dataset.dialogueStyle = look.style;
   win.dataset.dialogueStyle = look.style;
-  if (look.style === "dual-fullbody-veil") overlay.dataset.dialogueStage = "dual-fullbody-veil";
+  if (look.style === "dual-fullbody-veil" || look.style === "cinematic-bust-veil") overlay.dataset.dialogueStage = look.style;
   else delete overlay.dataset.dialogueStage;
   if (look.context !== "speech") win.dataset.dialogueContext = look.context;
   if (look.font) win.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
@@ -483,7 +508,33 @@ function applyPreviewDialogueLook(overlay: HTMLElement, win: HTMLElement, look: 
 export function renderDialogueLookSample(speaker: string, body: string, look: DialogueLook): HTMLElement {
   void preloadRuntimeStyles();
   const frame = messageWindowMock(speaker, body, undefined, { replay: false, look });
-  if (look.style === "dual-fullbody-veil" && look.container === "box" && !look.hideFace) {
+  if (look.style === "cinematic-bust-veil" && look.container === "box" && !look.hideFace) {
+    const overlay = frame.querySelector<HTMLElement>(".dialogue-overlay");
+    const win = frame.querySelector<HTMLElement>(".dialogue-box");
+    if (overlay && win) {
+      const project = store.getCurrent();
+      const leftUrl = resolveAssetResourceUrl("shared-modern-uni-boy-navy-expressions-bust-base", { project });
+      const rightUrl = resolveAssetResourceUrl("shared-modern-uni-girl-long-expressions-bust-happy", { project });
+      overlay.classList.add("has-bust-face");
+      win.classList.add("has-bust-face", "portrait-bust", "portrait-full-tall", "has-portrait-listener", "bust-right");
+      if (leftUrl) {
+        const leftPortrait = el("div", {
+          class: "dialogue-face dialogue-face-bust dialogue-face-side-left dialogue-portrait-listener dialogue-face-behind",
+          attrs: { role: "img", "aria-label": "흉상 왼쪽 청자 견본", style: `background-image:url("${leftUrl}");--runtime-dialogue-full-height:106px;--runtime-dialogue-full-width:100px;--runtime-dialogue-full-drop:5px;image-rendering:auto;` },
+          dataset: { portraitRender: "smooth" },
+        });
+        overlay.append(leftPortrait);
+      }
+      if (rightUrl) {
+        const rightPortrait = el("div", {
+          class: "dialogue-face dialogue-face-bust dialogue-face-side-right dialogue-face-behind",
+          attrs: { role: "img", "aria-label": "흉상 오른쪽 화자 견본", style: `background-image:url("${rightUrl}");--runtime-dialogue-full-height:106px;--runtime-dialogue-full-width:100px;--runtime-dialogue-full-drop:5px;image-rendering:auto;` },
+          dataset: { portraitRender: "smooth" },
+        });
+        overlay.append(rightPortrait);
+      }
+    }
+  } else if (look.style === "dual-fullbody-veil" && look.container === "box" && !look.hideFace) {
     const overlay = frame.querySelector<HTMLElement>(".dialogue-overlay");
     const win = frame.querySelector<HTMLElement>(".dialogue-box");
     if (overlay && win) {

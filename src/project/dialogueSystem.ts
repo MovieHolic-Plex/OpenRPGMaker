@@ -59,6 +59,8 @@ export function romanceDialogueSystem(): AuthoredDialogueSystem {
   };
 }
 
+/** 양쪽 고해상도 흉상 + 깊은 다크 베일 대화창 프리셋 id. */
+export const CINEMATIC_BUST_VEIL_PRESET_ID = "cinematic-bust-veil" as const;
 /** 연애·오토메 전신 양쪽 스탠딩 + 반투명 베일 대화창 프리셋 id. */
 export const DUAL_FULLBODY_VEIL_PRESET_ID = "dual-fullbody-veil" as const;
 /** 전신·스탠딩 초상의 기본 등신비 계약: 어린이·노인 등 특수 체형을 제외한 모든 기본 인물은 7.5~8등신. */
@@ -78,14 +80,16 @@ export function resolvePortraitHeadRatio(archetypeOrDescription?: string): Portr
   return DEFAULT_PORTRAIT_HEAD_RATIO;
 }
 
+/** 양쪽 흉상 베일 무대 기본 비율 — 반신/흉상이 화면 높이의 ~86%를 채우고 아래 4%를 하단 베일 속으로 자연스럽게 묻는다. */
+export const CINEMATIC_BUST_PORTRAIT_DEFAULTS = { height: 86, drop: 4 } as const;
 /** 양쪽 전신 스탠딩 무대 기본 비율 — 미디엄 풀샷(머리~골반·허벅지 상단)이 화면 높이의 ~92%를 꽉 채우도록 세운다(98% × (1 - 0.06) ≈ 92.1%). */
 export const ROMANCE_FULL_PORTRAIT_DEFAULTS = { height: 98, drop: 6 } as const;
-export type DialogueSystemPresetId = "default" | "romance" | typeof DUAL_FULLBODY_VEIL_PRESET_ID;
+export type DialogueSystemPresetId = "default" | "romance" | typeof DUAL_FULLBODY_VEIL_PRESET_ID | typeof CINEMATIC_BUST_VEIL_PRESET_ID;
 export type DialogueSystemPresetDefinition = {
   readonly id: DialogueSystemPresetId;
   readonly label: string;
   readonly description: string;
-  readonly dialogueStyle: "glass" | typeof DUAL_FULLBODY_VEIL_PRESET_ID;
+  readonly dialogueStyle: "glass" | typeof DUAL_FULLBODY_VEIL_PRESET_ID | typeof CINEMATIC_BUST_VEIL_PRESET_ID;
   readonly fullPortrait?: { readonly height: number; readonly drop: number };
   readonly bilateralStanding: boolean;
   readonly system: () => AuthoredDialogueSystem;
@@ -115,6 +119,15 @@ export const DIALOGUE_SYSTEM_PRESETS: Readonly<Record<DialogueSystemPresetId, Di
     description: "화면 양쪽에 전신 스탠딩 초상을 함께 세우고, 하단에는 테두리 없는 반투명 다크 그라데이션 대화창을 겹칩니다.",
     dialogueStyle: DUAL_FULLBODY_VEIL_PRESET_ID,
     fullPortrait: ROMANCE_FULL_PORTRAIT_DEFAULTS,
+    bilateralStanding: true,
+    system: romanceDialogueSystem,
+  },
+  "cinematic-bust-veil": {
+    id: "cinematic-bust-veil",
+    label: "시네마틱 흉상 · 베일",
+    description: "화면 양쪽 안쪽에 고해상도 흉상·반신을 세우고 화자만 밝게 비추며, 하단에는 깊은 다크 그라데이션 베일과 부드러운 산세리프 대화창을 겹칩니다.",
+    dialogueStyle: CINEMATIC_BUST_VEIL_PRESET_ID,
+    fullPortrait: CINEMATIC_BUST_PORTRAIT_DEFAULTS,
     bilateralStanding: true,
     system: romanceDialogueSystem,
   },

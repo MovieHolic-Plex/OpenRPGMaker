@@ -257,6 +257,12 @@ export const GAME_SYSTEM_AUTHORING_TOOLS:readonly ToolDefinition[]=[
     if(eff.preset==='dual-fullbody-veil'&&(!p.system.playResolution||(p.system.playResolution.width<=480&&p.system.playResolution.height<=320))){
       p.system.playResolution={width:1024,height:768};
       if(p.system.cameraZoom===undefined)p.system.cameraZoom=3.2;
+    } else if(eff.preset==='cinematic-bust-veil'){
+      if(!p.system.playResolution||(p.system.playResolution.width<=480&&p.system.playResolution.height<=320)){
+        p.system.playResolution={width:1280,height:720};
+        if(p.system.cameraZoom===undefined)p.system.cameraZoom=3;
+      }
+      if(p.system.portraitStyle!=='smooth')p.system.portraitStyle='smooth';
     }
     const notice:string[]=[];
     if(eff.layout==='page')notice.push('풀스크린 NVL 은 초상을 숨기고 화면 전체에 글만 보입니다 — 대화 장면 전체에 쓰면 얼굴이 안 보입니다');

@@ -74,6 +74,15 @@ export function isDualFullbodyVeilStyle(project: {
     || project.meta?.oprnVnLook?.preset === "dual-fullbody-veil";
 }
 
+/** 시네마틱 흉상 베일(cinematic-bust-veil) 대화창/VN 룩 프로젝트 여부 — `dialogueStyle` 또는 `meta.oprnVnLook.preset` 모두 지원. */
+export function isCinematicBustVeilStyle(project: {
+  readonly meta?: Pick<Project["meta"], "oprnVnLook">;
+  readonly system?: Pick<Project["system"], "dialogueStyle">;
+}): boolean {
+  return project.system?.dialogueStyle === "cinematic-bust-veil"
+    || project.meta?.oprnVnLook?.preset === "cinematic-bust-veil";
+}
+
 /** 이 프로젝트를 플레이할 때 쓸 배율 정책. 저작값 > 몬스터 수집/양쪽 전신(정수 고정) > 저해상도(≤640×400, 1× 줌) 반응형 기본 > 고해상도·옛 프로젝트 fit. */
 export function resolvePlaySurfaceScaleMode(
   project: {
