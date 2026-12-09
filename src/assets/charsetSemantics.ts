@@ -153,6 +153,22 @@ const CHARSET_SEMANTICS_RAW: readonly CharsetSemanticEntry[] = [
     [6, "사이버 드론", ["몬스터", "드론", "사이버펑크", "해커", "비행", "cyber drone"], { gender: "none" }],
     [7, "오메가 메카", ["몬스터", "메카", "사이버펑크", "로봇", "보스", "omega mech"], { gender: "none" }],
   ]),
+  ...sheet("tex_easyrpg_charset_monster11", [
+    [0, "황금 스카라베", ["몬스터", "스카라베", "딱정벌레", "사막", "황금", "갑충", "scarab beetle"], { gender: "none" }],
+    [1, "아누비스 수호병", ["몬스터", "아누비스", "자칼", "수호병", "사막", "피라미드", "anubis guard"], { gender: "none" }],
+    [2, "태양 파라오", ["몬스터", "파라오", "사막", "언데드", "보스", "피라미드", "sun pharaoh"], { gender: "none" }],
+    [3, "방사능 전갈", ["몬스터", "전갈", "황무지", "방사능", "독침", "폐허", "rad scorpion"], { gender: "none" }],
+    [4, "고철 사냥개", ["몬스터", "사냥개", "황무지", "고철", "돌연변이", "폐허", "scrap hound"], { gender: "none" }],
+    [5, "폐허 거수", ["몬스터", "거수", "베히모스", "황무지", "폐허", "보스", "ruin behemoth"], { gender: "none" }],
+    [6, "저주받은 마도서", ["몬스터", "마도서", "책", "마법", "부유", "미믹", "cursed grimoire"], { gender: "none" }],
+    [7, "마도 키메라", ["몬스터", "키메라", "마법", "사자", "보스", "마수", "elder chimera"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster12", [
+    [0, "사막 약탈자", ["몬스터", "사막", "약탈자", "터번", "곡도", "도적", "dune raider"], { gender: "male" }],
+    [1, "폐허 약탈자", ["몬스터", "황무지", "폐허", "약탈자", "방독면", "고철", "rust marauder"], { gender: "none" }],
+    [2, "어둠 마법사", ["몬스터", "마법사", "어둠", "마법학교", "지팡이", "로브", "dark wizard"], { gender: "male" }],
+    [3, "룬 갑주병", ["몬스터", "갑주병", "기사", "마법", "갑옷", "성채", "rune warden"], { gender: "none" }],
+  ]),
 
   // tex_easyrpg_charset_people1 — 일반 마을 주민.
   // 2026-07-27 사용자 확정 정정(0~5). 이전 라벨은 0 을 "청년 남성 주민", 4·5 를

@@ -44,7 +44,7 @@ export const FIELD_BIOME_SPECS: Readonly<Record<FieldBiome, FieldBiomeSpec>> = {
   crypt: {
     id: "crypt",
     label: "묘지·폐허·성",
-    foes: ["ghost_pale", "skeleton_bone", "mine_skel_archer", "zombie_rot", "ghoul_grave", "wraith_dark", "bat_cave", "spider_cave", "armor_living", "eye_floating"],
+    foes: ["rune_warden", "cursed_grimoire", "dark_wizard", "ghost_pale", "skeleton_bone", "mine_skel_archer", "zombie_rot", "ghoul_grave", "wraith_dark", "bat_cave", "spider_cave", "armor_living", "eye_floating"],
   },
   snow: {
     id: "snow",
@@ -54,7 +54,7 @@ export const FIELD_BIOME_SPECS: Readonly<Record<FieldBiome, FieldBiomeSpec>> = {
   desert: {
     id: "desert",
     label: "사막·황무지",
-    foes: ["beetle_horn", "snake_viper", "bandit_mask", "spirit_fire", "golem_clay", "centipede_fire", "scorpion_sand", "worm_sand"],
+    foes: ["dune_raider", "scarab_beetle", "anubis_guard", "rust_marauder", "rad_scorpion", "scrap_hound", "beetle_horn", "snake_viper", "bandit_mask", "spirit_fire", "golem_clay", "centipede_fire", "scorpion_sand", "worm_sand"],
   },
   water: {
     id: "water",

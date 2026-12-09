@@ -44,9 +44,12 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     kinds: { "ice-cave": { still: "ice-cave", wantedBackdrop: "ice cave interior", foes: ["frost_wraith", "blizzard_wolf", "frost_knight", "yeti_frost", "wisp_blue", "golem_crystal"], bosses: ["winter_archon", "yeti_frost", "golem_crystal"] } },
   },
   desert_east: {
-    base: { backdrop: B.desert, foes: ["mummy_priest", "basilisk", "scorpion_sand", "snake_viper", "bandit_archer"], bosses: ["mummy_priest", "basilisk", "gargoyle_sentinel", "golem_clay"] },
-    indoor: { wantedBackdrop: "adobe room interior" },
-    kinds: { tomb: { still: "tomb", wantedBackdrop: "stone burial chamber", foes: ["mummy_priest", "bone_archer", "grave_ghoul", "ghost_pale", "spider_cave"], bosses: ["mummy_priest", "lich_sovereign", "golem_stone"] } },
+    base: { backdrop: B.desert, foes: ["dune_raider", "scarab_beetle", "anubis_guard", "mummy_priest", "basilisk"], bosses: ["sun_pharaoh", "anubis_guard", "mummy_priest", "gargoyle_sentinel"] },
+    indoor: { wantedBackdrop: "adobe room interior", foes: ["dune_raider", "anubis_guard", "scarab_beetle", "assassin"] },
+    kinds: {
+      pyramid: { backdrop: B.desert, foes: ["anubis_guard", "scarab_beetle", "dune_raider", "mummy_priest"], bosses: ["sun_pharaoh", "mummy_priest", "anubis_guard"] },
+      tomb: { still: "tomb", wantedBackdrop: "stone burial chamber", foes: ["anubis_guard", "mummy_priest", "scarab_beetle", "bone_archer", "grave_ghoul"], bosses: ["sun_pharaoh", "mummy_priest", "lich_sovereign"] },
+    },
   },
   pirate_isles: {
     base: { still: "beach", wantedBackdrop: "tropical beach and sea", foes: ["pirate_deckhand", "pirate_gunner", "corsair_raider", "crab_rock", "jelly_lantern"], bosses: ["ghost_captain", "kraken", "corsair_raider", "eel_electric"] },
@@ -107,16 +110,22 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     },
   },
   wasteland: {
-    base: { wantedBackdrop: "ruined city under dust", foes: ["grave_ghoul", "bandit_archer", "clockwork_soldier", "hound_hell", "basilisk"], bosses: ["steam_golem", "troll_cave", "golem_iron", "wolf_dire"] },
+    base: { wantedBackdrop: "ruined city under dust", foes: ["rust_marauder", "rad_scorpion", "scrap_hound", "grave_ghoul", "bandit_archer"], bosses: ["ruin_behemoth", "steam_golem", "golem_iron", "troll_cave"] },
+    kinds: {
+      "ruined-city": { wantedBackdrop: "ruined city under dust", foes: ["rust_marauder", "scrap_hound", "rad_scorpion", "grave_ghoul", "security_bot"], bosses: ["ruin_behemoth", "steam_golem", "golem_iron"] },
+    },
   },
   wizarding_world: {
-    base: { backdrop: B.forest, foes: ["hex_witch", "battle_mage", "imp_trickster", "gargoyle_sentinel", "wisp_blue"], bosses: ["lich_sovereign", "archdemon", "gargoyle_sentinel", "dragon_whelp"], wantedFoes: "dark wizards, animated statues, magical beasts" },
-    indoor: { wantedBackdrop: "stone wizard castle hall / classroom", foes: ["hex_witch", "battle_mage", "imp_trickster", "eye_floating", "wisp_blue"] },
+    base: { backdrop: B.forest, foes: ["dark_wizard", "rune_warden", "cursed_grimoire", "hex_witch", "imp_trickster"], bosses: ["elder_chimera", "lich_sovereign", "archdemon", "gargoyle_sentinel"], wantedFoes: "dark wizards, animated statues, magical beasts" },
+    indoor: { wantedBackdrop: "stone wizard castle hall / classroom", foes: ["cursed_grimoire", "rune_warden", "dark_wizard", "hex_witch", "wisp_blue"], bosses: ["elder_chimera", "lich_sovereign", "archdemon"] },
     kinds: {
+      forest: { ...NO_BACKDROP, backdrop: B.forest, foes: ["dark_wizard", "cursed_grimoire", "rune_warden", "spider_cave", "wolf_dire"], bosses: ["elder_chimera", "lich_sovereign", "dragon_whelp"] },
+      library: { ...NO_BACKDROP, wantedBackdrop: "chained grimoire library stacks", foes: ["cursed_grimoire", "dark_wizard", "rune_warden", "eye_floating", "wisp_blue"], bosses: ["elder_chimera", "lich_sovereign"] },
+      potions: { ...NO_BACKDROP, wantedBackdrop: "dungeon potions laboratory", foes: ["dark_wizard", "cursed_grimoire", "rune_warden", "hex_witch", "imp_trickster"], bosses: ["elder_chimera", "lich_sovereign"] },
       boathouse: { ...NO_BACKDROP, wantedBackdrop: "black lake boathouse dock", foes: ["jelly_lantern", "eel_electric", "crab_rock", "spirit_water", "wisp_blue"] },
       quidditch: { ...NO_BACKDROP, backdrop: B.plains },
-      "great-hall": { ...NO_BACKDROP, wantedBackdrop: "grand candlelit castle hall" },
-      corridor: { ...NO_BACKDROP, wantedBackdrop: "stone castle corridor" },
+      "great-hall": { ...NO_BACKDROP, wantedBackdrop: "grand candlelit castle hall", foes: ["rune_warden", "dark_wizard", "cursed_grimoire", "gargoyle_sentinel"] },
+      corridor: { ...NO_BACKDROP, wantedBackdrop: "stone castle corridor", foes: ["rune_warden", "cursed_grimoire", "dark_wizard", "gargoyle_sentinel"] },
       greenhouse: { ...NO_BACKDROP, wantedBackdrop: "magical herbology greenhouse", foes: ["leafling_01", "plant_carnivore", "mantis_blade", "beetle_horn", "spider_cave"] },
     },
   },

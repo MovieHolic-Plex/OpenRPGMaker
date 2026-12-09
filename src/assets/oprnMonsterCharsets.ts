@@ -12,6 +12,8 @@ const SHEETS = [
   { n: 8, name: "Monster8 · 수생·야수·마안" },
   { n: 9, name: "Monster9 · 장르 인간형·기갑 적" },
   { n: 10, name: "Monster10 · 장르 괴수·드론·보스" },
+  { n: 11, name: "Monster11 · 사막·폐허·마법 괴수·보스" },
+  { n: 12, name: "Monster12 · 사막·폐허·마법 인간형 적" },
 ] as const;
 
 export const OPRN_MONSTER_CHARSET_ASSETS = [
@@ -42,5 +44,14 @@ export const OPRN_MONSTER_CHARSET_RESOURCE_IDS: readonly string[] = OPRN_MONSTER
 export function resolveOprnMonsterCharsetUrl(resourceId: string): string | null {
   const asset = OPRN_MONSTER_CHARSET_ASSETS.find((entry) => entry.id === resourceId || entry.textureKey === resourceId);
   return asset ? `/${asset.path}` : null;
+}
+
+const PARTIAL_OPRN_MONSTER_OCCUPIED_SLOTS: Readonly<Record<string, readonly number[]>> = {
+  tex_easyrpg_charset_monster12: [0, 1, 2, 3],
+};
+
+/** 8칸 미만 부분 몬스터 칩셋의 실제 채워진 슬롯 번호 목록(예: 4종만 채워진 Monster12 는 [0,1,2,3]). */
+export function oprnMonsterOccupiedSlots(textureKey: string): readonly number[] | undefined {
+  return PARTIAL_OPRN_MONSTER_OCCUPIED_SLOTS[textureKey];
 }
 
