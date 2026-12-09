@@ -658,6 +658,57 @@
   transform-origin: 50% 100%;
 }
 
+/* 시네마틱 흉상 · 베일(cinematic-bust-veil): 양쪽 안쪽 균형 배치, 비화자 강한 디밍, 화자 전경 강조, 하단 깊은 블랙 베일. */
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"].position-bottom {
+  --runtime-dialogue-panel-height: 27%;
+  padding-bottom: 0;
+  padding-inline: 0;
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind {
+  background-position: bottom center;
+  background-size: contain;
+  height: var(--runtime-dialogue-full-height);
+  image-rendering: auto;
+  left: 4%;
+  opacity: 1;
+  right: auto;
+  transition: filter 220ms ease, opacity 220ms ease, scale 220ms ease;
+  width: var(--runtime-dialogue-full-width);
+  z-index: 1;
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind.dialogue-face-side-right {
+  --face-flip: -1;
+  left: auto;
+  right: 4%;
+  transform: scaleX(var(--face-flip));
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind.dialogue-face-side-right.flipped {
+  --face-flip: 1;
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind:not(.dialogue-portrait-listener) {
+  filter: brightness(1.02) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.42));
+  opacity: 1;
+  scale: 1.02;
+  transform-origin: 50% 100%;
+  z-index: 1;
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind.dialogue-portrait-listener {
+  filter: brightness(0.46) saturate(0.72) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  opacity: 0.96;
+  scale: 0.98;
+  transform-origin: 50% 100%;
+  z-index: 0;
+}
+
+.dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-box.portrait-full-tall {
+  z-index: 2;
+}
+
 .dialogue-box.portrait-full-tall {
   z-index: 1;
 }

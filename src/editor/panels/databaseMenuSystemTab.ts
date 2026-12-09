@@ -29,7 +29,7 @@ import {
   type DialogueSystemPatch,
   type SkipScope,
 } from "@/project/dialogueSystem";
-import { DIALOGUE_STYLES, resolveDialogueStyleId } from "@/project/dialogueStyles";
+import { DIALOGUE_STYLES, DIALOGUE_STYLE_IDS, resolveDialogueStyleId } from "@/project/dialogueStyles";
 import { fieldMenu, type AuthoredFieldMenu, type FieldMenuCommand } from "@/project/fieldMenu";
 import { GALLERY_LABEL_MAX, isGalleryEnabled, normalizeGallerySettings } from "@/project/gallery";
 import {
@@ -480,7 +480,7 @@ function dialogueCard(project: Project, rerender: () => void): HTMLElement {
   const children: HTMLElement[] = [
     el("p", { class: "db-menu-system-lead", text: "대사창 아래 단추와 단축키(L 백로그 · A 오토 · S 스킵 · H 숨기기)입니다. 속도·스킵 범위·불투명도는 플레이어가 아직 정하지 않았을 때의 시작값이고, 플레이어는 설정에서 바꿀 수 있습니다. 스킵은 선택지·엔딩·넘기기 금지 글에서 항상 멈춥니다." }),
     noticeBar({
-      text: `프로젝트 기본 대화창 스타일: 「${baseStyleLabel}」 · 말 빠르기 배율 ×${baseSpeed}. 기본 스타일 18종과 전신 초상은 「게임 설정 › 대화창」에서 바꿉니다.`,
+      text: `프로젝트 기본 대화창 스타일: 「${baseStyleLabel}」 · 말 빠르기 배율 ×${baseSpeed}. 기본 스타일 ${DIALOGUE_STYLE_IDS.length}종과 전신·흉상 초상은 「게임 설정 › 대화창」에서 바꿉니다.`,
       tone: "info",
       testid: "db-menu-system-dialogue-sync-note",
       action: {

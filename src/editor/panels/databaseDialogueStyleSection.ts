@@ -6,7 +6,13 @@
 
 import { field, numberField, sliderStepperField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { renderDialogueLookSample } from "@/editor/panels/eventEditor/commandPreview";
-import { FULL_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID, FULL_PORTRAIT_SAMPLE_RESOURCE_ID, renderFullPortraitStage } from "@/editor/panels/fullPortraitStagePreview";
+import {
+  BUST_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID,
+  BUST_PORTRAIT_SAMPLE_RESOURCE_ID,
+  FULL_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID,
+  FULL_PORTRAIT_SAMPLE_RESOURCE_ID,
+  renderFullPortraitStage,
+} from "@/editor/panels/fullPortraitStagePreview";
 import {
   DEFAULT_DIALOGUE_STYLE_ID,
   DIALOGUE_CONTAINER_DESCRIPTIONS,
@@ -28,8 +34,8 @@ import {
   type DialogueStyleId,
 } from "@/project/dialogueStyles";
 import { FONT_REGISTRY, isFontFamilyId } from "@/project/fontRegistry";
-import { resolveDialogueSystem } from "@/project/dialogueSystem";
-import { ensureHighResFullbodyPlayResolution } from "@/project/playResolution";
+import { CINEMATIC_BUST_PORTRAIT_DEFAULTS, resolveDialogueSystem } from "@/project/dialogueSystem";
+import { ensureHighResCinematicBustPlayResolution, ensureHighResFullbodyPlayResolution } from "@/project/playResolution";
 import { VN_PRESETS, resolveVnLook } from "@/project/vnLook";
 import type { Project } from "@/project/types";
 import { el } from "@/util/dom";
@@ -71,8 +77,19 @@ export function dialogueStyleSection(project: Project, deps: DialogueStyleSectio
     extras.replaceWith(nextExtras);
     extras = nextExtras;
   };
-  const gallery = dialogueStyleGallery(project, deps, (style) => refresh({ dialogueStyle: style }));
-  const settings = dialogueTextSettings(project, deps, refresh);
+  let settings = dialogueTextSettings(project, deps, refresh);
+  const gallery = dialogueStyleGallery(project, deps, (style) => {
+    const nextPatch: Partial<Project["system"]> = {
+      dialogueStyle: style,
+      ...(style === "cinematic-bust-veil" ? { portraitStyle: "smooth" as const } : {}),
+    };
+    refresh(nextPatch);
+    if (style === "cinematic-bust-veil") {
+      const nextSettings = dialogueTextSettings(current, deps, refresh);
+      settings.replaceWith(nextSettings);
+      settings = nextSettings;
+    }
+  });
   const readingToolsLink = dialogueReadingToolsBridge(project, deps);
   return [readingToolsLink, gallery, settings, fullPortrait, showcase, extras];
 }
@@ -200,11 +217,26 @@ function dialogueFullPortraitSettings(project: Project, deps: DialogueStyleSecti
   let settings = normalizeDialogueFullPortraitSettings(project.system.dialogueFullPortrait) ?? {};
   const stageHost = el("div", { class: "db-system-dialogue-full-stage", dataset: { testid: "db-system-dialogue-full-stage" } });
   const redraw = (): void => {
-    const isDualVeil = resolveDialogueStyleId(project.system.dialogueStyle) === "dual-fullbody-veil";
+    const styleId = resolveDialogueStyleId(project.system.dialogueStyle);
+    const isCinematicBust = styleId === "cinematic-bust-veil";
+    const isDualVeil = styleId === "dual-fullbody-veil";
+    const layoutSource = Object.keys(settings).length > 0
+      ? settings
+      : isCinematicBust
+        ? CINEMATIC_BUST_PORTRAIT_DEFAULTS
+        : settings;
     stageHost.replaceChildren(renderFullPortraitStage({
-      resourceId: isDualVeil ? FULL_PORTRAIT_SAMPLE_RESOURCE_ID : "shared-people1-girl-expressions-full-base",
-      ...(isDualVeil ? { partnerResourceId: FULL_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID, veil: true } : {}),
-      layout: resolveDialogueFullPortraitLayout(settings),
+      resourceId: isCinematicBust
+        ? BUST_PORTRAIT_SAMPLE_RESOURCE_ID
+        : isDualVeil
+          ? FULL_PORTRAIT_SAMPLE_RESOURCE_ID
+          : "shared-people1-girl-expressions-full-base",
+      ...(isCinematicBust
+        ? { partnerResourceId: BUST_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID, cinematicBust: true, position: "right" as const }
+        : isDualVeil
+          ? { partnerResourceId: FULL_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID, veil: true }
+          : {}),
+      layout: resolveDialogueFullPortraitLayout(layoutSource),
       width: 320,
     }));
   };
@@ -334,6 +366,7 @@ function dialogueStyleGallery(
         else {
           draft.system.dialogueStyle = id;
           if (id === "dual-fullbody-veil") ensureHighResFullbodyPlayResolution(draft.system);
+          else if (id === "cinematic-bust-veil") ensureHighResCinematicBustPlayResolution(draft.system);
         }
       });
       selected = id;

@@ -12,7 +12,7 @@ import {
   sharedPortraitExpressionSiblings,
   sharedPortraitId,
 } from "@/assets/sharedPortraitAssets";
-import { isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
+import { isCinematicBustVeilStyle, isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
 import { comboBustResourceId, comboMemberActorIds } from "@/project/comboBust";
 import { resolveBattleStaging } from "@/project/battleStaging";
 import { DEFAULT_GAME_OVER_BACKGROUND_RESOURCE_ID } from "./cinematicSettings";
@@ -85,9 +85,9 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);
   }
-  // 양쪽 전신(dual-fullbody-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
-  // (dialogue.ts promoteFaceToFullPortrait / resolveVeilCornerFaceResourceId).
-  if (isDualFullbodyVeilStyle(project)) {
+  // 양쪽 전신(dual-fullbody-veil)·시네마틱 흉상(cinematic-bust-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
+  // (dialogue.ts promoteFaceToFullPortrait / promoteFaceToBustPortrait / resolveVeilCornerFaceResourceId).
+  if (isDualFullbodyVeilStyle(project) || isCinematicBustVeilStyle(project)) {
     for (const id of [...ids]) {
       const setId = sharedExpressionSetIdOf(id);
       if (setId) {

@@ -50,6 +50,53 @@
     var(--vn-bg);
 }
 
+/* 시네마틱 흉상 · 베일: 부드러운 산세리프 + 깊은 하단 블랙 그라데이션 + 미세 이름 구분선. */
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] {
+  --runtime-dialogue-font: "Pretendard", "Noto Sans KR", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --runtime-dialogue-font-size: clamp(9.5px, calc(6px * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1)), 28px);
+  --runtime-dialogue-speaker-inset: clamp(18px, calc(12px * var(--dialogue-ui-scale, 1)), 54px);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: weight;
+  text-rendering: optimizeLegibility;
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.transparent):not(.choices):not(.choices-prompt):not(.dialogue-balloon) {
+  backdrop-filter: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 12, 0.56) 0%,
+    rgba(6, 7, 12, 0.84) 48%,
+    rgba(5, 6, 10, 0.94) 100%
+  );
+  border-width: 0;
+  box-shadow: none;
+  height: 100%;
+  image-rendering: auto;
+  max-width: none;
+  min-height: 0;
+  padding-bottom: clamp(5px, calc(4.5px * var(--dialogue-ui-scale, 1)), 20px);
+  padding-inline: 7%;
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look]:not(.balloon-active) .dialogue-box:not(.transparent):not(.choices):not(.dialogue-balloon)::before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 12, 0) 0%,
+    rgba(6, 7, 12, 0.24) 55%,
+    rgba(6, 7, 12, 0.56) 100%
+  );
+  border: 0;
+  border-radius: 0;
+  bottom: 100%;
+  content: "";
+  display: block;
+  height: 78%;
+  inset: auto 0 100% 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
 /* 양쪽 전신 · 반투명 베일: 상단 경계를 부드럽게 흐리는 반투명 다크 그라데이션 베일과 중앙 하단 대기 화살표. */
 .dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look] {
   --runtime-dialogue-font-size: calc(10px * var(--dialogue-ui-scale, 1) * var(--vn-font-scale, 1));
@@ -262,6 +309,47 @@
 .dialogue-overlay[data-vn-layout="page"][data-vn-look]:not(.choices-active) .dialogue-gold-window {
   bottom: auto;
   top: 4px;
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] .dialogue-box .dialogue-content {
+  padding-top: clamp(4px, calc(3px * var(--dialogue-ui-scale, 1)), 12px);
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] .dialogue-box .body {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.52;
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] .dialogue-box .speaker.speaker-nameplate,
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] .dialogue-box.bust-right .speaker.speaker-nameplate {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--dialogue-speaker-color, rgb(234, 224, 204));
+  font-size: clamp(10.5px, calc(6.8px * var(--dialogue-ui-scale, 1)), 30px);
+  font-weight: 700;
+  height: auto;
+  justify-content: flex-start;
+  left: 7%;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 86%;
+  padding: 0 0 clamp(3px, calc(2.4px * var(--dialogue-ui-scale, 1)), 9px) 0;
+  right: 7%;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+  top: clamp(3px, calc(3px * var(--dialogue-ui-scale, 1)), 14px);
+}
+
+.dialogue-overlay[data-vn-look="cinematic-bust-veil"][data-vn-look] .dialogue-page-cursor {
+  background: rgba(234, 224, 204, 0.86);
+  bottom: clamp(4px, calc(3px * var(--dialogue-ui-scale, 1)), 14px);
+  height: clamp(5px, calc(3px * var(--dialogue-ui-scale, 1)), 12px);
+  left: auto;
+  right: 7%;
+  width: clamp(7px, calc(4.2px * var(--dialogue-ui-scale, 1)), 16px);
 }
 
 .dialogue-overlay[data-vn-look="dual-fullbody-veil"][data-vn-look] .dialogue-box .body {
