@@ -1297,8 +1297,22 @@ export interface EventPage {
    * 그리기는 player/playScenePixelFx.
    */
   pixelFx?: EventPixelFx;
+  /**
+   * 액션 전투 맵에서 이 이벤트 페이지를 현장 액션 적/보스로 직접 바인딩한다(Enemy→Troop→FieldSpawn 3단 우회 제거).
+   * 페이지 조건(예: 대화 종료 셀프스위치 A)이 충족되어 활성화되는 순간 실시간 전투원으로 진입하고,
+   * 처치되면 onDefeatSelfSwitch / onDefeatSwitchId 를 켜서 다음 페이지(보상·개방·쓰러진 연출)로 자연스럽게 넘긴다.
+   */
+  actionEnemy?: EventPageActionEnemy;
   movement: EventPageMovement;
   commands: Command[];
+}
+
+export interface EventPageActionEnemy {
+  enemyId: string;
+  boss?: boolean;
+  factionId?: string;
+  onDefeatSwitchId?: string;
+  onDefeatSelfSwitch?: "A" | "B" | "C" | "D";
 }
 
 export interface EventPixelFx extends PixelFxSpec {

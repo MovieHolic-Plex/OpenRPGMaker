@@ -18,6 +18,7 @@ export function computeSwingDamage(input: SwingDamageInput): number {
 }
 
 export function computeContactDamage(input: ContactDamageInput): number {
+  if (input.contactDamage === 0) return 0;
   const raw = input.contactDamage ?? Math.max(1, Math.round(input.enemyAttack / 2));
   return Math.max(1, Math.round(raw - input.defenderDefense / 4));
 }

@@ -78,7 +78,11 @@ export function applyGenrePreset(project: Project, id: GenrePresetId): void {
   system.genre = id;
   switch (id) {
     case "action-rpg":
-      system.actionCombat = { ...system.actionCombat, enabled: true };
+      system.actionCombat = {
+        ...system.actionCombat,
+        enabled: true,
+        hud: { stamina: true, ...system.actionCombat?.hud },
+      };
       break;
     case "monster-collect":
       system.monsterCollection = true;

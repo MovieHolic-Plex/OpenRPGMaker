@@ -31,6 +31,11 @@ function resolveLeadActor1PoseSheets(scene: PlaySceneContext): Actor1AutoPoseShe
   return actor1PoseSheetsForIndex(scene.playerSprite.characterIndex);
 }
 
+/** 선두 캐릭터가 내장 Actor1(0~7) 4방향 전투 포즈 시트 대상인지 판정한다(그 외 캐릭터는 분리형 무기 피벗 사용). */
+export function hasLeadActor1PoseSheets(scene: PlaySceneContext): boolean {
+  return resolveLeadActor1PoseSheets(scene) !== null;
+}
+
 function hasPoseTexture(scene: PlaySceneContext, textureKey: string): boolean {
   return typeof scene.textures?.exists === "function" && scene.textures.exists(textureKey);
 }
@@ -129,7 +134,8 @@ function resolveSwingPattern(state: NonNullable<PlaySceneContext["actionCombatSt
   const windowMs = Math.min(tracker.totalCooldownMs, SWING_POSE_WINDOW_MS);
   if (windowMs <= 0 || elapsed > windowMs) return null;
   const ratio = elapsed / windowMs;
-  return ratio < 0.3 ? 0 : ratio < 0.7 ? 1 : 2;
+  const basePattern = ratio < 0.3 ? 0 : ratio < 0.7 ? 1 : 2;
+  return state.combo?.lastStep?.reverseSweep ? 2 - basePattern : basePattern;
 }
 
 /**
