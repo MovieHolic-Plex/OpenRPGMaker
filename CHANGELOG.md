@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.565.1 — 2026-12-09
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 12 Web GPT 5x4 battle sheets and Monster11-12 field sprites for desert, wasteland, and wizarding genres (#5851) (`3ff3ae1`)
+
+</details>
+
 ## 0.565.0 — 2026-12-09
 
 ### 주요 변경
