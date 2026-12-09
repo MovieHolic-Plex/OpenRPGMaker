@@ -581,6 +581,13 @@
       "piecesDir": "tiledata/fantasy-ogv2-gemination/r022/pieces",
       "packDir": "tiledata/fantasy-ogv2-gemination/r022/dist-pack",
       "count": 40
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r023",
+      "spec": "tiledata/fantasy-ogv2-gemination/r023/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r023/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r023/dist-pack",
+      "count": 42
     }
   ]
 }
