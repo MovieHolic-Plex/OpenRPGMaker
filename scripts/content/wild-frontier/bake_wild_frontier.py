@@ -1472,9 +1472,9 @@ def main() -> None:
                 if cell_is_empty(cell):
                     continue
                 bldg_raw_cells += 1
-                # Top roof overhang row is passable+upper; ground door/stair cells are passable+lower; body is solid
+                # Top roof overhang row is passable+upper; ground door & stairs below it (ddy..h-1) are passable+lower; body is solid
                 is_roof_overhang = (ry == 0)
-                is_door_step = (ry == ddy and ddx <= rx < ddx + dw)
+                is_door_step = (ddy <= ry <= h - 1 and ddx <= rx < ddx + dw)
                 is_pass = is_roof_overhang or is_door_step
                 prio = "upper" if is_roof_overhang else "lower"
                 cell_sha = OG.pixel_sha256(cell)[:12]

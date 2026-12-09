@@ -16,6 +16,7 @@ export interface PlaceStyle {
 /** 모델이 고르는 화풍 — 앞이 기본(fantasy). */
 export const PLACE_STYLES = [
   { id: "fantasy", about: "default medieval fantasy (beodeul_city): village, dungeon, cave, interior (or villageCanvas)" },
+  { id: "wild_frontier", about: "open-world BoTW-style fantasy highlands, ancient shrines, 4-biome caves & Kakariko/Hateno/Lurelin villages (wild_frontier): author outdoor/shrine/cave maps directly in spec.villageCanvas" },
   { id: "joseon", about: "Joseon-dynasty Korea (joseon_baram): author village/street in spec.villageCanvas" },
   { id: "kr-modern", about: "present-day Korea (modern_city): author street in spec.villageCanvas or built-in preset; interior" },
   { id: "jp-modern", about: "present-day Japan (jp_city): author street/village in spec.villageCanvas or preset; house" },
@@ -46,7 +47,7 @@ export const PLACE_STYLE_IDS: readonly PlaceStyleId[] = PLACE_STYLES.map((s) => 
 
 /** 버들항 마을 빌더(village·칸 배치 마을)가 받지 않는 화풍 — 그 화풍의 마을은 제 빌더 또는 공용 villageCanvas 빌더가 짓는다. */
 export const NOT_BEODEUL_VILLAGE: ReadonlySet<string> = new Set<PlaceStyleId>([
-  "jp-modern", "wizarding", "steampunk", "cyberpunk", "sengoku", "murim", "campus", "gothic",
+  "wild_frontier", "jp-modern", "wizarding", "steampunk", "cyberpunk", "sengoku", "murim", "campus", "gothic",
   "snow_north", "desert_east", "pirate_isles", "sky_island", "prehistoric", "sf_station",
   "wasteland", "farm_valley", "hunter_gate", "occult_zombie",
 ]);

@@ -272,7 +272,7 @@ export function pickChip(
   const mapTilesets = Object.values(project?.maps ?? {}).map((m) => String(m?.tilesetId ?? ""));
   const hasModernTileset = mapTilesets.some((id) => /(?:modern_city|modern_campus|jp_city|sf_station|cyberpunk|hunter_gate|occult_zombie)/iu.test(id));
   const hasHistoricalOrFantasyTileset = !hasModernTileset && mapTilesets.some((id) =>
-    /(?:pirate_isles|beodeul|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
+    /(?:pirate_isles|beodeul|wild_frontier|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
   );
   const explicitModern = /(현대|도시|서울|강남|밤거리|상점가|번화가|편의점|24시|지하철|전철역|심야버스|버스|아파트|사무실|병원|스마트폰|사이버|해커|뒷골목|우주|기지|(?<![A-Za-z])SF(?![A-Za-z])|상담|심리|벙커|통제실|수경재배|빙하기|연구실|연구소|실험실|법정|변호사|재판|탐정|동아리|밴드|강당|포차|라멘|폐가|유튜버|생방송|좀비|아포칼립스|헌터|게이트|캠퍼스|대학교|고등학교|교복)/iu.test(text);
   const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가|해적|해적선|항해|선장|갑판|범선|보물섬|선원|대항해|pirate|galleon|ship|captain|중세|왕국|신전|사막|설원|선사|하늘섬|고딕|바이킹|스팀펑크)/iu.test(text);

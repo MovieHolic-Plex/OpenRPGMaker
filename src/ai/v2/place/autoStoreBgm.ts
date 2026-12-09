@@ -144,6 +144,7 @@ export function tilesetMusicHint(
   if (id.includes("desert_east")) return { genre: "다크 포크 판타지", mood: "사막 이국적 모험" };
   if (id.includes("pirate_isles")) return { genre: "심포닉", mood: "바다 항구 모험 경쾌" };
   if (id.includes("sky_island")) return { genre: "심포닉", mood: "하늘 몽환 신비" };
+  if (id.includes("wild_frontier")) return { genre: "심포닉", mood: darkOrDungeon ? "고대 유적 신비 긴장" : "초원 모험 평온 서정" };
   if (id.includes("wasteland")) return { genre: "호러", mood: "황무지 폐허 쓸쓸 어두운 고독" };
   if (id.includes("sengoku") || id.includes("edo")) return { genre: "조선 무협", mood: "동양" };
   if (id.includes("beodeul") || id.includes("hand_interior") || id.includes("prehistoric")) {

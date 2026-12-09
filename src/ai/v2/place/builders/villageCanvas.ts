@@ -46,6 +46,7 @@ export const OUTDOOR_CANVAS_STYLE_TILESETS: Readonly<Record<string, string>> = {
   farm_valley: "farm_valley",
   hunter_gate: "hunter_gate",
   occult_zombie: "occult_zombie",
+  wild_frontier: "wild_frontier",
 };
 
 /**
@@ -76,6 +77,7 @@ export const CANVAS_FIRST_TILESETS: ReadonlySet<string> = new Set([
   "jp_city",
   "modern_city",
   "modern_campus",
+  "wild_frontier",
 ]);
 
 /** 모델이 직접 좌표·곡선 길·강·건물·소품을 쓴 평면 캔버스 배치가 왔는가. */
@@ -265,10 +267,12 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 /** 모든 야외 칩셋의 직접 설계 캔버스(spec.villageCanvas)를 1순위로 받는 공용 빌더(조선은 zone 실내 연결이 있어 joseon 빌더가 받는다). */
 export const VILLAGE_CANVAS_BUILDER: PlaceBuilder = {
   id: "village-canvas",
-  accepts: (spec) =>
-    (spec.type === "village" || spec.type === "street")
-    && hasVillageCanvas(spec)
-    && (spec.style ?? "").trim().toLowerCase() !== "joseon"
-    && (spec.villageCanvas?.tilesetId ?? "").trim().toLowerCase() !== "joseon_baram",
+  accepts: (spec) => {
+    const st = (spec.style ?? "").trim().toLowerCase();
+    return (spec.type === "village" || spec.type === "street")
+      && (hasVillageCanvas(spec) || st === "wild_frontier")
+      && st !== "joseon"
+      && (spec.villageCanvas?.tilesetId ?? "").trim().toLowerCase() !== "joseon_baram";
+  },
   build,
 };
