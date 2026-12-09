@@ -16,10 +16,42 @@ import { hashText } from "./vignettes";
 /** 탁자에 딸린 앉을 것 — 혼자서는 놓지 않는다. */
 const SEAT = /chair|stool|bench|seat|cushion|zabuton|sofa-single/u;
 
+/** 방 종류별 신규 실내 에셋 자동 반영 매칭 토큰(하드코딩 템플릿 없이 새 굽기 기물이 어울리는 방에 자동 합류). */
+const ROOM_KIND_AUTO_TOKENS: Readonly<Record<string, readonly string[]>> = {
+  clockwork_workshop: ["공방", "자동인형", "조립", "연산기", "공압", "선반", "작업대", "workshop", "automaton", "difference", "pneumatic", "clockwork"],
+  blueprint_study: ["제도", "서재", "연산기", "천체구의", "관측", "공압", "시계", "study", "orrery", "difference", "telescope", "gramophone"],
+  boiler_core: ["보일러", "화로", "석탄", "광차", "밸브", "증기", "boiler", "coal", "furnace", "valve", "hopper"],
+  coal_bunker: ["석탄", "광차", "수레", "보일러", "밸브", "coal", "hopper", "bunker", "crates"],
+  turbine_hall: ["터빈", "기관", "보일러", "발전", "다이나모", "코일", "에테르", "engine", "dynamo", "boiler", "turbine", "valve"],
+  valve_control: ["밸브", "공압", "배관", "연산기", "제어", "valve", "pneumatic", "gauge", "control"],
+  voltaic_lab: ["에테르", "발전", "다이나모", "코일", "연금", "증류", "천체", "연구", "voltaic", "tesla", "dynamo", "alchem", "lab"],
+  alchemical_room: ["연금", "증류", "약", "연구", "천체", "alchem", "still", "lab", "apothecary"],
+  inn_lobby: ["응접실", "소파", "축음기", "체스터필드", "여관", "카운터", "로비", "settee", "gramophone", "lounge", "inn"],
+  victorian_suite: ["응접실", "소파", "축음기", "체스터필드", "객실", "침실", "settee", "gramophone", "suite", "wardrobe", "nightstand"],
+  brass_taproom: ["주점", "카운터", "탭", "에일", "축음기", "선술집", "tap-bar", "tavern", "pub", "barrel", "gramophone"],
+  snug_lounge: ["응접실", "소파", "축음기", "주점", "라운지", "settee", "gramophone", "lounge", "tavern"],
+  airship_bridge: ["관측", "천체구의", "망원경", "함교", "조타", "공압", "orrery", "telescope", "bridge", "helm", "airship"],
+  chart_cabin: ["천체구의", "망원경", "관측", "해도", "연산기", "축음기", "orrery", "telescope", "chart", "cabin"],
+  neon_dancehall: ["클럽", "네온", "디제이", "댄스", "홀로그램", "바", "club", "neon", "synth", "holo", "dj", "bar"],
+  vip_synth_bar: ["클럽", "라운지", "바", "네온", "소파", "홀로그램", "vip", "lounge", "bar", "booth", "neon"],
+  ripperdoc_clinic: ["클리닉", "리퍼닥", "의료", "수술", "바이오", "크라이오", "스캐너", "ripperdoc", "clinic", "med", "cyberware", "bio"],
+  cyber_recovery: ["클리닉", "회복", "의료", "크라이오", "바이오", "캡슐", "recovery", "med", "cryo", "clinic"],
+  netrunner_bunker: ["넷러너", "해커", "서버", "터미널", "드론", "무기", "냉각", "netrunner", "hacker", "server", "drone", "terminal"],
+  server_vault: ["서버", "데이터", "보안", "넷러너", "메인프레임", "냉각", "server", "vault", "mainframe", "data", "rack"],
+  corp_atrium: ["메가코프", "아트리움", "로비", "홀로그램", "보안", "소파", "플랜터", "megacorp", "corp", "atrium", "lobby", "holo"],
+  exec_office: ["중역", "메가코프", "오피스", "라운지", "금고", "홀로그램", "exec", "office", "corp", "vault", "desk"],
+  capsule_quarters: ["캡슐", "구룡", "숙소", "자판기", "세탁", "네온", "창문", "capsule", "kowloon", "hab", "vending", "window"],
+  alley_lounge: ["구룡", "라운지", "오락기", "자판기", "소파", "네온", "alley", "lounge", "arcade", "vending", "capsule"],
+  ramen_counter_hall: ["라멘", "식당", "국수", "포장마차", "자판기", "음료", "네온", "ramen", "noodle", "dining", "drink", "lantern"],
+  back_kitchen: ["주방", "라멘", "육수", "냉장고", "식재료", "선반", "kitchen", "ramen", "fridge", "broth", "prep"],
+};
+
+const AUTO_REFLECT_SKIP_TILESETS = new Set(["atlas_biome_interior"]);
+
 export interface FurnishResult {
   readonly input: HandInteriorInput;
   /** 방 id → [견본 id, 심은 수, 뺀 수] */
-  readonly perRoom: Record<string, { template: string; placed: number; dropped: number; missing?: string[]; personal?: string[] }>;
+  readonly perRoom: Record<string, { template: string; placed: number; dropped: number; missing?: string[]; personal?: string[]; auto?: string[] }>;
 }
 
 function withItems(base: HandInteriorInput, items: readonly InteriorTemplateItem[]): HandInteriorInput {
@@ -69,6 +101,10 @@ const isDoorMat = (it: InteriorTemplateItem): boolean => it.t === "o" && /^(?:do
 
 export function furnishRooms(base: HandInteriorInput, rooms: readonly LayoutRoom[], composed: ComposedRooms, tilesetId: string, tileset: TilesetDef, S: HandInteriorSpec, styleVariant: InteriorStyleVariant = "A", personal?: Readonly<Record<string, PersonalAsk>>): FurnishResult {
   const byId = new Map(roomTemplates(tilesetId).map((t) => [t.id, t]));
+  const templateUsedIds = new Set<string>();
+  for (const tpl of roomTemplates(tilesetId)) {
+    for (const it of tpl.items) if (it.t === "o") templateUsedIds.add(it.id);
+  }
   const keep = doorwayCells(composed);
   let input = base;
   const firstInput = composed.exit.width === 0 && !input.start?.length
@@ -288,7 +324,87 @@ export function furnishRooms(base: HandInteriorInput, rooms: readonly LayoutRoom
         for (const [x, y] of spots.slice(0, 8)) if (tryPutIn({ t: d ? "o" : "g", id, x, y }, taken, d ? inside : () => true)) { own.push(id); break; }
       }
     }
-    perRoom[room.id] = { template: t.id, placed, dropped, ...(missing.length ? { missing } : {}), ...(own.length ? { personal: own } : {}) };
+    // 신규 굽기 실내 에셋 자동 반영: 템플릿에 아직 안 적힌 새 실내 기물(ogv2 등) 중 방 종류 키워드와 맞는 것을
+    // 기존 가구 앞 칸·문 통로·도달성을 해치지 않는 빈 자리에 최대 2개까지 자동으로 합류시킨다.
+    const autoAdded: string[] = [];
+    if (!AUTO_REFLECT_SKIP_TILESETS.has(tilesetId)) {
+      const kindTokens = ROOM_KIND_AUTO_TOKENS[room.kind];
+      if (kindTokens?.length) {
+        const alreadyInMap = new Set((input.objects ?? []).map((o) => o.id));
+        const cands: { id: string; score: number }[] = [];
+        for (const [id, obj] of Object.entries(S.objects)) {
+          if (templateUsedIds.has(id) || alreadyInMap.has(id)) continue;
+          if (obj.kind === "door" || obj.kind === "sidedoor") continue;
+          if (obj.w > Math.max(1, w - 2) || Math.max(1, obj.h) > Math.max(1, h - 3)) continue;
+          const hay = `${id} ${obj.ko ?? ""} ${obj.category ?? ""} ${(obj.tags ?? []).join(" ")} ${obj.desc ?? ""}`.toLowerCase();
+          let score = 0;
+          for (const tok of kindTokens) if (hay.includes(tok)) score += tok.length >= 3 ? 3 : 2;
+          if (score > 0) {
+            if (id.includes("-ogv2-") || id.includes("-c-")) score += 3;
+            cands.push({ id, score });
+          }
+        }
+        if (cands.length) {
+          const seedTag = `${tilesetId}|${room.id}|${room.kind}|${styleVariant ?? "A"}|${w}x${h}`;
+          cands.sort((a, b) => b.score - a.score || (hashText(`${seedTag}|${a.id}`) - hashText(`${seedTag}|${b.id}`)));
+          const mine = (input.objects ?? []).filter((o) => o.x >= room.x0 && o.x <= room.x1 && o.y >= room.y0 && o.y <= room.y1);
+          const reserved = new Set<string>();
+          for (const o of mine) {
+            const d = S.objects[o.id];
+            if (!d || d.kind === "hang" || d.kind === "flat") continue;
+            const ow = Math.max(1, d.w), oh = Math.max(1, d.h);
+            const oUp = Math.max(1, Math.round((d.up ?? 0) / 16));
+            for (let dx = 0; dx < ow; dx++) {
+              for (let dy = -oUp; dy <= oh; dy++) reserved.add(`${o.x + dx},${o.y + dy}`);
+            }
+          }
+          const fy = room.y0 + 2;
+          const spotsBase: [number, number][] = [];
+          for (let x = room.x0; x <= room.x1; x++) spotsBase.push([x, fy]);
+          for (let y = fy + 1; y <= room.y1; y++) spotsBase.push([room.x0, y], [room.x1, y]);
+          for (let y = fy + 1; y <= room.y1 - 1; y++) {
+            for (let x = room.x0 + 1; x <= room.x1 - 1; x++) spotsBase.push([x, y]);
+          }
+          for (const cand of cands) {
+            if (autoAdded.length >= 2) break;
+            const d = S.objects[cand.id]!;
+            const dw = Math.max(1, d.w), dh = Math.max(1, d.h);
+            const upRows = Math.max(0, Math.round((d.up ?? 0) / 16));
+            const spotClear = (x: number, y: number): boolean => {
+              if (x + dw - 1 > room.x1 || y + dh - 1 > room.y1) return false;
+              for (let dx = 0; dx < dw; dx++) {
+                for (let dy = -upRows; dy < dh; dy++) {
+                  if (reserved.has(`${x + dx},${y + dy}`)) return false;
+                }
+              }
+              return true;
+            };
+            const spots: [number, number][] = d.kind === "hang"
+              ? Array.from({ length: Math.max(0, w - dw + 1) }, (_, i) => [room.x0 + i, room.y0] as [number, number])
+              : spotsBase.filter(([x, y]) => spotClear(x, y));
+            const ordered = spots
+              .map((pt, i) => [hashText(`${seedTag}|${cand.id}|${i}`), pt] as const)
+              .sort((a, b) => a[0] - b[0])
+              .map(([, pt]) => pt);
+            for (const [x, y] of ordered.slice(0, 18)) {
+              if (tryPutIn({ t: "o", id: cand.id, x, y }, taken, inside)) {
+                autoAdded.push(cand.id);
+                placed += 1;
+                alreadyInMap.add(cand.id);
+                if (d.kind !== "hang" && d.kind !== "flat") {
+                  const rUp = Math.max(1, upRows);
+                  for (let dx = 0; dx < dw; dx++) {
+                    for (let dy = -rUp; dy <= dh; dy++) reserved.add(`${x + dx},${y + dy}`);
+                  }
+                }
+                break;
+              }
+            }
+          }
+        }
+      }
+    }
+    perRoom[room.id] = { template: t.id, placed, dropped, ...(missing.length ? { missing } : {}), ...(own.length ? { personal: own } : {}), ...(autoAdded.length ? { auto: autoAdded } : {}) };
   }
   return { input, perRoom };
 }

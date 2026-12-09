@@ -1,0 +1,1381 @@
+{
+  "kitId": "steampunk-city-bgen-v2",
+  "title": "스팀펑크 시티(steampunk_city) 조립형 중소형(S·M) 타운 8종 시공 건축 키트 v2",
+  "summary": "빅토리아 적벽돌·목골 회벽·슬레이트 맨사드·청록동판·황동 태엽 조립 부품 및 S·M 타운 건물 8종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "steampunk",
+    "victorian",
+    "town",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "sp2_mansard_slate_l",
+      "name": "빅토리아 슬레이트·황동 맨사드 지붕 좌측",
+      "role": "mansard_left",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_mansard_slate_l.png"
+    },
+    {
+      "id": "sp2_mansard_slate_mA",
+      "name": "빅토리아 슬레이트·황동 맨사드 지붕 중앙",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_mansard_slate_mA.png"
+    },
+    {
+      "id": "sp2_mansard_slate_r",
+      "name": "빅토리아 슬레이트·황동 맨사드 지붕 우측",
+      "role": "mansard_right",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_mansard_slate_r.png"
+    },
+    {
+      "id": "sp2_roof_copper_l",
+      "name": "청록동판·테라코타 우진각 경사지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "sp2_roof_copper_l.png"
+    },
+    {
+      "id": "sp2_roof_copper_mA",
+      "name": "청록동판·테라코타 경사지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_roof_copper_mA.png"
+    },
+    {
+      "id": "sp2_roof_copper_r",
+      "name": "청록동판·테라코타 우진각 경사지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "sp2_roof_copper_r.png"
+    },
+    {
+      "id": "sp2_gable_valley_3w",
+      "name": "스팀펑크 3칸 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 1,
+      "file": "sp2_gable_valley_3w.png"
+    },
+    {
+      "id": "sp2_gable_slope_3w",
+      "name": "스팀펑크 3칸 박공 사선 동판·기와 사면",
+      "role": "gable_slope",
+      "w": 3,
+      "h": 1,
+      "file": "sp2_gable_slope_3w.png"
+    },
+    {
+      "id": "sp2_gable_front_3w",
+      "name": "빅토리아 마호가니·황동태엽 3칸 박공 정면",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2,
+      "file": "sp2_gable_front_3w.png"
+    },
+    {
+      "id": "sp2_wall_brick_l",
+      "name": "빅토리아 그을음 적벽돌 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_brick_l.png"
+    },
+    {
+      "id": "sp2_wall_brick_mA",
+      "name": "빅토리아 그을음 적벽돌 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_brick_mA.png"
+    },
+    {
+      "id": "sp2_wall_brick_r",
+      "name": "빅토리아 그을음 적벽돌 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_brick_r.png"
+    },
+    {
+      "id": "sp2_wall_timber_l",
+      "name": "빅토리아 크림회벽·마호가니 목골 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_timber_l.png"
+    },
+    {
+      "id": "sp2_wall_timber_mA",
+      "name": "빅토리아 크림회벽·마호가니 목골 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_timber_mA.png"
+    },
+    {
+      "id": "sp2_wall_timber_r",
+      "name": "빅토리아 크림회벽·마호가니 목골 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_wall_timber_r.png"
+    },
+    {
+      "id": "sp2_band_brass_l",
+      "name": "황동 리벳·석재 층간 코니스 띠 (l)",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "sp2_band_brass_l.png"
+    },
+    {
+      "id": "sp2_band_brass_m",
+      "name": "황동 리벳·석재 층간 코니스 띠 (m)",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "sp2_band_brass_m.png"
+    },
+    {
+      "id": "sp2_band_brass_r",
+      "name": "황동 리벳·석재 층간 코니스 띠 (r)",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "sp2_band_brass_r.png"
+    },
+    {
+      "id": "sp2_win_shop_bay",
+      "name": "빅토리아 발광 쇼윈도 진열창 2x2",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "sp2_win_shop_bay.png"
+    },
+    {
+      "id": "sp2_win_arch_brass",
+      "name": "빅토리아 황동창살 아치창 1x2",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_win_arch_brass.png"
+    },
+    {
+      "id": "sp2_portal_town_3w",
+      "name": "빅토리아 마호가니 양개 타운 정문 3x2",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_portal_town_3w.png"
+    },
+    {
+      "id": "sp2_canopy_shop_4w",
+      "name": "청동 줄무늬 상점 캐노피 쇼윈도 현관 4x3",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "sp2_canopy_shop_4w.png"
+    },
+    {
+      "id": "sp2_arcade_loading_3w",
+      "name": "주철 창고 화물 하역 아케이드 3x2",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_arcade_loading_3w.png"
+    },
+    {
+      "id": "sp2_stair_stone_2w",
+      "name": "스팀펑크 황동난간 오버바이트 석계단 2x2",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "sp2_stair_stone_2w.png"
+    },
+    {
+      "id": "sp2_turret_clock_top",
+      "name": "청록동판·황동 시계탑 사모첨탑 2x3",
+      "role": "tower_top",
+      "w": 2,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "sp2_turret_clock_top.png"
+    },
+    {
+      "id": "sp2_turret_clock_shaft",
+      "name": "시계탑 적벽돌·석재 탑신 2x2",
+      "role": "tower_shaft",
+      "w": 2,
+      "h": 2,
+      "file": "sp2_turret_clock_shaft.png"
+    },
+    {
+      "id": "sp2_chimney_brick",
+      "name": "스팀펑크 적벽돌·황동테 윗구멍 굴뚝 1x2",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_chimney_brick.png"
+    },
+    {
+      "id": "sp2_dormer_copper",
+      "name": "청록동판 3/4 지붕 도머창 1x2",
+      "role": "dormer_34",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_dormer_copper.png"
+    },
+    {
+      "id": "sp2_prop_sign_gear",
+      "name": "연철 브래킷 황동 톱니·연금 걸이간판 1x1",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "file": "sp2_prop_sign_gear.png"
+    },
+    {
+      "id": "sp2_prop_steam_pipes",
+      "name": "리벳 동파이프·압력계·밸브 배관 소품 1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "sp2_prop_steam_pipes.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "sp-bgen-town-rowhouse",
+      "name": "빅토리아 적벽돌 연립주택",
+      "topology": "canopy_annex",
+      "tier": "small",
+      "w": 5,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "적벽돌 연립",
+        "en": "ROWHOUSE",
+        "ja": "赤煉瓦長屋",
+        "zh": "红砖联排屋"
+      },
+      "tags": [
+        "steampunk",
+        "victorian",
+        "rowhouse",
+        "residential",
+        "town"
+      ],
+      "description": "슬레이트·황동 맨사드 지붕과 동판 도머창, 청동 줄무늬 응접실 캐노피 현관과 우측 증기 배관 다용도실 별관이 결합된 2층 빅토리아 적벽돌 연립주택.",
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "sp2_mansard_slate_l",
+          "mids": [
+            "sp2_mansard_slate_mA"
+          ],
+          "right": "sp2_mansard_slate_r"
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_m"
+        },
+        {
+          "part": "sp2_mansard_slate_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp2_canopy_shop_4w",
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-terrace-cottage",
+      "name": "박공 지붕 증기 타운하우스",
+      "topology": "cruciform_portico",
+      "tier": "small",
+      "w": 6,
+      "h": 6,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기 코티지",
+        "en": "STEAM COTTAGE",
+        "ja": "蒸気コテージ",
+        "zh": "蒸汽小屋"
+      },
+      "tags": [
+        "steampunk",
+        "victorian",
+        "cottage",
+        "townhouse",
+        "residential"
+      ],
+      "description": "청록동판·테라코타 우진각 지붕과 크림회벽·마호가니 목골 외벽 앞으로 태엽 장식 박공 현관이 돌출된 아늑한 증기 타운하우스.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sp2_roof_copper_l",
+          "mids": [
+            "sp2_roof_copper_mA"
+          ],
+          "right": "sp2_roof_copper_r"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sp2_wall_timber_l",
+          "mids": [
+            "sp2_wall_timber_mA"
+          ],
+          "right": "sp2_wall_timber_r"
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 1,
+          "y": 1,
+          "valley": "sp2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "sp2_gable_slope_3w",
+          "slopeRows": 0,
+          "front": "sp2_gable_front_3w"
+        },
+        {
+          "part": "sp2_portal_town_3w",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-brass-gear-shop",
+      "name": "황동 톱니 상점",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 7,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "황동 톱니점",
+        "en": "BRASS GEARS",
+        "ja": "真鍮歯車店",
+        "zh": "黄铜齿轮铺"
+      },
+      "tags": [
+        "steampunk",
+        "shop",
+        "gears",
+        "commerce",
+        "canopy"
+      ],
+      "description": "청동·청록 줄무늬 상점 캐노피가 남향 돌출된 2층 적벽돌 본관에 발광 진열창을 갖춘 목골 쇼룸 별관과 톱니 걸이간판이 결합된 황동 부품 상점.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sp2_roof_copper_l",
+          "mids": [
+            "sp2_roof_copper_mA"
+          ],
+          "right": "sp2_roof_copper_r"
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_mA"
+        },
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sp2_mansard_slate_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sp2_wall_timber_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp2_wall_timber_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp2_canopy_shop_4w",
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-steam-bakery",
+      "name": "증기 빵집·로스터리",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 6,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기 베이커리",
+        "en": "STEAM BAKERY",
+        "ja": "蒸気ベーカリー",
+        "zh": "蒸汽面包坊"
+      },
+      "tags": [
+        "steampunk",
+        "bakery",
+        "roastery",
+        "shop",
+        "clock-turret"
+      ],
+      "description": "적벽돌 화덕 굴뚝과 동판 지붕을 얹은 좌측 베이커리 홀과 발광 빵 진열창·청록동판 시계첨탑이 전진 배치된 우측 커피 로스터리 탑이 결합된 증기 빵집.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "sp2_roof_copper_l",
+          "mids": [
+            "sp2_roof_copper_mA"
+          ],
+          "right": "sp2_roof_copper_r"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp2_wall_timber_l",
+          "mids": [
+            "sp2_wall_timber_mA"
+          ],
+          "right": "sp2_wall_timber_mA"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_mA"
+        },
+        {
+          "part": "sp2_portal_town_3w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp2_turret_clock_top",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "sp2_turret_clock_shaft",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp2_wall_brick_l",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp2_wall_brick_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-royal-apothecary",
+      "name": "왕립 연금·약국",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 7,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "왕립 연금약국",
+        "en": "APOTHECARY",
+        "ja": "王立錬金薬局",
+        "zh": "皇家炼金药房"
+      },
+      "tags": [
+        "steampunk",
+        "apothecary",
+        "alchemy",
+        "pharmacy",
+        "portico"
+      ],
+      "description": "쌍둥이 증류 굴뚝과 슬레이트 맨사드 지붕, 좌우 발광 포션 쇼윈도 중앙으로 마호가니 박공 포티코 정문이 凸자로 돌출된 왕립 연금·약국.",
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "sp2_mansard_slate_l",
+          "mids": [
+            "sp2_mansard_slate_mA"
+          ],
+          "right": "sp2_mansard_slate_r"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sp2_wall_timber_l",
+          "mids": [
+            "sp2_wall_timber_mA"
+          ],
+          "right": "sp2_wall_timber_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "sp2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "sp2_gable_slope_3w",
+          "slopeRows": 1,
+          "front": "sp2_gable_front_3w"
+        },
+        {
+          "part": "sp2_portal_town_3w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-clockwork-workshop",
+      "name": "태엽 공방·시계방",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "태엽 시계공방",
+        "en": "CLOCKWORKS",
+        "ja": "時計工房",
+        "zh": "发条钟表坊"
+      },
+      "tags": [
+        "steampunk",
+        "clockwork",
+        "workshop",
+        "craft",
+        "turret"
+      ],
+      "description": "좌측 전진 배치된 3층 청록동판 시계탑과 우측 슬레이트 맨사드 공방 본관, 청동 캐노피 출입구와 오버바이트 석계단이 어우러진 태엽·시계 제작 공방.",
+      "stamps": [
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sp2_mansard_slate_mA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sp2_mansard_slate_r",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "sp2_wall_brick_mA",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "sp2_band_brass_m",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "sp2_wall_brick_mA",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp2_canopy_shop_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp2_stair_stone_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp2_turret_clock_top",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "sp2_turret_clock_shaft",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sp2_wall_brick_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp2_wall_brick_r",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 1,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-canal-warehouse",
+      "name": "운하 증기 창고",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 8,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "운하 증기창고",
+        "en": "STEAM DEPOT",
+        "ja": "運河蒸気倉庫",
+        "zh": "运河蒸汽仓库"
+      },
+      "tags": [
+        "steampunk",
+        "warehouse",
+        "canal",
+        "industrial",
+        "arcade"
+      ],
+      "description": "화물 상자와 동제 보일러 드럼이 들여다보이는 좌측 1층 주철 하역 아케이드와 남향 돌출 호이스트 박공 출입구를 갖춘 운하변 적벽돌 증기 물류창고.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp2_roof_copper_l",
+          "mids": [
+            "sp2_roof_copper_mA"
+          ],
+          "right": "sp2_roof_copper_r"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_arcade_loading_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sp2_win_arch_brass",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 3,
+          "y": 1,
+          "valley": "sp2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "sp2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "sp2_gable_front_3w"
+        },
+        {
+          "part": "sp2_portal_town_3w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-gaslamp-tavern",
+      "name": "가스등 여관·선술집",
+      "topology": "courtyard_u",
+      "tier": "medium",
+      "w": 8,
+      "h": 8,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "가스등 여관",
+        "en": "GASLAMP INN",
+        "ja": "ガス灯酒場宿",
+        "zh": "煤气灯酒馆"
+      },
+      "passableCells": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "tags": [
+        "steampunk",
+        "tavern",
+        "inn",
+        "pub",
+        "courtyard"
+      ],
+      "description": "슬레이트 맨사드 본관과 좌·우 3칸 목골 박공 객실·탭룸 날개가 청동 캐노피 현관과 석계단이 놓인 가스등 중정을 ㄷ자로 감싸는 빅토리아 여관·선술집.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp2_roof_copper_l",
+          "mids": [
+            "sp2_roof_copper_mA"
+          ],
+          "right": "sp2_roof_copper_r"
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sp2_dormer_copper",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp2_wall_timber_l",
+          "mids": [
+            "sp2_wall_timber_mA"
+          ],
+          "right": "sp2_wall_timber_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sp2_band_brass_l",
+          "mids": [
+            "sp2_band_brass_m"
+          ],
+          "right": "sp2_band_brass_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_canopy_shop_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sp2_stair_stone_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "sp2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "sp2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "sp2_gable_front_3w"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp2_prop_sign_gear",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "sp2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "sp2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "sp2_gable_front_3w"
+        },
+        {
+          "part": "sp2_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "sp2_wall_brick_l",
+          "mids": [
+            "sp2_wall_brick_mA"
+          ],
+          "right": "sp2_wall_brick_r"
+        },
+        {
+          "part": "sp2_win_shop_bay",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp2_prop_steam_pipes",
+          "x": 5,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

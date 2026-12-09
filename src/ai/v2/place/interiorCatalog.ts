@@ -7,6 +7,7 @@ import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder
 import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
 import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
 import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
 import type { Project, TilesetDef } from "@/project/types";
 import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
@@ -21,7 +22,8 @@ export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec
   if (!base) return undefined;
   const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
   const kits = indoorKitHandObjects(tileset, normBase);
-  return { ...base, objects: { ...kits, ...normBase } as HandInteriorSpec["objects"] };
+  const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
+  return { ...base, objects: merged as HandInteriorSpec["objects"] };
 }
 
 const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };
@@ -41,7 +43,7 @@ function roomKindsFor(S: HandInteriorSpec, text: string): string[] {
   }).map(([k]) => k);
 }
 
-/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) → 낱말 검색. 최대 max 개. */
+/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) + 신규/ogv2 태그 일치 기물 → 낱말 검색. 최대 max 개. */
 function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""): { kinds: string[]; ids: string[]; sized: string[] } {
   const kinds = roomKindsFor(S, text);
   const used = new Map<string, number>(); const sized = new Set<string>();
@@ -50,13 +52,49 @@ function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""):
   // 게임 열쇠가 있으면 예제 방 기물의 차례를 그 열쇠로 섞는다 — 많이 쓰인 순 그대로면 같은 방 종류의 요청은 늘 같은 기물이 맨 앞이었고,
   // 모델이 그 앞머리를 그대로 옮겼다(2026-11-16 r7 대성당: 앞 스물셋 가운데 열하나). 실리는 기물의 무리는 같다 — 차례만 다르다.
   const mix = (id: string) => { let h = 0x811c9dc5; for (const c of `suggest|${key}|${id}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } h ^= h >>> 15; return Math.imul(h, 0x2c1b3c6d) >>> 0; };
-  for (const [id] of [...used].sort((a, b) => (key.trim() ? mix(a[0]) - mix(b[0]) : 0) || b[1] - a[1])) {
+  // 키와 무관한 고정 후보 집합을 먼저 고른 뒤, 게임 열쇠가 있으면 차례만 섞는다(무리는 같고 차례만 달라야 한다).
+  const usedIds: string[] = [];
+  for (const [id] of [...used].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
     const m = /^([a-z-]+) (\d+)x(\d+)$/u.exec(id);
-    if (S.objects[id]) ids.push(id); else if (m && S.tables[m[1]!]) sized.add(id);
+    if (S.objects[id]) usedIds.push(id); else if (m && S.tables[m[1]!]) sized.add(id);
   }
+  // 신규 굽기/ogv2 기물 자동 노출: rooms.examples 에 아직 안 적힌 새 실내 기물(또는 examples 가 비어 있는 칩셋)도
+  // 태그·설명·카테고리가 요청 낱말·방 종류와 맞으면 결정적 점수로 합류시킨다(열쇠와 무관하게 같은 무리 유지).
+  const queryTokens = [
+    ...kinds.flatMap((k) => {
+      const kd = S.rooms?.kinds?.[k];
+      return [k.replaceAll("_", " "), ...(kd?.ko ? [kd.ko] : []), ...(kd?.alias ?? [])];
+    }),
+    ...text.toLowerCase().split(/[\s,./()·\-_]+/u),
+  ].filter((t) => t.length >= 2);
+  const freshIds: string[] = [];
+  if (queryTokens.length) {
+    const freshHits: { id: string; score: number }[] = [];
+    for (const [id, obj] of Object.entries(S.objects)) {
+      if (used.has(id) || obj.kind === "door" || obj.kind === "sidedoor") continue;
+      // examples 가 이미 채워진 칩셋은 새로 구운 ogv2/c 기물만 보강해 기존 추천 무리를 넘치게 하지 않는다.
+      const isFreshKit = id.includes("-ogv2-") || id.includes("-c-");
+      if (usedIds.length > 0 && !isFreshKit) continue;
+      const hay = `${id} ${obj.ko ?? ""} ${obj.category ?? ""} ${obj.category_ko ?? ""} ${(obj.tags ?? []).join(" ")} ${obj.desc ?? ""} ${obj.place ?? ""}`.toLowerCase();
+      let score = 0;
+      for (const tok of queryTokens) if (hay.includes(tok)) score += tok.length >= 3 ? 3 : 1;
+      if (score > 0) {
+        if (isFreshKit) score += 2;
+        freshHits.push({ id, score });
+      }
+    }
+    freshHits.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    for (const h of freshHits) freshIds.push(h.id);
+  }
+  const reserve = usedIds.length > 0 ? Math.min(12, Math.max(4, Math.floor(max / 5))) : max;
+  const takeFresh = freshIds.slice(0, Math.min(reserve, freshIds.length));
+  const keepUsed = usedIds.slice(0, Math.max(0, max - takeFresh.length));
+  ids.push(...keepUsed);
+  for (const id of takeFresh) if (ids.length < max && !ids.includes(id)) ids.push(id);
+  if (key.trim()) ids.sort((a, b) => mix(a) - mix(b) || a.localeCompare(b));
   if (text.trim()) {
     const r = searchParts(text, "", S);
-    const ranked = [...r.hits].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+    const ranked = [...r.hits].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id);
     for (const id of ranked) { if (ids.length >= max) break; if (!ids.includes(id)) ids.push(id); }
   }
   return { kinds, ids: colourFirst(S, ids, kinds, key).slice(0, max), sized: [...sized].slice(0, 12) };

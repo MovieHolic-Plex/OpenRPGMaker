@@ -113,6 +113,12 @@ export const COMPOSE_STEAMPUNK_CITY_MAP_TOOL: ToolDefinition = {
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
     applyComposerPlacements(target, tileset, r.placements);
+    const isOutdoorStyle = !(STEAMPUNK_ROOM_STYLES as readonly string[]).includes(style);
+    if (isOutdoorStyle && !target.sunlight) {
+      target.sunlight = { enabled: true, azimuth: 315, altitude: 62, opacity: 0.38, softness: 1.2, heightScale: 0.9 };
+    } else if (!isOutdoorStyle && target.sunlight) {
+      delete target.sunlight;
+    }
     const errs: string[] = [];
     const W = target.width;
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);
