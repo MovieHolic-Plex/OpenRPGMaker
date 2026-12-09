@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.562.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
 ## 0.561.0 — 2026-12-09
 
 ### 주요 변경
