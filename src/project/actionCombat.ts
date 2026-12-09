@@ -220,9 +220,15 @@ export function resolveRuntimeEnemyActionProfile(
   if (record.actionProfile !== undefined) {
     return record.actionProfile;
   }
+  const rawAtk = record.stats?.attack ?? 0;
+  const rawMind = record.stats?.mind ?? 0;
+  // 공격·정신이 모두 0 이하인 더미/과녁 픽스처는 비공격 상태로 유지한다.
+  if (!forceBoss && rawAtk <= 0 && rawMind <= 0) {
+    return {};
+  }
   const haystack = `${record.id} ${record.name}`;
-  const atk = Math.max(1, record.stats?.attack ?? 16);
-  const mind = Math.max(1, record.stats?.mind ?? atk);
+  const atk = Math.max(1, rawAtk || 16);
+  const mind = Math.max(1, rawMind || atk);
   const agi = Math.max(1, record.stats?.agility ?? 12);
   const maxHp = Math.max(1, record.stats?.maxHp ?? 60);
   const level = record.level ?? 1;

@@ -364,9 +364,13 @@ const makeActionEnemy: ToolDefinition = {
       notes.push(`맵 '${map.name}' (${px},${py})에 직접 이벤트 ${isBoss ? "보스" : "적"} '${evId}' 배치`);
       if (map.actionCombat !== true) {
         map.actionCombat = true;
-        if (draft.system.actionCombat?.enabled !== true) {
-          draft.system.actionCombat = normalizeActionCombatConfig({ ...(draft.system.actionCombat ?? {}), enabled: true, hud: { stamina: true } });
-        }
+      }
+      if (draft.system.actionCombat?.enabled !== true) {
+        draft.system.actionCombat = normalizeActionCombatConfig({
+          ...(draft.system.actionCombat ?? {}),
+          enabled: true,
+          hud: { stamina: true, ...(draft.system.actionCombat?.hud ?? {}) },
+        });
       }
     }
 

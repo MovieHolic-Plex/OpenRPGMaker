@@ -1798,6 +1798,14 @@ describe("hitbox", () => {
       expect(dragon.boss).toBe(true);
       expect(dragon.maxPoise).toBeGreaterThanOrEqual(40);
       expect(dragon.extraAttacks?.some((a) => a.shape === "circle")).toBe(true);
+
+      const dummyTarget = resolveRuntimeEnemyActionProfile({
+        id: "ally_enemy",
+        name: "Target",
+        level: 1,
+        stats: { maxHp: 9999, maxMp: 0, attack: 0, defense: 0, mind: 0, agility: 1 },
+      });
+      expect(dummyTarget).toEqual({});
     });
   });
 });

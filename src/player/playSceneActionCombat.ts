@@ -184,6 +184,20 @@ const WINDUP_TINT_DURATION_MS = 160;
 // 생략된 aggroRange 에 대한 타깃 탐색 시야. fieldSpawns 의 sightRange 기본값과 맞췄다.
 const DEFAULT_TARGET_SIGHT_RANGE = 8;
 
+interface FillTintable {
+  setTint?: (color: number) => { setTintMode?: (mode: number) => unknown } | void;
+  setTintFill?: (color: number) => unknown;
+}
+
+function setFillTint(target: FillTintable | undefined | null, color: number): void {
+  if (!target) return;
+  if (typeof target.setTint === "function") {
+    target.setTint(color)?.setTintMode?.(Phaser.TintModes.FILL);
+  } else {
+    target.setTintFill?.(color);
+  }
+}
+
 export function isActionCombatSceneActive(scene: PlaySceneContext): boolean {
   return scene.actionCombatState !== null;
 }
@@ -278,6 +292,10 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
   if (quickSlot !== null && !scene.map.farmableArea?.length) {
     refreshActionSkillSlots(scene, state);
     if (quickSlot >= 0 && quickSlot < state.skillSlotIds.length) {
+      const targetSkillId = state.skillSlotIds[quickSlot];
+      if (state.skillCharge && state.skillCharge.skillId !== targetSkillId) {
+        state.skillCharge = undefined;
+      }
       state.activeSkillSlot = quickSlot;
       tryActionSkillCast(scene);
     }
@@ -289,6 +307,7 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
     (id) => enemyFractionalTilePosition(scene, id),
     (enemy, damage, x, y) => hitActionEnemy(scene, state, enemy, damage, x, y),
     () => {
+      state.skillCharge = undefined;
       restorePlayerBasePose(scene);
       refreshActionSkillSlots(scene, state);
     },
@@ -396,7 +415,7 @@ export function syncActionEnemiesForScene(scene: PlaySceneContext): void {
         if (!record) continue;
         const profile = resolveRuntimeEnemyActionProfile(record);
         const bossState = createBossRuntimeState(profile);
-        const spriteKey = spawnGraphicId ?? scene.eventSprites.get(instance.eventId)?.texture?.key;
+        const spriteKey = spawnGraphicId ?? scene.eventSprites?.get?.(instance.eventId)?.texture?.key;
         const { footprint, passRows } = effectiveEnemyFootprint(instance.footprint, instance.passRows, spriteKey);
         state.enemies.set(instance.eventId, {
           eventId: instance.eventId,
@@ -428,60 +447,92 @@ export function syncActionEnemiesForScene(scene: PlaySceneContext): void {
           forcedTargetMs: 0,
         });
         if (bossState?.isBoss && !state.hud) {
-          const host = scene.game.canvas.closest(".play-stage");
+          const host = scene.game?.canvas?.closest?.(".play-stage") ?? null;
           state.hud = mountActionHud(host instanceof HTMLElement ? host : null) ?? undefined;
-          state.hud?.setHpVisible(state.config.hearts);
+          state.hud?.setHpVisible(state.config?.hearts ?? false);
         }
       }
     }
   }
 
   // 일반 맵 이벤트 직접 바인딩(EventPage.actionEnemy): FieldSpawn 우회 없이 활성 페이지가 곧 실시간 적/보스가 된다.
-  for (const view of runtimeEventViewsForMap(project, scene.map, scene.session, scene.eventPositions)) {
-    const binding = view.page?.actionEnemy;
-    if (!binding || view.transparent || aliveIds.has(view.event.id)) continue;
-    const record = project.database.enemies.find((entry) => entry.id === binding.enemyId);
-    if (!record) continue;
-    aliveIds.add(view.event.id);
-    if (state.enemies.has(view.event.id)) continue;
-    const profile = resolveRuntimeEnemyActionProfile(record, binding.boss === true);
-    const bossState = createBossRuntimeState(profile, binding.boss === true);
-    const { footprint, passRows } = effectiveEnemyFootprint(view.footprint, view.passRows, view.sprite?.id);
-    state.enemies.set(view.event.id, {
-      eventId: view.event.id,
-      enemyId: record.id,
-      enemyName: record.name,
-      sourceKind: "event",
-      eventBinding: binding,
-      bossState,
-      factionId: binding.factionId ?? (record.factionId && record.factionId.length > 0 ? record.factionId : DEFAULT_ENEMY_FACTION_ID),
-      hp: record.stats.maxHp,
-      maxHp: record.stats.maxHp,
-      defense: record.stats.defense,
-      contactDamage: profile.contactDamage,
-      attack: record.stats.attack,
-      exp: record.rewards.exp,
-      actionAttack: profile.attack,
-      attackKit: attackKitOf(profile),
-      lastAttackIndex: -1,
-      gold: record.rewards.gold,
-      dropItemId: record.rewards.dropItemId,
-      dropRatePercent: record.rewards.dropRatePercent,
-      knockbackResist: profile.knockbackResist ?? (bossState?.isBoss ? 1 : 0),
-      footprint,
-      passRows,
-      flashMs: 0,
-      mode: "combat",
-      modeTimerMs: 0,
-      attackCooldownMs: 0,
-      retargetMs: 0,
-      forcedTargetMs: 0,
-    });
-    if (bossState?.isBoss && !state.hud) {
-      const host = scene.game.canvas.closest(".play-stage");
-      state.hud = mountActionHud(host instanceof HTMLElement ? host : null) ?? undefined;
-      state.hud?.setHpVisible(state.config.hearts);
+  const hasDirectEventEnemies = Array.isArray(scene.map?.events)
+    && scene.map.events.some((ev) => ev.pages?.some((page) => page.actionEnemy !== undefined));
+  if (hasDirectEventEnemies) {
+    const activeEventPageKeys = new Set<string>();
+    for (const view of runtimeEventViewsForMap(project, scene.map, scene.session, scene.eventPositions)) {
+      const binding = view.page?.actionEnemy;
+      if (!binding || view.transparent || aliveIds.has(view.event.id)) continue;
+      const pageId = view.page?.id ?? "";
+      const defeatedKey = `${view.event.id}::${pageId}`;
+      activeEventPageKeys.add(defeatedKey);
+      if (state.defeatedEventPages?.has(defeatedKey)) {
+        scene.eventSprites?.get?.(view.event.id)?.setVisible?.(false);
+        const mover = scene.autonomousNPCs?.get?.(view.event.id);
+        if (mover) {
+          mover.actionFrozen = true;
+          mover.activeMove = null;
+        }
+        continue;
+      }
+      const record = project.database.enemies.find((entry) => entry.id === binding.enemyId);
+      if (!record) continue;
+      aliveIds.add(view.event.id);
+      const existing = state.enemies.get(view.event.id);
+      if (existing) {
+        if (existing.sourceKind === "event" && existing.eventPageId === pageId && existing.enemyId === binding.enemyId) {
+          continue;
+        }
+        cleanupEnemyVisuals(scene, existing);
+        state.enemies.delete(view.event.id);
+      }
+      const profile = resolveRuntimeEnemyActionProfile(record, binding.boss === true);
+      const bossState = createBossRuntimeState(profile, binding.boss === true);
+      const { footprint, passRows } = effectiveEnemyFootprint(view.footprint, view.passRows, view.sprite?.id);
+      state.enemies.set(view.event.id, {
+        eventId: view.event.id,
+        enemyId: record.id,
+        enemyName: record.name,
+        sourceKind: "event",
+        eventPageId: pageId,
+        eventBinding: binding,
+        bossState,
+        factionId: binding.factionId ?? (record.factionId && record.factionId.length > 0 ? record.factionId : DEFAULT_ENEMY_FACTION_ID),
+        hp: record.stats.maxHp,
+        maxHp: record.stats.maxHp,
+        defense: record.stats.defense,
+        contactDamage: profile.contactDamage,
+        attack: record.stats.attack,
+        exp: record.rewards.exp,
+        actionAttack: profile.attack,
+        attackKit: attackKitOf(profile),
+        lastAttackIndex: -1,
+        gold: record.rewards.gold,
+        dropItemId: record.rewards.dropItemId,
+        dropRatePercent: record.rewards.dropRatePercent,
+        knockbackResist: profile.knockbackResist ?? (bossState?.isBoss ? 1 : 0),
+        footprint,
+        passRows,
+        flashMs: 0,
+        mode: "combat",
+        modeTimerMs: 0,
+        attackCooldownMs: 0,
+        retargetMs: 0,
+        forcedTargetMs: 0,
+      });
+      if (bossState?.isBoss && !state.hud) {
+        const host = scene.game?.canvas?.closest?.(".play-stage") ?? null;
+        state.hud = mountActionHud(host instanceof HTMLElement ? host : null) ?? undefined;
+        state.hud?.setHpVisible(state.config?.hearts ?? false);
+      }
     }
+    if (state.defeatedEventPages && state.defeatedEventPages.size > 0) {
+      for (const key of [...state.defeatedEventPages]) {
+        if (!activeEventPageKeys.has(key)) state.defeatedEventPages.delete(key);
+      }
+    }
+  } else if (state.defeatedEventPages && state.defeatedEventPages.size > 0) {
+    state.defeatedEventPages.clear();
   }
 
   for (const [eventId, enemy] of [...state.enemies.entries()]) {
@@ -491,7 +542,7 @@ export function syncActionEnemiesForScene(scene: PlaySceneContext): void {
     }
   }
 
-  if (!state.arenaHadHostiles) {
+  if (!state.arenaHadHostiles && state.factions && scene.map?.actionArena) {
     for (const enemy of state.enemies.values()) {
       if (enemy.hp > 0 && !enemy.dying && effectiveFactionStance(state.factions, state.factionStanceOverrides, enemy.factionId, PLAYER_FACTION_ID) < 0) {
         state.arenaHadHostiles = true;
@@ -633,7 +684,7 @@ function damageEnemyByNpc(
   });
   victim.hp = outcome.hp;
   victim.flashMs = ENEMY_FLASH_MS;
-  scene.eventSprites.get(victim.eventId)?.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+  setFillTint(scene.eventSprites.get(victim.eventId), 0xffffff);
   if (pos) {
     spawnDamageNumber(scene, characterSpriteX(pos.x, mapTileSize(scene.map)), characterSpriteY(pos.y, mapTileSize(scene.map)) - 20, String(Math.max(0, Math.round(damage))), "#d7c7ff");
   }
@@ -653,12 +704,7 @@ function damageEnemyByNpc(
       other.forcedTargetMs = 0;
     }
   }
-  if (scene.fieldSpawnState) {
-    recordFieldSpawnKill(scene, resolveFieldSpawnVictory(scene.fieldSpawnState, victim.eventId));
-    syncFieldSpawnEventsIntoMap(scene.map, scene.fieldSpawnState, scene.eventPositions);
-    scene.renderTiles();
-    scene.registerPageMoveRoutes();
-  }
+  finalizeDefeatedEnemyWorldState(scene, state, victim);
 }
 
 // 보간 중인 적의 소수 타일 좌표. 라운딩 전 값이라 서브타일 겹침 판정에 쓴다.
@@ -756,7 +802,7 @@ function updatePlayerGuard(scene: PlaySceneContext, state: ActionCombatSceneStat
   state.stamina = outcome.stamina;
   state.guarding = outcome.guarding;
   state.guardMultiplier = outcome.damageMultiplier;
-  state.guardHeldMs = advanceGuardHoldWindow(state.guardHeldMs, outcome.guarding, deltaMs);
+  state.guardHeldMs = advanceGuardHoldWindow(state.guardHeldMs, requested, deltaMs);
 }
 
 function applyContactDamage(scene: PlaySceneContext, state: ActionCombatSceneState): void {
@@ -827,7 +873,7 @@ function damagePlayer(
       }
       state.counterEmpowerMs = Math.max(state.counterEmpowerMs, defense.empowerCounterMs);
       state.playerFlashMs = 130;
-      scene.player.setTint(0x7fe7ff).setTintMode(Phaser.TintModes.FILL);
+      setFillTint(scene.player, 0x7fe7ff);
       spawnDamageNumber(scene, playerWorldX, playerWorldY, "극한회피!", "#7fe7ff");
     }
     return "dodged";
@@ -843,7 +889,7 @@ function damagePlayer(
     state.parryFlashMs = 200;
     state.playerFlashMs = 150;
     state.hitstopMs = Math.max(state.hitstopMs, 95);
-    scene.player.setTint(0xfff1a8).setTintMode(Phaser.TintModes.FILL);
+    setFillTint(scene.player, 0xfff1a8);
     scene.cameras.main.shake(75, 0.0045);
     playActionSe(SE_SWING_RESOURCE_ID);
     spawnDamageNumber(scene, playerWorldX, playerWorldY, "PARRY!", "#ffe680");
@@ -863,7 +909,7 @@ function damagePlayer(
               spawnDamageNumber(scene, bx, by, "BREAK!", "#ffcf5c");
               spawnShockwaveRing(scene, bx, by + 12, { color: 0xffcf5c, maxRadiusPx: 38, durationMs: 340 });
             }
-          } else {
+          } else if (attacker.bossState.brokenMs <= 0) {
             staggerActionEnemy(scene, attacker, Math.round(PARRY_GROGGY_MS * 0.5));
           }
         } else {
@@ -889,7 +935,7 @@ function damagePlayer(
   state.playerIframesMs = state.config.playerIframesMs;
   state.playerFlashMs = PLAYER_FLASH_MS;
   state.hitstopMs = Math.max(state.hitstopMs, HITSTOP_PLAYER_HURT_MS);
-  scene.player.setTint(state.guarding ? 0x88bbff : 0xff7777).setTintMode(Phaser.TintModes.FILL);
+  setFillTint(scene.player, state.guarding ? 0x88bbff : 0xff7777);
   scene.cameras.main.shake(90, 0.006);
   playActionSe(SE_PLAYER_HURT_RESOURCE_ID);
   // 플레이어 피격 숫자는 적 위치가 아니라 플레이어 머리 위에 띄운다.
@@ -1018,16 +1064,22 @@ function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSc
  * 차지 중이 아니면 아무 일도 하지 않는다(chargeTiers 없는 스킬은 누르는 즉시 발동 — 기존과 같다).
  */
 export function updateActionSkillCharge(scene: PlaySceneContext, deltaMs: number, held: boolean): void {
-  const charge = scene.actionCombatState?.skillCharge;
-  if (!charge) return;
+  const state = scene.actionCombatState;
+  const charge = state?.skillCharge;
+  if (!state || !charge) return;
+  if (charge.actorId && scene.session.partyActorIds[0] !== charge.actorId) {
+    state.skillCharge = undefined;
+    return;
+  }
   const skill = store.getCurrent().database.skills.find((entry) => entry.id === charge.skillId);
   const multiplier = advanceSkillCharge(charge, skill?.actionSkill?.chargeTiers, deltaMs, held);
   if (multiplier === undefined) return;
-  scene.actionCombatState!.skillCharge = undefined;
-  tryActionSkillCast(scene, multiplier);
+  const chargedSkillId = charge.skillId;
+  state.skillCharge = undefined;
+  tryActionSkillCast(scene, multiplier, chargedSkillId);
 }
 
-export function tryActionSkillCast(scene: PlaySceneContext, chargeMultiplier?: number): void {
+export function tryActionSkillCast(scene: PlaySceneContext, chargeMultiplier?: number, explicitSkillId?: string): void {
   const state = scene.actionCombatState;
   if (!state || scene.running || !scene.inputEnabled) return;
   const project = store.getCurrent();
@@ -1037,9 +1089,11 @@ export function tryActionSkillCast(scene: PlaySceneContext, chargeMultiplier?: n
   const vitals = scene.session.actorVitals[leadId];
   if (!vitals) return;
   // 예전에는 배운 스킬 중 actionSkill 이 붙은 맨 앞 하나만 find 로 집어 나머지는 닿지 않았다.
-  // 지금은 슬롯 목록을 재해석하고 **활성 슬롯**을 쓴다(R 로 순환).
+  // 지금은 슬롯 목록을 재해석하고 **활성 슬롯**(차지 발동이면 차지 시작 당시 skillId)을 쓴다.
   refreshActionSkillSlots(scene, state);
-  const skillId = activeActionSkillId(state.skillSlotIds, state.activeSkillSlot);
+  const skillId = explicitSkillId
+    ? (state.skillSlotIds.includes(explicitSkillId) ? explicitSkillId : undefined)
+    : activeActionSkillId(state.skillSlotIds, state.activeSkillSlot);
   if (!skillId) return;
   const skill = project.database.skills.find((entry) => entry.id === skillId);
   if (!skill?.actionSkill) return;
@@ -1047,7 +1101,7 @@ export function tryActionSkillCast(scene: PlaySceneContext, chargeMultiplier?: n
   if (!normalized || vitals.hp <= 0 || !canCastActionProfile(scene, normalized)) return;
   // 차지 단계가 있는 스킬은 누르는 순간 차지를 시작하고, 떼는 순간(updateActionSkillCharge) 발동한다.
   if (normalized.chargeTiers && chargeMultiplier === undefined) {
-    state.skillCharge = { skillId, heldMs: 0 };
+    state.skillCharge = { skillId, actorId: leadId, heldMs: 0 };
     return;
   }
   const profile = chargeMultiplier && chargeMultiplier !== 1
@@ -1119,7 +1173,11 @@ function refreshActionSkillSlots(scene: PlaySceneContext, state: ActionCombatSce
 
 function cycleActionSkillSlotForScene(scene: PlaySceneContext, state: ActionCombatSceneState): void {
   refreshActionSkillSlots(scene, state);
-  state.activeSkillSlot = cycleActionSkillSlot(state.activeSkillSlot, state.skillSlotIds.length);
+  const nextSlot = cycleActionSkillSlot(state.activeSkillSlot, state.skillSlotIds.length);
+  if (nextSlot !== state.activeSkillSlot) {
+    state.skillCharge = undefined;
+  }
+  state.activeSkillSlot = nextSlot;
 }
 
 /** HUD 표시용 슬롯 이름. 스킬 레코드가 사라지면 id 를 그대로 보여준다. */
@@ -1152,7 +1210,7 @@ function hitActionEnemy(
   enemy.hp = Math.max(0, enemy.hp - damage);
   enemy.flashMs = ENEMY_FLASH_MS;
   state.hitstopMs = Math.max(state.hitstopMs, options?.heavyWallSlam ? HITSTOP_HIT_ENEMY_MS + 25 : HITSTOP_HIT_ENEMY_MS);
-  scene.eventSprites.get(enemy.eventId)?.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+  setFillTint(scene.eventSprites.get(enemy.eventId), 0xffffff);
   scene.cameras.main.shake(options?.heavyWallSlam ? 80 : 60, options?.heavyWallSlam ? 0.0055 : 0.004);
   playActionSe(SE_HIT_ENEMY_RESOURCE_ID);
   spawnHitSparks(scene, worldX, worldY, options?.heavyWallSlam ? 0xffa65c : 0xffe680);
@@ -1210,8 +1268,16 @@ function hitActionEnemy(
   playEnemyDeathBeat(scene, enemy);
   cleanupEnemyVisuals(scene, enemy);
   state.enemies.delete(enemy.eventId);
+  finalizeDefeatedEnemyWorldState(scene, state, enemy);
+}
 
+function finalizeDefeatedEnemyWorldState(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+): void {
   if (enemy.sourceKind === "event") {
+    (state.defeatedEventPages ??= new Set()).add(`${enemy.eventId}::${enemy.eventPageId ?? ""}`);
     const binding = enemy.eventBinding;
     if (binding?.onDefeatSelfSwitch) {
       scene.session.selfSwitches ??= {};
@@ -1228,7 +1294,7 @@ function hitActionEnemy(
     scene.renderTiles();
     scene.registerPageMoveRoutes();
   }
-
+  syncActionEnemiesForScene(scene);
   checkActionArenaClear(scene, state);
 }
 
@@ -1270,7 +1336,7 @@ function playEnemyDeathBeat(scene: PlaySceneContext, enemy: ActionEnemyState): v
   ghost.setOrigin(sprite.originX, sprite.originY);
   ghost.setDisplaySize(sprite.displayWidth, sprite.displayHeight);
   ghost.setDepth(COMBAT_DEPTH);
-  ghost.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+  setFillTint(ghost, 0xffffff);
   scene.tweens.add({
     targets: ghost,
     alpha: 0,
@@ -1293,8 +1359,9 @@ function staggerActionEnemy(scene: PlaySceneContext, enemy: ActionEnemyState, ov
     stopWindupTelegraph(scene, enemy);
   }
   if (outcome.cancelDash) enemy.dash = undefined;
+  const baseTimerMs = enemy.mode === "stagger" ? Math.max(enemy.modeTimerMs, outcome.modeTimerMs) : outcome.modeTimerMs;
   enemy.mode = outcome.mode;
-  enemy.modeTimerMs = overrideDurationMs !== undefined ? Math.max(outcome.modeTimerMs, overrideDurationMs) : outcome.modeTimerMs;
+  enemy.modeTimerMs = overrideDurationMs !== undefined ? Math.max(baseTimerMs, overrideDurationMs) : baseTimerMs;
   const mover = scene.autonomousNPCs.get(enemy.eventId);
   if (mover) {
     mover.actionFrozen = true;
@@ -1832,7 +1899,7 @@ function updateEnemyModes(scene: PlaySceneContext, state: ActionCombatSceneState
           // 타격 직전 90ms 동안 텔레그래프와 적 스프라이트가 밝게 튀어 패링/회피 타이밍을 알려준다.
           const parryCue = enemy.modeTimerMs <= 90;
           enemy.telegraph?.setAlpha(parryCue ? 0.88 : telegraphAlpha(attack.windupMs - enemy.modeTimerMs, attack.windupMs));
-          if (parryCue) scene.eventSprites.get(enemy.eventId)?.setTint(0xffdf88);
+          if (parryCue) scene.eventSprites.get(enemy.eventId)?.setTint?.(0xffdf88);
         }
         break;
       }
@@ -1890,7 +1957,7 @@ function startWindup(scene: PlaySceneContext, enemy: ActionEnemyState, attack: E
 function startWindupTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState, sprite: Phaser.GameObjects.Sprite | undefined): void {
   if (!sprite) return;
   stopWindupTelegraph(scene, enemy);
-  sprite.setTint(WINDUP_TINT_COLOR);
+  sprite.setTint?.(WINDUP_TINT_COLOR);
   enemy.windupTween = scene.tweens.add({
     targets: sprite,
     alpha: 0.4,
@@ -1973,7 +2040,9 @@ function executeStrike(scene: PlaySceneContext, state: ActionCombatSceneState, e
     if (hit && targetId !== undefined) {
       damageActionTarget(scene, state, enemy, targetId, attack.damage, hit.x, hit.y);
     }
-    enterRecover(enemy, attack);
+    if (enemy.mode !== "stagger") {
+      enterRecover(enemy, attack);
+    }
     return;
   }
   if (attack.kind === "projectile") {
@@ -2050,7 +2119,9 @@ function stepDash(scene: PlaySceneContext, state: ActionCombatSceneState, enemy:
       damageActionTarget(scene, state, enemy, targetId, attack.damage, dash.fromX, dash.fromY);
     }
     if (sprite) sprite.setPosition(footprintSpriteX(dash.fromX, enemy.footprint, mapTileSize(scene.map)), characterSpriteY(dash.fromY, mapTileSize(scene.map)));
-    enterRecover(enemy, attack);
+    if (enemy.mode !== "stagger") {
+      enterRecover(enemy, attack);
+    }
     return;
   }
   moveRuntimeEventPosition(scene.eventPositions, enemy.eventId, dash.toX, dash.toY, scene.eventPositions[enemy.eventId]?.direction ?? "down");

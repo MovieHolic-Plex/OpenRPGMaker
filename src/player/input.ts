@@ -272,6 +272,8 @@ export class RuntimeKeyHoldTracker {
   clearPendingCombatSwitchEdges(): void {
     this.pendingSkillCycleEdge = false;
     this.pendingLeaderSwitchEdge = false;
+    this.pendingQuickSkillSlot = null;
+    this.dodgeArmed = false;
   }
 
   heldDirections(): readonly Dir[] {
@@ -417,10 +419,12 @@ export class Input {
       // 정면 이벤트를 다시 조사했다(2026-10-29 vm3 terra 방탈출 A6: 불러오자 번호 쪽지 대사가 다시 시작). 그 한 번의 엣지만 버린다.
       this.dropEdgesOnce = false;
       this.runtimeKeys.clearPendingActionEdge();
+      this.runtimeKeys.clearPendingCombatSwitchEdges();
       this.runtimeKeys.clearTappedDirections();
     }
     if (!this.enabled) {
       this.runtimeKeys.clearPendingActionEdge();
+      this.runtimeKeys.clearPendingCombatSwitchEdges();
       this.runtimeKeys.clearTappedDirections();
       return { dir: null, x: 0, y: 0, dash: false, actionPressed: false, confirmPressed: false, attackPressed: false, skillPressed: false };
     }

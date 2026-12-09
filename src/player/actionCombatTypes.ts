@@ -50,6 +50,7 @@ export interface ActionEnemyState {
   readonly enemyName?: string;
   /** 스폰에서 나왔는가("spawn"), 일반 맵 이벤트 페이지에서 직접 바인딩됐는가("event"). */
   readonly sourceKind?: "spawn" | "event";
+  readonly eventPageId?: string;
   readonly eventBinding?: EventPageActionEnemy;
   readonly bossState?: BossRuntimeState;
   /**
@@ -136,7 +137,9 @@ export interface ActionCombatSceneState {
   /** 현재 출려로 캐스트하는 슬롯 인덱스. */
   activeSkillSlot: number;
   /** 홀드 차지 중인 액션 스킬(chargeTiers 가 있는 슬롯). 떼는 순간 배율을 정해 발동한다. */
-  skillCharge?: { skillId: string; heldMs?: number };
+  skillCharge?: { skillId: string; actorId?: string; heldMs?: number };
+  /** 처치 스위치 없이도 활성 페이지가 유지되는 동안 같은 이벤트 페이지가 무한 부활하지 않게 막는 집합. */
+  defeatedEventPages?: Set<string>;
   hitstopMs: number;
   fieldSpawnRuntime?: FieldSpawnRuntimeState;
   barsGraphics?: Phaser.GameObjects.Graphics;
