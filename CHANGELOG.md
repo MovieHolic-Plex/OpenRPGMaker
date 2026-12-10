@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.576.0 — 2026-12-10
+
+### 주요 변경
+
+- **combat-studio** — modular Combat Studio, 6-paradigm AI routing, slim HUD & juicy action hit-feel (#5863) (`9b1bd66`)
+
+### 기능
+
+- **combat-studio** — modular Combat Studio, 6-paradigm AI routing, slim HUD & juicy action hit-feel (#5863) (`9b1bd66`)
+
 ## 0.575.0 — 2026-12-10
 
 ### 주요 변경
