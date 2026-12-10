@@ -51,26 +51,26 @@ PROTECTED_EXACT_TAGS: set[str] = {
     "보물지도", "보물 지도", "항해일지", "항해 일지", "선장",
 }
 
-# world_id -> (asset_stem, chipset_png_rel, theme_ko, default_palette_rel)
-WORLDS: dict[str, tuple[str, str, str, str]] = {
-    "wizarding_world": ("wizardingWorld", "public/assets/wizarding-world/wizarding-world-chipset.png", "마법 학교", "harness/object-gen-v2/palettes/fable-city.json"),
-    "sf_station": ("sfStation", "public/assets/sf-station/sf-station-chipset.png", "SF 정거장", "harness/object-gen-v2/palettes/hunter-gate.json"),
-    "farm_valley": ("farmValley", "public/assets/farm-valley/farm-valley-chipset.png", "농장·목장", "harness/object-gen-v2/palettes/farm-valley.json"),
-    "cyberpunk_city": ("cyberpunkCity", "public/assets/cyberpunk-city/cyberpunk-city-chipset.png", "사이버펑크", "harness/object-gen-v2/palettes/fable-city.json"),
-    "murim_wuxia": ("murimWuxia", "public/assets/murim-wuxia/murim-wuxia-chipset.png", "무림 강호", "harness/object-gen-v2/palettes/murim-wuxia.json"),
-    "occult_zombie": ("occultZombie", "public/assets/occult-zombie/occult-zombie-chipset.png", "K-오컬트", "harness/object-gen-v2/palettes/occult-zombie.json"),
-    "sengoku_edo": ("sengokuEdo", "public/assets/sengoku-edo/sengoku-edo-chipset.png", "전국·에도", "harness/object-gen-v2/palettes/sengoku-edo.json"),
-    "wasteland_ruins": ("wastelandRuins", "public/assets/wasteland-ruins/wasteland-ruins-chipset.png", "폐허·황무지", "harness/object-gen-v2/palettes/wasteland-ruins.json"),
-    "hunter_gate": ("hunterGate", "public/assets/hunter-gate/hunter-gate-chipset.png", "헌터 게이트", "harness/object-gen-v2/palettes/hunter-gate.json"),
-    "prehistoric": ("prehistoric", "public/assets/prehistoric/prehistoric-chipset.png", "선사 시대", "harness/object-gen-v2/palettes/prehistoric.json"),
-    "snow_north": ("snowNorth", "public/assets/snow-north/snow-north-chipset.png", "북방 설원", "harness/object-gen-v2/palettes/snow-north.json"),
-    "sky_island": ("skyIsland", "public/assets/sky-island/sky-island-chipset.png", "하늘섬", "harness/object-gen-v2/palettes/sky-island.json"),
-    "gothic_manor": ("gothicManor", "public/assets/gothic-manor/gothic-manor-chipset.png", "고딕 저택", "harness/object-gen-v2/palettes/gothic-manor.json"),
-    "modern_campus": ("modernCampus", "public/assets/modern-campus/modern-campus-chipset.png", "현대 캠퍼스", "harness/object-gen-v2/palettes/fable-city.json"),
-    "desert_east": ("desertEast", "public/assets/desert-east/desert-east-chipset.png", "사막·동양", "harness/object-gen-v2/palettes/fable-city.json"),
-    "pirate_isles": ("pirateIsles", "public/assets/pirate-isles/pirate-isles-chipset.png", "해적 군도", "harness/object-gen-v2/palettes/pirate-isles.json"),
-    "wild_frontier": ("wildFrontier", "public/assets/wild-frontier/wild-frontier-chipset.png", "야생의 대지", "harness/object-gen-v2/palettes/fable-city.json"),
-    "steampunk_city": ("steampunkCity", "public/assets/steampunk-city/steampunk-city-chipset.png", "스팀펑크", "harness/object-gen-v2/palettes/fable-city.json"),
+# world_id -> (asset_stem, chipset_png_rel, theme_ko, default_palette_rel, owned_prefix)
+WORLDS: dict[str, tuple[str, str, str, str, str]] = {
+    "wizarding_world": ("wizardingWorld", "public/assets/wizarding-world/wizarding-world-chipset.png", "마법 학교", "harness/object-gen-v2/palettes/fable-city.json", "wz-"),
+    "sf_station": ("sfStation", "public/assets/sf-station/sf-station-chipset.png", "SF 정거장", "harness/object-gen-v2/palettes/hunter-gate.json", "sf-"),
+    "farm_valley": ("farmValley", "public/assets/farm-valley/farm-valley-chipset.png", "농장·목장", "harness/object-gen-v2/palettes/farm-valley.json", "fm-"),
+    "cyberpunk_city": ("cyberpunkCity", "public/assets/cyberpunk-city/cyberpunk-city-chipset.png", "사이버펑크", "harness/object-gen-v2/palettes/fable-city.json", "cp-"),
+    "murim_wuxia": ("murimWuxia", "public/assets/murim-wuxia/murim-wuxia-chipset.png", "무림 강호", "harness/object-gen-v2/palettes/murim-wuxia.json", "mu-"),
+    "occult_zombie": ("occultZombie", "public/assets/occult-zombie/occult-zombie-chipset.png", "K-오컬트", "harness/object-gen-v2/palettes/occult-zombie.json", "oz-"),
+    "sengoku_edo": ("sengokuEdo", "public/assets/sengoku-edo/sengoku-edo-chipset.png", "전국·에도", "harness/object-gen-v2/palettes/sengoku-edo.json", "se-"),
+    "wasteland_ruins": ("wastelandRuins", "public/assets/wasteland-ruins/wasteland-ruins-chipset.png", "폐허·황무지", "harness/object-gen-v2/palettes/wasteland-ruins.json", "wl-"),
+    "hunter_gate": ("hunterGate", "public/assets/hunter-gate/hunter-gate-chipset.png", "헌터 게이트", "harness/object-gen-v2/palettes/hunter-gate.json", "hg-"),
+    "prehistoric": ("prehistoric", "public/assets/prehistoric/prehistoric-chipset.png", "선사 시대", "harness/object-gen-v2/palettes/prehistoric.json", "ph-"),
+    "snow_north": ("snowNorth", "public/assets/snow-north/snow-north-chipset.png", "북방 설원", "harness/object-gen-v2/palettes/snow-north.json", "sn-"),
+    "sky_island": ("skyIsland", "public/assets/sky-island/sky-island-chipset.png", "하늘섬", "harness/object-gen-v2/palettes/sky-island.json", "si-"),
+    "gothic_manor": ("gothicManor", "public/assets/gothic-manor/gothic-manor-chipset.png", "고딕 저택", "harness/object-gen-v2/palettes/gothic-manor.json", "gm-"),
+    "modern_campus": ("modernCampus", "public/assets/modern-campus/modern-campus-chipset.png", "현대 캠퍼스", "harness/object-gen-v2/palettes/fable-city.json", "mc-"),
+    "desert_east": ("desertEast", "public/assets/desert-east/desert-east-chipset.png", "사막·동양", "harness/object-gen-v2/palettes/fable-city.json", "de-"),
+    "pirate_isles": ("pirateIsles", "public/assets/pirate-isles/pirate-isles-chipset.png", "해적 군도", "harness/object-gen-v2/palettes/pirate-isles.json", "pi-"),
+    "wild_frontier": ("wildFrontier", "public/assets/wild-frontier/wild-frontier-chipset.png", "야생의 대지", "harness/object-gen-v2/palettes/fable-city.json", "wf-"),
+    "steampunk_city": ("steampunkCity", "public/assets/steampunk-city/steampunk-city-chipset.png", "스팀펑크", "harness/object-gen-v2/palettes/fable-city.json", "sp-"),
 }
 
 
@@ -138,7 +138,7 @@ def cmd_pack(world_id: str, filter_codes: list[str]) -> None:
     cats = discover_categories(world_id, filter_codes or None)
     assert cats, f"No categories found for {world_id}"
     wdir = WORLD_OBJ_ROOT / world_id
-    _, _, theme_ko, _ = WORLDS[world_id]
+    _, _, theme_ko, _, _ = WORLDS[world_id]
     reports = []
     stage_root = Path(tempfile.mkdtemp(prefix=f"world_obj_pack_{world_id}_"))
     try:
@@ -305,7 +305,7 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
     if blocked:
         raise SystemExit(f"3/4 관문 출구 막힘 {len(blocked)}건:\n" + "\n".join(f"  {a}: {b}" for a, b in blocked[:15]))
 
-    stem, png_rel, theme_ko, _ = WORLDS[world_id]
+    stem, png_rel, theme_ko, _, owned_prefix = WORLDS[world_id]
     png_path = ROOT / png_rel
     ts_path = ROOT / "src" / "assets" / f"{stem}Tileset.json"
     sh_path = ROOT / "src" / "assets" / f"{stem}Sheet.json"
@@ -401,7 +401,7 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
             })
 
         new_groups.append({
-            "id": f"{world_id}:obj-{code}",
+            "id": f"{owned_prefix}obj-{code}",
             "name": f"{theme_ko} {code.upper()} — {cat['nameKo']} ({len(cat['items'])}종)",
             "role": "prop",
             "defaultLayer": "upper",
@@ -463,7 +463,7 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
     if ts.get("libraryEnd") is not None:
         ts["libraryEnd"] = count
     ts["structureKits"] = updated_kits
-    new_gids = {g["id"] for g in new_groups}
+    new_gids = {g["id"] for g in new_groups} | {f"{world_id}:obj-{c['code']}" for c in cats}
     ts["tileGroups"] = [g for g in ts.get("tileGroups", []) if g.get("id") not in new_gids] + new_groups
 
     report = {

@@ -14,16 +14,16 @@
       "count": 300
     }
   },
-  "kits_before": 739,
+  "kits_before": 1039,
   "kits_after": 1039,
   "kits_added": 300,
   "tileGroups_added": 3,
-  "tiles_before": 6324,
+  "tiles_before": 8032,
   "tiles_after": 8032,
   "cells_baked": 1708,
   "sheet_size_before": [
     768,
-    2112
+    2688
   ],
   "sheet_size_after": [
     768,
