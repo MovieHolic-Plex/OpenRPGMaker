@@ -182,14 +182,71 @@ function placeBusts(list: readonly Command[], bustFor: (speaker: string | undefi
   return out;
 }
 
+function normalizeSpeakerIdentity(raw: string | undefined, leadName: string): string {
+  const sp = (raw ?? "").trim();
+  if (!sp) return "";
+  if (leadName && /^(?:@player|@hero|@lead|@주인공|주인공)$/iu.test(sp)) return leadName;
+  return sp;
+}
+
+/**
+ * 이미 changeFace 가 있는 명령 목록에서도, 화자가 다른 인물로 바뀌었는데 중간에 changeFace 해제가 빠져
+ * 이전 화자 흉상이 남는 문제(JRPG R6 04 도깨비·06 브로커 P1)를 교정한다.
+ */
+function clearStaleSpeakerFaces(
+  list: readonly Command[],
+  cast: ReadonlyMap<string, string>,
+  count: { n: number },
+  leadName: string,
+  inheritedFace = false,
+  inheritedSpeaker = "",
+): Command[] {
+  const out: Command[] = [];
+  let hasFace = inheritedFace;
+  let faceSpeaker = inheritedSpeaker;
+  let faceJustSet = false;
+  for (const command of list) {
+    if (command.kind === "changeFace") {
+      hasFace = Boolean(command.resourceId || command.appearanceId);
+      faceSpeaker = "";
+      faceJustSet = true;
+      out.push(command);
+      continue;
+    }
+    if (command.kind === "text") {
+      const sp = normalizeSpeakerIdentity(command.speaker, leadName);
+      if (faceJustSet) {
+        faceSpeaker = sp;
+        faceJustSet = false;
+      } else if (hasFace && sp && faceSpeaker && sp !== faceSpeaker) {
+        const nextBust = cast.get(sp) ?? "";
+        out.push({ kind: "changeFace", resourceId: nextBust, position: "left", flipHorizontally: false } satisfies FaceCmd);
+        hasFace = Boolean(nextBust);
+        faceSpeaker = sp;
+        count.n += 1;
+      }
+      out.push(command);
+      continue;
+    }
+    const inner = nested(command, (branch) => clearStaleSpeakerFaces(branch, cast, count, leadName, hasFace, faceSpeaker));
+    if (inner !== command) {
+      // 분기 내부에서 changeFace 가 바뀌었을 수 있으므로 합류 지점의 정적 화자 추적은 비워 런타임 화자 가드에 맡긴다.
+      faceSpeaker = "";
+      faceJustSet = false;
+    }
+    out.push(inner);
+  }
+  return out;
+}
+
 /** 이 페이지의 명령을 흉상 규칙으로 맞춘 사본(바뀐 것이 없으면 undefined). */
-function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, custom: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">): EventPage | undefined {
+function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, custom: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">, leadName: string): EventPage | undefined {
   const commands = (page.commands ?? []) as Command[];
   if (!commands.length) return undefined;
   const before = count.n;
   const next = hasKind(commands, "changeFace")
-    ? upgradeFaces(commands, count, project, custom)
-    : placeBusts(commands, (speaker) => cast.get((speaker ?? "").trim()) ?? "", "", true, count);
+    ? clearStaleSpeakerFaces(upgradeFaces(commands, count, project, custom), cast, count, leadName)
+    : placeBusts(commands, (speaker) => cast.get(normalizeSpeakerIdentity(speaker, leadName)) ?? "", "", true, count);
   return count.n === before ? undefined : { ...page, commands: next };
 }
 
@@ -202,6 +259,8 @@ function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, custom: 
 export function settleSpeakerBustsIn(project: Project, only?: readonly { readonly mapId: string; readonly eventId: string }[]): string[] {
   const custom = customAppearanceBusts(project);
   const cast = castBusts(project);
+  const leadId = startStateOf(project).partyActorIds[0];
+  const leadName = (leadId ? project.database.actors.find((a) => a.id === leadId)?.name : "")?.trim() ?? "";
   const wanted = only ? new Set(only.map((r) => `${r.mapId}\u0000${r.eventId}`)) : undefined;
   const count = { n: 0 };
   let events = 0;
@@ -210,7 +269,7 @@ export function settleSpeakerBustsIn(project: Project, only?: readonly { readonl
     const next = (map.events ?? []).map((ev): GameEvent => {
       if (wanted && !wanted.has(`${map.id}\u0000${ev.id}`)) return ev;
       let changed = false;
-      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, custom, count, project); if (settled) changed = true; return settled ?? page; });
+      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, custom, count, project, leadName); if (settled) changed = true; return settled ?? page; });
       if (!changed) return ev;
       touched = true; events += 1;
       return { ...ev, pages };

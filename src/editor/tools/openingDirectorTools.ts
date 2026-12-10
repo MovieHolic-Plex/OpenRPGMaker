@@ -301,13 +301,15 @@ function snapToBeats(ms: number, beatMs: number): number {
 
 function defaultDurationMs(shot: DirectorShotInput, beatMs: number): number {
   const minMs = shot.template === "kinetic-beat" ? 800 : 1200;
+  const captionChars = (shot.captions ?? []).reduce((n, line) => n + Array.from(line.trim()).length, 0);
+  // 명시 durationMs 가 있어도 자막이 타자기 도중 잘리지 않도록 최소 읽기 시간 바닥을 보장한다(JRPG R6 01·06 P1).
+  const readingFloorMs = captionChars > 0 ? Math.min(18000, captionChars * 75 + 1400) : 0;
   if (typeof shot.durationMs === "number" && Number.isFinite(shot.durationMs)) {
-    return Math.max(minMs, Math.min(20000, Math.round(shot.durationMs)));
+    return Math.max(minMs, readingFloorMs, Math.min(20000, Math.round(shot.durationMs)));
   }
   if (shot.template === "kinetic-beat") {
-    return Math.max(1200, Math.min(2600, Math.round(beatMs * 3)));
+    return Math.max(1200, readingFloorMs, Math.min(2600, Math.round(beatMs * 3)));
   }
-  const captionChars = (shot.captions ?? []).reduce((n, line) => n + Array.from(line.trim()).length, 0);
   const readingMs = captionChars > 0 ? captionChars * 115 + 2400 : 0;
   const baseMs = shot.template === "split-panels" ? beatMs * 6 : beatMs * 7;
   return snapToBeats(Math.max(baseMs, readingMs), beatMs);
@@ -741,15 +743,15 @@ function buildFxLayers(fxList: readonly DirectorFx[], durationMs: number, beatMs
 function buildCaptionLayer(lines: readonly string[], durationMs: number, beatMs: number, color: string): AnimaticLayer | undefined {
   const clean = lines.map((line) => line.replace(/\s+/gu, " ").trim()).filter(Boolean).slice(0, 4);
   if (!clean.length) return undefined;
-  const startAt = Math.min(Math.round(beatMs * 0.5), Math.max(150, durationMs - 1400));
+  const startAt = Math.min(Math.round(beatMs * 0.35), 400, Math.max(120, durationMs - 1400));
   const fadeOutMs = Math.min(420, Math.max(180, Math.round(durationMs * 0.08)));
-  const span = Math.max(800, durationMs - startAt - fadeOutMs - 180);
+  const span = Math.max(800, durationMs - startAt - fadeOutMs - 160);
   const step = Math.floor(span / clean.length);
   const cues = clean.map((text, index) => ({
     atMs: startAt + index * step,
     text: text.slice(0, 200),
     color,
-    typewriterMs: Math.min(Math.max(320, Array.from(text).length * 32), Math.max(320, step - 300)),
+    typewriterMs: Math.min(Math.max(240, Array.from(text).length * 28), Math.max(240, Math.floor(step * 0.55))),
   }));
   return {
     id: "caption",
@@ -2166,15 +2168,39 @@ function appendUniqueLayers(target: AnimaticLayer[], extras: readonly AnimaticLa
   }
 }
 
+const SPEAKER_ONLY_CAPTION_RE = /^[^:：]{1,16}[:：]\s*$/u;
+
+function sanitizeCaptionLines(rawLines: readonly string[]): string[] {
+  const trimmed = rawLines.map((line) => line.replace(/\s+/gu, " ").trim()).filter(Boolean);
+  const out: string[] = [];
+  for (let i = 0; i < trimmed.length; i += 1) {
+    const line = trimmed[i]!;
+    if (SPEAKER_ONLY_CAPTION_RE.test(line)) {
+      // 본문 없이 '레오:' 만 단독 줄로 들어온 경우 다음 줄과 합치고, 다음 줄이 없으면 빈 화자 라벨만 4초 멈추지 않게 버린다(JRPG R6 01 P1).
+      const next = trimmed[i + 1];
+      if (next && !SPEAKER_ONLY_CAPTION_RE.test(next)) {
+        out.push(`${line} ${next}`);
+        i += 1;
+      }
+      continue;
+    }
+    out.push(line);
+  }
+  return out;
+}
+
 function resolveShotCaptions(input: DirectorShotInput): string[] {
-  if (Array.isArray(input.captions) && input.captions.length > 0) return input.captions;
+  if (Array.isArray(input.captions) && input.captions.length > 0) return sanitizeCaptionLines(input.captions);
   const extra = input as unknown as { narration?: unknown; text?: unknown };
   const fallback = typeof extra.narration === "string" && extra.narration.trim()
     ? extra.narration.trim()
     : typeof extra.text === "string" && extra.text.trim()
       ? extra.text.trim()
       : "";
-  return fallback ? [fallback] : [];
+  if (!fallback) return [];
+  const lines = sanitizeCaptionLines(fallback.split(/\r?\n/u));
+  if (lines.length <= 4) return lines;
+  return [...lines.slice(0, 3), lines.slice(3).join(" ")];
 }
 
 function buildDirectorShot(

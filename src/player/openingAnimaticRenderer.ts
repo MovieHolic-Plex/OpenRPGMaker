@@ -1250,6 +1250,8 @@ function drawCaption(ctx: CanvasRenderingContext2D, a: OpeningAnimatic, l: Anima
   for (const [index, cue] of caption.cues.entries()) if (t >= cue.atMs) active = { index, cue };
   if (!active) return;
   const cue = active.cue, next = caption.cues[active.index + 1];
+  // 본문 없이 화자 이름표('레오:')만 남은 빈 자막 큐는 화면에 띄우지 않는다(JRPG R6 01 P1).
+  if (!cue.text.trim() || /^[^:：]{1,16}[:：]\s*$/u.test(cue.text.trim())) return;
   // A cue holds until the next cue replaces it; only the last cue fades, ending at the layer/shot end.
   const cueEnd = next ? next.atMs : l.endMs ?? durationMs ?? cue.atMs + (caption.fadeOutMs ?? 300);
   const fadeOutMs = next ? 0 : Math.min(caption.fadeOutMs ?? 300, Math.max(0, cueEnd - cue.atMs));

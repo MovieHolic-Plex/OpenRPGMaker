@@ -55,6 +55,7 @@ import { createBattleImpactController, type BattleHitFlashTint } from "@/player/
 import { stateAttackElementId } from "@/battle/battleStates";
 import { resolveBattleHitFeel } from "@/project/battleHitFeel";
 import { resolveBattleLook } from "@/project/battleLook";
+import { effectiveBattleLookSettings } from "@/project/uiLook";
 import { applyBattleLook, applyMonsterBattleLook, syncBattleTurnOrder } from "@/player/battleLookDom";
 import { battlerSpriteNode } from "@/player/battleFieldDom";
 import { playBattleImpactLayer, playBattleSfx } from "@/player/battleSfx";
@@ -394,7 +395,8 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   playbackStatus.setAttribute("aria-atomic", "true");
   root.append(field, animationLayer, messageWindow, enemyPanel, commandHost, partyPanel, resultHost, playbackStatus);
   // 전투 화면 분위기(project/battleLook.ts) — 측면 파티는 전체 축, 몬스터 대치는 전용 분위기·글꼴·강조색만 적용.
-  const resolvedLook = resolveBattleLook(store.getCurrent().system.battleLook);
+  // battleLook 이 비어 있거나 이름표·HP 바만 켠 경우에도 게임의 uiLook 전투 창을 폴백해 공장 기본 RM2000 파란 창 누출을 막는다.
+  const resolvedLook = resolveBattleLook(effectiveBattleLookSettings(store.getCurrent()));
   const battleLook = retroMotion ? resolvedLook : undefined;
   if (battleLook) applyBattleLook(root, field, battleLook);
   else if (skin.id === "pokemon") applyMonsterBattleLook(root, resolvedLook);

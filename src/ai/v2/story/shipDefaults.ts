@@ -21,7 +21,7 @@ import { redressHeroTwins } from "./heroTwins";
 import { dedupeBossSpritesIn } from "./currentFoes";
 import { applyThemeBackdrop } from "../place/placeTheme";
 import { fillBattleSeCues } from "./shipBattleSe";
-import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer, pruneUnusedFactoryDummies } from "./shipLookDefaults";
+import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer, pruneUnusedFactoryDummies, reconcilePartyClassesAndExp } from "./shipLookDefaults";
 import { moveEntrancesOntoArt, fillStaleObjectives, moveRepeatingStartObjective, pullBackStartObjective, fillGymArrivalObjectives, hasFinal, quietFieldGuides } from "./shipObjectiveDefaults";
 import { endsAtMvp, MVP_REACHED_SWITCH } from "../judge/blueprintScale";
 
@@ -121,6 +121,8 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
   applied.push(...dedupeBossSpritesIn(project));
   applied.push(...fillEnemyHpLook(project));
   if (left.has("hero-look") || left.has("party-faces")) applied.push(...fillPartyLooks(project, story));
+  // 파티원 경험치 곡선 불균형(34배 차이)과 비-판타지·마법 동료의 기본 '전사'(class_hero) 오할당을 보정한다(JRPG R6 P1).
+  applied.push(...reconcilePartyClassesAndExp(project));
   // 주인공의 모습이 정해진 뒤에야 알 수 있다 — 먼저 선 사람이 주인공과 같은 사람으로 보이면 그 사람을 다시 입힌다.
   applied.push(...redressHeroTwins(project));
   // 이름은 모습 뒤(고른 칩의 성별로 이름을 고른다), 엔딩 맺음 앞(맺음 글이 새 이름을 쓴다).

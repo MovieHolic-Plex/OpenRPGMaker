@@ -642,6 +642,7 @@ export function executeCommand(
       const previousFace = state.currentFace;
       const hadFaceSinceText = state.faceSinceText === true;
       state.faceSinceText = true;
+      state.faceSpeaker = undefined;
       const keepListener = (next: FaceGraphic | undefined): void => {
         state.listenerFace = hadFaceSinceText && previousFace && next && (previousFace.position === "right") !== (next.position === "right")
           ? previousFace
@@ -691,6 +692,14 @@ export function executeCommand(
     case "text": {
       const listenerFace = state.listenerFace;
       const speaker = resolveSpeakerToken(state, command.speaker);
+      const trimmedSpeaker = speaker?.trim() || undefined;
+      if (state.faceSinceText) {
+        state.faceSpeaker = trimmedSpeaker;
+      } else if (state.currentFace && trimmedSpeaker && state.faceSpeaker && trimmedSpeaker !== state.faceSpeaker) {
+        // changeFace 해제 없이 다른 화자로 넘어간 경우(예: 이현 → 도깨비, 카이 → 브로커) 이전 화자의 흉상이 남지 않게 지운다(JRPG R6 P1).
+        state.currentFace = undefined;
+        state.faceSpeaker = undefined;
+      }
       state.listenerFace = undefined;
       state.faceSinceText = false;
       return pause("text", {

@@ -1700,11 +1700,19 @@ function actorNode(view: BattleBattlerSnapshot, index = 0, count = 4): HTMLEleme
   // 정면 사이드뷰에서는 배우가 저작한 전투 시트를 최우선으로 쓴다. 스킨 공용 전사/마법사를
   // 먼저 쓰면 모든 짝수 배우와 홀수 배우가 각각 같은 사람으로 보이고 faceset과도 어긋난다.
   const retroParty = activeSkin().motionStyle === "retro";
-  const resolvedSheet = place.partyFacing === "front" ? resolvePartyBattleCharset(actor, retroParty) : undefined;
+  const currentProject = store.getCurrent();
+  const rawResolvedSheet = place.partyFacing === "front" ? resolvePartyBattleCharset(actor, retroParty) : undefined;
+  // 업로드된 다인 걷기 시트(kind==="charset")가 battleCharacterResourceId 에 잘못 들어가도 전체 시트 <img> 출력을 막고
+  // 정식 대응 전투 시트 또는 걷기 칩 한 칸으로 폴백한다.
+  const rejectedUploadedWalkSheet = Boolean(rawResolvedSheet && currentProject.assets.uploaded[rawResolvedSheet]?.kind === "charset");
+  const actorForWalkChip = rejectedUploadedWalkSheet ? { ...actor, battleCharacterResourceId: undefined } : actor;
+  const resolvedSheet = rejectedUploadedWalkSheet
+    ? (place.partyFacing === "front" ? resolvePartyBattleCharset(actorForWalkChip, retroParty) : undefined)
+    : rawResolvedSheet;
   // 전투 시트도 칩 대응도 없으면 기본 도트(낯선 검사) 대신 그 배우의 걷기 칩을 그대로 세운다(battleWalkChipBattler.ts).
   // 걷기 칩 주소를 못 풀면 예전처럼 자리 순서의 기본 도트로 물러난다.
-  const walkChip = place.partyFacing === "front" && retroParty && !resolvedSheet ? partyWalkChipBattler(actor, retroParty) : undefined;
-  const walkChipUrl = walkChip ? resolveAssetResourceUrl(walkChip.characterResourceId, { project: store.getCurrent() }) : null;
+  const walkChip = place.partyFacing === "front" && retroParty && !resolvedSheet ? partyWalkChipBattler(actorForWalkChip, retroParty) : undefined;
+  const walkChipUrl = walkChip ? resolveAssetResourceUrl(walkChip.characterResourceId, { project: currentProject }) : null;
   if (walkChip && walkChipUrl) {
     appendWalkChipBattler(node, actor.name, walkChip.characterResourceId, walkChip.characterIndex, walkChipUrl);
     applyBattlerPose(node, actor.pose);

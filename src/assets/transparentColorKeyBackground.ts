@@ -10,8 +10,18 @@ class TransparentColorKeyBackgroundError extends Error {
   }
 }
 
+/** 생성된 OPRN 캐릭터 시트(assets/generated/charsets/*.png)는 100% 네이티브 RGBA 투명 PNG 이므로 비동기 캔버스 키아웃 대기를 건너뛰어 첫 프레임 공백/지연 팝인을 없앤다(JRPG R6 02·04·05). */
+function hasNativeCharsetAlpha(imagePath: string): boolean {
+  return /(?:^|\/)assets\/generated\/charsets\/[^/?#]+\.png(?:[?#]|$)/iu.test(imagePath);
+}
+
 export function applyTransparentColorKeyBackground(target: HTMLElement, imagePath: string): void {
   target.dataset.transparentColorKeyPath = imagePath;
+  if (hasNativeCharsetAlpha(imagePath)) {
+    target.style.backgroundImage = `url("${imagePath}")`;
+    target.dataset.transparentColorKey = "applied";
+    return;
+  }
   target.dataset.transparentColorKey = "pending";
   target.style.backgroundImage = "none";
   void transparentColorKeyDataUrl(imagePath)

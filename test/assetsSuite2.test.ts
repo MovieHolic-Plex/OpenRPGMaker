@@ -340,7 +340,11 @@ describe("assetsSuite2", () => {
       it("finds each golem and never a king, in Korean and English", () => {
         for (const query of ["골렘", "golem"]) {
           expect(queryNpcGraphics(query, 100).map(match => charsetGraphicKey(match.entry)).sort()).toEqual([
-            "tex_easyrpg_charset_monster2#4", "tex_easyrpg_charset_monster4#5", "tex_oprn_charset_undead2#7",
+            "tex_easyrpg_charset_monster10#5",
+            "tex_easyrpg_charset_monster2#4",
+            "tex_easyrpg_charset_monster4#5",
+            "tex_easyrpg_charset_monster9#5",
+            "tex_oprn_charset_undead2#7",
           ]);
         }
         expect(charsetGraphicKey(resolveNpcGraphic("king")!)).toBe("tex_easyrpg_charset_people3#0");
