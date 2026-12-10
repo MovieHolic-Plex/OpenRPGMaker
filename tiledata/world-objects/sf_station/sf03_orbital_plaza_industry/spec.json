@@ -1,0 +1,3341 @@
+{
+  "packId": "world-obj-sf-station-sf03",
+  "title": "SF 정거장 SF03 — 궤도광장·산업구역·시민생활·우주공항 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 SF 정거장 RPG objects (궤도광장·산업구역·시민생활·우주공항, 100 sprites)",
+  "description": "SF 정거장 SF03 (궤도광장·산업구역·시민생활·우주공항), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sf_station",
+    "SF 정거장",
+    "sf03",
+    "3/4",
+    "object-gen-v2",
+    "궤도광장",
+    "산업구역",
+    "시민생활",
+    "우주공항"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sf-w03-plz-fnt",
+      "name": "궤도 광장 발광 홀로그램 물분수대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "궤도 광장 발광 홀로그램 물분수대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek circular white-and-titanium plaza fountain glowing with illuminated cyan water jets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "궤도 광장 발광 홀로그램 물분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-statue",
+      "name": "광장 중앙 은하 성도 금속 조형물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "광장 중앙 은하 성도 금속 조형물 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sculpted intersecting chrome orbital rings rotating around a glowing sapphire sphere.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 중앙 은하 성도 금속 조형물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-planter",
+      "name": "광장 곡선형 백색 화단·조경 관목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 곡선형 백색 화단·조경 관목 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Curved modern white composite planter box filled with manicured green shrubs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 곡선형 백색 화단·조경 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-lamp",
+      "name": "궤도 산책로 아치형 LED 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "궤도 산책로 아치형 LED 가로등 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Graceful curved silver streetlamp casting crisp cool-white downward illumination.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "궤도 산책로 아치형 LED 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-bench",
+      "name": "광장 목재·티타늄 하이브리드 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 목재·티타늄 하이브리드 벤치 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Contemporary slatted light-wood bench framed in brushed titanium with cyan LED trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 목재·티타늄 하이브리드 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-kiosk",
+      "name": "광장 무인 우주 커피·스낵 파빌리온",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "광장 무인 우주 커피·스낵 파빌리온 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Rounded white-and-glass orbital park refreshment kiosk with illuminated menu bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 무인 우주 커피·스낵 파빌리온"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-info",
+      "name": "광장 대형 양면 투명 홀로 안내판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 대형 양면 투명 홀로 안내판 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Wide frameless glass wayfinding board displaying station sectors and shuttle times.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 대형 양면 투명 홀로 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-tree",
+      "name": "광장 유리 보호대 대형 실내 가로수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "광장 유리 보호대 대형 실내 가로수 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Lush manicured ornamental tree growing inside a backlit circular titanium tree grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 유리 보호대 대형 실내 가로수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-bot",
+      "name": "광장 자율 청소·안내 라운드 로봇",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 자율 청소·안내 라운드 로봇 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Cute dome-shaped white-and-cyan autonomous floor cleaning and guide bot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 자율 청소·안내 라운드 로봇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-plz-tile-dc",
+      "name": "광장 바닥 발광 궤도 링 문양(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "광장 바닥 발광 궤도 링 문양(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable decorative plaza floor inlay featuring concentric silver and cyan rings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광장 바닥 발광 궤도 링 문양(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-obs-scope",
+      "name": "우주 관측소 대형 광학·전파 망원경",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 관측소 대형 광학·전파 망원경 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Precision white-and-slate motorized deep-space observatory telescope on gimbal mount.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 관측소 대형 광학·전파 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-desk",
+      "name": "천체 데이터 분석 3단 곡면 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천체 데이터 분석 3단 곡면 콘솔 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Wide curved astrophysics monitoring desk with spectrum graphs and starfield maps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "천체 데이터 분석 3단 곡면 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-globe",
+      "name": "행성 지형 스캔 3D 홀로 지구본",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "행성 지형 스캔 3D 홀로 지구본 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Pedestal projector suspending a crisp rotating holographic cyan planet model.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "행성 지형 스캔 3D 홀로 지구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-wall",
+      "name": "관제실 대형 성계 궤도 현황 모니터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "관제실 대형 성계 궤도 현황 모니터 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Multi-panel dark control-room display wall showing docking traffic and orbit rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "관제실 대형 성계 궤도 현황 모니터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-rack",
+      "name": "관측소 스펙트럼 신호 수신기 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "관측소 스펙트럼 신호 수신기 랙 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Tall scientific instrument rack packed with oscilloscopes and telemetry dials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "관측소 스펙트럼 신호 수신기 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-chair",
+      "name": "관제사 인체공학 메쉬 회전 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "관제사 인체공학 메쉬 회전 의자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek dark-slate ergonomic control-room chair on five-star chrome base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "관제사 인체공학 메쉬 회전 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-table",
+      "name": "연구팀 작전 회의 투명 유리 탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "연구팀 작전 회의 투명 유리 탁자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Long frosted-glass briefing table surrounded by glowing embedded tablet screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "연구팀 작전 회의 투명 유리 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-server",
+      "name": "실시간 궤도 연산 보조 랙 유닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실시간 궤도 연산 보조 랙 유닛 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Low horizontal titanium compute cabinet humming with neat blue status LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "실시간 궤도 연산 보조 랙 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-obs-clock",
+      "name": "관제실 표준 우주 시계 벽면 패널",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "관제실 표준 우주 시계 벽면 패널 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Wide digital wall display showing galactic standard time and docking countdown.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "관제실 표준 우주 시계 벽면 패널"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-obs-grid-dc",
+      "name": "관제실 바닥 방진 고무 매트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "관제실 바닥 방진 고무 매트(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable textured dark-slate anti-static control room floor mat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "관제실 바닥 방진 고무 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-ind-smelt",
+      "name": "우주 광석 고온 플라즈마 제련로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 광석 고온 플라즈마 제련로 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Armored industrial ore smelter glowing bright orange-amber inside its reinforced furnace slit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 광석 고온 플라즈마 제련로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-conv",
+      "name": "광물 선별 자동 롤러 컨베이어 벨트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "광물 선별 자동 롤러 컨베이어 벨트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Heavy steel industrial conveyor carrying glowing raw crystal ore chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "광물 선별 자동 롤러 컨베이어 벨트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-press",
+      "name": "합금 판재 성형 유압 프레스 기계",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "합금 판재 성형 유압 프레스 기계 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Massive yellow-and-slate hydraulic industrial stamping press over steel worktable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "합금 판재 성형 유압 프레스 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-silo",
+      "name": "정제 금속 분말 원통형 저장 사일로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정제 금속 분말 원통형 저장 사일로 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Twin brushed-steel industrial hoppers with discharge chutes and pressure gauges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "정제 금속 분말 원통형 저장 사일로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-pipe-v",
+      "name": "공장 수직 냉각·증기 파이프 번들",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 수직 냉각·증기 파이프 번들 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Vertical cluster of insulated slate-and-orange factory ducts with flanged joints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공장 수직 냉각·증기 파이프 번들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-robot",
+      "name": "공장 무인 자재 운반 궤도 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 무인 자재 운반 궤도 카트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Low-slung automated factory AGV flatbed loaded with shining titanium ingots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공장 무인 자재 운반 궤도 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-ctrl",
+      "name": "공장 라인 제어 방진 터치 패널대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 라인 제어 방진 터치 패널대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Rugged yellow-trimmed industrial control pedestal with emergency red stop button.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공장 라인 제어 방진 터치 패널대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-ingot",
+      "name": "정제 티타늄 합금 주괴 적재 팔레트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정제 티타늄 합금 주괴 적재 팔레트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Steel pallet neatly stacked with gleaming metallic alloy bars strapped tight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "정제 티타늄 합금 주괴 적재 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-fence",
+      "name": "공장 안전 구역 철망·황흑 가드레일",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 안전 구역 철망·황흑 가드레일 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sturdy industrial steel mesh safety barrier with yellow hazard kickplate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공장 안전 구역 철망·황흑 가드레일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-ind-spark-dc",
+      "name": "공장 바닥 금속 찌꺼기·그을음(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 바닥 금속 찌꺼기·그을음(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable industrial floor decal of weld scorch marks and metallic shavings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공장 바닥 금속 찌꺼기·그을음(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-vip-bed",
+      "name": "VIP 우주선 스위트 부유 킹 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "VIP 우주선 스위트 부유 킹 침대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Luxurious white-and-navy floating king bed with soft cyan base glow and crisp pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 우주선 스위트 부유 킹 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-sofa",
+      "name": "VIP 라운지 화이트 가죽 L자 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "VIP 라운지 화이트 가죽 L자 소파 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek luxury curved white leather spaceship sectional sofa with slate cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 라운지 화이트 가죽 L자 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-desk",
+      "name": "선장실 파노라마 집무 책상·의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선장실 파노라마 집무 책상·의자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Polished dark-slate executive starship desk with transparent holo-display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "선장실 파노라마 집무 책상·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-shelf",
+      "name": "VIP 선실 우주 유물·모형 전시 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "VIP 선실 우주 유물·모형 전시 서가 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Illuminated luxury recessed wall shelving holding miniature starship models and books.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 선실 우주 유물·모형 전시 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-bar",
+      "name": "VIP 스위트 미니 와인·음료 냉장 바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "VIP 스위트 미니 와인·음료 냉장 바 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Backlit glass luxury drink cabinet displaying frosted decanters and crystal glasses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 스위트 미니 와인·음료 냉장 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-bath",
+      "name": "스위트룸 원형 발광 자쿠지 욕조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스위트룸 원형 발광 자쿠지 욕조 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Modern sunken white circular spa tub filled with glowing turquoise warm water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "스위트룸 원형 발광 자쿠지 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-table",
+      "name": "VIP 다이닝룸 유리·크롬 4인 식탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "VIP 다이닝룸 유리·크롬 4인 식탁 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Upscale floating-glass dining table set with silver tableware and centerpiece light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 다이닝룸 유리·크롬 4인 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-lamp",
+      "name": "모던 곡선형 플로어 LED 스탠드 조명",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "모던 곡선형 플로어 LED 스탠드 조명 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Minimalist arching brushed-chrome floor lamp emitting soft warm-white glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "모던 곡선형 플로어 LED 스탠드 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-vip-art",
+      "name": "선실 벽면 성운 홀로그램 아트 액자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선실 벽면 성운 홀로그램 아트 액자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Frameless illuminated wall art panel depicting a swirling deep-space nebula.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "선실 벽면 성운 홀로그램 아트 액자"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-vip-rug-dc",
+      "name": "VIP 스위트 고급 기하학 카펫(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "VIP 스위트 고급 기하학 카펫(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable plush cream-and-slate modern geometric lounge carpet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "VIP 스위트 고급 기하학 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-apt-check",
+      "name": "우주 공항 탑승 수속 체크인 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 공항 탑승 수속 체크인 카운터 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Clean white-and-cyan spaceport check-in desk with baggage belt and overhead monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 공항 탑승 수속 체크인 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-seat",
+      "name": "우주 공항 대기실 4연석 크롬 의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 공항 대기실 4연석 크롬 의자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Row of four sleek curved navy-and-chrome departure lounge chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 공항 대기실 4연석 크롬 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-gate",
+      "name": "우주선 탑승구 자동 슬라이딩 게이트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우주선 탑승구 자동 슬라이딩 게이트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Illuminated glass-and-titanium boarding gate podium with flight number display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주선 탑승구 자동 슬라이딩 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-belt",
+      "name": "우주 공항 수하물 수취 컨베이어 벨트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 공항 수하물 수취 컨베이어 벨트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Slatted dark-rubber spaceport baggage carousel carrying metallic suitcases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 공항 수하물 수취 컨베이어 벨트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-duty",
+      "name": "우주 공항 면세점 유리 진열 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 공항 면세점 유리 진열 매대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Brightly lit spaceport boutique showcase displaying perfumes, models, and souvenirs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 공항 면세점 유리 진열 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-cafe",
+      "name": "터미널 셀프 스페이스 카페 바 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "터미널 셀프 스페이스 카페 바 테이블 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — High glossy white charging counter table with glowing USB pads and coffee cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "터미널 셀프 스페이스 카페 바 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-rope",
+      "name": "공항 대기열 크롬 차단봉·청색 벨트",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "공항 대기열 크롬 차단봉·청색 벨트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek stainless queue stanchions linked by crisp blue retractable barriers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공항 대기열 크롬 차단봉·청색 벨트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-map",
+      "name": "우주 공항 터미널 홀로그램 안내 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 공항 터미널 홀로그램 안내 기둥 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Tall illuminated cylindrical directory pylon displaying gate map and icons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 공항 터미널 홀로그램 안내 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-cart",
+      "name": "공항 수하물 카트 적재 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 수하물 카트 적재 거치대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Nested row of sleek aluminum spaceport luggage trolleys in a docking rail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공항 수하물 카트 적재 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-apt-path-dc",
+      "name": "공항 바닥 게이트 안내 발광 띠(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "공항 바닥 게이트 안내 발광 띠(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable crisp white-and-cyan floor guidance lane marking.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "공항 바닥 게이트 안내 발광 띠(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-gym-tread",
+      "name": "우주 정거장 반중력 러닝머신",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 정거장 반중력 러닝머신 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek white-and-cyan futuristic treadmill with glowing pace screen and safety rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 정거장 반중력 러닝머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-press",
+      "name": "무중력 근력 유지 전자기 웨이트 기구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무중력 근력 유지 전자기 웨이트 기구 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Compact pneumatic resistance exercise station with digital load screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "무중력 근력 유지 전자기 웨이트 기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-bike",
+      "name": "정거장 발전 연동 사이클 에르고미터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정거장 발전 연동 사이클 에르고미터 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Futuristic stationary exercise bike displaying energy output in bright cyan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "정거장 발전 연동 사이클 에르고미터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-rack",
+      "name": "크롬 덤벨·훈련 장비 보관 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "크롬 덤벨·훈련 장비 보관 선반 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Two-tier dark-metal gym rack lined with brushed titanium dumbbells and mats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "크롬 덤벨·훈련 장비 보관 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-locker",
+      "name": "피트니스 구역 스마트 지문 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "피트니스 구역 스마트 지문 사물함 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Clean white-and-blue crew gym lockers with glowing status numbers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "피트니스 구역 스마트 지문 사물함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-water",
+      "name": "전해질·냉수 자동 스포츠 급수기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "전해질·냉수 자동 스포츠 급수기 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Slim stainless hydration dispenser with backlit cyan refill alcove.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "전해질·냉수 자동 스포츠 급수기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-bench",
+      "name": "탈의실 슬림 티타늄 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "탈의실 슬림 티타늄 벤치 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Minimalist brushed-metal locker room bench with non-slip slate top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "탈의실 슬림 티타늄 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-mirror",
+      "name": "훈련실 자세 교정 스마트 전신 거울",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "훈련실 자세 교정 스마트 전신 거울 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Wide wall-mounted fitness mirror bordered with cool white LED lighting.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "훈련실 자세 교정 스마트 전신 거울"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-gym-box",
+      "name": "무중력 균형 훈련 자이로 링 기구",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "무중력 균형 훈련 자이로 링 기구 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Nested metallic gyroscope training rings mounted on an armored steel stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "무중력 균형 훈련 자이로 링 기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-gym-mat-dc",
+      "name": "헬스장 바닥 청색 쿠션 매트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "헬스장 바닥 청색 쿠션 매트(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable padded slate-blue exercise floor mat decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "헬스장 바닥 청색 쿠션 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-und-pipe",
+      "name": "하층 구역 녹슨 대형 배수 파이프 다발",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 구역 녹슨 대형 배수 파이프 다발 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Heavy weathered industrial utility conduits wrapped with patched clamps and valves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 구역 녹슨 대형 배수 파이프 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-comp",
+      "name": "정거장 폐기물 유압 압축 처리기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정거장 폐기물 유압 압축 처리기 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Gritty dark-steel trash compactor housing with warning stripes and crushed scrap bin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "정거장 폐기물 유압 압축 처리기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-scrap",
+      "name": "하층 고철·폐기 드론 부품 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 고철·폐기 드론 부품 더미 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Jumbled salvage pile of cracked hull plating, tangled cables, and broken bot shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 고철·폐기 드론 부품 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-gen",
+      "name": "하층 암시장 불법 개조 발전기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 암시장 불법 개조 발전기 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Patched dark-metal auxiliary generator trailing jury-rigged glowing cyan wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 암시장 불법 개조 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-bed",
+      "name": "하층 정비공 간이 접이식 야전 침상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 정비공 간이 접이식 야전 침상 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Spartan steel frame cot with worn grey blanket beside a battered toolbox.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 정비공 간이 접이식 야전 침상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-barrel",
+      "name": "하층 구역 드럼통 간이 난로·화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 구역 드럼통 간이 난로·화덕 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Perforated metal drum radiating warm amber electric-coil heat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 구역 드럼통 간이 난로·화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-vent",
+      "name": "하층 대형 증기 배출 격자 환기구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 대형 증기 배출 격자 환기구 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Heavy recessed steel floor exhaust vent puffing pale condensation mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 대형 증기 배출 격자 환기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-cage",
+      "name": "하층 장비 보관 철망 격리 우리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하층 장비 보관 철망 격리 우리 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Chain-link industrial security cage holding stacked alloy crates and canisters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 장비 보관 철망 격리 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-light",
+      "name": "하층 구역 철망 보호 작업등 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "하층 구역 철망 보호 작업등 기둥 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Rugged pole-mounted caged work lamp emitting bright industrial light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 구역 철망 보호 작업등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-und-pdl-dc",
+      "name": "하층 바닥 냉각수 누수 물웅덩이(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하층 바닥 냉각수 누수 물웅덩이(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable grimy metal floor decal with dark oil-and-coolant puddle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "하층 바닥 냉각수 누수 물웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-mus-ship",
+      "name": "우주선 황금 축소 모형 유리 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우주선 황금 축소 모형 유리 진열대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Illuminated museum pedestal showcasing a detailed silver starship scale model under glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주선 황금 축소 모형 유리 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-suit",
+      "name": "초창기 우주비행사 우주복 전시 케이스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "초창기 우주비행사 우주복 전시 케이스 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Tall glass display case spotlighting a vintage white-and-gold EVA space suit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "초창기 우주비행사 우주복 전시 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-meteor",
+      "name": "희귀 철운석·외계 암석 전시 좌대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "희귀 철운석·외계 암석 전시 좌대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Backlit museum stone pedestal holding a pitted metallic asteroid fragment.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "희귀 철운석·외계 암석 전시 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-holo",
+      "name": "인류 우주 개척사 홀로그램 연표 벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "인류 우주 개척사 홀로그램 연표 벽 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Wide glowing translucent blue museum timeline display panel.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "인류 우주 개척사 홀로그램 연표 벽"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-mus-relic",
+      "name": "외계 문명 유물 보안 유리 돔 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 문명 유물 보안 유리 돔 케이스 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Sleek dark pedestal with glass bell jar preserving a mysterious geometric alloy artifact.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "외계 문명 유물 보안 유리 돔 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-bench",
+      "name": "박물관 중앙 곡선형 관람 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "박물관 중앙 곡선형 관람 벤치 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Elegant white-and-slate gallery bench positioned for viewing exhibits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "박물관 중앙 곡선형 관람 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-pod",
+      "name": "디지털 도서관 1인 방음 열람 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "디지털 도서관 1인 방음 열람 부스 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Curved acoustic glass study cubicle with built-in desk and glowing holo-reader.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "디지털 도서관 1인 방음 열람 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-shelf",
+      "name": "우주 아카이브 발광 광디스크 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 아카이브 발광 광디스크 서가 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Futuristic archive shelf storing rows of glowing crystal data cartridges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "우주 아카이브 발광 광디스크 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-rope",
+      "name": "박물관 레이저 보호 경계 기둥",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "박물관 레이저 보호 경계 기둥 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Slim chrome gallery posts linked by a crisp thin cyan barrier beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "박물관 레이저 보호 경계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-mus-plq-dc",
+      "name": "기념관 바닥 금속 성좌 명판(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기념관 바닥 금속 성좌 명판(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable brushed-steel commemorative floor plaque engraved with star emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "기념관 바닥 금속 성좌 명판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-pir-map",
+      "name": "밀수꾼 성계 항로 해킹 작전 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀수꾼 성계 항로 해킹 작전 테이블 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Battered metal table projecting a flickering amber-and-cyan smuggling route map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "밀수꾼 성계 항로 해킹 작전 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-stash",
+      "name": "위장 방수포 덮인 밀수 화물 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "위장 방수포 덮인 밀수 화물 더미 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Stacked illicit cargo cases half-draped in weathered dark-slate tarp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "위장 방수포 덮인 밀수 화물 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-rig",
+      "name": "불법 암호 해독 멀티 서버 크래킹 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불법 암호 해독 멀티 서버 크래킹 랙 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Makeshift open-frame computer tower tangled with glowing amber and blue jumper cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "불법 암호 해독 멀티 서버 크래킹 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-safe",
+      "name": "강탈한 은하 크레딧 장갑 금고함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강탈한 은하 크레딧 장갑 금고함 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Scratched heavy titanium lockbox pried open revealing glowing credit chips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "강탈한 은하 크레딧 장갑 금고함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-bar",
+      "name": "아지트 간이 철판 술집 바 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아지트 간이 철판 술집 바 카운터 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Welded scrap-metal hideout bar lined with mismatched neon bottles and mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "아지트 간이 철판 술집 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-gun",
+      "name": "개조 중화기·블래스터 벽면 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "개조 중화기·블래스터 벽면 거치대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Rugged pegboard wall rack hung with modified futuristic blasters and scopes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "개조 중화기·블래스터 벽면 거치대"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-pir-drone",
+      "name": "해킹 개조 전투 드론 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해킹 개조 전투 드론 작업대 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Cluttered bench with a repainted combat drone fitted with extra sensor pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "해킹 개조 전투 드론 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-chair",
+      "name": "폐기 우주선 조종석 개조 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐기 우주선 조종석 개조 안락의자 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Salvaged pilot ejection seat bolted to a scrap steel swivel base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "폐기 우주선 조종석 개조 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-crate",
+      "name": "암시장 무표식 은닉 무기 컨테이너",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "암시장 무표식 은닉 무기 컨테이너 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Long low matte-dark smuggler weapons case with twin glowing red latches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "암시장 무표식 은닉 무기 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-pir-mark-dc",
+      "name": "아지트 바닥 스프레이 해골 표식(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아지트 바닥 스프레이 해골 표식(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable stenciled cyan-and-white outlaw faction emblem on metal decking.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "아지트 바닥 스프레이 해골 표식(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w03-emg-pod",
+      "name": "비상 탈출 포드 탑승 캡슐 (열림)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 탈출 포드 탑승 캡슐 (열림) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Orange-and-white armored orbital lifeboat pod with open hatch and glowing interior.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "비상 탈출 포드 탑승 캡슐 (열림)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-med",
+      "name": "비상 재난 구호품·산소 보급 팔레트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 재난 구호품·산소 보급 팔레트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — White-and-crimson emergency relief crates with medical cross and oxygen canisters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "비상 재난 구호품·산소 보급 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-bar",
+      "name": "격리 구역 이동식 방역 에어록 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "격리 구역 이동식 방역 에어록 텐트 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Modular yellow-and-white pressurized quarantine tunnel tent with warning light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "격리 구역 이동식 방역 에어록 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-cone",
+      "name": "정비·위험 구역 발광 안전 삼각콘",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "정비·위험 구역 발광 안전 삼각콘 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Pair of futuristic glowing amber-striped holographic safety bollards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "정비·위험 구역 발광 안전 삼각콘"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-spark",
+      "name": "파손되어 스파크 튀는 벽면 전력반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파손되어 스파크 튀는 벽면 전력반 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Cracked hull electrical panel emitting bright cyan-and-white electrical arcs.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "파손되어 스파크 튀는 벽면 전력반"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w03-emg-debris",
+      "name": "폭발로 찢겨진 선체 장갑 파편 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폭발로 찢겨진 선체 장갑 파편 더미 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Twisted scorched titanium bulkhead plates and broken conduit pipes on deck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "폭발로 찢겨진 선체 장갑 파편 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-flare",
+      "name": "비상 조명 삼각대·배터리 팩",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 조명 삼각대·배터리 팩 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Portable tripod emergency worklight casting intense cool-white beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "비상 조명 삼각대·배터리 팩"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-kit",
+      "name": "선체 파손 응급 밀봉 폼·공구 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선체 파손 응급 밀봉 폼·공구 케이스 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Bright orange waterproof hull-breach repair kit with sealant canisters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "선체 파손 응급 밀봉 폼·공구 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-sign",
+      "name": "비상 대피로 발광 이동식 안내판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 대피로 발광 이동식 안내판 (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Folding backlit safety A-frame board displaying glowing green exit chevron.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "비상 대피로 발광 이동식 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w03-emg-crk-dc",
+      "name": "선체 바닥 충격 균열·그을음(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선체 바닥 충격 균열·그을음(바닥) (SF 정거장 · 궤도광장·산업구역·시민생활·우주공항) — Walkable deck damage decal showing buckled plating and dark blast scorch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf03_orbital_plaza_industry",
+        "궤도광장",
+        "산업구역",
+        "시민생활",
+        "우주공항",
+        "선체 바닥 충격 균열·그을음(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

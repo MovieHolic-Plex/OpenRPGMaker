@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "sf_station",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 1832,
+  "packs": [
+    {
+      "category": "sf01_bridge_medbay_lab",
+      "packId": "world-obj-sf-station-sf01",
+      "nameKo": "함교·지휘실·의료실·생체연구소",
+      "sprites": 100,
+      "tiles": 558,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "distDir": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/dist-pack"
+    },
+    {
+      "category": "sf02_hangar_cargo_outpost",
+      "packId": "world-obj-sf-station-sf02",
+      "nameKo": "격납고·화물베이·메카·행성전초기지",
+      "sprites": 100,
+      "tiles": 666,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "distDir": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/dist-pack"
+    },
+    {
+      "category": "sf03_orbital_plaza_industry",
+      "packId": "world-obj-sf-station-sf03",
+      "nameKo": "궤도광장·산업구역·시민생활·우주공항",
+      "sprites": 100,
+      "tiles": 608,
+      "sheetSize": [
+        384,
+        416
+      ],
+      "distDir": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/dist-pack"
+    }
+  ]
+}
