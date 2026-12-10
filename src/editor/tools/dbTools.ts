@@ -902,9 +902,14 @@ const skillRecordSchema = objectSchema({
 const equipmentRecordSchema = objectSchema({
   battleMotionStyle: {type:"string",enum:[...CHARACTER_MOTION_STYLES]},
   actionWeapon: objectSchema({
+    archetype: { type: "string", enum: ["sword", "spear", "dagger", "heavy", "ranged"] },
     swingRange: integerSchema("스윙 부채꼴 거리(타일, 생략 = 시스템 기본 1)"),
     swingCooldownMs: integerSchema("스윙 쿨다운 ms(생략 = 시스템 기본)"),
     swingDamageBonus: integerSchema("스윙 피해 가산(생략 = 0)"),
+    finisherMultiplier: { type: "number", description: "콤보 막타 피해 배율(1.0~3.5)" },
+    knockbackScale: { type: "number", description: "무기별 넉백 강도 배율(0~2.5)" },
+    poiseDamage: integerSchema("보스 체간 1타 감쇄량(1~200)"),
+    visualScale: { type: "number", description: "분리형 무기 비주얼 크기 배율(0.5~2.0)" },
   }, "실시간 액션 전투에서 이 무기로 휘두를 때의 값. 턴제 전투에는 쓰이지 않는다"),
   id: stringSchema(),
   name: stringSchema(),

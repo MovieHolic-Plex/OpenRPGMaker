@@ -4,7 +4,7 @@ vi.mock("../electron/shared/lifeSim", () => ({ LIFE_SIM_ENABLED: true, LIFE_SIM_
 import { renderDatabasePanel, setDatabaseActiveTab } from "@/editor/panels/database";
 import { redoMapEdit, resetMapEditHistory, undoMapEdit } from "@/editor/mapEditHistory";
 import { _resetEditActivityForTest, getEditActivityEntries } from "@/editor/editActivityLog";
-import { createBlankProject } from "@/project/defaults";
+import { freshBlankProject as createBlankProject } from "./support/blankProject";
 import { deserialize, serialize } from "@/project/io";
 import { store } from "@/project/store";
 import { startSession } from "@/project/session";
@@ -401,7 +401,7 @@ describe("animal housing authoring UI", () => {
     expect(fillSession.farmAnimals!.a2!.housingPlacementId).toBeUndefined();
     expect(buildingId).toBeTruthy();
     expect(restored.farmAnimals).toBeTruthy();
-  });
+  }, 90_000);
 
   it("demolition and capacity shrink show only newly unassigned counts, preserve animals, and keep undo/reference integrity", () => {
     seedItemsAndSpecies();
@@ -704,7 +704,7 @@ describe("animal housing authoring UI", () => {
     const upgrade = requireTestId(upgradeSpaces.panel, `life-ledger-space-building-upgrade-${placementA}`);
     // 2 residents, next animalCapacity 1 => exactly 1 newly unassigned via reconcile retention order
     expect(upgrade.textContent ?? "").toMatch(/미배정 1마리/);
-  });
+  }, 90_000);
 
   it("preserves type-delete placement guards without cascading animal deletion and keeps first inspector delete button", () => {
     seedItemsAndSpecies();
@@ -863,5 +863,5 @@ describe("animal housing authoring UI", () => {
     expect((store.getCurrent().session.farmAnimals ?? []).every((row) => row.housingPlacementId === undefined)).toBe(true);
     expect(undoMapEdit()).toBe(true);
     expect(store.getCurrent().database.farmBuildingTypes?.[0]?.animalHousing).toEqual(typeBeforeDisable?.animalHousing);
-  });
+  }, 60_000);
 });

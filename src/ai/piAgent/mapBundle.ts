@@ -527,17 +527,79 @@ function carryStartPosition(merged: Project, started: Project, result: Project, 
  * 설정의 수정·삭제라 옮기지 않는다. 제목·장르·해상도처럼 맵이 기대지 않는 게임 전체 설정은 여기에 넣지 않는다.
  */
 // peopleChipLock: 처음 놓은 NPC 가 정하는 사람 칩 계열 잠금 — 영역 턴이 상점 주인을 놓으면 생긴다(regionPlaceTools).
-const CARRIED_SYSTEM_FEATURES = ["timeSystem", "peopleChipLock"] as const;
+// actionCombat · fieldCommand: 맵 워커가 해당 맵을 실시간 액션·현장 커맨드 전투로 켤 때 전역 엔진 스위치가 함께 켜져야 죽은 데이터가 되지 않는다.
+const CARRIED_SYSTEM_FEATURES = ["timeSystem", "peopleChipLock", "actionCombat", "fieldCommand"] as const;
 
 function carryEnabledSystemFeatures(merged: Project, started: Project, result: Project, conflicts: Set<string>): void {
   for (const key of CARRIED_SYSTEM_FEATURES) {
     const enabled = result.system[key];
-    if (enabled === undefined || started.system[key] !== undefined) continue;
+    if (enabled === undefined) continue;
+    const prev = started.system[key];
+    if (key === "actionCombat" || key === "fieldCommand") {
+      const wasOn = prev !== undefined && (prev as { readonly enabled?: boolean }).enabled === true;
+      const nowOn = (enabled as { readonly enabled?: boolean }).enabled === true;
+      if (wasOn || !nowOn) continue;
+    } else if (prev !== undefined) {
+      continue;
+    }
     const current = merged.system[key];
     if (current !== undefined && same(current, enabled)) continue;
     // 앞선 결과가 다르게 켰다 — 같은 맵을 두 결과가 주장할 때처럼 뒤의 것이 이기고 알린다.
-    if (current !== undefined) conflicts.add(`system.${key}`);
+    if (current !== undefined && (key !== "actionCombat" && key !== "fieldCommand" || (current as { readonly enabled?: boolean }).enabled === true)) {
+      conflicts.add(`system.${key}`);
+    }
     merged.system = { ...merged.system, [key]: clone(enabled) };
+  }
+}
+
+/** 맵 워커가 set_factions 로 새로 등록한 진영 정의·태도 관계를 함께 옮긴다(기존 진영·관계 수정은 범위 밖). */
+function carryCreatedFactions(merged: Project, started: Project, result: Project): void {
+  if (!result.factions) return;
+  const relKey = (rel: { readonly a: string; readonly b: string }): string => `${rel.a}\u0000${rel.b}`;
+  const target = merged.factions ?? { defs: [], relations: [] };
+  const defs = createdById(started.factions?.defs ?? [], result.factions.defs ?? [], target.defs ?? []);
+  const knownRel = new Set([...(started.factions?.relations ?? []), ...(target.relations ?? [])].map(relKey));
+  const addedRel = (result.factions.relations ?? []).filter((rel) => !knownRel.has(relKey(rel)));
+  if (defs === (target.defs ?? []) && addedRel.length === 0) return;
+  merged.factions = {
+    ...target,
+    defs: [...defs],
+    relations: [...(target.relations ?? []), ...clone(addedRel)],
+  };
+}
+
+/** 묶음 맵의 fieldSpawns · actionEnemy 가 참조하는 기존 적 레코드에 새로 입힌 전투 프로필(actionProfile·fieldBoss·factionId)을 보존한다. */
+function carryBundleEnemyProfiles(merged: Project, started: Project, result: Project, bundle: ReadonlySet<string>): void {
+  const referencedEnemies = new Set<string>();
+  const troopMap = new Map(result.database.troops.map((t) => [t.id, t]));
+  for (const mapId of bundle) {
+    const map = result.maps?.[mapId];
+    if (!map) continue;
+    for (const sp of map.fieldSpawns ?? []) {
+      const troop = troopMap.get(sp.troopId);
+      for (const m of troop?.members ?? []) referencedEnemies.add(m.enemyId);
+      for (const eid of troop?.enemyIds ?? []) referencedEnemies.add(eid);
+    }
+    for (const ev of map.events ?? []) {
+      for (const p of ev.pages ?? []) {
+        if (p.actionEnemy?.enemyId) referencedEnemies.add(p.actionEnemy.enemyId);
+      }
+    }
+  }
+  if (referencedEnemies.size === 0) return;
+  const startedById = new Map(started.database.enemies.map((e) => [e.id, e]));
+  const resultById = new Map(result.database.enemies.map((e) => [e.id, e]));
+  let updated = false;
+  const nextEnemies = merged.database.enemies.map((cur) => {
+    if (!referencedEnemies.has(cur.id)) return cur;
+    const startItem = startedById.get(cur.id);
+    const resItem = resultById.get(cur.id);
+    if (!startItem || !resItem || same(resItem, startItem) || !same(cur, startItem)) return cur;
+    updated = true;
+    return clone(resItem);
+  });
+  if (updated) {
+    merged.database = { ...merged.database, enemies: nextEnemies };
   }
 }
 
@@ -647,7 +709,7 @@ function carryCreatedEntries(
     }
     for (const sysKey of [
       "titleScreen", "startActorIds", "startingGold", "currency", "bgm", "companions", "timeSystem", "peopleChipLock",
-      "opening", "gameOver", "fieldHud", "fieldMenu", "seCues", "dialogue", "battle", "factions", "actionCombat",
+      "opening", "gameOver", "fieldHud", "fieldMenu", "seCues", "dialogue", "battle", "actionCombat", "fieldCommand",
     ] as const) {
       const sv = (started.system as unknown as Record<string, unknown>)[sysKey];
       const rv = (result.system as unknown as Record<string, unknown>)[sysKey];
@@ -656,7 +718,7 @@ function carryCreatedEntries(
         merged.system = { ...merged.system, [sysKey]: clone(rv) };
       }
     }
-    for (const topKey of ["meta", "worldCanon", "characters", "dialogueDesk"] as const) {
+    for (const topKey of ["meta", "worldCanon", "characters", "dialogueDesk", "factions"] as const) {
       const sv = (started as unknown as Record<string, unknown>)[topKey];
       const rv = (result as unknown as Record<string, unknown>)[topKey];
       const tv = (merged as unknown as Record<string, unknown>)[topKey];
@@ -667,6 +729,7 @@ function carryCreatedEntries(
   }
   merged.database = createdDatabaseEntries(started.database, result.database, merged.database, allowRegionGlobals);
   carryEnabledSystemFeatures(merged, started, result, conflicts);
+  carryCreatedFactions(merged, started, result);
   carryCreatedWorld(merged, started, result);
   carryCreatedWorldGraph(merged, started, result);
   return graftRemaps;
@@ -771,6 +834,7 @@ export function mergeMapBundles(
     }
     carryStartPosition(merged, started, result.project, bundle);
     carryBundleVehicles(merged, started, result.project, bundle);
+    carryBundleEnemyProfiles(merged, started, result.project, bundle);
     carryReturnDoors(merged, started, result.project, bundle);
     if (merged.mapTree) {
       for (const id of result.mapIds) replaceOrAttachSubtree(merged.mapTree, started.mapTree, result.project.mapTree, id);

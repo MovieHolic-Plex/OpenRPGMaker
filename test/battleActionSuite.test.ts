@@ -5,7 +5,7 @@ import { computeContactDamage, computeSwingDamage } from "@/battle/action/combat
 import { isolateTimers } from "./mergedTeardown";
 import { ATTACK_BUFFER_LIFETIME_MS, bufferAttackPress, createAttackBuffer, tickAttackBuffer } from "@/battle/action/attackWindow";
 import { resolveDodgeStep, tickDodgeIframes } from "@/battle/action/dodge";
-import { normalizeActionCombatConfig, resolveActionCombatConfig, resolveRuntimeEnemyActionProfile, DEFAULT_DODGE_IFRAMES_MS, DEFAULT_DODGE_STAMINA_COST, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, normalizeEnemyActionProfile, normalizeEnemyActionAttack } from "@/project/actionCombat";
+import { normalizeActionCombatConfig, resolveActionCombatConfig, resolveRuntimeEnemyActionProfile, DEFAULT_DODGE_IFRAMES_MS, DEFAULT_DODGE_STAMINA_COST, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, normalizeEnemyActionProfile, normalizeEnemyActionAttack, applyActionFeelPreset, detectActionFeelPreset, normalizeActionWeaponProfile } from "@/project/actionCombat";
 import { createBlankProject } from "@/project/defaults";
 import { guardedDamage, resolveGuardStep } from "@/battle/action/guard";
 import { RuntimeKeyHoldTracker } from "@/player/input";
@@ -1806,6 +1806,61 @@ describe("hitbox", () => {
         stats: { maxHp: 9999, maxMp: 0, attack: 0, defense: 0, mind: 0, agility: 1 },
       });
       expect(dummyTarget).toEqual({});
+    });
+
+    it("applies and detects feel presets, custom parry windows, and per-weapon tuning overrides", () => {
+      const project = createBlankProject();
+      const map = project.maps[project.startMapId]!;
+      map.actionCombat = true;
+
+      project.system.actionCombat = applyActionFeelPreset(project.system.actionCombat, "arcade");
+      const arcade = resolveActionCombatConfig(project, map)!;
+      expect(arcade.feelPreset).toBe("arcade");
+      expect(arcade.hitstopMs).toBe(35);
+      expect(arcade.parryWindowMs).toBe(210);
+      expect(detectActionFeelPreset(arcade)).toBe("arcade");
+
+      project.system.actionCombat = applyActionFeelPreset(project.system.actionCombat, "heavy");
+      const heavy = resolveActionCombatConfig(project, map)!;
+      expect(heavy.feelPreset).toBe("heavy");
+      expect(heavy.hitstopMs).toBe(120);
+      expect(heavy.counterMultiplier).toBe(1.9);
+
+      project.system.actionCombat = applyActionFeelPreset(project.system.actionCombat, "standard");
+      expect(project.system.actionCombat.feelPreset).toBeUndefined();
+      const standard = resolveActionCombatConfig(project, map)!;
+      expect(standard.feelPreset).toBe("standard");
+
+      // Custom 220ms parry window turns a 190ms guard hold into a parry (default 145ms would only guard)
+      const wideParry = evaluateActionDefense({
+        incomingDamage: 20,
+        guarding: true,
+        guardHeldMs: 190,
+        guardDamageFn: (damage) => Math.floor(damage * 0.5),
+        dodgeIframesMs: 0,
+        dodgeTotalMs: 300,
+        stamina: 40,
+        staminaMax: 100,
+        parryWindowMs: 220,
+      });
+      expect(wideParry.kind).toBe("parry");
+
+      const weapon = normalizeActionWeaponProfile({
+        archetype: "heavy",
+        swingRange: 2,
+        finisherMultiplier: 1.85,
+        knockbackScale: 1.6,
+        poiseDamage: 30,
+        visualScale: 1.25,
+      });
+      expect(weapon).toEqual({
+        archetype: "heavy",
+        swingRange: 2,
+        finisherMultiplier: 1.85,
+        knockbackScale: 1.6,
+        poiseDamage: 30,
+        visualScale: 1.25,
+      });
     });
   });
 });

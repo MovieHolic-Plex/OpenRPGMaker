@@ -1,0 +1,977 @@
+/* ============================================================================
+   전투 스튜디오 (Combat Studio) — 자료집(Database Studio) --db-studio-* 시각 규격 통합 시트
+   - 면 구성: 헤더·좌측 레일·목록 창·우측 인스펙터는 흰 면(--db-studio-surface),
+     본문 바탕은 옅은 청회색(--db-studio-canvas), 카드는 흰 면 + 헤어라인 테두리.
+   - 선택 행: 옅은 액센트 칸(--db-studio-accent-soft) + 진한 액센트 글자(--db-studio-accent-text).
+     무지개 왼쪽 막대·시네마 다크 크롬 금지.
+   - 예산 규율: hex 리터럴 0건, !important 0건, 미정의 커스텀 프로퍼티 0건.
+   ========================================================================= */
+
+.db-cs-modal-backdrop,
+.db-cs-modal-backdrop.database-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: var(--bg-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.db-cs-modal-window,
+.db-cs-modal-backdrop .db-cs-modal-window.database-modal-window {
+  --db2-control-h: 32px;
+  --db2-radius-control: 8px;
+  --db2-radius-card: 10px;
+  --db2-label-col: minmax(min(96px, 38%), max-content);
+  --db2-accent-tint: color-mix(in srgb, var(--db-studio-accent) 9%, transparent);
+  --db2-accent-ring: color-mix(in srgb, var(--db-studio-accent) 24%, transparent);
+  --db2-danger-tint: color-mix(in srgb, var(--db-studio-danger) 10%, transparent);
+  --db2-hairline: var(--db-studio-border-subtle);
+  width: min(1628px, calc(100vw - 24px));
+  height: min(900px, calc(100vh - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  background: var(--db-studio-canvas);
+  color: var(--db-studio-text-1);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--radius-4);
+  box-shadow: var(--db-studio-shadow-pop);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-ui);
+}
+
+.db-cs-modal-window.is-maximized,
+.db-cs-modal-backdrop .db-cs-modal-window.database-modal-window.is-maximized {
+  width: calc(100vw - 8px);
+  height: calc(100vh - 8px);
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - 8px);
+}
+
+/* ── 1. 헤더 (자료집 .database-modal-header 44px 밝은 크롬과 1:1 일치) ── */
+
+.db-cs-topbar {
+  height: 44px;
+  min-height: 44px;
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-1);
+  border-bottom: 1px solid var(--db-studio-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 0 16px;
+  flex-shrink: 0;
+}
+
+.db-cs-topbar-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.db-cs-brand-title {
+  margin: 0;
+  font: 700 15px/1.3 var(--font-ui);
+  color: var(--db-studio-text-1);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-cs-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--db-studio-border-default);
+  font: 500 12.5px/1.3 var(--font-ui);
+  color: var(--db-studio-text-3);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.db-cs-crumb-group {
+  color: var(--db-studio-text-3);
+}
+
+.db-cs-crumb-sep {
+  opacity: 0.7;
+}
+
+.db-cs-crumb-tab {
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-cs-mode-chip {
+  background: var(--db-studio-inset);
+  border: 1px solid var(--db-studio-border-default);
+  color: var(--db-studio-text-2);
+  font: 600 11.5px/1.25 var(--font-ui);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.db-cs-topbar-trail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.db-cs-save-pill {
+  background: var(--db-studio-success-muted);
+  color: var(--db-studio-success);
+  border: 1px solid color-mix(in srgb, var(--db-studio-success) 22%, transparent);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  font: 600 11.5px/1.3 var(--font-ui);
+  white-space: nowrap;
+}
+
+.db-cs-bridge-btn {
+  appearance: none;
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-2);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-control);
+  height: 30px;
+  padding: 0 10px 0 8px;
+  font: 600 12px/1.25 var(--font-ui);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.db-cs-bridge-btn:hover {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-btn-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--db-studio-accent);
+  flex-shrink: 0;
+}
+
+.db-cs-win-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--db2-radius-control);
+  border: 0;
+  background: transparent;
+  color: var(--db-studio-text-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.db-cs-win-btn:hover {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-win-btn.is-close:hover {
+  background: var(--db2-danger-tint);
+  color: var(--db-studio-danger);
+}
+
+.db-cs-svg-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── 2. 좌측 통합 레일 (자료집 .db-tabs 196px 흰 면 + 24px 둥근 아이콘 칩과 동일) ── */
+
+.db-cs-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.db-cs-rail {
+  background: var(--db-studio-surface);
+  border-right: 1px solid var(--db-studio-border-default);
+  padding: 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--db-studio-border-default) transparent;
+}
+
+.db-cs-rail-group-label {
+  font: 600 11.5px/1.35 var(--font-ui);
+  color: var(--db-studio-text-3);
+  padding: 8px 8px 3px;
+}
+
+.db-cs-rail-group-label ~ .db-cs-rail-group-label {
+  border-top: 1px solid var(--db-studio-border-subtle);
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.db-cs-rail-btn {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  color: var(--db-studio-text-2);
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: 500 13px/1.4 var(--font-ui);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  min-height: 32px;
+}
+
+.db-cs-rail-btn:hover {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-rail-btn.is-active {
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+  font-weight: 600;
+}
+
+.db-cs-rail-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--db-studio-text-3) 18%, var(--db-studio-inset));
+  color: var(--db-studio-text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-cs-rail-btn.is-active .db-cs-rail-icon {
+  background: var(--db-studio-accent);
+  color: var(--db-studio-on-accent);
+}
+
+.db-cs-rail-svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.db-cs-rail-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-cs-rail-tag {
+  font: 500 11.5px/1.2 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--db-studio-text-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-cs-rail-btn.is-active .db-cs-rail-tag {
+  color: var(--db-studio-accent-text);
+  font-weight: 600;
+}
+
+.db-cs-rail-summary {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.db-cs-rail-summary-kicker {
+  font: 500 11.5px/1.35 var(--font-ui);
+  color: var(--db-studio-text-3);
+}
+
+.db-cs-rail-summary-main {
+  font: 700 13px/1.35 var(--font-ui);
+  color: var(--db-studio-text-1);
+}
+
+/* ── 3. 본문 캔버스 & 흰 묶음 카드 (자료집 studio-refresh 면 구성과 일치) ── */
+
+.db-cs-main,
+.db-cs-modal-backdrop .db-cs-modal-window .db-cs-main.database-modal-body {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+  background: var(--db-studio-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-cs-main.is-bleed,
+.db-cs-modal-backdrop .db-cs-modal-window .db-cs-main.database-modal-body.is-bleed {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.db-cs-card {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.db-cs-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-cs-card-title {
+  margin: 0;
+  font: 700 14px/1.35 var(--font-ui);
+  color: var(--db-studio-text-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-cs-card-sub {
+  margin: 2px 0 0;
+  font: 400 12px/1.45 var(--font-ui);
+  color: var(--db-studio-text-3);
+}
+
+.db-cs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font: 500 11.5px/1.4 var(--font-ui);
+  white-space: nowrap;
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-3);
+  border: 1px solid var(--db-studio-border-subtle);
+}
+
+.db-cs-badge.is-accent {
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+  border-color: var(--db-studio-accent-border);
+  font-weight: 600;
+}
+
+.db-cs-badge.is-ok {
+  background: var(--db-studio-success-muted);
+  color: var(--db-studio-success);
+  border-color: color-mix(in srgb, var(--db-studio-success) 20%, transparent);
+  font-weight: 600;
+}
+
+.db-cs-badge.is-warn {
+  background: color-mix(in srgb, var(--db-studio-warning) 10%, transparent);
+  color: var(--db-studio-warning);
+  border-color: color-mix(in srgb, var(--db-studio-warning) 22%, transparent);
+  font-weight: 600;
+}
+
+.db-cs-badge.is-danger {
+  background: var(--db2-danger-tint);
+  color: var(--db-studio-danger);
+  border-color: color-mix(in srgb, var(--db-studio-danger) 22%, transparent);
+  font-weight: 600;
+}
+
+/* ── 4. 엔진 카드 · 보조 모듈 · 테이블 ── */
+
+.db-cs-engine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.db-cs-engine-card {
+  appearance: none;
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-engine-card:hover {
+  border-color: var(--db-studio-accent-border);
+}
+
+.db-cs-engine-card.is-selected {
+  background: color-mix(in srgb, var(--db-studio-accent) 4%, var(--db-studio-surface));
+  border: 2px solid var(--db-studio-accent);
+  padding: 9px;
+}
+
+.db-cs-engine-card > .db-cs-badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+  margin-top: auto;
+}
+
+.db-cs-engine-card-title {
+  font: 700 13.5px/1.35 var(--font-ui);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.db-cs-engine-card-title .db-cs-badge {
+  flex-shrink: 0;
+}
+
+.db-cs-engine-card-desc {
+  margin: 0;
+  font: 400 12px/1.45 var(--font-ui);
+  color: var(--db-studio-text-2);
+}
+
+.db-cs-addon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.db-cs-addon-card {
+  background: var(--db-studio-inset);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 11px 13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.db-cs-addon-card > label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-cs-addon-card.is-on {
+  background: var(--db-studio-surface);
+  border-color: var(--db-studio-accent-border);
+}
+
+.db-cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 13px/1.4 var(--font-ui);
+}
+
+.db-cs-table th,
+.db-cs-table td {
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.db-cs-table th {
+  background: var(--db-studio-inset);
+  font: 600 12px/1.35 var(--font-ui);
+  color: var(--db-studio-text-2);
+}
+
+.db-cs-btn {
+  appearance: none;
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-1);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-control);
+  padding: 5px 11px;
+  font: 600 12px/1.3 var(--font-ui);
+  cursor: pointer;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.db-cs-btn:hover {
+  background: var(--db-studio-inset);
+  border-color: var(--db-studio-border-strong);
+}
+
+.db-cs-btn.is-primary {
+  background: var(--db-studio-accent);
+  color: var(--db-studio-on-accent);
+  border-color: var(--db-studio-accent);
+}
+
+.db-cs-btn.is-primary:hover {
+  background: var(--db-studio-accent-hover);
+}
+
+/* ── 5. 3열 마스터-디테일 공방 (흰 목록 기둥 + 청회색 바탕 흰 카드 + 흰 인스펙터) ── */
+
+.db-cs-three-pane {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 296px;
+  min-height: 0;
+  width: 100%;
+  background: var(--db-studio-canvas);
+}
+
+.db-cs-pane-list {
+  border-right: 1px solid var(--db-studio-border-subtle);
+  background: var(--db-studio-surface);
+  padding: 10px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--db-studio-border-default) transparent;
+}
+
+.db-cs-pane-list > .db-cs-card-sub {
+  padding: 4px 6px 6px;
+}
+
+.db-cs-pane-center {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  background: var(--db-studio-canvas);
+}
+
+.db-cs-pane-right {
+  border-left: 1px solid var(--db-studio-border-subtle);
+  background: var(--db-studio-surface);
+  padding: 14px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--db-studio-border-default) transparent;
+}
+
+.db-cs-pane-right-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  font: 700 13px/1.35 var(--font-ui);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--db-studio-inset);
+  border: 1px solid var(--db-studio-border-subtle);
+  padding: 2px;
+  border-radius: var(--db2-radius-control);
+  gap: 2px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.db-cs-seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--db-studio-text-2);
+  font: 600 12px/1.3 var(--font-ui);
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.db-cs-seg button.is-active {
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-1);
+  box-shadow: var(--db-studio-shadow);
+}
+
+/* 레코드 목록 행 — 자료집 record-list-modern.css 와 동일하게 테두리 없는 평면 행 */
+.db-cs-roster-item {
+  appearance: none;
+  width: 100%;
+  flex-shrink: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-roster-item:hover {
+  background: var(--db-studio-inset);
+}
+
+.db-cs-roster-item.is-active {
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+}
+
+.db-cs-roster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.db-cs-roster-name {
+  font: 500 13px/1.35 var(--font-ui);
+  color: var(--db-studio-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-cs-roster-item.is-active .db-cs-roster-name {
+  font-weight: 600;
+  color: var(--db-studio-accent-text);
+}
+
+.db-cs-roster-sub {
+  font: 400 11.5px/1.35 var(--font-ui);
+  color: var(--db-studio-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-cs-roster-item.is-active .db-cs-roster-sub {
+  color: var(--db-studio-accent-text);
+}
+
+/* 미리보기 카드 — 자료집 「실시간 액션 전장 미리보기」와 동일하게 흰 카드 위 게임 캔버스 배치 */
+.db-cs-dark-stage {
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-1);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.db-cs-dark-stage .db-cs-slider-head strong {
+  color: var(--db-studio-text-1);
+  font: 700 13.5px/1.35 var(--font-ui);
+}
+
+/* 프레임 타임라인 — 신호등 원색 대신 자료집 인디고·슬레이트 톤온톤 팔레트 */
+.db-cs-frame-bar {
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--db-studio-border-default);
+  overflow: hidden;
+  display: flex;
+  font: 600 11.5px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-cs-frame-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 5px;
+}
+
+.db-cs-frame-seg + .db-cs-frame-seg {
+  border-left: 1px solid var(--db-studio-border-subtle);
+}
+
+.db-cs-frame-seg.is-windup {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-2);
+}
+
+.db-cs-frame-seg.is-hit {
+  background: var(--db-studio-accent);
+  color: var(--db-studio-on-accent);
+}
+
+.db-cs-frame-seg.is-parry {
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+}
+
+.db-cs-frame-seg.is-recover {
+  background: color-mix(in srgb, var(--db-studio-text-3) 14%, var(--db-studio-inset));
+  color: var(--db-studio-text-2);
+}
+
+.db-cs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.db-cs-pane-right .db-cs-form-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.db-cs-form-grid > * {
+  min-width: 0;
+}
+
+.db-cs-modal-backdrop .db-cs-modal-window .db-cs-main.database-modal-body .db-cs-form-grid .db-number-stepper {
+  width: 100%;
+  min-width: 0;
+  background: var(--db-studio-surface);
+  border-color: var(--db-studio-border-default);
+}
+
+.db-cs-modal-backdrop .db-cs-modal-window .db-cs-main.database-modal-body .db-cs-form-grid .db-number-stepper > input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+
+.db-cs-modal-backdrop .db-cs-modal-window .db-cs-main.database-modal-body .db-cs-form-grid select {
+  background-color: var(--db-studio-surface);
+  border-color: var(--db-studio-border-default);
+}
+
+/* 슬라이더 행 — 중첩 회색 상자 대신 자료집 스타일 헤어라인 구분 행 */
+.db-cs-slider-row {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--db-studio-border-subtle);
+  border-radius: 0;
+  padding: 9px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.db-cs-pane-right .db-field + .db-cs-slider-row {
+  margin-top: 4px;
+}
+
+.db-cs-card .db-cs-slider-row {
+  background: var(--db-studio-inset);
+  border: 1px solid var(--db-studio-border-subtle);
+  border-radius: var(--db2-radius-control);
+  padding: 10px 12px;
+}
+
+.db-cs-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 12.5px/1.35 var(--font-ui);
+  color: var(--db-studio-text-2);
+}
+
+.db-cs-slider-head strong {
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-cs-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--db-studio-accent);
+  margin: 0;
+}
+
+/* 토글 스위치를 자료집 블루 액센트 34x18 알약으로 통일 (초록 스위치 및 늘어진 칸 제거) */
+.db-cs-modal-backdrop .db-cs-modal-window .db-toggle-switch {
+  justify-self: end;
+}
+
+.db-cs-modal-backdrop .db-cs-modal-window .db-toggle-input:checked {
+  background: var(--db-studio-accent);
+  border-color: var(--db-studio-accent);
+}
+
+.db-cs-pane-right .db-field {
+  border-top: 1px solid var(--db-studio-border-subtle);
+  padding-top: 8px;
+  margin-top: 2px;
+}
+
+/* Database <-> Combat Studio inline jump banner */
+.db-cs-db-jump-banner {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--db2-radius-card);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.db-cs-db-jump-text {
+  font: 400 12px/1.4 var(--font-ui);
+  color: var(--db-studio-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-cs-db-jump-text strong {
+  font: 600 13px/1.35 var(--font-ui);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-db-header-pill {
+  appearance: none;
+  background: var(--db-studio-surface);
+  color: var(--db-studio-text-2);
+  border: 1px solid var(--db-studio-border-default);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font: 600 12px/1.25 var(--font-ui);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+
+.db-cs-db-header-pill:hover {
+  background: var(--db-studio-inset);
+  color: var(--db-studio-text-1);
+}
+
+.db-cs-db-header-pill.is-primary {
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+  border-color: var(--db-studio-accent-border);
+}
+
+.db-cs-db-header-pill.is-primary:hover {
+  background: color-mix(in srgb, var(--db-studio-accent) 14%, transparent);
+}
+
+/* 자료집 좌측 레일 「전투」 구획 바로가기 버튼 */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs .db-cs-db-rail-shortcut {
+  appearance: none;
+  width: 100%;
+  min-height: 29px;
+  margin: 2px 0 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--db-studio-accent-border);
+  background: var(--db-studio-accent-soft);
+  color: var(--db-studio-accent-text);
+  font: 600 12px/1.3 var(--font-ui);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs .db-cs-db-rail-shortcut:hover {
+  background: color-mix(in srgb, var(--db-studio-accent) 15%, transparent);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-tabs .db-cs-db-rail-shortcut[hidden],
+.database-modal-backdrop.is-docked .database-modal-window .database-modal-body .db-tabs .db-cs-db-rail-shortcut,
+.database-modal-backdrop .database-modal-window .database-modal-body.is-rail-folded .db-tabs .db-cs-db-rail-shortcut {
+  display: none;
+}
+
+@container db-modal (max-width: 797px) {
+  .database-modal-backdrop .database-modal-window .database-modal-body .db-tabs .db-cs-db-rail-shortcut {
+    display: none;
+  }
+}
+
+.db-cs-db-rail-shortcut-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.db-cs-db-rail-shortcut-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-cs-db-rail-shortcut-arrow {
+  font-size: 11.5px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-group-slug="battle"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-enemies"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-monster-species"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-troops"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-factions"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-elements"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-states"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-retro-choreographies"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-battle-screen"],
+.database-modal-backdrop .database-modal-window .database-modal-body.is-combat-separated .db-tabs [data-testid="db-tab-battle-commands"] {
+  display: none;
+}

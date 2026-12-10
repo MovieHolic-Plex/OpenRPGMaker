@@ -124,7 +124,7 @@ export function renderEnemyRecordForm(form: HTMLElement, record: EnemyRecord, re
   const actionCombatCard = enemyCard(
     actionMode ? "실시간 액션 전투 AI · 타격 판정" : "액션 전투",
     "action-combat",
-    actionCombatFields(record),
+    actionCombatFields(record, rerender),
     { hint: "필드에서 직접 추격·접촉·사격하는 실시간 액션 전투용 설정입니다." },
   );
   if (fieldMode || (!actionMode && !record.actionProfile)) {
@@ -1263,13 +1263,14 @@ function actionSkillField(record: EnemyRecord, rerender: () => void): HTMLElemen
   return node;
 }
 
-function actionCombatFields(record: EnemyRecord): HTMLElement[] {
+function actionCombatFields(record: EnemyRecord, rerender: () => void): HTMLElement[] {
   const profile = record.actionProfile;
   const attack = profile?.attack;
-  const patchProfile = (mutate: (draft: NonNullable<EnemyRecord["actionProfile"]>) => void): void => {
+  const patchProfile = (mutate: (draft: NonNullable<EnemyRecord["actionProfile"]>) => void, shouldRerender = false): void => {
     const draft: NonNullable<EnemyRecord["actionProfile"]> = structuredClone(currentEnemy(record).actionProfile ?? {});
     mutate(draft);
     updateDatabaseRecord("enemies", record.id, { actionProfile: draft });
+    if (shouldRerender) rerender();
   };
   const knockback = sliderStepperField("밀려남 저항", "db-field-enemy-knockback-resist", profile?.knockbackResist ?? 0, (value) =>
     patchProfile((draft) => {
@@ -1293,6 +1294,31 @@ function actionCombatFields(record: EnemyRecord): HTMLElement[] {
     { id: "dash", name: "돌진" },
   ];
   const fields: HTMLElement[] = [
+    el("div", {
+      class: "db-cs-db-jump-banner db-enemy-wide-field",
+      children: [
+        el("div", {
+          class: "db-cs-db-jump-text",
+          children: [
+            el("strong", { text: "⚔ 전투 스튜디오 보스 타임라인 · 물리 시뮬 연동" }),
+            el("span", { text: "턴제 표 없는 전용 시퀀서·발밑 예고장판·30회 실물리 승률 검증" }),
+          ],
+        }),
+        el("button", {
+          class: "db-cs-btn is-primary",
+          attrs: { type: "button" },
+          dataset: { testid: "db-enemy-jump-combat-studio" },
+          text: "⚔ 전투 스튜디오에서 열기 ↗",
+          on: {
+            click: () => {
+              void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+                openCombatStudioModalLazy({ section: "enemies", enemyId: record.id });
+              });
+            },
+          },
+        }),
+      ],
+    }),
     numberField("접촉 데미지", "db-field-enemy-contact-damage", profile?.contactDamage ?? 0, (value) =>
       patchProfile((draft) => {
         draft.contactDamage = value;
@@ -1314,7 +1340,8 @@ function actionCombatFields(record: EnemyRecord): HTMLElement[] {
     knockback,
     selectField("공격 종류", "db-field-enemy-action-kind", attack?.kind ?? "", attackKindOptions, (value) => {
       if (!value) {
-        updateDatabaseRecord("enemies", record.id, { actionProfile: { ...structuredClone(currentEnemy(record).actionProfile ?? {}), attack: undefined } });
+        updateDatabaseRecord("enemies", record.id, { actionProfile: { ...structuredClone(currentEnemy(record).actionProfile ?? {}), attack: undefined, extraAttacks: undefined } });
+        rerender();
         return;
       }
       patchProfile((draft) => {
@@ -1327,7 +1354,7 @@ function actionCombatFields(record: EnemyRecord): HTMLElement[] {
           ...(draft.attack?.cooldownMs !== undefined ? { cooldownMs: draft.attack.cooldownMs } : {}),
           ...(draft.attack?.projectileSpeedTilesPerSec !== undefined ? { projectileSpeedTilesPerSec: draft.attack.projectileSpeedTilesPerSec } : {}),
         };
-      });
+      }, true);
     }),
   ];
   if (attack) {
@@ -1370,5 +1397,160 @@ function actionCombatFields(record: EnemyRecord): HTMLElement[] {
       fields.push(patchAttack("projectileSpeedTilesPerSec", "탄 속도(타일/초)", "db-field-enemy-projectile-speed"));
     }
   }
-  return [el("p", { class: "db-ws-usage", text: "시스템의 액션 전투와 맵의 액션 전투를 모두 켜야 적용됩니다. 접촉 피해는 공격 피해와 별도입니다." }), el("div", { class: "db-enemy-stat-grid", children: fields })];
+
+  // 보스 HUD · 체간(Poise) · 다중 페이즈 설정
+  const bossFields: HTMLElement[] = [
+    selectField(
+      "보스 등급",
+      "db-field-enemy-action-boss",
+      profile?.boss === true ? "boss" : "normal",
+      [
+        { id: "normal", name: "일반 몬스터" },
+        { id: "boss", name: "보스 · 체간 BREAK" },
+      ],
+      (val) => {
+        patchProfile((draft) => {
+          if (val === "boss") {
+            draft.boss = true;
+            draft.maxPoise ??= 60;
+            draft.phaseThresholds ??= [55];
+          } else {
+            delete draft.boss;
+          }
+        }, true);
+      },
+    ),
+  ];
+  if (profile?.boss === true) {
+    const thresholdsStr = (profile.phaseThresholds ?? [55]).join(", ");
+    bossFields.push(
+      textField("보스 칭호", "db-field-enemy-action-boss-title", profile.bossTitle ?? "", (val) => {
+        patchProfile((draft) => {
+          const trimmed = val.trim();
+          if (trimmed) draft.bossTitle = trimmed;
+          else delete draft.bossTitle;
+        });
+      }),
+      numberField("최대 체간(Poise)", "db-field-enemy-action-boss-poise", profile.maxPoise ?? 60, (val) => {
+        patchProfile((draft) => {
+          draft.maxPoise = val;
+        });
+      }, { min: 10, max: 9999 }),
+      textField("페이즈 전환 HP(%)", "db-field-enemy-action-boss-phases", thresholdsStr, (val) => {
+        const nums = val
+          .split(",")
+          .map((s) => Math.round(Number(s.trim())))
+          .filter((n) => Number.isFinite(n) && n >= 5 && n <= 95);
+        patchProfile((draft) => {
+          if (nums.length > 0) draft.phaseThresholds = nums;
+          else delete draft.phaseThresholds;
+        });
+      }),
+    );
+  }
+
+  // 추가 공격 패턴 (extraAttacks, 최대 3개)
+  const extraNodes: HTMLElement[] = [];
+  if (attack) {
+    const extras = profile?.extraAttacks ?? [];
+    extras.forEach((extra, idx) => {
+      const rowGrid = el("div", {
+        class: "db-enemy-stat-grid",
+        children: [
+          selectField(`추가 패턴 #${idx + 1}`, `db-field-enemy-extra-kind-${idx}`, extra.kind, [
+            { id: "melee", name: "근접" },
+            { id: "projectile", name: "투사체" },
+            { id: "dash", name: "돌진" },
+          ], (kind) => {
+            patchProfile((draft) => {
+              const target = draft.extraAttacks?.[idx];
+              if (target) target.kind = kind as "melee" | "projectile" | "dash";
+            }, true);
+          }),
+          numberField("발동 체력 이하(%, 0=상시)", `db-field-enemy-extra-hp-${idx}`, extra.hpBelowPercent ?? 0, (hpPct) => {
+            patchProfile((draft) => {
+              const target = draft.extraAttacks?.[idx];
+              if (!target) return;
+              if (hpPct >= 1 && hpPct <= 99) target.hpBelowPercent = hpPct;
+              else delete target.hpBelowPercent;
+            });
+          }, { min: 0, max: 99 }),
+          numberField("데미지", `db-field-enemy-extra-dmg-${idx}`, extra.damage, (dmg) => {
+            patchProfile((draft) => {
+              const target = draft.extraAttacks?.[idx];
+              if (target) target.damage = dmg;
+            });
+          }, { min: 1, max: 9999 }),
+          numberField("사거리", `db-field-enemy-extra-range-${idx}`, extra.range, (rng) => {
+            patchProfile((draft) => {
+              const target = draft.extraAttacks?.[idx];
+              if (target) target.range = rng;
+            });
+          }, { min: 1, max: 20 }),
+          numberField("선딜(ms)", `db-field-enemy-extra-windup-${idx}`, extra.windupMs, (ms) => {
+            patchProfile((draft) => {
+              const target = draft.extraAttacks?.[idx];
+              if (target) target.windupMs = ms;
+            });
+          }, { min: 100, max: 5000 }),
+          ...(extra.kind === "melee"
+            ? [
+              selectField("범위 모양", `db-field-enemy-extra-shape-${idx}`, extra.shape ?? "arc", ENEMY_ATTACK_SHAPE_OPTIONS, (shape) => {
+                patchProfile((draft) => {
+                  const target = draft.extraAttacks?.[idx];
+                  if (!target) return;
+                  if (isEnemyAttackShape(shape) && shape !== "arc") target.shape = shape;
+                  else delete target.shape;
+                });
+              }),
+            ]
+            : []),
+        ],
+      });
+      const removeBtn = el("button", {
+        class: "db-ws-btn",
+        text: `추가 패턴 #${idx + 1} 삭제`,
+        attrs: { type: "button" },
+        dataset: { testid: `db-field-enemy-extra-remove-${idx}` },
+        on: {
+          click: () => {
+            patchProfile((draft) => {
+              const list = [...(draft.extraAttacks ?? [])];
+              list.splice(idx, 1);
+              if (list.length > 0) draft.extraAttacks = list;
+              else delete draft.extraAttacks;
+            }, true);
+          },
+        },
+      });
+      extraNodes.push(rowGrid, removeBtn);
+    });
+    if (extras.length < 3) {
+      extraNodes.push(
+        el("button", {
+          class: "db-ws-btn",
+          text: "+ 추가 공격 패턴 넣기 (2페이즈 광역기·원거리 견제 등)",
+          attrs: { type: "button" },
+          dataset: { testid: "db-field-enemy-extra-add" },
+          on: {
+            click: () => {
+              patchProfile((draft) => {
+                draft.extraAttacks = [
+                  ...(draft.extraAttacks ?? []),
+                  { kind: "melee", shape: "circle", windupMs: 650, recoverMs: 480, damage: Math.max(6, (draft.attack?.damage ?? 8) + 4), range: 2, cooldownMs: 1400, hpBelowPercent: 55 },
+                ];
+              }, true);
+            },
+          },
+        }),
+      );
+    }
+  }
+
+  return [
+    el("p", { class: "db-ws-usage", text: "시스템의 액션 전투와 맵의 액션 전투를 모두 켜야 적용됩니다. 접촉 피해는 공격 피해와 별도입니다." }),
+    el("div", { class: "db-enemy-stat-grid", children: fields }),
+    el("div", { class: "db-enemy-stat-grid", children: bossFields }),
+    ...extraNodes,
+  ];
 }

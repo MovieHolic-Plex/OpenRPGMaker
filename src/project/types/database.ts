@@ -571,6 +571,14 @@ export interface ActionWeaponProfile {
   swingCooldownMs?: number;
   /** 스윙 데미지 가산. 생략 시 0. */
   swingDamageBonus?: number;
+  /** 콤보 막타(피니셔) 피해 배율 오버라이드(1.0~3.5). 생략 시 아키타입 기본. */
+  finisherMultiplier?: number;
+  /** 무기별 넉백 강도 배율(0~2.5). 0 이면 밀지 않음, 생략 시 1.0. */
+  knockbackScale?: number;
+  /** 보스 체간(Poise) 1타 감쇄량 오버라이드(1~200). 생략 시 아키타입 기본. */
+  poiseDamage?: number;
+  /** 분리형 무기 피벗(비-Actor1) 시각 크기 배율(0.5~2.0). 생략 시 1.0. */
+  visualScale?: number;
 }
 
 export type FieldCommandPreset = "classic" | "tacticalMove" | "terrainPhysics";
@@ -2639,8 +2647,12 @@ export interface ActionCombatHudConfig {
   enemyHpBars?: "always" | "damaged" | "never";
 }
 
+export type ActionFeelPresetId = "arcade" | "standard" | "heavy" | "custom";
+
 export interface SystemActionCombat {
   enabled: boolean;
+  /** 원클릭 손맛 프리셋("arcade"=경쾌, "standard"=표준, "heavy"=묵직, "custom"=세부 조정). */
+  feelPreset?: ActionFeelPresetId;
   /** true 면 따라오는 파티 동료가 가까운 적을 스스로 때리고, V 키로 조작 캐릭터(선두)를 바꾼다. 없으면 꺼짐. */
   allies?: boolean;
   /** 플레이어 피격 무적시간. 기본 800ms. */
@@ -2659,6 +2671,22 @@ export interface SystemActionCombat {
   guardDamageReductionPercent?: number;
   /** 가드 유지 초당 스태미나 소모. 기본 20. 0이면 공짜 가드. */
   guardStaminaDrainPerSec?: number;
+  /** 적 타격 히트스톱(ms). 기본 70ms, 0이면 역경직 없음. */
+  hitstopMs?: number;
+  /** 플레이어 피격 히트스톱(ms). 기본 110ms. */
+  hurtHitstopMs?: number;
+  /** 카메라 흔들림 강도 배율(%). 기본 100%, 0이면 흔들림 끔. */
+  cameraShakePercent?: number;
+  /** 저스트 가드(패링) 입력 허용 창(ms). 기본 145ms. */
+  parryWindowMs?: number;
+  /** 패링·극한 회피 성공 직후 다음 평타 카운터 피해 배율. 기본 1.35. */
+  counterMultiplier?: number;
+  /** 전역 넉백 강도 배율(0~2.5). 기본 1.0, 0이면 넉백 비활성. */
+  knockbackScale?: number;
+  /** 초당 스태미나 자연 회복량(1~100). 기본 20. */
+  staminaRegenPerSec?: number;
+  /** 평타 스윙 1회 스태미나 소모량(0~50). 기본 10. */
+  swingStaminaCost?: number;
   hud?: ActionCombatHudConfig;
 }
 

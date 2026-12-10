@@ -475,12 +475,24 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     p: { backlogLimit: "Lines kept in the backlog, 20–500 (default 100).", language: "Language of the button/backlog labels (game text is not translated)." },
   },
   set_action_combat: {
-    d: "Make a map fight in real time: {enabled:true, mapId} — on that map the player swings, dodges and guards on the field instead of entering the turn-based battle screen. Then add enemies with make_action_enemy. hearts/stamina:true show those HUD gauges; enemyHpBars: always | damaged | never. Without mapId only the global settings change.",
+    d: "Turn real-time 2D Action RPG combat on/off & tune F8 game-feel: {enabled:true, mapId? (turn on one map) | allMaps?:true (switch whole game & all maps to action combat), feelPreset?:'arcade'|'standard'|'heavy'|'custom', hitstopMs?, parryWindowMs?, counterMultiplier?, cameraShakePercent?, dodgeIframesMs?, swingCooldownMs?, staminaRegenPerSec?, swingStaminaCost?, allies?:true, fourDirectionOnly?, hearts?:true, stamina?:true, enemyHpBars?:'always'|'damaged'|'never', arenaClearSwitchId?, arenaClearBannerText?}. When the user only asks to enable action combat on a map, call set_action_combat{enabled:true, mapId} without adding unasked events. Tune weapon swing arcs via upsert_equipment{equipment:{id, actionWeapon}}.",
   },
   make_action_enemy: {
-    d: "Give an enemy real-time behaviour and release it on a map, in one call: {enemyId (an existing enemy — get_database_records{collection:'enemies'}), actionProfile:{contactDamage, aggroRange, attack:{kind:'melee'|'projectile'|'dash', windupMs, recoverMs, damage, range}}, spawnMode:'add', spawn:{mapId, area:{x,y,w,h}, maxAlive, chase:true}}. maxAlive = how many roam the area at once; chase:true = they run at the player. The troop is made for you and the map is switched to action combat if it was not. A brand-new enemy also needs name and monsterResourceId (list_resources{kind:'monster'}). Change a spawn later with spawnMode:'update' + spawn.id.",
-    p: { "spawn.area": "Open walkable rectangle {x,y,w,h} the enemies roam.", "spawn.maxAlive": "How many are alive at once.", "spawn.respawnSec": "Seconds until a defeated one returns (omit = default).", "spawn.troopId": "Omit — a one-enemy troop is created.", "actionProfile.attack": "{kind, windupMs (telegraph), recoverMs, damage, range (cells)}.", monsterResourceId: "Picture for a NEW enemy (list_resources).", appearanceTags: "For a new picture: identity tags of that resource." },
-    hide: ["actionProfile.extraAttacks", "spawn.graphic"],
+    d: "Configure an enemy or boss for real-time 2D Action RPG and release/spawn it on a map in ONE call: {enemyId, name?, monsterResourceId?, stats?, factionId? (RTS), actionProfile:{contactDamage?, aggroRange?, attack:{kind:'melee'|'projectile'|'dash', shape?:'arc'|'circle'|'ring'|'cross', windupMs, recoverMs, damage, range}, extraAttacks?:[{hpBelowPercent?, kind, shape?, windupMs, recoverMs, damage, range}…] (up to 3 phase/combo patterns), boss?:true, bossTitle?, maxPoise? (Poise BREAK groggy bar), phaseThresholds?:[55]}, spawnMode?:'add'|'update', spawn?:{mapId, area:{x,y,w,h}, maxAlive?, chase?:true, factionId?}}. Always pass spawn (adds map.fieldSpawns using the enemy's own monster art) when releasing monsters or placing a field boss on a map.",
+    p: {
+      "spawn.area": "Open walkable rectangle {x,y,w,h} where the enemy roams/spawns on mapId.",
+      "spawn.maxAlive": "How many roam alive at once (e.g. 2 for two slimes, 1 for a boss).",
+      "spawn.respawnSec": "Seconds until respawn (omit = default).",
+      "spawn.troopId": "Omit — a one-enemy troop is auto-created.",
+      "actionProfile.attack": "{kind:'melee'|'projectile'|'dash', shape?:'arc'|'circle'|'ring'|'cross', windupMs, recoverMs, damage, range}.",
+      "actionProfile.extraAttacks": "Up to 3 additional/phase patterns [{hpBelowPercent? (e.g. 55 for phase 2), kind, shape?, windupMs, recoverMs, damage, range}].",
+      monsterResourceId: "Picture for a NEW enemy (list_resources).",
+      appearanceTags: "For a new picture: identity tags of that resource.",
+    },
+    hide: ["spawn.graphic", "eventPlacement"],
+  },
+  author_tactics_battle: {
+    d: "Place or attach an event-scoped 8×6 Tactical Grid SRPG battle (turn-based movement + adjacent/ranged grid combat) without replacing the project's primary combat engine: {mapId?, eventId? | (x, y, name?), troopId? | enemyIds?:[…], width?:8, height?:6, beforeLines?, victoryLines?, afterLines?, winSwitchId?}. Sets winSwitchId on victory and switches to the visible post-victory dialogue page so it never repeats.",
   },
   author_field_command_scene: {
     d: "Build a Chrono-style seamless Field Command battle encounter on a map in ONE call: {mapId?, preset?:'terrainPhysics'|'tacticalMove'|'classic', anchorX?, anchorY?, troopId?, enemyIds?, boss?:{enemyId?, name?, giant3x3?, widthTiles?, heightTiles?, chargeTitle?, chargeKind?, chargeLocks?, counterBreakerElement?}, waterTrench?, coverPillars?, equipPartyKit?}. Turns on system.fieldCommand + 3-hero party followers, stamps walkable conductive shallow water + rock/pillar cover obstacles (when preset is terrainPhysics), equips party actors with spatial/2–3 hero combo skills from the catalog, and places a canonical field-walking-chipset symbol encounter event verified on the spatial grid.",

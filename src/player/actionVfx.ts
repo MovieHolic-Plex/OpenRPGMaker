@@ -10,32 +10,112 @@ export function spawnHitSparks(
   worldX: number,
   worldY: number,
   color = 0xffe680,
-  count = 6,
+  count = 9,
 ): void {
   if (typeof scene.add?.graphics !== "function") return;
   const g = scene.add.graphics();
   g.setDepth(VFX_DEPTH);
-  const angles = Array.from({ length: count }, (_, i) => ((Math.PI * 2 * i) / count) + (i % 2 === 0 ? 0.18 : -0.18));
+  const angles = Array.from({ length: count }, (_, i) => ((Math.PI * 2 * i) / count) + (i % 2 === 0 ? 0.22 : -0.16));
   const progress = { t: 0 };
   scene.tweens.add({
     targets: progress,
     t: 1,
-    duration: 185,
+    duration: 225,
     ease: "Cubic.easeOut",
     onUpdate: () => {
       const t = progress.t;
       const fade = 1 - t;
       g.clear();
-      g.fillStyle(0xffffff, 0.9 * fade);
-      g.fillRect(worldX - 2 * fade, worldY - 2 * fade, 4 * fade, 4 * fade);
-      g.fillStyle(color, 0.95 * fade);
+      if (t < 0.35) {
+        const coreR = (1 - t / 0.35) * 9;
+        g.fillStyle(0xffffff, 0.96);
+        g.fillRect(worldX - coreR, worldY - 1.5, coreR * 2, 3);
+        g.fillRect(worldX - 1.5, worldY - coreR, 3, coreR * 2);
+      }
+      g.fillStyle(0xffffff, 0.95 * fade);
+      g.fillRect(worldX - 3.5 * fade, worldY - 3.5 * fade, 7 * fade, 7 * fade);
+      g.fillStyle(color, 0.98 * fade);
       for (let i = 0; i < angles.length; i += 1) {
         const ang = angles[i]!;
-        const dist = (4 + (i % 2) * 3) + 13 * t;
-        const size = Math.max(1.2, 3.2 * (1 - t * 0.65));
+        const speedMult = i % 3 === 0 ? 1.35 : i % 2 === 0 ? 1.05 : 0.8;
+        const dist = (4 + (i % 2) * 3) + 24 * speedMult * t;
+        const size = Math.max(1.6, 4.6 * (1 - t * 0.62));
         const px = worldX + Math.cos(ang) * dist;
         const py = worldY + Math.sin(ang) * dist;
         g.fillRect(px - size / 2, py - size / 2, size, size);
+        if (t < 0.55) {
+          g.fillStyle(0xffffff, 0.85 * fade);
+          g.fillRect(px - size * 0.25, py - size * 0.25, size * 0.5, size * 0.5);
+          g.fillStyle(color, 0.98 * fade);
+        }
+      }
+    },
+    onComplete: () => g.destroy(),
+  });
+}
+
+/**
+ * 타격 적중 순간 적의 몸통을 가로지르는 예리한 참격 섬광(Impact Slash Streak).
+ * 중무기·막타·카운터일수록 궤적이 길어지고 교차 섬광이 더해져 타격 피드백을 명확히 전달한다.
+ */
+export function spawnImpactSlash(
+  scene: PlaySceneContext,
+  worldX: number,
+  worldY: number,
+  dirX: number,
+  dirY: number,
+  options?: { readonly color?: number; readonly heavy?: boolean },
+): void {
+  if (typeof scene.add?.graphics !== "function") return;
+  const g = scene.add.graphics();
+  g.setDepth(VFX_DEPTH + 1);
+  const heavy = options?.heavy === true;
+  const color = options?.color ?? (heavy ? 0xff9e44 : 0x8be4ff);
+  const baseAng = Math.atan2(dirY || 0, dirX || 1) + (heavy ? 0.62 : -0.58);
+  const halfLen = heavy ? 22 : 15;
+  const maxThick = heavy ? 5.2 : 3.6;
+  const progress = { t: 0 };
+
+  const drawSlashStreak = (ang: number, lenScale: number, thick: number, alpha: number): void => {
+    const ca = Math.cos(ang);
+    const sa = Math.sin(ang);
+    const px = -sa;
+    const py = ca;
+    const L = halfLen * lenScale;
+    const tipA = { x: worldX - ca * L, y: worldY - sa * L };
+    const tipB = { x: worldX + ca * L, y: worldY + sa * L };
+    const midA = { x: worldX + px * thick, y: worldY + py * thick };
+    const midB = { x: worldX - px * thick, y: worldY - py * thick };
+    g.fillStyle(color, alpha * 0.85);
+    g.fillPoints([tipA, midA, tipB, midB] as Phaser.Math.Vector2[], true, true);
+    const innerT = Math.max(0.8, thick * 0.48);
+    g.fillStyle(0xffffff, Math.min(1, alpha * 1.1));
+    g.fillPoints(
+      [
+        tipA,
+        { x: worldX + px * innerT, y: worldY + py * innerT },
+        tipB,
+        { x: worldX - px * innerT, y: worldY - py * innerT },
+      ] as Phaser.Math.Vector2[],
+      true,
+      true,
+    );
+  };
+
+  scene.tweens.add({
+    targets: progress,
+    t: 1,
+    duration: heavy ? 195 : 155,
+    ease: "Quad.easeOut",
+    onUpdate: () => {
+      const t = progress.t;
+      const fade = 1 - t;
+      const grow = 0.55 + Math.min(1, t * 2.2) * 0.65;
+      const thick = Math.max(0.6, maxThick * (1 - t * 0.82));
+      g.clear();
+      drawSlashStreak(baseAng, grow, thick, fade);
+      if (heavy) {
+        drawSlashStreak(baseAng + Math.PI * 0.46, grow * 0.76, thick * 0.72, fade * 0.85);
       }
     },
     onComplete: () => g.destroy(),

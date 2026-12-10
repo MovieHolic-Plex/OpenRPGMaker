@@ -45,6 +45,7 @@ export const WRITE_BLUEPRINT_SCHEMA = {
     hud: { type: "string", enum: [...BLUEPRINT_HUD_CHOICES], description: "Field HUD theme (off = objective line only)" },
     scale: { type: "string", enum: ["mvp", "small", "full"], description: "mvp (default for a new game) = first playable version: 3 to 5 places, one core loop, 3 to 6 steps, 5-10 minutes from start to the last step. An mvp has NO ending: the last step is the stopping point and the assistant tells the user the first version is done (the ending field is only the planned goal of the full game, not built). The user grows it later («다음 지역 만들어 줘»). small = the request asks for a short or tiny game (a new game's first blueprint counts small as mvp: no ending). full = only when the user explicitly asks for a big, long or complete full-size game (many regions, 40 minutes+). The gates count this blueprint's own places and steps for mvp and small." },
     battles: { type: "boolean", description: "false only if the request says fights are not needed" },
+    battleMethod: { type: "string", enum: ["side", "fieldCommand", "action", "monster"], description: "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/combo), action (real-time 2D swing/dodge/parry), monster (Gen1 capture)" },
     cast: { type: "object", description: "the hero, 2–3 companions and the boss of this game — code makes their actors, class, signature skill and profile", properties: {
       hero: { type: "object", properties: { name: { type: "string" }, role: { type: "string", description: "class or role word (becomes the class name)" }, looks: { type: "string", description: "sex and age" }, bio: { type: "string", description: "one line about them" }, skill: { type: "string", description: "name of their signature skill" } }, required: ["name"] },
       companions: { type: "array", maxItems: 3, items: { type: "object", properties: { name: { type: "string" }, role: { type: "string" }, looks: { type: "string" }, bio: { type: "string" }, skill: { type: "string" } }, required: ["name"] } },
@@ -203,9 +204,16 @@ function merge(into: Setter, from: Setter): void {
   for (const k of ["switches", "items", "variables", "commonEvents"] as const) for (const v of from[k]) into[k].add(v);
   into.ends ||= from.ends;
 }
-/** 이벤트 하나가 (부르는 공통 이벤트까지) 켜는 것. */
+/** 이벤트 하나가 (부르는 공통 이벤트 및 실시간 액션 처치 스위치까지) 켜는 것. */
 export function eventSetter(project: Project, ev: GameEvent): Setter {
-  const s = settersOf(pagesOf(ev).map((p) => p.commands).flat());
+  const pgs = pagesOf(ev);
+  const s = settersOf(pgs.map((p) => p.commands).flat());
+  for (const p of pgs) {
+    const ae = obj(p.actionEnemy);
+    if (ae && typeof ae.onDefeatSwitchId === "string" && ae.onDefeatSwitchId.trim()) {
+      s.switches.add(ae.onDefeatSwitchId.trim());
+    }
+  }
   merge(s, settersOf((ev as unknown as Obj).commands));
   const ces = new Map(((project.commonEvents ?? []) as unknown as Obj[]).map((ce) => [String(ce.id), ce]));
   const seen = new Set<string>();
@@ -301,6 +309,7 @@ export function isBattleStep(step: { readonly event: string; readonly action: st
   return step.kind === "battle";
 }
 const isVictoryFork = (cmd: Obj) => cmd.kind === "fork" && obj(cmd.condition)?.kind === "battleResult" && obj(cmd.condition)?.result === "victory";
+const isBattleBranchCmd = (cmd: Obj) => cmd.kind === "battleProcessing" || cmd.kind === "tacticsBattle";
 /** 명령 목록에서 전투 승리 갈래 밖에 있는 넘어가는 명령(첫 것). */
 function progressOutsideVictory(list: unknown): Obj | undefined {
   if (!Array.isArray(list)) return undefined;
@@ -311,19 +320,32 @@ function progressOutsideVictory(list: unknown): Obj | undefined {
     for (const [key, value] of Object.entries(cmd)) {
       if (!Array.isArray(value)) continue;
       if (isVictoryFork(cmd) && key === "then") continue;
-      if (cmd.kind === "battleProcessing" && key === "victoryBranch") continue;
+      if (isBattleBranchCmd(cmd) && key === "victoryBranch") continue;
       if (isBranchKey(key)) { const hit = progressOutsideVictory(value); if (hit) return hit; }
     }
     if (Array.isArray(cmd.options)) for (const o of cmd.options) { const hit = progressOutsideVictory(obj(o)?.branch); if (hit) return hit; }
   }
   return undefined;
 }
-/** 전투 승리 갈래 안에서만 켜지는 스위치 — 그 스위치를 조건으로 건 페이지는 이긴 뒤에만 열린다. */
+/** 전투 승리 갈래(턴제·8×6 격자전·실시간 액션 처치/아레나 클리어) 안에서만 켜지는 스위치 — 그 스위치를 조건으로 건 페이지는 이긴 뒤에만 열린다. */
 export function victoryGatedSwitches(project: Project): Set<string> {
   const out = new Set<string>();
+  for (const m of Object.values(project.maps)) {
+    if (typeof m.actionArena?.onClearSwitchId === "string" && m.actionArena.onClearSwitchId.trim()) {
+      out.add(m.actionArena.onClearSwitchId.trim());
+    }
+    for (const ev of m.events ?? []) {
+      for (const p of pagesOf(ev)) {
+        const ae = obj(p.actionEnemy);
+        if (ae && typeof ae.onDefeatSwitchId === "string" && ae.onDefeatSwitchId.trim()) {
+          out.add(ae.onDefeatSwitchId.trim());
+        }
+      }
+    }
+  }
   const lists = [...Object.values(project.maps).flatMap((m) => (m.events ?? []).flatMap((ev) => pagesOf(ev).map((p) => p.commands))), ...((project.commonEvents ?? []) as unknown as Obj[]).map((ce) => ce.commands)];
   for (const list of lists) walk(list, (cmd) => {
-    const inside = isVictoryFork(cmd) ? cmd.then : cmd.kind === "battleProcessing" ? cmd.victoryBranch : undefined;
+    const inside = isVictoryFork(cmd) ? cmd.then : isBattleBranchCmd(cmd) ? cmd.victoryBranch : undefined;
     walk(inside, (c) => { if (c.kind === "setSwitch" && c.value !== false && c.switchId !== undefined) out.add(String(c.switchId)); });
   });
   // 같은 스위치를 승리 갈래 밖에서도 켜면 이긴 표시가 아니다.
@@ -334,25 +356,35 @@ export function victoryGatedSwitches(project: Project): Set<string> {
         const cmd = obj(raw);
         if (!cmd) continue;
         if (cmd.kind === "setSwitch" && cmd.value !== false) out.delete(String(cmd.switchId));
-        for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && !(isVictoryFork(cmd) && key === "then") && !(cmd.kind === "battleProcessing" && key === "victoryBranch") && isBranchKey(key)) outside(value);
+        for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && !(isVictoryFork(cmd) && key === "then") && !(isBattleBranchCmd(cmd) && key === "victoryBranch") && isBranchKey(key)) outside(value);
       }
     };
     outside(list);
   }
   return out;
 }
-/** 전투 단계 이벤트가 정말 이겨야 넘어가나. 넘어가는 페이지마다 승리 스위치 조건이거나, 넘어가는 명령이 승리 갈래 안에만 있다. 아니면 설명. */
+/** 전투 단계 이벤트가 정말 이겨야 넘어가나. 넘어가는 페이지마다 승리 스위치(또는 실시간 액션 처치 셀프스위치) 조건이거나, 넘어가는 명령이 승리 갈래 안에만 있다. 아니면 설명. */
 export function battleStepBypass(project: Project, ev: GameEvent): string | undefined {
   const won = victoryGatedSwitches(project);
-  for (const [i, page] of pagesOf(ev).entries()) {
+  const pgs = pagesOf(ev);
+  const actionDefeatSelfKeys = new Set<string>();
+  for (const p of pgs) {
+    const ae = obj(p.actionEnemy);
+    if (ae && typeof ae.enemyId === "string" && ae.enemyId.trim()) {
+      actionDefeatSelfKeys.add(typeof ae.onDefeatSelfSwitch === "string" && ae.onDefeatSelfSwitch ? ae.onDefeatSelfSwitch : "A");
+    }
+  }
+  for (const [i, page] of pgs.entries()) {
     let moves = false;
     walk(page.commands, (c) => { if (progresses(c)) moves = true; });
     if (!moves) continue;
-    if (leafConds(page).some((c) => c.kind === "switch" && c.value !== false && won.has(String(c.switchId)))) continue;
+    const conds = leafConds(page);
+    if (conds.some((c) => c.kind === "switch" && c.value !== false && won.has(String(c.switchId)))) continue;
+    if (actionDefeatSelfKeys.size > 0 && conds.some((c) => c.kind === "selfSwitch" && c.value !== false && actionDefeatSelfKeys.has(String(c.key ?? "")))) continue;
     const bare = progressOutsideVictory(page.commands);
     if (!bare) continue;
     let fights = false;
-    walk(page.commands, (c) => { if (c.kind === "battleProcessing") fights = true; });
+    walk(page.commands, (c) => { if (isBattleBranchCmd(c)) fights = true; });
     return fights ? `${i + 1}쪽이 전투 결과와 상관없이(승리 갈래 밖) ${String(bare.kind)} 를 한다` : `${i + 1}쪽이 전투 없이 ${String(bare.kind)} 를 한다(보스를 이긴 표시 스위치를 조건으로 걸지 않았다)`;
   }
   return undefined;

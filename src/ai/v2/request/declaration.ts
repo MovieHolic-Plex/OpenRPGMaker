@@ -65,7 +65,7 @@ export const TURN_DECLARATION_SCHEMA = {
     encounters: { type: "boolean", description: "random encounters are wanted (or grinding/levelling that needs them)" },
     foes: { type: "boolean", description: "enemies/monsters to fight are wanted" },
     boss: { type: "boolean", description: "a boss fight is wanted" },
-    topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools; fieldCommand = Chrono-style seamless on-map ATB/spatial/combo battle, actionCombat = real-time swing/dodge)" },
+    topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools; actionCombat = real-time 2D swing/dodge/parry/poise/F8 feel, fieldCommand = Chrono-style seamless on-map ATB/spatial/combo battle, tacticsBattle = 8x6 SRPG tactical grid battle, monsters/starter/trainer = Gen1 monster capture)" },
     kits: { type: "array", items: { type: "string", enum: [...TOOL_KIT_IDS] }, description: `tool kits this turn needs: ${TOOL_KIT_IDS.map((k) => `${k} = ${TOOL_KITS[k]}`).join("; ")}` },
     genre: { type: "string", enum: [...TURN_GENRES], description: "the game's genre when the request names one or you are making a whole game (adventure = sword-and-quest RPG; recall = flashback story; warm = slice of life)" },
     world: {

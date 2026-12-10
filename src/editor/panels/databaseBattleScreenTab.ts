@@ -21,7 +21,12 @@ import {
 } from "@/editor/panels/databaseBattleVisualCards";
 import { field, numberField, selectField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { sectionCard } from "@/editor/panels/databaseWorkspace";
-import { normalizeActionCombatConfig, resolveActionCombatConfig } from "@/project/actionCombat";
+import {
+  ACTION_FEEL_PRESETS,
+  applyActionFeelPreset,
+  normalizeActionCombatConfig,
+  resolveActionCombatConfig,
+} from "@/project/actionCombat";
 import {
   applyFieldCommandPreset,
   FIELD_COMMAND_PRESET_DESCRIPTIONS,
@@ -147,26 +152,6 @@ function battleMethodCard(project: Project, host: HTMLElement, rerender: () => v
   const methods = BATTLE_STAGE_METHODS[currentStage];
   const rulesMismatch = (current === "monster") !== (project.system.battleModel === "gen1");
   const options = methods.map((method) => {
-    if (method === "action") {
-      const upcomingBtn = el("button", {
-        class: "db-battle-method-option",
-        attrs: {
-          type: "button",
-          disabled: "",
-          "aria-disabled": "true",
-          title: "실시간 액션 전투는 현재 준비 중입니다. 동일한 4방향 필드 보행 칩셋을 그대로 공유하도록 설계되었습니다.",
-        },
-        dataset: { testid: "db-battle-method-action-upcoming" },
-        children: [
-          renderBattleMethodVisualThumb("action", project),
-          el("strong", { text: "실시간 액션 (추후 지원 예정)" }),
-          el("small", { text: "동일한 4방향 필드 보행 칩셋을 공용으로 쓰는 심리스 타격·회피 전투 (준비 중)" }),
-        ],
-      });
-      upcomingBtn.style.opacity = "0.62";
-      upcomingBtn.style.cursor = "not-allowed";
-      return upcomingBtn;
-    }
     return el("button", {
       class: `db-battle-method-option${method === current ? " active" : ""}`,
       attrs: { type: "button", role: "radio", "aria-checked": String(method === current) },
@@ -179,7 +164,13 @@ function battleMethodCard(project: Project, host: HTMLElement, rerender: () => v
       on: {
         click: () => {
           if (method === current && !rulesMismatch) return;
-          updateSystem((draft) => applyBattleMethod(draft, method), "idle");
+          updateSystem((draft) => {
+            applyBattleMethod(draft, method);
+            if (method === "action" && !Object.values(draft.maps).some((m) => m.actionCombat === true)) {
+              const startMap = draft.maps[draft.startMapId];
+              if (startMap) startMap.actionCombat = true;
+            }
+          }, "idle");
           refreshDatabaseRailFold(host);
           rerender();
         },
@@ -210,33 +201,79 @@ function battleMethodCard(project: Project, host: HTMLElement, rerender: () => v
 function actionCombatRulesCard(project: Project, rerender: () => void): HTMLElement {
   const cfg = resolveActionCombatConfig(project);
   const raw = project.system.actionCombat;
+  const presetOptions = [
+    { id: "arcade", name: ACTION_FEEL_PRESETS.arcade.label },
+    { id: "standard", name: ACTION_FEEL_PRESETS.standard.label },
+    { id: "heavy", name: ACTION_FEEL_PRESETS.heavy.label },
+    { id: "custom", name: "커스텀 · 세부 수치 직접 조율" },
+  ];
+  const patchCustomNumber = (patch: Partial<import("@/project/types").SystemActionCombat>, needsRerender = false): void => {
+    updateSystem((draft) => {
+      draft.system.actionCombat = normalizeActionCombatConfig({
+        ...(draft.system.actionCombat ?? {}),
+        enabled: true,
+        feelPreset: "custom",
+        ...patch,
+      });
+    }, "idle");
+    if (needsRerender) rerender();
+  };
+  const presetDesc = cfg.feelPreset !== "custom"
+    ? ACTION_FEEL_PRESETS[cfg.feelPreset].summary
+    : "개별 타격 역경직·패링 허용창·화면 진동을 직접 조율 중입니다. 테스트 실행 중 [손맛 튜너 · F8]에서도 동일 항목을 실시간 조절할 수 있습니다.";
+
   return sectionCard({
-    title: "2. 실시간 액션 규칙",
-    hint: "맵 위에서 키 입력 즉시 공격·회피·가드가 작동합니다 (적 외형은 현장 커맨드와 같은 4방향 보행 칩셋을 공유)",
+    title: "2. 실시간 액션 규칙 & 손맛(Game Feel) 튜닝",
+    hint: "원클릭 손맛 프리셋으로 전체 호흡을 고르거나 역경직·패링 허용창·화면 진동을 조율합니다 (테스트 실행 중 F8 실시간 튜너와 1:1 동기화)",
     testid: "db-action-combat-card",
     children: [
+      selectField("손맛 프리셋", "db-field-system-ac-feel-preset", cfg.feelPreset, presetOptions, (value) => {
+        if (value === "arcade" || value === "standard" || value === "heavy") {
+          updateSystem((draft) => {
+            draft.system.actionCombat = applyActionFeelPreset(draft.system.actionCombat, value);
+          }, "idle");
+          rerender();
+        } else {
+          patchCustomNumber({}, true);
+        }
+      }),
+      el("p", { class: "db-ws-usage", text: presetDesc }),
       el("div", {
         class: "db-battle-feel-grid",
         children: [
-          numberField("기본 스윙 주기(ms)", "db-field-system-ac-swing", cfg.swingCooldownMs, (swingCooldownMs) => {
-            updateSystem((draft) => {
-              draft.system.actionCombat = normalizeActionCombatConfig({ ...(draft.system.actionCombat ?? {}), enabled: true, swingCooldownMs });
-            }, "idle");
-            rerender();
+          numberField("스윙 주기(ms)", "db-field-system-ac-swing", cfg.swingCooldownMs, (swingCooldownMs) => {
+            patchCustomNumber({ swingCooldownMs }, true);
           }, { min: 50, max: 5000 }),
-          numberField("피격 무적 시간(ms)", "db-field-system-ac-iframes", cfg.playerIframesMs, (playerIframesMs) => {
-            updateSystem((draft) => {
-              draft.system.actionCombat = normalizeActionCombatConfig({ ...(draft.system.actionCombat ?? {}), enabled: true, playerIframesMs });
-            }, "idle");
-          }, { min: 0, max: 10000 }),
-          numberField("회피 무적 시간(ms)", "db-field-system-ac-dodge", cfg.dodgeIframesMs, (dodgeIframesMs) => {
-            updateSystem((draft) => {
-              draft.system.actionCombat = normalizeActionCombatConfig({ ...(draft.system.actionCombat ?? {}), enabled: true, dodgeIframesMs });
-            }, "idle");
+          numberField("타격 역경직(ms)", "db-field-system-ac-hitstop", cfg.hitstopMs, (hitstopMs) => {
+            patchCustomNumber({ hitstopMs }, true);
+          }, { min: 0, max: 250 }),
+          numberField("화면 진동(%)", "db-field-system-ac-shake", cfg.cameraShakePercent, (cameraShakePercent) => {
+            patchCustomNumber({ cameraShakePercent });
+          }, { min: 0, max: 300 }),
+          numberField("패링 허용창(ms)", "db-field-system-ac-parry-window", cfg.parryWindowMs, (parryWindowMs) => {
+            patchCustomNumber({ parryWindowMs }, true);
+          }, { min: 40, max: 500 }),
+          numberField("카운터 배율(×)", "db-field-system-ac-counter-mult", cfg.counterMultiplier, (counterMultiplier) => {
+            patchCustomNumber({ counterMultiplier });
+          }, { min: 1, max: 4, step: 0.05 }),
+          numberField("넉백 배율(×)", "db-field-system-ac-knockback", cfg.knockbackScale, (knockbackScale) => {
+            patchCustomNumber({ knockbackScale });
+          }, { min: 0, max: 2.5, step: 0.05 }),
+          numberField("회피 무적(ms)", "db-field-system-ac-dodge", cfg.dodgeIframesMs, (dodgeIframesMs) => {
+            patchCustomNumber({ dodgeIframesMs });
           }, { min: 0, max: 3000 }),
+          numberField("피격 무적(ms)", "db-field-system-ac-iframes", cfg.playerIframesMs, (playerIframesMs) => {
+            patchCustomNumber({ playerIframesMs });
+          }, { min: 0, max: 10000 }),
+          numberField("스태미나 회복(/초)", "db-field-system-ac-stamina-regen", cfg.staminaRegenPerSec, (staminaRegenPerSec) => {
+            patchCustomNumber({ staminaRegenPerSec });
+          }, { min: 1, max: 100 }),
+          numberField("평타 스태미나 소모", "db-field-system-ac-swing-cost", cfg.swingStaminaCost, (swingStaminaCost) => {
+            patchCustomNumber({ swingStaminaCost });
+          }, { min: 0, max: 50 }),
         ],
       }),
-      toggleSwitch("파티 동료 AI 실시간 동행 참전", "db-field-system-ac-allies", raw?.allies === true, (allies) => {
+      toggleSwitch("파티 동료 AI 실시간 동행 참전 (V 키 조작 교대)", "db-field-system-ac-allies", raw?.allies === true, (allies) => {
         updateSystem((draft) => {
           draft.system.actionCombat = { ...(draft.system.actionCombat ?? { enabled: true }), enabled: true, ...(allies ? { allies: true } : { allies: undefined }) };
         }, "idle");
@@ -626,6 +663,32 @@ export function renderBattleScreenTab(host: HTMLElement): void {
       ? renderActionBattleArenaPreview(project)
       : preview.element;
 
+  const studioBanner = el("div", {
+    class: "db-cs-db-jump-banner",
+    children: [
+      el("div", {
+        class: "db-cs-db-jump-text",
+        children: [
+          el("strong", { text: "⚔ 전투 스튜디오 (단일 프레임 + 모듈 착탈식 워크벤치) 분리 지원" }),
+          el("span", { text: "주 전투 엔진, RTS 다진영 외교, 8×6 격자 SRPG 보조 모듈과 전 맵 전투 배정 매트릭스를 전용 스튜디오에서 통합 관리합니다." }),
+        ],
+      }),
+      el("button", {
+        class: "db-cs-btn is-primary",
+        attrs: { type: "button" },
+        dataset: { testid: "db-battle-screen-jump-combat-studio" },
+        text: "⚔ 전투 스튜디오 (엔진 & 맵 배정표) 열기 ↗",
+        on: {
+          click: () => {
+            void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+              openCombatStudioModalLazy({ section: "arch" });
+            });
+          },
+        },
+      }),
+    ],
+  });
+
   form.append(
     battleStudioHeading(
       "battleScreen",
@@ -634,6 +697,7 @@ export function renderBattleScreenTab(host: HTMLElement): void {
         ? "맵 현장 전투(현장 커맨드 · 실시간 액션)는 별도 전투 창 전환 없이 실제 맵 위에서 공용 4방향 보행 칩셋으로 싸웁니다."
         : "교전 공간과 세부 방식, 화면 분위기만 고르면 자료집 전체가 그 체계에 맞춰 정돈됩니다.",
     ),
+    studioBanner,
     el("div", {
       class: "db-battle-screen-layout",
       children: [

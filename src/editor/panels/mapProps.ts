@@ -2059,6 +2059,77 @@ function renderSpawnsTab(host: HTMLElement, map: import("@/project/types").GameM
   const table = resolveFactionTable(project.factions);
 
   const section = el("div", { class: "panel-section map-props-section" });
+
+  // 실시간 2D 액션 전투 맵 옵트인 & 아레나 봉인 기믹
+  const actionToggleInput = el("input", {
+    attrs: { type: "checkbox" },
+    dataset: { testid: "map-props-action-combat-enabled" },
+  }) as HTMLInputElement;
+  actionToggleInput.checked = map.actionCombat === true;
+  actionToggleInput.addEventListener("change", () => {
+    store.update((draft) => {
+      const target = draft.maps[map.id];
+      if (!target) return;
+      if (actionToggleInput.checked) {
+        target.actionCombat = true;
+        draft.system.actionCombat ??= { enabled: true, hud: { stamina: true } };
+        draft.system.actionCombat.enabled = true;
+      } else {
+        delete target.actionCombat;
+      }
+    }, { scope: "map", mapId: map.id });
+    rerender(host);
+  });
+  section.append(
+    el("label", {
+      class: "map-encounter-heading",
+      children: [actionToggleInput, el("span", { text: " 이 맵에서 실시간 2D 액션 전투 사용" })],
+    }),
+  );
+
+  if (map.actionCombat === true) {
+    const clearSwInput = el("input", {
+      attrs: { type: "text", placeholder: "전멸 시 켤 스위치 ID (예: sw_room_clear)" },
+      dataset: { testid: "map-props-arena-clear-switch" },
+    }) as HTMLInputElement;
+    clearSwInput.value = map.actionArena?.onClearSwitchId ?? "";
+
+    const clearBannerInput = el("input", {
+      attrs: { type: "text", placeholder: "전멸 배너 문구 (예: 구역 제압 완료 — 봉인이 해제되었다!)" },
+      dataset: { testid: "map-props-arena-clear-banner" },
+    }) as HTMLInputElement;
+    clearBannerInput.value = map.actionArena?.clearBannerText ?? "";
+
+    const commitArena = (): void => {
+      const onClearSwitchId = clearSwInput.value.trim();
+      const clearBannerText = clearBannerInput.value.trim();
+      store.update((draft) => {
+        const target = draft.maps[map.id];
+        if (!target) return;
+        if (!onClearSwitchId && !clearBannerText) {
+          delete target.actionArena;
+        } else {
+          target.actionArena = {
+            ...(onClearSwitchId ? { onClearSwitchId } : {}),
+            ...(clearBannerText ? { clearBannerText } : {}),
+          };
+        }
+      }, { scope: "map", mapId: map.id });
+    };
+    clearSwInput.addEventListener("change", commitArena);
+    clearBannerInput.addEventListener("change", commitArena);
+
+    section.append(
+      el("div", {
+        class: "map-props-field-stack",
+        children: [
+          el("label", { children: [el("span", { text: "아레나 전멸 해제 스위치" }), clearSwInput] }),
+          el("label", { children: [el("span", { text: "아레나 제압 배너 문구" }), clearBannerInput] }),
+        ],
+      }),
+    );
+  }
+
   section.append(el("label", { class: "map-encounter-heading", text: "스폰별 진영 덮어쓰기" }));
 
   if (spawns.length === 0) {

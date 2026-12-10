@@ -5,9 +5,16 @@
 import "./combatModePicker.css";
 import { el } from "@/util/dom";
 
-export type StartAdventureCombatMode = "side" | "fieldCommand";
+export type StartAdventureCombatMode = "side" | "fieldCommand" | "action";
 
 export const START_COMBAT_FIELD_DIRECTIVE = "전투 방식: 심리스 현장 커맨드·공간 합체기 전투";
+export const START_COMBAT_ACTION_DIRECTIVE = "전투 방식: 실시간 2D 액션 RPG (무기 스윙·회피·패링·보스 체간 BREAK)";
+
+export function startCombatDirectiveFor(mode: StartAdventureCombatMode | undefined): string {
+  if (mode === "fieldCommand") return START_COMBAT_FIELD_DIRECTIVE;
+  if (mode === "action") return START_COMBAT_ACTION_DIRECTIVE;
+  return "";
+}
 
 export interface StartCombatModePicker {
   readonly element: HTMLElement;
@@ -35,6 +42,13 @@ const OPTIONS: readonly {
     badge: "심리스 전술",
     desc: "화면 전환 없이 걷던 맵 위에서 기둥 엄폐·수면 감전·삼각 합체기로 싸웁니다.",
     thumb: "/assets/start/builtin/storm-moat.webp",
+  },
+  {
+    id: "action",
+    label: "실시간 2D · 스윙·패링 액션",
+    badge: "액션 RPG",
+    desc: "필드에서 곧바로 무기 스윙 호·회피 무적·패링 카운터·보스 체간 BREAK로 교전합니다.",
+    thumb: "/assets/start/builtin/storm-boss.webp",
   },
 ];
 
@@ -105,7 +119,7 @@ export function createStartCombatModePicker(
       }),
       el("p", {
         class: "scmp-upcoming",
-        text: "※ 심리스 실시간 액션 전투는 추후 지원 예정이며, 동일한 4방향 필드 보행 칩셋을 공용으로 씁니다.",
+        text: "※ 실시간 2D 액션 RPG · RTS 다진영 자율 교전 · 8×6 격자 SRPG는 에디터 상단 [⚔ 전투 스튜디오]에서 언제든 전환·조합할 수 있습니다.",
       }),
     ],
   });

@@ -11,6 +11,7 @@ import { normalizeChargeTiers } from "@/battle/battleInputSequence";
 
 import type {
   ActionCombatHudConfig,
+  ActionFeelPresetId,
   ActionSkillProfile,
   ActionWeaponProfile,
   EnemyActionAttack,
@@ -28,8 +29,145 @@ export const DEFAULT_DODGE_STAMINA_COST = 25;
 export const DEFAULT_DODGE_IFRAMES_MS = 300;
 export const DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT = 50;
 export const DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC = 20;
+export const DEFAULT_HITSTOP_MS = 70;
+export const DEFAULT_HURT_HITSTOP_MS = 110;
+export const DEFAULT_CAMERA_SHAKE_PERCENT = 100;
+export const DEFAULT_PARRY_WINDOW_MS = 145;
+export const DEFAULT_COUNTER_MULTIPLIER = 1.35;
+export const DEFAULT_KNOCKBACK_SCALE = 1;
+export const DEFAULT_STAMINA_REGEN_PER_SEC = 20;
+export const DEFAULT_SWING_STAMINA_COST = 10;
+
+export interface ActionFeelPresetValues {
+  readonly label: string;
+  readonly summary: string;
+  readonly swingCooldownMs: number;
+  readonly dodgeIframesMs: number;
+  readonly dodgeStaminaCost: number;
+  readonly hitstopMs: number;
+  readonly hurtHitstopMs: number;
+  readonly cameraShakePercent: number;
+  readonly parryWindowMs: number;
+  readonly counterMultiplier: number;
+  readonly knockbackScale: number;
+  readonly staminaRegenPerSec: number;
+  readonly swingStaminaCost: number;
+}
+
+export const ACTION_FEEL_PRESETS: Readonly<Record<Exclude<ActionFeelPresetId, "custom">, ActionFeelPresetValues>> = {
+  arcade: {
+    label: "경쾌 · 고속 연타",
+    summary: "빠른 연타·넉넉한 패링 허용창·높은 스태미나 회복",
+    swingCooldownMs: 250,
+    dodgeIframesMs: 360,
+    dodgeStaminaCost: 18,
+    hitstopMs: 35,
+    hurtHitstopMs: 75,
+    cameraShakePercent: 75,
+    parryWindowMs: 210,
+    counterMultiplier: 1.5,
+    knockbackScale: 0.85,
+    staminaRegenPerSec: 32,
+    swingStaminaCost: 6,
+  },
+  standard: {
+    label: "표준 · 공수 균형",
+    summary: "공수 균형이 잡힌 기본 실시간 액션 감각",
+    swingCooldownMs: DEFAULT_SWING_COOLDOWN_MS,
+    dodgeIframesMs: DEFAULT_DODGE_IFRAMES_MS,
+    dodgeStaminaCost: DEFAULT_DODGE_STAMINA_COST,
+    hitstopMs: DEFAULT_HITSTOP_MS,
+    hurtHitstopMs: DEFAULT_HURT_HITSTOP_MS,
+    cameraShakePercent: DEFAULT_CAMERA_SHAKE_PERCENT,
+    parryWindowMs: DEFAULT_PARRY_WINDOW_MS,
+    counterMultiplier: DEFAULT_COUNTER_MULTIPLIER,
+    knockbackScale: DEFAULT_KNOCKBACK_SCALE,
+    staminaRegenPerSec: DEFAULT_STAMINA_REGEN_PER_SEC,
+    swingStaminaCost: DEFAULT_SWING_STAMINA_COST,
+  },
+  heavy: {
+    label: "묵직 · 중량 타격",
+    summary: "강한 역경직·화면 진동·정교한 패링과 고배율 카운터",
+    swingCooldownMs: 460,
+    dodgeIframesMs: 260,
+    dodgeStaminaCost: 30,
+    hitstopMs: 120,
+    hurtHitstopMs: 150,
+    cameraShakePercent: 155,
+    parryWindowMs: 120,
+    counterMultiplier: 1.9,
+    knockbackScale: 1.45,
+    staminaRegenPerSec: 15,
+    swingStaminaCost: 15,
+  },
+};
+
+export function isActionFeelPresetId(value: unknown): value is ActionFeelPresetId {
+  return value === "arcade" || value === "standard" || value === "heavy" || value === "custom";
+}
+
+export function applyActionFeelPreset(
+  base: Partial<SystemActionCombat> | undefined,
+  presetId: Exclude<ActionFeelPresetId, "custom">,
+): SystemActionCombat {
+  const p = ACTION_FEEL_PRESETS[presetId];
+  const next = normalizeActionCombatConfig({
+    ...(base ?? {}),
+    enabled: true,
+    feelPreset: presetId,
+    swingCooldownMs: p.swingCooldownMs,
+    dodgeIframesMs: p.dodgeIframesMs,
+    dodgeStaminaCost: p.dodgeStaminaCost,
+    hitstopMs: p.hitstopMs,
+    hurtHitstopMs: p.hurtHitstopMs,
+    cameraShakePercent: p.cameraShakePercent,
+    parryWindowMs: p.parryWindowMs,
+    counterMultiplier: p.counterMultiplier,
+    knockbackScale: p.knockbackScale,
+    staminaRegenPerSec: p.staminaRegenPerSec,
+    swingStaminaCost: p.swingStaminaCost,
+  })!;
+  // 표준 프리셋은 기본값 생략 규약을 지키도록 기본값과 같은 수치 필드를 지운다.
+  if (presetId === "standard") {
+    delete next.feelPreset;
+    delete next.swingCooldownMs;
+    delete next.dodgeIframesMs;
+    delete next.dodgeStaminaCost;
+    delete next.hitstopMs;
+    delete next.hurtHitstopMs;
+    delete next.cameraShakePercent;
+    delete next.parryWindowMs;
+    delete next.counterMultiplier;
+    delete next.knockbackScale;
+    delete next.staminaRegenPerSec;
+    delete next.swingStaminaCost;
+  }
+  return next;
+}
+
+export function detectActionFeelPreset(cfg: ResolvedActionCombatConfig, explicit?: ActionFeelPresetId): ActionFeelPresetId {
+  if (explicit && isActionFeelPresetId(explicit)) return explicit;
+  for (const id of ["standard", "arcade", "heavy"] as const) {
+    const p = ACTION_FEEL_PRESETS[id];
+    if (
+      cfg.swingCooldownMs === p.swingCooldownMs
+      && cfg.dodgeIframesMs === p.dodgeIframesMs
+      && cfg.hitstopMs === p.hitstopMs
+      && cfg.cameraShakePercent === p.cameraShakePercent
+      && cfg.parryWindowMs === p.parryWindowMs
+      && Math.abs(cfg.counterMultiplier - p.counterMultiplier) < 0.01
+      && Math.abs(cfg.knockbackScale - p.knockbackScale) < 0.01
+      && cfg.staminaRegenPerSec === p.staminaRegenPerSec
+      && cfg.swingStaminaCost === p.swingStaminaCost
+    ) {
+      return id;
+    }
+  }
+  return "custom";
+}
 
 export interface ResolvedActionCombatConfig {
+  readonly feelPreset: ActionFeelPresetId;
   readonly playerIframesMs: number;
   readonly swingCooldownMs: number;
   readonly swingDamageBonus: number;
@@ -45,12 +183,25 @@ export interface ResolvedActionCombatConfig {
   readonly guardDamageReductionPercent: number;
   /** 가드 유지 초당 스태미나 소모. */
   readonly guardStaminaDrainPerSec: number;
+  readonly hitstopMs: number;
+  readonly hurtHitstopMs: number;
+  readonly cameraShakePercent: number;
+  readonly parryWindowMs: number;
+  readonly counterMultiplier: number;
+  readonly knockbackScale: number;
+  readonly staminaRegenPerSec: number;
+  readonly swingStaminaCost: number;
   readonly enemyHpBars: "always" | "damaged" | "never";
   readonly fourWayMovement: boolean;
 }
 
 function clampInt(value: unknown, min: number, max: number, fallback: number): number {
   const n = typeof value === "number" && Number.isFinite(value) ? Math.round(value) : fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function clampFloat(value: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof value === "number" && Number.isFinite(value) ? Math.round(value * 100) / 100 : fallback;
   return Math.min(max, Math.max(min, n));
 }
 
@@ -74,6 +225,7 @@ export function normalizeActionCombatConfig(config: Partial<SystemActionCombat> 
   if (!config || typeof config !== "object") return undefined;
   const hud = normalizeActionCombatHud(config.hud);
   const out: SystemActionCombat = { enabled: config.enabled === true };
+  if (isActionFeelPresetId(config.feelPreset) && config.feelPreset !== "standard") out.feelPreset = config.feelPreset;
   if (config.playerIframesMs !== undefined) out.playerIframesMs = clampInt(config.playerIframesMs, 0, 10000, DEFAULT_PLAYER_IFRAMES_MS);
   if (config.swingCooldownMs !== undefined) out.swingCooldownMs = clampInt(config.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS);
   if (config.swingDamageBonus !== undefined) out.swingDamageBonus = clampInt(config.swingDamageBonus, 0, 9999, 0);
@@ -88,6 +240,14 @@ export function normalizeActionCombatConfig(config: Partial<SystemActionCombat> 
   if (config.guardStaminaDrainPerSec !== undefined) {
     out.guardStaminaDrainPerSec = clampInt(config.guardStaminaDrainPerSec, 0, 100, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC);
   }
+  if (config.hitstopMs !== undefined) out.hitstopMs = clampInt(config.hitstopMs, 0, 250, DEFAULT_HITSTOP_MS);
+  if (config.hurtHitstopMs !== undefined) out.hurtHitstopMs = clampInt(config.hurtHitstopMs, 0, 300, DEFAULT_HURT_HITSTOP_MS);
+  if (config.cameraShakePercent !== undefined) out.cameraShakePercent = clampInt(config.cameraShakePercent, 0, 300, DEFAULT_CAMERA_SHAKE_PERCENT);
+  if (config.parryWindowMs !== undefined) out.parryWindowMs = clampInt(config.parryWindowMs, 40, 500, DEFAULT_PARRY_WINDOW_MS);
+  if (config.counterMultiplier !== undefined) out.counterMultiplier = clampFloat(config.counterMultiplier, 1, 4, DEFAULT_COUNTER_MULTIPLIER);
+  if (config.knockbackScale !== undefined) out.knockbackScale = clampFloat(config.knockbackScale, 0, 2.5, DEFAULT_KNOCKBACK_SCALE);
+  if (config.staminaRegenPerSec !== undefined) out.staminaRegenPerSec = clampInt(config.staminaRegenPerSec, 1, 100, DEFAULT_STAMINA_REGEN_PER_SEC);
+  if (config.swingStaminaCost !== undefined) out.swingStaminaCost = clampInt(config.swingStaminaCost, 0, 50, DEFAULT_SWING_STAMINA_COST);
   if (hud) out.hud = hud;
   return out;
 }
@@ -102,6 +262,10 @@ export function normalizeActionWeaponProfile(profile: Partial<ActionWeaponProfil
   if (profile.swingRange !== undefined) out.swingRange = clampInt(profile.swingRange, 1, 5, 1);
   if (profile.swingCooldownMs !== undefined) out.swingCooldownMs = clampInt(profile.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS);
   if (profile.swingDamageBonus !== undefined) out.swingDamageBonus = clampInt(profile.swingDamageBonus, 0, 9999, 0);
+  if (profile.finisherMultiplier !== undefined) out.finisherMultiplier = clampFloat(profile.finisherMultiplier, 1, 3.5, 1.35);
+  if (profile.knockbackScale !== undefined) out.knockbackScale = clampFloat(profile.knockbackScale, 0, 2.5, 1);
+  if (profile.poiseDamage !== undefined) out.poiseDamage = clampInt(profile.poiseDamage, 1, 200, 12);
+  if (profile.visualScale !== undefined) out.visualScale = clampFloat(profile.visualScale, 0.5, 2, 1);
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
@@ -182,7 +346,7 @@ export function isActionCombatMap(project: Project, map: GameMap | undefined | n
 
 export function resolveActionCombatConfig(project: Project): ResolvedActionCombatConfig {
   const raw = project.system.actionCombat;
-  return {
+  const base: Omit<ResolvedActionCombatConfig, "feelPreset"> = {
     playerIframesMs: clampInt(raw?.playerIframesMs, 0, 10000, DEFAULT_PLAYER_IFRAMES_MS),
     swingCooldownMs: clampInt(raw?.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS),
     swingDamageBonus: clampInt(raw?.swingDamageBonus, 0, 9999, 0),
@@ -195,8 +359,20 @@ export function resolveActionCombatConfig(project: Project): ResolvedActionComba
     dodgeIframesMs: clampInt(raw?.dodgeIframesMs, 0, 3000, DEFAULT_DODGE_IFRAMES_MS),
     guardDamageReductionPercent: clampInt(raw?.guardDamageReductionPercent, 0, GUARD_MAX_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT),
     guardStaminaDrainPerSec: clampInt(raw?.guardStaminaDrainPerSec, 0, 100, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC),
+    hitstopMs: clampInt(raw?.hitstopMs, 0, 250, DEFAULT_HITSTOP_MS),
+    hurtHitstopMs: clampInt(raw?.hurtHitstopMs, 0, 300, DEFAULT_HURT_HITSTOP_MS),
+    cameraShakePercent: clampInt(raw?.cameraShakePercent, 0, 300, DEFAULT_CAMERA_SHAKE_PERCENT),
+    parryWindowMs: clampInt(raw?.parryWindowMs, 40, 500, DEFAULT_PARRY_WINDOW_MS),
+    counterMultiplier: clampFloat(raw?.counterMultiplier, 1, 4, DEFAULT_COUNTER_MULTIPLIER),
+    knockbackScale: clampFloat(raw?.knockbackScale, 0, 2.5, DEFAULT_KNOCKBACK_SCALE),
+    staminaRegenPerSec: clampInt(raw?.staminaRegenPerSec, 1, 100, DEFAULT_STAMINA_REGEN_PER_SEC),
+    swingStaminaCost: clampInt(raw?.swingStaminaCost, 0, 50, DEFAULT_SWING_STAMINA_COST),
     enemyHpBars: raw?.hud?.enemyHpBars ?? "damaged",
     fourWayMovement: raw?.fourWayMovement === true,
+  };
+  return {
+    ...base,
+    feelPreset: detectActionFeelPreset({ ...base, feelPreset: "standard" }, raw?.feelPreset),
   };
 }
 

@@ -2,9 +2,9 @@
    신규 hex 리터럴·!important·미정의 변수 0건을 유지한다(check-css-budget). */
 .action-hud {
   --action-hud-hand-slot-band: 33px;
-  --action-hud-bar-width: 64px;
-  --action-hud-bar-height: 5px;
-  --action-hud-bar-width-st: 48px;
+  --action-hud-bar-width: 50px;
+  --action-hud-bar-height: 4.5px;
+  --action-hud-bar-width-st: 50px;
   --action-hud-bar-height-st: 4px;
   --action-hud-bar-radius: 2px;
   --action-hud-hp-fill: linear-gradient(180deg, color-mix(in srgb, var(--danger) 65%, white), var(--danger));
@@ -12,21 +12,40 @@
   --action-hud-mp-fill: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, white), var(--accent));
   --action-hud-st-fill: linear-gradient(180deg, var(--success-indicator), var(--success));
 
-  bottom: calc(var(--space-2) + var(--action-hud-hand-slot-band) + var(--space-1));
+  background: color-mix(in srgb, var(--runtime-window-fill-fallback) 66%, transparent);
+  border: 1px solid color-mix(in srgb, var(--runtime-window-muted) 38%, transparent);
+  border-radius: 4px;
+  bottom: calc(5px + var(--action-hud-hand-slot-band));
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   font-family: var(--runtime-ui-font);
-  font-size: var(--runtime-font-size-9);
-  gap: var(--space-1);
-  left: var(--space-2);
-  max-width: calc(100% - var(--space-2) * 2);
+  font-size: 6.5px;
+  gap: 2px;
+  left: 5px;
+  max-width: 96px;
+  padding: 2.5px 4.5px;
   pointer-events: none;
   position: absolute;
   z-index: 40;
 }
 
+.play-stage > .action-hud[data-yield="fade"] {
+  opacity: 1;
+}
+
 .action-hud-controls {
+  clip-path: inset(50%);
+  color: var(--runtime-window-muted);
+  font-size: 6px;
+  height: 1px;
+  line-height: 1;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
   white-space: pre-line;
+  width: 1px;
 }
 
 .play-stage:has(> .hand-slot[hidden]) > .action-hud {
@@ -38,7 +57,9 @@
 .play-stage:has(> [data-testid="main-menu"]) > .action-boss-hud,
 .play-stage:has(> .dialogue-overlay:not(:empty)) > .action-boss-hud,
 .play-stage:has(> [data-testid="main-menu"]) > .action-arena-banner,
-.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-arena-banner {
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-arena-banner,
+.play-stage:has(> [data-testid="main-menu"]) > .action-feel-tuner-root,
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-feel-tuner-root {
   display: none;
 }
 
@@ -54,21 +75,21 @@
 }
 
 .action-hud-icon {
-  background: var(--runtime-window-fill-fallback);
-  border: 1px solid var(--danger);
-  border-radius: var(--action-hud-bar-radius);
-  color: var(--runtime-window-text);
-  line-height: 1.3;
-  padding: 0 var(--space-1);
+  color: var(--runtime-window-muted);
+  font-size: 5.8px;
+  font-weight: 800;
+  line-height: 1.1;
+  min-width: 11px;
+  padding: 0;
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
 }
 
 .action-hud-icon-mp {
-  border-color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 55%, white);
 }
 
 .action-hud-icon-st {
-  border-color: var(--success);
+  color: color-mix(in srgb, var(--success-indicator) 55%, white);
 }
 
 .action-hud-bar {
@@ -117,10 +138,11 @@
   border: 1px solid var(--runtime-window-muted);
   border-radius: var(--action-hud-bar-radius);
   color: var(--runtime-window-muted);
-  line-height: 1.3;
-  max-width: 64px;
+  font-size: 6.5px;
+  line-height: 1.25;
+  max-width: 52px;
   overflow: hidden;
-  padding: 0 var(--space-1);
+  padding: 0 3px;
   position: relative;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -145,23 +167,23 @@
   filter: brightness(1.5) saturate(0.6);
 }
 
-/* 상단 중앙 보스 체력 & 강인도(Break) 바 */
+/* 상단 중앙 보스 체력 & 강인도(Break) 바 — 좌상단 하트 줄(y=8..19)과 우상단 토스트 아래(top: 23px)에 배치 */
 .action-boss-hud {
-  background: var(--runtime-window-fill-fallback);
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
   border: 1px solid var(--danger);
   border-radius: var(--space-1);
   display: flex;
   flex-direction: column;
   font-family: var(--runtime-ui-font);
-  font-size: var(--runtime-font-size-9);
+  font-size: 8px;
   gap: 2px;
   left: 50%;
-  padding: 3px var(--space-2);
+  padding: 3px 6px;
   pointer-events: none;
   position: absolute;
-  top: var(--space-2);
+  top: 23px;
   transform: translateX(-50%);
-  width: min(210px, calc(100% - 36px));
+  width: min(204px, calc(100% - 24px));
   z-index: 41;
 }
 
@@ -242,7 +264,7 @@
 }
 
 .action-arena-banner {
-  background: var(--runtime-window-fill-fallback);
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
   border: 1px solid var(--success-indicator);
   border-radius: var(--space-1);
   color: var(--runtime-window-text);
@@ -254,7 +276,7 @@
   pointer-events: none;
   position: absolute;
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
-  top: 38px;
+  top: 68px;
   transform: translateX(-50%);
   white-space: nowrap;
   z-index: 42;
@@ -273,4 +295,166 @@
     animation: none;
     transition: none;
   }
+}
+
+/* 실시간 액션 손맛(Game Feel) 튜너 오버레이 (qaInstrumentation === true 전용 · 320×240 스테이지 무충돌 배치)
+   평소 토글 알약은 비어 있는 우하단(bottom:4px; right:4px)에 두어 우상단 조작 토스트·보스 HUD와 겹치지 않고,
+   열렸을 때(is-open)만 우상단(width:182px)에 펼쳐져 좌하단 .action-hud(max-width:126px)와도 0px² 겹침을 보장한다. */
+.action-feel-tuner-root {
+  align-items: flex-end;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column-reverse;
+  font-family: var(--runtime-ui-font);
+  font-size: 7.5px;
+  gap: 3px;
+  pointer-events: none;
+  position: absolute;
+  right: 4px;
+  z-index: 46;
+}
+
+.action-feel-tuner-root.is-open {
+  bottom: auto;
+  flex-direction: column;
+  top: 4px;
+}
+
+.action-feel-tuner-toggle,
+.action-feel-tuner-close,
+.action-feel-preset-btn,
+.action-feel-action-btn,
+.action-feel-save-btn {
+  background: color-mix(in srgb, var(--runtime-window-shadow) 88%, var(--runtime-window-fill-fallback));
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 3px;
+  color: var(--runtime-window-text);
+  cursor: pointer;
+  font-family: var(--runtime-ui-font);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 2px 5px;
+  pointer-events: auto;
+  text-shadow: 1px 1px 0 var(--runtime-window-shadow);
+}
+
+.action-feel-tuner-toggle.is-open,
+.action-feel-preset-btn.is-active,
+.action-feel-action-btn.is-active {
+  border-color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 45%, white);
+}
+
+.action-feel-tuner-panel {
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 3px;
+  box-sizing: border-box;
+  color: var(--runtime-window-text);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 214px;
+  overflow-y: auto;
+  padding: 4px 5px;
+  pointer-events: auto;
+  width: 174px;
+}
+
+.action-feel-tuner-panel[hidden] {
+  display: none;
+}
+
+.action-feel-tuner-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.action-feel-tuner-presets,
+.action-feel-tuner-actions {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.action-feel-preset-btn,
+.action-feel-action-btn {
+  padding: 2px 1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.action-feel-tuner-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.action-feel-slider-row {
+  align-items: center;
+  display: grid;
+  gap: 3px;
+  grid-template-columns: 52px 1fr 34px;
+  line-height: 1.15;
+  min-height: 12px;
+}
+
+.action-feel-slider-label {
+  color: var(--runtime-window-text);
+  white-space: nowrap;
+}
+
+.action-feel-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--runtime-window-shadow);
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 2px;
+  cursor: pointer;
+  height: 4px;
+  margin: 0;
+  width: 100%;
+}
+
+.action-feel-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--accent);
+  border: 1px solid var(--runtime-window-text);
+  border-radius: 50%;
+  cursor: pointer;
+  height: 8px;
+  width: 8px;
+}
+
+.action-feel-slider-input::-moz-range-thumb {
+  background: var(--accent);
+  border: 1px solid var(--runtime-window-text);
+  border-radius: 50%;
+  cursor: pointer;
+  height: 8px;
+  width: 8px;
+}
+
+.action-feel-slider-val {
+  color: var(--runtime-window-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.action-feel-save-btn {
+  border-color: var(--success-indicator);
+  color: var(--success-indicator);
+  padding: 2px 4px;
+  text-align: center;
+  width: 100%;
+}
+
+.action-feel-tuner-status {
+  color: var(--runtime-window-text);
+  font-size: 7px;
+  line-height: 1.2;
+  min-height: 9px;
 }

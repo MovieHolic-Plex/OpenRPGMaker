@@ -103,7 +103,7 @@ export interface ActionEnemyState {
 }
 
 export interface ActionCombatSceneState {
-  readonly config: ResolvedActionCombatConfig;
+  config: ResolvedActionCombatConfig;
   readonly factions: ResolvedFactionTable;
   /** 세션 객체와 같은 참조를 유지해 이벤트 명령 변경이 진행 중 전투에 즉시 보인다. */
   readonly factionStanceOverrides: FactionStanceOverrides;
@@ -144,6 +144,9 @@ export interface ActionCombatSceneState {
   fieldSpawnRuntime?: FieldSpawnRuntimeState;
   barsGraphics?: Phaser.GameObjects.Graphics;
   projectileGraphics?: Phaser.GameObjects.Graphics;
+  debugGraphics?: Phaser.GameObjects.Graphics;
+  debugHitboxes?: boolean;
+  feelTuner?: { destroy(): void };
   /** 아레나 전멸 판정용: 이번 맵에서 적대 액션 적이 최소 1마리 이상 존재했는가. */
   arenaHadHostiles?: boolean;
   arenaCleared?: boolean;

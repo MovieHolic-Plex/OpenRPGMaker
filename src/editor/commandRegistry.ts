@@ -80,6 +80,18 @@ const DUPLICATED_TASKS: ReadonlySet<string> = new Set(["data", "test"]);
 // 순환을 피하려고 실행 때 불러온다. 단추 자체는 menu.ts RETIRED_TOPBAR_CONTROLS 에 남아 있다.
 const TOPBAR_MOVED_COMMANDS: readonly EditorCommand[] = [
   {
+    id: "combat-studio-open",
+    label: "화면: 전투 스튜디오 열기",
+    category: "화면",
+    hotkey: "Alt+B",
+    keywords: ["combat", "battle", "studio", "action", "rts", "srpg", "전투", "전투 스튜디오", "손맛", "보스", "진영"],
+    run: () => {
+      void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+        openCombatStudioModalLazy();
+      });
+    },
+  },
+  {
     id: "topbar-battle-test",
     label: "화면: 랜덤 전투 테스트",
     category: "화면",

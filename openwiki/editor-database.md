@@ -1,5 +1,14 @@
 # Editor Database
 
+## 전투 스튜디오 상단 분리 및 단일 프레임 착탈식 모듈 아키텍처 (2026-12-09)
+
+- **배경:** 6종 전투 패러다임(측면 턴제·ATB / 몬스터 대치·포획 / 심리스 현장 전술 / 실시간 2D 액션 / RTS 다진영 자율 교전 / 8×6 격자 SRPG)이 단일 평면 `자료집` 안에 공존하면서 유령 입력칸(실시간 액션 보스에 턴제 공격패턴 표·턴제 승률 시뮬 노출)과 4중 스위치 파편화가 발생했다.
+- **상단 진입점 및 단일 프레임 착탈식 구조(`src/editor/panels/combatStudioModal.ts`, `src/editor/panels/combatStudio/`):**
+  - 톱바(`toolbar-combat-studio`, `Alt+B`)와 명령 팔레트(`combat-studio-open`)에 독립 **`⚔ 전투 스튜디오`** 입구를 추가했다.
+  - 6개의 별개 창 대신 **단일 워크벤치 프레임 1개** 안에 **고정 공통 3축**(`1. 엔진 & 맵 배정표` · `몬스터·보스 패턴` · `속성 상성·상태이상`)을 유지하고, 선택한 **주 전투 엔진 모듈**(예: 실시간 액션의 `무기·스킬 & F8 손맛 공방`, 측면 턴제의 `적 그룹·전투 명령·도트 연출`, 포획의 `종족 도감`, 현장 전술의 `반경·지형 연쇄`)과 **하이브리드 보조 모듈**(`🚩 RTS 다진영 외교` · `♟ 8×6 격자 SRPG`)만 좌측 레일에 착탈식으로 조립한다.
+- **`자료집` 경량화 및 양방향 레코드 공유(`databaseModal.ts`):**
+  - SQLite 정본(`store`)을 복제 없이 1:1 공유한다. `자료집` 헤더에 `[전투 분리(슬림)]`(`database-slim-combat-toggle`)과 `[⚔ 전투 스튜디오]`(`database-open-combat-studio`) 전환 단추를 두고, 무기(`databaseEquipmentRecordView.ts`)·스킬(`databaseSkillRecordView.ts`)·몬스터(`databaseEnemyRecordView.ts`)·전투 화면(`databaseBattleScreenTab.ts`)에서 해당 레코드를 유지한 채 원클릭으로 오간다.
+
 ## 파티 › 주인공 초상화 더블클릭·격자 피커·필터 및 미지정 폴백 (2026-11-28)
 
 - **좌·우 더블클릭 즉시 선택**: 왼쪽 주인공 목록 썸네일(`db-actor-row-face-<id>`), 갤러리 카드, 오른쪽 히어로 초상화(`db-actor-hero-face-pick`)·걷기 슬롯(`db-actor-hero-walk-pick`), 외형 탭 미리보기에서 더블클릭하면 바로 `openActorResourceDialog`가 열린다(`allowClear: true`, 공유 외형 잠금 시 안내 토스트).

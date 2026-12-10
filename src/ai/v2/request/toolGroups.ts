@@ -63,8 +63,8 @@ export const FALLEN_TIERS: readonly ToolTier[] = [
   SCRIPT_TIER,
   { kit: "doors", tools: ["place_door", "set_map_door"] },
   // 2026-10-25 데모(폴른 스타 전투·대사 책상·모바일·첫사랑 거리)에서 일반 기능으로 연 것 — 낱말이 맞을 때만.
-  // 2026-10-25 폴른 스타 2막 과제 11: 보이는 적끼리 진영 싸움(set_factions + place_field_enemy factionId).
-  { kit: "factions", tools: ["set_factions", "place_field_enemy"], card: "· A battlefield where visible enemies fight each other: set factions and hostility with set_factions{defs:[{id,name}…], relations:[{a,b,stance:-2}]}, then place_field_enemy{…, factionId} for each visible enemy — hostile factions within 2 cells clash and the weaker one vanishes; the player gets jumped by both." },
+  // 2026-10-25 폴른 스타 2막 과제 11: 보이는 적끼리 진영 싸움(set_factions + place_field_enemy / make_action_enemy factionId).
+  { kit: "factions", tools: ["set_factions", "place_field_enemy", "make_action_enemy"], card: "· Multi-faction RTS / visible enemies fighting each other: define factions and stances (-2 hostile … +2 ally) with set_factions{defs:[{id,name,aggression?}…], relations:[{a,b,stance}]}, then assign factionId on real-time action units (make_action_enemy{…, factionId, spawn:{…, factionId}}) or visible symbol enemies (place_field_enemy{…, factionId}) — hostile factions autonomously clash on sight while allies assist the player." },
   // 2026-10-25 폴른 스타 2막 과제 8: 전투 중 손님(보스 HP·라운드·스위치에 맞춰 합류, 자동 전투, 전투 뒤 빠짐).
   { kit: "battle_guest", tools: ["add_battle_guest", "upsert_actor", "simulate_battle"], card: "· Battle guest (an ally joins at boss HP 60%, fights automatically, leaves after the battle): add_battle_guest{troopId, actorId, atEnemyHpPercent, enemyId, atRound, requireSwitchId (only for a switch turned on by an earlier choice), tactic:'attackAll'|'healFirst'|'conserveMp', message} — create the actor first with upsert_actor if missing. Do not put changeParty on a battle page (they would stay in the party until the next battle). Run simulate_battle when done." },
   { kit: "combo_techs", tools: ["list_combo_techs", "upsert_combo_tech", "set_project_settings"], card: "· Combo techs (a skill 2–4 people use together): upsert_combo_tech{id:'skill_combo_<english>', name, actorIds:[main caster, allies…] (max 4 — appears only when all are ready), mpCosts:[{actorId,mp}…] (split MP), scope:'allEnemies'|'enemy', power, elementId, description (one line)} — it shows under the battle command «연계». If a participant is not in the starting party, add them with set_party/add_companion. Do not hand-write comboActorIds on a normal skill. Cut-ins and flair: set_project_settings{battle:{staging:{comboCutIn:'faces', comboFx:'spectacular'}}}; shake and color for just this combo: upsert_combo_tech's staging{shake:'heavy', tint}." },
@@ -145,7 +145,7 @@ const V2_POOL_ONLY: readonly string[] = [
 // 밭·작물·낚시 도구는 생활 시스템이 닫혀 있는 동안(LIFE_SIM_ENABLED=false) 빠진다(editor/tools/lifeSimClosure.ts).
 const V2_GENRE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "place_trap", "lock_door", "place_storage_chest", "create_farm_plot", "define_crop", "upsert_fish_species", "configure_fishing", "set_deadline_ending",
-  "set_dialogue_system", "set_action_combat", "make_action_enemy", "author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
+  "set_dialogue_system", "set_action_combat", "make_action_enemy", "author_tactics_battle", "author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
   // 이벤트 명령을 손으로 조립하던 장치 넷(셋째 묶음 Terra 기준선: 선물 36호출 · 고백 32 · 내밀기 27) — src/editor/tools/genreDeviceTools.ts.
   "set_npc_affection", "set_present_reactions", "set_time_limit", "add_hud_gauge",
 ]);
