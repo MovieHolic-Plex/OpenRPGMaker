@@ -14,7 +14,7 @@ import type { InterviewGenre } from "@/project/gameInterview";
 import { startIcon } from "../icons";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
 import { FIRST_RUN_EXAMPLES } from "../firstRun/promptHome";
-import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE } from "../combatModePicker";
+import { createStartCombatModePicker, startCombatDirectiveFor } from "../combatModePicker";
 import { conceptStageArt } from "./stageArt";
 
 /** 덮는 창의 장르 카드 — 누르면 빠른 인터뷰(장르 + 질문 셋). 그림은 그 장르가 짓는 틀의 대표 그림(CONCEPT_FALLBACK_THUMB). */
@@ -515,8 +515,9 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
       make.textContent = t("준비하는 중…");
       setError("");
       const userTweak = tweak.value.slice(0, CONCEPT_TWEAK_LIMIT);
-      const effectiveTweak = combatPicker?.value() === "fieldCommand"
-        ? [userTweak.trim(), START_COMBAT_FIELD_DIRECTIVE].filter(Boolean).join("\n")
+      const combatDirective = startCombatDirectiveFor(combatPicker?.value());
+      const effectiveTweak = combatDirective
+        ? [userTweak.trim(), combatDirective].filter(Boolean).join("\n")
         : userTweak;
       void options.onMake(concept, effectiveTweak).then((started) => {
         if (started) return;

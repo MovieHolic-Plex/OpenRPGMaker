@@ -278,7 +278,7 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
   });
   const canvas = el("canvas", {
     dataset: { testid: "db-enemy-field-chip-canvas" },
-    attrs: { width: "288", height: "136", "aria-label": "4방향 필드 보행 칩셋 미리보기" },
+    attrs: { width: "288", height: "112", "aria-label": "4방향 필드 보행 칩셋 미리보기" },
   }) as HTMLCanvasElement;
   canvas.style.width = "100%";
   canvas.style.height = "auto";
@@ -286,9 +286,22 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
   canvas.style.borderRadius = "6px";
   canvas.style.imageRendering = "pixelated";
 
+  const dirLegend = el("div", {
+    dataset: { testid: "db-enemy-field-chip-dirs" },
+  });
+  dirLegend.style.display = "grid";
+  dirLegend.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+  dirLegend.style.textAlign = "center";
+  dirLegend.style.fontSize = "11px";
+  dirLegend.style.fontWeight = "600";
+  dirLegend.style.color = "#e2e8f0";
+  dirLegend.style.margin = "5px 0 2px";
+  dirLegend.style.lineHeight = "1.3";
+
   const caption = el("p", { class: "db-ws-usage", dataset: { testid: "db-enemy-field-chip-caption" }, text: "" });
   caption.style.color = "#cbd5e1";
-  caption.style.margin = "4px 2px 0";
+  caption.style.margin = "4px 0 0";
+  caption.style.padding = "0 6px";
   const testBtn = el("button", {
     class: "db-ws-btn db-ws-btn-primary",
     text: "시험 전투",
@@ -304,11 +317,24 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
 
   let lastSig = "";
   const drawEmptyGrid = (ctx: CanvasRenderingContext2D): void => {
-    for (let y = 0; y < 9; y += 1) {
+    for (let y = 0; y < 7; y += 1) {
       for (let x = 0; x < 18; x += 1) {
         ctx.fillStyle = (x + y) % 2 === 0 ? "#1d2f24" : "#22382b";
         ctx.fillRect(x * 16, y * 16, 16, 16);
       }
+    }
+  };
+
+  const renderDirLegend = (isDerived: boolean): void => {
+    dirLegend.replaceChildren();
+    if (isDerived) {
+      dirLegend.style.gridTemplateColumns = "1fr";
+      dirLegend.append(el("span", { text: "개전 시 3×4 필드 보행 칩 자동 파생" }));
+      return;
+    }
+    dirLegend.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+    for (const label of ["▼ 남(정면)", "◀ 서(좌)", "▶ 동(우)", "▲ 북(후면)"]) {
+      dirLegend.append(el("span", { text: label }));
     }
   };
 
@@ -322,6 +348,7 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
 
     titleBadge.textContent = resolved.sourceBadge;
     caption.textContent = `공용 필드 외형: ${resolved.chipLabel} · 현장 커맨드와 실시간 액션(2D 액션 RPG)·심볼 조우에서 모두 이 4방향 칩으로 걸어 다닙니다.`;
+    renderDirLegend(resolved.kind === "derived-foe");
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -337,15 +364,11 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
 
       if (resolved.kind === "derived-foe") {
         const source = extractKeyedCharsetCell(img, 0, 0, img.naturalWidth, img.naturalHeight);
-        // 단일 몬스터 소스는 중앙 4방향 방위 마커와 함께 2배율로 표시
+        // 단일 몬스터 소스는 중앙에 2배율로 표시 (라벨은 하단 벡터 DOM 줄에서 선명하게 표기)
         const scale = Math.min(84 / Math.max(1, img.naturalWidth), 84 / Math.max(1, img.naturalHeight));
         const dw = Math.round(img.naturalWidth * scale);
         const dh = Math.round(img.naturalHeight * scale);
-        ctx.drawImage(source, Math.round((288 - dw) / 2), Math.round((112 - dh) / 2), dw, dh);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "bold 10px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("개전 시 3×4 필드 보행 칩 자동 파생", 144, 126);
+        ctx.drawImage(source, Math.round((288 - dw) / 2), Math.round((108 - dh) / 2), dw, dh);
         return;
       }
 
@@ -354,11 +377,11 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
       const blockRow = Math.floor(resolved.characterIndex / 4) * 4;
       const cw = resolved.cellWidth;
       const ch = resolved.cellHeight;
-      const dirs: readonly { label: string; rowOff: number }[] = [
-        { label: "▼ 남(정면)", rowOff: 2 },
-        { label: "◀ 서(좌)", rowOff: 3 },
-        { label: "▶ 동(우)", rowOff: 1 },
-        { label: "▲ 북(후면)", rowOff: 0 },
+      const dirs: readonly { rowOff: number }[] = [
+        { rowOff: 2 },
+        { rowOff: 3 },
+        { rowOff: 1 },
+        { rowOff: 0 },
       ];
       const scale = resolved.isGiant ? 1.5 : 2;
       dirs.forEach((d, i) => {
@@ -369,17 +392,13 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
         const dh = Math.round(ch * scale);
         // 발밑 그림자 타원
         ctx.beginPath();
-        ctx.ellipse(slotCenterX, 92, Math.max(12, dw * 0.36), 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(slotCenterX, 96, Math.max(12, dw * 0.36), 5, 0, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(0,0,0,0.38)";
         ctx.fill();
         if (sx + cw <= img.naturalWidth && sy + ch <= img.naturalHeight) {
           const cellSource = extractKeyedCharsetCell(img, sx, sy, cw, ch);
-          ctx.drawImage(cellSource, 0, 0, cw, ch, Math.round(slotCenterX - dw / 2), Math.round(92 - dh), dw, dh);
+          ctx.drawImage(cellSource, 0, 0, cw, ch, Math.round(slotCenterX - dw / 2), Math.round(96 - dh), dw, dh);
         }
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 10px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(d.label, slotCenterX, 122);
       });
     };
     img.src = resolved.sheetUrl;
@@ -391,7 +410,7 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
       class: "db-enemy-stage",
       dataset: { testid: "db-enemy-field-chip-stage" },
       attrs: { "aria-label": "몬스터 현장 보행 칩셋 미리보기" },
-      children: [heading, canvas, caption, el("div", { class: "db-enemy-stage-toolbar", children: [testBtn] })],
+      children: [heading, canvas, dirLegend, caption, el("div", { class: "db-enemy-stage-toolbar", children: [testBtn] })],
     }),
     refresh,
   };

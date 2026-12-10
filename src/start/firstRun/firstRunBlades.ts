@@ -47,7 +47,7 @@ export type FirstRunBladeSelection = {
   readonly tilesetHint?: BladePlace["tilesetHint"];
   /** 사용자가 올린 주인공 사진(축소된 data URL). 공방 char-gen(mode: "photo")과 AI 참고 그림으로 전달된다. */
   readonly heroPhoto?: string;
-  readonly battleMethod?: "side" | "fieldCommand";
+  readonly battleMethod?: "side" | "fieldCommand" | "action";
 };
 
 export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [

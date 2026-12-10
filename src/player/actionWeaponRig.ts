@@ -84,19 +84,24 @@ function hasUsableTexture(scene: PlaySceneContext, key: string | undefined): key
   return Boolean(key && typeof scene.textures?.exists === "function" && scene.textures.exists(key));
 }
 
+function resolveLeadWeaponRecord(scene: PlaySceneContext, project: Project) {
+  const leadId = scene.session?.partyActorIds?.[0];
+  const actor = leadId ? project.database.actors.find((entry) => entry.id === leadId) : undefined;
+  if (!actor) return undefined;
+  const classId = effectiveActorClassId(project, scene.session, actor.id);
+  const equip = effectiveActorEquipment(project, actor, scene.session.actorEquipment?.[actor.id], classId);
+  return equip.weapon ? project.database.equipment.find((entry) => entry.id === equip.weapon) : undefined;
+}
+
 function resolveLeadWeaponVisual(
   scene: PlaySceneContext,
   project: Project,
   archetype: ActionWeaponArchetype,
 ): string | null {
-  const leadId = scene.session?.partyActorIds?.[0];
-  const actor = leadId ? project.database.actors.find((entry) => entry.id === leadId) : undefined;
-  if (actor) {
-    const classId = effectiveActorClassId(project, scene.session, actor.id);
-    const equip = effectiveActorEquipment(project, actor, scene.session.actorEquipment?.[actor.id], classId);
-    const weapon = equip.weapon ? project.database.equipment.find((entry) => entry.id === equip.weapon) : undefined;
-    if (hasUsableTexture(scene, weapon?.imageResourceId)) return weapon!.imageResourceId!;
-    if (hasUsableTexture(scene, weapon?.iconResourceId)) return weapon!.iconResourceId!;
+  const weapon = resolveLeadWeaponRecord(scene, project);
+  if (weapon) {
+    if (hasUsableTexture(scene, weapon.imageResourceId)) return weapon.imageResourceId!;
+    if (hasUsableTexture(scene, weapon.iconResourceId)) return weapon.iconResourceId!;
   }
   const fallback = ACTION_FALLBACK_WEAPON_ICONS[archetype];
   return hasUsableTexture(scene, fallback) ? fallback : null;
@@ -180,9 +185,11 @@ export function playDetachedWeaponSwing(
   const hilt = detectHiltGeometry(scene, textureKey);
   const charScale = playerCharacterScale(scene);
   const { unitScale } = effectiveRigMetrics(scene, charScale);
-  const sizeScale = (resolvedArchetype === "heavy" ? 0.72 : resolvedArchetype === "dagger" ? 0.5 : 0.6)
-    * (step.finisher ? 1.14 : 1)
-    * unitScale;
+  const weaponVisualMult = resolveLeadWeaponRecord(scene, project)?.actionWeapon?.visualScale ?? 1;
+  const sizeScale = (resolvedArchetype === "heavy" ? 0.92 : resolvedArchetype === "spear" ? 0.86 : resolvedArchetype === "dagger" ? 0.62 : 0.78)
+    * (step.finisher ? 1.22 : 1)
+    * unitScale
+    * weaponVisualMult;
 
   const sprite = scene.add.sprite(0, 0, textureKey);
   sprite.setOrigin?.(hilt.originX, hilt.originY);
@@ -193,7 +200,7 @@ export function playDetachedWeaponSwing(
   // flipY 상태면 기준 각도 부호가 뒤집힌다.
   const flippedY = step.reverseSweep && resolvedArchetype !== "spear";
   const tipOffsetDeg = flippedY ? -hilt.baseTipAngleDeg : hilt.baseTipAngleDeg;
-  const halfSweep = Math.min(82, Math.max(28, step.sweepDeg * 0.46));
+  const halfSweep = Math.min(86, Math.max(34, step.sweepDeg * 0.5));
   const startOffset = step.reverseSweep ? halfSweep : -halfSweep;
   const endOffset = step.reverseSweep ? -halfSweep : halfSweep;
 
@@ -201,23 +208,25 @@ export function playDetachedWeaponSwing(
     const anchor = handAnchor(scene, facing, charScale);
     sprite.setDepth?.(anchor.depth);
     if (resolvedArchetype === "spear") {
-      // 0..0.38 급격 찌르기 → 1.0 회수
-      const thrustCurve = t < 0.38 ? t / 0.38 : 1 - ((t - 0.38) / 0.62) * 0.75;
-      const reachPx = (step.finisher ? 15 : 11) * charScale * thrustCurve;
+      // 초반 24% 구간에 폭발적으로 찔러 넣고 끝점에서 잠시 머문 뒤 회수(타격 절도감 강화).
+      const thrustCurve = t < 0.24 ? Math.pow(t / 0.24, 0.5) : t < 0.46 ? 1 : 1 - ((t - 0.46) / 0.54) * 0.82;
+      const reachPx = (step.finisher ? 19 : 14) * charScale * thrustCurve;
       sprite.setPosition?.(anchor.x + Math.cos(aimRad) * reachPx, anchor.y + Math.sin(aimRad) * reachPx);
       if ("angle" in sprite) (sprite as { angle: number }).angle = aimDeg - tipOffsetDeg;
     } else if (resolvedArchetype === "ranged") {
-      const recoil = t < 0.25 ? -3 * charScale * (t / 0.25) : -3 * charScale * (1 - (t - 0.25) / 0.75);
-      const holdPx = 5 * charScale + recoil;
+      const recoil = t < 0.22 ? -4 * charScale * (t / 0.22) : -4 * charScale * (1 - (t - 0.22) / 0.78);
+      const holdPx = 5.5 * charScale + recoil;
       sprite.setPosition?.(anchor.x + Math.cos(aimRad) * holdPx, anchor.y + Math.sin(aimRad) * holdPx);
       if ("angle" in sprite) (sprite as { angle: number }).angle = aimDeg - tipOffsetDeg;
     } else {
-      const deg = aimDeg + startOffset + (endOffset - startOffset) * t;
-      const reachPx = (step.finisher ? 4 : 2) * charScale * Math.sin(t * Math.PI);
+      // 등속 회전 대신 초반 30% 구간에 호의 88%를 빠르게 베어 넘기고 잔심(Follow-through)을 남긴다.
+      const cleaveT = t < 0.3 ? Math.pow(t / 0.3, 0.52) * 0.88 : 0.88 + ((t - 0.3) / 0.7) * 0.12;
+      const deg = aimDeg + startOffset + (endOffset - startOffset) * cleaveT;
+      const reachPx = (step.finisher ? 6.5 : 4.2) * charScale * Math.sin(Math.min(1, t * 1.45) * Math.PI);
       sprite.setPosition?.(anchor.x + Math.cos(aimRad) * reachPx, anchor.y + Math.sin(aimRad) * reachPx);
       if ("angle" in sprite) (sprite as { angle: number }).angle = deg - tipOffsetDeg;
     }
-    sprite.setAlpha?.(t > 0.78 ? Math.max(0, 1 - (t - 0.78) / 0.22) : 1);
+    sprite.setAlpha?.(t > 0.8 ? Math.max(0, 1 - (t - 0.8) / 0.2) : 1);
   };
 
   activeSwingCount.set(scene, (activeSwingCount.get(scene) ?? 0) + 1);
@@ -281,7 +290,8 @@ export function syncDetachedIdleWeapon(scene: PlaySceneContext, visible: boolean
   const hilt = detectHiltGeometry(scene, textureKey);
   const charScale = playerCharacterScale(scene);
   const anchor = handAnchor(scene, scene.facing, charScale);
-  const sizeScale = (archetype === "heavy" ? 0.62 : archetype === "dagger" ? 0.44 : 0.52) * anchor.unitScale;
+  const weaponVisualMult = weapon?.actionWeapon?.visualScale ?? 1;
+  const sizeScale = (archetype === "heavy" ? 0.62 : archetype === "dagger" ? 0.44 : 0.52) * anchor.unitScale * weaponVisualMult;
   const restTilt = scene.facing === "left" ? 32 : -32;
   entry.sprite.setOrigin?.(hilt.originX, hilt.originY);
   entry.sprite.setScale?.(sizeScale, sizeScale);

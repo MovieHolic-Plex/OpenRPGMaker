@@ -12,7 +12,7 @@ import { interviewSceneImage } from "@/editor/interviewSceneBank";
 import { cinematicInterviewSummary, SCENE_SLOTS } from "@/editor/cinematicInterviewQuestions";
 import { interviewPreset, type GameInterview, type InterviewGenre } from "@/project/gameInterview";
 import type { GameDesignAnswer, GameDesignAnswers, GameDesignBrief } from "@/project/gameDesignBrief";
-import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE, type StartAdventureCombatMode } from "../combatModePicker";
+import { createStartCombatModePicker, startCombatDirectiveFor, type StartAdventureCombatMode } from "../combatModePicker";
 import { el } from "@/util/dom";
 
 export const QUICK_INTERVIEW_TESTIDS = {
@@ -119,7 +119,7 @@ export function createQuickInterview(options: QuickInterviewOptions): QuickInter
       answers[slot] = answer;
       choiceIds[slot] = option.id;
     });
-    const extraNotes = g.id === "adventure" && adventureCombatMode === "fieldCommand" ? START_COMBAT_FIELD_DIRECTIVE : "";
+    const extraNotes = g.id === "adventure" ? startCombatDirectiveFor(adventureCombatMode) : "";
     const interview: GameInterview = { version: 1, genre: g.id as InterviewGenre, concept: note.trim().slice(0, 1000), protagonist: "", notes: extraNotes, choiceIds };
     const brief: GameDesignBrief = { version: 1, presetId: interviewPreset(interview.genre), answers: answers as GameDesignBrief["answers"], summary: cinematicInterviewSummary(interview, answers), interview };
     return { brief, title: `${picks[0]?.label ?? g.label}`.slice(0, 80) };

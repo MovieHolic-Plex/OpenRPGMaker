@@ -4,6 +4,7 @@ import { playerCharacterScale } from "@/player/playerCharacterScale";
 import { runtimeMapWorldScale } from "@/player/runtimeViewScale";
 import { canPayActionSkill } from "@/battle/action/skillEffects";
 import { actionFieldSlow } from "./actionFieldSlow";
+import { mountActionFeelTuner } from "./actionFeelTuner";
 import { actionSkillCooldownRatio, applyActionFieldStatus, canCastActionProfile, castActionFieldProfile, clearActionSkills, markActionCast, updateActionSkills } from "./playSceneActionSkills";
 import { normalizeActionSkillProfile } from "@/project/actionCombat";
 import type { ActionSkillProfile } from "@/project/types";
@@ -90,6 +91,7 @@ import { nextSessionRandom } from "@/project/session";
 // applyKnockback·startWindup·stepDash 만 발자국 중앙(footprintSpriteX)을 쓴다.
 // 같은 파일에 둘이 섞여 있으니 일괄 치환은 오답이다.
 import {
+  characterDepth,
   characterSpriteX,
   characterSpriteY,
   footprintSpriteX,
@@ -119,7 +121,7 @@ import {
   type ActionEnemyState,
 } from "@/player/actionCombatTypes";
 import { mountActionHud } from "@/player/actionHud";
-import { redrawProjectileTrails, spawnHitSparks, spawnShockwaveRing } from "@/player/actionVfx";
+import { redrawProjectileTrails, spawnHitSparks, spawnImpactSlash, spawnShockwaveRing } from "@/player/actionVfx";
 import { updateActionAlliesForScene } from "@/player/actionAllies";
 import {
   playDetachedWeaponSwing,
@@ -162,9 +164,9 @@ function observeCombat(
   for (const receive of listeners) receive(entry);
 }
 
-const ENEMY_FLASH_MS = 120;
+const ENEMY_FLASH_MS = 130;
 const PLAYER_FLASH_MS = 200;
-const SWING_VFX_MS = 160;
+const SWING_VFX_MS = 185;
 const COMBAT_DEPTH = MAP_UPPER_LAYER_DEPTH + 1;
 const DASH_STEP_MS = 70;
 // 히트스톱: 타격 순간 액션 전투 갱신만 아주 짧게 건너뛴다(게임 전체는 얼리지 않음).
@@ -178,9 +180,6 @@ const DEATH_BEAT_MS = 220;
 const SE_SWING_RESOURCE_ID = "easyrpg-sound-attack1";
 const SE_HIT_ENEMY_RESOURCE_ID = "easyrpg-sound-blow2";
 const SE_PLAYER_HURT_RESOURCE_ID = "easyrpg-sound-damage2";
-// 적 공격 예고: windup 중 스프라이트 붉은 tint 점멸.
-const WINDUP_TINT_COLOR = 0xff5544;
-const WINDUP_TINT_DURATION_MS = 160;
 // 생략된 aggroRange 에 대한 타깃 탐색 시야. fieldSpawns 의 sightRange 기본값과 맞췄다.
 const DEFAULT_TARGET_SIGHT_RANGE = 8;
 
@@ -241,11 +240,16 @@ export function initializeActionCombatForScene(scene: PlaySceneContext): void {
   refreshActionSkillSlots(scene, state);
   syncActionEnemiesForScene(scene);
   const hasBoss = [...state.enemies.values()].some((enemy) => enemy.bossState?.isBoss);
+  const hostEl = scene.game?.canvas?.closest?.(".play-stage") ?? null;
   if (!state.hud && (config.hearts || config.stamina || hasBoss || scene.map.actionArena)) {
-    const host = scene.game.canvas.closest(".play-stage");
-    state.hud = mountActionHud(host instanceof HTMLElement ? host : null) ?? undefined;
+    state.hud = mountActionHud(hostEl instanceof HTMLElement ? hostEl : null) ?? undefined;
     state.hud?.setHpVisible(config.hearts);
   }
+  state.feelTuner = mountActionFeelTuner(
+    scene,
+    hostEl instanceof HTMLElement ? hostEl : null,
+    () => spawnPracticeDummyForScene(scene),
+  ) ?? undefined;
   updateActionHudModel(scene, state);
   state.projectileGraphics = scene.add.graphics();
   state.projectileGraphics.setDepth(COMBAT_DEPTH + 1);
@@ -262,9 +266,11 @@ function destroyActionCombatVisuals(scene: PlaySceneContext): void {
   clearActionSkills(scene);
   for (const projectile of state.projectiles) projectile.object.destroy();
   state.projectiles.length = 0;
+  state.feelTuner?.destroy();
   state.hud?.destroy();
   state.barsGraphics?.destroy();
   state.projectileGraphics?.destroy();
+  state.debugGraphics?.destroy();
   syncDetachedGuardShield(scene, false);
   syncDetachedIdleWeapon(scene, false);
   scene.player.clearTint();
@@ -300,18 +306,21 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
       tryActionSkillCast(scene);
     }
   }
-  updateActionAlliesForScene(
-    scene,
-    state,
-    deltaMs,
-    (id) => enemyFractionalTilePosition(scene, id),
-    (enemy, damage, x, y) => hitActionEnemy(scene, state, enemy, damage, x, y),
-    () => {
-      state.skillCharge = undefined;
-      restorePlayerBasePose(scene);
-      refreshActionSkillSlots(scene, state);
-    },
-  );
+  const tunerOpen = typeof document !== "undefined" && Boolean(document.querySelector(".action-feel-tuner-root.is-open"));
+  if (!tunerOpen) {
+    updateActionAlliesForScene(
+      scene,
+      state,
+      deltaMs,
+      (id) => enemyFractionalTilePosition(scene, id),
+      (enemy, damage, x, y) => hitActionEnemy(scene, state, enemy, damage, x, y),
+      () => {
+        state.skillCharge = undefined;
+        restorePlayerBasePose(scene);
+        refreshActionSkillSlots(scene, state);
+      },
+    );
+  }
   updatePlayerGuard(scene, state, deltaMs);
   tickActionTimers(scene, state, deltaMs);
   updatePlayerDodge(scene, state, deltaMs);
@@ -326,7 +335,19 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
   syncDetachedIdleWeapon(scene, usesDetachedRig && !state.guarding);
   redrawProjectileTrails(scene, state.projectileGraphics, state.projectiles);
   redrawEnemyHpBars(scene, state);
+  redrawDebugHitboxes(scene, state);
   updateActionHudModel(scene, state);
+}
+
+function shakeActionCamera(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  durationMs: number,
+  baseIntensity: number,
+): void {
+  const scale = (state.config.cameraShakePercent ?? 100) / 100;
+  if (scale <= 0 || durationMs <= 0) return;
+  scene.cameras?.main?.shake?.(durationMs, baseIntensity * scale);
 }
 
 function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState, deltaMs: number): void {
@@ -348,7 +369,8 @@ function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState
     // 가드를 잡고 있는 동안은 회복하지 않는다 — 그러지 않으면 드레인이 리젬에 상쇄되어 상시 가드가 공짜가 된다.
     if (!state.guarding) {
       const before = state.stamina;
-      state.stamina = Math.min(ACTION_STAMINA_MAX, state.stamina + (ACTION_STAMINA_REGEN_PER_SEC * deltaMs) / 1000);
+      const regenPerSec = state.config.staminaRegenPerSec ?? ACTION_STAMINA_REGEN_PER_SEC;
+      state.stamina = Math.min(ACTION_STAMINA_MAX, state.stamina + (regenPerSec * deltaMs) / 1000);
       if (state.stamina > before) observeCombat(scene, "stamina-recovered", before, state.stamina);
     }
   }
@@ -855,6 +877,7 @@ function damagePlayer(
     dodgeTotalMs: Math.max(1, state.config.dodgeIframesMs),
     stamina: state.stamina,
     staminaMax: ACTION_STAMINA_MAX,
+    parryWindowMs: state.config.parryWindowMs,
   });
 
   const pPos = playerFractionalTilePosition(scene);
@@ -888,9 +911,9 @@ function damagePlayer(
     state.counterEmpowerMs = Math.max(state.counterEmpowerMs, defense.empowerCounterMs);
     state.parryFlashMs = 200;
     state.playerFlashMs = 150;
-    state.hitstopMs = Math.max(state.hitstopMs, 95);
+    state.hitstopMs = Math.max(state.hitstopMs, Math.max(40, state.config.hitstopMs ?? 95));
     setFillTint(scene.player, 0xfff1a8);
-    scene.cameras.main.shake(75, 0.0045);
+    shakeActionCamera(scene, state, 75, 0.0045);
     playActionSe(SE_SWING_RESOURCE_ID);
     spawnDamageNumber(scene, playerWorldX, playerWorldY, "PARRY!", "#ffe680");
     spawnShockwaveRing(scene, playerWorldX, playerWorldY + 12, { color: 0xffe680, maxRadiusPx: 24, durationMs: 220 });
@@ -934,9 +957,9 @@ function damagePlayer(
   observeCombat(scene, "player-damage", before, vitals.hp, eventId, attackId);
   state.playerIframesMs = state.config.playerIframesMs;
   state.playerFlashMs = PLAYER_FLASH_MS;
-  state.hitstopMs = Math.max(state.hitstopMs, HITSTOP_PLAYER_HURT_MS);
+  state.hitstopMs = Math.max(state.hitstopMs, state.config.hurtHitstopMs ?? HITSTOP_PLAYER_HURT_MS);
   setFillTint(scene.player, state.guarding ? 0x88bbff : 0xff7777);
-  scene.cameras.main.shake(90, 0.006);
+  shakeActionCamera(scene, state, 90, 0.006);
   playActionSe(SE_PLAYER_HURT_RESOURCE_ID);
   // 플레이어 피격 숫자는 적 위치가 아니라 플레이어 머리 위에 띄운다.
   spawnDamageNumber(scene, playerWorldX, playerWorldY, `-${dealt}`, state.guarding ? "#9bd0ff" : "#ff6655");
@@ -970,28 +993,30 @@ export function tryActionCombatSwing(scene: PlaySceneContext): void {
 }
 
 function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSceneState): void {
-  if (state.config.staminaEnabled && state.stamina < ACTION_SWING_STAMINA_COST) return;
+  const swingCost = state.config.swingStaminaCost ?? ACTION_SWING_STAMINA_COST;
+  if (state.config.staminaEnabled && state.stamina < swingCost) return;
   const lead = leadActorSwingProfile(scene);
   if (!lead) return;
   const step = advanceComboSwing(state.combo, lead.archetype, lead.cooldownMs);
   state.swingCooldownMs = Math.max(50, Math.round(lead.cooldownMs * step.cooldownMultiplier));
   if (state.config.staminaEnabled) {
     const before = state.stamina;
-    state.stamina = Math.max(0, state.stamina - ACTION_SWING_STAMINA_COST);
+    state.stamina = Math.max(0, state.stamina - swingCost);
     observeCombat(scene, "stamina-spent", before, state.stamina);
   }
   const pPos = playerFractionalTilePosition(scene);
   flashSwingArc(scene, scene.facing, lead.range, lead.archetype, step, pPos);
-  pulsePlayerSwing(scene, step);
+  pulsePlayerSwing(scene, step, scene.facing);
   syncPlayerAutoPose(scene);
-  // 2번 하이브리드 방식: Actor1 은 기존 4방향 포즈 시트(ActorPoses17~40), 그 외 캐릭터는 분리형 무기 피벗을 쓴다.
-  if (!hasLeadActor1PoseSheets(scene)) {
-    playDetachedWeaponSwing(scene, scene.facing, lead.archetype, step, Math.min(220, state.swingCooldownMs));
-  }
+  // Actor1 포함 모든 캐릭터 스윙 시 실제 장착 무기 도트 블레이드 피벗 스윙을 함께 재생해 시각적 타격 궤적을 명확히 한다.
+  playDetachedWeaponSwing(scene, scene.facing, lead.archetype, step, Math.min(230, Math.max(135, state.swingCooldownMs)));
   playActionSe(SE_SWING_RESOURCE_ID);
   const project = store.getCurrent();
   const counterActive = state.counterEmpowerMs > 0;
-  const counterMult = counterActive ? COUNTER_DAMAGE_MULTIPLIER : 1;
+  const counterMult = counterActive ? (state.config.counterMultiplier ?? COUNTER_DAMAGE_MULTIPLIER) : 1;
+  const stepDamageMult = step.finisher && lead.finisherMultiplier !== undefined
+    ? lead.finisherMultiplier
+    : step.damageMultiplier;
   let landedAnyMelee = false;
 
   for (const enemy of [...state.enemies.values()]) {
@@ -1015,16 +1040,24 @@ function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSc
         : 1;
     const posMult = (backstab ? BACKSTAB_DAMAGE_MULTIPLIER : 1) * (spearTip ? SPEAR_TIP_DAMAGE_MULTIPLIER : 1);
     const typeMult = typeChartMultiplierForTypes(project, lead.elementId, [], monsterTypesForRecord(project, enemy.enemyId));
-    const damage = Math.max(1, Math.round(base * step.damageMultiplier * counterMult * groggyMult * posMult * typeMult));
+    const damage = Math.max(1, Math.round(base * stepDamageMult * counterMult * groggyMult * posMult * typeMult));
     const tag = bossBroken ? "BREAK" : counterActive ? "COUNTER!" : backstab ? "BACKSTAB!" : spearTip ? "CRITICAL!" : undefined;
     const heavyWallSlam = lead.archetype === "heavy" || step.finisher;
-    const poiseDamage = lead.archetype === "heavy"
+    const defaultPoise = lead.archetype === "heavy"
       ? POISE_DAMAGE_HEAVY
       : step.finisher
         ? POISE_DAMAGE_FINISHER
         : POISE_DAMAGE_LIGHT;
+    const poiseDamage = lead.poiseDamage !== undefined
+      ? Math.round(lead.poiseDamage * (step.finisher ? 1.45 : 1))
+      : defaultPoise;
     const before = enemy.hp;
-    hitActionEnemy(scene, state, enemy, damage, pos.x, pos.y, { tag, heavyWallSlam, poiseDamage });
+    hitActionEnemy(scene, state, enemy, damage, pos.x, pos.y, {
+      tag,
+      heavyWallSlam,
+      poiseDamage,
+      knockbackScale: lead.knockbackScale,
+    });
     if (enemy.hp < before) observeCombat(scene, "swing-hit", before, enemy.hp, enemy.eventId);
   }
 
@@ -1046,7 +1079,7 @@ function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSc
       dirX: dir.x,
       dirY: dir.y,
       speedTilesPerSec: 11,
-      damage: Math.max(1, Math.round(boltBase * step.damageMultiplier * counterMult)),
+      damage: Math.max(1, Math.round(boltBase * stepDamageMult * counterMult)),
       elementId: lead.elementId,
       maxRangeTiles: Math.max(6, lead.range),
       color: step.finisher ? 0xffe07d : 0x8be0ff,
@@ -1189,6 +1222,7 @@ interface HitEnemyOptions {
   readonly tag?: string;
   readonly heavyWallSlam?: boolean;
   readonly poiseDamage?: number;
+  readonly knockbackScale?: number;
 }
 
 function hitActionEnemy(
@@ -1209,14 +1243,33 @@ function hitActionEnemy(
   const hpBefore = enemy.hp;
   enemy.hp = Math.max(0, enemy.hp - damage);
   enemy.flashMs = ENEMY_FLASH_MS;
-  state.hitstopMs = Math.max(state.hitstopMs, options?.heavyWallSlam ? HITSTOP_HIT_ENEMY_MS + 25 : HITSTOP_HIT_ENEMY_MS);
+  const heavyImpact = Boolean(options?.heavyWallSlam || options?.tag);
+  const baseHitstop = state.config.hitstopMs ?? HITSTOP_HIT_ENEMY_MS;
+  const appliedHitstop = baseHitstop > 0 ? (heavyImpact ? Math.round(baseHitstop * 1.4) : baseHitstop) : 0;
+  state.hitstopMs = Math.max(state.hitstopMs, appliedHitstop);
+
+  const pPos = playerFractionalTilePosition(scene);
+  const rawDx = tileX - pPos.x;
+  const rawDy = tileY - pPos.y;
+  const rawLen = Math.hypot(rawDx, rawDy);
+  const fallbackDir = dirDelta(scene.facing);
+  const hitDirX = rawLen > 0.05 ? rawDx / rawLen : fallbackDir.x;
+  const hitDirY = rawLen > 0.05 ? rawDy / rawLen : fallbackDir.y;
+
   setFillTint(scene.eventSprites.get(enemy.eventId), 0xffffff);
-  scene.cameras.main.shake(options?.heavyWallSlam ? 80 : 60, options?.heavyWallSlam ? 0.0055 : 0.004);
+  shakeActionCamera(scene, state, heavyImpact ? 130 : 90, heavyImpact ? 0.0155 : 0.0095);
   playActionSe(SE_HIT_ENEMY_RESOURCE_ID);
-  spawnHitSparks(scene, worldX, worldY, options?.heavyWallSlam ? 0xffa65c : 0xffe680);
+  spawnHitSparks(scene, worldX, worldY, heavyImpact ? 0xff9e44 : 0xffe680, heavyImpact ? 12 : 9);
+  spawnImpactSlash(scene, worldX, worldY, hitDirX, hitDirY, {
+    color: heavyImpact ? 0xff9e44 : 0x8be4ff,
+    heavy: heavyImpact,
+  });
+  if (heavyImpact) {
+    spawnShockwaveRing(scene, worldX, worldY + 2, { color: 0xffb347, maxRadiusPx: 24, durationMs: 210 });
+  }
   const labelText = options?.tag ? `${options.tag} ${damage}` : String(damage);
-  const labelColor = options?.tag ? "#fff0a3" : "#ffe066";
-  spawnDamageNumber(scene, worldX, worldY - 4, labelText, labelColor);
+  const labelColor = options?.tag ? "#fff3b0" : heavyImpact ? "#ffb84d" : "#ffe066";
+  spawnDamageNumber(scene, worldX, worldY - 6, labelText, labelColor, heavyImpact);
   latchRetaliation(enemy, PLAYER_COMBATANT_ID);
 
   if (enemy.hp > 0) {
@@ -1224,9 +1277,9 @@ function hitActionEnemy(
     if (enemy.bossState) {
       const phaseCheck = checkBossPhaseTransition(enemy.bossState, enemy.hp, enemy.maxHp);
       if (phaseCheck.transitioned) {
-        scene.cameras.main.shake(160, 0.008);
-        spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xff4433, maxRadiusPx: 44, durationMs: 360 });
-        spawnDamageNumber(scene, worldX, worldY - 18, `PHASE ${phaseCheck.phase}!`, "#ff7a66");
+        shakeActionCamera(scene, state, 230, 0.023);
+        spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xff4433, maxRadiusPx: 48, durationMs: 380 });
+        spawnDamageNumber(scene, worldX, worldY - 18, `PHASE ${phaseCheck.phase}!`, "#ff7a66", true);
         state.arenaBannerText = `${enemy.enemyName ?? "보스"} · Phase ${phaseCheck.phase} 각성!`;
         state.arenaBannerMs = 2000;
       }
@@ -1234,9 +1287,9 @@ function hitActionEnemy(
       if (poiseRes.triggeredBreak) {
         staggerActionEnemy(scene, enemy, BOSS_BREAK_DURATION_MS);
         enemy.groggyMs = BOSS_BREAK_DURATION_MS;
-        scene.cameras.main.shake(130, 0.007);
-        spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xffcf5c, maxRadiusPx: 38, durationMs: 340 });
-        spawnDamageNumber(scene, worldX, worldY - 16, "BREAK!", "#ffcf5c");
+        shakeActionCamera(scene, state, 210, 0.021);
+        spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xffcf5c, maxRadiusPx: 44, durationMs: 360 });
+        spawnDamageNumber(scene, worldX, worldY - 16, "BREAK!", "#ffcf5c", true);
         skipStagger = true;
       } else if (poiseRes.superArmorHeld) {
         skipStagger = true;
@@ -1245,12 +1298,17 @@ function hitActionEnemy(
     if (!skipStagger && (!enemy.bossState || enemy.bossState.brokenMs <= 0)) {
       staggerActionEnemy(scene, enemy);
     }
-    const slammedWall = applyKnockback(scene, state, enemy);
+    const prevPos = enemyTilePosition(scene, enemy.eventId);
+    const slammedWall = applyKnockback(scene, state, enemy, options?.knockbackScale);
+    const afterPos = enemyTilePosition(scene, enemy.eventId);
+    const displaced = Boolean(prevPos && afterPos && (prevPos.x !== afterPos.x || prevPos.y !== afterPos.y));
+    playEnemyHitImpact(scene, enemy, hitDirX, hitDirY, heavyImpact, displaced);
     if (slammedWall && options?.heavyWallSlam && enemy.hp > 0) {
       const slamBonus = Math.max(1, Math.round(damage * WALL_SLAM_BONUS_MULTIPLIER));
       enemy.hp = Math.max(0, enemy.hp - slamBonus);
-      scene.cameras.main.shake(95, 0.0065);
-      spawnDamageNumber(scene, worldX, worldY - 16, `벽격돌 +${slamBonus}`, "#ff9e66");
+      shakeActionCamera(scene, state, 155, 0.0185);
+      spawnShockwaveRing(scene, worldX, worldY + 2, { color: 0xff7849, maxRadiusPx: 30, durationMs: 250 });
+      spawnDamageNumber(scene, worldX, worldY - 18, `벽격돌 +${slamBonus}`, "#ff9e66", true);
     }
     if (enemy.hp > 0) return;
   }
@@ -1261,11 +1319,14 @@ function hitActionEnemy(
   applyKillReputation(state, enemy.factionId);
   grantActionKillRewards(scene, enemy, tileX, tileY);
   if (enemy.bossState?.isBoss) {
-    spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xffe680, maxRadiusPx: 48, durationMs: 420 });
+    shakeActionCamera(scene, state, 240, 0.024);
+    spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xffe680, maxRadiusPx: 54, durationMs: 440 });
     state.arenaBannerText = `${enemy.enemyName ?? "보스"} 격파!`;
     state.arenaBannerMs = 3000;
+  } else {
+    spawnShockwaveRing(scene, worldX, worldY + 2, { color: 0xffd166, maxRadiusPx: 26, durationMs: 240 });
   }
-  playEnemyDeathBeat(scene, enemy);
+  playEnemyDeathBeat(scene, enemy, hitDirX, hitDirY);
   cleanupEnemyVisuals(scene, enemy);
   state.enemies.delete(enemy.eventId);
   finalizeDefeatedEnemyWorldState(scene, state, enemy);
@@ -1326,10 +1387,81 @@ function checkActionArenaClear(scene: PlaySceneContext, state: ActionCombatScene
   state.arenaBannerMs = 3200;
 }
 
+// 피격 타격감 연출: 히트스톱 구간 고주파 피격 진동(Hit-shudder) + 피격 스쿼시&스트레치 + 제자리 반동(보스·벽 막힘 포함).
+function playEnemyHitImpact(
+  scene: PlaySceneContext,
+  enemy: ActionEnemyState,
+  hitDirX: number,
+  hitDirY: number,
+  heavy: boolean,
+  displaced: boolean,
+): void {
+  const sprite = scene.eventSprites.get(enemy.eventId);
+  if (!sprite || typeof scene.tweens?.add !== "function") return;
+  const baseW = sprite.displayWidth;
+  const baseH = sprite.displayHeight;
+  if (baseW > 4 && baseH > 4) {
+    const sw = heavy ? 1.28 : 1.2;
+    const sh = heavy ? 0.75 : 0.82;
+    sprite.setDisplaySize(baseW * sw, baseH * sh);
+    const sizeProg = { t: 0 };
+    scene.tweens.add({
+      targets: sizeProg,
+      t: 1,
+      duration: heavy ? 145 : 115,
+      ease: "Back.easeOut",
+      onUpdate: () => {
+        const curW = baseW * (sw + (1 - sw) * sizeProg.t);
+        const curH = baseH * (sh + (1 - sh) * sizeProg.t);
+        if (sprite.active !== false) sprite.setDisplaySize(curW, curH);
+      },
+      onComplete: () => {
+        if (sprite.active !== false) sprite.setDisplaySize(baseW, baseH);
+      },
+    });
+  }
+
+  if (!displaced) {
+    const pos = enemyTilePosition(scene, enemy.eventId);
+    if (!pos) return;
+    const tile = mapTileSize(scene.map);
+    const anchorX = footprintSpriteX(pos.x, enemy.footprint, tile);
+    const anchorY = characterSpriteY(pos.y, tile);
+    const recoilPx = heavy ? 6.2 : 4.2;
+    const jitterPx = heavy ? 3.4 : 2.4;
+    const perpX = -hitDirY;
+    const perpY = hitDirX;
+    const jolt = { t: 0 };
+    enemy.knockbackTween?.stop();
+    enemy.knockbackTween = scene.tweens.add({
+      targets: jolt,
+      t: 1,
+      duration: heavy ? 165 : 130,
+      ease: "Quad.easeOut",
+      onUpdate: () => {
+        if (sprite.active === false) return;
+        const u = jolt.t;
+        if (u < 0.42) {
+          const osc = Math.sin((u / 0.42) * Math.PI * 5) * jitterPx;
+          const push = (u / 0.42) * recoilPx * 0.65;
+          sprite.setPosition(anchorX + hitDirX * push + perpX * osc, anchorY + hitDirY * push + perpY * osc);
+        } else {
+          const back = 1 - (u - 0.42) / 0.58;
+          sprite.setPosition(anchorX + hitDirX * recoilPx * back, anchorY + hitDirY * recoilPx * back);
+        }
+      },
+      onComplete: () => {
+        enemy.knockbackTween = undefined;
+        if (sprite.active !== false) sprite.setPosition(anchorX, anchorY);
+      },
+    });
+  }
+}
+
 // 사망 연출(데스 비트). 적 이벤트/스프라이트는 스폰 정리와 함께 이번 프레임에 사라지므로,
-// 같은 자리에 스프라이트 사본(고스트)을 하나 남겨 흰 섬광 → 페이드로 꺼뜨린다.
+// 같은 자리에 스프라이트 사본(고스트)을 하나 남겨 타격 반대 방향으로 튕겨 나가며 흰 섬광 → 페이드로 꺼뜨린다.
 // 규칙 상태(보상/스폰)는 이미 확정돼 있어서 연출이 전투 판정에 끼어들지 않는다.
-function playEnemyDeathBeat(scene: PlaySceneContext, enemy: ActionEnemyState): void {
+function playEnemyDeathBeat(scene: PlaySceneContext, enemy: ActionEnemyState, hitDirX = 0, hitDirY = -1): void {
   const sprite = scene.eventSprites.get(enemy.eventId);
   if (!sprite) return;
   const ghost = scene.add.sprite(sprite.x, sprite.y, sprite.texture.key, sprite.frame.name);
@@ -1337,14 +1469,17 @@ function playEnemyDeathBeat(scene: PlaySceneContext, enemy: ActionEnemyState): v
   ghost.setDisplaySize(sprite.displayWidth, sprite.displayHeight);
   ghost.setDepth(COMBAT_DEPTH);
   setFillTint(ghost, 0xffffff);
+  const launchPx = mapTileSize(scene.map) * (enemy.bossState?.isBoss ? 0.55 : 0.95);
   scene.tweens.add({
     targets: ghost,
     alpha: 0,
-    scaleX: ghost.scaleX * 1.25,
-    scaleY: ghost.scaleY * 0.7,
-    y: ghost.y - mapTileSize(scene.map) * 0.25,
-    duration: DEATH_BEAT_MS,
-    ease: "Quad.easeOut",
+    scaleX: ghost.scaleX * 1.34,
+    scaleY: ghost.scaleY * 0.66,
+    x: ghost.x + hitDirX * launchPx,
+    y: ghost.y + hitDirY * launchPx - mapTileSize(scene.map) * 0.35,
+    angle: hitDirX >= 0 ? 16 : -16,
+    duration: DEATH_BEAT_MS + 40,
+    ease: "Cubic.easeOut",
     onComplete: () => ghost.destroy(),
   });
 }
@@ -1456,6 +1591,9 @@ interface LeadSwingProfile {
   readonly cooldownMs: number;
   readonly damageBonus: number;
   readonly elementId: string | undefined;
+  readonly finisherMultiplier?: number;
+  readonly knockbackScale?: number;
+  readonly poiseDamage?: number;
 }
 
 function leadActorSwingProfile(scene: PlaySceneContext): LeadSwingProfile | null {
@@ -1483,6 +1621,9 @@ function leadActorSwingProfile(scene: PlaySceneContext): LeadSwingProfile | null
     cooldownMs: profile?.swingCooldownMs ?? config?.swingCooldownMs ?? 350,
     damageBonus: (config?.swingDamageBonus ?? 0) + (profile?.swingDamageBonus ?? 0),
     elementId: weapon?.attackElementIds?.[0],
+    finisherMultiplier: profile?.finisherMultiplier,
+    knockbackScale: profile?.knockbackScale,
+    poiseDamage: profile?.poiseDamage,
   };
 }
 
@@ -1565,13 +1706,13 @@ function flashSwingArc(
 
   const sweepDeg = step?.sweepDeg ?? SWING_SWEEP_DEG;
   const reverse = step?.reverseSweep === true;
-  const radius = tile * (0.7 * Math.max(1, range) + (step?.finisher ? 0.92 : 0.75));
+  const radius = tile * (0.76 * Math.max(1, range) + (step?.finisher ? 1.02 : 0.82));
   const outerTint = archetype === "heavy"
-    ? 0xffa65c
+    ? 0xff943d
     : step?.finisher
-      ? 0xffe07d
-      : 0x8fd0ff;
-  const bandThickness = archetype === "heavy" ? 12 : step?.finisher ? 11 : 9;
+      ? 0xffdc6b
+      : 0x6ecbff;
+  const bandThickness = archetype === "heavy" ? 16 : step?.finisher ? 14 : 11;
 
   const progress = { t: 0 };
   scene.tweens.add({
@@ -1581,53 +1722,64 @@ function flashSwingArc(
     ease: "Cubic.easeOut",
     onUpdate: () => {
       const t = progress.t;
-      const fade = 1 - t;
+      const fade = 1 - t * 0.92;
+      const sweepT = t < 0.35 ? Math.pow(t / 0.35, 0.58) * 0.88 : 0.88 + ((t - 0.35) / 0.65) * 0.12;
       graphics.clear();
       if (!reverse) {
         const startDeg = facingDeg - sweepDeg / 2;
-        const leadDeg = startDeg + sweepDeg * t;
-        const tailDeg = Math.max(startDeg, leadDeg - SWING_TRAIL_DEG) === leadDeg
-          ? leadDeg - Math.min(SWING_TRAIL_DEG, 10)
-          : Math.max(startDeg, leadDeg - SWING_TRAIL_DEG);
-        strokeArcBand(graphics, centerX, centerY, radius, tailDeg, leadDeg, bandThickness, outerTint, 0.45 * fade);
-        strokeArcBand(graphics, centerX, centerY, radius, tailDeg, leadDeg, 4, 0xffffff, fade);
-        strokeArcBand(graphics, centerX, centerY, radius, Math.max(tailDeg, leadDeg - 16), leadDeg, 6, 0xffffff, fade);
+        const leadDeg = startDeg + sweepDeg * sweepT;
+        const tailDeg = Math.max(startDeg, leadDeg - SWING_TRAIL_DEG * 1.15) === leadDeg
+          ? leadDeg - Math.min(SWING_TRAIL_DEG, 14)
+          : Math.max(startDeg, leadDeg - SWING_TRAIL_DEG * 1.15);
+        strokeArcBand(graphics, centerX, centerY, radius, tailDeg, leadDeg, bandThickness, outerTint, 0.76 * fade);
+        strokeArcBand(graphics, centerX, centerY, radius + 1, tailDeg, leadDeg, 5.5, 0xffffff, Math.min(1, 1.05 * fade));
+        strokeArcBand(graphics, centerX, centerY, radius + 1.5, Math.max(tailDeg, leadDeg - 22), leadDeg, 8.5, 0xffffff, Math.min(1, 1.1 * fade));
       } else {
         const startDeg = facingDeg + sweepDeg / 2;
-        const leadDeg = startDeg - sweepDeg * t;
-        const tailDeg = Math.min(startDeg, leadDeg + SWING_TRAIL_DEG) === leadDeg
-          ? leadDeg + Math.min(SWING_TRAIL_DEG, 10)
-          : Math.min(startDeg, leadDeg + SWING_TRAIL_DEG);
-        strokeArcBand(graphics, centerX, centerY, radius, leadDeg, tailDeg, bandThickness, outerTint, 0.45 * fade);
-        strokeArcBand(graphics, centerX, centerY, radius, leadDeg, tailDeg, 4, 0xffffff, fade);
-        strokeArcBand(graphics, centerX, centerY, radius, leadDeg, Math.min(tailDeg, leadDeg + 16), 6, 0xffffff, fade);
+        const leadDeg = startDeg - sweepDeg * sweepT;
+        const tailDeg = Math.min(startDeg, leadDeg + SWING_TRAIL_DEG * 1.15) === leadDeg
+          ? leadDeg + Math.min(SWING_TRAIL_DEG, 14)
+          : Math.min(startDeg, leadDeg + SWING_TRAIL_DEG * 1.15);
+        strokeArcBand(graphics, centerX, centerY, radius, leadDeg, tailDeg, bandThickness, outerTint, 0.76 * fade);
+        strokeArcBand(graphics, centerX, centerY, radius + 1, leadDeg, tailDeg, 5.5, 0xffffff, Math.min(1, 1.05 * fade));
+        strokeArcBand(graphics, centerX, centerY, radius + 1.5, leadDeg, Math.min(tailDeg, leadDeg + 22), 8.5, 0xffffff, Math.min(1, 1.1 * fade));
       }
     },
     onComplete: () => graphics.destroy(),
   });
 }
 
-function pulsePlayerSwing(scene: PlaySceneContext, step?: ComboStepSpec): void {
+function pulsePlayerSwing(scene: PlaySceneContext, step?: ComboStepSpec, facing?: Dir): void {
   scene.tweens.killTweensOf(scene.player);
   const baseScale = playerCharacterScale(scene);
-  const stretch = step?.finisher ? 1.22 : 1.15;
-  const squash = step?.finisher ? 0.84 : 0.89;
+  const stretch = step?.finisher ? 1.28 : 1.19;
+  const squash = step?.finisher ? 0.8 : 0.86;
   scene.player.setScale(baseScale, baseScale);
+  const d = facing ? dirDelta(facing) : { x: 0, y: 0 };
+  const canLunge = !scene.moving && typeof scene.player?.x === "number" && typeof scene.player?.y === "number";
+  const tile = mapTileSize(scene.map);
+  const anchorX = characterSpriteX(scene.tileX, tile);
+  const anchorY = characterSpriteY(scene.tileY, tile);
+  const lungePx = step?.finisher ? 5.8 : 3.8;
   scene.tweens.add({
     targets: scene.player,
     scaleX: baseScale * stretch,
     scaleY: baseScale * squash,
-    duration: Math.round(SWING_VFX_MS * 0.35),
+    ...(canLunge ? { x: anchorX + d.x * lungePx, y: anchorY + d.y * lungePx } : {}),
+    duration: Math.round(SWING_VFX_MS * 0.28),
     yoyo: true,
     ease: "Quad.easeOut",
-    onComplete: () => scene.player.setScale(baseScale, baseScale),
+    onComplete: () => {
+      scene.player.setScale(baseScale, baseScale);
+      if (canLunge && !scene.moving) scene.player.setPosition(anchorX, anchorY);
+    },
   });
 }
 
 // 초승달 한 겹. lineStyle + arc + strokePath 는 이 씬에서 화면에 나오지 않는다
 // (HP 바처럼 fill 계열만 그려진다 — 실측 확인). 그래서 바깥/안쪽 반지름을 따라
 // 점을 뽑아 **채워진 띠**로 그린다.
-const ARC_SEGMENTS = 14;
+const ARC_SEGMENTS = 16;
 
 function strokeArcBand(
   graphics: Phaser.GameObjects.Graphics,
@@ -1656,30 +1808,50 @@ function strokeArcBand(
   graphics.fillPoints(points as Phaser.Math.Vector2[], true, true);
 }
 
-// 뜨는 데밌지 숫자. 타일이 16px 이라 12px 글자는 적 스프라이트를 토막 덮어버렸다.
-// 8px + 엉은 하단 효과로 줄이고, 생재 높이도 한 타일 이내로 잡는다.
-const DAMAGE_NUMBER_FONT_PX = 8;
-const DAMAGE_NUMBER_RISE_PX = 10;
+// 뜨는 데미지 숫자: 타격 순간 1.55배 팝업(Back.easeOut) 후 포물선 상승·페이드아웃으로 타격 쾌감을 살린다.
+const DAMAGE_NUMBER_FONT_PX = 9.5;
+const DAMAGE_NUMBER_HEAVY_FONT_PX = 11.5;
+const DAMAGE_NUMBER_RISE_PX = 15;
+let damageJitterSeed = 0;
 
-function spawnDamageNumber(scene: PlaySceneContext, worldX: number, worldY: number, text: string, color: string): void {
-  const label = scene.add.text(worldX, worldY, text, {
+function spawnDamageNumber(
+  scene: PlaySceneContext,
+  worldX: number,
+  worldY: number,
+  text: string,
+  color: string,
+  heavy = false,
+): void {
+  damageJitterSeed = (damageJitterSeed + 1) % 5;
+  const jitterX = (damageJitterSeed - 2) * 2.2;
+  const fontPx = heavy ? DAMAGE_NUMBER_HEAVY_FONT_PX : DAMAGE_NUMBER_FONT_PX;
+  const label = scene.add.text(worldX + jitterX, worldY, text, {
     fontFamily: projectFontStack(store.getCurrent().system.fonts, "mono"),
-    fontSize: `${DAMAGE_NUMBER_FONT_PX}px`,
+    fontSize: `${fontPx}px`,
     fontStyle: "bold",
     color,
     stroke: "#000000",
-    strokeThickness: 2,
+    strokeThickness: heavy ? 3 : 2.5,
   });
   label.setOrigin(0.5, 1);
-  label.setDepth(COMBAT_DEPTH + 1);
-  // 기준과 칸 크기가 다른 맵에서도 같은 화면 크기로 — 글꼴 px 대신 배율로 키워 선명도를 지킨다.
+  label.setDepth(COMBAT_DEPTH + 4);
   const worldScale = runtimeMapWorldScale(scene);
-  label.setScale(worldScale);
+  const popScale = worldScale * (heavy ? 1.62 : 1.44);
+  label.setScale(popScale);
+  scene.tweens.add({
+    targets: label,
+    scaleX: worldScale,
+    scaleY: worldScale,
+    duration: 110,
+    ease: "Back.easeOut",
+  });
   scene.tweens.add({
     targets: label,
     y: worldY - DAMAGE_NUMBER_RISE_PX * worldScale,
     alpha: 0,
-    duration: 650,
+    delay: 95,
+    duration: 540,
+    ease: "Cubic.easeOut",
     onComplete: () => label.destroy(),
   });
 }
@@ -1697,9 +1869,11 @@ function redrawEnemyHpBars(scene: PlaySceneContext, state: ActionCombatSceneStat
     if (position && scene.map.terrainDesign?.gameplay?.visionBlocking &&
       (Math.hypot(position.x - scene.tileX, position.y - scene.tileY) > terrainVisionRange(scene.map, { x: scene.tileX, y: scene.tileY }, scene.map.terrainDesign.gameplay.visionRadius)
       || !terrainLineOfSight(scene.map, { x: scene.tileX, y: scene.tileY }, position, store.getCurrent().tilesets[scene.map.tilesetId]))) continue;
-    const barWidth = Math.max(24, Math.min(48, enemy.footprint.width * 18));
+    const barWidth = Math.max(22, Math.min(44, enemy.footprint.width * 20));
     const x = sprite.x - barWidth / 2;
-    const y = sprite.y - sprite.displayHeight - 6;
+    const isLowBody = enemy.footprint.height === 1 && /slime|슬라임/iu.test(`${enemy.enemyId} ${enemy.eventId}`);
+    const headHeight = Math.round(sprite.displayHeight * (enemy.footprint.height > 1 ? 0.88 : isLowBody ? 0.44 : 0.66));
+    const y = state.debugHitboxes ? sprite.y + 3 : sprite.y - headHeight - 3;
     const ratio = enemy.maxHp > 0 ? Math.max(0, Math.min(1, enemy.hp / enemy.maxHp)) : 0;
     // 테두리 색 = 플레이어 기준 태도. NPC 난전에서 누가 적인지 읽힐 유일한 단서다.
     graphics.fillStyle(stanceBarColor(effectiveFactionStance(state.factions, state.factionStanceOverrides, PLAYER_FACTION_ID, enemy.factionId)), 0.9);
@@ -1787,16 +1961,139 @@ function playActionSe(resourceId: string): void {
   playAudioCommand({ resourceId, loop: false }, store.getCurrent());
 }
 
+function redrawDebugHitboxes(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  if (!state.debugHitboxes) {
+    state.debugGraphics?.clear();
+    return;
+  }
+  if (!state.debugGraphics) {
+    state.debugGraphics = scene.add.graphics();
+    state.debugGraphics.setDepth(COMBAT_DEPTH + 2);
+  }
+  const g = state.debugGraphics;
+  g.clear();
+  const tile = mapTileSize(scene.map);
+  const pPos = playerFractionalTilePosition(scene);
+
+  // 플레이어 몸체(녹색)
+  g.lineStyle(1, 0x4ade80, 0.95);
+  g.fillStyle(0x4ade80, 0.14);
+  g.fillRect(pPos.x * tile, pPos.y * tile, tile, tile);
+  g.strokeRect(pPos.x * tile, pPos.y * tile, tile, tile);
+
+  // 현재 무기 스윙 판정칸(시안)
+  const lead = leadActorSwingProfile(scene);
+  if (lead) {
+    const span = Math.max(2, lead.range + 1);
+    const cx = Math.round(pPos.x);
+    const cy = Math.round(pPos.y);
+    g.lineStyle(1, 0x38bdf8, 0.85);
+    g.fillStyle(0x38bdf8, 0.16);
+    for (let dy = -span; dy <= span; dy += 1) {
+      for (let dx = -span; dx <= span; dx += 1) {
+        const tx = cx + dx;
+        const ty = cy + dy;
+        if (!inBounds(scene.map, tx, ty)) continue;
+        if (weaponSwingOverlapsBody(lead.archetype, scene.facing, pPos.x, pPos.y, lead.range, tx, ty, { width: 1, height: 1 })) {
+          g.fillRect(tx * tile + 1, ty * tile + 1, Math.max(1, tile - 2), Math.max(1, tile - 2));
+          g.strokeRect(tx * tile + 1, ty * tile + 1, Math.max(1, tile - 2), Math.max(1, tile - 2));
+        }
+      }
+    }
+  }
+
+  // 적 몸통 사각(보스·선딜은 황금/적색 강조)
+  for (const enemy of state.enemies.values()) {
+    if (enemy.hp <= 0 || enemy.dying) continue;
+    const pos = enemyTilePosition(scene, enemy.eventId);
+    if (!pos) continue;
+    const body = enemyBodyRectAt(enemy, pos.x, pos.y);
+    const color = enemy.mode === "windup" ? 0xfacc15 : enemy.bossState?.isBoss ? 0xf97316 : 0xf87171;
+    g.lineStyle(1, color, 0.95);
+    g.fillStyle(color, 0.16);
+    const rx = body.left * tile;
+    const ry = body.top * tile;
+    const rw = (body.right - body.left + 1) * tile;
+    const rh = (body.bottom - body.top + 1) * tile;
+    g.fillRect(rx, ry, rw, rh);
+    g.strokeRect(rx, ry, rw, rh);
+  }
+}
+
+function spawnPracticeDummyForScene(scene: PlaySceneContext): void {
+  const project = store.getCurrent();
+  const map = scene.map;
+  if (!map || !Array.isArray(map.events)) return;
+  const firstEnemy = project.database.enemies.find((e) => (e.stats?.maxHp ?? 0) > 0);
+  if (!firstEnemy) return;
+  const tunerOpen = typeof document !== "undefined" && Boolean(document.querySelector(".action-feel-tuner-root.is-open"));
+  if (tunerOpen && (scene.facing === "right" || scene.tileX >= Math.floor(map.width * 0.45))) {
+    scene.facing = "down";
+  }
+  const d = dirDelta(scene.facing);
+  let tx = scene.tileX + d.x;
+  let ty = scene.tileY + d.y;
+  if (!inBounds(map, tx, ty) || !isPassable(project, map, tx, ty)) {
+    tx = scene.tileX + d.x * 2;
+    ty = scene.tileY + d.y * 2;
+  }
+  if (!inBounds(map, tx, ty)) return;
+  const evId = `ev_tuner_dummy_${Date.now().toString(36)}`;
+  map.events.push({
+    id: evId,
+    name: "연습 표적",
+    x: tx,
+    y: ty,
+    trigger: { kind: "action" },
+    commands: [],
+    pages: [
+      {
+        id: `${evId}_p1`,
+        name: "교전",
+        conditions: [],
+        graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: 1 },
+        trigger: { kind: "action" },
+        priority: "same",
+        actionEnemy: { enemyId: firstEnemy.id, onDefeatSelfSwitch: "A" },
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [],
+      },
+      {
+        id: `${evId}_p2`,
+        name: "처치됨",
+        conditions: [{ kind: "selfSwitch", key: "A", value: true }],
+        graphic: { transparent: true },
+        trigger: { kind: "action" },
+        priority: "below",
+        overlapForbidden: false,
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [],
+      },
+    ],
+  });
+  scene.eventPositions[evId] = { x: tx, y: ty, direction: "down" };
+  refreshSceneEntitiesAfterActionDefeat(scene);
+  syncActionEnemiesForScene(scene);
+}
+
 // 실제 넉백. 규칙(방향/저항/막힘)은 resolveKnockback 이 정하고, 여기서는 런타임 좌표를 옮기고
 // 스프라이트를 **새 타일로** 보낸다(예전에는 5px 밀었다가 제자리로 돌아와 위치가 그대로였다).
-function applyKnockback(scene: PlaySceneContext, state: ActionCombatSceneState, enemy: ActionEnemyState): boolean {
+function applyKnockback(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+  weaponKnockbackScale?: number,
+): boolean {
+  const kbScale = (state.config.knockbackScale ?? 1) * (weaponKnockbackScale ?? 1);
+  if (kbScale <= 0.05) return false;
   const from = enemyTilePosition(scene, enemy.eventId);
   if (!from) return false;
   const project = store.getCurrent();
+  const scaledResist = Math.max(0, Math.min(1, enemy.knockbackResist / Math.max(0.2, kbScale)));
   const outcome = resolveKnockback({
     enemyTile: from,
     playerTile: { x: scene.tileX, y: scene.tileY },
-    knockbackResist: enemy.knockbackResist,
+    knockbackResist: scaledResist,
     roll: nextSessionRandom(scene.session, "battle"),
     inBounds: (x, y) => inBounds(scene.map, x, y),
     isPassable: (x, y) => isPassable(project, scene.map, x, y),
@@ -1953,18 +2250,12 @@ function startWindup(scene: PlaySceneContext, enemy: ActionEnemyState, attack: E
   drawTelegraph(scene, enemy, attack, ex, ey, dir, dx, dy);
 }
 
-// windup 예고 시각화: 스프라이트에 붉은 tint 를 입히고 alpha 를 점멸시켜 "공격이 온다" 를 알린다.
-function startWindupTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState, sprite: Phaser.GameObjects.Sprite | undefined): void {
+// windup 예고 시각화: 공격 범위는 캐릭터 발밑 바닥 예고 칸(drawTelegraph)이 명확히 보여주므로,
+// 몬스터 고유의 도트 원화 색감(예: 푸른 서리 늑대·보라 마도사)을 왜곡하는 주황 스프라이트 틴트는 입히지 않는다.
+function startWindupTelegraph(_scene: PlaySceneContext, _enemy: ActionEnemyState, sprite: Phaser.GameObjects.Sprite | undefined): void {
   if (!sprite) return;
-  stopWindupTelegraph(scene, enemy);
-  sprite.setTint?.(WINDUP_TINT_COLOR);
-  enemy.windupTween = scene.tweens.add({
-    targets: sprite,
-    alpha: 0.4,
-    duration: WINDUP_TINT_DURATION_MS,
-    yoyo: true,
-    repeat: -1,
-  });
+  stopWindupTelegraph(_scene, _enemy);
+  sprite.setAlpha?.(1);
 }
 
 // windup 종료/취소 시 예고 시각화 원복. tint 가 남으면 적이 계속 빨갛게 보인다.
@@ -1982,7 +2273,8 @@ function stopWindupTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState): 
 
 function drawTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState, attack: EnemyActionAttack, ex: number, ey: number, dir: Dir, dx: number, dy: number): void {
   const graphics = scene.add.graphics();
-  graphics.setDepth(COMBAT_DEPTH - 1);
+  // 바닥 예고 칸은 지형·바닥 해치 위, 모든 서 있는 캐릭터(same=200,000+) 아래에 그려 주인공/동료 도트를 주황 베일로 덮지 않는다.
+  graphics.setDepth(characterDepth("same", 0) - 10);
   graphics.fillStyle(0xff3322, 1);
   const project = store.getCurrent();
   const cells: { x: number; y: number }[] = [];

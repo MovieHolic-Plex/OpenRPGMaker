@@ -111,7 +111,7 @@ export class ActionHud {
       const mp = Math.max(0, model.mp ?? 0);
       const mpRatio = Math.max(0, Math.min(1, mp / maxMp));
       this.mpFill.style.width = `${Math.round(mpRatio * 100)}%`;
-      this.mpText.textContent = `${mp}/${maxMp}`;
+      this.mpText.textContent = "";
     }
 
     this.staminaRow.style.display = model.showStamina ? "" : "none";
@@ -130,14 +130,16 @@ export class ActionHud {
     this.slotRow.replaceChildren();
     const cdRatio = Math.max(0, Math.min(1, model.skillCooldownRatio ?? 0));
     model.skillSlotNames.forEach((name, index) => {
+      const isActive = index === model.activeSkillSlot;
       const chip = el("span", "action-hud-slot", `action-hud-slot-${index}`);
-      chip.textContent = `${index + 1} ${name}`;
-      chip.classList.toggle("is-active", index === model.activeSkillSlot);
+      chip.textContent = isActive ? `${index + 1} ${name}` : `${index + 1}`;
+      chip.title = `${index + 1}: ${name}`;
+      chip.classList.toggle("is-active", isActive);
       chip.classList.toggle("is-cooling", cdRatio > 0.02);
       if (cdRatio > 0.02) {
         chip.style.setProperty("--slot-cd", `${Math.round(cdRatio * 100)}%`);
       }
-      if (index === model.activeSkillSlot) chip.dataset.active = "true";
+      if (isActive) chip.dataset.active = "true";
       this.slotRow.append(chip);
     });
   }

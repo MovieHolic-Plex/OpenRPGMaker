@@ -105,3 +105,15 @@ export function briefRequestsFieldCommand(brief: Pick<GameDesignBrief, "presetId
   ].filter(Boolean).join(" ");
   return /현장\s*커맨드|심리스\s*(?:필드\s*|현장\s*)?전투|공간\s*합체기|필드\s*커맨드/.test(hay);
 }
+
+/** 새 게임 기획(컨셉 상세 · 빠른 인터뷰 · 5블레이드 조합)에서 실시간 2D 액션 전투를 선택했는지 판정한다. */
+export function briefRequestsActionCombat(brief: Pick<GameDesignBrief, "presetId" | "summary" | "answers" | "interview"> | undefined): boolean {
+  if (!brief || brief.presetId !== "adventure-jrpg") return false;
+  const hay = [
+    brief.summary,
+    brief.answers?.activity?.text,
+    brief.interview?.concept,
+    brief.interview?.notes,
+  ].filter(Boolean).join(" ");
+  return /실시간\s*(?:2D\s*)?액션|스윙[·\s]*패링|직접\s*타격\s*액션/.test(hay);
+}

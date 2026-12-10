@@ -4,7 +4,6 @@
 
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { extractKeyedCharsetCell } from "@/editor/panels/databaseEnemyFieldChipPreview";
-import { openLookBattleTest } from "@/editor/panels/databaseBattleLook";
 import { sectionCard } from "@/editor/panels/databaseWorkspace";
 import { DEFAULT_SWING_COOLDOWN_MS, resolveActionCombatConfig } from "@/project/actionCombat";
 import type { BattleMethod, BattleStageKind } from "@/project/battleMethod";
@@ -85,16 +84,29 @@ function drawStageBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number):
 function drawFieldTileGrid(ctx: CanvasRenderingContext2D, w: number, h: number, tile = 16, withWater = true): void {
   const cols = Math.ceil(w / tile);
   const rows = Math.ceil(h / tile);
+  // 유적 석조 타일 바닥 + 상단 3/4 석벽 띠(체커 자리표시 대신 실제 유적 석판 질감)
   for (let y = 0; y < rows; y += 1) {
     for (let x = 0; x < cols; x += 1) {
-      ctx.fillStyle = (x + y) % 2 === 0 ? "#21382a" : "#274232";
-      ctx.fillRect(x * tile, y * tile, tile, tile);
+      const px = x * tile;
+      const py = y * tile;
+      if (y === 0) {
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(px, py, tile, tile);
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(px + 1, py + tile - 4, tile - 2, 3);
+        continue;
+      }
+      const hash = ((x * 73 + y * 37) % 5);
+      ctx.fillStyle = hash === 0 ? "#334155" : hash === 1 ? "#3b485c" : "#2d3a4b";
+      ctx.fillRect(px, py, tile, tile);
+      // 석판 줄눈 & 하이라이트
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fillRect(px + 1, py + 1, tile - 3, 1);
+      ctx.fillStyle = "rgba(15,23,42,0.45)";
+      ctx.fillRect(px, py + tile - 1, tile, 1);
+      const seamX = y % 2 === 0 ? px : px + Math.floor(tile / 2);
+      ctx.fillRect(seamX, py, 1, tile);
     }
-  }
-  // 돌길 패턴
-  for (let x = 1; x < Math.min(cols - 1, 7); x += 1) {
-    ctx.fillStyle = "#3f4a3c";
-    ctx.fillRect(x * tile + 1, Math.floor(rows * 0.55) * tile + 1, tile - 2, tile - 2);
   }
   if (withWater) {
     const wx0 = Math.floor(cols * 0.64);
@@ -104,14 +116,6 @@ function drawFieldTileGrid(ctx: CanvasRenderingContext2D, w: number, h: number, 
         ctx.fillRect(x * tile + 1, y * tile + 1, tile - 2, tile - 2);
       }
     }
-  }
-  ctx.strokeStyle = "rgba(255,255,255,0.06)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= cols; x += 1) {
-    ctx.beginPath(); ctx.moveTo(x * tile, 0); ctx.lineTo(x * tile, h); ctx.stroke();
-  }
-  for (let y = 0; y <= rows; y += 1) {
-    ctx.beginPath(); ctx.moveTo(0, y * tile); ctx.lineTo(w, y * tile); ctx.stroke();
   }
 }
 
@@ -397,8 +401,8 @@ export function renderBattleMethodVisualThumb(method: BattleMethod, project: Pro
 
     drawCharsetSprite(ctx, heroImg, 0, 1, 78, 48, 24, 32, 0.95);
     drawCharsetSprite(ctx, monImg, 0, 3, 114, 38, 24, 32, 0.95);
-    drawCharsetSprite(ctx, undeadImg, 3, 3, 166, 66, 24, 32, 0.95);
-    drawCharsetSprite(ctx, bossImg, 0, 3, 192, 38, 48, 48, 0.85);
+    drawCharsetSprite(ctx, undeadImg, 1, 3, 166, 66, 24, 32, 0.95);
+    drawCharsetSprite(ctx, bossImg, 1, 3, 192, 38, 48, 48, 0.9);
 
     // 좌상단 실시간 액션 하트·스태미나 HUD
     drawHudWindow(ctx, 6, 5, 86, 16, "#f87171");
@@ -434,13 +438,6 @@ export function renderActionBattleArenaPreview(project: Project): HTMLElement {
       loadCachedImage(BOSS_CHIP_URL),
     ]).then(([heroImg, monImg, undeadImg, bossImg]) => {
       drawFieldTileGrid(ctx, w, h, 20, false);
-      // 바위 장애물 2개
-      for (const p of [{ x: 6, y: 3 }, { x: 8, y: 7 }]) {
-        ctx.fillStyle = "#64748b";
-        ctx.fillRect(p.x * 20 + 2, p.y * 20 + 2, 16, 16);
-        ctx.strokeStyle = "#cbd5e1";
-        ctx.strokeRect(p.x * 20 + 2, p.y * 20 + 2, 16, 16);
-      }
 
       // 어그로 시야 원
       ctx.save();
@@ -482,28 +479,44 @@ export function renderActionBattleArenaPreview(project: Project): HTMLElement {
         drawCharsetSprite(ctx, heroImg, 1, 1, 66, 138, 24, 32, 1.15);
       }
       drawCharsetSprite(ctx, monImg, 0, 3, 148, 96, 24, 32, 1.25);
-      drawCharsetSprite(ctx, undeadImg, 3, 3, 218, 154, 24, 32, 1.25);
-      drawCharsetSprite(ctx, bossImg, 0, 3, 250, 92, 48, 48, 1.1);
+      drawCharsetSprite(ctx, undeadImg, 1, 3, 218, 154, 24, 32, 1.25);
+      drawCharsetSprite(ctx, bossImg, 1, 3, 250, 92, 48, 48, 1.2);
 
-      drawHudWindow(ctx, 10, 10, 134, 22, "#f87171");
-      ctx.fillStyle = "#fecaca";
+      drawHudWindow(ctx, 10, 10, 152, 24, "#f87171");
+      ctx.fillStyle = "#ff5c77";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("♥ ♥ ♥ ♥ ♥", 16, 26);
+      ctx.fillStyle = "#f8fafc";
       ctx.font = "bold 10px sans-serif";
-      ctx.fillText("♥ ♥ ♥ ♥ ♥   회피 · 가드", 16, 25);
+      ctx.fillText("회피 · 가드", 96, 26);
     });
   }
 
   const summary = [
     `스윙 ${cfg?.swingCooldownMs ?? DEFAULT_SWING_COOLDOWN_MS}ms`,
+    `역경직 ${cfg?.hitstopMs ?? 70}ms`,
+    `패링창 ${cfg?.parryWindowMs ?? 145}ms`,
     project.system.actionCombat?.fourWayMovement ? "4방향 이동" : "8방향 이동",
     project.system.actionCombat?.allies ? "동료 AI 동행" : "단독 조작",
   ].join(" · ");
 
   const testBtn = el("button", {
     class: "db-ws-btn db-ws-btn-primary",
-    text: "전투 테스트",
+    text: "실시간 액션 테스트 (F8 손맛 튜너)",
     attrs: { type: "button" },
     dataset: { testid: "db-action-combat-battle-test" },
-    on: { click: () => void openLookBattleTest(store.getCurrent().system.initialTroopId) },
+    on: {
+      click: () => {
+        void import("@/editor/panels/testPlayModal").then(({ openTestPlayModal }) => {
+          const cur = store.getCurrent();
+          const actionMapId = Object.keys(cur.maps).find((id) => cur.maps[id]?.actionCombat === true) ?? cur.startMapId;
+          const map = cur.maps[actionMapId];
+          const sx = actionMapId === cur.startMapId ? cur.startPos.x : Math.floor((map?.width ?? 10) / 2);
+          const sy = actionMapId === cur.startMapId ? cur.startPos.y : Math.floor((map?.height ?? 10) / 2);
+          void openTestPlayModal({ mapId: actionMapId, x: sx, y: sy });
+        });
+      },
+    },
   });
 
   return sectionCard({
@@ -514,7 +527,7 @@ export function renderActionBattleArenaPreview(project: Project): HTMLElement {
       canvas,
       el("p", {
         class: "db-ws-usage",
-        text: "현장 커맨드와 동일한 4방향 필드 보행 칩셋(Monster1~6 · Undead2 · 3×3 거대보스)이 맵에 스폰되어 추격·사격하며, 무기 스윙 호·투사체·회피 무적으로 실시간 교전합니다.",
+        text: "현장 커맨드와 동일한 4방향 필드 보행 캐릭터(일반 마물 · 언데드 · 3×3 거대 보스)가 맵 위에서 직접 추격·사격하며, 무기 스윙 호·투사체·회피 무적으로 실시간 교전합니다.",
       }),
       testBtn,
     ],

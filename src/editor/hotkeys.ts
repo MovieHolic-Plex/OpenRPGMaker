@@ -81,6 +81,7 @@ export function shouldIgnoreEditorShortcut(event: KeyboardEvent): boolean {
     // 존재만 보면 도크를 켜 둔 내내 맵 도구·레이어 단축키가 전면 침묵했다
     // (2026-09-19 리뷰 P0-3c). 창 모드는 여전히 가드한다.
     if (document.querySelector("[data-testid='database-modal']:not(.is-docked)")) return true;
+    if (document.querySelector("[data-testid='combat-studio-modal']")) return true;
     if (document.querySelector("[data-testid='resource-modal']")) return true;
     if (document.querySelector("[data-testid='world-panel-modal']")) return true;
     if (document.querySelector("[data-testid='world-board-modal']")) return true;
@@ -281,6 +282,11 @@ export function handleEditorKey(event: KeyboardEvent): boolean {
   if ((event.ctrlKey || event.metaKey) && event.altKey && key.toLowerCase() === "w") {
     event.preventDefault();
     void import("@/editor/panels/worldEntries").then(({ openWorldPanel }) => { void openWorldPanel(); });
+    return true;
+  }
+  if (event.altKey && !event.ctrlKey && !event.metaKey && key.toLowerCase() === "b") {
+    event.preventDefault();
+    void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => { openCombatStudioModalLazy(); });
     return true;
   }
   if (event.ctrlKey || event.metaKey || event.altKey) return false;

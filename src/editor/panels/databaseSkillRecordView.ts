@@ -206,7 +206,34 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
     testid: "db-skill-card-action",
     collapsible: !actionMode,
     collapsed: actionMode ? false : !advancedOpen(Boolean(record.actionSkill)),
-    children: [actionBody],
+    children: [
+      el("div", {
+        class: "db-cs-db-jump-banner",
+        children: [
+          el("div", {
+            class: "db-cs-db-jump-text",
+            children: [
+              el("strong", { text: "⚔ 전투 스튜디오 5×5 타격칸 · 슬롯 호환 필터" }),
+              el("span", { text: "Q·1·2·3 단축키 슬롯 호환 목록과 타격칸 격자를 전투 스튜디오에서 한눈에 검증합니다." }),
+            ],
+          }),
+          el("button", {
+            class: "db-cs-btn is-primary",
+            attrs: { type: "button" },
+            dataset: { testid: "db-skill-jump-combat-studio" },
+            text: "⚔ 전투 스튜디오에서 스킬 판정 열기 ↗",
+            on: {
+              click: () => {
+                void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+                  openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "skills", skillId: record.id });
+                });
+              },
+            },
+          }),
+        ],
+      }),
+      actionBody,
+    ],
   });
   if (actionMode) actionCard.classList.add("db-ws-span");
   else if (fieldMode) {

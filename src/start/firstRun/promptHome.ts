@@ -25,7 +25,7 @@ import {
   type FirstRunBladeSelection,
 } from "./firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
-import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE } from "../combatModePicker";
+import { createStartCombatModePicker, startCombatDirectiveFor } from "../combatModePicker";
 import { buildBladeScene, createBladeLiveController } from "./bladeScene";
 import { createStageDiorama } from "./stageInteract";
 import { synthesizeHeroPreviewSprite } from "./photoToHeroSprite";
@@ -326,7 +326,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     setError("");
     setBusy(true);
     const baseSentence = composeBladeSentence(blade, cleaned);
-    const sentenceWithCombat = battleMethod === "fieldCommand" ? `${baseSentence}. ${START_COMBAT_FIELD_DIRECTIVE}` : baseSentence;
+    const combatDirective = startCombatDirectiveFor(battleMethod);
+    const sentenceWithCombat = combatDirective ? `${baseSentence}. ${combatDirective}` : baseSentence;
     const work = actions.submitBlade
       ? actions.submitBlade(selection)
       : actions.submit(sentenceWithCombat, heroPhoto ? [heroPhoto] : []);

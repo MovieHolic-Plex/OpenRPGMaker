@@ -1,5 +1,5 @@
 import { applyRomanceDefaults, isRomanceInterviewProject } from "@/project/romancePreset";
-import { applyBattleMethod, briefRequestsFieldCommand } from "@/project/battleMethod";
+import { applyBattleMethod, briefRequestsActionCombat, briefRequestsFieldCommand } from "@/project/battleMethod";
 import { store } from "@/project/store";
 import { briefOpeningMotive, briefOpeningSequence, isUntouchedDefaultOpening } from "@/project/defaults/defaultOpeningSequence";
 import { toast } from "@/util/toast";
@@ -63,6 +63,9 @@ export async function prepareProjectInterviewStartup(): Promise<void> {
     store.update(project => {
       if (briefRequestsFieldCommand(brief) && !project.system.fieldCommand?.enabled) {
         applyBattleMethod(project, "fieldCommand");
+      } else if (briefRequestsActionCombat(brief) && !project.system.actionCombat?.enabled) {
+        applyBattleMethod(project, "action");
+        if (project.maps[project.startMapId]) project.maps[project.startMapId]!.actionCombat = true;
       }
       // 씨앗의 기본 오프닝(왕국·호숫가 그림)이 기획과 어긋나지 않게 기획 문장으로 바꿔 둔다.
       const opening = project.system.opening;

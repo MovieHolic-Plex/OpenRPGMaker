@@ -15,7 +15,13 @@ import { josa, sameName } from "./blueprintPathNames";
 import { anchorsOf, blockersOf, bodyReached, reachFrom } from "../judge/eventReach";
 import { eventPassageRect } from "@/project/eventFootprintQuery";
 
-const fights = (page: Obj): boolean => { let hit = false; walk(page.commands, (c) => { if (c.kind === "battleProcessing") hit = true; }); return hit; };
+const isActionEnemyPage = (page: Obj): boolean => Boolean(page.actionEnemy && typeof (page.actionEnemy as Obj).enemyId === "string");
+const fights = (page: Obj): boolean => {
+  if (isActionEnemyPage(page)) return true;
+  let hit = false;
+  walk(page.commands, (c) => { if (c.kind === "battleProcessing" || c.kind === "tacticsBattle") hit = true; });
+  return hit;
+};
 const open = (page: Obj): boolean => fights(page) && !pageNeeds(page).length;
 const write = (map: GameMap, ev: GameEvent, pages: Obj[]): void => { map.events = map.events.map((e) => (e.id === ev.id ? ({ ...e, pages } as unknown as GameEvent) : e)); };
 const condName = (project: Project, cond: Obj): string => cond.kind === "item"
@@ -68,7 +74,12 @@ export function chainFightStepsIn(project: Project): string[] {
     let cond: Obj | undefined = built?.itemId && !built.switchId ? { kind: "item", itemId: built.itemId, present: true } : sw ? { kind: "switch", switchId: sw, value: true } : item ? { kind: "item", itemId: item, present: true } : undefined;
     if (!cond) {
       // 상점·이동처럼 대화가 아닌 앞 단계는 「마침」 을 켤 자리가 없다 — 잇지 않는다.
-      if (pagesOf(prevEv).some((pg) => { let hit = false; walk(pg.commands, (c) => { const k = String(c.kind ?? ""); if (k === "battleProcessing" || k === "transfer" || k === "shop") hit = true; }); return hit; })) continue;
+      if (pagesOf(prevEv).some((pg) => {
+        if (isActionEnemyPage(pg)) return true;
+        let hit = false;
+        walk(pg.commands, (c) => { const k = String(c.kind ?? ""); if (k === "battleProcessing" || k === "tacticsBattle" || k === "transfer" || k === "shop") hit = true; });
+        return hit;
+      })) continue;
       cond = markStepDone(project, prev.map!, prevEv, prev.step).cond;
     }
     // 제가 켜는 것을 제 조건으로 걸면 영영 못 싸운다.
@@ -103,18 +114,23 @@ export function endAfterFinalFightIn(project: Project): string[] {
   const wins: Obj[][] = [];
   for (const pg of pages) walk(pg.commands, (c) => {
     const cond = c.condition as { kind?: string; result?: string } | undefined;
-    if (c.kind === "battleProcessing" && Array.isArray(c.victoryBranch) && (c.victoryBranch.length || c.branchOnResult === true)) wins.push(c.victoryBranch as Obj[]);
+    if ((c.kind === "battleProcessing" || c.kind === "tacticsBattle") && Array.isArray(c.victoryBranch) && (c.victoryBranch.length || c.branchOnResult === true || c.kind === "tacticsBattle")) wins.push(c.victoryBranch as Obj[]);
     if (c.kind === "fork" && cond?.kind === "battleResult" && cond.result === "victory" && Array.isArray(c.then)) wins.push(c.then as Obj[]);
   });
   const call: Obj = { kind: "triggerEnding", endingId: ending.id };
   const into = wins.find((list) => list.some((c) => c.kind === "setSwitch")) ?? wins[0];
   if (into) into.push(call);
   else {
-    const page = pages.find(fights)!;
-    const cmds = page.commands as Obj[];
-    const at = cmds.findIndex((c) => c.kind === "battleProcessing");
-    if (at < 0) return [];
-    cmds.splice(at + 1, 0, { kind: "fork", condition: { kind: "battleResult", result: "victory" }, then: [call] });
+    const actionDefeated = pages.find((pg) => Array.isArray(pg.conditions) && (pg.conditions as Obj[]).some((c) => c.kind === "selfSwitch" && c.value !== false));
+    if (actionDefeated && Array.isArray(actionDefeated.commands)) {
+      (actionDefeated.commands as Obj[]).push(call);
+    } else {
+      const page = pages.find(fights)!;
+      const cmds = page.commands as Obj[];
+      const at = cmds.findIndex((c) => c.kind === "battleProcessing" || c.kind === "tacticsBattle");
+      if (at < 0) return [];
+      cmds.splice(at + 1, 0, { kind: "fork", condition: { kind: "battleResult", result: "victory" }, then: [call] });
+    }
   }
   write(map, ev, pages);
   return [`Winning the last fight ${last.id} «${String((ev as unknown as Obj).name ?? last.event)}» now calls the ending «${ending.name ?? ending.id}»`];

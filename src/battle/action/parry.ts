@@ -42,6 +42,8 @@ export interface DefenseEvalInput {
   readonly dodgeTotalMs: number;
   readonly stamina: number;
   readonly staminaMax: number;
+  readonly parryWindowMs?: number;
+  readonly perfectDodgeWindowMs?: number;
 }
 
 export interface DefenseEvalOutcome {
@@ -54,10 +56,12 @@ export interface DefenseEvalOutcome {
 export function evaluateActionDefense(input: DefenseEvalInput): DefenseEvalOutcome {
   const stamina = Math.max(0, input.stamina);
   const cap = Math.max(stamina, input.staminaMax);
+  const parryWindow = input.parryWindowMs ?? PARRY_WINDOW_MS;
+  const perfectDodgeWindow = input.perfectDodgeWindowMs ?? PERFECT_DODGE_WINDOW_MS;
 
   if (input.dodgeIframesMs > 0) {
     const elapsed = Math.max(0, input.dodgeTotalMs - input.dodgeIframesMs);
-    if (elapsed <= PERFECT_DODGE_WINDOW_MS) {
+    if (elapsed <= perfectDodgeWindow) {
       return {
         kind: "perfect-dodge",
         damageDealt: 0,
@@ -73,7 +77,7 @@ export function evaluateActionDefense(input: DefenseEvalInput): DefenseEvalOutco
     };
   }
 
-  if (input.guarding && input.guardHeldMs >= 0 && input.guardHeldMs <= PARRY_WINDOW_MS) {
+  if (input.guarding && input.guardHeldMs >= 0 && input.guardHeldMs <= parryWindow) {
     return {
       kind: "parry",
       damageDealt: 0,

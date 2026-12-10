@@ -26,13 +26,23 @@ import { DEFAULT_HUB_ACCENT_COLOR, DEFAULT_HUB_WINDOW_COLOR, projectUsesHubMenu,
 import { dialogueStyleSection } from "@/editor/panels/databaseDialogueStyleSection";
 import { galleryActive, mergeVnExtras, resolveVnExtras } from "@/project/vnExtras";
 import {
+  ACTION_FEEL_PRESETS,
+  applyActionFeelPreset,
+  DEFAULT_CAMERA_SHAKE_PERCENT,
+  DEFAULT_COUNTER_MULTIPLIER,
   DEFAULT_DODGE_IFRAMES_MS,
   DEFAULT_DODGE_STAMINA_COST,
   DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT,
   DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC,
+  DEFAULT_HITSTOP_MS,
+  DEFAULT_KNOCKBACK_SCALE,
+  DEFAULT_PARRY_WINDOW_MS,
   DEFAULT_PLAYER_IFRAMES_MS,
+  DEFAULT_STAMINA_REGEN_PER_SEC,
   DEFAULT_SWING_COOLDOWN_MS,
+  DEFAULT_SWING_STAMINA_COST,
   normalizeActionCombatConfig,
+  resolveActionCombatConfig,
 } from "@/project/actionCombat";
 import { MAX_TITLE_BACKGROUND_LAYERS, normalizeMonsterCare, normalizeTimeSystemConfig, normalizeTypeChart } from "@/project/databaseRecordModel";
 import { normalizeRestMenu, REST_TARGET_HOURS, REST_TARGET_LABELS, REST_TARGETS, type RestMenuConfig, type RestTarget } from "@/project/restMenu";
@@ -1455,8 +1465,23 @@ function optInSystemFields(project: Project, rerender: SystemRefresh): readonly 
  * 기본값과 같은 편집은 키를 지운다(normalizeActionCombatConfig 과 같은 "기본값은 저장하지 않는다" 계약).
  */
 function actionCombatDetailFields(config: NonNullable<SystemRecords["actionCombat"]>): HTMLElement[] {
+  type ActionNumericKey =
+    | "playerIframesMs"
+    | "swingCooldownMs"
+    | "swingDamageBonus"
+    | "dodgeStaminaCost"
+    | "dodgeIframesMs"
+    | "guardDamageReductionPercent"
+    | "guardStaminaDrainPerSec"
+    | "hitstopMs"
+    | "cameraShakePercent"
+    | "parryWindowMs"
+    | "counterMultiplier"
+    | "knockbackScale"
+    | "staminaRegenPerSec"
+    | "swingStaminaCost";
   const patchNumber = (
-    key: "playerIframesMs" | "swingCooldownMs" | "swingDamageBonus" | "dodgeStaminaCost" | "dodgeIframesMs" | "guardDamageReductionPercent" | "guardStaminaDrainPerSec",
+    key: ActionNumericKey,
     fallback: number,
     value: number,
   ): void => {
@@ -1481,25 +1506,56 @@ function actionCombatDetailFields(config: NonNullable<SystemRecords["actionComba
   const numeric: readonly {
     readonly label: string;
     readonly testid: string;
-    readonly key: "playerIframesMs" | "swingCooldownMs" | "swingDamageBonus" | "dodgeStaminaCost" | "dodgeIframesMs" | "guardDamageReductionPercent" | "guardStaminaDrainPerSec";
+    readonly key: ActionNumericKey;
     readonly fallback: number;
     readonly min: number;
     readonly max: number;
+    readonly step?: number;
   }[] = [
     { label: "피격 무적(ms)", testid: "db-field-system-action-combat-iframes", key: "playerIframesMs", fallback: DEFAULT_PLAYER_IFRAMES_MS, min: 0, max: 10000 },
-    { label: "스윙 쿨다운(ms)", testid: "db-field-system-action-combat-swing-cooldown", key: "swingCooldownMs", fallback: DEFAULT_SWING_COOLDOWN_MS, min: 50, max: 5000 },
+    { label: "스윙 주기(ms)", testid: "db-field-system-action-combat-swing-cooldown", key: "swingCooldownMs", fallback: DEFAULT_SWING_COOLDOWN_MS, min: 50, max: 5000 },
     { label: "스윙 데미지 가산", testid: "db-field-system-action-combat-swing-bonus", key: "swingDamageBonus", fallback: 0, min: 0, max: 9999 },
+    { label: "타격 역경직(ms)", testid: "db-field-system-action-combat-hitstop", key: "hitstopMs", fallback: DEFAULT_HITSTOP_MS, min: 0, max: 250 },
+    { label: "화면 진동(%)", testid: "db-field-system-action-combat-shake", key: "cameraShakePercent", fallback: DEFAULT_CAMERA_SHAKE_PERCENT, min: 0, max: 300 },
+    { label: "패링 허용창(ms)", testid: "db-field-system-action-combat-parry-window", key: "parryWindowMs", fallback: DEFAULT_PARRY_WINDOW_MS, min: 40, max: 500 },
+    { label: "카운터 배율(×)", testid: "db-field-system-action-combat-counter-mult", key: "counterMultiplier", fallback: DEFAULT_COUNTER_MULTIPLIER, min: 1, max: 4, step: 0.05 },
+    { label: "넉백 배율(×)", testid: "db-field-system-action-combat-knockback", key: "knockbackScale", fallback: DEFAULT_KNOCKBACK_SCALE, min: 0, max: 2.5, step: 0.05 },
     { label: "회피 스태미나 비용", testid: "db-field-system-action-combat-dodge-stamina-cost", key: "dodgeStaminaCost", fallback: DEFAULT_DODGE_STAMINA_COST, min: 0, max: 100 },
     { label: "회피 무적(ms)", testid: "db-field-system-action-combat-dodge-iframes", key: "dodgeIframesMs", fallback: DEFAULT_DODGE_IFRAMES_MS, min: 0, max: 3000 },
     { label: "가드 피해 감소(%)", testid: "db-field-system-action-combat-guard-reduction", key: "guardDamageReductionPercent", fallback: DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, min: 0, max: GUARD_MAX_DAMAGE_REDUCTION_PERCENT },
     { label: "가드 스태미나/초", testid: "db-field-system-action-combat-guard-drain", key: "guardStaminaDrainPerSec", fallback: DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, min: 0, max: 100 },
+    { label: "스태미나 회복(/초)", testid: "db-field-system-action-combat-stamina-regen", key: "staminaRegenPerSec", fallback: DEFAULT_STAMINA_REGEN_PER_SEC, min: 1, max: 100 },
+    { label: "평타 스태미나 소모", testid: "db-field-system-action-combat-swing-cost", key: "swingStaminaCost", fallback: DEFAULT_SWING_STAMINA_COST, min: 0, max: 50 },
   ];
-  const fields: HTMLElement[] = numeric.map((spec) =>
-    numberField(spec.label, spec.testid, () => store.getCurrent().system.actionCombat?.[spec.key] ?? spec.fallback, (value) => patchNumber(spec.key, spec.fallback, value), {
-      min: spec.min,
-      max: spec.max,
-    }),
+  const resolved = resolveActionCombatConfig(store.getCurrent());
+  const presetField = selectField(
+    "손맛 프리셋",
+    "db-field-system-action-combat-feel-preset",
+    resolved.feelPreset,
+    [
+      { id: "arcade", name: ACTION_FEEL_PRESETS.arcade.label },
+      { id: "standard", name: ACTION_FEEL_PRESETS.standard.label },
+      { id: "heavy", name: ACTION_FEEL_PRESETS.heavy.label },
+      { id: "custom", name: "커스텀" },
+    ],
+    (value) => {
+      if (value === "arcade" || value === "standard" || value === "heavy") {
+        updateSystem((draft) => {
+          draft.system.actionCombat = applyActionFeelPreset(draft.system.actionCombat, value);
+        }, "system:action-combat-preset");
+      }
+    },
   );
+  const fields: HTMLElement[] = [
+    presetField,
+    ...numeric.map((spec) =>
+      numberField(spec.label, spec.testid, () => store.getCurrent().system.actionCombat?.[spec.key] ?? spec.fallback, (value) => patchNumber(spec.key, spec.fallback, value), {
+        min: spec.min,
+        max: spec.max,
+        ...(spec.step !== undefined ? { step: spec.step } : {}),
+      }),
+    ),
+  ];
   fields.push(
     checkboxField("4방향 이동", "db-field-system-action-combat-four-way", config.fourWayMovement === true, (checked) => {
       updateSystem((draft) => {

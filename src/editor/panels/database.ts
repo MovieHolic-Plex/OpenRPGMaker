@@ -19,7 +19,8 @@ import { renderFarmSpatialTab } from "@/editor/panels/databaseFarmSpatialView";
 import { renderFactionsTab } from "@/editor/panels/databaseFactionView";
 import { renderLifeCollectionsTab } from "@/editor/panels/databaseLifeCollectionsView";
 import { renderInventoryCatalog } from "@/editor/panels/databaseInventoryCatalog";
-import { inventoryCatalogSession, setSearchQueryForCollection } from "@/editor/panels/databaseRecordViewSession";
+import { inventoryCatalogSession, selectedRecordIdForSession, setSearchQueryForCollection } from "@/editor/panels/databaseRecordViewSession";
+import { buildSvgIcon, type SvgNodeSpec } from "@/editor/panels/tileToolbarIcons";
 import { renderRecordTab } from "@/editor/panels/databaseRecordViews";
 import { disposeDatabasePreviewsIn, retainDatabasePreviewsIn } from "./databasePreviewLifecycle";
 import {
@@ -710,6 +711,55 @@ export function renderDatabasePanel(container: HTMLElement): void {
         },
       },
     }));
+    if (group.slug === "battle") {
+      const swordSvg = buildSvgIcon([
+        { tag: "path", attrs: { d: "M13.5 16.5L3 6V3h3l10.5 10.5" } },
+        { tag: "path", attrs: { d: "M12 18l6-6M15 15l3.5 3.5M17.5 19.5l2-2" } },
+        { tag: "path", attrs: { d: "M13.5 5.5L16 3h3v3l-2.5 2.5" } },
+        { tag: "path", attrs: { d: "M5 13l4 4M6.5 15.5l-3 3M2.5 17.5l2 2" } },
+      ] satisfies readonly SvgNodeSpec[]);
+      swordSvg.setAttribute("class", "db-cs-db-rail-shortcut-icon");
+      header.append(el("button", {
+        class: "db-cs-db-rail-shortcut",
+        attrs: {
+          type: "button",
+          title: "전투 스튜디오 열기 — 전투 엔진 · 손맛 · 보스 · RTS (Alt+B)",
+          ...(groupClosed ? { hidden: "" } : {}),
+        },
+        dataset: { testid: "db-rail-open-combat-studio", groupSlug: "battle" },
+        children: [
+          swordSvg,
+          el("span", { class: "db-cs-db-rail-shortcut-label", text: "전투 스튜디오 열기" }),
+          el("span", { class: "db-cs-db-rail-shortcut-arrow", text: "↗", attrs: { "aria-hidden": "true" } }),
+        ],
+        on: {
+          click: () => {
+            void import("./combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+              const curTab = getDatabaseActiveTab();
+              if (curTab === "items") {
+                openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "weapons", weaponId: selectedRecordIdForSession("equipment") });
+              } else if (curTab === "skills") {
+                openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "skills", skillId: selectedRecordIdForSession("skills") });
+              } else if (curTab === "enemies") {
+                openCombatStudioModalLazy({ section: "enemies", enemyId: selectedRecordIdForSession("enemies") });
+              } else if (curTab === "factions") {
+                openCombatStudioModalLazy({ section: "rts" });
+              } else if (curTab === "troops") {
+                openCombatStudioModalLazy({ section: "troops" });
+              } else if (curTab === "battleCommands") {
+                openCombatStudioModalLazy({ section: "battleCommands" });
+              } else if (curTab === "elements") {
+                openCombatStudioModalLazy({ section: "rules", rulesMode: "elements" });
+              } else if (curTab === "states") {
+                openCombatStudioModalLazy({ section: "rules", rulesMode: "states" });
+              } else {
+                openCombatStudioModalLazy({ section: "arch" });
+              }
+            });
+          },
+        },
+      }));
+    }
     for (const id of group.tabs) {
       if (lifeTabClosed(id)) continue;
       const subhead = group.subheadings?.[id];
@@ -1164,6 +1214,7 @@ function applyTabFilter(header: HTMLElement, rawQuery: string): void {
       || child.classList.contains("db-tab-subhead")
       || child.classList.contains("db-tab-fold")
       || child.classList.contains("db-recent-tabs")
+      || child.classList.contains("db-cs-db-rail-shortcut")
     ) {
       child.hidden = true;
       continue;

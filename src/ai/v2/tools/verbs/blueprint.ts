@@ -1,6 +1,7 @@
 // 청사진 동사 — write_blueprint(게임 설계 적기) · build_blueprint_path(청사진 단계를 실제 사건으로 짓기).
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { oneProjectGame } from "../../request/readers";
+import { applyBattleMethod } from "@/project/battleMethod";
 import { applyBlueprintAssembly, isPlaceholderTitle } from "@/project/blueprintAssembly";
 import { applyUiLook, uiLookById, uiLookHint } from "@/project/uiLook";
 import { applyBlueprintOpening } from "@/editor/tools/blueprintOpening";
@@ -59,6 +60,7 @@ export function blueprintVerbs(c: VerbContext) {
       // 모델이 scale:"small" 을 적어 엔딩 둘을 지었다(다시 쓰기도 small). 큰 게임만 모델이 scale:"full" 로 적는다.
       if ((!prior || prior.scale === "mvp") && (raw.scale === undefined || parsed.blueprint.scale === "small")) parsed.blueprint = { ...parsed.blueprint, scale: "mvp" };
       if (prior?.battles === false && raw.battles === undefined) parsed.blueprint = { ...parsed.blueprint, battles: false };
+      if (prior?.battleMethod && raw.battleMethod === undefined) parsed.blueprint = { ...parsed.blueprint, battleMethod: prior.battleMethod };
       // 인물·세계·물건 칸도 물려받는다 — 이름 맞추기 다시 쓰기가 그 칸을 빼도 동료·세계관이 사라지지 않게(story/draftCast.ts 가 읽는다).
       if (prior?.cast && raw.cast === undefined) parsed.blueprint = { ...parsed.blueprint, cast: prior.cast };
       if (prior?.world && raw.world === undefined) parsed.blueprint = { ...parsed.blueprint, world: prior.world };
@@ -105,7 +107,7 @@ export function blueprintVerbs(c: VerbContext) {
       }
       const adviceNote = advice.length ? ` Notice — saved as written, nothing is rejected. Change these only if the request asks for it: ${advice.join(" ")}` : "";
       // 같은 내용을 다시 쓰면 바꾸지 않는다 — 청사진을 되풀이해 쓰는 대신 경로를 짓게 한다.
-      const core = (b: typeof parsed.blueprint | undefined) => b ? JSON.stringify({ t: b.title, g: b.genre, p: b.playerGoal, o: b.opening, s: b.steps, e: b.ending, w: b.setting, pl: b.places, l: b.look, dc: b.dialogueContainer, h: b.hud, sc: b.scale, ba: b.battles, c: b.cast, wo: b.world, it: b.items }) : "";
+      const core = (b: typeof parsed.blueprint | undefined) => b ? JSON.stringify({ t: b.title, g: b.genre, p: b.playerGoal, o: b.opening, s: b.steps, e: b.ending, w: b.setting, pl: b.places, l: b.look, dc: b.dialogueContainer, h: b.hud, sc: b.scale, ba: b.battles, bm: b.battleMethod, c: b.cast, wo: b.world, it: b.items }) : "";
       const clearingBalloon = raw.dialogueContainer === "box" && env.ctx.project.system.dialogueContainer === "balloon";
       if (prior && core(prior) === core(parsed.blueprint) && !clearingBalloon) {
         session.blueprintRewrites += 1;
@@ -114,6 +116,13 @@ export function blueprintVerbs(c: VerbContext) {
       }
       env.ctx.project.gameBlueprint = parsed.blueprint;
       const assembled = applyBlueprintAssembly(env.ctx.project);
+      if (parsed.blueprint.battleMethod) {
+        applyBattleMethod(env.ctx.project, parsed.blueprint.battleMethod);
+        if (parsed.blueprint.battleMethod === "action") {
+          for (const m of Object.values(env.ctx.project.maps)) m.actionCombat = true;
+        }
+        assembled.push(`battleMethod ${parsed.blueprint.battleMethod}`);
+      }
       // 모델이 고른 HUD·UI 모습은 바로 입힌다(끝맺음을 기다리지 않는다 — 짓는 동안의 화면 검수도 그 모습으로 본다). 안 골랐으면 끝맺음이 게임의 사실로 고른다.
       // 앞 청사진에서 물려받은 hud 만으로는 이미 저작된 fieldHud(font·panel 등)를 덮어쓰지 않는다.
       if (parsed.blueprint.hud && (raw.hud !== undefined || !env.ctx.project.system.fieldHud)) {

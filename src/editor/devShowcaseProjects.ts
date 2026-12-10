@@ -1,6 +1,7 @@
 import { loadFlagshipDemoProject } from "@/editor/flagshipDemoLoader";
 import { createBlankProject } from "@/project/defaults";
 import { createScarloxyDemoProject } from "@/project/defaults/defaultProject";
+import { createRuinsWardenActionGameProject } from "@/project/defaults/ruinsWardenActionGame";
 import { isFlagshipDemoId, type FlagshipDemoId } from "@/project/flagship/types";
 import type { Project } from "@/project/types";
 
@@ -40,6 +41,7 @@ export function createDevShowcaseProjectForLocation(): Project | null {
   if (params.has(DEV_BLANK_PROJECT_PARAM)) return createBlankProject();
   if (params.has(DEV_FRESH_PROJECT_PARAM)) return createBlankProject();
   if (!params.has(DEV_PROJECT_PARAM)) return null;
+  if (params.get(DEV_PROJECT_PARAM) === "action-rpg") return createRuinsWardenActionGameProject();
   if (params.has("scarloxyDemo")) return createScarloxyDemoProject();
   return null;
 }
