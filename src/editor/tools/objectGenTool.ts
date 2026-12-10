@@ -2,6 +2,7 @@
 // 칩셋 구조 킷·손 도트 실내 가구 중 이름이 맞는 기존 기물을 찾는 순수 매칭 도우미.
 // (구 에디터 공방 generate_missing_object 도구는 에셋 스토어·번들 타일셋 체계로 통합되며 제거됨.)
 import { ATLAS_BIOME_INTERIOR_ID } from "@/project/defaults/atlasBiomeInterior";
+import { isRetiredObject } from "@/project/retiredObjects";
 import type { Project, TilesetDef } from "@/project/types";
 import { LIST_HAND_INTERIOR_PARTS_TOOL } from "./handInteriorTools";
 
@@ -42,6 +43,7 @@ export function existingMatches(project: Project, tileset: TilesetDef, title: st
   const ranked: { readonly row: ExistingObjectMatch; readonly rank: number; readonly variantOf?: string }[] = [];
   for (const kit of tileset.structureKits ?? []) {
     if (kit.width > 8 || kit.height > 8) continue; // 건물·구역 킷은 기물이 아니다
+    if (kit.ai?.supersededBy || isRetiredObject(tileset.id, kit.id)) continue;
     const r = rank(kit.name ?? "", kit.id, kit.ai?.tags ?? []);
     if (r < 0) continue;
     ranked.push({

@@ -25,6 +25,7 @@ import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/
 import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
 import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
 import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
+import { withoutRetiredInteriorObjects } from "@/project/retiredObjects";
 import { applyInteriorAtmosphere } from "@/editor/handInterior/interiorAtmosphere";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -204,7 +205,7 @@ export function ensureInteriorTileset(draft: Project, id: string): TilesetDef | 
  * 역할표에 가구 표가 없으면(마법 학교·「방 짓기」 탭에서 만든 역할표) 칩셋의 조립 부품을 가구로 쓴다(kitHandObjects).
  */
 const bundledInteriorTilesets = new Map<string, TilesetDef>();
-function specFor(project: Project, tilesetId: string): HandInteriorSpec {
+function tilesetFor(project: Project, tilesetId: string): TilesetDef | undefined {
   // 프로젝트에 아직 번들 칩셋이 없으면(짓기 전 목록 보기) 번들 정의의 조립 부품을 읽는다.
   let tileset = readTileset(project.tilesets, tilesetId);
   if (!tileset && HAND_INTERIOR_SPECS[tilesetId]) {
@@ -217,12 +218,19 @@ function specFor(project: Project, tilesetId: string): HandInteriorSpec {
       } catch { /* bundled JSON not preloaded yet */ }
     }
   }
+  return tileset;
+}
+function specFor(project: Project, tilesetId: string): HandInteriorSpec {
+  const tileset = tilesetFor(project, tilesetId);
   const base = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId]!;
   const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
   const kits = indoorKitHandObjects(tileset, normBase);
   const workshop = workshopHandObjects(tileset);
   const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
   return { ...base, objects: { ...merged, ...workshop } as HandInteriorSpec["objects"] };
+}
+function catalogSpecFor(project: Project, tilesetId: string): HandInteriorSpec {
+  return withoutRetiredInteriorObjects(specFor(project, tilesetId), tilesetFor(project, tilesetId), tilesetId);
 }
 const PAIR = { type: "object", properties: { a: { type: "string" }, b: { type: "string" } }, required: ["a", "b"], additionalProperties: false } as const;
 const XY = { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], additionalProperties: false } as const;
@@ -254,7 +262,7 @@ export const LIST_HAND_INTERIOR_PARTS_TOOL: ToolDefinition = {
   },
   run(project, args): ToolExecResult {
     const tilesetId = pickTileset(project, args);
-    const S = specFor(project, tilesetId);
+    const S = catalogSpecFor(project, tilesetId);
     const q = typeof args.query === "string" ? args.query.trim() : "";
     const cat = typeof args.category === "string" ? args.category.trim() : "";
     const room = typeof args.room === "string" ? args.room.trim() : "";
@@ -267,7 +275,7 @@ export const LIST_HAND_INTERIOR_PARTS_TOOL: ToolDefinition = {
         const idx = roomIndex(S);
         // 다른 실내 칩셋에는 그 방이 있다(2026-10-22 조수 시험: 「카페」를 기본 판타지 실내에서 찾다 실패 — modern_city 에 cafe 가 있었다).
         const elsewhere = roomTilesetIds(project).filter((id) => id !== tilesetId).filter((id) => {
-          try { return Boolean(roomParts(room, 1, specFor(project, id))); } catch { return false; }
+          try { return Boolean(roomParts(room, 1, catalogSpecFor(project, id))); } catch { return false; }
         });
         const hint = elsewhere.length
           ? ` → '${room}' 은(는) 다른 실내 칩셋에 있다: ${elsewhere.map((id) => `list_hand_interior_parts({tileset:"${id}", room:"${room}"})`).join(" · ")} — 시대(현대·판타지)에 맞는 칩셋을 고른다.`
