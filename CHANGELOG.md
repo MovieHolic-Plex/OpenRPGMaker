@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.583.0 — 2026-12-10
+
+### 주요 변경
+
+- **wizarding-world** — add 300 3/4 objects W01-W03 via object-gen-v2 (103 -> 403) (#5872) (`c6eff67`)
+- **jrpg** — resolve all Round 6 Direct-MP4 VQA P0 and P1 defects (#5871) (`0d578a9`)
+
+### 기능
+
+- **wizarding-world** — add 300 3/4 objects W01-W03 via object-gen-v2 (103 -> 403) (#5872) (`c6eff67`)
+
+### 수정
+
+- **jrpg** — resolve all Round 6 Direct-MP4 VQA P0 and P1 defects (#5871) (`0d578a9`)
+
 ## 0.582.0 — 2026-12-10
 
 ### 주요 변경
