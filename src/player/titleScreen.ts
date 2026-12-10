@@ -442,7 +442,9 @@ export function renderTitleScreen(
   const options = listTitleMenuOptions(settings, { ...context, project });
   const clampedIndex = clampTitleMenuIndex(selectedIndex, options.length);
   const { lookId, theme } = resolveTitleLook(project);
-  const effectiveLogoStyle = settings.logoStyle ?? theme?.defaultLogo;
+  const hasExplicitOrSpecializedLook = Boolean(project.system.uiLook)
+    || Object.values(project.maps ?? {}).some((m) => Boolean(m.tilesetId && !m.tilesetId.startsWith("beodeul") && m.tilesetId !== "tileset_default"));
+  const effectiveLogoStyle = settings.logoStyle ?? (hasExplicitOrSpecializedLook ? theme?.defaultLogo : undefined);
   const layoutPreset = theme && usesFactoryTitleLayout(settings.layout) ? theme.layout : undefined;
   const centeredTitle = layoutPreset === "crest-center" || layoutPreset === "filigree-center";
   // 설원 타일셋/눈 날씨 게임에서 타이틀 파티클이 미설정(또는 density: 0)이면 은은한 눈 파티클을 기본 활성화한다(JRPG R6 03 P1).
