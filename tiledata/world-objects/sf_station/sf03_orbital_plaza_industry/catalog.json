@@ -1,0 +1,875 @@
+{
+  "code": "SF03",
+  "slug": "sf03_orbital_plaza_industry",
+  "nameKo": "궤도광장·산업구역·시민생활·우주공항",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "sf03_b01": {
+      "title": "궤도 시티 공원·전망 광장·분수·조형물 (10)",
+      "items": [
+        {
+          "id": "sf-w03-plz-fnt",
+          "nameKo": "궤도 광장 발광 홀로그램 물분수대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek circular white-and-titanium plaza fountain glowing with illuminated cyan water jets."
+        },
+        {
+          "id": "sf-w03-plz-statue",
+          "nameKo": "광장 중앙 은하 성도 금속 조형물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted intersecting chrome orbital rings rotating around a glowing sapphire sphere."
+        },
+        {
+          "id": "sf-w03-plz-planter",
+          "nameKo": "광장 곡선형 백색 화단·조경 관목",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved modern white composite planter box filled with manicured green shrubs."
+        },
+        {
+          "id": "sf-w03-plz-lamp",
+          "nameKo": "궤도 산책로 아치형 LED 가로등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful curved silver streetlamp casting crisp cool-white downward illumination."
+        },
+        {
+          "id": "sf-w03-plz-bench",
+          "nameKo": "광장 목재·티타늄 하이브리드 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Contemporary slatted light-wood bench framed in brushed titanium with cyan LED trim."
+        },
+        {
+          "id": "sf-w03-plz-kiosk",
+          "nameKo": "광장 무인 우주 커피·스낵 파빌리온",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rounded white-and-glass orbital park refreshment kiosk with illuminated menu bar."
+        },
+        {
+          "id": "sf-w03-plz-info",
+          "nameKo": "광장 대형 양면 투명 홀로 안내판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide frameless glass wayfinding board displaying station sectors and shuttle times."
+        },
+        {
+          "id": "sf-w03-plz-tree",
+          "nameKo": "광장 유리 보호대 대형 실내 가로수",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Lush manicured ornamental tree growing inside a backlit circular titanium tree grate."
+        },
+        {
+          "id": "sf-w03-plz-bot",
+          "nameKo": "광장 자율 청소·안내 라운드 로봇",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cute dome-shaped white-and-cyan autonomous floor cleaning and guide bot."
+        },
+        {
+          "id": "sf-w03-plz-tile-dc",
+          "nameKo": "광장 바닥 발광 궤도 링 문양(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable decorative plaza floor inlay featuring concentric silver and cyan rings.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b02": {
+      "title": "우주 정거장 관제실·관측소·통신 센터 (10)",
+      "items": [
+        {
+          "id": "sf-w03-obs-scope",
+          "nameKo": "우주 관측소 대형 광학·전파 망원경",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Precision white-and-slate motorized deep-space observatory telescope on gimbal mount."
+        },
+        {
+          "id": "sf-w03-obs-desk",
+          "nameKo": "천체 데이터 분석 3단 곡면 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide curved astrophysics monitoring desk with spectrum graphs and starfield maps."
+        },
+        {
+          "id": "sf-w03-obs-globe",
+          "nameKo": "행성 지형 스캔 3D 홀로 지구본",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pedestal projector suspending a crisp rotating holographic cyan planet model."
+        },
+        {
+          "id": "sf-w03-obs-wall",
+          "nameKo": "관제실 대형 성계 궤도 현황 모니터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Multi-panel dark control-room display wall showing docking traffic and orbit rings."
+        },
+        {
+          "id": "sf-w03-obs-rack",
+          "nameKo": "관측소 스펙트럼 신호 수신기 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall scientific instrument rack packed with oscilloscopes and telemetry dials."
+        },
+        {
+          "id": "sf-w03-obs-chair",
+          "nameKo": "관제사 인체공학 메쉬 회전 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek dark-slate ergonomic control-room chair on five-star chrome base."
+        },
+        {
+          "id": "sf-w03-obs-table",
+          "nameKo": "연구팀 작전 회의 투명 유리 탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long frosted-glass briefing table surrounded by glowing embedded tablet screens."
+        },
+        {
+          "id": "sf-w03-obs-server",
+          "nameKo": "실시간 궤도 연산 보조 랙 유닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low horizontal titanium compute cabinet humming with neat blue status LEDs."
+        },
+        {
+          "id": "sf-w03-obs-clock",
+          "nameKo": "관제실 표준 우주 시계 벽면 패널",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Wide digital wall display showing galactic standard time and docking countdown.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-obs-grid-dc",
+          "nameKo": "관제실 바닥 방진 고무 매트(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable textured dark-slate anti-static control room floor mat.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b03": {
+      "title": "정제소·광물 가공 공장·컨베이어 라인 (10)",
+      "items": [
+        {
+          "id": "sf-w03-ind-smelt",
+          "nameKo": "우주 광석 고온 플라즈마 제련로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored industrial ore smelter glowing bright orange-amber inside its reinforced furnace slit."
+        },
+        {
+          "id": "sf-w03-ind-conv",
+          "nameKo": "광물 선별 자동 롤러 컨베이어 벨트",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy steel industrial conveyor carrying glowing raw crystal ore chunks."
+        },
+        {
+          "id": "sf-w03-ind-press",
+          "nameKo": "합금 판재 성형 유압 프레스 기계",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive yellow-and-slate hydraulic industrial stamping press over steel worktable."
+        },
+        {
+          "id": "sf-w03-ind-silo",
+          "nameKo": "정제 금속 분말 원통형 저장 사일로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin brushed-steel industrial hoppers with discharge chutes and pressure gauges."
+        },
+        {
+          "id": "sf-w03-ind-pipe-v",
+          "nameKo": "공장 수직 냉각·증기 파이프 번들",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical cluster of insulated slate-and-orange factory ducts with flanged joints."
+        },
+        {
+          "id": "sf-w03-ind-robot",
+          "nameKo": "공장 무인 자재 운반 궤도 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low-slung automated factory AGV flatbed loaded with shining titanium ingots."
+        },
+        {
+          "id": "sf-w03-ind-ctrl",
+          "nameKo": "공장 라인 제어 방진 터치 패널대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged yellow-trimmed industrial control pedestal with emergency red stop button."
+        },
+        {
+          "id": "sf-w03-ind-ingot",
+          "nameKo": "정제 티타늄 합금 주괴 적재 팔레트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Steel pallet neatly stacked with gleaming metallic alloy bars strapped tight."
+        },
+        {
+          "id": "sf-w03-ind-fence",
+          "nameKo": "공장 안전 구역 철망·황흑 가드레일",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy industrial steel mesh safety barrier with yellow hazard kickplate."
+        },
+        {
+          "id": "sf-w03-ind-spark-dc",
+          "nameKo": "공장 바닥 금속 찌꺼기·그을음(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable industrial floor decal of weld scorch marks and metallic shavings.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b04": {
+      "title": "우주선 브릿지·VIP 럭셔리 스위트 선실 (10)",
+      "items": [
+        {
+          "id": "sf-w03-vip-bed",
+          "nameKo": "VIP 우주선 스위트 부유 킹 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Luxurious white-and-navy floating king bed with soft cyan base glow and crisp pillows."
+        },
+        {
+          "id": "sf-w03-vip-sofa",
+          "nameKo": "VIP 라운지 화이트 가죽 L자 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek luxury curved white leather spaceship sectional sofa with slate cushions."
+        },
+        {
+          "id": "sf-w03-vip-desk",
+          "nameKo": "선장실 파노라마 집무 책상·의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished dark-slate executive starship desk with transparent holo-display."
+        },
+        {
+          "id": "sf-w03-vip-shelf",
+          "nameKo": "VIP 선실 우주 유물·모형 전시 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated luxury recessed wall shelving holding miniature starship models and books."
+        },
+        {
+          "id": "sf-w03-vip-bar",
+          "nameKo": "VIP 스위트 미니 와인·음료 냉장 바",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Backlit glass luxury drink cabinet displaying frosted decanters and crystal glasses."
+        },
+        {
+          "id": "sf-w03-vip-bath",
+          "nameKo": "스위트룸 원형 발광 자쿠지 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern sunken white circular spa tub filled with glowing turquoise warm water."
+        },
+        {
+          "id": "sf-w03-vip-table",
+          "nameKo": "VIP 다이닝룸 유리·크롬 4인 식탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Upscale floating-glass dining table set with silver tableware and centerpiece light."
+        },
+        {
+          "id": "sf-w03-vip-lamp",
+          "nameKo": "모던 곡선형 플로어 LED 스탠드 조명",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Minimalist arching brushed-chrome floor lamp emitting soft warm-white glow."
+        },
+        {
+          "id": "sf-w03-vip-art",
+          "nameKo": "선실 벽면 성운 홀로그램 아트 액자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Frameless illuminated wall art panel depicting a swirling deep-space nebula.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-vip-rug-dc",
+          "nameKo": "VIP 스위트 고급 기하학 카펫(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable plush cream-and-slate modern geometric lounge carpet.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b05": {
+      "title": "우주 공항 터미널·게이트·탑승 라운지 (10)",
+      "items": [
+        {
+          "id": "sf-w03-apt-check",
+          "nameKo": "우주 공항 탑승 수속 체크인 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white-and-cyan spaceport check-in desk with baggage belt and overhead monitor."
+        },
+        {
+          "id": "sf-w03-apt-seat",
+          "nameKo": "우주 공항 대기실 4연석 크롬 의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of four sleek curved navy-and-chrome departure lounge chairs."
+        },
+        {
+          "id": "sf-w03-apt-gate",
+          "nameKo": "우주선 탑승구 자동 슬라이딩 게이트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass-and-titanium boarding gate podium with flight number display."
+        },
+        {
+          "id": "sf-w03-apt-belt",
+          "nameKo": "우주 공항 수하물 수취 컨베이어 벨트",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slatted dark-rubber spaceport baggage carousel carrying metallic suitcases."
+        },
+        {
+          "id": "sf-w03-apt-duty",
+          "nameKo": "우주 공항 면세점 유리 진열 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brightly lit spaceport boutique showcase displaying perfumes, models, and souvenirs."
+        },
+        {
+          "id": "sf-w03-apt-cafe",
+          "nameKo": "터미널 셀프 스페이스 카페 바 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High glossy white charging counter table with glowing USB pads and coffee cups."
+        },
+        {
+          "id": "sf-w03-apt-rope",
+          "nameKo": "공항 대기열 크롬 차단봉·청색 벨트",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sleek stainless queue stanchions linked by crisp blue retractable barriers."
+        },
+        {
+          "id": "sf-w03-apt-map",
+          "nameKo": "우주 공항 터미널 홀로그램 안내 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall illuminated cylindrical directory pylon displaying gate map and icons."
+        },
+        {
+          "id": "sf-w03-apt-cart",
+          "nameKo": "공항 수하물 카트 적재 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Nested row of sleek aluminum spaceport luggage trolleys in a docking rail."
+        },
+        {
+          "id": "sf-w03-apt-path-dc",
+          "nameKo": "공항 바닥 게이트 안내 발광 띠(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable crisp white-and-cyan floor guidance lane marking.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b06": {
+      "title": "정거장 헬스장·무중력 훈련·휴게 시설 (10)",
+      "items": [
+        {
+          "id": "sf-w03-gym-tread",
+          "nameKo": "우주 정거장 반중력 러닝머신",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white-and-cyan futuristic treadmill with glowing pace screen and safety rails."
+        },
+        {
+          "id": "sf-w03-gym-press",
+          "nameKo": "무중력 근력 유지 전자기 웨이트 기구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact pneumatic resistance exercise station with digital load screen."
+        },
+        {
+          "id": "sf-w03-gym-bike",
+          "nameKo": "정거장 발전 연동 사이클 에르고미터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Futuristic stationary exercise bike displaying energy output in bright cyan."
+        },
+        {
+          "id": "sf-w03-gym-rack",
+          "nameKo": "크롬 덤벨·훈련 장비 보관 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-tier dark-metal gym rack lined with brushed titanium dumbbells and mats."
+        },
+        {
+          "id": "sf-w03-gym-locker",
+          "nameKo": "피트니스 구역 스마트 지문 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white-and-blue crew gym lockers with glowing status numbers."
+        },
+        {
+          "id": "sf-w03-gym-water",
+          "nameKo": "전해질·냉수 자동 스포츠 급수기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim stainless hydration dispenser with backlit cyan refill alcove."
+        },
+        {
+          "id": "sf-w03-gym-bench",
+          "nameKo": "탈의실 슬림 티타늄 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist brushed-metal locker room bench with non-slip slate top."
+        },
+        {
+          "id": "sf-w03-gym-mirror",
+          "nameKo": "훈련실 자세 교정 스마트 전신 거울",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide wall-mounted fitness mirror bordered with cool white LED lighting.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-gym-box",
+          "nameKo": "무중력 균형 훈련 자이로 링 기구",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Nested metallic gyroscope training rings mounted on an armored steel stand."
+        },
+        {
+          "id": "sf-w03-gym-mat-dc",
+          "nameKo": "헬스장 바닥 청색 쿠션 매트(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable padded slate-blue exercise floor mat decal.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b07": {
+      "title": "지하 정비 덕트·폐기물 처리·슬럼 구역 (10)",
+      "items": [
+        {
+          "id": "sf-w03-und-pipe",
+          "nameKo": "하층 구역 녹슨 대형 배수 파이프 다발",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy weathered industrial utility conduits wrapped with patched clamps and valves."
+        },
+        {
+          "id": "sf-w03-und-comp",
+          "nameKo": "정거장 폐기물 유압 압축 처리기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gritty dark-steel trash compactor housing with warning stripes and crushed scrap bin."
+        },
+        {
+          "id": "sf-w03-und-scrap",
+          "nameKo": "하층 고철·폐기 드론 부품 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jumbled salvage pile of cracked hull plating, tangled cables, and broken bot shells."
+        },
+        {
+          "id": "sf-w03-und-gen",
+          "nameKo": "하층 암시장 불법 개조 발전기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Patched dark-metal auxiliary generator trailing jury-rigged glowing cyan wires."
+        },
+        {
+          "id": "sf-w03-und-bed",
+          "nameKo": "하층 정비공 간이 접이식 야전 침상",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Spartan steel frame cot with worn grey blanket beside a battered toolbox."
+        },
+        {
+          "id": "sf-w03-und-barrel",
+          "nameKo": "하층 구역 드럼통 간이 난로·화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Perforated metal drum radiating warm amber electric-coil heat."
+        },
+        {
+          "id": "sf-w03-und-vent",
+          "nameKo": "하층 대형 증기 배출 격자 환기구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy recessed steel floor exhaust vent puffing pale condensation mist."
+        },
+        {
+          "id": "sf-w03-und-cage",
+          "nameKo": "하층 장비 보관 철망 격리 우리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chain-link industrial security cage holding stacked alloy crates and canisters."
+        },
+        {
+          "id": "sf-w03-und-light",
+          "nameKo": "하층 구역 철망 보호 작업등 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rugged pole-mounted caged work lamp emitting bright industrial light."
+        },
+        {
+          "id": "sf-w03-und-pdl-dc",
+          "nameKo": "하층 바닥 냉각수 누수 물웅덩이(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable grimy metal floor decal with dark oil-and-coolant puddle.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b08": {
+      "title": "우주 도서관·박물관·기념관 전시물 (10)",
+      "items": [
+        {
+          "id": "sf-w03-mus-ship",
+          "nameKo": "우주선 황금 축소 모형 유리 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated museum pedestal showcasing a detailed silver starship scale model under glass."
+        },
+        {
+          "id": "sf-w03-mus-suit",
+          "nameKo": "초창기 우주비행사 우주복 전시 케이스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall glass display case spotlighting a vintage white-and-gold EVA space suit."
+        },
+        {
+          "id": "sf-w03-mus-meteor",
+          "nameKo": "희귀 철운석·외계 암석 전시 좌대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Backlit museum stone pedestal holding a pitted metallic asteroid fragment."
+        },
+        {
+          "id": "sf-w03-mus-holo",
+          "nameKo": "인류 우주 개척사 홀로그램 연표 벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide glowing translucent blue museum timeline display panel.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-mus-relic",
+          "nameKo": "외계 문명 유물 보안 유리 돔 케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek dark pedestal with glass bell jar preserving a mysterious geometric alloy artifact."
+        },
+        {
+          "id": "sf-w03-mus-bench",
+          "nameKo": "박물관 중앙 곡선형 관람 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elegant white-and-slate gallery bench positioned for viewing exhibits."
+        },
+        {
+          "id": "sf-w03-mus-pod",
+          "nameKo": "디지털 도서관 1인 방음 열람 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved acoustic glass study cubicle with built-in desk and glowing holo-reader."
+        },
+        {
+          "id": "sf-w03-mus-shelf",
+          "nameKo": "우주 아카이브 발광 광디스크 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Futuristic archive shelf storing rows of glowing crystal data cartridges."
+        },
+        {
+          "id": "sf-w03-mus-rope",
+          "nameKo": "박물관 레이저 보호 경계 기둥",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Slim chrome gallery posts linked by a crisp thin cyan barrier beam."
+        },
+        {
+          "id": "sf-w03-mus-plq-dc",
+          "nameKo": "기념관 바닥 금속 성좌 명판(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable brushed-steel commemorative floor plaque engraved with star emblem.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b09": {
+      "title": "우주 해적·밀수꾼 아지트·정비 소품 (10)",
+      "items": [
+        {
+          "id": "sf-w03-pir-map",
+          "nameKo": "밀수꾼 성계 항로 해킹 작전 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Battered metal table projecting a flickering amber-and-cyan smuggling route map."
+        },
+        {
+          "id": "sf-w03-pir-stash",
+          "nameKo": "위장 방수포 덮인 밀수 화물 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked illicit cargo cases half-draped in weathered dark-slate tarp."
+        },
+        {
+          "id": "sf-w03-pir-rig",
+          "nameKo": "불법 암호 해독 멀티 서버 크래킹 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Makeshift open-frame computer tower tangled with glowing amber and blue jumper cables."
+        },
+        {
+          "id": "sf-w03-pir-safe",
+          "nameKo": "강탈한 은하 크레딧 장갑 금고함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Scratched heavy titanium lockbox pried open revealing glowing credit chips."
+        },
+        {
+          "id": "sf-w03-pir-bar",
+          "nameKo": "아지트 간이 철판 술집 바 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Welded scrap-metal hideout bar lined with mismatched neon bottles and mugs."
+        },
+        {
+          "id": "sf-w03-pir-gun",
+          "nameKo": "개조 중화기·블래스터 벽면 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged pegboard wall rack hung with modified futuristic blasters and scopes.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-pir-drone",
+          "nameKo": "해킹 개조 전투 드론 작업대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered bench with a repainted combat drone fitted with extra sensor pods."
+        },
+        {
+          "id": "sf-w03-pir-chair",
+          "nameKo": "폐기 우주선 조종석 개조 안락의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Salvaged pilot ejection seat bolted to a scrap steel swivel base."
+        },
+        {
+          "id": "sf-w03-pir-crate",
+          "nameKo": "암시장 무표식 은닉 무기 컨테이너",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long low matte-dark smuggler weapons case with twin glowing red latches."
+        },
+        {
+          "id": "sf-w03-pir-mark-dc",
+          "nameKo": "아지트 바닥 스프레이 해골 표식(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable stenciled cyan-and-white outlaw faction emblem on metal decking.",
+          "decal": true
+        }
+      ]
+    },
+    "sf03_b10": {
+      "title": "비상 사태·손상 선체·탈출·방역 소품 (10)",
+      "items": [
+        {
+          "id": "sf-w03-emg-pod",
+          "nameKo": "비상 탈출 포드 탑승 캡슐 (열림)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Orange-and-white armored orbital lifeboat pod with open hatch and glowing interior."
+        },
+        {
+          "id": "sf-w03-emg-med",
+          "nameKo": "비상 재난 구호품·산소 보급 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White-and-crimson emergency relief crates with medical cross and oxygen canisters."
+        },
+        {
+          "id": "sf-w03-emg-bar",
+          "nameKo": "격리 구역 이동식 방역 에어록 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modular yellow-and-white pressurized quarantine tunnel tent with warning light."
+        },
+        {
+          "id": "sf-w03-emg-cone",
+          "nameKo": "정비·위험 구역 발광 안전 삼각콘",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Pair of futuristic glowing amber-striped holographic safety bollards."
+        },
+        {
+          "id": "sf-w03-emg-spark",
+          "nameKo": "파손되어 스파크 튀는 벽면 전력반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cracked hull electrical panel emitting bright cyan-and-white electrical arcs.",
+          "hang": true
+        },
+        {
+          "id": "sf-w03-emg-debris",
+          "nameKo": "폭발로 찢겨진 선체 장갑 파편 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twisted scorched titanium bulkhead plates and broken conduit pipes on deck."
+        },
+        {
+          "id": "sf-w03-emg-flare",
+          "nameKo": "비상 조명 삼각대·배터리 팩",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Portable tripod emergency worklight casting intense cool-white beam."
+        },
+        {
+          "id": "sf-w03-emg-kit",
+          "nameKo": "선체 파손 응급 밀봉 폼·공구 케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright orange waterproof hull-breach repair kit with sealant canisters."
+        },
+        {
+          "id": "sf-w03-emg-sign",
+          "nameKo": "비상 대피로 발광 이동식 안내판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folding backlit safety A-frame board displaying glowing green exit chevron."
+        },
+        {
+          "id": "sf-w03-emg-crk-dc",
+          "nameKo": "선체 바닥 충격 균열·그을음(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable deck damage decal showing buckled plating and dark blast scorch.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
