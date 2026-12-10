@@ -1,0 +1,3367 @@
+{
+  "packId": "world-obj-wizarding-world-w01",
+  "title": "마법 학교 W01 — 마법학교 교실·도서관·성채 실내 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 마법 학교 RPG objects (마법학교 교실·도서관·성채 실내, 100 sprites)",
+  "description": "마법 학교 W01 (마법학교 교실·도서관·성채 실내), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wizarding_world",
+    "마법 학교",
+    "w01",
+    "3/4",
+    "object-gen-v2",
+    "마법학교",
+    "교실",
+    "도서관",
+    "성채",
+    "실내"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wz-w01-hall-high-table",
+      "name": "대연회장 교수석 단상 긴식탁",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대연회장 교수석 단상 긴식탁 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Ornate gothic oak headmasters dais banquet table draped in crimson velvet runner with brass goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 교수석 단상 긴식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-house-bench",
+      "name": "대연회장 참나무 기숙사 긴벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "대연회장 참나무 기숙사 긴벤치 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Heavy dark carved oak long banquet bench with gothic trefoil side supports.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 참나무 기숙사 긴벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-owl-lectern",
+      "name": "대연회장 황금 부엉이 연설대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대연회장 황금 부엉이 연설대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall brass owl-winged podium lectern standing on an octagonal carved stone base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 황금 부엉이 연설대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-candelabra",
+      "name": "대연회장 7구 황금 촛대 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "대연회장 7구 황금 촛대 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall wrought-iron and brass floor candelabra holding seven glowing ivory candles with wax drips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 7구 황금 촛대 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-feast-roast",
+      "name": "대연회장 구이 요리 은쟁반 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대연회장 구이 요리 은쟁반 테이블 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Oak banquet side-table loaded with golden roast platter, bread basket, and pewter pitchers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 구이 요리 은쟁반 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-dessert-tr",
+      "name": "대연회장 디저트·파이 마법 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대연회장 디저트·파이 마법 수레 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Two-tier brass-trimmed wooden serving trolley stacked with treacle tarts, custard pies, and pudding.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 디저트·파이 마법 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-hourglass",
+      "name": "대연회장 기숙사 점수 모래시계 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대연회장 기숙사 점수 모래시계 기둥 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall gothic brass frame holding twin glass hourglass columns filled with glowing ruby and emerald gems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 기숙사 점수 모래시계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-goblet-rack",
+      "name": "대연회장 황금 성배·접시 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대연회장 황금 성배·접시 진열장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Carved oak gothic sideboard cabinet displaying polished gold goblets, plates, and wine decanters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 황금 성배·접시 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-brazier",
+      "name": "대연회장 연철 화로 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대연회장 연철 화로 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Heavy wrought-iron tripod fire brazier filled with bright glowing amber coals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 연철 화로 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-hall-velvet-rug",
+      "name": "대연회장 진홍 금실 카펫(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대연회장 진홍 금실 카펫(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable crimson woven carpet runner edged with ornate gold gothic embroidery.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대연회장 진홍 금실 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-pot-brass-still",
+      "name": "연금술 구리 증류기 실험대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연금술 구리 증류기 실험대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Stone-topped alchemy bench with gleaming copper alembic still, coiled condenser tube, and glowing green flask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "연금술 구리 증류기 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-iron-cauld",
+      "name": "마법약 대형 주철 가마솥 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법약 대형 주철 가마솥 화덕 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Bubbling cast-iron pewter cauldron suspended over a low brick firebox emitting emerald steam wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법약 대형 주철 가마솥 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-ingredient-cb",
+      "name": "마법약 건조재료 유리병 약장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마법약 건조재료 유리병 약장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall apothecary cabinet packed with labeled jars of dried roots, dragon scales, mushrooms, and colored elixirs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법약 건조재료 유리병 약장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-mortar-desk",
+      "name": "약재 분쇄 유발·저울 조제대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약재 분쇄 유발·저울 조제대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Stained oak student workbench with stone mortar and pestle, brass balance scale, and chopped herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "약재 분쇄 유발·저울 조제대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-vial-rack",
+      "name": "발광 물약 시약병 3단 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 물약 시약병 3단 선반 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tiered dark wood display stand holding rows of glowing cobalt, crimson, amber, and violet potion vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "발광 물약 시약병 3단 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-crystal-vat",
+      "name": "연금술 유리 배양 실린더",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연금술 유리 배양 실린더 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Brass-capped tall glass alchemy vat filled with luminous cyan liquid and suspended crystal shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "연금술 유리 배양 실린더"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-cauld-stack",
+      "name": "예비 주석 가마솥 적재 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "예비 주석 가마솥 적재 선반 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Sturdy timber rack storing nested pewter cauldrons, wooden ladles, and measuring scoops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "예비 주석 가마솥 적재 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-herb-dry",
+      "name": "천장 매달림 건조 약초 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천장 매달림 건조 약초 거치대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Free-standing timber frame hung with bundles of lavender, sage, dried roots, and garlic bulbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "천장 매달림 건조 약초 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-sink-basin",
+      "name": "마법약 실험실 석조 세척대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법약 실험실 석조 세척대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Deep carved grey stone lab trough sink with brass goose-neck taps and rinsed glass retorts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법약 실험실 석조 세척대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-pot-spill-dc",
+      "name": "실험실 바닥 형광 물약 얼룩(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실험실 바닥 형광 물약 얼룩(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable stone floor decal of spilled glowing emerald potion puddle with cracked glass flecks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "실험실 바닥 형광 물약 얼룩(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-cls-chalkboard",
+      "name": "마법 교실 대형 원목 칠판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 교실 대형 원목 칠판 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall dark slate blackboard in a gothic oak frame chalked with rune diagrams and wand movement arcs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법 교실 대형 원목 칠판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-prof-desk",
+      "name": "마법 교수님 고서적·지구본 교탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 교수님 고서적·지구본 교탁 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Heavy oak professor desk topped with stacked leather tomes, brass candleholder, and quill inkwell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법 교수님 고서적·지구본 교탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-student-dk",
+      "name": "마법학교 2인용 원목 학생 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법학교 2인용 원목 학생 책상 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Slanted double oak school desk with ink pots, parchment rolls, and attached wooden bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법학교 2인용 원목 학생 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-cage-stand",
+      "name": "변신술 실습 새장·두꺼비 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "변신술 실습 새장·두꺼비 받침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Brass birdcage and glass terrarium resting on a carved oak demonstration table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "변신술 실습 새장·두꺼비 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-dark-cabinet",
+      "name": "어둠방어술 봉인 마물 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어둠방어술 봉인 마물 캐비닛 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Iron-banded dark mahogany wardrobe trembling slightly with brass locks and silver ward runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "어둠방어술 봉인 마물 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-skeleton-md",
+      "name": "어둠방어술 용뼈 표본 전시대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어둠방어술 용뼈 표본 전시대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Museum-style oak pedestal mounting an articulated miniature dragon skull and spine specimen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "어둠방어술 용뼈 표본 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-wand-target",
+      "name": "주문 연습용 밀짚 마법 표적 인형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주문 연습용 밀짚 마법 표적 인형 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Armored wooden spell-practice dummy with rune target bullseye painted on its torso.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "주문 연습용 밀짚 마법 표적 인형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-map-easel",
+      "name": "마법사 역사 지도 거치 이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법사 역사 지도 거치 이젤 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Wooden tripod easel holding an unrolled parchment map of enchanted realms and castles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법사 역사 지도 거치 이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-quill-cart",
+      "name": "교실 양피지·잉크병 보급 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 양피지·잉크병 보급 수레 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Rolling oak cart neatly stocked with tied parchment scrolls, ink bottles, and white feather quills.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "교실 양피지·잉크병 보급 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cls-chalk-rune",
+      "name": "교실 바닥 주문 시전 백묵 원(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 바닥 주문 시전 백묵 원(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable chalk-drawn spell practice circle with directional wand runes on stone floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "교실 바닥 주문 시전 백묵 원(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-lib-tall-shelf",
+      "name": "대도서관 고딕 아치 대형 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대도서관 고딕 아치 대형 책장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Towering carved oak bookcase crammed with colorful leather-bound grimoires and brass bookends.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "대도서관 고딕 아치 대형 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-rolling-ldr",
+      "name": "도서관 이동식 레일 원목 사다리",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "도서관 이동식 레일 원목 사다리 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall slim oak library ladder fitted with brass top hooks and bottom casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "도서관 이동식 레일 원목 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-study-table",
+      "name": "도서관 초록 램프 열람 긴책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 초록 램프 열람 긴책상 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Long oak reading table lit by twin emerald glass banker lamps with open leather tomes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "도서관 초록 램프 열람 긴책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-scroll-rack",
+      "name": "고대 두루마리 격자 보관장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고대 두루마리 격자 보관장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Pigeonhole wooden archive cabinet stuffed with rolled parchment scrolls tied in red and blue ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "고대 두루마리 격자 보관장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-chain-lect",
+      "name": "금서구역 쇠사슬 고정 마도서 받침",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금서구역 쇠사슬 고정 마도서 받침 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Heavy stone lectern holding an oversized iron-clasped grimoire tethered by steel chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "금서구역 쇠사슬 고정 마도서 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-book-pile",
+      "name": "바닥에 쌓인 마법 고서적 탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 쌓인 마법 고서적 탑 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Teetering stacks of thick antique spellbooks, parchment notes, and a brass magnifying glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "바닥에 쌓인 마법 고서적 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-card-cat",
+      "name": "도서관 사서 색인 카드 서랍장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 사서 색인 카드 서랍장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Multi-drawer oak card catalog chest with tiny brass label pulls and index ledger on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "도서관 사서 색인 카드 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-librarian-d",
+      "name": "도서관 사서 대출 카운터 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 사서 대출 카운터 데스크 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Curved mahogany librarian reception desk with date stamp, ledger book, and stacked returns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "도서관 사서 대출 카운터 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-iron-gate",
+      "name": "금서구역 연철 창살 경계 울타리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금서구역 연철 창살 경계 울타리 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Ornate spiked wrought-iron barrier fence with brass padlock guarding the restricted aisle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "금서구역 연철 창살 경계 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-lib-parchment-dc",
+      "name": "도서관 바닥 흩어진 양피지 쪽지(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "도서관 바닥 흩어진 양피지 쪽지(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable decal of dropped parchment notes, quill feather, and wax seal scraps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "도서관 바닥 흩어진 양피지 쪽지(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-ast-telescope",
+      "name": "천문탑 대형 황동 천체 망원경",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천문탑 대형 황동 천체 망원경 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Gleaming brass refractor telescope mounted on a geared wooden tripod pointed skyward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "천문탑 대형 황동 천체 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-orrery",
+      "name": "황동 행성 궤도 오러리 천구의",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 행성 궤도 오러리 천구의 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Intricate brass clockwork solar system model with glowing miniature painted planets on circular stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "황동 행성 궤도 오러리 천구의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-star-globe",
+      "name": "별자리 청남색 대형 천구본",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별자리 청남색 대형 천구본 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Deep-indigo celestial globe etched with gold constellations set in a turned mahogany cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "별자리 청남색 대형 천구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-chart-table",
+      "name": "성좌도·컴퍼스 천문 제도탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성좌도·컴퍼스 천문 제도탁 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Wide drafting table spread with midnight-blue star charts, brass dividers, and lunar phase notes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성좌도·컴퍼스 천문 제도탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-crystal-tbl",
+      "name": "점술교실 자수정 수정구 원탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점술교실 자수정 수정구 원탁 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Round purple-draped parlor table crowned by a glowing crystal ball on a silver claw stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "점술교실 자수정 수정구 원탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-tea-divine",
+      "name": "점술 찻잎 주전자·다기 세트 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점술 찻잎 주전자·다기 세트 탁자 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Low velvet-covered table with floral porcelain teapot, teacups, incense burner, and tarot deck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "점술 찻잎 주전자·다기 세트 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-astrolabe",
+      "name": "천문관 대형 황동 아스트롤라베",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천문관 대형 황동 아스트롤라베 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Standing ornate brass astronomical disc engraved with zodiac rings on a stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "천문관 대형 황동 아스트롤라베"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-incense-std",
+      "name": "점술실 황동 향로·연기 받침대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "점술실 황동 향로·연기 받침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall slender brass censer tripod gently puffing pale lavender aromatic incense smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "점술실 황동 향로·연기 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-ast-zodiac-rug",
+      "name": "천문탑 황금 별자리 원형 카펫(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천문탑 황금 별자리 원형 카펫(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable midnight-blue circular rug woven with golden sun, moon, and zodiac ring.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "천문탑 황금 별자리 원형 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-ast-moon-clock",
+      "name": "천문탑 달 위상 태엽 괘종시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천문탑 달 위상 태엽 괘종시계 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall dark-wood astronomical grandfather clock showing moon phases and golden pendulum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "천문탑 달 위상 태엽 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-fireplace",
+      "name": "기숙사 휴게실 석조 대형 벽난로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 휴게실 석조 대형 벽난로 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Grand carved stone hearth with crackling logs, brass grate, and mantelpiece trophies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 휴게실 석조 대형 벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-red-sofa",
+      "name": "사자 기숙사 진홍 벨벳 3인 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사자 기숙사 진홍 벨벳 3인 소파 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Plush tufted crimson velvet chesterfield sofa with rolled arms and gold tassel cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "사자 기숙사 진홍 벨벳 3인 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-grn-sofa",
+      "name": "뱀 기숙사 에메랄드 가죽 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뱀 기숙사 에메랄드 가죽 소파 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Sleek dark-emerald tufted leather gothic sofa framed in carved ebony wood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "뱀 기숙사 에메랄드 가죽 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-blu-chair",
+      "name": "독수리 기숙사 코발트 윙백 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "독수리 기숙사 코발트 윙백 안락의자 (마법 학교 · 마법학교 교실·도서관·성채 실내) — High-backed cobalt velvet armchair paired with a matching brass-studded footstool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "독수리 기숙사 코발트 윙백 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-ylw-chair",
+      "name": "오소리 기숙사 황금 체크 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오소리 기숙사 황금 체크 안락의자 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Cozy warm mustard-and-ochre patchwork plush armchair with knitted throw blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "오소리 기숙사 황금 체크 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-chess-tbl",
+      "name": "마법사 체스판 원목 대국 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법사 체스판 원목 대국 테이블 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Carved square oak table inlaid with marble chessboard and miniature stone chess pieces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법사 체스판 원목 대국 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-notice-bd",
+      "name": "기숙사 휴게실 공지사항 코르크 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 휴게실 공지사항 코르크 게시판 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Framed wooden bulletin board pinned with parchment flyers, Quidditch tryouts, and lost owl notes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 휴게실 공지사항 코르크 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-tea-table",
+      "name": "휴게실 원목 커피탁·코코아 머그",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "휴게실 원목 커피탁·코코아 머그 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Low oval oak coffee table holding steaming cocoa mugs, biscuit plate, and open textbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "휴게실 원목 커피탁·코코아 머그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-gramophone",
+      "name": "휴게실 황동 나팔 마법 축음기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "휴게실 황동 나팔 마법 축음기 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Antique mahogany cabinet topped with a gleaming flared brass phonograph horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "휴게실 황동 나팔 마법 축음기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-com-banner-red",
+      "name": "기숙사 문장 대형 직조 태피스트리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 문장 대형 직조 태피스트리 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Wall-hung crimson and gold heraldic woven banner with brass mounting rod and fringe.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 문장 대형 직조 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w01-drm-grn-bed",
+      "name": "뱀 기숙사 에메랄드 사주 캐노피 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "뱀 기숙사 에메랄드 사주 캐노피 침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Four-poster dark mahogany bed hung with deep emerald velvet curtains and silver trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "뱀 기숙사 에메랄드 사주 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-blu-bed",
+      "name": "독수리 기숙사 코발트 캐노피 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "독수리 기숙사 코발트 캐노피 침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Four-poster walnut bed draped in royal sapphire curtains patterned with faint bronze stars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "독수리 기숙사 코발트 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-ylw-bed",
+      "name": "오소리 기숙사 황금 캐노피 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오소리 기숙사 황금 캐노피 침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Warm honey-oak four-poster bed with cozy ochre-gold curtains and patchwork quilt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "오소리 기숙사 황금 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-trunk",
+      "name": "기숙사 가죽·황동 자물쇠 마법 트렁크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 가죽·황동 자물쇠 마법 트렁크 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Sturdy leather-bound student steamer trunk with brass corner clasps and colorful travel stickers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 가죽·황동 자물쇠 마법 트렁크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-wardrobe",
+      "name": "기숙사 고딕 원목 로브 옷장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 고딕 원목 로브 옷장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall carved oak double-door wardrobe with gothic pointed panel moldings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 고딕 원목 로브 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-study-dk",
+      "name": "기숙사 개인 공부 책상·양초 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 개인 공부 책상·양초 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Compact wooden student desk with open spellbook, stacked parchment, and candle lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 개인 공부 책상·양초 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-owl-cage",
+      "name": "기숙사 황동 부엉이 새장 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 황동 부엉이 새장 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Domed brass birdcage resting on a narrow oak side stand with perched white owl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 황동 부엉이 새장 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-vanity",
+      "name": "기숙사 조각 거울·세면대 화장대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 조각 거울·세면대 화장대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Vintage oak washstand with porcelain pitcher, basin, and oval gilded mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 조각 거울·세면대 화장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-woodstove",
+      "name": "기숙사 주철 둥근 난로·장작통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 주철 둥근 난로·장작통 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Black cast-iron potbelly stove glowing warm orange inside beside a small log bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 주철 둥근 난로·장작통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-drm-bedside-rg",
+      "name": "기숙사 침대 옆 줄무늬 원형 러그(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 침대 옆 줄무늬 원형 러그(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable woven circular wool rug in burgundy and cream stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 침대 옆 줄무늬 원형 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-adm-hm-desk",
+      "name": "교장실 대형 조각 마호가니 집무책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교장실 대형 조각 마호가니 집무책상 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Grand curved mahogany headmaster desk covered in silver instruments, scrolls, and feather quill.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "교장실 대형 조각 마호가니 집무책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-phoenix-pr",
+      "name": "교장실 황금 불사조 횃대 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교장실 황금 불사조 횃대 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Ornate gilded perch stand with a scarlet-and-gold magical phoenix perched atop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "교장실 황금 불사조 횃대 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-hat-stool",
+      "name": "기숙사 배정 낡은 마법모자 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 배정 낡은 마법모자 의자 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Three-legged wooden stool topped with a weathered pointed patchwork wizard sorting hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "기숙사 배정 낡은 마법모자 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-hosp-bed",
+      "name": "의무실 흰 린넨 철제 병상 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "의무실 흰 린넨 철제 병상 침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Clean white-enamel iron hospital ward bed with crisp linen sheets and folded blue blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "의무실 흰 린넨 철제 병상 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-hosp-scr",
+      "name": "의무실 접이식 린넨 병풍 칸막이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "의무실 접이식 린넨 병풍 칸막이 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Three-panel wooden hospital privacy screen with cream cotton fabric inserts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "의무실 접이식 린넨 병풍 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-med-cart",
+      "name": "의무실 치유 물약·붕대 처치 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "의무실 치유 물약·붕대 처치 수레 (마법 학교 · 마법학교 교실·도서관·성채 실내) — White medical trolley lined with ruby healing vials, rolled gauze bandages, and mortar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "의무실 치유 물약·붕대 처치 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-knight-arm",
+      "name": "성채 복도 판금 기사 갑옷 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 복도 판금 기사 갑옷 스탠드 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Polished steel full-plate medieval suit of armor holding a halberd on a stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 판금 기사 갑옷 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-gargoyle",
+      "name": "교장실 입구 석조 가고일 조각상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교장실 입구 석조 가고일 조각상 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Crouching winged granite gargoyle statue guarding a carved stone spiral pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "교장실 입구 석조 가고일 조각상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-adm-portrait",
+      "name": "성채 금장 액자 움직이는 마법사 초상화",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 금장 액자 움직이는 마법사 초상화 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Ornate gilded baroque wall painting frame depicting a bearded wizard in robes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 금장 액자 움직이는 마법사 초상화"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w01-adm-mirror",
+      "name": "신비의 금장 대형 전신 마법 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신비의 금장 대형 전신 마법 거울 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Towering ornate gold-framed standing mirror with shimmering pale cyan arcane reflection.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "신비의 금장 대형 전신 마법 거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-arch-win",
+      "name": "성채 고딕 스테인드글라스 아치창",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 고딕 스테인드글라스 아치창 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall pointed gothic stone window glowing with jewel-toned stained glass panes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 고딕 스테인드글라스 아치창"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w01-cor-torch-br",
+      "name": "성채 벽면 연철 횃불 브래킷",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 벽면 연철 횃불 브래킷 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Wrought-iron wall sconce holding a flickering golden flame torch.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 벽면 연철 횃불 브래킷"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w01-cor-pillar",
+      "name": "성채 고딕 석조 늑골 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 고딕 석조 늑골 기둥 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Fluted grey gothic stone corridor column with carved acanthus capital and plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 고딕 석조 늑골 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-trophy-cs",
+      "name": "성채 복도 황금 트로피 유리 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 복도 황금 트로피 유리 진열장 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Oak and glass display cabinet gleaming with Quidditch cups, shields, and medals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 황금 트로피 유리 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-stone-bn",
+      "name": "성채 복도 조각 석조 긴벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 복도 조각 석조 긴벤치 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Heavy carved limestone hallway bench with gothic arch leg cutouts and velvet cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 조각 석조 긴벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-pedestal",
+      "name": "성채 복도 마법사 흉상 대리석 좌대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 복도 마법사 흉상 대리석 좌대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Pale carved marble bust of an ancient founder wizard atop a fluted stone column.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 마법사 흉상 대리석 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-clock-wall",
+      "name": "복도 대형 로마숫자 고딕 벽시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 대형 로마숫자 고딕 벽시계 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Large ornate dark-iron and gold Roman-numeral castle wall clock.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "복도 대형 로마숫자 고딕 벽시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w01-cor-coat-rack",
+      "name": "성채 현관 망토·우산 원목 옷걸이",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "성채 현관 망토·우산 원목 옷걸이 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Turned dark-wood hall stand hung with a black wizard cloak and pointed hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 현관 망토·우산 원목 옷걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-urn-plant",
+      "name": "성채 복도 석조 화병·양치식물",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 복도 석조 화병·양치식물 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Carved stone classical urn overflowing with lush deep-green castle fern fronds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 석조 화병·양치식물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-cor-stone-rug",
+      "name": "성채 복도 남색 금테 양탄자(바닥)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "성채 복도 남색 금테 양탄자(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable vertical midnight-blue hall runner carpet with woven gold geometric border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "성채 복도 남색 금테 양탄자(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-rit-duel-stage",
+      "name": "마법 결투장 붉은 카펫 원목 단상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 결투장 붉은 카펫 원목 단상 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Raised dark oak dueling platform bordered with brass studs and crimson velvet surface.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "마법 결투장 붉은 카펫 원목 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-rune-altar",
+      "name": "고대 마법 룬 석조 의식 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 마법 룬 석조 의식 제단 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Weathered rune-carved stone altar topped with glowing cyan crystals and wax candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "고대 마법 룬 석조 의식 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-orb-pillar",
+      "name": "부유 마력구 석조 기둥 받침",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 마력구 석조 기둥 받침 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Rune-etched granite pillar cradling a levitating luminous sapphire mana orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "부유 마력구 석조 기둥 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-relic-case",
+      "name": "유리 돔 마법 성유물 전시함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 돔 마법 성유물 전시함 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Velvet-lined glass dome case on oak pedestal preserving an ancient golden amulet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "유리 돔 마법 성유물 전시함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-grimoire-p",
+      "name": "부유 마도서·촛불 소환 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부유 마도서·촛불 소환 받침대 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Octagonal arcane pedestal with an open levitating spellbook surrounded by glowing motes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "부유 마도서·촛불 소환 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-ward-stone",
+      "name": "결계 방어 룬 각인 석조 비석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "결계 방어 룬 각인 석조 비석 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Tall chiseled obelisk pulsing with cool cyan protective ward engravings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "결계 방어 룬 각인 석조 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-brazier-bl",
+      "name": "푸른 마법불꽃 청동 삼각 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 마법불꽃 청동 삼각 화로 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Ornate bronze tripod brazier burning with bright mystical cyan-blue flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "푸른 마법불꽃 청동 삼각 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-crystal-cl",
+      "name": "발광 마력 수정 원석 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 마력 수정 원석 군락 (마법 학교 · 마법학교 교실·도서관·성채 실내) — Cluster of faceted violet and cyan mana crystals sprouting from dark basalt stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "발광 마력 수정 원석 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w01-rit-circle-lg",
+      "name": "바닥 빛나는 육망성 마법진(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바닥 빛나는 육망성 마법진(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable glowing pale-cyan arcane summoning circle inscribed on stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "바닥 빛나는 육망성 마법진(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w01-rit-scorch-dc",
+      "name": "주문 충돌 바닥 그을음 흔적(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주문 충돌 바닥 그을음 흔적(바닥) (마법 학교 · 마법학교 교실·도서관·성채 실내) — Walkable blast scorch mark decal with faint amber ember sparks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w01_academy_classrooms_library",
+        "마법학교",
+        "교실",
+        "도서관",
+        "성채",
+        "실내",
+        "주문 충돌 바닥 그을음 흔적(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

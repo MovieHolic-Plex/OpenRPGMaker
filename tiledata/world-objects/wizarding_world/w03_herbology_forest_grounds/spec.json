@@ -1,0 +1,3670 @@
+{
+  "packId": "world-obj-wizarding-world-w03",
+  "title": "마법 학교 W03 — 약초학 온실·금지된 숲·호수·성채 경내 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 마법 학교 RPG objects (약초학 온실·금지된 숲·호수·성채 경내, 100 sprites)",
+  "description": "마법 학교 W03 (약초학 온실·금지된 숲·호수·성채 경내), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wizarding_world",
+    "마법 학교",
+    "w03",
+    "3/4",
+    "object-gen-v2",
+    "약초학",
+    "온실",
+    "금지된",
+    "숲",
+    "호수",
+    "성채",
+    "경내"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wz-w03-hrb-mandrake",
+      "name": "온실 맨드레이크 테라코타 화분 모음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 맨드레이크 테라코타 화분 모음 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Wooden greenhouse table lined with terracotta pots sprouting leafy wiggling mandrake roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 맨드레이크 테라코타 화분 모음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-venom-pl",
+      "name": "이빨 달린 마법 식충식물 대형 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이빨 달린 마법 식충식물 대형 화분 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Heavy mossy stone planter containing a curled purple-and-emerald snap-vine magical plant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "이빨 달린 마법 식충식물 대형 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-glow-lily",
+      "name": "달빛 발광 수정 백합 유리 온상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "달빛 발광 수정 백합 유리 온상 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Brass-framed glass bell terrarium glowing with luminous pale-cyan moonlight blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "달빛 발광 수정 백합 유리 온상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-soil-bin",
+      "name": "온실 배양토·비료 목재 흙통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 배양토·비료 목재 흙통 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Slatted timber compost and potting soil bin with iron shovel and burlap peat bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 배양토·비료 목재 흙통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-tier-rack",
+      "name": "온실 연철 3단 화분 계단 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 연철 3단 화분 계단 선반 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — White-painted wrought-iron stepped greenhouse stand overflowing with herbs and ivy pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 연철 3단 화분 계단 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-water-can",
+      "name": "구리 물뿌리개·호스·원예 도구통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 물뿌리개·호스·원예 도구통 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Low wooden garden bench holding gleaming copper watering cans, pruning shears, and clay pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "구리 물뿌리개·호스·원예 도구통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-devil-sn",
+      "name": "온실 철제 우리 덩굴 마법식물",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "온실 철제 우리 덩굴 마법식물 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall dark-iron trellis cage entangled with thick writhing dark-emerald creeping vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 철제 우리 덩굴 마법식물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-seed-cab",
+      "name": "약초 종자·라벨 원목 서랍장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약초 종자·라벨 원목 서랍장 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Weathered oak botanical seed cabinet with tiny labeled drawers and dried seed pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "약초 종자·라벨 원목 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-rain-bar",
+      "name": "온실 빗물받이 오크통·국자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 빗물받이 오크통·국자 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Mossy iron-banded oak rain barrel brimming with clear water beside a wooden dipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 빗물받이 오크통·국자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hrb-dirt-dc",
+      "name": "온실 바닥 엎질러진 흙·화분조각(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온실 바닥 엎질러진 흙·화분조각(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable greenhouse floor decal of spilled dark potting soil and broken terracotta shards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "온실 바닥 엎질러진 흙·화분조각(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-fst-ancient-tr",
+      "name": "금지된 숲 뒤틀린 고대 마법 참나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "금지된 숲 뒤틀린 고대 마법 참나무 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Gnarled ancient dark-bark forest oak with sprawling roots and dense layered emerald canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "금지된 숲 뒤틀린 고대 마법 참나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-pine-dark",
+      "name": "금지된 숲 짙은 침엽수 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "금지된 숲 짙은 침엽수 거목 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall dark-needle primeval spruce tree with mossy trunk and cool deep forest shadows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "금지된 숲 짙은 침엽수 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-glow-mush",
+      "name": "숲속 푸른 발광 거대 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 푸른 발광 거대 버섯 군락 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Cluster of oversized luminous cyan-and-indigo spotted magical toadstools on mossy loam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "숲속 푸른 발광 거대 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-hollow-lg",
+      "name": "이끼 덮인 쓰러진 고목 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 덮인 쓰러진 고목 통나무 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Fallen hollow mossy forest log sprouting tiny golden fungi and woodland ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "이끼 덮인 쓰러진 고목 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-spider-wb",
+      "name": "금지된 숲 거대 거미줄 고사목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금지된 숲 거대 거미줄 고사목 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Twisted dead forest branches draped in thick silvery-white giant spider webbing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "금지된 숲 거대 거미줄 고사목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-fairy-rg",
+      "name": "요정 버섯 원형 고리 군락(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "요정 버섯 원형 고리 군락(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable forest floor decal forming a neat fairy ring of pale red-capped mushrooms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "요정 버섯 원형 고리 군락(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-fst-moon-bush",
+      "name": "은빛 열매 맺힌 마법 숲 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 열매 맺힌 마법 숲 덤불 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Dense dark forest shrub dotted with shimmering pale-blue moonberries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "은빛 열매 맺힌 마법 숲 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-moss-rock",
+      "name": "고대 덩굴 감긴 이끼 거석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 덩굴 감긴 이끼 거석 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Large weathered granite forest boulder draped in emerald moss and creeping ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "고대 덩굴 감긴 이끼 거석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-lantern-tr",
+      "name": "숲길 등불 매달린 나무 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "숲길 등불 매달린 나무 이정표 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Crooked timber forest trail post hung with a warm glowing brass lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "숲길 등불 매달린 나무 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-fst-root-dc",
+      "name": "금지된 숲 땅 위로 솟은 나무뿌리(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "금지된 숲 땅 위로 솟은 나무뿌리(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable forest trail decal of gnarled mossy surface roots and fallen pine needles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "금지된 숲 땅 위로 솟은 나무뿌리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-cr-hippo-nest",
+      "name": "히포그리프 짚·나뭇가지 거대 둥지",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "히포그리프 짚·나뭇가지 거대 둥지 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Large woven circular nest of twigs, golden straw, and silver feathers on forest earth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "히포그리프 짚·나뭇가지 거대 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-paddock-fn",
+      "name": "사육장 통나무 가로 목책 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사육장 통나무 가로 목책 울타리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Sturdy split-rail timber paddock fence with lashed posts and stone footings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사육장 통나무 가로 목책 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-paddock-gt",
+      "name": "신비동물 사육장 이중 나무 문",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신비동물 사육장 이중 나무 문 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Heavy double timber ranch gate with wrought-iron hinges and hanging warning plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "신비동물 사육장 이중 나무 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-meat-trough",
+      "name": "신비동물 먹이 석조 구유·양동이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신비동물 먹이 석조 구유·양동이 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Carved stone animal feeding trough filled with hay and iron water pail beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "신비동물 먹이 석조 구유·양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-saddle-rk",
+      "name": "비행 생물 가죽 안장·고삐 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비행 생물 가죽 안장·고삐 거치대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Wooden trestle stand holding an ornate strapped leather winged-beast saddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "비행 생물 가죽 안장·고삐 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-crate-beast",
+      "name": "신비동물 운송 철제 보강 나무 우리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신비동물 운송 철제 보강 나무 우리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Heavy iron-reinforced timber transport crate with breathing slits and warning stencils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "신비동물 운송 철제 보강 나무 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-unicorn-sh",
+      "name": "유니콘 은빛 샘물 돌물웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유니콘 은빛 샘물 돌물웅덩이 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Moss-rimmed natural forest spring basin shimmering with luminous silver-cyan water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "유니콘 은빛 샘물 돌물웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-niffler-br",
+      "name": "보물 모으는 신비동물 굴·동전더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보물 모으는 신비동물 굴·동전더미 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Mossy earthen burrow mound beneath tree roots glinting with pilfered gold coins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "보물 모으는 신비동물 굴·동전더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-hay-stack",
+      "name": "사육장 황금 건초 원뿔 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사육장 황금 건초 원뿔 더미 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall stacked golden hay mound with a wooden pitchfork leaning against it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사육장 황금 건초 원뿔 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cr-claw-dc",
+      "name": "사육장 바닥 발톱·말발굽 자국(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사육장 바닥 발톱·말발굽 자국(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable mud decal stamped with giant talons and hoof prints.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사육장 바닥 발톱·말발굽 자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-lk-pier-sec",
+      "name": "검은 호수 이끼 낀 목조 선착장 잔교",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 호수 이끼 낀 목조 선착장 잔교 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Weathered plank wooden lakeside pier supported on dark mossy pilings with mooring cleats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "검은 호수 이끼 낀 목조 선착장 잔교"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-rowboat",
+      "name": "검은 호수 나무 노·등불 나룻배",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 호수 나무 노·등불 나룻배 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Dark-timber flat-bottomed school lake boat with wooden oars and brass bow lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "검은 호수 나무 노·등불 나룻배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-dock-lamp",
+      "name": "선착장 밧줄 감긴 등불 계류 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "선착장 밧줄 감긴 등불 계류 기둥 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Heavy timber mooring piling wrapped with coiled hemp rope and topped by a glowing lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "선착장 밧줄 감긴 등불 계류 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-stone-br",
+      "name": "호수 개울 고딕 아치 돌다리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "호수 개울 고딕 아치 돌다리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Humped grey cobblestone footbridge with low crenellated parapets and mossy keystones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호수 개울 고딕 아치 돌다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-reeds",
+      "name": "검은 호수 물가 갈대·부들 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 호수 물가 갈대·부들 수풀 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall lakeside cattails and swaying dark-green reeds emerging from shallow pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "검은 호수 물가 갈대·부들 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-lilypads",
+      "name": "호수 수련 잎·하얀 연꽃 무리(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호수 수련 잎·하얀 연꽃 무리(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable water-surface decal of clustered green lily pads and pale white blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호수 수련 잎·하얀 연꽃 무리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-lk-boathouse-r",
+      "name": "선착장 나무 노·구명환 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선착장 나무 노·구명환 거치대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Lakeside wooden rack holding spare oars, coiled mooring rope, and brass bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "선착장 나무 노·구명환 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-mer-statue",
+      "name": "호수 물가 인어 석조 분수 조각상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호수 물가 인어 석조 분수 조각상 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Mossy carved stone statue of a lake merperson holding a carved stone trident.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호수 물가 인어 석조 분수 조각상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-shore-rock",
+      "name": "검은 호수 물가 이끼 바위 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 호수 물가 이끼 바위 무더기 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Cluster of damp slate lakeside boulders fringed with dark moss and pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "검은 호수 물가 이끼 바위 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-lk-ripples-dc",
+      "name": "호수 수면 잔물결 반짝임(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "호수 수면 잔물결 반짝임(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable calm water surface glint and gentle ripple decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호수 수면 잔물결 반짝임(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-st-scoreboard",
+      "name": "퀴디치 경기장 대형 점수 전광탑",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "퀴디치 경기장 대형 점수 전광탑 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall timber stadium scoreboard framed with brass trim and flipping house-score panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "퀴디치 경기장 대형 점수 전광탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-commentary",
+      "name": "경기장 해설위원 목조 방송 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경기장 해설위원 목조 방송 부스 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Canopied wooden commentator box with brass megaphone horn and draped house bunting.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "경기장 해설위원 목조 방송 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-banner-red",
+      "name": "사자 기숙사 붉은 경기장 깃대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "사자 기숙사 붉은 경기장 깃대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall wooden stadium flagpole flying a bold crimson-and-gold pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사자 기숙사 붉은 경기장 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-banner-grn",
+      "name": "뱀 기숙사 초록 경기장 깃대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "뱀 기숙사 초록 경기장 깃대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall wooden stadium flagpole flying a bold emerald-and-silver pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "뱀 기숙사 초록 경기장 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-banner-blu",
+      "name": "독수리 기숙사 파란 경기장 깃대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "독수리 기숙사 파란 경기장 깃대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall wooden stadium flagpole flying a bold sapphire-and-bronze pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "독수리 기숙사 파란 경기장 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-banner-ylw",
+      "name": "오소리 기숙사 노란 경기장 깃대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "오소리 기숙사 노란 경기장 깃대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall wooden stadium flagpole flying a bold gold-and-black pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오소리 기숙사 노란 경기장 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-locker",
+      "name": "퀴디치 선수 락커룸 원목 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "퀴디치 선수 락커룸 원목 사물함 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Row of slatted oak team lockers storing broomsticks, pads, and folded team robes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "퀴디치 선수 락커룸 원목 사물함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-team-bench",
+      "name": "퀴디치 경기장 선수 대기 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "퀴디치 경기장 선수 대기 벤치 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Long covered timber sideline team bench with water jug and spare beater bats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "퀴디치 경기장 선수 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-chalk-box",
+      "name": "경기장 잔디 백선 도포 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "경기장 잔디 백선 도포 수레 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Two-wheeled wooden field line-marker cart filled with white chalk powder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "경기장 잔디 백선 도포 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-st-pitch-ln",
+      "name": "경기장 잔디 중앙 백선 원(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경기장 잔디 중앙 백선 원(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable crisp white chalk center-circle marking for a grass Quidditch pitch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "경기장 잔디 중앙 백선 원(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-grd-hedge-w",
+      "name": "마법 미로 높은 사각 생울타리 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 미로 높은 사각 생울타리 벽 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall dense clipped yew hedge wall dusted with tiny pale flowers and stone curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "마법 미로 높은 사각 생울타리 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-hedge-ar",
+      "name": "정원 생울타리 아치 통로 입구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 생울타리 아치 통로 입구 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Sculpted green topiary archway framing a cobbled garden entrance.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "정원 생울타리 아치 통로 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-topiary",
+      "name": "사자·부엉이 모양 정원 토피어리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사자·부엉이 모양 정원 토피어리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Manicured emerald bush sculpted into a perched owl sitting on a carved stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사자·부엉이 모양 정원 토피어리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-sundial",
+      "name": "안뜰 청동·대리석 마법 해시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "안뜰 청동·대리석 마법 해시계 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Octagonal limestone pedestal topped with an engraved bronze sundial gnomon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "안뜰 청동·대리석 마법 해시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-gazebo",
+      "name": "성채 정원 연철 유리 팔각 정자",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "성채 정원 연철 유리 팔각 정자 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Airy wrought-iron gothic garden pavilion with dark slate cupola roof and stone floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "성채 정원 연철 유리 팔각 정자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-rose-arch",
+      "name": "붉은 장미 덩굴 연철 정원 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 장미 덩굴 연철 정원 아치 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Curved black wrought-iron garden trellis covered in blooming crimson climbing roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "붉은 장미 덩굴 연철 정원 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-stone-bn",
+      "name": "정원 조각 석조 반원형 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 조각 석조 반원형 벤치 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Weathered pale-stone curved courtyard bench shaded by small mossy base tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "정원 조각 석조 반원형 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-birdbath",
+      "name": "정원 조각 석조 새 목욕 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 조각 석조 새 목욕 수반 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Carved limestone pedestal basin filled with clear blue rainwater.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "정원 조각 석조 새 목욕 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-flowerbed",
+      "name": "정원 석조 테두리 라벤더·장미 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 석조 테두리 라벤더·장미 화단 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Low cut-stone rectangular garden bed bursting with purple lavender and white roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "정원 석조 테두리 라벤더·장미 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-grd-step-dc",
+      "name": "정원 잔디 위 둥근 석조 디딤돌(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "정원 잔디 위 둥근 석조 디딤돌(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable row of mossy weathered flat limestone garden stepping stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "정원 잔디 위 둥근 석조 디딤돌(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-hut-pumpkin-p",
+      "name": "숲지기 텃밭 거대 황금 호박 무리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숲지기 텃밭 거대 황금 호박 무리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Lush creeping pumpkin patch bearing oversized plump orange magical prize pumpkins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "숲지기 텃밭 거대 황금 호박 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-woodpile",
+      "name": "오두막 처마 밑 장작 더미·도끼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오두막 처마 밑 장작 더미·도끼 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Neatly stacked split oak firewood under a small plank roof beside a chopping stump and axe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 처마 밑 장작 더미·도끼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-scarecrow",
+      "name": "호박밭 마법사 모자 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호박밭 마법사 모자 허수아비 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Straw-stuffed wooden scarecrow wearing a tattered black robe and pointed wizard hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호박밭 마법사 모자 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-well",
+      "name": "오두막 이끼 낀 석조 두레박 우물",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오두막 이끼 낀 석조 두레박 우물 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Round cobblestone farm well with timber shingle roof, windlass rope, and oak bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 이끼 낀 석조 두레박 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-doghouse",
+      "name": "사냥개 거대 통나무 개집·밥그릇",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사냥개 거대 통나무 개집·밥그릇 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Sturdy plank kennel with pitched dark-wood roof, straw bedding, and iron water bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "사냥개 거대 통나무 개집·밥그릇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-cauldron",
+      "name": "오두막 마당 삼각대 야외 가마솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오두막 마당 삼각대 야외 가마솥 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Heavy iron stew kettle hung on a wooden tripod over a crackling stone campfire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 마당 삼각대 야외 가마솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-wheelbar",
+      "name": "텃밭 흙·호박 실은 나무 외바퀴 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "텃밭 흙·호박 실은 나무 외바퀴 수레 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Weathered timber garden wheelbarrow loaded with orange pumpkins and a hand trowel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "텃밭 흙·호박 실은 나무 외바퀴 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-washline",
+      "name": "오두막 마당 빨랫줄·로브 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오두막 마당 빨랫줄·로브 건조대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Twin wooden posts strung with rope drying oversized patched cloaks and blankets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 마당 빨랫줄·로브 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-stone-wl",
+      "name": "오두막 밭 낮은 돌담 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오두막 밭 낮은 돌담 울타리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Rustic dry-stacked grey fieldstone garden wall dotted with moss tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 밭 낮은 돌담 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-hut-straw-dc",
+      "name": "오두막 마당 흩어진 짚·낙엽(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오두막 마당 흩어진 짚·낙엽(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable farmyard decal of scattered golden straw wisps and autumn leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "오두막 마당 흩어진 짚·낙엽(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-ruin-arch",
+      "name": "고대 마법 스톤헨지 거석 삼석문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고대 마법 스톤헨지 거석 삼석문 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Monumental weathered granite standing-stone trilithon arch carved with faint glowing runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "고대 마법 스톤헨지 거석 삼석문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-obelisk",
+      "name": "이끼 낀 고대 룬 석조 오벨리스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 고대 룬 석조 오벨리스크 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall cracked monolith etched with shimmering pale-cyan ancient arcane glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "이끼 낀 고대 룬 석조 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-pillar-b",
+      "name": "부러진 고딕 대리석 폐허 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부러진 고딕 대리석 폐허 기둥 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Fractured stone temple column base surrounded by mossy marble rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "부러진 고딕 대리석 폐허 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-altar",
+      "name": "숲속 폐허 고대 달빛 석조 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 폐허 고대 달빛 석조 제단 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Moss-covered carved stone altar slab glowing softly at its etched lunar crest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "숲속 폐허 고대 달빛 석조 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-waystone",
+      "name": "부유 에테르 결정 고대 경계석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 에테르 결정 고대 경계석 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Ringed rune stone base levitating a faceted glowing turquoise mana crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "부유 에테르 결정 고대 경계석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-wall",
+      "name": "무너진 고대 성채 이끼 돌벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무너진 고대 성채 이끼 돌벽 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Jagged ruined castle wall section overgrown with dark ivy and scattered stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "무너진 고대 성채 이끼 돌벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-statue",
+      "name": "풍화된 날개 달린 석조 수호상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "풍화된 날개 달린 석조 수호상 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Ancient moss-streaked stone guardian statue missing half a wing on a cracked plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "풍화된 날개 달린 석조 수호상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-brazier",
+      "name": "유적지 꺼지지 않는 푸른 화로대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유적지 꺼지지 않는 푸른 화로대 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Weathered stone pedestal basin burning with eternal pale-cyan mystical fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "유적지 꺼지지 않는 푸른 화로대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-chest",
+      "name": "유적 속 이끼 낀 고대 철제 보물함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유적 속 이끼 낀 고대 철제 보물함 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Ancient rusted-iron and oak chest half-buried in moss with glowing rune clasp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "유적 속 이끼 낀 고대 철제 보물함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-ruin-slab-dc",
+      "name": "폐허 바닥 금 간 룬 석판(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐허 바닥 금 간 룬 석판(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable cracked ancient floor flagstones with faint recessed rune grooves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "폐허 바닥 금 간 룬 석판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-stn-trolley",
+      "name": "9와 4분의 3 승강장 가방·새장 짐수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "9와 4분의 3 승강장 가방·새장 짐수레 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Brass luggage trolley stacked with leather wizard trunk, books, and white owl cage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "9와 4분의 3 승강장 가방·새장 짐수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-clock",
+      "name": "마법 기차역 주철 양면 승강장 시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 기차역 주철 양면 승강장 시계 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall dark-green cast-iron station post with ornate double-sided Victorian clockface.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "마법 기차역 주철 양면 승강장 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-bench",
+      "name": "승강장 고딕 주철·원목 대기 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "승강장 고딕 주철·원목 대기 벤치 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Classic British railway station oak slat bench with scrolled cast-iron armrests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "승강장 고딕 주철·원목 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-sign",
+      "name": "호그스미드 역 목재 승강장 역명판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호그스미드 역 목재 승강장 역명판 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Cream-and-crimson wooden railway station nameplate board mounted on twin posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "호그스미드 역 목재 승강장 역명판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-lamp",
+      "name": "기차역 승강장 쌍등 빅토리아 가로등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기차역 승강장 쌍등 빅토리아 가로등 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Ornate dark-green iron station lamppost topped with twin glowing globe lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "기차역 승강장 쌍등 빅토리아 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-ticket",
+      "name": "마법역 목조 매표소·개찰 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마법역 목조 매표소·개찰 부스 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Small Victorian timber station ticket booth with barred brass window and slate awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "마법역 목조 매표소·개찰 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-signal",
+      "name": "철로변 붉은 팔목 기계식 신호기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "철로변 붉은 팔목 기계식 신호기 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall iron railway semaphore signal post with red-and-white arm and glowing signal lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "철로변 붉은 팔목 기계식 신호기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-coal-bin",
+      "name": "증기기관차 석탄 보급 벙커·삽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "증기기관차 석탄 보급 벙커·삽 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Sturdy timber station coal bunker brimming with dark glistening coal lumps and shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "증기기관차 석탄 보급 벙커·삽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-water-cr",
+      "name": "증기기관차 주철 급수 기둥 크레인",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "증기기관차 주철 급수 기둥 크레인 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Tall cast-iron railway water tower crane with hinged canvas filler spout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "증기기관차 주철 급수 기둥 크레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-stn-track-dc",
+      "name": "증기기관차 침목·철제 선로(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "증기기관차 침목·철제 선로(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable horizontal standard-gauge iron railway tracks on weathered timber sleepers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "증기기관차 침목·철제 선로(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-cmp-wiz-tent",
+      "name": "퀴디치 월드컵 줄무늬 마법 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "퀴디치 월드컵 줄무늬 마법 천막 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Conical crimson-and-gold striped medieval canvas wizard tent with fluttering pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "퀴디치 월드컵 줄무늬 마법 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-grn-tent",
+      "name": "탐험대 에메랄드 뾰족 캠핑 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "탐험대 에메랄드 뾰족 캠핑 천막 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Pointed dark-emerald canvas pavilion tent with guy ropes and glowing lantern inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "탐험대 에메랄드 뾰족 캠핑 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-campfire",
+      "name": "돌 두른 야외 모닥불·주전자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "돌 두른 야외 모닥불·주전자 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Ring of river stones encircling a warm crackling campfire with copper kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "돌 두른 야외 모닥불·주전자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-log-seat",
+      "name": "모닥불 주변 껍질 벗긴 통나무 의자",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "모닥불 주변 껍질 벗긴 통나무 의자 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Rough-hewn timber log bench sitting beside a folded tartan wool camp blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "모닥불 주변 껍질 벗긴 통나무 의자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-supply",
+      "name": "야영지 식량 궤짝·가죽 배낭 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야영지 식량 궤짝·가죽 배낭 더미 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Travelers camp stack of strapped leather rucksack, rolled bedroll, and wooden crate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "야영지 식량 궤짝·가죽 배낭 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-post-sgn",
+      "name": "야영지 마법 보호 결계 말뚝",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "야영지 마법 보호 결계 말뚝 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Carved rune-topped wooden camp perimeter stake emitting a faint protective spark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "야영지 마법 보호 결계 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w03-cmp-picnic",
+      "name": "성채 잔디밭 체크무늬 피크닉 돗자리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 잔디밭 체크무늬 피크닉 돗자리 (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable red-and-cream tartan picnic blanket laid with wicker basket and apple pie.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "성채 잔디밭 체크무늬 피크닉 돗자리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-cmp-leaves",
+      "name": "경내 잔디 위 단풍·낙엽 무리(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "경내 잔디 위 단풍·낙엽 무리(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable ground decal of crisp scattered amber and russet autumn oak leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "경내 잔디 위 단풍·낙엽 무리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-cmp-snow-pt",
+      "name": "겨울 잔디 위 눈 뭉치·발자국(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 잔디 위 눈 뭉치·발자국(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable ground decal of light snowdrifts and boot tracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "겨울 잔디 위 눈 뭉치·발자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w03-cmp-flower-p",
+      "name": "성채 언덕 들꽃·민들레 무리(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성채 언덕 들꽃·민들레 무리(바닥) (마법 학교 · 약초학 온실·금지된 숲·호수·성채 경내) — Walkable ground decal of dainty yellow, white, and blue wildflower blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w03_herbology_forest_grounds",
+        "약초학",
+        "온실",
+        "금지된",
+        "숲",
+        "호수",
+        "성채",
+        "경내",
+        "성채 언덕 들꽃·민들레 무리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
