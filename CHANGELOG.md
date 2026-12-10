@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.584.0 — 2026-12-10
+
+### 주요 변경
+
+- **sf-station** — add 300 3/4 objects SF01-SF03 via object-gen-v2 (163 -> 463) (#5874) (`c227886`)
+- **object-gen-v2** — Gemination 판타지 기물 r040 47종 (적대적 VQA 통과) (#5873) (`b609e12`)
+
+### 기능
+
+- **sf-station** — add 300 3/4 objects SF01-SF03 via object-gen-v2 (163 -> 463) (#5874) (`c227886`)
+- **object-gen-v2** — Gemination 판타지 기물 r040 47종 (적대적 VQA 통과) (#5873) (`b609e12`)
+
 ## 0.583.0 — 2026-12-10
 
 ### 주요 변경
