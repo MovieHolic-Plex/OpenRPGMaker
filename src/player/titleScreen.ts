@@ -422,6 +422,15 @@ function usesFactoryTitleLayout(layout: TitleScreenSettings["layout"]): boolean 
     && layout.menuY === def.menuY;
 }
 
+function projectHasSnowAtmosphere(project: Project): boolean {
+  for (const map of Object.values(project.maps ?? {})) {
+    const tileset = map.tilesetId ?? "";
+    const climate = String(map.climate ?? "");
+    if (/snow/iu.test(tileset) || /snow|blizzard/iu.test(climate)) return true;
+  }
+  return false;
+}
+
 export function renderTitleScreen(
   project: Project,
   actions: TitleScreenActions,
@@ -436,8 +445,16 @@ export function renderTitleScreen(
   const effectiveLogoStyle = settings.logoStyle ?? theme?.defaultLogo;
   const layoutPreset = theme && usesFactoryTitleLayout(settings.layout) ? theme.layout : undefined;
   const centeredTitle = layoutPreset === "crest-center" || layoutPreset === "filigree-center";
-  const effectiveSettings: TitleScreenSettings = effectiveLogoStyle !== settings.logoStyle
-    ? { ...settings, logoStyle: effectiveLogoStyle }
+  // 설원 타일셋/눈 날씨 게임에서 타이틀 파티클이 미설정(또는 density: 0)이면 은은한 눈 파티클을 기본 활성화한다(JRPG R6 03 P1).
+  const autoSnowParticles = (!settings.particles || settings.particles.density === 0) && projectHasSnowAtmosphere(project)
+    ? ({ preset: "snow", density: 35 } as const)
+    : undefined;
+  const effectiveSettings: TitleScreenSettings = effectiveLogoStyle !== settings.logoStyle || autoSnowParticles
+    ? {
+        ...settings,
+        ...(effectiveLogoStyle !== settings.logoStyle ? { logoStyle: effectiveLogoStyle } : {}),
+        ...(autoSnowParticles ? { particles: autoSnowParticles } : {}),
+      }
     : settings;
   const title = el("div", {
     class: "title-screen rm-title-screen rm-title-screen-editorial",

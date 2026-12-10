@@ -71,6 +71,7 @@ import {
   type DialogueFullPortraitLayout,
   type DialogueLook,
 } from "@/project/dialogueStyles";
+import { effectiveDialogueStyleId } from "@/project/uiLook";
 import { resolveFontStack } from "@/project/fontRegistry";
 import { EMOTE_ASSET_PATH, EMOTE_FRAME_SIZE, emoteFrameIndex, type EmoteKind } from "@/project/emotes";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
@@ -968,7 +969,10 @@ export function createDialogueUI(
     const activeProjectForRequest = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
     const voiceFile = request.voiceResourceId?.trim();
     const voiceUrl = voiceFile ? resolveAudioSource(voiceFile, activeProjectForRequest) : null;
-    const requestedLook = request.look ?? resolveDialogueLook(activeProjectForRequest, {
+    const dialogueProjectForLook = !activeProjectForRequest.system.dialogueStyle && activeProjectForRequest.maps && activeProjectForRequest.tilesets
+      ? { ...activeProjectForRequest, system: { ...activeProjectForRequest.system, dialogueStyle: effectiveDialogueStyleId(activeProjectForRequest) } }
+      : activeProjectForRequest;
+    const requestedLook = request.look ?? resolveDialogueLook(dialogueProjectForLook, {
       speaker: resolveDialogueSpeakerName(request.speaker, request.textContext) ?? request.speaker,
       emotion: request.emotion,
     });
@@ -1912,7 +1916,10 @@ export function createDialogueUI(
     const wasOpen = takeOverOverlay();
     return new Promise<number>((resolve, reject) => {
       const activeProject = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
-      const choiceLook = request.look ?? resolveDialogueLook(activeProject);
+      const choiceProjectForLook = !activeProject.system.dialogueStyle && activeProject.maps && activeProject.tilesets
+        ? { ...activeProject, system: { ...activeProject.system, dialogueStyle: effectiveDialogueStyleId(activeProject) } }
+        : activeProject;
+      const choiceLook = request.look ?? resolveDialogueLook(choiceProjectForLook);
       const rawVnLook = resolveVnLook(activeProject);
       const choiceStagePreset = choiceLook.style === CINEMATIC_BUST_VEIL_PRESET_ID || choiceLook.style === DUAL_FULLBODY_VEIL_PRESET_ID
         ? choiceLook.style

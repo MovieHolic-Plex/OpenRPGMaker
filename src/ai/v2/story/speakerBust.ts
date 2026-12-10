@@ -182,13 +182,60 @@ function placeBusts(list: readonly Command[], bustFor: (speaker: string | undefi
   return out;
 }
 
+/**
+ * 이미 changeFace 가 있는 명령 목록에서도, 화자가 다른 인물로 바뀌었는데 중간에 changeFace 해제가 빠져
+ * 이전 화자 흉상이 남는 문제(JRPG R6 04 도깨비·06 브로커 P1)를 교정한다.
+ */
+function clearStaleSpeakerFaces(
+  list: readonly Command[],
+  cast: ReadonlyMap<string, string>,
+  count: { n: number },
+  inheritedFace = false,
+  inheritedSpeaker = "",
+): Command[] {
+  const out: Command[] = [];
+  let hasFace = inheritedFace;
+  let faceSpeaker = inheritedSpeaker;
+  let faceJustSet = false;
+  for (const command of list) {
+    if (command.kind === "changeFace") {
+      hasFace = Boolean(command.resourceId || command.appearanceId);
+      faceSpeaker = "";
+      faceJustSet = true;
+      out.push(command);
+      continue;
+    }
+    if (command.kind === "text") {
+      const sp = (command.speaker ?? "").trim();
+      if (faceJustSet) {
+        faceSpeaker = sp;
+        faceJustSet = false;
+      } else if (hasFace && sp && faceSpeaker && sp !== faceSpeaker) {
+        const nextBust = cast.get(sp) ?? "";
+        out.push({ kind: "changeFace", resourceId: nextBust, position: "left", flipHorizontally: false } satisfies FaceCmd);
+        hasFace = Boolean(nextBust);
+        faceSpeaker = sp;
+        count.n += 1;
+      }
+      out.push(command);
+      continue;
+    }
+    const inner = nested(command, (branch) => clearStaleSpeakerFaces(branch, cast, count, hasFace, faceSpeaker));
+    if (inner !== command) {
+      faceJustSet = false;
+    }
+    out.push(inner);
+  }
+  return out;
+}
+
 /** 이 페이지의 명령을 흉상 규칙으로 맞춘 사본(바뀐 것이 없으면 undefined). */
 function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, custom: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">): EventPage | undefined {
   const commands = (page.commands ?? []) as Command[];
   if (!commands.length) return undefined;
   const before = count.n;
   const next = hasKind(commands, "changeFace")
-    ? upgradeFaces(commands, count, project, custom)
+    ? clearStaleSpeakerFaces(upgradeFaces(commands, count, project, custom), cast, count)
     : placeBusts(commands, (speaker) => cast.get((speaker ?? "").trim()) ?? "", "", true, count);
   return count.n === before ? undefined : { ...page, commands: next };
 }

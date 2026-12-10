@@ -2295,12 +2295,65 @@ function actorCurveTwin(actors: readonly ActorRecord[], record: ActorRecord): Ac
   return actors.find((other) => other.id !== record.id && signature(other) === mine);
 }
 
+/** upsert_actor 에서 아직 미등록된 classId 를 넘긴 경우(병렬 호출 등) '전사'(class_hero)로 덮어쓰지 않고 역할에 맞는 초기 직업을 자동 생성한다(JRPG R6 01·05·06 P1). */
+function inferAutoClassName(classId: string, actorObj: Record<string, unknown>): string {
+  const hint = `${classId} ${String(actorObj.nickname ?? "")} ${String(actorObj.name ?? "")}`.toLowerCase();
+  if (/netrunner|hacker|decker|넷러너|해커/u.test(hint)) return "넷러너";
+  if (/merc|cyborg|gunner|soldier|용병|거너|사이버/u.test(hint)) return "사이버 용병";
+  if (/healer|cleric|priest|saint|치유|성직|사제|힐러/u.test(hint)) return "치유사";
+  if (/mage|wizard|sorcer|witch|마도|마법|술사/u.test(hint)) return "마도사";
+  if (/exorcist|taoist|shaman|miko|퇴마|도사|무녀|음양/u.test(hint)) return "퇴마사";
+  if (/engineer|mechanic|tinker|artificer|기관|기술|엔지니어|정비/u.test(hint)) return "증기 기술자";
+  if (/investigator|detective|inspector|수사|탐정|조사/u.test(hint)) return "수사관";
+  if (/captain|pirate|corsair|선장|해적/u.test(hint)) return "해적 선장";
+  if (/navigator|helmsman|sailor|항해|선원/u.test(hint)) return "항해사";
+  if (/knight|paladin|templar|기사|성기사/u.test(hint)) return "기사";
+  if (/ranger|archer|hunter|scout|궁수|정찰|사냥꾼/u.test(hint)) return "정찰병";
+  if (/rogue|thief|assassin|ninja|도적|암살|닌자/u.test(hint)) return "도적";
+  const nick = typeof actorObj.nickname === "string" ? actorObj.nickname.trim() : "";
+  if (nick && nick !== "없음" && nick.length <= 16) return nick;
+  const cleaned = classId.replace(/^(?:class|job)[_-]+/iu, "").replace(/[_-]+/gu, " ").trim();
+  return cleaned || "모험가";
+}
+
 const upsertActor: ToolDefinition = {
   name: "upsert_actor",
   description: "아군 액터 레코드를 등록/수정한다. 기존 id는 전달 필드만 병합하고 나머지를 보존한다.",
   mode: "write",
   parameters: parametersForRecord("actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>", maxLevel: 99 }),
   run(draft, rawArgs): ToolExecResult {
+    const preNotes: string[] = [];
+    // 병렬 upsert_actor + upsert_class 호출에서 아직 미등록인 classId 가 class_hero('전사')로 강제 덮어쓰이지 않도록
+    // 이름 매칭 또는 역할 기반 초기 직업을 자동 등록해 고유 직업명을 보존한다(JRPG R6 P1).
+    const rawActorObj = rawArgs?.actor && typeof rawArgs.actor === "object" && !Array.isArray(rawArgs.actor)
+      ? (rawArgs.actor as Record<string, unknown>)
+      : undefined;
+    const rawRequestedClass = typeof rawActorObj?.classId === "string"
+      ? rawActorObj.classId.trim()
+      : typeof rawActorObj?.class === "string"
+        ? rawActorObj.class.trim()
+        : typeof rawActorObj?.job === "string"
+          ? rawActorObj.job.trim()
+          : "";
+    if (rawRequestedClass && !draft.database.classes.some((c) => c.id === rawRequestedClass)) {
+      const byName = draft.database.classes.find((c) => c.name.trim().toLowerCase() === rawRequestedClass.toLowerCase());
+      if (byName && rawActorObj) {
+        if (typeof rawActorObj.classId === "string") rawActorObj.classId = byName.id;
+        else if (typeof rawActorObj.class === "string") rawActorObj.class = byName.id;
+        else if (typeof rawActorObj.job === "string") rawActorObj.job = byName.id;
+        preNotes.push(`직업 이름 '${rawRequestedClass}' 을(를) 기존 직업 '${byName.id}'(${byName.name})으로 연결했습니다.`);
+      } else if (rawRequestedClass !== "class_hero" && rawActorObj) {
+        const autoName = inferAutoClassName(rawRequestedClass, rawActorObj);
+        const templateCommands = draft.database.classes[0]?.battleCommands;
+        const createdClass = normalizeClassRecord({
+          id: rawRequestedClass,
+          name: autoName,
+          ...(templateCommands?.length ? { battleCommands: structuredClone(templateCommands) } : {}),
+        });
+        draft.database.classes.push(createdClass);
+        preNotes.push(`미등록 직업 '${rawRequestedClass}' 을(를) 초기 직업 '${autoName}' 으로 자동 등록했습니다(필요 시 upsert_class 로 세부 조정 가능).`);
+      }
+    }
     const defaultClassId = draft.database.classes.find((entry) => entry.id === "class_hero")?.id
       ?? draft.database.classes[0]?.id;
     const repaired = repairRecordArgs("actor", "actor", rawArgs, actorRecordSchema, upsertActor.parameters, {
@@ -2309,7 +2362,7 @@ const upsertActor: ToolDefinition = {
       knownClassIds: new Set(draft.database.classes.map((entry) => entry.id)),
     });
     const args = repaired.args;
-    const warnings: string[] = [...repaired.notes];
+    const warnings: string[] = [...preNotes, ...repaired.notes];
     expandShortParameterCurves(args.actor, "actor", warnings);
     const actorPatch = args.actor as Record<string, unknown>;
     // list_npc_graphics 가 반환하는 핸들 문자열("charset:tex_oprn_charset_modern2:5") 또는 텍스처 키("tex_*")를 정본 resourceId + characterIndex 로 정규화한다(rom3-08·rom3-23).
@@ -2328,6 +2381,20 @@ const upsertActor: ToolDefinition = {
         if (changedId || setIdx) {
           warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${setIdx ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
         }
+      }
+    }
+    // 다인 걷기 시트(tex_oprn_charset_* · oprn-charset-* · uploaded charset)를 battleCharacterResourceId 에 넣으면
+    // 전투 화면에 96스프라이트 시트가 통째로 출력된다(JRPG R6 P0) — 걷기 시트는 제거해 런타임이 걷기 칩 1칸을 자동 크롭하게 한다.
+    if (typeof actorPatch.battleCharacterResourceId === "string" && actorPatch.battleCharacterResourceId.trim()) {
+      const rawBattle = actorPatch.battleCharacterResourceId.trim();
+      const isWalkSheet = !charsetBattler(rawBattle) && (
+        Boolean(findCharsetAsset(rawBattle))
+        || /^(?:charset:|(?:tex[-_])?(?:oprn|easyrpg|scarloxy)[-_]charset[-_])/iu.test(rawBattle)
+        || draft.assets?.uploaded?.[rawBattle]?.kind === "charset"
+      );
+      if (isWalkSheet) {
+        actorPatch.battleCharacterResourceId = "";
+        warnings.push(`battleCharacterResourceId '${rawBattle}' 은 다인 걷기 칩 시트이므로 비웠습니다(전투에서는 배우의 걷기 칩 1칸 또는 짝 전투 시트를 자동 사용합니다).`);
       }
     }
     const merged = mergeRecord(draft.database.actors, args.actor, "actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>" }, ["name", "classId"],

@@ -108,7 +108,7 @@ import { cropGraphicStages } from "@/project/farmModel";
 import { SCARLOXY_CHIPSET_ASSETS } from "@/assets/scarloxyPack";
 import { EMERALD_MONSTER_KIT_CHIPSET_ASSETS, emeraldMonsterKitSheet } from "@/assets/emeraldMonsterKitAssets";
 import { EMOTE_ASSET_PATH, EMOTE_FRAME_SIZE, EMOTE_KINDS, EMOTE_TEXTURE_KEY } from "@/project/emotes";
-import { ACTION_DEFAULT_RIG_TEXTURE_KEYS } from "@/player/actionWeaponRig";
+import { ACTION_DEFAULT_RIG_TEXTURE_KEYS } from "@/battle/action/weaponArchetypes";
 import { PLACEABLE_OVERLAY_IMAGE_ASSETS, PLACEABLE_OVERLAY_TEXTURE_KEYS, PLACEABLE_TREE_FRAME, PLACEABLE_TREE_TEXTURE_KEY } from "@/player/placeableOverlayGraphics";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { bundledChipsetTileSize, bundledChipsetTilesPerRow } from "./bundledChipsetGeometry";

@@ -1,4 +1,11 @@
-import { inferWeaponArchetype, type ActionWeaponArchetype, type ComboStepSpec } from "@/battle/action/weaponArchetypes";
+import {
+  ACTION_DEFAULT_RIG_TEXTURE_KEYS,
+  ACTION_FALLBACK_SHIELD_ICON,
+  ACTION_FALLBACK_WEAPON_ICONS,
+  inferWeaponArchetype,
+  type ActionWeaponArchetype,
+  type ComboStepSpec,
+} from "@/battle/action/weaponArchetypes";
 import { playerCharacterScale } from "@/player/playerCharacterScale";
 import { effectiveActorEquipment } from "@/project/equipmentRules";
 import { effectiveActorClassId } from "@/project/sessionClass";
@@ -6,22 +13,11 @@ import { store } from "@/project/store";
 import type { Dir, Project } from "@/project/types";
 import type { PlaySceneContext } from "./playSceneTypes";
 
-export const ACTION_FALLBACK_WEAPON_ICONS: Readonly<Record<ActionWeaponArchetype, string>> = {
-  sword: "cc0-jetrel-steel-sword",
-  spear: "cc0-jetrel-gen-spear-iron",
-  dagger: "cc0-jetrel-scout-dagger",
-  heavy: "cc0-jetrel-gen-axe-battle",
-  ranged: "cc0-jetrel-gen-bow-short",
-};
-
-export const ACTION_FALLBACK_SHIELD_ICON = "cc0-jetrel-iron-shield";
-
-export const ACTION_DEFAULT_RIG_TEXTURE_KEYS: readonly string[] = [
-  ...Object.values(ACTION_FALLBACK_WEAPON_ICONS),
+export {
+  ACTION_DEFAULT_RIG_TEXTURE_KEYS,
   ACTION_FALLBACK_SHIELD_ICON,
-  "cc0-jetrel-oak-shield",
-  "cc0-jetrel-iron-sword",
-];
+  ACTION_FALLBACK_WEAPON_ICONS,
+};
 
 interface HiltGeometry {
   readonly originX: number;

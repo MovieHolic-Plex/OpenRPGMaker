@@ -346,14 +346,61 @@ export function pickUiLook(project: LookProject, seed: string): { readonly look:
   const candidates = inEra.length ? inEra : withDialogue.length ? withDialogue : era;
   const best = Math.max(...candidates.map((look) => agreement(look, chosen)));
   const pool = candidates.filter((look) => agreement(look, chosen) === best);
-  // 아무 축도 미리 고르지 않았을 때는 타일셋별 대표 모습을 우선 골라 장르 간 UI 획일성을 없앤다.
-  if (best === 0 && !chosen.dialogue) {
+  // 대사창·메뉴·전투 창이 아직 미지정일 때는(타이틀 로고 질감만 미리 정한 경우 포함) 타일셋별 대표 모습을 우선 골라 장르 간 UI 획일성을 없앤다.
+  if (!chosen.dialogue && !chosen.menu && !chosen.battle) {
     const preferred = preferredLookForMaps(project);
-    if (preferred && candidates.includes(preferred)) {
+    if (preferred && (candidates.includes(preferred) || era.includes(preferred))) {
       return { look: preferred, by: "facts", facts, pool: pool.map((look) => look.id) };
     }
   }
   return { look: pool[lookHash(`ui-look|${seed}`) % pool.length]!, by: "facts", facts, pool: pool.map((look) => look.id) };
+}
+
+/** 런타임 표면(전투·대사·상점·ESC 메뉴·타이틀)이 공유하는 게임의 유효 UI 모습 한 벌. */
+export function effectiveUiLook(project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>): UiLookSet {
+  return uiLookById(project.system.uiLook) ?? pickUiLook(project, project.meta?.title || "").look;
+}
+
+/**
+ * 런타임 전투 화면의 유효 battleLook 설정.
+ * 저자가 battleLook 의 시각 축(preset·window·party·command·field·font·accent)을 직접 고르지 않았으면
+ * (미설정 또는 enemyNames/enemyHp 만 켠 상태) 게임의 uiLook 전투 창을 폴백해 공장 기본 파란 RM2000 창 누출을 막는다(JRPG R6 P1).
+ */
+export function effectiveBattleLookSettings(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+): BattleLookSettings | undefined {
+  const stored = project.system.battleLook;
+  if (battleKeyOf(stored) !== "") return stored;
+  const look = effectiveUiLook(project);
+  const base = uiLookBattle(look);
+  return stored ? { ...base, ...stored } : base;
+}
+
+/**
+ * 런타임 대사창의 유효 스타일 id.
+ * system.dialogueStyle 이 명시되어 있으면 그대로 쓰고, 미지정(null/undefined)이면 게임의 uiLook 대사창으로 폴백해
+ * 한지·양피지·청록·단말기 세계관에 공장 기본 남색 유리창("glass")이 새지 않게 한다(JRPG R6 P1).
+ */
+export function effectiveDialogueStyleId(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+): DialogueStyleId {
+  if (project.system.dialogueStyle) return project.system.dialogueStyle;
+  return effectiveUiLook(project).dialogue;
+}
+
+/**
+ * 런타임 ESC 메뉴·상점의 유효 메뉴 스킨 id.
+ * fieldHud.menuStyle 명시 오버라이드와 비-기본 menuUiStyle 은 보존하고, 미지정/"pixel" 기본 폴백일 때만 uiLook.menu 를 쓴다.
+ */
+export function effectiveMenuUiStyle(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+  fallbackSkinId: string,
+): string {
+  const hudMenu = project.system.fieldHud?.menuStyle;
+  if (hudMenu && hudMenu !== "project") return fallbackSkinId;
+  if (project.system.menuUiStyle && project.system.menuUiStyle !== "pixel") return fallbackSkinId;
+  const look = effectiveUiLook(project);
+  return look.menu && look.menu !== "pixel" ? look.menu : fallbackSkinId;
 }
 
 /**

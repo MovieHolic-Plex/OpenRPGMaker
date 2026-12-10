@@ -10,6 +10,8 @@ import { createBlankProject } from "@/project/defaults";
 import { blueprintPremiseText } from "@/project/blueprintAssembly";
 import { sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
+import { normalizeActorRecord, totalExpForLevel } from "@/project/actorModel";
+import { normalizeClassRecord } from "@/project/databaseRecordModel";
 import { charsetBattlerForCharacter } from "@/assets/charsetBattlers";
 import { bustOfChip } from "./speakerBust";
 import type { Project } from "@/project/types";
@@ -271,6 +273,7 @@ export function pickChip(
   const genericTokens = rawTokens.filter((w) => GENERIC_CHIP_TOKENS.has(w));
   const mapTilesets = Object.values(project?.maps ?? {}).map((m) => String(m?.tilesetId ?? ""));
   const hasModernTileset = mapTilesets.some((id) => /(?:modern_city|modern_campus|jp_city|sf_station|cyberpunk|hunter_gate|occult_zombie)/iu.test(id));
+  const hasSteampunkTileset = mapTilesets.some((id) => /steampunk/iu.test(id));
   const hasHistoricalOrFantasyTileset = !hasModernTileset && mapTilesets.some((id) =>
     /(?:pirate_isles|beodeul|wild_frontier|snow_north|desert_east|sky_island|prehistoric|wizarding_world|gothic_manor|joseon_baram|murim_wuxia|sengoku_edo|steampunk_city)/iu.test(id),
   );
@@ -278,6 +281,7 @@ export function pickChip(
   const fantasyPremise = /(마법학교|마법학원|마법사|판타지|용사|기사|마왕|슬라임|던전|엘프|드래곤|길드|모험가|해적|해적선|항해|선장|갑판|범선|보물섬|선원|대항해|pirate|galleon|ship|captain|중세|왕국|신전|사막|설원|선사|하늘섬|고딕|바이킹|스팀펑크)/iu.test(text);
   const modernPremise = !hasHistoricalOrFantasyTileset && (hasModernTileset || explicitModern || (!fantasyPremise && /(학교|교실|옥상|연애|카페|북카페|서점|미술관|전시실|공포|호러)/iu.test(text)));
   const joseonPremise = !hasModernTileset && /(조선|무림|객잔|저잣거리|주막|협객|한복|선비|무협)/iu.test(text);
+  const steampunkPremise = hasSteampunkTileset || /(스팀펑크|증기|시계탑|태엽|빅토리아|오토마톤|steampunk|clockwork|victorian)/iu.test(text);
   const nonHumanHero = /(고양이로\s*변한|고양이\s*탐정|고양이\s*주인공|슬라임이\s*된|슬라임이\s*되어|언데드\s*주인공|좀비\s*주인공|해골\s*주인공|몬스터\s*주인공|괴물\s*주인공)/iu.test(text);
   const FEMALE_RE = /(왕녀|공주|여왕|소녀|아가씨|여고생|여주|여성|여자|히로인|성녀|무녀|아리아|설아|수아|서연|유나|하윤|채린|은채|유진|민서|다은|채원|서현|수빈|연화|클라라|클레어|노바|엘레나|리나|princess|girl|woman|female)/iu;
   const MALE_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|prince|boy|man|male)/iu;
@@ -321,8 +325,8 @@ export function pickChip(
         ) continue;
         // 인간 주인공 게임에서 언데드/몬스터/동물/슬라임 시트가 주인공으로 뽑히지 않게 막는다(r5-02 좀비 용사 회귀 방지).
         if (!nonHumanHero && /(?:undead|monster|animal|slime|demon|goblin|skeleton|zombie|dragon)/u.test(tkLow)) continue;
-        // 현대/SF/조선 게임에서 판타지 중세 갑옷 기사(heroes1) 폴백을 피한다.
-        if ((modernPremise || joseonPremise) && tkLow.includes("heroes1")) continue;
+        // 현대/SF/조선/스팀펑크 게임에서 판타지 중세 갑옷 기사(heroes1) 또는 밝은 애니 판타지(fantasy_realms) 폴백을 피한다(JRPG R6 05 클레어 P1).
+        if ((modernPremise || joseonPremise || steampunkPremise) && (tkLow.includes("heroes1") || tkLow.includes("fantasy_realms"))) continue;
         const asset = findCharsetAsset(entry.textureKey);
         const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
         if (!asset && !isUploaded) continue;
@@ -395,7 +399,10 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     const fa = fActors.get(actor.id);
     const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
     const clsName = project.database.classes.find((c) => c.id === actor.classId)?.name ?? "";
-    const actorOwn = `${actor.name} ${nickname} ${clsName}`.trim();
+    const linkedAppDesc = actor.appearanceId
+      ? (project.database.characterAppearances ?? []).find((a) => a.id === actor.appearanceId)?.description ?? ""
+      : "";
+    const actorOwn = `${actor.name} ${nickname} ${clsName} ${linkedAppDesc}`.trim();
     const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
       && (actor.characterIndex ?? 0) === 3
       && MALE_HERO_RE.test(actorOwn);
@@ -683,6 +690,127 @@ export function pruneUnusedFactoryDummies(project: Project): string[] {
     const removedEnemies = beforeEnemies - project.database.enemies.length;
     if (removedTroops > 0 || removedEnemies > 0) {
       out.push(`미사용 기본 슬라임 더미 정리(적 ${removedEnemies}건 · 트룹 ${removedTroops}건)`);
+    }
+  }
+  return out;
+}
+
+/**
+ * 파티원의 경험치 곡선 불균형(34배 차이, JRPG R6 01)과 기본 직업 '전사'(class_hero) 오할당(JRPG R6 01·05·06)을 정리한다.
+ * - 시작 파티 내 누군가가 축소된 경험치 곡선을 쓰는데 동료가 공장 기본 곡선(extra≥600, Lv1→2 필요 경험치 3배 초과)이면 주인공 곡선에 맞춘다.
+ * - 마법·치유형 동료(지팡이 장비 · mind≥attack×1.25 · 치유/마법 스킬)나 비-판타지 세계관(사이버펑크·스팀펑크·조선·해적) 파티원이
+ *   기본 '전사'(class_hero)에 머물러 있으면 세계관·역할에 맞는 고유 직업으로 보정한다. (판타지 기본 전사 주인공에는 0변경 — 멱등).
+ */
+export function reconcilePartyClassesAndExp(project: Project): string[] {
+  const out: string[] = [];
+  const partyIds = project.system.startActorIds ?? [];
+  const party = partyIds
+    .map((id) => project.database.actors.find((a) => a.id === id))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  if (!party.length) return out;
+
+  // 1) 경험치 곡선 동기화: 파티 내 최소 Lv1→2 필요 경험치 곡선 대비 3배 초과하는 공장 기본 곡선(extra≥600) 동료를 동기화.
+  if (party.length >= 2) {
+    const step12 = (actor: (typeof party)[number]): number => {
+      const c = normalizeActorRecord(actor).expCurve;
+      return totalExpForLevel(c, 2) - totalExpForLevel(c, 1);
+    };
+    let refActor = party[0]!;
+    let minNeed = step12(refActor);
+    for (const actor of party.slice(1)) {
+      const need = step12(actor);
+      if (need > 0 && need < minNeed) {
+        minNeed = need;
+        refActor = actor;
+      }
+    }
+    const refCurve = normalizeActorRecord(refActor).expCurve;
+    if (minNeed > 0 && refCurve.extra < 400) {
+      for (const actor of party) {
+        if (actor.id === refActor.id) continue;
+        const cur = normalizeActorRecord(actor).expCurve;
+        const need = step12(actor);
+        if (cur.extra >= 600 && need > minNeed * 3) {
+          actor.expCurve = { ...refCurve };
+          out.push(`경험치 곡선 균형 보정: ${actor.name} extra ${cur.extra}→${refCurve.extra} (필요 ${need}→${minNeed})`);
+        }
+      }
+    }
+  }
+
+  // 2) 마법·치유 동료 및 비-판타지 세계관 파티원의 기본 '전사'(class_hero) 오할당 보정.
+  const heroClass = project.database.classes.find((c) => c.id === "class_hero");
+  const isDefaultWarrior = (classId: string | undefined): boolean =>
+    classId === "class_hero" && (heroClass?.name?.trim() === "전사" || heroClass?.name?.trim() === "용사");
+  const mapTilesets = Object.values(project.maps ?? {}).map((m) => String(m?.tilesetId ?? ""));
+  const isCyber = mapTilesets.some((id) => /(?:cyberpunk|sf_station)/iu.test(id));
+  const isSteampunk = mapTilesets.some((id) => /steampunk/iu.test(id));
+  const isJoseon = mapTilesets.some((id) => /joseon/iu.test(id));
+  const isPirate = mapTilesets.some((id) => /pirate/iu.test(id));
+  const leadCommands = heroClass?.battleCommands?.filter((cmd) => cmd.kind !== "escape")
+    ?? project.database.classes[0]?.battleCommands;
+
+  const ensureClass = (id: string, name: string): string => {
+    const existing = project.database.classes.find((c) => c.id === id || c.name.trim() === name);
+    if (existing) return existing.id;
+    project.database.classes.push(normalizeClassRecord({
+      id,
+      name,
+      ...(leadCommands?.length ? { battleCommands: structuredClone(leadCommands) } : {}),
+    }));
+    return id;
+  };
+
+  for (const [idx, actor] of party.entries()) {
+    if (!isDefaultWarrior(actor.classId)) continue;
+    const weapon = actor.initialEquipment?.weapon
+      ? project.database.equipment.find((e) => e.id === actor.initialEquipment?.weapon)
+      : undefined;
+    const weaponName = weapon?.name ?? "";
+    const atk1 = actor.parameterCurves?.attack?.[0] ?? 0;
+    const mind1 = actor.parameterCurves?.mind?.[0] ?? 0;
+    const mp1 = actor.parameterCurves?.maxMp?.[0] ?? 0;
+    const actorHint = `${actor.name} ${actor.nickname ?? ""} ${weaponName}`;
+    const skillNames = (actor.learnedSkills ?? [])
+      .map((s) => project.database.skills.find((sk) => sk.id === s.skillId)?.name ?? "")
+      .join(" ");
+    const isHealer = /(?:치유|회복|성직|사제|힐|성녀|무녀|healer|cleric|priest)/iu.test(`${actorHint} ${skillNames}`);
+    const isCaster = isHealer
+      || /(?:지팡이|스태프|완드|로드|마도서|부적|마법|마도|술사|staff|wand|rod|mage)/iu.test(actorHint)
+      || (atk1 > 0 && mind1 >= atk1 * 1.25 && mp1 >= 18);
+
+    if (isCyber) {
+      const target = idx === 0 || /(?:넷러너|해커|덱|시그널|deck|netrunner)/iu.test(actorHint)
+        ? ensureClass("class_auto_netrunner", "넷러너")
+        : ensureClass("class_auto_cyber_merc", "사이버 용병");
+      actor.classId = target;
+      out.push(`사이버펑크 직업 보정: ${actor.name} class_hero(전사) → ${target}`);
+    } else if (isSteampunk) {
+      const target = /(?:수사|탐정|조사|검사도|detective|investigator)/iu.test(actorHint)
+        ? ensureClass("class_auto_investigator", "수사관")
+        : idx === 0
+          ? ensureClass("class_auto_engineer", "증기 기술자")
+          : ensureClass("class_auto_investigator", "수사관");
+      actor.classId = target;
+      out.push(`스팀펑크 직업 보정: ${actor.name} class_hero(전사) → ${target}`);
+    } else if (isJoseon) {
+      const target = isHealer || idx > 0
+        ? ensureClass("class_auto_shaman", "무녀")
+        : ensureClass("class_auto_exorcist", "퇴마사");
+      actor.classId = target;
+      out.push(`조선 직업 보정: ${actor.name} class_hero(전사) → ${target}`);
+    } else if (isPirate) {
+      const target = idx === 0
+        ? ensureClass("class_auto_pirate_captain", "해적 선장")
+        : ensureClass("class_auto_navigator", "항해사");
+      actor.classId = target;
+      out.push(`해적 직업 보정: ${actor.name} class_hero(전사) → ${target}`);
+    } else if (idx > 0 && isCaster) {
+      const target = isHealer
+        ? ensureClass("class_auto_healer", "치유사")
+        : ensureClass("class_auto_mage", "마도사");
+      actor.classId = target;
+      out.push(`마법·치유 동료 직업 보정: ${actor.name} class_hero(전사) → ${target}`);
     }
   }
   return out;

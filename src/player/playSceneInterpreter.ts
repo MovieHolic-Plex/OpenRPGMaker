@@ -114,6 +114,7 @@ import { completeDetectionEncounter } from "@/project/npcBehavior";
 import { diagnosticObserved, diagnosticToken, publishDiagnostic } from "@/util/diagnosticObserver";
 import { getCharacterProfile, resolveCharacterSpeaker } from "@/project/characterProfiles";
 import { resolveDialogueLook } from "@/project/dialogueStyles";
+import { effectiveDialogueStyleId } from "@/project/uiLook";
 import { dialogueSceneHooks } from "@/player/playSceneDialogueHooks";
 import { reportEndingClear } from "@/player/playSceneOverlays";
 import { activeEventRunLog } from "@/player/eventRunLog";
@@ -593,7 +594,11 @@ async function consumeBlockingStep(
       const staged = stageBusts(scene, step);
       const shown = dialogue.showText({
         speaker,
-        look: resolveDialogueLook(project, {
+        look: resolveDialogueLook(
+          !project.system.dialogueStyle && project.maps && project.tilesets
+            ? { ...project, system: { ...project.system, dialogueStyle: effectiveDialogueStyleId(project) } }
+            : project,
+          {
           speaker,
           characterId: event?.characterId,
           style: step.style,

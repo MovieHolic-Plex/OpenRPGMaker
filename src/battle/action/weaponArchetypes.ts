@@ -5,6 +5,23 @@ import type { CharacterFootprint, Dir } from "@/project/types";
 export const ACTION_WEAPON_ARCHETYPES = ["sword", "spear", "dagger", "heavy", "ranged"] as const;
 export type ActionWeaponArchetype = (typeof ACTION_WEAPON_ARCHETYPES)[number];
 
+export const ACTION_FALLBACK_WEAPON_ICONS: Readonly<Record<ActionWeaponArchetype, string>> = {
+  sword: "cc0-jetrel-steel-sword",
+  spear: "cc0-jetrel-gen-spear-iron",
+  dagger: "cc0-jetrel-scout-dagger",
+  heavy: "cc0-jetrel-gen-axe-battle",
+  ranged: "cc0-jetrel-gen-bow-short",
+};
+
+export const ACTION_FALLBACK_SHIELD_ICON = "cc0-jetrel-iron-shield";
+
+export const ACTION_DEFAULT_RIG_TEXTURE_KEYS: readonly string[] = [
+  ...Object.values(ACTION_FALLBACK_WEAPON_ICONS),
+  ACTION_FALLBACK_SHIELD_ICON,
+  "cc0-jetrel-oak-shield",
+  "cc0-jetrel-iron-sword",
+];
+
 export function isActionWeaponArchetype(value: unknown): value is ActionWeaponArchetype {
   return typeof value === "string" && (ACTION_WEAPON_ARCHETYPES as readonly string[]).includes(value);
 }

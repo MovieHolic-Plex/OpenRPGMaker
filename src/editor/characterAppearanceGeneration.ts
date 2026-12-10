@@ -60,7 +60,9 @@ export function buildAppearanceImagePrompt(
   const styleLines = options.style === "painted"
     ? [
         "Render a polished, high-resolution 2D JRPG character illustration with crisp anti-aliased dark linework, rich cel-shading or soft painted shading, expressive detailed eyes, and clean hair highlights consistent with the project's smooth portraits. Do not render chunky low-res pixel art or dithering.",
-        "Keep a fully transparent background (or if transparent output is not supported, one clean unobtrusive backdrop consistent with the style references) with no matte, checkerboard, border, or halo. Do not force a flat mid-gray fill.",
+        slot === "bust"
+          ? "Place the isolated character on a completely flat, solid uniform pure magenta (#FF00FF) background with NO shadows, NO gradients, NO glow spill, NO checkerboard pattern, and NO border/frame, so the background can be cleanly keyed to transparent. Do not use bright magenta on the character's clothing or hair unless explicitly required."
+          : "Keep a fully transparent background (or if transparent output is not supported, one clean unobtrusive backdrop consistent with the style references) with no matte, checkerboard, border, or halo. Do not force a flat mid-gray fill.",
       ]
     : [
         "Match the medium of this project's existing pixel-art dialogue faces and walk chips: crisp 2D RPG pixel art, sharp pixels, a limited palette and no smooth cel-shaded anime rendering.",
@@ -121,6 +123,172 @@ function appearancePortraitResourceId(slot: AppearanceGenerationSlot, portraitSt
   return genId(portraitStyle === "smooth" ? "appearance-bust-smooth" : "appearance-bust");
 }
 
+/**
+ * 불투명 배경(단색 흰색·회색·마젠타·가짜 체크무늬)으로 생성된 흉상 PNG 의 테두리 연결 배경을 투명 알파로 누끼 딴다(JRPG R6 01·04 P1).
+ * - 이미 테두리에 투명 알파가 있는 그림은 그대로 둔다.
+ * - 위·왼쪽·오른쪽 가장자리에서만 BFS 로 연결된 영역을 지워 캐릭터 내부 흰 눈·옷은 절대 파내지 않는다(아래 변은 허리 잘림이라 시드에서 제외).
+ */
+export function stripOpaquePortraitBackdrop(
+  image: import("@/editor/cutsceneArt/imageProcess").RgbaImage,
+): import("@/editor/cutsceneArt/imageProcess").RgbaImage {
+  const { width, height } = image;
+  if (width < 8 || height < 8) return image;
+  const src = image.data;
+  // 1) 이미 투명 배경인지 확인(위·좌·우 가장자리 15% 이상이 이미 투명하면 건드리지 않는다).
+  let borderTotal = 0;
+  let borderTransparent = 0;
+  const borderPixels: number[] = [];
+  for (let x = 0; x < width; x += 1) {
+    borderPixels.push(x);
+  }
+  for (let y = 1; y < Math.max(2, Math.floor(height * 0.85)); y += 1) {
+    borderPixels.push(y * width, y * width + (width - 1));
+  }
+  for (const p of borderPixels) {
+    borderTotal += 1;
+    if (src[p * 4 + 3]! < 128) borderTransparent += 1;
+  }
+  if (borderTotal > 0 && borderTransparent / borderTotal >= 0.15) return image;
+
+  const data = new Uint8ClampedArray(src);
+  const satAt = (i: number): number => {
+    const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
+    return Math.max(r, g, b) - Math.min(r, g, b);
+  };
+  const lumAt = (i: number): number => Math.round(0.299 * data[i]! + 0.587 * data[i + 1]! + 0.114 * data[i + 2]!);
+
+  // 2) 가짜 투명 체크무늬(저채도 밝은/회색 2톤 반복) 감지.
+  const neutralLums: number[] = [];
+  for (const p of borderPixels) {
+    const i = p * 4;
+    if (satAt(i) <= 22) neutralLums.push(lumAt(i));
+  }
+  let isCheckerboard = false;
+  let checkerLow = 0;
+  let checkerHigh = 255;
+  if (neutralLums.length >= borderTotal * 0.65) {
+    const sorted = [...neutralLums].sort((a, b) => a - b);
+    const p15 = sorted[Math.floor(sorted.length * 0.15)]!;
+    const p85 = sorted[Math.floor(sorted.length * 0.85)]!;
+    if (p85 - p15 >= 22 && p85 >= 150) {
+      let transitions = 0;
+      let prevBright: boolean | undefined;
+      const mid = (p15 + p85) / 2;
+      for (let x = 0; x < width; x += 1) {
+        const i = x * 4;
+        if (satAt(i) > 22) continue;
+        const bright = lumAt(i) >= mid;
+        if (prevBright !== undefined && prevBright !== bright) transitions += 1;
+        prevBright = bright;
+      }
+      if (transitions >= 3) {
+        isCheckerboard = true;
+        checkerLow = Math.max(0, p15 - 24);
+        checkerHigh = Math.min(255, p85 + 24);
+      }
+    }
+  }
+
+  // 3) 단색 배경 키 추정(위·좌·우 상단 30% 가장자리 중앙값).
+  const rs: number[] = [], gs: number[] = [], bs: number[] = [];
+  for (const p of borderPixels) {
+    const i = p * 4;
+    rs.push(data[i]!); gs.push(data[i + 1]!); bs.push(data[i + 2]!);
+  }
+  const med = (arr: number[]): number => arr.sort((a, b) => a - b)[Math.floor(arr.length / 2)]!;
+  const key = { r: med(rs), g: med(gs), b: med(bs) };
+  const keySat = Math.max(key.r, key.g, key.b) - Math.min(key.r, key.g, key.b);
+  const keyMagenta = Math.min(key.r, key.b) - key.g > 55;
+  const hard = keyMagenta ? 88 : keySat >= 50 ? 68 : 38;
+  const distKey = (i: number): number => Math.hypot(data[i]! - key.r, data[i + 1]! - key.g, data[i + 2]! - key.b);
+
+  if (!isCheckerboard) {
+    let nearKey = 0;
+    for (const p of borderPixels) if (distKey(p * 4) <= hard) nearKey += 1;
+    if (nearKey < borderTotal * 0.45) return image;
+  }
+
+  const isBgPixel = (p: number): boolean => {
+    const i = p * 4;
+    if (data[i + 3]! < 128) return true;
+    if (isCheckerboard) {
+      if (satAt(i) <= 26) {
+        const l = lumAt(i);
+        if (l >= checkerLow && l <= checkerHigh) return true;
+      }
+    }
+    return distKey(i) <= hard;
+  };
+
+  // 4) 위·좌·우 테두리에서 시작하는 4-방향 연결 BFS.
+  const bg = new Uint8Array(width * height);
+  const queue: number[] = [];
+  const enqueue = (x: number, y: number): void => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    const p = y * width + x;
+    if (bg[p] || !isBgPixel(p)) return;
+    bg[p] = 1;
+    queue.push(p);
+  };
+  for (let x = 0; x < width; x += 1) enqueue(x, 0);
+  for (let y = 1; y < height; y += 1) { enqueue(0, y); enqueue(width - 1, y); }
+  let head = 0;
+  while (head < queue.length) {
+    const p = queue[head++]!;
+    const x = p % width;
+    const y = (p - x) / width;
+    enqueue(x + 1, y); enqueue(x - 1, y); enqueue(x, y + 1); enqueue(x, y - 1);
+  }
+
+  const totalPixels = width * height;
+  const removedRatio = queue.length / totalPixels;
+  // 안전 장치: 배경이 거의 없거나(<3%) 인물까지 통째로 지워졌으면(>88%) 원본 보존.
+  if (removedRatio < 0.03 || removedRatio > 0.88) return image;
+
+  for (let p = 0; p < totalPixels; p += 1) {
+    if (bg[p]) {
+      const i = p * 4;
+      data[i] = 0; data[i + 1] = 0; data[i + 2] = 0; data[i + 3] = 0;
+    }
+  }
+  // 5) 경계 1px 프린지·마젠타/흰 헤일로 제거.
+  const soft = hard + 34;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const p = y * width + x;
+      if (bg[p]) continue;
+      const touches = (x > 0 && bg[p - 1]) || (x < width - 1 && bg[p + 1]) || (y > 0 && bg[p - width]) || (y < height - 1 && bg[p + width]);
+      if (!touches) continue;
+      const i = p * 4;
+      const d = distKey(i);
+      if (keyMagenta) {
+        const pink = Math.min(data[i]!, data[i + 2]!) - data[i + 1]!;
+        if (pink > 40) {
+          data[i + 3] = 0;
+          continue;
+        }
+        if (pink > 18) {
+          const g = data[i + 1]!;
+          data[i] = Math.min(data[i]!, g + 16);
+          data[i + 2] = Math.min(data[i + 2]!, g + 16);
+        }
+      }
+      if (d < soft) {
+        const alpha = Math.max(0, Math.min(1, (d - hard * 0.7) / Math.max(1, soft - hard * 0.7)));
+        if (alpha <= 0.15) {
+          data[i] = 0; data[i + 1] = 0; data[i + 2] = 0; data[i + 3] = 0;
+        } else {
+          data[i] = Math.max(0, Math.min(255, Math.round((data[i]! - (1 - alpha) * key.r) / alpha)));
+          data[i + 1] = Math.max(0, Math.min(255, Math.round((data[i + 1]! - (1 - alpha) * key.g) / alpha)));
+          data[i + 2] = Math.max(0, Math.min(255, Math.round((data[i + 2]! - (1 - alpha) * key.b) / alpha)));
+          data[i + 3] = Math.round(alpha * data[i + 3]!);
+        }
+      }
+    }
+  }
+  return { width, height, data };
+}
+
 /** 144px 고밀도 도트 후처리: 이진 알파 + 깔끔한 도트 윤곽(눈·장식 원색 보존). */
 function quantizePixelHdRgba(image: import("@/editor/cutsceneArt/imageProcess").RgbaImage): import("@/editor/cutsceneArt/imageProcess").RgbaImage {
   const data = new Uint8ClampedArray(image.data);
@@ -145,10 +313,11 @@ async function postProcessAppearanceDataUrl(
 ): Promise<string> {
   const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
   const decoded = await decodeImage(rawDataUrl);
+  const matted = slot === "bust" ? stripOpaquePortraitBackdrop(decoded) : decoded;
   if (slot === "bust" && portraitStyle === "pixel-hd") {
-    return encodePng(quantizePixelHdRgba(fitWithin(decoded, PORTRAIT_HD_PIXEL_SIDE)));
+    return encodePng(quantizePixelHdRgba(fitWithin(matted, PORTRAIT_HD_PIXEL_SIDE)));
   }
-  return encodePng(fitWithin(decoded, PORTRAIT_SMOOTH_SIDE));
+  return encodePng(fitWithin(matted, PORTRAIT_SMOOTH_SIDE));
 }
 
 /** Pi 실행기 본량(render_request, data.appearancePortrait): 외형 설명(과 faceOnly 일 때 현재 칩 참조)으로 얼굴 한 장 — 편집기는 그리기만, 등록·연결은 실행기가 한다. */

@@ -605,9 +605,17 @@ export function playCinematicSequence(options: {
           if (clearance.residual > 2 && !clearance.topHit) { narration.classList.add('cinematic-narration--top'); return (narrationInset = 0); }
           return (narrationInset = inset);
         };
+        const captureAnimaticFrame = (): void => {
+          if (!options.onFrame || canvas.width <= 0 || canvas.height <= 0) return;
+          try {
+            const snapped = canvas.toDataURL('image/png');
+            if (snapped.startsWith('data:image/')) options.onFrame(snapped, 450);
+          } catch { /* tainted canvas or headless test stub — keep previous frame */ }
+        };
         playOpeningAnimatic({ project, canvas, composition: scene.composition, durationMs: scene.durationMs, signal: lifetime.signal, reducedMotion, bottomInset, holdClockThroughStalls: options.holdClockThroughStalls, softCutTails: options.softCutTails,
-          onReady: () => { if (!alive || !mediaActive) return; clearTimeout(loadTimer); root.dataset.mediaState = 'ready'; status.textContent = ''; },
-          onError: message => { if (!alive || !mediaActive) return; console.warn('[opening animatic]', message); fail('error'); status.textContent = '장면을 그리지 못했어요. Enter로 넘어가세요.'; }, onDone: () => { if (alive) next(); } });
+          onReady: () => { if (!alive || !mediaActive) return; clearTimeout(loadTimer); root.dataset.mediaState = 'ready'; status.textContent = ''; captureAnimaticFrame(); },
+          onError: message => { if (!alive || !mediaActive) return; console.warn('[opening animatic]', message); fail('error'); status.textContent = '장면을 그리지 못했어요. Enter로 넘어가세요.'; },
+          onDone: () => { if (!alive) return; captureAnimaticFrame(); next(); } });
         break;
       }
       case "video": {

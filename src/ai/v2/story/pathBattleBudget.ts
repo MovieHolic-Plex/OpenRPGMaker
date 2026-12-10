@@ -556,7 +556,22 @@ export function fitFirstLevelUp(project: Project, troopId: string, party: { ids:
   const curve = normalizeActorRecord(lead).expCurve;
   const step = (c: ActorExperienceCurve) => totalExpForLevel(c, party.level + 1) - totalExpForLevel(c, party.level);
   const need = step(curve);
-  if (need <= exp) return [];
+  const syncStaleCompanionsToLead = (): string[] => {
+    let synced = 0;
+    for (const actor of project.database.actors) {
+      if (!party.ids.includes(actor.id) || actor.id === lead.id) continue;
+      const otherCurve = normalizeActorRecord(actor).expCurve;
+      const otherNeed = step(otherCurve);
+      if (otherCurve.extra >= 600 && otherNeed > Math.max(exp, need) * 3) {
+        actor.expCurve = { ...curve };
+        synced += 1;
+      }
+    }
+    return synced > 0
+      ? [`파티 동료 ${synced}명의 미조정 기본 경험치 곡선(extra≥600)을 주인공 곡선(extra ${curve.extra})에 동기화`]
+      : [];
+  };
+  if (need <= exp) return syncStaleCompanionsToLead();
   const span = totalExpForLevel(curve, Math.min(ACTOR_LEVEL_MAX, party.level + MAX_PATH_LEVELS)) - totalExpForLevel(curve, party.level);
   // 길 위 경험치를 모르는 호출은 그 전투 하나를 길로 본다 — 한 번 이기면 한 레벨.
   const floor = span > 0 ? Math.min(1, Math.max(pathExp, exp) / span) : 1;
@@ -568,10 +583,12 @@ export function fitFirstLevelUp(project: Project, troopId: string, party: { ids:
     factor = Math.max(floor, factor * 0.95);
   }
   const same = (c: ActorExperienceCurve) => c.base === curve.base && c.extra === curve.extra && c.acceleration === curve.acceleration;
-  if (same(next)) return [];
+  if (same(next)) return syncStaleCompanionsToLead();
   let changed = 0;
   for (const actor of project.database.actors) {
-    if (!party.ids.includes(actor.id) || !same(normalizeActorRecord(actor).expCurve)) continue;
+    if (!party.ids.includes(actor.id)) continue;
+    const actorCurve = normalizeActorRecord(actor).expCurve;
+    if (!same(actorCurve) && step(actorCurve) <= exp) continue;
     actor.expCurve = { ...next };
     changed += 1;
   }

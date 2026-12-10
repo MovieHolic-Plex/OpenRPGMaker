@@ -1635,13 +1635,22 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             requested.push(...defaultDialogueExpressions());
           }
           const emotions: Array<string | undefined> = requested.length ? requested : [undefined];
+          const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
+            ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+            : [];
+          // 배우가 이미 걷기 칩을 갖고 있는데 외형에 charset 참조가 비어 있으면 연결해 흉상·스프라이트 외형 일관성을 유지한다(JRPG R6 01·02 P1).
+          if (!record.charset && !startedWalkChipAppearanceIds.has(record.id)) {
+            const linkedActor = ctx.project.database.actors.find(
+              (a) => actorIds.includes(a.id) || a.appearanceId === record.id || (record.name.trim() && a.name.trim() === record.name.trim()),
+            );
+            if (linkedActor?.characterResourceId?.trim()) {
+              record.charset = { resourceId: linkedActor.characterResourceId.trim(), characterIndex: linkedActor.characterIndex ?? 0 };
+            }
+          }
           const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
           const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
           // 흉상(bust)은 고해상도 JRPG 원화를 그린 뒤 portraitStyle('pixel-hd' 144px 고밀도 도트 기본 / 'smooth' 256px)로 후처리한다.
           const style = slot === 'bust' ? 'painted' : inferAppearanceArtStyle(ctx.project);
-          const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
-            ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
-            : [];
           const made: { resourceId: string; emotion?: string; dataUrl?: string }[] = [];
           const failures: string[] = [];
           for (const emotion of emotions) {
@@ -1707,6 +1716,18 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             }
             if (slot === 'face') pointPairedFacesAtAppearance(draft, record.id);
             if (actorIds.length) linkActorsToAppearance(draft, record.id, actorIds);
+            // 흉상 생성 시 이미 이 외형에 연결됐거나 이름이 같은 배우가 기본 번들 얼굴(easyrpg-*/shared-*/generated-faceset-*)을 쓰고 있으면 새 흉상으로 동기화한다(JRPG R6 03 카시안 P1).
+            if (slot === 'bust' && isBase) {
+              const targetName = live.name.trim();
+              for (const actor of draft.database.actors) {
+                const linked = actor.appearanceId === record.id || actorIds.includes(actor.id);
+                const sameName = Boolean(targetName && actor.name.trim() === targetName && !actor.appearanceId);
+                if (!linked && !sameName) continue;
+                if (!actor.appearanceId) actor.appearanceId = record.id;
+                const stockFace = !actor.faceResourceId || /^(?:easyrpg-|shared-|generated-faceset-)/u.test(actor.faceResourceId);
+                if (stockFace && !live.face?.resourceId) actor.faceResourceId = still.resourceId;
+              }
+            }
             ctx.project = draft;
             Object.assign(record, live);
             made.push({ resourceId: still.resourceId, emotion, dataUrl: still.dataUrl });

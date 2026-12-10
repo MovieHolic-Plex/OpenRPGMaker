@@ -20,7 +20,7 @@ import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
 import { statusMenuDetailOptions } from "@/player/playerStatusMenu";
 import { isTouchUiHost } from "@/player/touchTap";
 import { menuSkinFor } from "@/player/menuSkins/registry";
-import { pickUiLook, uiLookById } from "@/project/uiLook";
+import { effectiveMenuUiStyle } from "@/project/uiLook";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { usesRelationshipMenu } from "@/project/relationshipMenu";
 import { gameHasCombat } from "@/project/combatPresence";
@@ -215,7 +215,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   if (board.offsetY) stage.style.top = `${board.offsetY}px`;
   if (Math.abs(board.zoom - 1) > 1e-4) stage.style.transform = `scale(${board.zoom})`;
 
-  const ctx: Ctx = { options, snapshot, board, stage, page };
+  const ctx: Ctx = { options, snapshot, board, stage, page, pendingWalkers: [] };
   if (page === "hub") drawHub(ctx);
   else if (page === "items") drawItems(ctx);
   else if (page === "skills") drawSkills(ctx);
@@ -223,6 +223,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   else if (page === "status") drawStatus(ctx);
   else if (page === "plugin") drawPluginTab(ctx);
   else drawGeneric(ctx);
+  flushWalkers(ctx);
 
   // 알림 줄 — 사용 결과·거절 사유(컨트롤러 rejectInput 도 이 칸에 쓴다).
   const message = document.createElement("div");
@@ -294,6 +295,7 @@ type Ctx = {
   readonly board: HubBoard;
   readonly stage: HTMLElement;
   readonly page: HubPage;
+  readonly pendingWalkers: Array<{ readonly id: string; readonly actorId: string; readonly name: string; readonly scale: 1 | 2 }>;
 };
 
 function markFocus(panel: HTMLElement, page: HubPage, focus: string | undefined): void {
@@ -430,14 +432,7 @@ const HUB_SKIN_PALETTES: Readonly<Record<string, Readonly<Record<string, string>
 };
 
 function applyHubTheme(panel: HTMLElement, project: Project): void {
-  let skinId = menuSkinFor(project).id;
-  // fieldHud.menuStyle 명시 오버라이드는 보존하고, menuUiStyle 미지정("pixel" 기본 폴백)인 경우에만 게임의 uiLook/세계관 테마를 자동 적용한다.
-  const hudMenu = project.system.fieldHud?.menuStyle;
-  const hasExplicitHudMenu = Boolean(hudMenu && hudMenu !== "project");
-  if (!hasExplicitHudMenu && (!project.system.menuUiStyle || project.system.menuUiStyle === "pixel")) {
-    const look = uiLookById(project.system.uiLook) ?? pickUiLook(project, project.meta.title || "").look;
-    if (look?.menu && look.menu !== "pixel") skinId = look.menu;
-  }
+  const skinId = effectiveMenuUiStyle(project, menuSkinFor(project).id);
   panel.dataset.menuSkin = skinId;
   const preset = HUB_SKIN_PALETTES[skinId];
   if (preset) {
@@ -452,7 +447,11 @@ const CSS_COLOR = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\))$
 function faceHtml(project: Project, row: PlayerStatusMenuPartyRow, size: number): string {
   const src = url(project, row.faceResourceId);
   if (!src) return `<span class="hub-face missing" style="width:${size}px;height:${size}px">${esc(row.name.slice(0, 1))}</span>`;
-  return `<span class="hub-face" role="img" aria-label="${esc(row.name)}" style="width:${size}px;height:${size}px;background-image:${esc(cssUrl(src))};background-size:${size}px ${size}px"></span>`;
+  const isBust = Boolean(row.faceResourceId && /(?:^appearance-bust|-bust(?:-|$))/iu.test(row.faceResourceId));
+  const bgFit = isBust
+    ? "background-size:cover;background-position:center 15%"
+    : `background-size:${size}px ${size}px`;
+  return `<span class="hub-face" role="img" aria-label="${esc(row.name)}" style="width:${size}px;height:${size}px;background-image:${esc(cssUrl(src))};${bgFit}"></span>`;
 }
 
 function iconHtml(project: Project, resourceId: string | undefined, size: 16 | 32, alt = ""): string {
@@ -479,12 +478,20 @@ function vitals(session: PlaySession, actorId: string): { hp: number; maxHp: num
 
 function walker(ctx: Ctx, actorId: string, name: string, scale: 1 | 2): string {
   const id = `hub-walker-${actorId}-${Math.random().toString(36).slice(2, 8)}`;
-  queueMicrotask(() => {
-    const slot = ctx.stage.querySelector<HTMLElement>(`[data-walker="${id}"]`);
-    const node = partyWalker(ctx.options.project, ctx.options.session, actorId, name, { className: "hub-walker" });
-    if (slot && node) { slot.append(node); slot.style.setProperty("--walk-scale", String(scale)); }
-  });
+  ctx.pendingWalkers.push({ id, actorId, name, scale });
   return `<span class="hub-walker-slot" data-walker="${id}"></span>`;
+}
+
+function flushWalkers(ctx: Ctx): void {
+  for (const item of ctx.pendingWalkers) {
+    const slot = ctx.stage.querySelector<HTMLElement>(`[data-walker="${item.id}"]`);
+    const node = partyWalker(ctx.options.project, ctx.options.session, item.actorId, item.name, { className: "hub-walker" });
+    if (slot && node) {
+      slot.append(node);
+      slot.style.setProperty("--walk-scale", String(item.scale));
+    }
+  }
+  ctx.pendingWalkers.length = 0;
 }
 
 const STAT_ROWS = [["attack", "공격"], ["defense", "방어"], ["mind", "정신"], ["agility", "민첩"]] as const;
