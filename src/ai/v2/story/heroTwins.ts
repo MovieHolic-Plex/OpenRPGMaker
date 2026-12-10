@@ -3,6 +3,7 @@
 // 왜(2026-11-13 r3b-fun · r2 의 선술집): 대장장이가 people1 «푸른 머리 청년» 으로 선 뒤에 주인공이 actor4 «파란 머리 청년» 이 됐다 — 걷는 그림도 흉상도 같은 사람이었다.
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
+import { findAppearanceForCharset } from "@/project/characterAppearances";
 import type { Project } from "@/project/types";
 import { pickPersonGraphic } from "../place/people";
 import { sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
@@ -101,12 +102,20 @@ export function redressHeroTwins(project: Project): string[] {
         continue;
       }
       // 대화창의 얼굴도 그 사람의 것으로 — 옛 칩의 흉상·낱장 얼굴을 건 얼굴 명령을 새 칩의 흉상(없으면 낱장 얼굴, 그것도 없으면 이름표만)으로 바꾼다.
-      const face = bustOfChip(pick.textureKey, pick.characterIndex) ?? pick.faceResourceId ?? "";
+      const face = bustOfChip(pick.textureKey, pick.characterIndex, project) ?? pick.faceResourceId ?? "";
       for (const page of pages) {
         const g = page.graphic as Graphic | undefined;
         if (!matchTarget(g)) continue;
         const at = decodeCharsetFrameIndex(g!.pattern!);
-        const old = new Set([bustOfChip(g!.sprite!.id, at.characterIndex), sharedFaceForCharset(g!.sprite!.id!, at.characterIndex)?.resourceId].filter((id): id is string => !!id));
+        const oldApp = findAppearanceForCharset(project, g!.sprite!.id, at.characterIndex);
+        const old = new Set([
+          bustOfChip(g!.sprite!.id, at.characterIndex, project),
+          sharedFaceForCharset(g!.sprite!.id!, at.characterIndex)?.resourceId,
+          oldApp?.bust?.resourceId,
+          oldApp?.face?.resourceId,
+          ...Object.values(oldApp?.portraitExpressions?.bust ?? {}),
+          ...Object.values(oldApp?.portraitExpressions?.face ?? {}),
+        ].filter((id): id is string => !!id));
         for (const any of pages) swapFaces(any.commands, old, face);
         page.graphic = { ...g, sprite: { ...g!.sprite, id: pick.textureKey }, pattern: charsetFrameIndex({ ...at, characterIndex: pick.characterIndex }) } as typeof page.graphic;
       }

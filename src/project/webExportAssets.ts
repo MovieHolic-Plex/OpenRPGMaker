@@ -372,10 +372,13 @@ function collectProjectStrings(project: Project): Set<string> {
     for (const sheet of Object.values(actor.weaponBattleSheets ?? {})) values.add(sheet);
     if (facing === "front") {
       const retro = getBattleSkin(skinId).motionStyle === "retro";
-      const sheet = resolvePartyBattleCharset(actor, retro);
+      const rawSheet = resolvePartyBattleCharset(actor, retro);
+      const rejectedUploadedWalkSheet = Boolean(rawSheet && project.assets.uploaded[rawSheet]?.kind === "charset");
+      const actorForBattle = rejectedUploadedWalkSheet ? { ...actor, battleCharacterResourceId: undefined } : actor;
+      const sheet = rejectedUploadedWalkSheet ? resolvePartyBattleCharset(actorForBattle, retro) : rawSheet;
       if (sheet) { values.add(sheet); continue; }
       // 칩 대응이 없으면 그 배우의 걷기 칩으로 선다(battleWalkChipBattler.ts). 칩을 못 풀 때를 위해 기본 도트도 싣는다.
-      const walkChip = retro ? partyWalkChipBattler(actor, retro) : undefined;
+      const walkChip = retro ? partyWalkChipBattler(actorForBattle, retro) : undefined;
       if (walkChip) values.add(walkChip.characterResourceId);
       // 칩 대응이 없으면 자리 순서에 따라 두 기본 도트 중 하나가 선다 — 파티 순서는 내보낸 뒤에도 바뀐다.
       if (retro) { for (const fallback of RETRO_FALLBACK_PARTY_BATTLERS) values.add(fallback); continue; }

@@ -584,11 +584,12 @@ export function fitFirstLevelUp(project: Project, troopId: string, party: { ids:
   }
   const same = (c: ActorExperienceCurve) => c.base === curve.base && c.extra === curve.extra && c.acceleration === curve.acceleration;
   if (same(next)) return syncStaleCompanionsToLead();
+  const needNext = step(next);
   let changed = 0;
   for (const actor of project.database.actors) {
     if (!party.ids.includes(actor.id)) continue;
     const actorCurve = normalizeActorRecord(actor).expCurve;
-    if (!same(actorCurve) && step(actorCurve) <= exp) continue;
+    if (!same(actorCurve) && step(actorCurve) <= Math.max(exp, needNext)) continue;
     actor.expCurve = { ...next };
     changed += 1;
   }

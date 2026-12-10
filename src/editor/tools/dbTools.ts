@@ -2343,6 +2343,9 @@ const upsertActor: ToolDefinition = {
         else if (typeof rawActorObj.job === "string") rawActorObj.job = byName.id;
         preNotes.push(`직업 이름 '${rawRequestedClass}' 을(를) 기존 직업 '${byName.id}'(${byName.name})으로 연결했습니다.`);
       } else if (rawRequestedClass !== "class_hero" && rawActorObj) {
+        if (typeof rawActorObj.classId === "string") rawActorObj.classId = rawRequestedClass;
+        else if (typeof rawActorObj.class === "string") rawActorObj.class = rawRequestedClass;
+        else if (typeof rawActorObj.job === "string") rawActorObj.job = rawRequestedClass;
         const autoName = inferAutoClassName(rawRequestedClass, rawActorObj);
         const templateCommands = draft.database.classes[0]?.battleCommands;
         const createdClass = normalizeClassRecord({

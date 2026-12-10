@@ -477,7 +477,7 @@ function vitals(session: PlaySession, actorId: string): { hp: number; maxHp: num
 }
 
 function walker(ctx: Ctx, actorId: string, name: string, scale: 1 | 2): string {
-  const id = `hub-walker-${actorId}-${Math.random().toString(36).slice(2, 8)}`;
+  const id = `hub-walker-${ctx.pendingWalkers.length}`;
   ctx.pendingWalkers.push({ id, actorId, name, scale });
   return `<span class="hub-walker-slot" data-walker="${id}"></span>`;
 }

@@ -164,8 +164,8 @@ export function stripOpaquePortraitBackdrop(
     if (satAt(i) <= 22) neutralLums.push(lumAt(i));
   }
   let isCheckerboard = false;
-  let checkerLow = 0;
-  let checkerHigh = 255;
+  let checkerLumA = 0;
+  let checkerLumB = 255;
   if (neutralLums.length >= borderTotal * 0.65) {
     const sorted = [...neutralLums].sort((a, b) => a - b);
     const p15 = sorted[Math.floor(sorted.length * 0.15)]!;
@@ -183,8 +183,8 @@ export function stripOpaquePortraitBackdrop(
       }
       if (transitions >= 3) {
         isCheckerboard = true;
-        checkerLow = Math.max(0, p15 - 24);
-        checkerHigh = Math.min(255, p85 + 24);
+        checkerLumA = p15;
+        checkerLumB = p85;
       }
     }
   }
@@ -212,10 +212,12 @@ export function stripOpaquePortraitBackdrop(
     const i = p * 4;
     if (data[i + 3]! < 128) return true;
     if (isCheckerboard) {
-      if (satAt(i) <= 26) {
+      if (satAt(i) <= 22) {
         const l = lumAt(i);
-        if (l >= checkerLow && l <= checkerHigh) return true;
+        // 체크무늬 두 톤(checkerLumA · checkerLumB) 근처만 배경으로 판정해 중간 회색 옷 소매 손실을 방지한다.
+        if (Math.abs(l - checkerLumA) <= 16 || Math.abs(l - checkerLumB) <= 16) return true;
       }
+      return false;
     }
     return distKey(i) <= hard;
   };

@@ -127,6 +127,7 @@ export function playCinematicSequence(options: {
   let canContinueVideo = false;
   let revealText = (): boolean => false;
   let flattenFrame: (() => string) | undefined;
+  let captureLiveFrame: (() => boolean) | undefined;
   // 시퀀스 전체에 깔리는 배경음악. 장면마다 root.replaceChildren 이 도니 host 에 붙여 살려 둔다.
   let music: HTMLAudioElement | undefined;
   let musicFadeTimer: ReturnType<typeof setInterval> | undefined;
@@ -166,6 +167,8 @@ export function playCinematicSequence(options: {
     if (result !== 'aborted' && flattenFrame) {
       const last = sequence.scenes[index] ?? sequence.scenes.at(-1)!;
       options.onFrame?.(flattenFrame(), last.presentation ? resolveCinematicPresentation(last.presentation).transition.exitMs : 500);
+    } else if (result !== 'aborted') {
+      captureLiveFrame?.();
     }
     settled = true;
     cleanScene();
@@ -187,11 +190,12 @@ export function playCinematicSequence(options: {
   const abort = (): void => { stopMusic(); finish("aborted"); };
   const next = (): void => {
     if (index + 1 < sequence.scenes.length) atmosphere?.cue('page');
+    const captured = captureLiveFrame?.() ?? false;
     cleanScene();
     index += 1;
     if (index === sequence.scenes.length) {
       const last = sequence.scenes[index - 1];
-      if (last.kind !== 'image') {
+      if (last.kind !== 'image' && !captured) {
         const presentation = last.presentation ? resolveCinematicPresentation(last.presentation) : undefined;
         options.onFrame?.(presentation?.backgroundColor ?? '#000000', presentation?.transition.exitMs ?? 500);
       }
@@ -361,6 +365,7 @@ export function playCinematicSequence(options: {
     const ready = (visual?: HTMLElement): void => {
       if (!alive || settled) return;
       flattenFrame = undefined;
+      captureLiveFrame = undefined;
       const previous = root.querySelector<HTMLElement>('.cinematic-frame:not([data-previous-frame])');
       frame = el('div', { class: 'cinematic-frame', children: [...(visual ? [visual] : []), narration] });
       const presentation = scene.presentation ? resolveCinematicPresentation(scene.presentation) : undefined;
@@ -605,17 +610,22 @@ export function playCinematicSequence(options: {
           if (clearance.residual > 2 && !clearance.topHit) { narration.classList.add('cinematic-narration--top'); return (narrationInset = 0); }
           return (narrationInset = inset);
         };
-        const captureAnimaticFrame = (): void => {
-          if (!options.onFrame || canvas.width <= 0 || canvas.height <= 0) return;
+        const captureAnimaticFrame = (): boolean => {
+          if (!options.onFrame || canvas.width <= 0 || canvas.height <= 0) return false;
           try {
             const snapped = canvas.toDataURL('image/png');
-            if (snapped.startsWith('data:image/')) options.onFrame(snapped, 450);
+            if (snapped.startsWith('data:image/')) {
+              options.onFrame(snapped, 450);
+              return true;
+            }
           } catch { /* tainted canvas or headless test stub — keep previous frame */ }
+          return false;
         };
+        captureLiveFrame = captureAnimaticFrame;
         playOpeningAnimatic({ project, canvas, composition: scene.composition, durationMs: scene.durationMs, signal: lifetime.signal, reducedMotion, bottomInset, holdClockThroughStalls: options.holdClockThroughStalls, softCutTails: options.softCutTails,
           onReady: () => { if (!alive || !mediaActive) return; clearTimeout(loadTimer); root.dataset.mediaState = 'ready'; status.textContent = ''; captureAnimaticFrame(); },
           onError: message => { if (!alive || !mediaActive) return; console.warn('[opening animatic]', message); fail('error'); status.textContent = '장면을 그리지 못했어요. Enter로 넘어가세요.'; },
-          onDone: () => { if (!alive) return; captureAnimaticFrame(); next(); } });
+          onDone: () => { if (!alive) return; next(); } });
         break;
       }
       case "video": {

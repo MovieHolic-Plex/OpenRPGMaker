@@ -1702,11 +1702,13 @@ function actorNode(view: BattleBattlerSnapshot, index = 0, count = 4): HTMLEleme
   const retroParty = activeSkin().motionStyle === "retro";
   const currentProject = store.getCurrent();
   const rawResolvedSheet = place.partyFacing === "front" ? resolvePartyBattleCharset(actor, retroParty) : undefined;
-  // 업로드된 다인 걷기 시트(kind==="charset")가 battleCharacterResourceId 에 잘못 들어가도 전체 시트 <img> 출력을 막고 걷기 칩 한 칸으로 자른다.
-  const resolvedSheet = rawResolvedSheet && currentProject.assets.uploaded[rawResolvedSheet]?.kind === "charset"
-    ? undefined
+  // 업로드된 다인 걷기 시트(kind==="charset")가 battleCharacterResourceId 에 잘못 들어가도 전체 시트 <img> 출력을 막고
+  // 정식 대응 전투 시트 또는 걷기 칩 한 칸으로 폴백한다.
+  const rejectedUploadedWalkSheet = Boolean(rawResolvedSheet && currentProject.assets.uploaded[rawResolvedSheet]?.kind === "charset");
+  const actorForWalkChip = rejectedUploadedWalkSheet ? { ...actor, battleCharacterResourceId: undefined } : actor;
+  const resolvedSheet = rejectedUploadedWalkSheet
+    ? (place.partyFacing === "front" ? resolvePartyBattleCharset(actorForWalkChip, retroParty) : undefined)
     : rawResolvedSheet;
-  const actorForWalkChip = resolvedSheet === rawResolvedSheet ? actor : { ...actor, battleCharacterResourceId: undefined };
   // 전투 시트도 칩 대응도 없으면 기본 도트(낯선 검사) 대신 그 배우의 걷기 칩을 그대로 세운다(battleWalkChipBattler.ts).
   // 걷기 칩 주소를 못 풀면 예전처럼 자리 순서의 기본 도트로 물러난다.
   const walkChip = place.partyFacing === "front" && retroParty && !resolvedSheet ? partyWalkChipBattler(actorForWalkChip, retroParty) : undefined;

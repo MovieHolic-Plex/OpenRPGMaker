@@ -2197,7 +2197,10 @@ function resolveShotCaptions(input: DirectorShotInput): string[] {
     : typeof extra.text === "string" && extra.text.trim()
       ? extra.text.trim()
       : "";
-  return fallback ? sanitizeCaptionLines(fallback.split(/\r?\n/u)) : [];
+  if (!fallback) return [];
+  const lines = sanitizeCaptionLines(fallback.split(/\r?\n/u));
+  if (lines.length <= 4) return lines;
+  return [...lines.slice(0, 3), lines.slice(3).join(" ")];
 }
 
 function buildDirectorShot(

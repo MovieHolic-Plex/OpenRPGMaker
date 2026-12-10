@@ -394,7 +394,8 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     if (resId && typeof g?.pattern === "number") used.add(`${resId}#${decodeCharsetFrameIndex(g.pattern).characterIndex}`);
   }
   const out: string[] = [];
-  const MALE_HERO_RE = /(왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|prince|boy|man|male)/iu;
+  const MALE_HERO_RE = /(?:왕자|소년|남고생|남학생|청년|남성|남자|레오|하준|도윤|재민|시우|지훈|민준|태현|도현|유찬|서준|현우|루카스|카시안|아더|이안|이현|진무|카이|마르코|하루토|민재|태오|렌|기사|검사|선장|\b(?:prince|boy|man|male)\b)/iu;
+  const FEMALE_ACTOR_RE = /(?:여성|여자|소녀|공주|여왕|아가씨|여전사|무녀|성녀|\b(?:female|woman|girl|princess|queen|lady)\b)/iu;
   for (const actor of party) {
     const fa = fActors.get(actor.id);
     const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
@@ -405,7 +406,8 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     const actorOwn = `${actor.name} ${nickname} ${clsName} ${linkedAppDesc}`.trim();
     const isStalePrincessOnMale = actor.characterResourceId === "easyrpg-charset-people3"
       && (actor.characterIndex ?? 0) === 3
-      && MALE_HERO_RE.test(actorOwn);
+      && MALE_HERO_RE.test(actorOwn)
+      && !FEMALE_ACTOR_RE.test(actorOwn);
     if (!fa && !isStalePrincessOnMale) continue;
     const lookDefault = (!!fa && fa.characterResourceId === actor.characterResourceId && (fa.characterIndex ?? 0) === (actor.characterIndex ?? 0))
       || isStalePrincessOnMale;
@@ -757,6 +759,10 @@ export function reconcilePartyClassesAndExp(project: Project): string[] {
       id,
       name,
       ...(leadCommands?.length ? { battleCommands: structuredClone(leadCommands) } : {}),
+      ...(heroClass?.skillIds?.length ? { skillIds: [...heroClass.skillIds] } : {}),
+      ...(heroClass?.learnedSkills?.length ? { learnedSkills: structuredClone(heroClass.learnedSkills) } : {}),
+      ...(heroClass?.equipmentPermissions ? { equipmentPermissions: structuredClone(heroClass.equipmentPermissions) } : {}),
+      ...(heroClass?.parameterCurves ? { parameterCurves: structuredClone(heroClass.parameterCurves) } : {}),
     }));
     return id;
   };

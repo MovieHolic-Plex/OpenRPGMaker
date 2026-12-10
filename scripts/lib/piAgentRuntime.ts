@@ -1640,9 +1640,14 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             : [];
           // 배우가 이미 걷기 칩을 갖고 있는데 외형에 charset 참조가 비어 있으면 연결해 흉상·스프라이트 외형 일관성을 유지한다(JRPG R6 01·02 P1).
           if (!record.charset && !startedWalkChipAppearanceIds.has(record.id)) {
-            const linkedActor = ctx.project.database.actors.find(
-              (a) => actorIds.includes(a.id) || a.appearanceId === record.id || (record.name.trim() && a.name.trim() === record.name.trim()),
-            );
+            const actors = ctx.project.database.actors;
+            const trimmedName = record.name.trim();
+            const byExplicitId = actorIds.length > 0 ? actors.find((a) => actorIds.includes(a.id)) : undefined;
+            const byAppearance = !byExplicitId ? actors.find((a) => a.appearanceId === record.id) : undefined;
+            const nameMatches = !byExplicitId && !byAppearance && trimmedName
+              ? actors.filter((a) => a.name.trim() === trimmedName)
+              : [];
+            const linkedActor = byExplicitId ?? byAppearance ?? (nameMatches.length === 1 ? nameMatches[0] : undefined);
             if (linkedActor?.characterResourceId?.trim()) {
               record.charset = { resourceId: linkedActor.characterResourceId.trim(), characterIndex: linkedActor.characterIndex ?? 0 };
             }
