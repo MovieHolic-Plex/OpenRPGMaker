@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "wizarding_world",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 1708,
+  "packs": [
+    {
+      "category": "w01_academy_classrooms_library",
+      "packId": "world-obj-wizarding-world-w01",
+      "nameKo": "마법학교 교실·도서관·성채 실내",
+      "sprites": 100,
+      "tiles": 566,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "distDir": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/dist-pack"
+    },
+    {
+      "category": "w02_diagon_hogsmeade_shops",
+      "packId": "world-obj-wizarding-world-w02",
+      "nameKo": "마법사가·호그스미드 상점·마법거리",
+      "sprites": 100,
+      "tiles": 552,
+      "sheetSize": [
+        384,
+        368
+      ],
+      "distDir": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/dist-pack"
+    },
+    {
+      "category": "w03_herbology_forest_grounds",
+      "packId": "world-obj-wizarding-world-w03",
+      "nameKo": "약초학 온실·금지된 숲·호수·성채 경내",
+      "sprites": 100,
+      "tiles": 590,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/dist-pack"
+    }
+  ]
+}

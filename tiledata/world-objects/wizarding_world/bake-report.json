@@ -1,0 +1,33 @@
+{
+  "world": "wizarding_world",
+  "dry": false,
+  "categories": [
+    "w01_academy_classrooms_library",
+    "w02_diagon_hogsmeade_shops",
+    "w03_herbology_forest_grounds"
+  ],
+  "gate": {
+    "bundle_open": 300,
+    "owner_waiver": {
+      "batch": "owner-world-obj-wizarding-w01-w03-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 300
+    }
+  },
+  "kits_before": 1039,
+  "kits_after": 1039,
+  "kits_added": 300,
+  "tileGroups_added": 3,
+  "tiles_before": 8032,
+  "tiles_after": 8032,
+  "cells_baked": 1708,
+  "sheet_size_before": [
+    768,
+    2688
+  ],
+  "sheet_size_after": [
+    768,
+    2688
+  ],
+  "prior_tiles_changed": 0
+}
