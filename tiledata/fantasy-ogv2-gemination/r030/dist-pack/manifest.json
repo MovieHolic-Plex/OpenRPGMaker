@@ -1,0 +1,5572 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Gemination 판타지 기물 r030 (44종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 44종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-web-carbon (thinking: medium, via Gemination)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-web-carbon (thinking: medium, via Gemination))",
+  "content": {
+    "assets": {
+      "tex_fantasy-ogv2-gemination-r030": {
+        "id": "tex_fantasy-ogv2-gemination-r030",
+        "name": "fantasy-ogv2-gemination-r030.png",
+        "kind": "tileset",
+        "blob": "96751e328023bf0ae00a8169f2d086ad0fa31267bb33dc525c5b527f3489b31e",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 144,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 144
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-web-carbon (thinking: medium, via Gemination)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-ogv2-gemination-r030": {
+        "id": "ts_fantasy-ogv2-gemination-r030",
+        "name": "Gemination 판타지 기물 r030 (44종)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-ogv2-gemination-r030"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 144,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "고리배 약병 (1,1)",
+            "description": "Part of kit fa-ring-flask. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리배 약병 (2,1)",
+            "description": "Part of kit fa-ring-flask. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리배 약병 (1,2)",
+            "description": "Part of kit fa-ring-flask. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리배 약병 (2,2)",
+            "description": "Part of kit fa-ring-flask. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀주둥이 배합볼 (1,1)",
+            "description": "Part of kit fa-spouted-mixing-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀주둥이 배합볼 (2,1)",
+            "description": "Part of kit fa-spouted-mixing-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박하 연고통 더미 (1,1)",
+            "description": "Part of kit fa-frosted-salve-rounds. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박하 연고통 더미 (2,1)",
+            "description": "Part of kit fa-frosted-salve-rounds. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세칸 시험관받침 (1,1)",
+            "description": "Part of kit fa-potion-tube-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세칸 시험관받침 (2,1)",
+            "description": "Part of kit fa-potion-tube-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세칸 시험관받침 (1,2)",
+            "description": "Part of kit fa-potion-tube-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세칸 시험관받침 (2,2)",
+            "description": "Part of kit fa-potion-tube-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "다시마 침출통 (1,1)",
+            "description": "Part of kit fa-ribbon-kelp-vat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "다시마 침출통 (2,1)",
+            "description": "Part of kit fa-ribbon-kelp-vat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "다시마 침출통 (1,2)",
+            "description": "Part of kit fa-ribbon-kelp-vat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "다시마 침출통 (2,2)",
+            "description": "Part of kit fa-ribbon-kelp-vat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사프란 꽃포기 (1,1)",
+            "description": "Part of kit fa-split-saffron-crocus. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약포 붕대광주리 (1,1)",
+            "description": "Part of kit fa-bandage-roll-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약포 붕대광주리 (2,1)",
+            "description": "Part of kit fa-bandage-roll-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약포 붕대광주리 (1,2)",
+            "description": "Part of kit fa-bandage-roll-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약포 붕대광주리 (2,2)",
+            "description": "Part of kit fa-bandage-roll-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모래받침 둥근약병 (1,1)",
+            "description": "Part of kit fa-buried-sand-flasks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모래받침 둥근약병 (2,1)",
+            "description": "Part of kit fa-buried-sand-flasks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모래받침 둥근약병 (1,2)",
+            "description": "Part of kit fa-buried-sand-flasks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모래받침 둥근약병 (2,2)",
+            "description": "Part of kit fa-buried-sand-flasks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구리 계량물병 (1,1)",
+            "description": "Part of kit fa-copper-measuring-pitchers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구리 계량물병 (2,1)",
+            "description": "Part of kit fa-copper-measuring-pitchers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구리 계량물병 (1,2)",
+            "description": "Part of kit fa-copper-measuring-pitchers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구리 계량물병 (2,2)",
+            "description": "Part of kit fa-copper-measuring-pitchers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "나선 오렌지껍질 (1,1)",
+            "description": "Part of kit fa-spiral-orange-peel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "나선 오렌지껍질 (2,1)",
+            "description": "Part of kit fa-spiral-orange-peel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양귀비 압화책 (1,1)",
+            "description": "Part of kit fa-poppy-petal-pressbook. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양귀비 압화책 (2,1)",
+            "description": "Part of kit fa-poppy-petal-pressbook. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "꿀시럽 배합독 (1,1)",
+            "description": "Part of kit fa-honey-dipper-crock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "꿀시럽 배합독 (2,1)",
+            "description": "Part of kit fa-honey-dipper-crock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "꿀시럽 배합독 (1,2)",
+            "description": "Part of kit fa-honey-dipper-crock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "꿀시럽 배합독 (2,2)",
+            "description": "Part of kit fa-honey-dipper-crock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "alchemy",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별구멍 밀돌 (1,1)",
+            "description": "Part of kit fa-socket-puzzle-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별구멍 밀돌 (2,1)",
+            "description": "Part of kit fa-socket-puzzle-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별구멍 밀돌 (1,2)",
+            "description": "Part of kit fa-socket-puzzle-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별구멍 밀돌 (2,2)",
+            "description": "Part of kit fa-socket-puzzle-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌고리 순서판 (1,1)",
+            "description": "Part of kit fa-stone-ring-puzzle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌고리 순서판 (2,1)",
+            "description": "Part of kit fa-stone-ring-puzzle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌고리 순서판 (1,2)",
+            "description": "Part of kit fa-stone-ring-puzzle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌고리 순서판 (2,2)",
+            "description": "Part of kit fa-stone-ring-puzzle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 공받침 구유 (1,1)",
+            "description": "Part of kit fa-labyrinth-ball-cradle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 공받침 구유 (2,1)",
+            "description": "Part of kit fa-labyrinth-ball-cradle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리추 묶음 (1,1)",
+            "description": "Part of kit fa-counterweight-pyramid. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리추 묶음 (2,1)",
+            "description": "Part of kit fa-counterweight-pyramid. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리추 묶음 (1,2)",
+            "description": "Part of kit fa-counterweight-pyramid. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고리추 묶음 (2,2)",
+            "description": "Part of kit fa-counterweight-pyramid. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃투구 보관광주리 (1,1)",
+            "description": "Part of kit fa-knights-helmet-cache. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃투구 보관광주리 (2,1)",
+            "description": "Part of kit fa-knights-helmet-cache. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃투구 보관광주리 (1,2)",
+            "description": "Part of kit fa-knights-helmet-cache. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃투구 보관광주리 (2,2)",
+            "description": "Part of kit fa-knights-helmet-cache. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 바람바퀴 (1,1)",
+            "description": "Part of kit fa-cave-draft-vane. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 바람바퀴 (2,1)",
+            "description": "Part of kit fa-cave-draft-vane. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 바람바퀴 (1,2)",
+            "description": "Part of kit fa-cave-draft-vane. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 바람바퀴 (2,2)",
+            "description": "Part of kit fa-cave-draft-vane. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겹쳐 굳은 방패 (1,1)",
+            "description": "Part of kit fa-fused-shield-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "겹쳐 굳은 방패 (2,1)",
+            "description": "Part of kit fa-fused-shield-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 단면모형 (1,1)",
+            "description": "Part of kit fa-cave-survey-model. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 단면모형 (2,1)",
+            "description": "Part of kit fa-cave-survey-model. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 단면모형 (1,2)",
+            "description": "Part of kit fa-cave-survey-model. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동굴 단면모형 (2,2)",
+            "description": "Part of kit fa-cave-survey-model. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원반 열쇠꽂이 (1,1)",
+            "description": "Part of kit fa-vault-token-trough. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원반 열쇠꽂이 (2,1)",
+            "description": "Part of kit fa-vault-token-trough. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원반 열쇠꽂이 (1,2)",
+            "description": "Part of kit fa-vault-token-trough. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원반 열쇠꽂이 (2,2)",
+            "description": "Part of kit fa-vault-token-trough. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거인 발자국 본 (1,1)",
+            "description": "Part of kit fa-cavern-bootprint-cast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거인 발자국 본 (2,1)",
+            "description": "Part of kit fa-cavern-bootprint-cast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "dungeon",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거인걸음 덧신 (1,1)",
+            "description": "Part of kit fa-seven-league-slippers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거인걸음 덧신 (2,1)",
+            "description": "Part of kit fa-seven-league-slippers. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "뭉게구름 발걸상 (1,1)",
+            "description": "Part of kit fa-sleeping-cloud-footstool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "뭉게구름 발걸상 (2,1)",
+            "description": "Part of kit fa-sleeping-cloud-footstool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별배나무 묘목 (1,1)",
+            "description": "Part of kit fa-wishbone-sapling. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별배나무 묘목 (2,1)",
+            "description": "Part of kit fa-wishbone-sapling. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별배나무 묘목 (1,2)",
+            "description": "Part of kit fa-wishbone-sapling. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별배나무 묘목 (2,2)",
+            "description": "Part of kit fa-wishbone-sapling. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 별봉랍 (1,1)",
+            "description": "Part of kit fa-giant-wax-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점괘과자 방석 (1,1)",
+            "description": "Part of kit fa-fortune-cookie-ottoman. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점괘과자 방석 (2,1)",
+            "description": "Part of kit fa-fortune-cookie-ottoman. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별종이 접은배 (1,1)",
+            "description": "Part of kit fa-enchanted-paper-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별종이 접은배 (2,1)",
+            "description": "Part of kit fa-enchanted-paper-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "녹아내린 시계걸상 (1,1)",
+            "description": "Part of kit fa-melting-clock-stool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "녹아내린 시계걸상 (2,1)",
+            "description": "Part of kit fa-melting-clock-stool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "녹아내린 시계걸상 (1,2)",
+            "description": "Part of kit fa-melting-clock-stool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "녹아내린 시계걸상 (2,2)",
+            "description": "Part of kit fa-melting-clock-stool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소원찻잔 안락의자 (1,1)",
+            "description": "Part of kit fa-wishing-well-teacup. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소원찻잔 안락의자 (2,1)",
+            "description": "Part of kit fa-wishing-well-teacup. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소원찻잔 안락의자 (1,2)",
+            "description": "Part of kit fa-wishing-well-teacup. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소원찻잔 안락의자 (2,2)",
+            "description": "Part of kit fa-wishing-well-teacup. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별단추 융단가방 (1,1)",
+            "description": "Part of kit fa-magic-carpetbag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별단추 융단가방 (2,1)",
+            "description": "Part of kit fa-magic-carpetbag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별단추 융단가방 (1,2)",
+            "description": "Part of kit fa-magic-carpetbag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별단추 융단가방 (2,2)",
+            "description": "Part of kit fa-magic-carpetbag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무지개천 마술모자 (1,1)",
+            "description": "Part of kit fa-magicians-silk-hat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무지개천 마술모자 (2,1)",
+            "description": "Part of kit fa-magicians-silk-hat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무지개천 마술모자 (1,2)",
+            "description": "Part of kit fa-magicians-silk-hat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무지개천 마술모자 (2,2)",
+            "description": "Part of kit fa-magicians-silk-hat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "접은 별종이등 (1,1)",
+            "description": "Part of kit fa-star-cut-paper-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "접은 별종이등 (2,1)",
+            "description": "Part of kit fa-star-cut-paper-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "접은 별종이등 (1,2)",
+            "description": "Part of kit fa-star-cut-paper-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "접은 별종이등 (2,2)",
+            "description": "Part of kit fa-star-cut-paper-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "magic",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노래톱 악기받침 (1,1)",
+            "description": "Part of kit fa-tavern-singing-saw. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노래톱 악기받침 (2,1)",
+            "description": "Part of kit fa-tavern-singing-saw. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노래톱 악기받침 (1,2)",
+            "description": "Part of kit fa-tavern-singing-saw. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노래톱 악기받침 (2,2)",
+            "description": "Part of kit fa-tavern-singing-saw. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (1,1)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (2,1)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (1,2)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (2,2)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (1,3)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "술잔 경품 돌림판 (2,3)",
+            "description": "Part of kit fa-pub-prize-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "난롯가 식빵꽂이 (1,1)",
+            "description": "Part of kit fa-fireside-toast-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "난롯가 식빵꽂이 (2,1)",
+            "description": "Part of kit fa-fireside-toast-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "속 파낸 빵그릇 (1,1)",
+            "description": "Part of kit fa-bread-bowl-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "속 파낸 빵그릇 (2,1)",
+            "description": "Part of kit fa-bread-bowl-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구운 옥수수 광주리 (1,1)",
+            "description": "Part of kit fa-tavern-corn-husk-basket. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구운 옥수수 광주리 (2,1)",
+            "description": "Part of kit fa-tavern-corn-husk-basket. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구운 옥수수 광주리 (1,2)",
+            "description": "Part of kit fa-tavern-corn-husk-basket. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구운 옥수수 광주리 (2,2)",
+            "description": "Part of kit fa-tavern-corn-husk-basket. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상판 접는 맥주탁자 (1,1)",
+            "description": "Part of kit fa-tavern-tilt-top-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상판 접는 맥주탁자 (2,1)",
+            "description": "Part of kit fa-tavern-tilt-top-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상판 접는 맥주탁자 (1,2)",
+            "description": "Part of kit fa-tavern-tilt-top-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상판 접는 맥주탁자 (2,2)",
+            "description": "Part of kit fa-tavern-tilt-top-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모서리 팔걸이의자 (1,1)",
+            "description": "Part of kit fa-taproom-corner-chair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모서리 팔걸이의자 (2,1)",
+            "description": "Part of kit fa-taproom-corner-chair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모서리 팔걸이의자 (1,2)",
+            "description": "Part of kit fa-taproom-corner-chair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "모서리 팔걸이의자 (2,2)",
+            "description": "Part of kit fa-taproom-corner-chair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "완두 수프 재료통 (1,1)",
+            "description": "Part of kit fa-split-pea-bin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "완두 수프 재료통 (2,1)",
+            "description": "Part of kit fa-split-pea-bin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "완두 수프 재료통 (1,2)",
+            "description": "Part of kit fa-split-pea-bin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "완두 수프 재료통 (2,2)",
+            "description": "Part of kit fa-split-pea-bin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕관 비스킷 깡통 (1,1)",
+            "description": "Part of kit fa-tavern-biscuit-stamp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕관 비스킷 깡통 (2,1)",
+            "description": "Part of kit fa-tavern-biscuit-stamp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맥주잔 모금함 (1,1)",
+            "description": "Part of kit fa-mug-shaped-tip-box. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맥주잔 모금함 (2,1)",
+            "description": "Part of kit fa-mug-shaped-tip-box. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맥주잔 모금함 (1,2)",
+            "description": "Part of kit fa-mug-shaped-tip-box. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맥주잔 모금함 (2,2)",
+            "description": "Part of kit fa-mug-shaped-tip-box. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "반달파이 배달바구니 (1,1)",
+            "description": "Part of kit fa-open-pasty-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "반달파이 배달바구니 (2,1)",
+            "description": "Part of kit fa-open-pasty-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "반달파이 배달바구니 (1,2)",
+            "description": "Part of kit fa-open-pasty-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "반달파이 배달바구니 (2,2)",
+            "description": "Part of kit fa-open-pasty-hamper. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "fantasy",
+              "tavern",
+              "object-gen-v2",
+              "gemination"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "fa-ring-flask",
+            "kind": "section",
+            "name": "고리배 약병",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "고리배 약병 — A teal glass flask stands on a flattened foot, with a corked neck above a thumb-wide hole through its round belly and amber liquid filling the lower curve.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "고리배 약병",
+                "fa-ring-flask"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-spouted-mixing-bowl",
+            "kind": "section",
+            "name": "귀주둥이 배합볼",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "귀주둥이 배합볼 — A low cream mixing bowl has a triangular pouring lip on one side, a broad loop handle opposite it, and a streak of violet paste down its front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "귀주둥이 배합볼",
+                "fa-spouted-mixing-bowl"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-frosted-salve-rounds",
+            "kind": "section",
+            "name": "박하 연고통 더미",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "박하 연고통 더미 — Three squat blue salve tins overlap in a low pyramid, with the upper tin open to show a single swirl of mint-green balm above the two silver rims below.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "박하 연고통 더미",
+                "fa-frosted-salve-rounds"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-potion-tube-block",
+            "kind": "section",
+            "name": "세칸 시험관받침",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "세칸 시험관받침 — Three thumb-thick glass tubes poke out of a low walnut block at staggered heights, with red, honey-yellow, and blue liquid visible through one broad cutout in front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "세칸 시험관받침",
+                "fa-potion-tube-block"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-ribbon-kelp-vat",
+            "kind": "section",
+            "name": "다시마 침출통",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "다시마 침출통 — A broad oval clay vat holds amber liquid and two dark green kelp ribbons, one folded over the ochre rim and trailing halfway down the front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "다시마 침출통",
+                "fa-ribbon-kelp-vat"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-split-saffron-crocus",
+            "kind": "section",
+            "name": "사프란 꽃포기",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  16
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "사프란 꽃포기 — A single violet crocus opens directly above a low green tuft, its three broad cupped petals framing a vivid fork of orange at the front. Reviewer rejected the previous drawing: a tiny purple blob that reads as a face. Make it 32x16: a low clump of several purple crocus flowers with open cup-shaped petals and bright orange threads, thin grass-like leaves around them.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "사프란 꽃포기",
+                "fa-split-saffron-crocus"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-bandage-roll-hamper",
+            "kind": "section",
+            "name": "약포 붕대광주리",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  17,
+                  18
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약포 붕대광주리 — Three fat rolls of unbleached linen fill a low ochre hamper, their spiral ends turned forward and one broad strip unrolling over the rim onto the floor.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "약포 붕대광주리",
+                "fa-bandage-roll-hamper"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-buried-sand-flasks",
+            "kind": "section",
+            "name": "모래받침 둥근약병",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모래받침 둥근약병 — Two round-bottomed flasks nest at opposite tilts in an open redwood box of pale sand, with one broad green bulb showing through a dip in the front board. Reviewer rejected the previous drawing: the green flask reads as a frog on a box. Draw a shallow wooden tray of sand with three round glass flasks of different colours half buried upright in it, only their necks and upper bulbs showing.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "모래받침 둥근약병",
+                "fa-buried-sand-flasks"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-copper-measuring-pitchers",
+            "kind": "section",
+            "name": "구리 계량물병",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "구리 계량물병 — Two graduated copper pitchers stand nested together, with offset pointed lips, squared handles, and three broad pale bands across the taller front belly.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "구리 계량물병",
+                "fa-copper-measuring-pitchers"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-spiral-orange-peel",
+            "kind": "section",
+            "name": "나선 오렌지껍질",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  29,
+                  30
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "나선 오렌지껍질 — A thick orange rind curls in two loose turns beside the pale peeled fruit, with the white pith facing forward along the lifted end. Reviewer rejected the previous drawing: unreadable. Draw one whole orange on a small plate with a long continuous spiral strip of peel unwinding from it onto the plate, the peeled part showing pale segments.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "나선 오렌지껍질",
+                "fa-spiral-orange-peel"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-poppy-petal-pressbook",
+            "kind": "section",
+            "name": "양귀비 압화책",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "양귀비 압화책 — An open brown herbarium lies flat with a large scarlet poppy pressed across one cream page, its outer petal projecting beyond the stepped front page edges.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "양귀비 압화책",
+                "fa-poppy-petal-pressbook"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-honey-dipper-crock",
+            "kind": "section",
+            "name": "꿀시럽 배합독",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  35,
+                  36
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "꿀시럽 배합독 — A squat yellow-glazed crock has a broad ribbed wooden dipper resting across its open mouth, with a thick amber drip crossing the dark front rim. Reviewer rejected the previous drawing: the drip reads as a nose on a face. Draw a squat yellow clay honey pot with an open top seen from above full of golden honey, a wooden dipper leaning out of it, drips only on one side.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "alchemy",
+                "object-gen-v2",
+                "gemination",
+                "꿀시럽 배합독",
+                "fa-honey-dipper-crock"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-socket-puzzle-block",
+            "kind": "section",
+            "name": "별구멍 밀돌",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "별구멍 밀돌 — A squat basalt cube has a star-shaped socket cut deep into its top and two broad skid grooves worn into the lower edge of its front face. Reviewer rejected the previous drawing: reads as a robot face. Draw a waist-high square stone block whose TOP face, seen from above, has a carved star-shaped socket and a matching star stone lying beside the block on the floor; plain front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "별구멍 밀돌",
+                "fa-socket-puzzle-block"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-stone-ring-puzzle",
+            "kind": "section",
+            "name": "돌고리 순서판",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "돌고리 순서판 — Three thick sandstone rings of decreasing size sit on one of three stout pegs, with the two bare peg tops visible across the front of the dark stone base.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "돌고리 순서판",
+                "fa-stone-ring-puzzle"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-labyrinth-ball-cradle",
+            "kind": "section",
+            "name": "황동 공받침 구유",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 공받침 구유 — A polished brass ball rests at one end of a short U-shaped slate trough, with the empty curved channel and its open front end clearly visible. Reviewer rejected the previous drawing: unreadable. Draw a long wooden trough on short legs with a winding groove carved along its top and a brass ball resting in the groove, seen from above at an angle.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "황동 공받침 구유",
+                "fa-labyrinth-ball-cradle"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-counterweight-pyramid",
+            "kind": "section",
+            "name": "고리추 묶음",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "고리추 묶음 — Three squat iron scale weights stand in a close group, each with a broad flat base and a raised rectangular grip cut through its narrower top.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "고리추 묶음",
+                "fa-counterweight-pyramid"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-knights-helmet-cache",
+            "kind": "section",
+            "name": "깃투구 보관광주리",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "깃투구 보관광주리 — A single domed bronze helmet fills a battered wicker basket, with its broad red crest sweeping backward and its plain flared neck guard overlapping the front rim. Reviewer rejected the previous drawing: reads as an egg in a nest. Draw a woven basket holding two steel knight helmets with visors and a red plume, the metal clearly shiny grey with slits on the visors.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "깃투구 보관광주리",
+                "fa-knights-helmet-cache"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-cave-draft-vane",
+            "kind": "section",
+            "name": "동굴 바람바퀴",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동굴 바람바퀴 — Four broad copper paddles turn around a horizontal axle between two low stone cheeks, with one green-patinated paddle projecting toward the viewer. Reviewer rejected the previous drawing: reads as a robot. Draw a wooden windmill-like wheel with four cloth vanes mounted on a short post set in a rock, the vanes clearly radiating from a central hub.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "동굴 바람바퀴",
+                "fa-cave-draft-vane"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-fused-shield-stack",
+            "kind": "section",
+            "name": "겹쳐 굳은 방패",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "겹쳐 굳은 방패 — Three round iron shields lie face-up in an offset stack, their scalloped rusted rims fused together beneath a single broad bronze boss on top. Reviewer rejected the previous drawing: still an unreadable smear. Draw ONE large round wooden shield lying flat, seen from above: iron rim, central iron boss, painted quarters, with a second shield edge peeking out under it.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "겹쳐 굳은 방패",
+                "fa-fused-shield-stack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-cave-survey-model",
+            "kind": "section",
+            "name": "동굴 단면모형",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동굴 단면모형 — A hand-sized mountain of gray clay sits on a square board, its front cut away to show two ochre chambers joined by a broad slanting passage.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "동굴 단면모형",
+                "fa-cave-survey-model"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-vault-token-trough",
+            "kind": "section",
+            "name": "원반 열쇠꽂이",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "원반 열쇠꽂이 — Three thick bronze disks stand on edge in a low black stone holder, with a triangular bite missing from the exposed rim of the foremost disk. Reviewer rejected the previous drawing: the tokens read as bread loaves. Draw thin flat round bronze coins, edge-on like slices, standing in a row of narrow slots on a stone ledge, one coin lying flat in front showing a stamped key mark.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "원반 열쇠꽂이",
+                "fa-vault-token-trough"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-cavern-bootprint-cast",
+            "kind": "section",
+            "name": "거인 발자국 본",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  69,
+                  70
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거인 발자국 본 — A pale clay cast of a giant boot sole lies tread-side up, with a squared heel, broad rounded toe, and three deep diagonal grooves across its raised front half. Reviewer rejected the previous drawing: reads as a sneaker. Draw a flat slab of pale plaster on the ground with one huge sunken bootprint pressed into its top face, the tread lines visible inside the print.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "dungeon",
+                "object-gen-v2",
+                "gemination",
+                "거인 발자국 본",
+                "fa-cavern-bootprint-cast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-seven-league-slippers",
+            "kind": "section",
+            "name": "거인걸음 덧신",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거인걸음 덧신 — A pair of oversized plum slippers rests heel to heel, each with a deep gold-lined opening and a broad toe that curls upward into a tight hook.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "거인걸음 덧신",
+                "fa-seven-league-slippers"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-sleeping-cloud-footstool",
+            "kind": "section",
+            "name": "뭉게구름 발걸상",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "뭉게구름 발걸상 — A cloud-shaped white footstool has three padded humps across its top, a blue shadow under the scalloped front, and two short gold feet.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "뭉게구름 발걸상",
+                "fa-sleeping-cloud-footstool"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-wishbone-sapling",
+            "kind": "section",
+            "name": "별배나무 묘목",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "별배나무 묘목 — A silver-barked sapling forks close to the soil, with a heavy five-pointed golden pear hanging from each tip above a single dark leaf on the front branch.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "별배나무 묘목",
+                "fa-wishbone-sapling"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-giant-wax-seal",
+            "kind": "section",
+            "name": "거대 별봉랍",
+            "width": 1,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  79
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거대 별봉랍 — A palm-thick disk of crimson sealing wax lies on the ground, its raised gold star surrounded by a scalloped rim that bulges toward the front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "거대 별봉랍",
+                "fa-giant-wax-seal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-fortune-cookie-ottoman",
+            "kind": "section",
+            "name": "점괘과자 방석",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "점괘과자 방석 — An ochre floor cushion folds into the pinched crescent of a fortune cookie, with a wide blank ivory ribbon protruding from its split front seam.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "점괘과자 방석",
+                "fa-fortune-cookie-ottoman"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-enchanted-paper-boat",
+            "kind": "section",
+            "name": "별종이 접은배",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "별종이 접은배 — A stiff indigo paper boat rests on its flat keel, with a tall silver center fold, two upturned ends, and a single gold star on the near side.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "별종이 접은배",
+                "fa-enchanted-paper-boat"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-melting-clock-stool",
+            "kind": "section",
+            "name": "녹아내린 시계걸상",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  86,
+                  87
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "녹아내린 시계걸상 — A blue clock dial drapes like soft cloth over a squat walnut stool, with two thick brass hands on top and the gold rim sagging between the front legs.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "녹아내린 시계걸상",
+                "fa-melting-clock-stool"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-wishing-well-teacup",
+            "kind": "section",
+            "name": "소원찻잔 안락의자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소원찻잔 안락의자 — A giant cobalt teacup sits flat on its saucer, with a wedge cut from the front to expose a cream seat cushion and a round handle rising on the right.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "소원찻잔 안락의자",
+                "fa-wishing-well-teacup"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-magic-carpetbag",
+            "kind": "section",
+            "name": "별단추 융단가방",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "별단추 융단가방 — A plum carpetbag stands open on four brass feet, its two stiff handles framing a midnight-blue opening and one oversized star clasp centered on the bulging front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "별단추 융단가방",
+                "fa-magic-carpetbag"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-magicians-silk-hat",
+            "kind": "section",
+            "name": "무지개천 마술모자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무지개천 마술모자 — An upturned black silk top hat stands on its flat crown, with a broad rainbow scarf spilling over the oval brim and folding onto the floor in front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "무지개천 마술모자",
+                "fa-magicians-silk-hat"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-star-cut-paper-lantern",
+            "kind": "section",
+            "name": "접은 별종이등",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "접은 별종이등 — A five-pointed lantern of folded saffron paper rests on its two lower points in a walnut foot, with a bright central ridge standing proud of the rust-red front facets.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "magic",
+                "object-gen-v2",
+                "gemination",
+                "접은 별종이등",
+                "fa-star-cut-paper-lantern"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-tavern-singing-saw",
+            "kind": "section",
+            "name": "노래톱 악기받침",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  106,
+                  107
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노래톱 악기받침 — A broad silver musical saw curves upward from a low walnut cradle, with its amber loop handle resting against the front foot and its rounded tip bent back.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "노래톱 악기받침",
+                "fa-tavern-singing-saw"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-pub-prize-wheel",
+            "kind": "section",
+            "name": "술잔 경품 돌림판",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  108,
+                  109
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  110,
+                  111
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  112,
+                  113
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "술잔 경품 돌림판 — A painted wooden wheel stands on two splayed oak feet, with alternating red and cream wedges, a brass hub, and a tankard-shaped pointer touching its upper rim.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "술잔 경품 돌림판",
+                "fa-pub-prize-wheel"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "fa-fireside-toast-rack",
+            "kind": "section",
+            "name": "난롯가 식빵꽂이",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "난롯가 식빵꽂이 — Three thick slices of brown toast stand upright between squat iron loops on a footed rack, with the nearest golden slice rising above the dark front rail.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "난롯가 식빵꽂이",
+                "fa-fireside-toast-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-bread-bowl-stack",
+            "kind": "section",
+            "name": "속 파낸 빵그릇",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "속 파낸 빵그릇 — Two round rye loaves sit on a low oval serving board, their tops cut away to expose large cream-lined hollows and one crusty cap leaning against the front loaf.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "속 파낸 빵그릇",
+                "fa-bread-bowl-stack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-tavern-corn-husk-basket",
+            "kind": "section",
+            "name": "구운 옥수수 광주리",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  118,
+                  119
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  120,
+                  121
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "구운 옥수수 광주리 — Three golden corn cobs lean outward from a low willow basket, with broad green husks peeled back in pointed flaps over the front rim.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "구운 옥수수 광주리",
+                "fa-tavern-corn-husk-basket"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-tavern-tilt-top-table",
+            "kind": "section",
+            "name": "상판 접는 맥주탁자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  122,
+                  123
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  124,
+                  125
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상판 접는 맥주탁자 — A round oak tabletop tilts nearly upright on a three-footed pedestal, exposing its broad underside brace and a hinged brass catch near the front edge. Reviewer rejected the previous drawing: the two cutouts read as eyes. Draw a round wooden table with its top tilted up vertically on a tripod base, the top's face plain with a ring of wood grain and one small brass latch at the side.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "상판 접는 맥주탁자",
+                "fa-tavern-tilt-top-table"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-taproom-corner-chair",
+            "kind": "section",
+            "name": "모서리 팔걸이의자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  127
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  128,
+                  129
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모서리 팔걸이의자 — A square walnut seat points one corner forward, with a low curved back wrapping the two rear sides and a single broad front leg beneath the pointed cushion.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "모서리 팔걸이의자",
+                "fa-taproom-corner-chair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-split-pea-bin",
+            "kind": "section",
+            "name": "완두 수프 재료통",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  130,
+                  131
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  132,
+                  133
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "완두 수프 재료통 — A tall oval grain bin has a crescent cut low in its front, where yellow split peas fill a projecting wooden scoop beneath the domed green lid.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "완두 수프 재료통",
+                "fa-split-pea-bin"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-tavern-biscuit-stamp",
+            "kind": "section",
+            "name": "왕관 비스킷 깡통",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  134,
+                  135
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "왕관 비스킷 깡통 — A shallow red tin stands open on the floor with three crown-shaped biscuits stacked inside, their blunt gold points visible above the rim and the matching lid propped in front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "왕관 비스킷 깡통",
+                "fa-tavern-biscuit-stamp"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "fa-mug-shaped-tip-box",
+            "kind": "section",
+            "name": "맥주잔 모금함",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  136,
+                  137
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  138,
+                  139
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "맥주잔 모금함 — A knee-high oak tip box takes the shape of a tankard, with a square loop handle, a dark coin slot in its cream foam-shaped lid, and two brass hoops across the front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "맥주잔 모금함",
+                "fa-mug-shaped-tip-box"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "fa-open-pasty-hamper",
+            "kind": "section",
+            "name": "반달파이 배달바구니",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  140,
+                  141
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  142,
+                  143
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "반달파이 배달바구니 — A shallow rectangular hamper holds three upright half-moon pasties, with scalloped golden crusts above the rim and a corner of red linen folded down the front.",
+              "placementRules": "",
+              "tags": [
+                "fantasy",
+                "tavern",
+                "object-gen-v2",
+                "gemination",
+                "반달파이 배달바구니",
+                "fa-open-pasty-hamper"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "25ef73a9b59f0b70668a2901b3ab3bd906b89dc2cd10ec6fb41c140aea2afe9d"
+  ],
+  "blobs": [
+    {
+      "sha256": "96751e328023bf0ae00a8169f2d086ad0fa31267bb33dc525c5b527f3489b31e",
+      "mime": "image/png",
+      "bytes": 31182
+    },
+    {
+      "sha256": "25ef73a9b59f0b70668a2901b3ab3bd906b89dc2cd10ec6fb41c140aea2afe9d",
+      "mime": "image/png",
+      "bytes": 36565
+    }
+  ]
+}
