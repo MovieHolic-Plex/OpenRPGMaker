@@ -24,7 +24,7 @@ export interface EnemyDifficultyEstimate {
   readonly samples: number;
 }
 
-const SAMPLES = 30;
+const SAMPLES = 8;
 const SEED = 12345;
 
 const GRADE_LABEL: Record<EnemyDifficultyGrade, string> = { easy: "쉬움", normal: "보통", hard: "어려움" };

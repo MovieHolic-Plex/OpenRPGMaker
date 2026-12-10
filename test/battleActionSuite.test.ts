@@ -1833,10 +1833,14 @@ describe("hitbox", () => {
 
       // Custom 220ms parry window turns a 190ms guard hold into a parry (default 145ms would only guard)
       const wideParry = evaluateActionDefense({
-        guardHeld: true,
-        guardHoldMs: 190,
+        incomingDamage: 20,
+        guarding: true,
+        guardHeldMs: 190,
+        guardDamageFn: (damage) => Math.floor(damage * 0.5),
         dodgeIframesMs: 0,
-        dodgeElapsedMs: 999,
+        dodgeTotalMs: 300,
+        stamina: 40,
+        staminaMax: 100,
         parryWindowMs: 220,
       });
       expect(wideParry.kind).toBe("parry");

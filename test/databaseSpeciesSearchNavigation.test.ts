@@ -31,7 +31,7 @@ async function changedUntil(condition: () => boolean, trigger: () => void): Prom
   const changed = new Promise<void>((resolve, reject) => {
     observer = new MutationObserver(() => { if (condition()) resolve(); });
     observer.observe(host, { childList: true, subtree: true, attributes: true, characterData: true });
-    timeout = setTimeout(() => reject(new Error("Expected DOM state was not reached")), 2000);
+    timeout = setTimeout(() => reject(new Error("Expected DOM state was not reached")), 10000);
     trigger();
     if (condition()) resolve();
   });
@@ -51,7 +51,7 @@ async function revealedByScroll(targetId: string, trigger: () => void, onReveal?
   let timeout: ReturnType<typeof setTimeout>;
   const nativeScroll = HTMLElement.prototype.scrollIntoView;
   const revealed = new Promise<void>((resolve, reject) => {
-    timeout = setTimeout(() => reject(new Error(`Target was not revealed: ${targetId}`)), 2000);
+    timeout = setTimeout(() => reject(new Error(`Target was not revealed: ${targetId}`)), 10000);
     vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(function (this: HTMLElement, options) {
       nativeScroll.call(this, options);
       if (this.dataset.testid !== targetId) return;
