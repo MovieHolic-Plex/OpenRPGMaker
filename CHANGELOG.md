@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.606.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r054 48종 (적대적 VQA 통과) (#5905) (`5c87f33`)
+- **world-objects** — add modern_campus MC01-MC03 +280 objects (225 -> 505) (#5906) (`b860b2e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r054 48종 (적대적 VQA 통과) (#5905) (`5c87f33`)
+- **world-objects** — add modern_campus MC01-MC03 +280 objects (225 -> 505) (#5906) (`b860b2e`)
+
 ## 0.605.0 — 2026-12-11
 
 ### 주요 변경
