@@ -1,0 +1,352 @@
+{
+  "code": "DE04",
+  "slug": "de04_oasis_nomad_dunes",
+  "nameKo": "오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선",
+  "count": 40,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "de04_b01": {
+      "title": "대추야자·무화과·아카시아 오아시스 수목군 (10)",
+      "items": [
+        {
+          "id": "de-w04-tre-plm",
+          "nameKo": "열매 주렁주렁 거대 오아시스 대추야자",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall curved ringed date palm crowned with radiating layered emerald frond plumes and golden date clusters."
+        },
+        {
+          "id": "de-w04-tre-twp",
+          "nameKo": "기울어진 쌍둥이 오아시스 야자수",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twin gracefully leaning desert oasis palms sharing overlapping sunlit feathery green frond crowns."
+        },
+        {
+          "id": "de-w04-tre-aca",
+          "nameKo": "평평한 우산수관 사막 아카시아나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculptural twisted-trunk desert acacia with wide tiered clustered multi-lobed olive-green foliage canopy."
+        },
+        {
+          "id": "de-w04-tre-fig",
+          "nameKo": "풍성한 오아시스 무화과 그늘나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Broad lush oasis fig tree built from overlapping sunlit emerald multi-lobed leaf puffs and purple figs."
+        },
+        {
+          "id": "de-w04-tre-oli",
+          "nameKo": "은빛 잎 오래된 사막 올리브 고목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Gnarled pale-barked ancient olive tree with clustered silvery-green multi-lobed leaf crowns."
+        },
+        {
+          "id": "de-w04-tre-yng",
+          "nameKo": "어린 오아시스 대추야자 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact young date palm bursting with bright arching green fronds from sandy turf."
+        },
+        {
+          "id": "de-w04-tre-ded",
+          "nameKo": "햇볕에 바랜 사막 고사목 앙상나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twisted sun-bleached pale dead desert acacia snag rooted in cracked ochre rock."
+        },
+        {
+          "id": "de-w04-tre-bmb",
+          "nameKo": "오아시스 수변 거대 파피루스 숲",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense stand of tall green Nile papyrus reeds topped with radiating feathery umbel tufts."
+        },
+        {
+          "id": "de-w04-tre-fan",
+          "nameKo": "부채잎 사막 워싱토니아 야자수",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Sturdy desert fan-palm crowned with layered pleated emerald-and-gold leaf sprays."
+        },
+        {
+          "id": "de-w04-tre-cit",
+          "nameKo": "오아시스 야생 레몬·석류 관목수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clustered multi-lobed oasis orchard shrub dotted with bright yellow lemons and red blossoms."
+        }
+      ]
+    },
+    "de04_b02": {
+      "title": "사막 선인장·알로에·협죽도·오아시스 연못·사암 바위 (10)",
+      "items": [
+        {
+          "id": "de-w04-flr-cac",
+          "nameKo": "팔 뻗은 거대 기둥 사막 선인장",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall fluted emerald desert saguaro cactus with twin curved arms and tiny yellow top blossoms."
+        },
+        {
+          "id": "de-w04-flr-prk",
+          "nameKo": "붉은 열매 핀 부채선인장 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clustered spiny green prickly-pear cactus pads studded with bright crimson cactus pears."
+        },
+        {
+          "id": "de-w04-flr-alo",
+          "nameKo": "꽃대 올린 대형 사막 알로에 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Spiky blue-green rosette of desert agave and aloe sending up an orange flower stalk."
+        },
+        {
+          "id": "de-w04-flr-ole",
+          "nameKo": "진홍·분홍 꽃 만발한 협죽도 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush oasis oleander bush covered in bright pink and crimson desert flower clusters."
+        },
+        {
+          "id": "de-w04-flr-pol",
+          "nameKo": "야자 그늘 맑은 오아시스 천연 샘",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Natural sandstone-edged oasis spring brimming with sparkling turquoise water and reeds."
+        },
+        {
+          "id": "de-w04-flr-lot",
+          "nameKo": "오아시스 파란 나일 연꽃 수련군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Floating emerald lily pads crowned with radiant azure-blue and cream Egyptian lotuses.",
+          "decal": true
+        },
+        {
+          "id": "de-w04-flr-shr",
+          "nameKo": "건조한 사막 가시덤불·회전초",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tangled dry olive-ochre desert thorn scrub and windblown tumbleweed."
+        },
+        {
+          "id": "de-w04-flr-grs",
+          "nameKo": "오아시스 물가 무성한 황금 갈대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sunlit oasis waterside clump of tall green sedge and golden-tipped desert reeds."
+        },
+        {
+          "id": "de-w04-flr-ros",
+          "nameKo": "사막 바위 틈 피어난 사막장미꽃",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sculpted crystalline ochre-pink desert rose mineral cluster nestled in sand."
+        },
+        {
+          "id": "de-w04-flr-stp",
+          "nameKo": "오아시스 얕은 물 사암 징검돌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Four warm flat sandstone stepping blocks set across sparkling oasis shallows.",
+          "decal": true
+        }
+      ]
+    },
+    "de04_b03": {
+      "title": "베두인 유목민 줄무늬 천막·모닥불·물가죽·사막 짐수레 (10)",
+      "items": [
+        {
+          "id": "de-w04-nom-tnt",
+          "nameKo": "베두인 유목민 대형 줄무늬 천막",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide low-slung woven black, crimson, and cream striped Bedouin desert tent with propped awning."
+        },
+        {
+          "id": "de-w04-nom-sm1",
+          "nameKo": "유목민 원뿔형 사막 여행 천막",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright saffron-and-teal pointed desert nomad pavilion crowned with brass finial."
+        },
+        {
+          "id": "de-w04-nom-fir",
+          "nameKo": "주전자 얹힌 유목민 모래 모닥불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stone-ringed desert campfire glowing bright orange beneath a hanging blackened brass coffee pot."
+        },
+        {
+          "id": "de-w04-nom-mat",
+          "nameKo": "모래 위 펼친 베두인 양탄자 쉼터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat red-and-ochre woven nomad ground carpet bordered by rolled travel blankets.",
+          "decal": true
+        },
+        {
+          "id": "de-w04-nom-wat",
+          "nameKo": "삼각대 매단 대형 가죽 물부대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lashed desert cedar tripod suspending cool bulging goatskin water bags and clay cup."
+        },
+        {
+          "id": "de-w04-nom-crt",
+          "nameKo": "유목민 천막·짐 실은 사막 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-weathered wooden desert cart piled with rolled carpets, water jugs, and tent poles."
+        },
+        {
+          "id": "de-w04-nom-flc",
+          "nameKo": "사막 매사냥용 가죽 매 횃대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sand-planted wooden falconry perch block draped with tasseled leather hood and gauntlet."
+        },
+        {
+          "id": "de-w04-nom-lnt",
+          "nameKo": "야영지 깃발 달린 철제 호롱 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Driven iron desert camp staff flying a tiny crimson pennant above a glowing brass lantern."
+        },
+        {
+          "id": "de-w04-nom-bak",
+          "nameKo": "사막 화덕 위 둥근 철판 빵구이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Domed inverted iron saj griddle baking thin desert nomad flatbread over glowing coals."
+        },
+        {
+          "id": "de-w04-nom-pck",
+          "nameKo": "낙타 안장 가방·양탄자 야영 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Striped woven saddlebags, brass lantern, and coiled camel rope stacked neatly on sand."
+        }
+      ]
+    },
+    "de04_b04": {
+      "title": "사막 관개 물레방아·샤두프·우물·모래 돛단배·바람탑 (10)",
+      "items": [
+        {
+          "id": "de-w04-eng-nor",
+          "nameKo": "사막 관개 대형 목제 수차(노리아)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall spoked ancient cedar desert irrigation waterwheel lifting sparkling turquoise water in clay pots."
+        },
+        {
+          "id": "de-w04-eng-shd",
+          "nameKo": "지렛대 두레박 관개 장치(샤두프)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Traditional counterweighted desert shaduf beam lifting a dripping leather bucket from an oasis channel."
+        },
+        {
+          "id": "de-w04-eng-wel",
+          "nameKo": "아치 지붕 사암 오아시스 대우물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Circular carved sandstone desert oasis well topped with tiled dome arch and rope windlass."
+        },
+        {
+          "id": "de-w04-eng-skf",
+          "nameKo": "삼각 돛 달린 사막 모래 돛단배",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sleek curved cedar-and-brass desert sand-skiff outfitted with broad cream lateen sail and runners."
+        },
+        {
+          "id": "de-w04-eng-fel",
+          "nameKo": "오아시스·강가 삼각돛 펠루카 배",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional wooden Nile felucca sailboat moored gently with furled cream sail and carpets."
+        },
+        {
+          "id": "de-w04-eng-wnd",
+          "nameKo": "페르시아식 사암 바람포집탑(바드기르)",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall louvered warm-sandstone desert windcatcher cooling tower capped with timber beams."
+        },
+        {
+          "id": "de-w04-eng-aqd",
+          "nameKo": "사암 관개 수로 아치 도수로 조각",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered sandstone oasis irrigation aqueduct carrying a gleaming turquoise stream."
+        },
+        {
+          "id": "de-w04-eng-cst",
+          "nameKo": "지하 수로(카나트) 사암 취수 우물",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped circular sandstone qanat cistern opening showing cool deep blue subterranean water."
+        },
+        {
+          "id": "de-w04-eng-mil",
+          "nameKo": "낙타·당나귀 회전 사막 곡물 맷돌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy circular sandstone desert grain millstone fitted with long wooden turning boom."
+        },
+        {
+          "id": "de-w04-eng-brg",
+          "nameKo": "오아시스 수로 위 야자통나무 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rustic lashed palm-log footbridge spanning an oasis irrigation ditch."
+        }
+      ]
+    }
+  }
+}

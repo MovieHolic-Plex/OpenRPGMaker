@@ -1,0 +1,2046 @@
+{
+  "packId": "world-obj-desert-east-de04",
+  "title": "사막·동양 DE04 — 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선 (40종)",
+  "summary": "Carbon Medium 1-pass 3/4 사막·동양 RPG objects (오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선, 40 sprites)",
+  "description": "사막·동양 DE04 (오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선), 40 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "desert_east",
+    "사막·동양",
+    "de04",
+    "3/4",
+    "object-gen-v2",
+    "오아시스",
+    "야자숲",
+    "베두인",
+    "유목민",
+    "야영지",
+    "사막",
+    "관개"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "de-w04-tre-plm",
+      "name": "열매 주렁주렁 거대 오아시스 대추야자",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "열매 주렁주렁 거대 오아시스 대추야자 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Tall curved ringed date palm crowned with radiating layered emerald frond plumes and golden date clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "열매 주렁주렁 거대 오아시스 대추야자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-twp",
+      "name": "기울어진 쌍둥이 오아시스 야자수",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "기울어진 쌍둥이 오아시스 야자수 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Twin gracefully leaning desert oasis palms sharing overlapping sunlit feathery green frond crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "기울어진 쌍둥이 오아시스 야자수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-aca",
+      "name": "평평한 우산수관 사막 아카시아나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "평평한 우산수관 사막 아카시아나무 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sculptural twisted-trunk desert acacia with wide tiered clustered multi-lobed olive-green foliage canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "평평한 우산수관 사막 아카시아나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-fig",
+      "name": "풍성한 오아시스 무화과 그늘나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "풍성한 오아시스 무화과 그늘나무 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Broad lush oasis fig tree built from overlapping sunlit emerald multi-lobed leaf puffs and purple figs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "풍성한 오아시스 무화과 그늘나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-oli",
+      "name": "은빛 잎 오래된 사막 올리브 고목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 잎 오래된 사막 올리브 고목 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Gnarled pale-barked ancient olive tree with clustered silvery-green multi-lobed leaf crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "은빛 잎 오래된 사막 올리브 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-yng",
+      "name": "어린 오아시스 대추야자 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어린 오아시스 대추야자 묘목 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Compact young date palm bursting with bright arching green fronds from sandy turf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "어린 오아시스 대추야자 묘목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-ded",
+      "name": "햇볕에 바랜 사막 고사목 앙상나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "햇볕에 바랜 사막 고사목 앙상나무 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Twisted sun-bleached pale dead desert acacia snag rooted in cracked ochre rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "햇볕에 바랜 사막 고사목 앙상나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-bmb",
+      "name": "오아시스 수변 거대 파피루스 숲",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 수변 거대 파피루스 숲 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Dense stand of tall green Nile papyrus reeds topped with radiating feathery umbel tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 수변 거대 파피루스 숲"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-fan",
+      "name": "부채잎 사막 워싱토니아 야자수",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "부채잎 사막 워싱토니아 야자수 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sturdy desert fan-palm crowned with layered pleated emerald-and-gold leaf sprays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "부채잎 사막 워싱토니아 야자수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-tre-cit",
+      "name": "오아시스 야생 레몬·석류 관목수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오아시스 야생 레몬·석류 관목수 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Clustered multi-lobed oasis orchard shrub dotted with bright yellow lemons and red blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 야생 레몬·석류 관목수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-cac",
+      "name": "팔 뻗은 거대 기둥 사막 선인장",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "팔 뻗은 거대 기둥 사막 선인장 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Tall fluted emerald desert saguaro cactus with twin curved arms and tiny yellow top blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "팔 뻗은 거대 기둥 사막 선인장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-prk",
+      "name": "붉은 열매 핀 부채선인장 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 열매 핀 부채선인장 군락 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Clustered spiny green prickly-pear cactus pads studded with bright crimson cactus pears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "붉은 열매 핀 부채선인장 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-alo",
+      "name": "꽃대 올린 대형 사막 알로에 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃대 올린 대형 사막 알로에 군락 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Spiky blue-green rosette of desert agave and aloe sending up an orange flower stalk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "꽃대 올린 대형 사막 알로에 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-ole",
+      "name": "진홍·분홍 꽃 만발한 협죽도 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍·분홍 꽃 만발한 협죽도 덤불 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Lush oasis oleander bush covered in bright pink and crimson desert flower clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "진홍·분홍 꽃 만발한 협죽도 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-pol",
+      "name": "야자 그늘 맑은 오아시스 천연 샘",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "야자 그늘 맑은 오아시스 천연 샘 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Natural sandstone-edged oasis spring brimming with sparkling turquoise water and reeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "야자 그늘 맑은 오아시스 천연 샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-lot",
+      "name": "오아시스 파란 나일 연꽃 수련군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 파란 나일 연꽃 수련군 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Floating emerald lily pads crowned with radiant azure-blue and cream Egyptian lotuses.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 파란 나일 연꽃 수련군"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w04-flr-shr",
+      "name": "건조한 사막 가시덤불·회전초",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건조한 사막 가시덤불·회전초 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Tangled dry olive-ochre desert thorn scrub and windblown tumbleweed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "건조한 사막 가시덤불·회전초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-grs",
+      "name": "오아시스 물가 무성한 황금 갈대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 물가 무성한 황금 갈대 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sunlit oasis waterside clump of tall green sedge and golden-tipped desert reeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 물가 무성한 황금 갈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-ros",
+      "name": "사막 바위 틈 피어난 사막장미꽃",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 바위 틈 피어난 사막장미꽃 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sculpted crystalline ochre-pink desert rose mineral cluster nestled in sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "사막 바위 틈 피어난 사막장미꽃"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-flr-stp",
+      "name": "오아시스 얕은 물 사암 징검돌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 얕은 물 사암 징검돌 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Four warm flat sandstone stepping blocks set across sparkling oasis shallows.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 얕은 물 사암 징검돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w04-nom-tnt",
+      "name": "베두인 유목민 대형 줄무늬 천막",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "베두인 유목민 대형 줄무늬 천막 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Wide low-slung woven black, crimson, and cream striped Bedouin desert tent with propped awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "베두인 유목민 대형 줄무늬 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-sm1",
+      "name": "유목민 원뿔형 사막 여행 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유목민 원뿔형 사막 여행 천막 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Bright saffron-and-teal pointed desert nomad pavilion crowned with brass finial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "유목민 원뿔형 사막 여행 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-fir",
+      "name": "주전자 얹힌 유목민 모래 모닥불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주전자 얹힌 유목민 모래 모닥불 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Stone-ringed desert campfire glowing bright orange beneath a hanging blackened brass coffee pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "주전자 얹힌 유목민 모래 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-mat",
+      "name": "모래 위 펼친 베두인 양탄자 쉼터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 위 펼친 베두인 양탄자 쉼터 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Flat red-and-ochre woven nomad ground carpet bordered by rolled travel blankets.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "모래 위 펼친 베두인 양탄자 쉼터"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w04-nom-wat",
+      "name": "삼각대 매단 대형 가죽 물부대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 매단 대형 가죽 물부대 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Lashed desert cedar tripod suspending cool bulging goatskin water bags and clay cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "삼각대 매단 대형 가죽 물부대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-crt",
+      "name": "유목민 천막·짐 실은 사막 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유목민 천막·짐 실은 사막 수레 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sun-weathered wooden desert cart piled with rolled carpets, water jugs, and tent poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "유목민 천막·짐 실은 사막 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-flc",
+      "name": "사막 매사냥용 가죽 매 횃대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 매사냥용 가죽 매 횃대 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sand-planted wooden falconry perch block draped with tasseled leather hood and gauntlet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "사막 매사냥용 가죽 매 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-lnt",
+      "name": "야영지 깃발 달린 철제 호롱 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야영지 깃발 달린 철제 호롱 기둥 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Driven iron desert camp staff flying a tiny crimson pennant above a glowing brass lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "야영지 깃발 달린 철제 호롱 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-bak",
+      "name": "사막 화덕 위 둥근 철판 빵구이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 화덕 위 둥근 철판 빵구이 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Domed inverted iron saj griddle baking thin desert nomad flatbread over glowing coals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "사막 화덕 위 둥근 철판 빵구이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-nom-pck",
+      "name": "낙타 안장 가방·양탄자 야영 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "낙타 안장 가방·양탄자 야영 더미 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Striped woven saddlebags, brass lantern, and coiled camel rope stacked neatly on sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "낙타 안장 가방·양탄자 야영 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-nor",
+      "name": "사막 관개 대형 목제 수차(노리아)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사막 관개 대형 목제 수차(노리아) (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Tall spoked ancient cedar desert irrigation waterwheel lifting sparkling turquoise water in clay pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "사막 관개 대형 목제 수차(노리아)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-shd",
+      "name": "지렛대 두레박 관개 장치(샤두프)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "지렛대 두레박 관개 장치(샤두프) (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Traditional counterweighted desert shaduf beam lifting a dripping leather bucket from an oasis channel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "지렛대 두레박 관개 장치(샤두프)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-wel",
+      "name": "아치 지붕 사암 오아시스 대우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아치 지붕 사암 오아시스 대우물 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Circular carved sandstone desert oasis well topped with tiled dome arch and rope windlass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "아치 지붕 사암 오아시스 대우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-skf",
+      "name": "삼각 돛 달린 사막 모래 돛단배",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "삼각 돛 달린 사막 모래 돛단배 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Sleek curved cedar-and-brass desert sand-skiff outfitted with broad cream lateen sail and runners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "삼각 돛 달린 사막 모래 돛단배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-fel",
+      "name": "오아시스·강가 삼각돛 펠루카 배",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "오아시스·강가 삼각돛 펠루카 배 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Traditional wooden Nile felucca sailboat moored gently with furled cream sail and carpets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스·강가 삼각돛 펠루카 배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-wnd",
+      "name": "페르시아식 사암 바람포집탑(바드기르)",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "페르시아식 사암 바람포집탑(바드기르) (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Tall louvered warm-sandstone desert windcatcher cooling tower capped with timber beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "페르시아식 사암 바람포집탑(바드기르)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-aqd",
+      "name": "사암 관개 수로 아치 도수로 조각",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "사암 관개 수로 아치 도수로 조각 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Weathered sandstone oasis irrigation aqueduct carrying a gleaming turquoise stream.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "사암 관개 수로 아치 도수로 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-cst",
+      "name": "지하 수로(카나트) 사암 취수 우물",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 수로(카나트) 사암 취수 우물 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Stepped circular sandstone qanat cistern opening showing cool deep blue subterranean water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "지하 수로(카나트) 사암 취수 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-mil",
+      "name": "낙타·당나귀 회전 사막 곡물 맷돌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낙타·당나귀 회전 사막 곡물 맷돌 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Heavy circular sandstone desert grain millstone fitted with long wooden turning boom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "낙타·당나귀 회전 사막 곡물 맷돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w04-eng-brg",
+      "name": "오아시스 수로 위 야자통나무 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 수로 위 야자통나무 다리 (사막·동양 · 오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선) — Rustic lashed palm-log footbridge spanning an oasis irrigation ditch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de04_oasis_nomad_dunes",
+        "오아시스",
+        "야자숲",
+        "베두인",
+        "유목민",
+        "야영지",
+        "사막",
+        "관개",
+        "모래선",
+        "오아시스 수로 위 야자통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ]
+}
