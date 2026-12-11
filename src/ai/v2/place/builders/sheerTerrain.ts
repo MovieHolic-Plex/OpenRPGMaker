@@ -10,6 +10,7 @@ import { blankCurrentMap } from "../placeTarget";
 import { BEODEUL_VILLAGE_KINDS, rankKindsByWord } from "@/editor/tools/beodeulVillageKinds";
 import { SHEER_KINDS, sheerKindById, type SheerKind } from "@/editor/tools/sheerTerrainPlan";
 import type { SheerBuildReport } from "@/editor/tools/sheerTerrainBuild";
+import { resolveSheerStyle } from "@/project/relief/styles";
 import { v2ToolPool } from "../../request/toolGroups";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
 
@@ -114,7 +115,10 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   }
   const seed = seedOf(spec);
   const sides = (spec.exits ?? []).length ? spec.exits : undefined;
-  const res = run.call("build_sheer_terrain", { mapId, kind: kind.id, seed, ...(sides ? { sides } : {}) });
+  const hints = spec.hints as Record<string, unknown> | undefined;
+  const rawReliefStyle = typeof hints?.reliefStyle === "string" ? hints.reliefStyle : typeof hints?.terrain === "string" ? hints.terrain : undefined;
+  const reliefStyle = resolveSheerStyle(rawReliefStyle);
+  const res = run.call("build_sheer_terrain", { mapId, kind: kind.id, seed, ...(sides ? { sides } : {}), ...(reliefStyle ? { reliefStyle } : {}) });
   if (!res.ok) return fail(`${spec.name}: sheer terrain failed — ${res.summary}`);
   const report = res.data as SheerBuildReport & { mapId: string };
   warnings.push(...(res.warnings ?? []));
@@ -124,7 +128,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const devices = report.devices.map((d) => `${d.kind} ${d.lo}→${d.hi}`).join(", ");
   const backdrop = sheerBackdropLine(report.background);
   const glade = kind.layout === "glade";
-  const summary = `${spec.name}: sheer terrain ${kind.id} ${report.width}×${report.height} (seed ${seed}) — `
+  const styleTag = report.reliefStyle && report.reliefStyle !== "sheer" ? ` [${report.reliefStyle}]` : "";
+  const summary = `${spec.name}: sheer terrain ${kind.id}${styleTag} ${report.width}×${report.height} (seed ${seed}) — `
     + (glade ? `one level, a clearing ringed by forest, ${report.bigTrees} big trees, walkable ${report.walkablePct}%, reach ${report.reach.ok ? "ok" : "MISSING"}`
       : `${report.levels} levels, face 3 cells a level, walkable ${report.walkablePct}%, ${report.devices.length} devices (${devices}), reach ${report.reach.ok ? "ok" : "MISSING"}`)
     + `${report.landmark?.placed ? `, landmark ${stripBdPrefix(report.landmark.kit)} (${report.landmark.x},${report.landmark.y})` : ""}`
@@ -133,7 +138,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     + `${report.exits.length ? `, exits ${report.exits.map((e) => `${e.side} (${e.x},${e.y})`).join(" ")}` : ""}.${backdrop ? ` ${backdrop}` : ""}`;
   return {
     ok: true, mapIds: [mapId], entrance: { mapId, x: report.entry.x, y: report.entry.y }, summary, warnings, missingArt: [], calls: run.calls.slice(first),
-    state: { sheer: kind.id, seed, ...(picked.asked ? { asked: picked.asked } : {}) },
+    state: { sheer: kind.id, ...(report.reliefStyle ? { reliefStyle: report.reliefStyle } : {}), seed, ...(picked.asked ? { asked: picked.asked } : {}) },
   };
 }
 

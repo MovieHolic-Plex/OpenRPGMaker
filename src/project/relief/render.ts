@@ -1370,7 +1370,7 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
   if (opt.slopeArt?.some(Boolean)) paintSlopePieces(opt.slopeArt, gslopes, { rgba, ssl, PW, SH, ox, oy, pad });
   // 깎아지른 면(styles.ts sheer): 기하는 위에서 faceRows 배 높이로 다 그렸다 — 면·옆면·테·빈 곳·그늘·장치를 조각으로 입힌다
   if (S?.sheer) paintSheer({ rgba, kind, lev, dep, run, src, fl, ssl, edge, mpy, hf, PW, SH, pad, ox, oy, cx0: win?.cx ?? 0, cy0, levelPx: S.faceRows * U,
-    underDeck, deckUnder, bridge, W, h, climbs: opt.climbs ?? [], falls: opt.falls ?? [] }, sheerArt());
+    underDeck, deckUnder, bridge, W, h, climbs: opt.climbs ?? [], falls: opt.falls ?? [] }, sheerArt(opt.style));
   return { rgba, xray, PW, SH, pad, src, kind, lev, hidden, slope: ssl, slopeT: sst, mpy, height: fl, edge, ...(opt.ground ? { nativeGround: true } : {}), ...(overSlope ? { overSlope } : {}) };
 }
 

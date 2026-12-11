@@ -12,6 +12,7 @@ import { activeTilesetLook } from "@/project/kitLook";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { ensureBeodeulSpirit } from "@/project/defaults/beodeulSpirit";
 import { invalidateReliefSlopes } from "@/project/relief/walk";
+import { resolveSheerStyle, SHEER_STYLE_IDS } from "@/project/relief/styles";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { layBeodeulGrassGrain } from "./beodeulGrassGrain";
 import { planBeodeulCanopy, raiseBeodeulCrowns, shapeBeodeulCanopyMask, writeBeodeulCanopy } from "./beodeulForest";
@@ -26,7 +27,7 @@ const SOLID_BLANK = 67;
 const SIDES: readonly SheerSide[] = ["north", "south", "east", "west"];
 
 export interface SheerBuildReport {
-  readonly kind: string; readonly seed: number; readonly width: number; readonly height: number;
+  readonly kind: string; readonly reliefStyle: string; readonly seed: number; readonly width: number; readonly height: number;
   readonly faceCells: number; readonly levels: number; readonly walkablePct: number;
   readonly devices: readonly { kind: string; lo: number; hi: number; at: { x: number; y: number }; extra?: boolean }[];
   readonly reach: { readonly ok: boolean; readonly missing: readonly string[]; readonly sealed: number };
@@ -42,7 +43,8 @@ export interface SheerBuildReport {
 }
 
 /** 계획을 맵에 싣는다. map 은 버들항 칩셋의 맵(크기는 계획과 같다). */
-export function buildSheerTerrain(project: Project, map: GameMap, plan: SheerPlan): SheerBuildReport {
+export function buildSheerTerrain(project: Project, map: GameMap, plan: SheerPlan, reliefStyle?: string): SheerBuildReport {
+  const resolvedStyle = resolveSheerStyle(reliefStyle) ?? "sheer";
   const tileset = project.tilesets[map.tilesetId]!;
   // 정령 숲 기물(큰 활엽수 · 고목 · 정령 버섯 · 꽃)을 이 칩셋에 이식한다 — 깎아지른 지형을 지을 때만(옛 맵 · 다른 프로젝트는 그대로)
   ensureBeodeulSpirit(tileset);
@@ -61,7 +63,7 @@ export function buildSheerTerrain(project: Project, map: GameMap, plan: SheerPla
   if (water >= 0) for (let c = 0; c < N; c++) if (plan.water[c] && !fords.has(c)) map.lowerTiles[c] = water;
   plan.fords.forEach((c, i) => { if (plank.length) map.lowerTiles[c] = plank[1 + (i % Math.max(1, plank.length - 1))] ?? plank[0]!; });
   // ---------- 2. 높이 ----------
-  map.relief = { width: W, height: H, levels: Array.from(plan.levels), ramps: Array.from(plan.ramps), style: "sheer" };
+  map.relief = { width: W, height: H, levels: Array.from(plan.levels), ramps: Array.from(plan.ramps), style: resolvedStyle };
   invalidateReliefSlopes(map.relief);
   // ---------- 3. 물 둑 · 깊이 띠 · 폭포 ----------
   const wet = (c: number) => !!plan.water[c];
@@ -125,7 +127,7 @@ export function buildSheerTerrain(project: Project, map: GameMap, plan: SheerPla
     if (bg) { map.background = bg; background = { ...kind.backdrop }; }
   }
   return {
-    kind: kind.id, seed: plan.seed, width: W, height: H, faceCells: 3, levels: plan.levelCount,
+    kind: kind.id, reliefStyle: resolvedStyle, seed: plan.seed, width: W, height: H, faceCells: 3, levels: plan.levelCount,
     walkablePct: Math.round((walk / N) * 100),
     devices: plan.devices.map((d) => { const c = d.cells[0] ?? 0; return { kind: d.kind, lo: d.lo, hi: d.hi, at: { x: c % W, y: Math.floor(c / W) }, ...(d.extra ? { extra: true } : {}) }; }),
     forestCells, bigTrees,
@@ -422,6 +424,7 @@ export const SHEER_TERRAIN_TOOLS: readonly ToolDefinition[] = [{
     properties: {
       mapId: { type: "string" },
       kind: { type: "string", enum: SHEER_KINDS.map((k) => k.id) },
+      reliefStyle: { type: "string", enum: [...SHEER_STYLE_IDS], description: `깎아지른 절벽 바이옴 양식(기본 sheer): ${SHEER_STYLE_IDS.join(" · ")}` },
       seed: { type: "integer" },
       sides: { type: "array", items: { type: "string", enum: [...SIDES] }, description: "길이 닿을 변(첫째가 들어오는 변). 기본 south · north" },
     },
@@ -437,10 +440,12 @@ export const SHEER_TERRAIN_TOOLS: readonly ToolDefinition[] = [{
     const seed = Number.isFinite(Number(args.seed)) ? Math.floor(Number(args.seed)) : 1;
     const sides = (Array.isArray(args.sides) ? args.sides : []).map(String).filter((s): s is SheerSide => (SIDES as readonly string[]).includes(s));
     const plan = planSheerTerrain(kind, map.width, map.height, seed, sides.length ? sides : ["south", "north"]);
-    const report = buildSheerTerrain(project, map, plan);
+    const reliefStyleArg = typeof args.reliefStyle === "string" ? args.reliefStyle : undefined;
+    const report = buildSheerTerrain(project, map, plan, reliefStyleArg);
     const devices = report.devices.map((d) => `${SHEER_DEVICES[d.kind as keyof typeof SHEER_DEVICES]?.ko ?? d.kind}(${d.lo}→${d.hi})`).join(" · ");
+    const styleNote = report.reliefStyle !== "sheer" ? ` · 양식 ${report.reliefStyle}` : "";
     return {
-      summary: `깎아지른 지형 «${kind.ko}» ${map.width}×${map.height}: 단 ${report.levels} · 면 3칸 · 걷는 땅 ${report.walkablePct}% · 장치 ${report.devices.length}(${devices}) · 닿는 길 ${report.reach.ok ? "모두 닿음" : `못 닿음 ${report.reach.missing.join(", ")}`}${report.reach.sealed ? ` · 막은 칸 ${report.reach.sealed}` : ""}${report.background ? ` · 맵 배경 ${report.background.preset}` : ""}`,
+      summary: `깎아지른 지형 «${kind.ko}» ${map.width}×${map.height}${styleNote}: 단 ${report.levels} · 면 3칸 · 걷는 땅 ${report.walkablePct}% · 장치 ${report.devices.length}(${devices}) · 닿는 길 ${report.reach.ok ? "모두 닿음" : `못 닿음 ${report.reach.missing.join(", ")}`}${report.reach.sealed ? ` · 막은 칸 ${report.reach.sealed}` : ""}${report.background ? ` · 맵 배경 ${report.background.preset}` : ""}`,
       data: { mapId: map.id, ...report },
       ...(report.warnings.length ? { warnings: [...report.warnings] } : {}),
     };

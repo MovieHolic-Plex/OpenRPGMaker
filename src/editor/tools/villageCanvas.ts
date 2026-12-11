@@ -2,7 +2,8 @@
 // 절차적 배치 공식은 0%다 — 모델이 좌표·곡선 길·강·연못·건물·담장·가로수 열·소품을 직접 JSON 으로 쓰고,
 // 이 모듈은 단일 draft 위에서 오토타일/왕 타일 재계산·4층 깊이 정렬 합성·구조물 배치 기록·겹침/물위/문앞 도달성·밀도 검사만 즉시 수행한다.
 // 신규 생성(mode:"replace", 기본)과 기존 맵 배치 꾸미기(mode:"patch")를 모두 지원하며 전 평면 야외 칩셋에 공통 적용된다.
-import { isPassable } from "@/project/collision";
+import wildFrontierCliffFamilies from "@/assets/wildFrontierCliffFamilies.json" with { type: "json" };
+import { canMove, isPassable } from "@/project/collision";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { autotileEditTriggersGroup, autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
 import { activeTilesetLook, lookKit } from "@/project/kitLook";
@@ -12,6 +13,7 @@ import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } f
 import { projectTilesetLook } from "@/project/tilesetLook";
 import type { AutotileGroup, GameMap, Project, StructureKitDef, StructurePlacement, TilesetDef, TilesetLook } from "@/project/types";
 import { dressBeodeulGround } from "./beodeulGroundTools";
+import { resolveFlatCliffSpec } from "../flatGridTerrain";
 import { layBeodeulGroundCover } from "./beodeulGroundCover";
 import { layBeodeulGrassGrain } from "./beodeulGrassGrain";
 import { stampTownWall, townWallAvailable, type TownWallPlan, type WallGap, type WallGate, type WallTower } from "./beodeulTownWall";
@@ -175,6 +177,37 @@ export interface CanvasLine {
   readonly avoidOverlap?: boolean;
 }
 
+export interface CanvasPlateauFeature {
+  readonly x: number;
+  readonly y?: number;
+  readonly width?: number;
+  readonly animated?: boolean;
+}
+
+export interface CanvasPlateau {
+  /** 고원 단수 (1~3, 기본 1). 2단 고원은 1단 고원 안쪽에 중첩해 다단 절벽·계단식 언덕을 만든다. */
+  readonly tier?: number;
+  /**
+   * 야생의 대지(wild_frontier) 12종 바이오메 언덕·절벽 스타일.
+   * 생략 시 `topMaterial` 또는 `baseMaterial` 바이오메에 맞춰 자동 선택된다.
+   * ("limestone" | "grassy-earth" | "mossy-forest" | "akkala-red" | "zora-azure" | "royal-bastion" |
+   *  "volcanic-basalt" | "gerudo-mesa" | "alpine-ice" | "coastal-sea" | "ancient-ruin" | "cavern-deep")
+   */
+  readonly style?: string;
+  /** 고원 윗면 사각형(여러 개를 겹쳐 L자·계단형·비대칭 언덕을 만든다). */
+  readonly rects?: readonly CanvasRect[];
+  /** 고원 윗면 타원/둥근 능선. */
+  readonly ellipses?: readonly CanvasRect[];
+  /** 고원 윗면에 칠할 지형 오토타일(생략 시 기본 잔디). */
+  readonly topMaterial?: string;
+  /** 남쪽 절벽면에 뚫을 석조 계단(x = 좌측 칸, width = 1~4, 기본 2). */
+  readonly stairs?: readonly CanvasPlateauFeature[];
+  /** 남쪽 절벽면에 뚫을 동굴 입구(2×2 `wf-cliff-cave-arch`). */
+  readonly caves?: readonly CanvasPlateauFeature[];
+  /** 남쪽 절벽면에서 떨어지는 폭포(animated !== false 이면 4프레임 `wf-anim-waterfall-cascade`). */
+  readonly waterfalls?: readonly CanvasPlateauFeature[];
+}
+
 export interface VillageCanvasLayout {
   readonly mode?: "replace" | "patch";
   readonly name?: string;
@@ -184,6 +217,8 @@ export interface VillageCanvasLayout {
   readonly baseMaterial?: string;
   /** patch 모드에서 깨진/중복 상층 타일을 먼저 비울 사각형 목록. */
   readonly clearUpperRects?: readonly CanvasRect[];
+  /** 1~3단 계단식 고원·언덕·45° 석회암 절벽·계단·절벽 동굴·절벽 폭포. */
+  readonly plateaus?: readonly CanvasPlateau[];
   readonly surfaces?: readonly CanvasSurface[];
   readonly wallRings?: readonly CanvasWallRing[];
   /** 담장·생울타리·가로수·전봇대·2차선 도로 단면 등을 두 점 사이로 한 번에 반복 배치. */
@@ -288,7 +323,7 @@ const LINE_ITEM = {
 export const VILLAGE_CANVAS_SCHEMA = {
   type: "object",
   description:
-    "(outdoor chipset — works on ALL world/theme chipsets: beodeul_city, joseon_baram, snow_north, desert_east, steampunk_city, cyberpunk_city, wizarding_world, farm_valley, murim_wuxia, sengoku_edo, pirate_isles, gothic_manor, sf_station, prehistoric, sky_island, hunter_gate, occult_zombie, wasteland_ruins, jp_city, modern_city, modern_campus) batch outdoor canvas authored directly in one call: paints surfaces (autotiles, Wang/4x4 tileGroups, kit:<terrain-kit>, or tile:<id>), repeats lines (fences, hedges, tree rows, road lanes), stamps wallRings/bridges/buildings/buildingRows/vignettes/stamps/scatter, records structure placements, and verifies overlaps & door reachability. Use mode:'replace' (default) to author a fresh map or mode:'patch' to enrich an existing map while preserving events.",
+    "(outdoor chipset — works on ALL world/theme chipsets: beodeul_city, wild_frontier, joseon_baram, snow_north, desert_east, steampunk_city, cyberpunk_city, wizarding_world, farm_valley, murim_wuxia, sengoku_edo, pirate_isles, gothic_manor, sf_station, prehistoric, sky_island, hunter_gate, occult_zombie, wasteland_ruins, jp_city, modern_city, modern_campus) batch outdoor canvas authored directly in one call: paints surfaces (autotiles, Wang/4x4 tileGroups, kit:<terrain-kit>, or tile:<id>), repeats lines (fences, hedges, tree rows, road lanes), stamps wallRings/bridges/buildings/buildingRows/vignettes/stamps/scatter, records structure placements, and verifies overlaps & door reachability. Use mode:'replace' (default) to author a fresh map or mode:'patch' to enrich an existing map while preserving events.",
   properties: {
     mode: { type: "string", enum: ["replace", "patch"], description: "replace (default): build fresh map; patch: preserve existing map & events and layer surfaces/lines/buildings/stamps on top" },
     name: { type: "string" },
@@ -297,6 +332,39 @@ export const VILLAGE_CANVAS_SCHEMA = {
     height: { type: "integer", description: "map height in tiles (16–80; typical 34–42 villages, 44–50 large towns/cities; optional in patch mode)" },
     baseMaterial: { type: "string", description: "optional base fill material id/name from catalog replacing default ground (replace mode only)" },
     clearUpperRects: { type: "array", items: RECT_ITEM, description: "optional upper-layer cleanup rectangles (useful in patch mode)" },
+    plateaus: {
+      type: "array",
+      description: "multi-tier (1..3) raised hills/bluffs/plateaus across 12 biome cliff styles (wild_frontier) or dedicated cliff tiles, with L-corner concave joins, auto-carved south cliff faces, wide cheek-curbed stairs[], themed cliff caves[], and animated cliff waterfalls[]. Stack tier:2 inside tier:1 for dramatic Breath-of-the-Wild terraced highlands & waterfalls!",
+      items: {
+        type: "object",
+        properties: {
+          tier: { type: "integer", description: "elevation tier 1..3 (default 1)" },
+          style: { type: "string", description: "cliff/hill biome family for wild_frontier (16 BoTW/TotK regions): 'limestone' | 'grassy-earth' | 'mossy-forest' | 'faron-zonai' | 'akkala-red' | 'zora-azure' | 'royal-bastion' | 'volcanic-basalt' | 'gerudo-mesa' | 'rito-canyon' | 'alpine-ice' | 'coastal-sea' | 'sky-island' | 'ancient-ruin' | 'cavern-deep' | 'depths-gloom' (auto-matched from topMaterial/baseMaterial when omitted)" },
+          rects: { type: "array", items: RECT_ITEM, description: "overlapping rects forming organic L/T/stepped plateau top" },
+          ellipses: { type: "array", items: RECT_ITEM, description: "rounded hill/bluff shapes forming plateau top" },
+          topMaterial: { type: "string", description: "optional surface autotile on top of this plateau (e.g. wf-at-zora-stone, wf-at-castle-plaza, wf-at-rito-snow, wf-at-goron-ash)" },
+          stairs: {
+            type: "array",
+            description: "stone stairs carved into the south cliff face so players can climb up/down",
+            items: {
+              type: "object",
+              properties: { x: { type: "integer" }, y: { type: "integer" }, width: { type: "integer", description: "1–4 (default 2)" } },
+              required: ["x"],
+            },
+          },
+          caves: {
+            type: "array",
+            description: "2×2 cave arches carved into the south cliff face",
+            items: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x"] },
+          },
+          waterfalls: {
+            type: "array",
+            description: "waterfalls pouring off the south cliff face (animated:true default uses 4f wf-anim-waterfall-cascade)",
+            items: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" }, animated: { type: "boolean" } }, required: ["x"] },
+          },
+        },
+      },
+    },
     surfaces: {
       type: "array",
       description: "ground/water/road/sidewalk/yard/plaza/paddy/forest/canal surfaces painted IN ORDER. Accepts autotile ids/names, tileGroup ids/names, 'kit:<terrainKitId>', or 'tile:<id>'.",
@@ -494,6 +562,7 @@ const DEFAULT_BASE_MATERIAL: Readonly<Record<string, string>> = {
   modern_city: "mc:green",
   modern_campus: "mc:mc-lawn",
   beodeul_city: "beodeul_grass",
+  wild_frontier: "wf:hyrule-steppe",
 };
 
 const BEODEUL_GRASS_TILE = 737;
@@ -551,16 +620,20 @@ const NATURE_KIT_TOKENS = [
 
 const TALL_TREE_RE = /(?:tree|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|나무|가로수|느티|소나무|은행|벚꽃|대나무|오크)/i;
 const FOLIAGE_OVERLAP_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|flower|plant|grass|weed|fern|moss|reed|나무|가로수|덤불|관목|꽃|수풀|갈대|잡초|화단)/i;
-const WALL_MOUNT_RE = /(?:out-ivy|ivy-wall|ivy-corner|vine-wall|sconce|wall-lamp|wall_lamp|lantern-wall|torch-wall|cav_torch|cav_moss|banner-hang|banner-aurora|furn-banner|crack-patch|벽\s*횃불|벽등|담쟁이|현수막)/i;
+const WALL_MOUNT_RE = /(?:out-ivy|ivy-wall|ivy-corner|vine-wall|sconce|wall-lamp|wall_lamp|lantern-wall|torch-wall|wall-torch|royal-wall-torch|dungeon-wall-torch|cav_torch|cav_moss|banner-hang|banner-aurora|furn-banner|crack-patch|벽\s*횃불|벽걸이\s*횃불|벽등|담쟁이|현수막)/i;
 const INDOOR_KIT_RE = /(?:^mc-in-|^mc-c-|-in-|실내|interior|bedroom|bathroom|kitchen|classroom|office-desk)/i;
 const TREE_KIT_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|sakura|cherry|willow|flower|plant|나무|가로수|덤불|관목|꽃|수풀)/i;
 const FENCE_KIT_RE = /(?:fence|wall|hedge|railing|guardrail|barrier|gate|담장|울타리|생울타리|난간|옹벽|돌담)/i;
 const VARIANT_SUFFIX_RE = /(?:-(?:cream|gray|rose|blue|green|red|beige|brown|white|dark|light|warm|cool|roof-[a-z0-9]+)|-[BC])$/i;
-const AQUATIC_STAMP_RE = /(?:bridge|dock|pier|jetty|boat|ship|barge|longship|raft|buoy|lily|lotus|reed|waterwheel|sluice|stepping|fountain|canal|bank|다리|부두|잔교|배|선박|범선|부표|연꽃|연잎|갈대|물레방아|징검돌|분수|수문)/i;
+const AQUATIC_STAMP_RE = /(?:bridge|dock|pier|jetty|boat|ship|barge|longship|raft|buoy|lily|lotus|reed|waterwheel|sluice|stepping|fountain|canal|bank|shimmer|waterfall|cascade|lava|magma|hotspring|steam|ripple|splash|다리|부두|잔교|배|선박|범선|부표|연꽃|연잎|갈대|물레방아|징검돌|분수|수문|윤슬|폭포|수면|물결|용암|온천|수증기)/i;
 
 function hasToken(text: string, tokens: readonly string[]): boolean {
   const low = text.toLowerCase();
-  return tokens.some((tok) => low.includes(tok));
+  const words = new Set(low.split(/[^a-z0-9가-힣]+/u).filter(Boolean));
+  return tokens.some((tok) => {
+    if (/^[a-z0-9]{1,4}$/u.test(tok)) return words.has(tok);
+    return low.includes(tok);
+  });
 }
 
 function hasWaterToken(text: string): boolean {
@@ -1830,7 +1903,7 @@ function catalogMaterials(ts: TilesetDef): {
     groundGroups.push({ id: g.id, name: shortName, tag });
     if (groundGroups.length >= 16) break;
   }
-  return { autotiles: autotiles.slice(0, 24), groundGroups };
+  return { autotiles: autotiles.slice(0, 40), groundGroups };
 }
 
 function shortKitName(k: StructureKitDef): string {
@@ -1854,6 +1927,7 @@ export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCata
   if (query || tag) return filteredCanvasCatalog(ts, query, tag, options?.maxPerGroup);
   if (ts.id === "joseon_baram") return joseonCanvasCatalog(ts);
   if (ts.id === "beodeul_city") return beodeulCanvasCatalog(ts);
+  if (ts.id === "wild_frontier") return wildFrontierCanvasCatalog(ts);
   return genericCanvasCatalog(ts);
 }
 
@@ -1871,7 +1945,7 @@ function filteredCanvasCatalog(ts: TilesetDef, query: string, tag: string, rawMa
   ];
 
   const autotileMemberTiles = new Set<number>();
-  for (const g of (ts.autotileGroups ?? []).slice(0, 24)) {
+  for (const g of (ts.autotileGroups ?? []).slice(0, 40)) {
     for (const t of g.memberTileIds) autotileMemberTiles.add(t);
     const kindNote = (g.neighborhood ?? 4) === 8
       ? "47-blob autotile — smooth edges, supports organic:true"
@@ -2324,6 +2398,115 @@ function joseonCanvasCatalog(ts: TilesetDef): string {
     "- Use `paths` (curved roads/rivers) and `ellipses` (ponds/forest clearings/hills) alongside `rects`, `lines[]`, `vignettes[]`, and `scatter[]` so the village feels organic, not boxy.",
     "- Never overlap buildings with each other or with water. Every building's door front `(x+dx, y+H)` must be reachable on foot from a map-edge road.",
     `- JSON shape: ${VILLAGE_CANVAS_FORMAT}`,
+  ].join("\n");
+}
+
+function wildFrontierCanvasCatalog(ts: TilesetDef): string {
+  const byId = kitsOfTileset(ts);
+  const fmt = (ids: readonly string[]) =>
+    ids
+      .map((id) => {
+        const k = byId.get(id);
+        if (!k || isRetiredKit(k)) return undefined;
+        return fmtKit(k);
+      })
+      .filter(Boolean)
+      .join(", ");
+
+  const samplePlateauJson = JSON.stringify({
+    tilesetId: "wild_frontier",
+    width: 60,
+    height: 46,
+    plateaus: [
+      {
+        tier: 1,
+        rects: [{ x: 3, y: 2, w: 28, h: 14 }, { x: 10, y: 12, w: 18, h: 6 }],
+        ellipses: [{ x: 36, y: 4, w: 20, h: 12 }],
+        stairs: [{ x: 16, width: 2 }, { x: 44, width: 2 }],
+        caves: [{ x: 7 }],
+        waterfalls: [{ x: 24, animated: true }],
+      },
+      {
+        tier: 2,
+        rects: [{ x: 6, y: 3, w: 14, h: 8 }],
+        stairs: [{ x: 12, width: 2 }],
+      },
+    ],
+    surfaces: [
+      { material: "wf-at-brook-on-steppe", ellipses: [{ x: 22, y: 8, w: 6, h: 5 }, { x: 20, y: 20, w: 10, h: 6 }], paths: [{ points: [{ x: 25, y: 24 }, { x: 29, y: 34 }, { x: 26, y: 45 }], width: 3 }], organic: true, feather: 1 },
+      { material: "wf-at-trail-on-steppe", paths: [{ points: [{ x: 0, y: 31 }, { x: 16, y: 30 }, { x: 16, y: 16 }, { x: 12, y: 9 }], width: 2 }, { points: [{ x: 16, y: 30 }, { x: 38, y: 32 }, { x: 44, y: 14 }], width: 2 }], organic: true, feather: 1 },
+    ],
+    bridges: [{ kitId: "wf-stone-arch-bridge-ew", x: 26, y: 30 }],
+    buildings: [
+      { kitId: "wf-sheikah-shrine-cyan", x: 10, y: 4, label: "고원의 시커 사당" },
+      { kitId: "wf-hyrule-stable-tent", x: 34, y: 26, label: "고원 마구간" },
+      { kitId: "wf-bokoblin-skull-cave", x: 48, y: 34, label: "몬스터 야영지" },
+    ],
+    stamps: [
+      { kitId: "wf-anim-campfire-cookpot", x: 33, y: 31 },
+      { kitId: "wf-decayed-guardian", x: 19, y: 12 },
+      { kitId: "wf-decal-korok-ring", x: 41, y: 7 },
+      { kitId: "wf-anim-fairy-motes", x: 14, y: 11 },
+    ],
+    scatter: [{ region: "border", borderDepth: 4, overlap: true, kitIds: ["wf-hyrule-oak-tree", "wf-hyrule-apple-tree", "wf-akkala-maple-gold", "wf-birch-tree", "wf-bush-berry"] }],
+  });
+
+  return [
+    "# Wild Frontier · Breath-of-the-Wild & TotK Full 16-Region Open-World Canvas Catalog (chipset wild_frontier, 16px cells) — 16 Cliff Families, 94 Autotiles, 359 Kits, 30 Decals, 12 Live Animations",
+    "Think like **Zelda: Breath of the Wild & Tears of the Kingdom** — NEVER lay out a flat symmetrical tabletop, ruler-straight square moat, or sterile box grid! Sculpt **multi-tier hills & bluffs across 16 iconic Hyrule/Sky/Depths cliff families (`plateaus[].style`)**, winding rivers/fords/hot springs & waterfalls pouring off cliffs, caves carved into cliff walls, asymmetric terraced landmarks, diverse multi-species woods, ruins, camps, Korok secrets, and rich ground decals in ONE atomic `make_place` (with `spec.villageCanvas`) or `lay_village_canvas` call!",
+    "",
+    "## 1. Multi-Tier 16-Region Hills, Cliffs & Terraces (`plateaus[]` — USE ON EVERY OUTDOOR MAP!)",
+    "- Pass `plateaus: [{ tier: 1..3, style?: '<cliff-style>', rects?: [...], ellipses?: [...], topMaterial?: '<autotile>', stairs?: [{x, y?, width: 2}], caves?: [{x, y?}], waterfalls?: [{x, y?, animated: true}] }]`.",
+    "- **16 Iconic BoTW/TotK Cliff Families (`plateaus[].style` — auto-matched from `topMaterial`/`baseMaterial` when omitted!)**:",
+    "  - `limestone` (Great Plateau limestone), `grassy-earth` (Hyrule Field rolling earth hill), `mossy-forest` (Lost Woods/Korok mossy roots), `faron-zonai` (Faron rainforest carved Zonai serpent-stone + ferns), `akkala-red` (Akkala autumn red shale), `zora-azure` (Lanayru/Zora iridescent wet canyon stone), `royal-bastion` (Hyrule Castle dressed bastion), `volcanic-basalt` (Eldin basalt columns + magma cracks)",
+    "  - `gerudo-mesa` (Gerudo Canyon layered sandstone mesa), `rito-canyon` (Tabantha/Rito fluted canyon spires), `alpine-ice` (Hebra snow cornice + icicles), `coastal-sea` (Lurelin/Eventide wave-carved sea-stack), `sky-island` (TotK Great Sky Island golden grass + ivory-gold Zonai stone), `ancient-ruin` (Temple of Time relief terrace), `cavern-deep` (subterranean cavern strata), `depths-gloom` (TotK The Depths indigo crags + cyan spores + crimson gloom)",
+    "- Engine AUTOMATICALLY renders the full 32-tile biome cliff kit (8 outer rims + 4 smooth L-corner concave joins + 2-row sculpted rock face + 45° diagonal bevels + wide cheek-curbed stairs + themed 2×2 cliff caves + 4-frame animated waterfalls)!",
+    "- **Organic silhouette tip**: Union 2–3 offset `rects` + `ellipses` per tier so hills step naturally (L-shaped, terraced ridges, cliff overlooks, split valleys) and stack `tier: 2` (or `tier: 3`) inside `tier: 1` (leave ≥4 tiles margin on south for the 2-row cliff face + landing). Paint trails/plazas/ponds right over plateaus in `surfaces[]` — stairs automatically connect valley trails to hilltop shrines/castles/domains!",
+    "- For **Zora's Domain**: `style:'zora-azure'` + `wf-at-zora-stone`/`wf-at-zora-canal`! **Faron Jungle**: `style:'faron-zonai'` + `wf-at-faron-jungle`/`wf-at-zonai-plaza`! **Sky Islands**: `style:'sky-island'` + `wf-at-sky-grass`/`wf-at-sky-marble`! **The Depths**: `style:'depths-gloom'` + `wf-at-depths-gloom`! **Tabantha/Rito**: `style:'rito-canyon'` / `'alpine-ice'`!",
+    "",
+    "## 2. Ground, Water & Upper Wall/Fence Autotiles (ALL 94 — pass exact id in `surfaces[].material`, `plateaus[].topMaterial`, `baseMaterial`, or `wallRings[].material`)",
+    "- Base Grass: `wf:hyrule-steppe` (default 4×4 seamless Hyrule steppe grass)",
+    "- **Meadows, Grasslands, Sky Islands, Satori & Farms (ALWAYS use `organic:true` + `feather:1..2`!)**: `wf-at-tall-grass` (tall wild grass), `wf-at-flower-meadow` (flower meadow), `wf-at-golden-savanna` (golden savanna), `wf-at-sky-grass` (TotK Great Sky Island golden grass!), `wf-at-satori-turf` (Satori Mountain cherry-blossom spirit turf!), `wf-at-deep-forest` (deep forest floor), `wf-at-faron-jungle` (Faron tropical rainforest floor!), `wf-at-scrub-heath` (dirt-grass scrub), `wf-at-alpine-grass` (alpine meadow), `wf-at-marsh-grass` (marsh moss grass), `wf-at-lanayru-mud` (Lanayru wetland mud & reeds!), `wf-at-farmland` (plowed farmland), `wf-at-wheat-field` (golden wheat field), `wf-at-hay-yard` (stable hay yard), `wf-at-korok-moss` (Korok Forest moss & petals), `wf-at-oasis-grass` (desert oasis grass)",
+    "- **Autumn & Woods**: `wf-at-red-maple` (Akkala red maple leaves), `wf-at-gold-maple` (golden maple leaves), `wf-at-pine-needles` (pine needle floor), `wf-at-sakura-path` (sakura petal path), `wf-at-bamboo-moss` (bamboo moss ground), `wf-at-fern-shade` (fern & mushroom shade)",
+    "- **Trails, Roads, Rock & Civic/Zonai/Sky Plazas**: `wf-at-trail-on-steppe` (dirt trail), `wf-at-wagon-road` (wagon-rutted dirt road), `wf-at-mountain-path` (mountain pebble path), `wf-at-limestone-gravel` (limestone gravel), `wf-at-exposed-bedrock` (exposed mountain bedrock), `wf-at-village-cobble` (village cobble), `wf-at-market-stone` (market flagstone), `wf-at-brick-plaza` (castle-town brick plaza), `wf-at-royal-road` (royal paved road), `wf-at-castle-plaza` (Hyrule Castle marble plaza), `wf-at-sky-marble` (Sky Island white-gold Zonai marble!), `wf-at-zonai-plaza` (Faron Zonai carved jungle plaza!), `wf-at-boardwalk` (wooden boardwalk), `wf-at-dock-deck` (timber dock deck), `wf-at-ancient-slabs` (cracked ancient slabs), `wf-at-temple-marble` (mossy temple marble), `wf-at-gold-mosaic` (golden mosaic floor), `wf-at-altar-stone` (ancient altar stone), `wf-at-sheikah-walk` (Sheikah blue walkway), `wf-at-shrine-floor` (Sheikah shrine floor)",
+    "- **Desert, Volcano, Snow, Coastal & The Depths**: `wf-at-gerudo-sand` (Gerudo golden sand), `wf-at-sand-dunes` (wind-rippled sand dunes), `wf-at-cracked-earth` (cracked dry earth), `wf-at-alkali-salt` (Gerudo alkali salt flat!), `wf-at-canyon-gravel` (red canyon gravel), `wf-at-goron-ash` (Goron volcanic ash), `wf-at-cooled-basalt` (cooled basalt crust), `wf-at-ember-ash` (ember volcanic ash), `wf-at-sulfur-rock` (sulfur rock crust), `wf-at-malice-soil` (malice tainted soil), `wf-at-depths-gloom` (TotK Depths indigo spore/gloom floor!), `wf-at-rito-snow` (Rito alpine snow), `wf-at-deep-snow` (deep snow drift), `wf-at-snow-path` (trudged snow footpath), `wf-at-snowy-rock` (snowy rock ridge), `wf-at-glacier-ice` (glacier blue ice), `wf-at-tundra-moss` (tundra lichen moss), `wf-at-coastal-sand` (Lurelin beach sand), `wf-at-coastal-path` (coastal sand path), `wf-at-zora-stone` (Zora luminous stone)",
+    "- **Caves & Interiors**: `wf-at-limestone-cave`, `wf-at-volcanic-cave`, `wf-at-ice-cavern`, `wf-at-mine-floor`, `wf-at-village-wood-floor`, `wf-at-tatami-floor`, `wf-at-castle-carpet`",
+    "- **Water, Walkable Fords/Ice & Hazards**: Walkable crossings: `wf-at-shallow-ford` (walkable shallow pebble ford!), `wf-at-frozen-lake` (walkable frozen ice lake!). Blocked deep water/hazards (make organic winding rivers/ponds, NOT ruler-straight rectangles!): `wf-at-brook-on-steppe` (clear brook/river), `wf-at-deep-lake` (deep teal lake), `wf-at-hot-spring` (emerald hot spring), `wf-at-swamp-water` (murky swamp), `wf-at-coral-sea` (coral reef sea), `wf-at-surf-shore` (surf foam shore), `wf-at-zora-canal` (Zora glowing stone canal), `wf-at-malice-on-steppe` (Calamity Malice bog), `wf-at-lava-flow` (volcanic lava flow)",
+    "- **Upper 16-Dir Connected Walls, Fences, Rails & Tracks (14)**: `wf-at-castle-wall` (Hyrule Castle battlements), `wf-at-temple-wall` (Temple of Time cloister wall), `wf-at-korok-hedge` (Korok Forest root & flower hedge), `wf-at-zora-rail` (Zora crystal balustrade), `wf-at-goron-rail` (Goron steel chain barrier), `wf-at-gerudo-wall` (Gerudo sandstone citadel wall), `wf-at-rito-rail` (Rito cliff deck railing), `wf-at-bamboo-fence` (Kakariko bamboo fence), `wf-at-hateno-wall` (Hateno stone/timber wall), `wf-at-ruined-wall` (ruined stone wall), `wf-at-spiked-palisade` (monster spiked palisade), `wf-at-thorny-bramble` (thorny bramble barrier), `wf-at-shrine-barrier` (Sheikah energy barrier), `wf-at-mine-track` (mine cart rails)",
+    "",
+    "## 3. Live Animated Environment Kits (ALL 12 — place in `stamps[]`; water/lava/waterfall overlays work directly on water/lava!)",
+    `- Fire, Torches & Tech: ${fmt(["wf-anim-campfire-cookpot", "wf-anim-sheikah-blue-brazier", "wf-anim-royal-wall-torch", "wf-anim-shrine-teleporter-pad", "wf-anim-windmill-blades", "wf-anim-malice-eye-pulse"])}`,
+    `- Water, Lava, Steam & Forest Magic: ${fmt(["wf-anim-waterfall-cascade", "wf-anim-crystal-water-shimmer", "wf-anim-lava-bubble-vent", "wf-anim-hotspring-steam", "wf-anim-fairy-motes", "wf-anim-korok-petal-swirl"])}`,
+    "",
+    "## 4. Bridges & Water Crossings — CRITICAL ORIENTATION RULE (put in `bridges[]`!)",
+    `- **N-S Vertical Crossing (crossing a HORIZONTAL E-W moat/river/canal from south to north)**: ${fmt(["wf-stone-arch-bridge-ns"])} — place TWO side-by-side (\`x\` and \`x+2\`) for a grand 4-wide royal crossing! NEVER place an E-W bridge vertically over a horizontal moat!`,
+    `- **E-W Horizontal Crossing (crossing a VERTICAL N-S river/canal/lava chasm from west to east)**: ${fmt(["wf-royal-stone-bridge-arch", "wf-stone-arch-bridge-ew", "wf-wood-plank-bridge-ew", "wf-rope-suspension-bridge-ew", "wf-log-footbridge-ew", "wf-goron-lava-bridge-span", "wf-rito-rope-cliff-bridge"])}`,
+    `- Piers & Watercraft (put in \`bridges[]\` or \`stamps[]\` on water): ${fmt(["wf-lakeside-pier-ns", "wf-korok-raft", "wf-coastal-sailboat-moored"])}`,
+    "",
+    "## 5. Rich BoTW Open-World Objects, Landmarks & Storytelling Vignettes (`door(dx,dy)` → front `(x+dx, y+H)`)",
+    `- **Highlands, Stables, Sheikah Tech & Monster Camps (great for ANY open-world wilderness/plateau!)**: ${fmt(["wf-sheikah-shrine-cyan", "wf-sheikah-shrine-orange", "wf-sheikah-tower-base", "wf-sheikah-tower-shaft", "wf-sheikah-tower-top", "wf-sheikah-pedestal", "wf-decayed-guardian", "wf-guardian-turret-wreck", "wf-guardian-buried-head", "wf-blue-flame-brazier-lit", "wf-hyrule-stable-tent", "wf-traveler-camp-tent", "wf-traveler-tent-blue", "wf-cooking-pot-campfire", "wf-hay-bale-cart", "wf-horse-trough-post", "wf-stable-signpost", "wf-road-waypost", "wf-bokoblin-skull-cave", "wf-monster-watchtower", "wf-monster-platform-deck", "wf-explosive-barrel-red", "wf-meat-roast-spit", "wf-skull-totem-pole", "wf-monster-crate-stack", "wf-sheikah-chest-closed", "wf-wood-chest-closed", "wf-iron-chest-closed", "wf-luminous-ore", "wf-rare-ore", "wf-bomb-cracked-boulder"])}`,
+    `- **Hyrule Castle & Royal Town**: ${fmt(["wf-hyrule-castle-sanctum", "wf-hyrule-castle-gatehouse", "wf-hyrule-castle-bastion-wing", "wf-hyrule-castle-observatory", "wf-royal-guard-chapel", "wf-hyrule-castle-town-fountain", "wf-royal-banner-archway", "wf-royal-guard-statue", "wf-ancient-castle-cannon", "wf-calamity-malice-spire", "wf-malice-eye", "wf-anim-royal-wall-torch", "wf-anim-malice-eye-pulse"])}`,
+    `- **Korok Forest & Lost Woods**: ${fmt(["wf-great-deku-tree", "wf-master-sword-clearing-pedestal", "wf-lost-woods-twisted-arch", "wf-lost-woods-torch-pillar", "wf-korok-hollow-shop-stump", "wf-korok-leaf-bed-nook", "wf-korok-glowing-mushroom-cluster", "wf-silent-princess-shrine-garden", "wf-decal-korok-ring", "wf-korok-offering-statues", "wf-korok-pinwheel", "wf-korok-flower-yellow", "wf-anim-fairy-motes", "wf-anim-korok-petal-swirl"])}`,
+    `- **Temple of Time & Sacred Ruins**: ${fmt(["wf-temple-of-time-cathedral", "wf-temple-ruin-sanctuary", "wf-sacred-bell-pavilion", "wf-goddess-statue-grand", "wf-goddess-statue", "wf-great-fairy-fountain-bud", "wf-ruined-temple-arch", "wf-stone-arch-intact", "wf-ruined-fountain", "wf-ruined-pillar-tall", "wf-ruined-pillar-broken", "wf-fallen-column-ew", "wf-ancient-stele", "wf-stone-brazier-bowl"])}`,
+    `- **Zora's Domain**: ${fmt(["wf-zora-palace-sanctum", "wf-zora-inn-plaza", "wf-zora-arch-pavilion", "wf-zora-shrine-gazebo", "wf-zora-champion-statue", "wf-zora-waterfall-chute", "wf-zora-coral-fountain", "wf-zora-luminous-lamp", "wf-zora-market-stall", "wf-zora-trident-rack", "wf-zora-lotus-basin", "wf-zora-stone-monument", "wf-luminous-crystal-giant", "wf-anim-waterfall-cascade", "wf-anim-crystal-water-shimmer"])}`,
+    `- **Goron City**: ${fmt(["wf-goron-chief-hall", "wf-goron-forge-smithy", "wf-goron-hot-spring-inn", "wf-goron-stone-dome-house", "wf-goron-hero-monument", "wf-goron-hot-spring-pool", "wf-goron-rock-roast-spit", "wf-goron-anvil-forge", "wf-goron-ore-cart-crate", "wf-goron-hammer-rack", "wf-goron-ember-brazier", "wf-anim-lava-bubble-vent", "wf-anim-hotspring-steam"])}`,
+    `- **Gerudo Town**: ${fmt(["wf-gerudo-palace-hall", "wf-gerudo-bazaar-arcade", "wf-gerudo-oasis-canteen", "wf-gerudo-sandstone-house", "wf-gerudo-oasis-fountain", "wf-gerudo-bazaar-silk-tent", "wf-gerudo-sand-seal-pen", "wf-gerudo-sandstone-obelisk", "wf-gerudo-oasis-palm-cluster", "wf-gerudo-amphora-cluster", "wf-gerudo-aqueduct-trough", "wf-gerudo-banner-pole"])}`,
+    `- **Rito Village**: ${fmt(["wf-rito-elder-lodge", "wf-rito-inn-perch", "wf-rito-fletching-shop", "wf-rito-cliff-cabin", "wf-rito-feather-totem", "wf-rito-glider-launch-deck", "wf-rito-alpine-brazier", "wf-rito-archery-targets", "wf-rito-wind-sail-banner", "wf-rito-snow-pine-lantern", "wf-rito-fletching-bench"])}`,
+    `- **Kakariko · Hateno · Lurelin Villages**: ${fmt(["wf-kakariko-impa-manor", "wf-kakariko-inn", "wf-kakariko-shop", "wf-kakariko-cottage", "wf-kakariko-torii-gate", "wf-stone-lantern-toro", "wf-plum-blossom-tree", "wf-kakariko-parasol-stall", "wf-cucco-coop-pen", "wf-carrot-garden-bed", "wf-wooden-waterwheel", "wf-bamboo-shishi-fountain", "wf-hateno-ancient-lab", "wf-hateno-inn-store", "wf-hateno-dye-shop", "wf-hateno-house", "wf-wooden-windmill-tower", "wf-hateno-dye-vats", "wf-farm-grain-silo", "wf-apple-produce-stand", "wf-village-street-lamp", "wf-stone-village-well", "wf-village-notice-board", "wf-lurelin-chief-pavilion", "wf-lurelin-boat-tavern", "wf-lurelin-fisherman-lodge", "wf-lurelin-stilt-hut", "wf-palm-hammock-set", "wf-drying-fish-rack", "wf-fishing-net-buoys", "wf-tropical-tiki-torch", "wf-beach-bonfire-pit"])}`,
+    `- **Shrine Interior, 4-Biome Caves & Mines**: ${fmt(["wf-shrine-laser-gate-on", "wf-shrine-laser-gate-off", "wf-shrine-elevator-platform", "wf-shrine-monk-barrier-cage", "wf-shrine-terminal-console", "wf-shrine-crystal-switch-cyan", "wf-shrine-laser-emitter", "wf-shrine-fan-turbine", "wf-shrine-guardian-scout-statue", "wf-shrine-cyan-light-pillar", "wf-cave-arch-limestone", "wf-cave-arch-volcanic", "wf-cave-arch-ice", "wf-stalagmite-cluster", "wf-basalt-column-cluster", "wf-ice-crystal-spire", "wf-glow-mushroom-cluster", "wf-brightbloom-giant-bud", "wf-cave-skylight-beam", "wf-mine-support-arch", "wf-mine-cart-ore", "wf-mine-lantern-post", "wf-dungeon-wall-torch-lit", "wf-dungeon-brazier-bowl", "wf-dungeon-portcullis-closed", "wf-dungeon-key-pedestal"])}`,
+    "",
+    "## 6. Multi-Species Nature, Boulders & Ground Decals (LAYER RICHLY so zero flat empty lawns remain!)",
+    `- Trees & Rocks (ALWAYS mix 4+ species + boulders/logs/bushes/reeds!): ${fmt(["wf-hyrule-oak-tree", "wf-hyrule-apple-tree", "wf-oak-tree-sm", "wf-oak-tree-ancient", "wf-birch-tree", "wf-akkala-maple-red", "wf-akkala-maple-gold", "wf-pine-tree-alpine", "wf-pine-tree-snow", "wf-palm-tree-coastal", "wf-plum-blossom-tree", "wf-dead-gnarled-tree", "wf-bush-plain", "wf-bush-berry", "wf-reeds-cluster", "wf-lilypad-lotus", "wf-mossy-boulder-lg", "wf-limestone-spire", "wf-hollow-log-tunnel", "wf-tree-stump", "wf-felled-logs"])}`,
+    `- Ground Decals (30 total — auto-placed on Layer 2 under feet; scatter 20+ matching your biome!): ${fmt(["wf-decal-wildflowers-a", "wf-decal-wildflowers-lavender", "wf-decal-yellow-dandelions", "wf-decal-red-poppies", "wf-decal-tall-grass", "wf-decal-grass-rock-chips", "wf-decal-pebbles", "wf-decal-stepping-stones", "wf-decal-moss-stone", "wf-decal-stone-moss-crevice", "wf-decal-ruin-flagstones", "wf-decal-broken-roof-tiles", "wf-decal-ancient-rune-carving", "wf-decal-autumn-leaves-scatter", "wf-decal-acorns-pinecones", "wf-decal-mushrooms-cluster", "wf-decal-hyrule-herb", "wf-decal-rain-puddle", "wf-decal-mud-footprints", "wf-decal-wagon-ruts", "wf-decal-sand-wind-ripples", "wf-decal-shells-starfish", "wf-decal-snow-drift-edge", "wf-decal-lava-crack-glow", "wf-decal-water-weeds", "wf-decal-scorched-grass", "wf-decal-canopy-shadow", "wf-decal-hill-slope-shadow"])}`,
+    "",
+    "## 7. Authoring Rules (BoTW Worldcraft — Zero VQA Blockers/Majors!)",
+    "- **Right-Size Canvas (`52×40 .. 60×44`)**: NEVER oversize to `72×54` or `76×56` with giant barren grassy margins! Pack 3–5 interconnected storytelling zones tightly so every screen feels alive.",
+    "- **Continuous Hills & Connected Terraces**: Every outdoor map MUST feature **1–2 tiers of `plateaus[]`** with clean stepped bluffs (`rects` + optional wide `ellipses` — avoid skinny 1–2 tile overhangs). If a waterfall channel or cliff divides a terrace, ALWAYS place a bridge or stone stair connecting BOTH sides (ZERO disconnected walkable pockets!).",
+    "- **Pass-Through Arches, Walled Gatehouses & Cliff Caves**: `wf-hyrule-castle-gatehouse` (9×7) has a true pass-through center portcullis lane (`dx=4`, players walk straight through under the arch!) — ALWAYS connect `wf-at-castle-wall` flush to BOTH its left and right flanks and NEVER place it loose in an open field! For open road archways, use `wf-royal-banner-archway`(4×4), `wf-stone-arch-intact`(3×3), `wf-kakariko-torii-gate`(3×3), or `wf-lost-woods-twisted-arch`(4×4). Mount `wf-ancient-castle-cannon` ONLY on `wf-at-castle-plaza` stone ramparts behind `wf-at-castle-wall`, never on raw grass. For cliff-face caves, use ONLY `plateaus[].caves` (flush 2×2 carved limestone cave) — NEVER stack `wf-cave-arch-limestone` on top of a cliff face!",
+    "- **Waterfalls & Water**: Every `waterfalls[]` entry automatically feeds from an upper spring and plunges into a lower basin — pair it with a visible upper pond/stream (`wf-at-brook-on-steppe`) and lower river/lake. Never place stalls or houses overlapping water.",
+    "- **Organic Woods (NO Grid Trees!)**: NEVER place trees in regular 2×2 rows in `stamps[]`! ALWAYS use `scatter:[{region:'border', borderDepth:5, density:0.42, overlap:true, kitIds:[5–7 mixed species]}]` plus varied natural accents (boulders, spires, hollow logs, bushes, wildflowers, tall grass).",
+    "- **No Fake Cliffs / No Workshop Hacks**: Use `plateaus[]` directly for hills, bluffs, caves & waterfalls — NEVER fake cliffs with cobblestone or hand-pixel cliff sprites with `author_pixel_art`! And DO NOT call `repair_terrain` / `tile_erase` after `make_place` succeeds with 0 errors.",
+    `- Concrete Multi-Tier BoTW Example: ${samplePlateauJson}`,
   ].join("\n");
 }
 
@@ -2923,15 +3106,17 @@ function stampScatter(
       if (grassOnly && (isRoadOrYardTile(ts, lo) || !isBaseGrassTile(ts, lo, baseTileIds.size ? baseTileIds : undefined))) { ok = false; break; }
     }
     if (ok) {
+      const isAquatic = AQUATIC_STAMP_RE.test(`${cand.kit.id} ${cand.kit.name ?? ""}`);
       for (let dy = 0; dy < cand.kit.height && ok; dy++) {
         const upperRow = cand.kit.rows[dy]?.upperTiles;
         for (let dx = 0; dx < cand.kit.width && ok; dx++) {
           const idx = (cand.y + dy) * W + (cand.x + dx);
           if (protectedCells.has(idx)) { ok = false; break; }
           const up = upperRow?.[dx] ?? -1;
-          if (up >= 0 && isBlockedTileInTileset(ts, up)) {
+          if (up >= 0) {
             const lo = map.lowerTiles[idx] ?? -1;
-            if (isWaterTile(ts, lo) || (grassOnly && isRoadOrYardTile(ts, lo))) { ok = false; break; }
+            if (!isAquatic && isWaterTile(ts, lo)) { ok = false; break; }
+            if (isBlockedTileInTileset(ts, up) && grassOnly && isRoadOrYardTile(ts, lo)) { ok = false; break; }
           }
         }
       }
@@ -3593,6 +3778,640 @@ function polishBeodeulCanvas(
   return extraProps;
 }
 
+interface PreparedPlateau {
+  readonly spec: CanvasPlateau;
+  readonly tier: number;
+  readonly mask: Uint8Array;
+}
+
+function buildPlateauMask(W: number, H: number, p: CanvasPlateau): Uint8Array {
+  const mask = new Uint8Array(W * H);
+  // Leave room at bottom (H - 4) for the 2-row south cliff face + landing row
+  const maxY = Math.max(2, H - 4);
+  for (const r of p.rects ?? []) {
+    for (const c of cellsForRect(W, H, r)) {
+      if (c.y <= maxY) mask[c.y * W + c.x] = 1;
+    }
+  }
+  for (const e of p.ellipses ?? []) {
+    for (const c of cellsForEllipse(W, H, e)) {
+      if (c.y <= maxY) mask[c.y * W + c.x] = 1;
+    }
+  }
+
+  // Snap near-border plateau edges (<= 3 tiles from N/W/E borders) flush to the map border
+  // so no trapped 1–3 tile walkable outer ribbon is stranded behind a cliff rim.
+  const tier = Math.max(1, Math.min(3, Math.floor(Number(p.tier) || 1)));
+  if (tier === 1) {
+    for (let x = 0; x < W; x++) {
+      for (let y = 0; y <= Math.min(3, maxY); y++) {
+        if (mask[y * W + x] === 1) {
+          for (let yy = 0; yy < y; yy++) mask[yy * W + x] = 1;
+          break;
+        }
+      }
+    }
+    for (let y = 0; y <= maxY; y++) {
+      for (let x = 0; x <= Math.min(3, W - 1); x++) {
+        if (mask[y * W + x] === 1) {
+          for (let xx = 0; xx < x; xx++) mask[y * W + xx] = 1;
+          break;
+        }
+      }
+      for (let x = W - 1; x >= Math.max(0, W - 4); x--) {
+        if (mask[y * W + x] === 1) {
+          for (let xx = x + 1; xx < W; xx++) mask[y * W + xx] = 1;
+          break;
+        }
+      }
+    }
+  }
+
+  // Stabilize south-facing cliff runs: eliminate 1–2 cell jagged diagonal cliff teeth while preserving
+  // bold stepped BoTW headlands (fill concave notches; trim 1–2 tile convex tips upward).
+  const minSouthRun = 3;
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    // Prune 1-cell thin horns first
+    const copy = mask.slice();
+    for (let y = 0; y <= maxY; y++) {
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        if (!copy[idx]) continue;
+        const n = y === 0 || copy[(y - 1) * W + x] === 1;
+        const s = y < maxY && copy[(y + 1) * W + x] === 1;
+        const w = x === 0 || copy[y * W + (x - 1)] === 1;
+        const e = x === W - 1 || copy[y * W + (x + 1)] === 1;
+        if ((!w && !e) || (!n && !s)) {
+          mask[idx] = 0;
+          changed = true;
+        }
+      }
+    }
+    // Enforce minimum horizontal south-edge run length >= 3 without flattening bold curved headlands
+    for (let y = maxY; y >= 1; y--) {
+      let x = 0;
+      while (x < W) {
+        const isS = mask[y * W + x] === 1 && (y >= maxY || mask[(y + 1) * W + x] === 0);
+        if (!isS) { x++; continue; }
+        let xEnd = x;
+        while (xEnd + 1 < W && mask[y * W + (xEnd + 1)] === 1 && (y >= maxY || mask[(y + 1) * W + (xEnd + 1)] === 0)) {
+          xEnd++;
+        }
+        const runLen = xEnd - x + 1;
+        if (runLen < minSouthRun) {
+          // Fill downward ONLY for concave pockets flanked on BOTH sides; trim narrow protruding tips upward
+          const leftDeeper = x > 0 && y < maxY && mask[(y + 1) * W + (x - 1)] === 1;
+          const rightDeeper = xEnd + 1 < W && y < maxY && mask[(y + 1) * W + (xEnd + 1)] === 1;
+          if (leftDeeper && rightDeeper) {
+            for (let rx = x; rx <= xEnd; rx++) mask[(y + 1) * W + rx] = 1;
+          } else {
+            for (let rx = x; rx <= xEnd; rx++) mask[y * W + rx] = 0;
+          }
+          changed = true;
+        }
+        x = xEnd + 1;
+      }
+    }
+    if (!changed) break;
+  }
+  return mask;
+}
+
+function preparePlateaus(W: number, H: number, plateaus: readonly CanvasPlateau[] | undefined): PreparedPlateau[] {
+  if (!plateaus?.length) return [];
+  const list: PreparedPlateau[] = [];
+  for (const spec of plateaus) {
+    const tier = Math.max(1, Math.min(3, Math.floor(Number(spec.tier) || 1)));
+    const mask = buildPlateauMask(W, H, spec);
+    if (mask.some((v) => v === 1)) list.push({ spec, tier, mask });
+  }
+  list.sort((a, b) => a.tier - b.tier);
+  return list;
+}
+
+type WildFrontierCliffFamilyKey = keyof typeof wildFrontierCliffFamilies;
+type WildFrontierCliffFamily = (typeof wildFrontierCliffFamilies)[WildFrontierCliffFamilyKey];
+
+const WF_CLIFF_STYLE_ALIASES: Readonly<Record<string, WildFrontierCliffFamilyKey>> = {
+  limestone: "limestone",
+  "limestone-plateau": "limestone",
+  석회암: "limestone",
+  "grassy-earth": "grassy-earth",
+  earth: "grassy-earth",
+  hill: "grassy-earth",
+  mound: "grassy-earth",
+  흙언덕: "grassy-earth",
+  둔덕: "grassy-earth",
+  "mossy-forest": "mossy-forest",
+  forest: "mossy-forest",
+  moss: "mossy-forest",
+  korok: "mossy-forest",
+  숲: "mossy-forest",
+  이끼: "mossy-forest",
+  "akkala-red": "akkala-red",
+  akkala: "akkala-red",
+  autumn: "akkala-red",
+  maple: "akkala-red",
+  아칼라: "akkala-red",
+  단풍: "akkala-red",
+  "zora-azure": "zora-azure",
+  zora: "zora-azure",
+  azure: "zora-azure",
+  조라: "zora-azure",
+  "royal-bastion": "royal-bastion",
+  royal: "royal-bastion",
+  castle: "royal-bastion",
+  bastion: "royal-bastion",
+  왕실: "royal-bastion",
+  성채: "royal-bastion",
+  옹벽: "royal-bastion",
+  "volcanic-basalt": "volcanic-basalt",
+  volcanic: "volcanic-basalt",
+  basalt: "volcanic-basalt",
+  goron: "volcanic-basalt",
+  화산: "volcanic-basalt",
+  현무암: "volcanic-basalt",
+  "gerudo-mesa": "gerudo-mesa",
+  gerudo: "gerudo-mesa",
+  mesa: "gerudo-mesa",
+  desert: "gerudo-mesa",
+  sandstone: "gerudo-mesa",
+  사막: "gerudo-mesa",
+  겔드: "gerudo-mesa",
+  "alpine-ice": "alpine-ice",
+  alpine: "alpine-ice",
+  ice: "alpine-ice",
+  snow: "alpine-ice",
+  rito: "alpine-ice",
+  hebra: "alpine-ice",
+  설원: "alpine-ice",
+  빙벽: "alpine-ice",
+  "coastal-sea": "coastal-sea",
+  coastal: "coastal-sea",
+  sea: "coastal-sea",
+  beach: "coastal-sea",
+  lurelin: "coastal-sea",
+  해안: "coastal-sea",
+  바다: "coastal-sea",
+  "ancient-ruin": "ancient-ruin",
+  ruin: "ancient-ruin",
+  temple: "ancient-ruin",
+  sheikah: "ancient-ruin",
+  신전: "ancient-ruin",
+  유적: "ancient-ruin",
+  "cavern-deep": "cavern-deep",
+  cavern: "cavern-deep",
+  cave: "cavern-deep",
+  dungeon: "cavern-deep",
+  동굴: "cavern-deep",
+  지하: "cavern-deep",
+  "faron-zonai": "faron-zonai",
+  faron: "faron-zonai",
+  zonai: "faron-zonai",
+  jungle: "faron-zonai",
+  rainforest: "faron-zonai",
+  피로네: "faron-zonai",
+  밀림: "faron-zonai",
+  조나이: "faron-zonai",
+  "rito-canyon": "rito-canyon",
+  tabantha: "rito-canyon",
+  canyon: "rito-canyon",
+  spire: "rito-canyon",
+  타반타: "rito-canyon",
+  협곡: "rito-canyon",
+  "sky-island": "sky-island",
+  sky: "sky-island",
+  celestial: "sky-island",
+  하늘섬: "sky-island",
+  천공: "sky-island",
+  "depths-gloom": "depths-gloom",
+  depths: "depths-gloom",
+  gloom: "depths-gloom",
+  chasm: "depths-gloom",
+  지저: "depths-gloom",
+  심연: "depths-gloom",
+  독기: "depths-gloom",
+};
+
+function inferWildFrontierCliffKeyFromMaterial(mat: string | undefined): WildFrontierCliffFamilyKey | undefined {
+  const m = (mat ?? "").trim().toLowerCase();
+  if (!m) return undefined;
+  if (m.includes("depths") || m.includes("gloom")) return "depths-gloom";
+  if (m.includes("sky-grass") || m.includes("sky-marble")) return "sky-island";
+  if (m.includes("faron") || m.includes("zonai")) return "faron-zonai";
+  if (m.includes("zora") || m.includes("lanayru")) return "zora-azure";
+  if (m.includes("castle") || m.includes("royal") || m.includes("brick-plaza") || m.includes("gold-mosaic")) return "royal-bastion";
+  if (m.includes("goron") || m.includes("basalt") || m.includes("ember") || m.includes("sulfur") || m.includes("volcanic") || m.includes("lava")) return "volcanic-basalt";
+  if (m.includes("gerudo") || m.includes("sand-dunes") || m.includes("cracked-earth") || m.includes("canyon-gravel") || m.includes("alkali")) return "gerudo-mesa";
+  if (m.includes("tundra") || m.includes("alpine-grass")) return "rito-canyon";
+  if (m.includes("rito") || m.includes("snow") || m.includes("glacier") || m.includes("ice")) return "alpine-ice";
+  if (m.includes("coastal") || m.includes("coral") || m.includes("surf") || m.includes("dock")) return "coastal-sea";
+  if (m.includes("korok") || m.includes("deep-forest") || m.includes("fern") || m.includes("bamboo") || m.includes("marsh") || m.includes("satori")) return "mossy-forest";
+  if (m.includes("maple") || m.includes("pine-needles")) return "akkala-red";
+  if (m.includes("temple") || m.includes("ancient") || m.includes("altar") || m.includes("shrine") || m.includes("sheikah")) return "ancient-ruin";
+  if (m.includes("cave") || m.includes("mine")) return "cavern-deep";
+  if (m.includes("flower-meadow") || m.includes("tall-grass") || m.includes("farmland") || m.includes("wheat")) return "grassy-earth";
+  return undefined;
+}
+
+function resolveWildFrontierCliffFamily(
+  style: string | undefined,
+  topMaterial: string | undefined,
+  baseMaterial: string | undefined,
+): { readonly key: WildFrontierCliffFamilyKey; readonly family: WildFrontierCliffFamily } {
+  const raw = (style ?? "").trim().toLowerCase();
+  if (raw) {
+    const direct = WF_CLIFF_STYLE_ALIASES[raw];
+    if (direct) return { key: direct, family: wildFrontierCliffFamilies[direct] };
+    for (const [alias, k] of Object.entries(WF_CLIFF_STYLE_ALIASES)) {
+      if (raw.includes(alias)) return { key: k, family: wildFrontierCliffFamilies[k] };
+    }
+  }
+  const inferred = inferWildFrontierCliffKeyFromMaterial(topMaterial)
+    ?? inferWildFrontierCliffKeyFromMaterial(baseMaterial)
+    ?? "limestone";
+  return { key: inferred, family: wildFrontierCliffFamilies[inferred] };
+}
+
+function paintPlateauTopMaterials(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  kits: Map<string, StructureKitDef>,
+  prepared: readonly PreparedPlateau[],
+  baseMaterial: string | undefined,
+  warnings: string[],
+): void {
+  const W = map.width;
+  const H = map.height;
+  const isWF = ts.id === "wild_frontier" && ts.count >= 350;
+  for (const pp of prepared) {
+    let mat = pp.spec.topMaterial?.trim();
+    // Auto-fill biome top surface when explicit plateau.style has a matching defaultTopMaterial
+    if (!mat && isWF && pp.spec.style?.trim()) {
+      const { family } = resolveWildFrontierCliffFamily(pp.spec.style, undefined, baseMaterial);
+      if (family.defaultTopMaterial) mat = family.defaultTopMaterial;
+    }
+    if (!mat) continue;
+    const cells: { x: number; y: number }[] = [];
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (pp.mask[y * W + x] === 1) cells.push({ x, y });
+      }
+    }
+    if (!cells.length) continue;
+    const res = paintCellsWithMaterial(draft, map, ts, kits, mat, cells);
+    if (!res.ok) warnings.push(`plateau topMaterial "${mat}": ${res.error ?? "failed"}`);
+  }
+}
+
+function stampPlateaus(
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  kits: Map<string, StructureKitDef>,
+  prepared: readonly PreparedPlateau[],
+  baseMaterial: string | undefined,
+  cliffProtectedCells: Set<number>,
+  stairProtectedCells: Set<number>,
+  pendingPlacements: PendingPlacement[],
+  warnings: string[],
+): number {
+  if (!prepared.length) return 0;
+  const W = map.width;
+  const H = map.height;
+  const isWF = ts.id === "wild_frontier" && ts.count >= 350;
+  const cliffSpec = !isWF ? resolveFlatCliffSpec(ts, "outdoor") : null;
+  if (!isWF && (!cliffSpec || !cliffSpec.hasDedicatedCliffSpec)) {
+    warnings.push(`plateaus skipped: chipset ${ts.id} has no dedicated cliff spec`);
+    return 0;
+  }
+
+  let featureCount = 0;
+  const screeKit = isWF ? kits.get("wf-decal-cliff-scree") : undefined;
+  const wfAnimWaterfall = isWF ? kits.get("wf-anim-waterfall-cascade") : undefined;
+
+  for (const pp of prepared) {
+    const wfResolved = isWF ? resolveWildFrontierCliffFamily(pp.spec.style, pp.spec.topMaterial, baseMaterial) : undefined;
+    const wfFam = wfResolved?.family;
+    const M = pp.mask;
+    const hasM = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < W && y < H && M[y * W + x] === 1;
+    const isSouthEdge = (x: number, y: number): boolean => hasM(x, y) && !hasM(x, y + 1);
+
+    const findSouthEdgeY = (cx: number, prefY?: number): number => {
+      let bestY = -1;
+      let bestD = Infinity;
+      for (let y = 0; y < H - 3; y++) {
+        if (!isSouthEdge(cx, y)) continue;
+        const d = prefY !== undefined ? Math.abs(y - prefY) : (H - y);
+        if (d < bestD) { bestD = d; bestY = y; }
+      }
+      return bestY;
+    };
+
+    // Collect stair, cave, waterfall cells on this plateau's south edge first
+    const stairColumns = new Map<number, Set<number>>(); // yEdge -> set of x
+    for (const st of pp.spec.stairs ?? []) {
+      const w = Math.max(1, Math.min(4, Math.floor(Number(st.width) || 2)));
+      let sx0 = Math.max(1, Math.min(W - w - 1, Math.floor(st.x)));
+      let yEdge = findSouthEdgeY(sx0, st.y);
+      if (yEdge < 0) {
+        for (const dx of [1, -1, 2, -2, 3, -3]) {
+          const candX = Math.max(1, Math.min(W - w - 1, sx0 + dx));
+          const cy = findSouthEdgeY(candX, st.y);
+          if (cy >= 0) { sx0 = candX; yEdge = cy; break; }
+        }
+      }
+      if (yEdge < 0) continue;
+      let set = stairColumns.get(yEdge);
+      if (!set) { set = new Set<number>(); stairColumns.set(yEdge, set); }
+      for (let dx = 0; dx < w; dx++) {
+        if (isSouthEdge(sx0 + dx, yEdge)) set.add(sx0 + dx);
+      }
+    }
+
+    const caveCols: { x: number; yEdge: number }[] = [];
+    for (const cv of pp.spec.caves ?? []) {
+      const cx = Math.max(1, Math.min(W - 3, Math.floor(cv.x)));
+      const yEdge = findSouthEdgeY(cx, cv.y);
+      if (yEdge >= 0 && isSouthEdge(cx + 1, yEdge)) caveCols.push({ x: cx, yEdge });
+    }
+
+    const wfCols: { x: number; yEdge: number; animated: boolean }[] = [];
+    for (const wf of pp.spec.waterfalls ?? []) {
+      const wx = Math.max(1, Math.min(W - 3, Math.floor(wf.x)));
+      const yEdge = findSouthEdgeY(wx, wf.y);
+      if (yEdge >= 0) wfCols.push({ x: wx, yEdge, animated: wf.animated !== false });
+    }
+
+    // 1. Stamp rim tiles + concave inner L-corners on boundary of M (omit outer rim on map boundary itself)
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (!hasM(x, y)) continue;
+        const nOut = y > 0 && !hasM(x, y - 1);
+        const sOut = !hasM(x, y + 1);
+        const wOut = x > 0 && !hasM(x - 1, y);
+        const eOut = x < W - 1 && !hasM(x + 1, y);
+
+        const idx = y * W + x;
+        if (!nOut && !sOut && !wOut && !eOut) {
+          // Check concave inner L-corners (for L/T-shaped stepped plateaus!)
+          if (wfFam) {
+            const nwOut = x > 0 && y > 0 && !hasM(x - 1, y - 1);
+            const neOut = x < W - 1 && y > 0 && !hasM(x + 1, y - 1);
+            const swOut = x > 0 && y < H - 1 && !hasM(x - 1, y + 1);
+            const seOut = x < W - 1 && y < H - 1 && !hasM(x + 1, y + 1);
+            let innerTid = -1;
+            if (nwOut) innerTid = wfFam.innerNW;
+            else if (neOut) innerTid = wfFam.innerNE;
+            else if (swOut) innerTid = wfFam.innerSW;
+            else if (seOut) innerTid = wfFam.innerSE;
+            if (innerTid >= 0) {
+              map.lowerTiles[idx] = innerTid;
+              map.upperTiles[idx] = -1;
+              cliffProtectedCells.add(idx);
+            }
+          }
+          continue;
+        }
+
+        const isStairRim = sOut && Boolean(stairColumns.get(y)?.has(x));
+        if (isStairRim) {
+          // Keep rim open & walkable at stair top; inherit trail/stone from north neighbor if walkable
+          const northTile = y > 0 ? map.lowerTiles[(y - 1) * W + x]! : -1;
+          if (northTile >= 0 && !isWaterTile(ts, northTile) && !isBlockedTileInTileset(ts, northTile)) {
+            map.lowerTiles[idx] = northTile;
+          } else if (isWF) {
+            map.lowerTiles[idx] = (y % 4) * 4 + (x % 4) + 1;
+          }
+          map.upperTiles[idx] = -1;
+          stairProtectedCells.add(idx);
+          continue;
+        }
+
+        if (wfFam) {
+          let rimTid = -1;
+          if (nOut && wOut) rimTid = wfFam.rimNW;
+          else if (nOut && eOut) rimTid = wfFam.rimNE;
+          else if (nOut) rimTid = wfFam.rimN;
+          else if (sOut && wOut) rimTid = wfFam.rimSW;
+          else if (sOut && eOut) rimTid = wfFam.rimSE;
+          else if (sOut) rimTid = wfFam.rimS;
+          else if (wOut) rimTid = wfFam.rimW;
+          else if (eOut) rimTid = wfFam.rimE;
+          if (rimTid >= 0) {
+            map.lowerTiles[idx] = rimTid;
+            map.upperTiles[idx] = -1;
+            cliffProtectedCells.add(idx);
+          }
+        } else if (cliffSpec) {
+          let rimTid = -1;
+          if (nOut && wOut) rimTid = cliffSpec.rimNW;
+          else if (nOut && eOut) rimTid = cliffSpec.rimNE;
+          else if (nOut) rimTid = cliffSpec.rimN[0]!;
+          else if (wOut) rimTid = cliffSpec.rimW;
+          else if (eOut) rimTid = cliffSpec.rimE;
+          if (rimTid >= 0) {
+            map.lowerTiles[idx] = rimTid;
+            if (cliffSpec.solidOverlayTile >= 0) setLayerTileAt(map, 2, idx, cliffSpec.solidOverlayTile);
+            cliffProtectedCells.add(idx);
+          }
+        }
+      }
+    }
+
+    // 2. Stamp 2-row south cliff face + 45° diagonal bevels below every south-edge cell
+    for (let y = 0; y < H - 2; y++) {
+      for (let x = 0; x < W; x++) {
+        if (!isSouthEdge(x, y)) continue;
+        const y1 = y + 1;
+        const y2 = y + 2;
+        if (hasM(x, y1) || hasM(x, y2)) continue;
+        const i1 = y1 * W + x;
+        const i2 = y2 * W + x;
+
+        const leftEnd = !isSouthEdge(x - 1, y) && !hasM(x - 1, y1);
+        const rightEnd = !isSouthEdge(x + 1, y) && !hasM(x + 1, y1);
+        const trueOuterSW = leftEnd && !rightEnd && x > 0 && !hasM(x - 1, y) && !hasM(x - 1, y2) && !isSouthEdge(x - 1, y - 1);
+        const trueOuterSE = rightEnd && !leftEnd && x < W - 1 && !hasM(x + 1, y) && !hasM(x + 1, y2) && !isSouthEdge(x + 1, y - 1);
+        const nextToLeft = !trueOuterSW && (!isSouthEdge(x - 2, y) && !hasM(x - 2, y1));
+        const nextToRight = !trueOuterSE && (!isSouthEdge(x + 2, y) && !hasM(x + 2, y1));
+
+        if (wfFam) {
+          if (trueOuterSW) {
+            map.upperTiles[i1] = wfFam.diagSwTop;
+            map.upperTiles[i2] = wfFam.diagSwBot;
+          } else if (trueOuterSE) {
+            map.upperTiles[i1] = wfFam.diagSeTop;
+            map.upperTiles[i2] = wfFam.diagSeBot;
+          } else {
+            map.lowerTiles[i1] = nextToLeft ? wfFam.faceTopL : nextToRight ? wfFam.faceTopR : wfFam.faceTopM;
+            map.lowerTiles[i2] = nextToLeft ? wfFam.faceBotL : nextToRight ? wfFam.faceBotR : wfFam.faceBotM;
+            map.upperTiles[i1] = -1;
+            map.upperTiles[i2] = -1;
+            if (screeKit && wfResolved?.key === "limestone" && y + 3 < H && ((x * 7 + y * 13) % 5 === 0)) {
+              const footIdx = (y + 3) * W + x;
+              const footLo = map.lowerTiles[footIdx] ?? -1;
+              if (!isWaterTile(ts, footLo) && !isRoadOrYardTile(ts, footLo) && !cliffProtectedCells.has(footIdx)) {
+                const screeTile = screeKit.rows[0]?.upperTiles?.[0] ?? -1;
+                if (screeTile >= 0 && (map.lowerOverlayTiles?.[footIdx] ?? -1) < 0) {
+                  setLayerTileAt(map, 2, footIdx, screeTile);
+                }
+              }
+            }
+          }
+          cliffProtectedCells.add(i1);
+          cliffProtectedCells.add(i2);
+          featureCount += 1;
+        } else if (cliffSpec) {
+          map.lowerTiles[i1] = cliffSpec.southUpper[(x + y) % cliffSpec.southUpper.length]!;
+          map.lowerTiles[i2] = cliffSpec.southLower[(x + y) % cliffSpec.southLower.length]!;
+          map.upperTiles[i1] = -1;
+          map.upperTiles[i2] = -1;
+          cliffProtectedCells.add(i1);
+          cliffProtectedCells.add(i2);
+          featureCount += 1;
+        }
+      }
+    }
+
+    // 3. Carve themed stairs (single or wide cheek-curbed left/mid/right!) into south cliff face
+    for (const [yEdge, cols] of stairColumns) {
+      for (const sx of cols) {
+        const i1 = (yEdge + 1) * W + sx;
+        const i2 = (yEdge + 2) * W + sx;
+        const i3 = yEdge + 3 < H ? (yEdge + 3) * W + sx : -1;
+        if (wfFam) {
+          const hasLeft = cols.has(sx - 1);
+          const hasRight = cols.has(sx + 1);
+          if (!hasLeft && hasRight) {
+            map.lowerTiles[i1] = wfFam.stairLTop;
+            map.lowerTiles[i2] = wfFam.stairLBot;
+          } else if (hasLeft && !hasRight) {
+            map.lowerTiles[i1] = wfFam.stairRTop;
+            map.lowerTiles[i2] = wfFam.stairRBot;
+          } else {
+            map.lowerTiles[i1] = wfFam.stairTop;
+            map.lowerTiles[i2] = wfFam.stairBot;
+          }
+        } else if (cliffSpec) {
+          map.lowerTiles[i1] = cliffSpec.stairTop.single;
+          map.lowerTiles[i2] = cliffSpec.stairBottom.single;
+        }
+        map.upperTiles[i1] = -1;
+        map.upperTiles[i2] = -1;
+        cliffProtectedCells.delete(i1);
+        cliffProtectedCells.delete(i2);
+        stairProtectedCells.add(i1);
+        stairProtectedCells.add(i2);
+        if (i3 >= 0) {
+          map.upperTiles[i3] = -1;
+          stairProtectedCells.add(i3);
+        }
+        featureCount += 1;
+      }
+    }
+
+    // 4. Carve biome-themed cliff cave arches (2×2)
+    if (wfFam) {
+      for (const { x: cx, yEdge } of caveCols) {
+        const y1 = yEdge + 1;
+        const y2 = yEdge + 2;
+        if (y2 >= H || cx + 1 >= W) continue;
+        map.lowerTiles[y1 * W + cx] = wfFam.caveArch[0]!;
+        map.lowerTiles[y1 * W + cx + 1] = wfFam.caveArch[1]!;
+        map.lowerTiles[y2 * W + cx] = wfFam.caveArch[2]!;
+        map.lowerTiles[y2 * W + cx + 1] = wfFam.caveArch[3]!;
+        map.upperTiles[y1 * W + cx] = -1;
+        map.upperTiles[y1 * W + cx + 1] = -1;
+        map.upperTiles[y2 * W + cx] = -1;
+        map.upperTiles[y2 * W + cx + 1] = -1;
+        cliffProtectedCells.add(y1 * W + cx);
+        cliffProtectedCells.add(y1 * W + cx + 1);
+        cliffProtectedCells.add(y2 * W + cx);
+        cliffProtectedCells.add(y2 * W + cx + 1);
+        if (yEdge + 3 < H) {
+          stairProtectedCells.add((yEdge + 3) * W + cx);
+          stairProtectedCells.add((yEdge + 3) * W + cx + 1);
+        }
+        featureCount += 1;
+      }
+
+      // 5. Embed cliff waterfalls (animated 4f 2×3 or static 1×3) + auto-ensure upper source spring & lower plunge basin!
+      const brookGroup = (ts.autotileGroups ?? []).find((ag) => ag.id === "wf-at-brook-on-steppe");
+      const paintWaterCells = (pts: { x: number; y: number }[]) => {
+        if (!brookGroup || !pts.length) return;
+        const body = autotileBodyTile(brookGroup);
+        if (body < 0) return;
+        const valid = pts.filter((pt) => pt.x >= 0 && pt.y >= 0 && pt.x < W && pt.y < H);
+        for (const pt of valid) {
+          map.lowerTiles[pt.y * W + pt.x] = body;
+          map.upperTiles[pt.y * W + pt.x] = -1;
+        }
+        resolveAutotile(brookGroup, valid, autotileLayerView(map, 1));
+      };
+      for (const { x: wx, yEdge, animated } of wfCols) {
+        const y1 = yEdge + 1;
+        const wfW = animated && wfAnimWaterfall ? wfAnimWaterfall.width : 1;
+        // Ensure visible source water directly above waterfall lip (no dry-grass/dry-stone waterfalls!)
+        let hasUpperSource = false;
+        for (let sy = Math.max(0, yEdge - 2); sy <= yEdge; sy++) {
+          for (let sx = wx; sx < Math.min(W, wx + wfW); sx++) {
+            if (isWaterTile(ts, map.lowerTiles[sy * W + sx] ?? -1)) { hasUpperSource = true; break; }
+          }
+          if (hasUpperSource) break;
+        }
+        const upperWaterPts: { x: number; y: number }[] = [];
+        for (let sx = wx; sx < Math.min(W, wx + wfW); sx++) {
+          upperWaterPts.push({ x: sx, y: yEdge });
+          if (!hasUpperSource) {
+            if (yEdge - 1 >= 0 && hasM(sx, yEdge - 1)) upperWaterPts.push({ x: sx, y: yEdge - 1 });
+            if (yEdge - 2 >= 0 && hasM(sx, yEdge - 2)) upperWaterPts.push({ x: sx, y: yEdge - 2 });
+          }
+        }
+        paintWaterCells(upperWaterPts);
+        for (const pt of upperWaterPts) cliffProtectedCells.add(pt.y * W + pt.x);
+
+        // Ensure lower plunge water basin under waterfall splash so grass never pokes into splash foam
+        const lowerWaterPts: { x: number; y: number }[] = [];
+        for (let py = y1 + 2; py <= Math.min(H - 1, y1 + 3); py++) {
+          for (let px = Math.max(0, wx); px < Math.min(W, wx + wfW); px++) {
+            if (!cliffProtectedCells.has(py * W + px) && !stairProtectedCells.has(py * W + px)) {
+              lowerWaterPts.push({ x: px, y: py });
+            }
+          }
+        }
+        paintWaterCells(lowerWaterPts);
+
+        if (animated && wfAnimWaterfall && wx + wfAnimWaterfall.width <= W && y1 + wfAnimWaterfall.height <= H) {
+          composer.stamp(wfAnimWaterfall, wx, y1);
+          for (let dy = 0; dy < wfAnimWaterfall.height; dy++) {
+            for (let dx = 0; dx < wfAnimWaterfall.width; dx++) {
+              cliffProtectedCells.add((y1 + dy) * W + (wx + dx));
+            }
+          }
+          featureCount += 1;
+        } else if (y1 + 2 < H) {
+          map.lowerTiles[y1 * W + wx] = 337;
+          map.lowerTiles[(y1 + 1) * W + wx] = 338;
+          map.upperTiles[y1 * W + wx] = -1;
+          map.upperTiles[(y1 + 1) * W + wx] = -1;
+          map.upperTiles[(y1 + 2) * W + wx] = 339;
+          const rect = { x: wx, y: y1, w: 1, h: 3 };
+          const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+          if (before) pendingPlacements.push({ kitId: "wf-cliff-waterfall", rect, before, label: "절벽 폭포" });
+          cliffProtectedCells.add(y1 * W + wx);
+          cliffProtectedCells.add((y1 + 1) * W + wx);
+          cliffProtectedCells.add((y1 + 2) * W + wx);
+          featureCount += 1;
+        }
+      }
+    }
+  }
+  return featureCount;
+}
+
 export function layVillageCanvasInDraft(
   draft: Project,
   layout: VillageCanvasLayout,
@@ -3626,6 +4445,8 @@ export function layVillageCanvasInDraft(
     if (map.lowerOverlayTiles) map.lowerOverlayTiles = new Array<number>(W * H).fill(-1);
     if (map.upperOverlayTiles) map.upperOverlayTiles = new Array<number>(W * H).fill(-1);
     delete (map as { shadowBits?: unknown }).shadowBits;
+    delete (map as { terrainDesign?: unknown }).terrainDesign;
+    delete (map as { relief?: unknown }).relief;
 
     const wholeCells = cellsInFillShape(map, { x: 0, y: 0, w: W, h: H }, "rect");
     const explicitBase = layout.baseMaterial?.trim();
@@ -3665,6 +4486,12 @@ export function layVillageCanvasInDraft(
     }
   }
 
+  // 0b. Prepare multi-tier plateaus & paint optional plateau top materials BEFORE surfaces[]
+  const preparedPlateaus = preparePlateaus(W, H, layout.plateaus);
+  if (preparedPlateaus.length) {
+    paintPlateauTopMaterials(draft, map, ts, kits, preparedPlateaus, layout.baseMaterial, warnings);
+  }
+
   // 1. Surfaces (rects, ellipses, curved paths) — autotile, Wang, tileGroup, kit:<id>, or tile:<n>
   for (const s of layout.surfaces ?? []) {
     paintSurface(draft, map, ts, kits, s, errors);
@@ -3701,8 +4528,15 @@ export function layVillageCanvasInDraft(
   const stoneWallBands: StoneWallBand[] = [];
   const bridgeCells = new Set<number>();
   const buildingBodyCells = new Set<number>();
+  const cliffProtectedCells = new Set<number>();
+  const stairProtectedCells = new Set<number>();
   let stampedProps = 0;
   let skippedOverlaps = 0;
+
+  // 1c. Stamp multi-tier 12-biome cliffs, L-corners, wide stairs, themed cliff caves & cliff waterfalls cleanly over edges
+  if (preparedPlateaus.length) {
+    stampedProps += stampPlateaus(map, ts, composer, kits, preparedPlateaus, layout.baseMaterial, cliffProtectedCells, stairProtectedCells, pendingPlacements, warnings);
+  }
 
   // 2. Wall rings
   for (const wr of layout.wallRings ?? []) {
@@ -3727,7 +4561,8 @@ export function layVillageCanvasInDraft(
     let bx = br.x;
     const by = br.y;
     const isPierOrJetty = /pier|jetty|잔교|부두/i.test(`${kid} ${kit.name ?? ""}`);
-    if (!isPierOrJetty) {
+    const isVerticalBridge = /(?:-ns|_ns|세로)/i.test(`${kid} ${kit.name ?? ""}`) || kit.height > kit.width;
+    if (!isPierOrJetty && !isVerticalBridge) {
       const midY = Math.max(0, Math.min(H - 1, by + Math.floor(kit.height / 2)));
       const searchX0 = Math.max(0, bx - 4);
       const searchX1 = Math.min(W - 1, bx + kit.width + 3);
@@ -4003,9 +4838,9 @@ export function layVillageCanvasInDraft(
     stampedProps += 1;
   }
 
-  // 6b. Organic perimeter forest framing & clumped undergrowth scatter (auto-protects building doors!)
+  // 6b. Organic perimeter forest framing & clumped undergrowth scatter (auto-protects building doors, cliffs & stairs!)
   if (layout.scatter?.length) {
-    const protectedCells = new Set<number>();
+    const protectedCells = new Set<number>([...cliffProtectedCells, ...stairProtectedCells]);
     for (const b of placedBuildings) {
       for (const ent of entrancePartsOf(b.kit)) {
         const fx = b.x + ent.dx;
@@ -4063,7 +4898,7 @@ export function layVillageCanvasInDraft(
   // 6c. 마감 패스:
   // - 버들항(beodeul_city, replace): 물 깊이·돌둑/자연둑 + 외곽 수림 프레이밍 + 길↔광장·풀밭 유기 블렌딩 + 바닥 꾸밈·풀 결(2층)
   // - 전 야외 칩셋: 건물·표면 중첩 뒤 남은 모든 하층 오토타일 경계 재정렬(audit_terrain autotile-seam 0 보장)
-  const protectedStructCells = new Set<number>();
+  const protectedStructCells = new Set<number>(cliffProtectedCells);
   for (const pl of map.structurePlacements) {
     for (let y = pl.y; y < pl.y + pl.h; y++) {
       for (let x = pl.x; x < pl.x + pl.w; x++) {
@@ -4075,6 +4910,55 @@ export function layVillageCanvasInDraft(
     stampedProps += polishBeodeulCanvas(draft, map, ts, kits, placedBuildings, stoneWallBands, bridgeCells, options.lookKey, options.lookTaken);
     polishMapTerrain(map, ts, undefined, (x, y) => !protectedStructCells.has(y * W + x));
   } else {
+    if (tilesetId === "wild_frontier" && mode === "replace") {
+      // 야생의 대지 바닥 자연화 패스: 맨 초원(타일 1..16)에 들꽃·긴 풀숲·라벤더·이끼돌·자갈·약초 데칼을 2층(보행 100% 유지)에 유기 군락 배치
+      const wfDecals = [
+        "wf-decal-tall-grass",
+        "wf-decal-wildflowers-a",
+        "wf-decal-wildflowers-lavender",
+        "wf-decal-pebbles",
+        "wf-decal-moss-stone",
+        "wf-decal-hyrule-herb",
+      ].map((id) => kits.get(id)).filter((k): k is StructureKitDef => Boolean(k));
+      if (wfDecals.length) {
+        const seed = (spatialHash(W * 19 + placedBuildings.length, H * 23 + stampedProps) & 0x7fffffff) || 2026;
+        for (let y = 1; y < H - 1; y++) {
+          for (let x = 1; x < W - 1; x++) {
+            const idx = y * W + x;
+            const lo = map.lowerTiles[idx] ?? -1;
+            if (lo < 1 || lo > 16) continue;
+            if ((map.upperTiles[idx] ?? -1) >= 0 || (map.lowerOverlayTiles?.[idx] ?? -1) >= 0) continue;
+            if (cliffProtectedCells.has(idx) || stairProtectedCells.has(idx) || buildingBodyCells.has(idx)) continue;
+            const clump = smoothNoise2D(x, y, 6.5, seed + 11);
+            const h = (cellHash(x + seed * 13, y + seed * 37) & 0xffff) / 0xffff;
+            if (clump < 0.48 || h > 0.095 * clump) continue;
+            const kit = wfDecals[(cellHash(x * 7 + y * 11, seed) >>> 0) % wfDecals.length]!;
+            if (x + kit.width >= W || y + kit.height >= H) continue;
+            let fits = true;
+            for (let dy = 0; dy < kit.height && fits; dy++) {
+              for (let dx = 0; dx < kit.width; dx++) {
+                const ci = (y + dy) * W + (x + dx);
+                const clo = map.lowerTiles[ci] ?? -1;
+                if (clo < 1 || clo > 16 || (map.upperTiles[ci] ?? -1) >= 0 || (map.lowerOverlayTiles?.[ci] ?? -1) >= 0 || cliffProtectedCells.has(ci) || buildingBodyCells.has(ci)) {
+                  fits = false;
+                  break;
+                }
+              }
+            }
+            if (!fits) continue;
+            for (let dy = 0; dy < kit.height; dy++) {
+              const upRow = kit.rows[dy]?.upperTiles;
+              if (!upRow) continue;
+              for (let dx = 0; dx < kit.width; dx++) {
+                const t = upRow[dx] ?? -1;
+                if (t >= 0) setLayerTileAt(map, 2, (y + dy) * W + (x + dx), t);
+              }
+            }
+            stampedProps += 1;
+          }
+        }
+      }
+    }
     polishMapTerrain(map, ts, undefined, (x, y) => !protectedStructCells.has(y * W + x));
   }
 
@@ -4155,10 +5039,43 @@ export function layVillageCanvasInDraft(
         const nx = ux + dx, ny = uy + dy;
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
         const ni = ny * W + nx;
-        if (visited[ni] || !isPassable(draft, map, nx, ny)) continue;
+        if (visited[ni] || !canMove(draft, map, ux, uy, nx, ny)) continue;
         visited[ni] = 1;
         q.push(ni);
       }
+    }
+  }
+
+  // 단절된 보행 구역(고립 포켓 >= 6칸) 탐지 — 조수가 끊긴 테라스·절벽 뒤 틈을 즉시 인지해 계단/다리로 잇게 알린다.
+  if (entrance) {
+    const pocketSeen = new Uint8Array(W * H);
+    const pockets: { count: number; x: number; y: number }[] = [];
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (visited[i] || pocketSeen[i] || !isPassable(draft, map, x, y)) continue;
+        const pq: number[] = [i];
+        pocketSeen[i] = 1;
+        let pHead = 0;
+        while (pHead < pq.length) {
+          const cur = pq[pHead++]!;
+          const px = cur % W, py = Math.floor(cur / W);
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+            const nx = px + dx, ny = py + dy;
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+            const ni = ny * W + nx;
+            if (visited[ni] || pocketSeen[ni] || !canMove(draft, map, px, py, nx, ny)) continue;
+            pocketSeen[ni] = 1;
+            pq.push(ni);
+          }
+        }
+        if (pq.length >= 6) pockets.push({ count: pq.length, x, y });
+      }
+    }
+    if (pockets.length) {
+      pockets.sort((a, b) => b.count - a.count);
+      const desc = pockets.slice(0, 4).map((p) => `${p.count} cells near (${p.x},${p.y})`).join(", ");
+      warnings.push(`disconnected walkable pocket(s) unreachable from entrance: ${desc} — connect with stairs/bridges or enclose!`);
     }
   }
 

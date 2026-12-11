@@ -63,7 +63,7 @@
     "height_tiles": 3,
     "frames": 4,
     "fps": 9,
-    "mode": "landmark",
+    "mode": "solid_tall",
     "og": "structure",
     "tags": [
       "폭포",
@@ -82,7 +82,7 @@
     "height_tiles": 1,
     "frames": 4,
     "fps": 5,
-    "mode": "flat",
+    "mode": "solid",
     "og": "terrain",
     "tags": [
       "물",
@@ -101,7 +101,7 @@
     "height_tiles": 2,
     "frames": 4,
     "fps": 6,
-    "mode": "landmark",
+    "mode": "solid_tall",
     "og": "terrain",
     "tags": [
       "화산",

@@ -187,13 +187,45 @@ export function sheerArtFromJson(raw: unknown): SheerArt | undefined {
   };
 }
 let baked: SheerArt | null | undefined;
+let bakedBiomes: Readonly<Record<string, SheerArt>> | undefined;
+function loadBakedSheer(): void {
+  if (baked !== undefined) return;
+  const raw = bundledLookJson("reliefSheerArt") as Record<string, unknown> | null | undefined;
+  baked = sheerArtFromJson(raw) ?? null;
+  const map: Record<string, SheerArt> = {};
+  const rawBiomes = raw && typeof raw === "object" ? (raw.biomes as Record<string, unknown> | undefined) : undefined;
+  if (rawBiomes && typeof rawBiomes === "object") {
+    for (const [k, v] of Object.entries(rawBiomes)) {
+      const parsed = sheerArtFromJson(v);
+      if (parsed) map[k] = parsed;
+    }
+  }
+  bakedBiomes = map;
+}
 /** 구운 조각 한 벌(처음 부를 때 한 번 푼다). 굽기 전이면 null. */
-export function bakedSheerArtOrNull(): SheerArt | null {
-  if (baked === undefined) baked = sheerArtFromJson(bundledLookJson("reliefSheerArt")) ?? null;
-  return baked;
+export function bakedSheerArtOrNull(style?: string): SheerArt | null {
+  loadBakedSheer();
+  if (style && style !== "sheer" && bakedBiomes?.[style]) return bakedBiomes[style]!;
+  return baked ?? null;
 }
 
 let current: SheerArt | null = null;
+const currentBiomes = new Map<string, SheerArt>();
 /** 그린 조각 한 벌을 건다(확인 쪽 스크립트 · 시험은 자리 표시를 건다). null 이면 구운 조각(없으면 자리 표시)으로 돌아간다. */
-export function setSheerArt(art: SheerArt | null): void { current = art; }
-export function sheerArt(): SheerArt { return current ?? bakedSheerArtOrNull() ?? placeholderSheerArt(); }
+export function setSheerArt(art: SheerArt | null, style?: string): void {
+  if (style && style !== "sheer") {
+    if (art) currentBiomes.set(style, art);
+    else currentBiomes.delete(style);
+    return;
+  }
+  current = art;
+}
+export function sheerArt(style?: string): SheerArt {
+  if (style && style !== "sheer") {
+    const custom = currentBiomes.get(style);
+    if (custom) return custom;
+    loadBakedSheer();
+    if (bakedBiomes?.[style]) return bakedBiomes[style]!;
+  }
+  return current ?? bakedSheerArtOrNull() ?? placeholderSheerArt();
+}

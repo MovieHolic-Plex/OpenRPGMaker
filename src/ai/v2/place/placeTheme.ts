@@ -176,6 +176,12 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
     kinds: {
       "ancient-shrine": { ...NO_BACKDROP, wantedBackdrop: "glowing cyan-and-slate ancient Sheikah trial shrine chamber", foes: ["gargoyle_sentinel", "golem_crystal", "eye_floating", "wisp_blue"], bosses: ["golem_crystal", "fallen_commander"] },
       "frontier-cave": { ...NO_BACKDROP, backdrop: B.cave, foes: ["bat_cave", "spider_cave", "golem_stone", "troll_cave", "slime_blue"], bosses: ["troll_cave", "dragon_red"] },
+      "korok-forest": { ...NO_BACKDROP, backdrop: B.forest, foes: ["leafling_01", "slime_green", "wisp_blue", "wolf_grey"], bosses: ["plant_carnivore", "golem_stone"] },
+      "goron-city": { ...NO_BACKDROP, still: "volcano", wantedBackdrop: "volcanic basalt slope and magma flows", foes: ["spirit_fire", "centipede_fire", "golem_stone", "hound_hell"], bosses: ["dragon_red", "golem_stone"] },
+      "gerudo-town": { ...NO_BACKDROP, backdrop: B.desert, foes: ["scorpion_sand", "snake_viper", "basilisk", "bandit_archer"], bosses: ["basilisk", "golem_clay"] },
+      "rito-village": { ...NO_BACKDROP, backdrop: B.snow, foes: ["blizzard_wolf", "bird_hawk", "frost_wraith", "yeti_frost"], bosses: ["winter_archon", "dragon_blue"] },
+      "zora-domain": { ...NO_BACKDROP, wantedBackdrop: "luminous silver-blue coral-stone waterfall sanctuary", foes: ["spirit_water", "jelly_lantern", "crab_rock", "eel_electric"], bosses: ["kraken", "golem_crystal"] },
+      "hyrule-castle": { ...NO_BACKDROP, wantedBackdrop: "Calamity-scarred royal stone courtyard under dark clouds", foes: ["gargoyle_sentinel", "fallen_commander", "wraith_dark", "hound_hell"], bosses: ["archdemon", "fallen_commander", "dragon_red"] },
     },
   },
 };

@@ -83,7 +83,11 @@ export const CANVAS_FIRST_TILESETS: ReadonlySet<string> = new Set([
 /** 모델이 직접 좌표·곡선 길·강·건물·소품을 쓴 평면 캔버스 배치가 왔는가. */
 export function hasVillageCanvas(spec: Pick<PlaceSpec, "villageCanvas"> | undefined): boolean {
   const c = spec?.villageCanvas;
-  return !!c && typeof c === "object" && Array.isArray(c.surfaces) && Array.isArray(c.buildings) && (c.surfaces.length > 0 || c.buildings.length > 0);
+  return !!c && typeof c === "object" && (
+    (Array.isArray(c.surfaces) && c.surfaces.length > 0)
+    || (Array.isArray(c.buildings) && c.buildings.length > 0)
+    || (Array.isArray(c.plateaus) && c.plateaus.length > 0)
+  );
 }
 
 /** 명세와 프로젝트에서 야외 캔버스 대상 칩셋 id 를 결정한다. */

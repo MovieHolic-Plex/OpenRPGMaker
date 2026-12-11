@@ -325,6 +325,8 @@ export function findBrokenCliffCells(
             broken = true;
           }
           if (sSame) broken = true;
+        } else if (spec.extraRimTiles?.includes(l1)) {
+          // wild_frontier 남쪽 절벽 림(rim_sw/s/se)·동굴 아치·폭포 타일은 남쪽 절벽면 바로 위에 놓이는 전용 조각이다.
         } else if (spec.rimSet.has(l1)) {
           // 테두리 타일이 고원 한복판(4방향 모두 같은 단)에 박혀 있음
           if (nSame && sSame && wSame && eSame) broken = true;

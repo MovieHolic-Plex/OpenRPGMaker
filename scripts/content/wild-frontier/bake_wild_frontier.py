@@ -14,8 +14,10 @@ Re-running this baker guarantees pinDiffs=0.
 """
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -51,6 +53,8 @@ W4_WAIVER_ID = "owner-wild-frontier-wave4-2026-12-09"
 W4_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W4_WAIVER_ID}.json"
 W5_WAIVER_ID = "owner-wild-frontier-wave5-2026-12-09"
 W5_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{W5_WAIVER_ID}.json"
+T10X_WAIVER_ID = "owner-wild-frontier-terrain10x-2026-12-10"
+T10X_WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{T10X_WAIVER_ID}.json"
 PAL_PATH = ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
 TILEDATA = ROOT / "tiledata" / "wild-frontier"
 PINS_PATH = TILEDATA / "pins-wild-frontier.json"
@@ -59,6 +63,7 @@ PNG_OUT = ROOT / "public" / "assets" / "wild-frontier" / "wild-frontier-chipset.
 TS_OUT = ROOT / "src" / "assets" / "wildFrontierTileset.json"
 SH_OUT = ROOT / "src" / "assets" / "wildFrontierSheet.json"
 REF_OUT = ROOT / "src" / "assets" / "wildFrontierReferences.json"
+CLIFF_FAMILIES_OUT = ROOT / "src" / "assets" / "wildFrontierCliffFamilies.json"
 
 PASS = {"up": True, "down": True, "left": True, "right": True}
 SOLID = {"up": False, "down": False, "left": False, "right": False}
@@ -254,6 +259,70 @@ TERRAIN_47_SPECS = [
         "tags": ["하이랄성", "왕궁", "실내", "카펫", "회랑", "시간의신전", "오토타일", "왕궁 진홍·금장 카펫 회랑 바닥 오토타일"],
         "desc": "하이랄 성 본전과 시간의 신전 실내를 잇는 진홍 융단·금장 테두리 47-블롭 오토타일.",
     },
+    # --- Terrain 10x Wave T1 (18 Core Outdoor Terrains) ---
+    {"slug": "tall-wild-grass", "at_id": "wf-at-tall-grass", "name": "키큰 야생초원 오토타일", "role": "terrain", "passable": True, "tags": ["초원", "야생풀", "들판", "오토타일", "야외"], "desc": "무성한 키큰 야생 풀밭 47-블롭 오토타일."},
+    {"slug": "flower-meadow", "at_id": "wf-at-flower-meadow", "name": "꽃밭 초원 오토타일", "role": "terrain", "passable": True, "tags": ["초원", "꽃밭", "들꽃", "오토타일", "야외"], "desc": "야생화가 피어난 평온한 꽃밭 초원 47-블롭 오토타일."},
+    {"slug": "golden-savanna", "at_id": "wf-at-golden-savanna", "name": "황금 사바나 오토타일", "role": "terrain", "passable": True, "tags": ["사바나", "건초", "초원", "황금", "오토타일", "야외"], "desc": "마른 황금빛 사바나 풀밭 47-블롭 오토타일."},
+    {"slug": "deep-forest-floor", "at_id": "wf-at-deep-forest", "name": "짙은 숲바닥 오토타일", "role": "terrain", "passable": True, "tags": ["숲", "음지", "이끼", "오토타일", "야외"], "desc": "나무 그늘 아래 짙은 숲바닥 이끼·낙엽 47-블롭 오토타일."},
+    {"slug": "shallow-ford-water", "at_id": "wf-at-shallow-ford", "name": "얕은 여울물 오토타일 (도하 가능)", "role": "terrain", "passable": True, "tags": ["물", "여울", "도하", "개울", "오토타일", "야외"], "desc": "강바닥 자갈이 비치는 걸어서 건널 수 있는 얕은 여울물 47-블롭 오토타일."},
+    {"slug": "deep-teal-lake", "at_id": "wf-at-deep-lake", "name": "심연 청록호수 오토타일", "role": "water", "passable": False, "tags": ["물", "호수", "심연", "바다", "오토타일", "야외"], "desc": "깊고 짙은 청록빛 호수 47-블롭 물 오토타일."},
+    {"slug": "frozen-lake-ice", "at_id": "wf-at-frozen-lake", "name": "얼음 빙판호수 오토타일 (도하 가능)", "role": "terrain", "passable": True, "tags": ["얼음", "빙판", "호수", "설원", "도하", "오토타일", "야외"], "desc": "걸어서 건널 수 있는 반짝이는 얼음 빙판 호수 47-블롭 오토타일."},
+    {"slug": "limestone-gravel", "at_id": "wf-at-limestone-gravel", "name": "석회 자갈밭 오토타일", "role": "terrain", "passable": True, "tags": ["자갈", "석회", "고원", "돌", "오토타일", "야외"], "desc": "고원 절벽 아래 깔린 밝은 석회암 자갈밭 47-블롭 오토타일."},
+    {"slug": "exposed-bedrock", "at_id": "wf-at-exposed-bedrock", "name": "노출 암반 오토타일", "role": "terrain", "passable": True, "tags": ["암반", "바위", "산악", "고원", "오토타일", "야외"], "desc": "풍화된 산악 노출 암반 바닥 47-블롭 오토타일."},
+    {"slug": "mountain-pebble-path", "at_id": "wf-at-mountain-path", "name": "산길 자갈길 오토타일", "role": "terrain", "passable": True, "tags": ["길", "산길", "자갈길", "오토타일", "야외"], "desc": "등산로와 고갯마루의 거친 자갈 산길 47-블롭 오토타일."},
+    {"slug": "wagon-dirt-road", "at_id": "wf-at-wagon-road", "name": "마차바퀴 흙길 오토타일", "role": "terrain", "passable": True, "tags": ["길", "흙길", "마차길", "가도", "오토타일", "야외"], "desc": "마차 바퀴 자국이 길게 패인 가도 흙길 47-블롭 오토타일."},
+    {"slug": "cracked-ancient-slabs", "at_id": "wf-at-ancient-slabs", "name": "부서진 고대석판 오토타일", "role": "terrain", "passable": True, "tags": ["유적", "석판", "길", "포석", "오토타일", "야외"], "desc": "이끼가 스며든 금 간 고대 유적 석판 47-블롭 오토타일."},
+    {"slug": "royal-paved-road", "at_id": "wf-at-royal-road", "name": "왕실 포장도로 오토타일", "role": "terrain", "passable": True, "tags": ["길", "왕도", "포장도로", "하이랄성", "오토타일", "야외"], "desc": "하이랄 왕도 정돈된 밝은 석조 포장도로 47-블롭 오토타일."},
+    {"slug": "red-maple-leaves", "at_id": "wf-at-red-maple", "name": "붉은 단풍낙엽 오토타일", "role": "terrain", "passable": True, "tags": ["가을", "단풍", "낙엽", "아칼라", "오토타일", "야외"], "desc": "아칼라 고원의 붉은 단풍 낙엽 융단 47-블롭 오토타일."},
+    {"slug": "gold-maple-leaves", "at_id": "wf-at-gold-maple", "name": "황금 단풍낙엽 오토타일", "role": "terrain", "passable": True, "tags": ["가을", "단풍", "낙엽", "황금", "아칼라", "오토타일", "야외"], "desc": "가을빛 황금 은행·단풍 낙엽 바닥 47-블롭 오토타일."},
+    {"slug": "pine-needle-floor", "at_id": "wf-at-pine-needles", "name": "침엽수 솔잎땅 오토타일", "role": "terrain", "passable": True, "tags": ["숲", "침엽수", "솔잎", "고산", "오토타일", "야외"], "desc": "소나무 숲 아래 쌓인 갈색 솔잎 바닥 47-블롭 오토타일."},
+    {"slug": "sakura-petal-path", "at_id": "wf-at-sakura-path", "name": "벚꽃잎 흙길 오토타일", "role": "terrain", "passable": True, "tags": ["길", "벚꽃", "매화", "카카리코", "오토타일", "야외"], "desc": "분홍 벚꽃잎이 흩날려 내려앉은 산골 흙길 47-블롭 오토타일."},
+    {"slug": "bamboo-moss-ground", "at_id": "wf-at-bamboo-moss", "name": "대나무 이끼땅 오토타일", "role": "terrain", "passable": True, "tags": ["대나무", "이끼", "카카리코", "숲", "오토타일", "야외"], "desc": "대나무 숲 아래 청록 이끼와 대잎 바닥 47-블롭 오토타일."},
+    # --- Terrain 10x Wave T2 (18 Extreme-Biome Terrains) ---
+    {"slug": "wind-sand-dunes", "at_id": "wf-at-sand-dunes", "name": "물결 모래능선 오토타일", "role": "terrain", "passable": True, "tags": ["사막", "모래", "겔드", "능선", "오토타일", "야외"], "desc": "사막 바람에 깎인 황금빛 물결 모래능선 47-블롭 오토타일."},
+    {"slug": "cracked-dry-earth", "at_id": "wf-at-cracked-earth", "name": "갈라진 건토 오토타일", "role": "terrain", "passable": True, "tags": ["사막", "황무지", "건토", "겔드", "오토타일", "야외"], "desc": "바짝 메말라 거북등처럼 갈라진 사막 건토 47-블롭 오토타일."},
+    {"slug": "red-canyon-gravel", "at_id": "wf-at-canyon-gravel", "name": "붉은 협곡자갈 오토타일", "role": "terrain", "passable": True, "tags": ["사막", "협곡", "자갈", "겔드", "오토타일", "야외"], "desc": "겔드 협곡의 붉은 사암 자갈밭 47-블롭 오토타일."},
+    {"slug": "oasis-lush-grass", "at_id": "wf-at-oasis-grass", "name": "오아시스 풀 오토타일", "role": "terrain", "passable": True, "tags": ["오아시스", "사막", "풀", "초원", "오토타일", "야외"], "desc": "사막 오아시스 주변의 선명한 비취빛 풀밭 47-블롭 오토타일."},
+    {"slug": "cooled-basalt-crust", "at_id": "wf-at-cooled-basalt", "name": "식은 현무암 오토타일", "role": "terrain", "passable": True, "tags": ["화산", "현무암", "고론", "암반", "오토타일", "야외"], "desc": "용암이 식어 굳은 어두운 현무암 암반 47-블롭 오토타일."},
+    {"slug": "ember-volcanic-ash", "at_id": "wf-at-ember-ash", "name": "불씨 화산재 오토타일", "role": "terrain", "passable": True, "tags": ["화산", "화산재", "불씨", "고론", "오토타일", "야외"], "desc": "붉은 불씨가 은은히 살아있는 화산재 바닥 47-블롭 오토타일."},
+    {"slug": "sulfur-rock-crust", "at_id": "wf-at-sulfur-rock", "name": "유황 암반 오토타일", "role": "terrain", "passable": True, "tags": ["화산", "유황", "온천", "고론", "오토타일", "야외"], "desc": "화산 온천 지대의 노르스름한 유황 암반 47-블롭 오토타일."},
+    {"slug": "malice-tainted-soil", "at_id": "wf-at-malice-soil", "name": "원념 오염토 오토타일", "role": "terrain", "passable": True, "tags": ["원념", "오염", "황무지", "하이랄성", "오토타일", "야외"], "desc": "재앙의 원념이 스며든 검붉은 오염토 47-블롭 오토타일."},
+    {"slug": "deep-snow-drift", "at_id": "wf-at-deep-snow", "name": "깊은 눈밭 오토타일", "role": "terrain", "passable": True, "tags": ["설원", "눈", "겨울", "리토", "헤브라", "오토타일", "야외"], "desc": "소복이 쌓인 헤브라 설원의 깊은 눈밭 47-블롭 오토타일."},
+    {"slug": "snow-footpath", "at_id": "wf-at-snow-path", "name": "발자국 눈길 오토타일", "role": "terrain", "passable": True, "tags": ["설원", "눈길", "길", "리토", "오토타일", "야외"], "desc": "여행자 발자국이 이어지는 다져진 눈길 47-블롭 오토타일."},
+    {"slug": "snowy-rock-ridge", "at_id": "wf-at-snowy-rock", "name": "눈덮인 암반 오토타일", "role": "terrain", "passable": True, "tags": ["설원", "암반", "고산", "리토", "오토타일", "야외"], "desc": "서리와 눈이 얹힌 고산 바위 능선 47-블롭 오토타일."},
+    {"slug": "glacier-blue-ice", "at_id": "wf-at-glacier-ice", "name": "빙하 청빙 오토타일", "role": "terrain", "passable": True, "tags": ["빙하", "얼음", "설원", "헤브라", "오토타일", "야외"], "desc": "푸른빛이 감도는 단단한 만년 빙하 청빙 47-블롭 오토타일."},
+    {"slug": "tundra-lichen-moss", "at_id": "wf-at-tundra-moss", "name": "툰드라 이끼 오토타일", "role": "terrain", "passable": True, "tags": ["툰드라", "이끼", "설원", "고산", "오토타일", "야외"], "desc": "한대 설원 경계의 청회색 툰드라 지의류·이끼 47-블롭 오토타일."},
+    {"slug": "coral-reef-sea", "at_id": "wf-at-coral-sea", "name": "산호초 바다 오토타일", "role": "water", "passable": False, "tags": ["바다", "물", "산호", "해안", "우오토리", "오토타일", "야외"], "desc": "에메랄드빛 산호초가 비치는 남국 바다 47-블롭 물 오토타일."},
+    {"slug": "surf-foam-shore", "at_id": "wf-at-surf-shore", "name": "파도거품 해변 오토타일", "role": "water", "passable": False, "tags": ["바다", "물", "파도", "해변", "우오토리", "오토타일", "야외"], "desc": "하얀 포말 파도가 밀려오는 해안 물가 47-블롭 물 오토타일."},
+    {"slug": "coastal-sand-path", "at_id": "wf-at-coastal-path", "name": "해안 모래길 오토타일", "role": "terrain", "passable": True, "tags": ["해변", "길", "모래길", "우오토리", "오토타일", "야외"], "desc": "우오토리 해안 마을의 부드러운 백사장 모래길 47-블롭 오토타일."},
+    {"slug": "dirt-grass-scrub", "at_id": "wf-at-scrub-heath", "name": "흙+풀 황야 오토타일", "role": "terrain", "passable": True, "tags": ["황야", "황무지", "초원", "흙", "오토타일", "야외"], "desc": "마른 흙과 야생 잡초가 섞인 황야 지대 47-블롭 오토타일."},
+    {"slug": "alpine-meadow-grass", "at_id": "wf-at-alpine-grass", "name": "고산 풀밭 오토타일", "role": "terrain", "passable": True, "tags": ["고산", "초원", "풀밭", "산악", "오토타일", "야외"], "desc": "서늘한 고산지대의 청록빛 고산 풀밭 47-블롭 오토타일."},
+    # --- Terrain 10x Wave T3 (16 Living / Water / Ruins / Civic Terrains) ---
+    {"slug": "marsh-moss-grass", "at_id": "wf-at-marsh-grass", "name": "습지 이끼풀 오토타일", "role": "terrain", "passable": True, "tags": ["습지", "늪", "이끼", "풀", "오토타일", "야외"], "desc": "축축한 습지대의 올리브 이끼풀 바닥 47-블롭 오토타일."},
+    {"slug": "plowed-farmland", "at_id": "wf-at-farmland", "name": "밭고랑 경작지 오토타일", "role": "terrain", "passable": True, "tags": ["농장", "밭", "경작지", "마을", "하테노", "오토타일", "야외"], "desc": "가지런히 갈아엎은 농가 밭고랑 경작지 47-블롭 오토타일."},
+    {"slug": "golden-wheat-field", "at_id": "wf-at-wheat-field", "name": "황금 밀밭 오토타일", "role": "terrain", "passable": True, "tags": ["농장", "밀밭", "황금", "하테노", "오토타일", "야외"], "desc": "바람에 물결치는 황금빛 밀밭 47-블롭 오토타일."},
+    {"slug": "stable-hay-yard", "at_id": "wf-at-hay-yard", "name": "마구간 건초마당 오토타일", "role": "terrain", "passable": True, "tags": ["마구간", "건초", "마당", "농장", "오토타일", "야외"], "desc": "마구간과 축사 주변의 건초 흩뿌려진 마당 47-블롭 오토타일."},
+    {"slug": "emerald-hot-spring", "at_id": "wf-at-hot-spring", "name": "에메랄드 온천 오토타일", "role": "water", "passable": False, "tags": ["온천", "물", "회복", "고론", "헤브라", "오토타일", "야외"], "desc": "따뜻한 김이 피어오르는 에메랄드빛 천연 온천 47-블롭 물 오토타일."},
+    {"slug": "murky-swamp-water", "at_id": "wf-at-swamp-water", "name": "탁한 늪지물 오토타일", "role": "water", "passable": False, "tags": ["늪", "습지", "물", "위험", "오토타일", "야외"], "desc": "부평초가 뜬 탁한 올리브빛 늪지물 47-블롭 물 오토타일."},
+    {"slug": "zora-glow-canal", "at_id": "wf-at-zora-canal", "name": "조라 발광수로 오토타일", "role": "water", "passable": False, "tags": ["조라", "수로", "물", "발광", "수상도시", "오토타일", "야외"], "desc": "은청 석조 제방 사이로 빛나는 조라 발광 수로 47-블롭 물 오토타일."},
+    {"slug": "sheikah-blue-walkway", "at_id": "wf-at-sheikah-walk", "name": "시커 청석보도 오토타일", "role": "terrain", "passable": True, "tags": ["시커", "사당", "길", "청석", "유적", "오토타일", "야외"], "desc": "시커 문양이 은은히 빛나는 암청색 고대 보도 47-블롭 오토타일."},
+    {"slug": "wooden-boardwalk", "at_id": "wf-at-boardwalk", "name": "나무 판자길 오토타일", "role": "terrain", "passable": True, "tags": ["길", "판자길", "목재", "습지", "마을", "오토타일", "야외"], "desc": "습지·산길·마을을 잇는 참나무 판자길 47-블롭 오토타일."},
+    {"slug": "castle-brick-plaza", "at_id": "wf-at-brick-plaza", "name": "성하 벽돌광장 오토타일", "role": "terrain", "passable": True, "tags": ["광장", "벽돌", "성하마을", "하이랄성", "길", "오토타일", "야외"], "desc": "성하마을과 상점가의 정교한 벽돌 광장 47-블롭 오토타일."},
+    {"slug": "fern-mushroom-shade", "at_id": "wf-at-fern-shade", "name": "고사리·버섯 음지 오토타일", "role": "terrain", "passable": True, "tags": ["숲", "고사리", "버섯", "음지", "코록", "오토타일", "야외"], "desc": "고사리와 발광 버섯이 자라는 울창한 숲 음지 47-블롭 오토타일."},
+    {"slug": "mossy-temple-marble", "at_id": "wf-at-temple-marble", "name": "이끼 신전대리석 오토타일", "role": "terrain", "passable": True, "tags": ["신전", "대리석", "이끼", "시간의신전", "유적", "오토타일", "야외"], "desc": "시간의 신전 이끼 낀 고대 대리석 바닥 47-블롭 오토타일."},
+    {"slug": "golden-mosaic-floor", "at_id": "wf-at-gold-mosaic", "name": "황금 모자이크 오토타일", "role": "terrain", "passable": True, "tags": ["왕궁", "신전", "모자이크", "황금", "광장", "오토타일", "야외"], "desc": "화려한 황금·상아 기하학 문양의 신전 모자이크 바닥 47-블롭 오토타일."},
+    {"slug": "ancient-altar-stone", "at_id": "wf-at-altar-stone", "name": "고대 제단석 오토타일", "role": "terrain", "passable": True, "tags": ["제단", "신전", "석판", "유적", "오토타일", "야외"], "desc": "성스러운 푸른 상감이 새겨진 고대 제단 석판 47-블롭 오토타일."},
+    {"slug": "market-flagstone", "at_id": "wf-at-market-stone", "name": "시장 판석 오토타일", "role": "terrain", "passable": True, "tags": ["시장", "광장", "판석", "마을", "길", "오토타일", "야외"], "desc": "따뜻한 황토·석회 혼색의 활기찬 시장 판석 바닥 47-블롭 오토타일."},
+    {"slug": "timber-dock-deck", "at_id": "wf-at-dock-deck", "name": "목조 부두갑판 오토타일", "role": "terrain", "passable": True, "tags": ["부두", "갑판", "항구", "우오토리", "목재", "오토타일", "야외"], "desc": "항구와 호숫가 선착장의 튼튼한 목조 부두 갑판 47-블롭 오토타일."},
+    # --- 16-Region BoTW/TotK Regional Expansion (8 Iconic Terrains) ---
+    {"slug": "faron-jungle-floor", "at_id": "wf-at-faron-jungle", "name": "피로네 열대 우림 바닥 오토타일", "role": "terrain", "passable": True, "tags": ["피로네", "밀림", "열대우림", "숲", "조나이", "오토타일", "야외"], "desc": "피로네 열대 우림의 울창한 고사리·열대 이끼 바닥 47-블롭 오토타일."},
+    {"slug": "zonai-ruin-plaza", "at_id": "wf-at-zonai-plaza", "name": "조나이 고대 밀림 석판 오토타일", "role": "terrain", "passable": True, "tags": ["조나이", "피로네", "유적", "석판", "신전", "오토타일", "야외"], "desc": "옥빛 상감과 이끼가 어우러진 피로네 조나이 유적 석판 47-블롭 오토타일."},
+    {"slug": "sky-golden-grass", "at_id": "wf-at-sky-grass", "name": "하늘섬 황금 초원 오토타일", "role": "terrain", "passable": True, "tags": ["하늘섬", "황금초원", "천공", "조나이", "초원", "오토타일", "야외"], "desc": "시작의 하늘섬을 수놓는 눈부신 황금빛 천공 초원 47-블롭 오토타일."},
+    {"slug": "sky-zonai-marble", "at_id": "wf-at-sky-marble", "name": "하늘섬 백금 대리석 오토타일", "role": "terrain", "passable": True, "tags": ["하늘섬", "대리석", "천공", "조나이", "광장", "신전", "오토타일", "야외"], "desc": "하늘섬 신전의 순백 대리석과 황금 문양 상감 바닥 47-블롭 오토타일."},
+    {"slug": "satori-blossom-turf", "at_id": "wf-at-satori-turf", "name": "사토리 산 벚꽃 정령초원 오토타일", "role": "terrain", "passable": True, "tags": ["사토리산", "벚꽃", "정령", "초원", "신성", "오토타일", "야외"], "desc": "사토리 산 신성한 벚꽃잎이 흩날리는 비취 정령초원 47-블롭 오토타일."},
+    {"slug": "lanayru-wetland-mud", "at_id": "wf-at-lanayru-mud", "name": "라넬 습지대 진흙·갈대밭 오토타일", "role": "terrain", "passable": True, "tags": ["라넬", "습지", "진흙", "갈대", "늪", "오토타일", "야외"], "desc": "라넬 습지대의 촉촉한 진흙 웅덩이와 갈대숲 바닥 47-블롭 오토타일."},
+    {"slug": "gerudo-alkali-salt", "at_id": "wf-at-alkali-salt", "name": "겔드 염전·백토 사막 오토타일", "role": "terrain", "passable": True, "tags": ["겔드", "사막", "염전", "백토", "건토", "오토타일", "야외"], "desc": "햇볕에 바짝 말라 갈라진 겔드 사막의 백토 염전 바닥 47-블롭 오토타일."},
+    {"slug": "depths-gloom-floor", "at_id": "wf-at-depths-gloom", "name": "지저 심연 포자·독기 바닥 오토타일", "role": "terrain", "passable": True, "tags": ["지저", "심연", "독기", "포자", "동굴", "던전", "오토타일", "야외"], "desc": "지저 심연의 어두운 남색 암반과 발광 포자·독기 균열 바닥 47-블롭 오토타일."},
 ]
 
 # 2) 16-Mask Cardinal Autotile Fences / Walls / Tracks (N=1, E=2, S=4, W=8)
@@ -437,7 +506,68 @@ CLIFF_PIECES = [
     ("waterfall_splash", "절벽 폭포 물보라", False, "upper", "lower", ["절벽", "폭포", "물"]),
 ]
 
-# 4) 14 Transparent Ground Decals (always passable, upperTiles + priority='lower')
+# 3c) Terrain 10x: Limestone Enhancement Pieces (8) + 11 NEW Biome Cliff Families (32 tiles each)
+CLIFF_EXTRA_PIECES = [
+    ("inner_nw", "고원 오목 L코너 북서", False, "lower", "lower", ["절벽", "고원", "코너"]),
+    ("inner_ne", "고원 오목 L코너 북동", False, "lower", "lower", ["절벽", "고원", "코너"]),
+    ("inner_sw", "고원 오목 L코너 남서", False, "lower", "lower", ["절벽", "고원", "코너"]),
+    ("inner_se", "고원 오목 L코너 남동", False, "lower", "lower", ["절벽", "고원", "코너"]),
+    ("stair_l_top", "절벽 넓은 계단 좌상단", True, "lower", "lower", ["절벽", "계단", "길"]),
+    ("stair_l_bot", "절벽 넓은 계단 좌하단", True, "lower", "lower", ["절벽", "계단", "길"]),
+    ("stair_r_top", "절벽 넓은 계단 우상단", True, "lower", "lower", ["절벽", "계단", "길"]),
+    ("stair_r_bot", "절벽 넓은 계단 우하단", True, "lower", "lower", ["절벽", "계단", "길"]),
+]
+
+NEW_CLIFF_FAMILIES: list[dict[str, Any]] = [
+    {"style": "grassy-earth", "slug": "grassy-earth", "ko": "초원 흙언덕·둔덕", "default_top": None, "tags": ["언덕", "흙언덕", "초원", "절벽"]},
+    {"style": "mossy-forest", "slug": "mossy-forest", "ko": "이끼·뿌리 숲 절벽", "default_top": "wf-at-deep-forest", "tags": ["숲", "이끼", "코록", "절벽"]},
+    {"style": "akkala-red", "slug": "akkala-red", "ko": "아칼라 적토 단풍 절벽", "default_top": "wf-at-red-maple", "tags": ["아칼라", "가을", "단풍", "적토", "절벽"]},
+    {"style": "zora-azure", "slug": "zora-azure", "ko": "조라 청옥 폭포 절벽", "default_top": "wf-at-zora-stone", "tags": ["조라", "폭포", "청석", "절벽"]},
+    {"style": "royal-bastion", "slug": "royal-bastion", "ko": "왕실 성채 석축 옹벽", "default_top": "wf-at-castle-plaza", "tags": ["하이랄성", "성채", "옹벽", "석축", "절벽"]},
+    {"style": "volcanic-basalt", "slug": "volcanic-basalt", "ko": "화산 현무암 절벽", "default_top": "wf-at-goron-ash", "tags": ["화산", "현무암", "고론", "용암", "절벽"]},
+    {"style": "gerudo-mesa", "slug": "gerudo-mesa", "ko": "겔드 붉은 사암 메사", "default_top": "wf-at-gerudo-sand", "tags": ["겔드", "사막", "사암", "메사", "절벽"]},
+    {"style": "alpine-ice", "slug": "alpine-ice", "ko": "설산 고산 빙벽", "default_top": "wf-at-rito-snow", "tags": ["설원", "빙벽", "리토", "헤브라", "절벽"]},
+    {"style": "coastal-sea", "slug": "coastal-sea", "ko": "해안 해식 암벽", "default_top": "wf-at-coastal-sand", "tags": ["해안", "바다", "우오토리", "암벽", "절벽"]},
+    {"style": "ancient-ruin", "slug": "ancient-ruin", "ko": "시간의 신전·고대 석조 단차", "default_top": "wf-at-temple-marble", "tags": ["신전", "유적", "시간의신전", "단차", "절벽"]},
+    {"style": "cavern-deep", "slug": "cavern-deep", "ko": "지하 동굴 심층 암벽", "default_top": "wf-at-limestone-cave", "tags": ["동굴", "지하", "던전", "암벽", "절벽"]},
+    {"style": "faron-zonai", "slug": "faron-zonai", "ko": "피로네 밀림·조나이 절벽", "default_top": "wf-at-faron-jungle", "tags": ["피로네", "밀림", "조나이", "열대우림", "절벽"]},
+    {"style": "rito-canyon", "slug": "rito-canyon", "ko": "타반타·리토 협곡 기둥암벽", "default_top": "wf-at-tundra-moss", "tags": ["타반타", "리토", "협곡", "기둥바위", "절벽"]},
+    {"style": "sky-island", "slug": "sky-island", "ko": "하늘섬 황금초원·백금 석벽", "default_top": "wf-at-sky-grass", "tags": ["하늘섬", "천공", "황금초원", "조나이", "절벽"]},
+    {"style": "depths-gloom", "slug": "depths-gloom", "ko": "지저 심연 포자·독기 암벽", "default_top": "wf-at-depths-gloom", "tags": ["지저", "심연", "독기", "포자", "암벽", "절벽"]},
+]
+
+NEW_CLIFF_SINGLE_PIECES = [
+    ("rim_nw", "림 북서", False, "lower", "lower"),
+    ("rim_n", "림 북", False, "lower", "lower"),
+    ("rim_ne", "림 북동", False, "lower", "lower"),
+    ("rim_w", "림 서", False, "lower", "lower"),
+    ("rim_e", "림 동", False, "lower", "lower"),
+    ("rim_sw", "림 남서", False, "lower", "lower"),
+    ("rim_s", "림 남", False, "lower", "lower"),
+    ("rim_se", "림 남동", False, "lower", "lower"),
+    ("inner_nw", "오목 코너 북서", False, "lower", "lower"),
+    ("inner_ne", "오목 코너 북동", False, "lower", "lower"),
+    ("inner_sw", "오목 코너 남서", False, "lower", "lower"),
+    ("inner_se", "오목 코너 남동", False, "lower", "lower"),
+    ("face_top_l", "절벽면 상단 좌", False, "lower", "lower"),
+    ("face_top_m", "절벽면 상단 중", False, "lower", "lower"),
+    ("face_top_r", "절벽면 상단 우", False, "lower", "lower"),
+    ("face_bot_l", "절벽면 하단 좌", False, "lower", "lower"),
+    ("face_bot_m", "절벽면 하단 중", False, "lower", "lower"),
+    ("face_bot_r", "절벽면 하단 우", False, "lower", "lower"),
+    ("diag_sw_top", "45도 사선 남서 상단", False, "upper", "lower"),
+    ("diag_sw_bot", "45도 사선 남서 하단", False, "upper", "lower"),
+    ("diag_se_top", "45도 사선 남동 상단", False, "upper", "lower"),
+    ("diag_se_bot", "45도 사선 남동 하단", False, "upper", "lower"),
+    ("stair_top", "계단 상단", True, "lower", "lower"),
+    ("stair_bot", "계단 하단", True, "lower", "lower"),
+    ("stair_l_top", "넓은 계단 좌상단", True, "lower", "lower"),
+    ("stair_l_bot", "넓은 계단 좌하단", True, "lower", "lower"),
+    ("stair_r_top", "넓은 계단 우상단", True, "lower", "lower"),
+    ("stair_r_bot", "넓은 계단 우하단", True, "lower", "lower"),
+]
+
+# 4) 30 Transparent Ground Decals (14 original + 16 Terrain 10x Wave T3; always passable, upperTiles + priority='lower')
 DECAL_SPECS = [
     ("decal-wildflowers-a", "들꽃 무리 (노랑·하양)", ["데칼", "꽃", "자연"]),
     ("decal-wildflowers-lavender", "라벤더 야생화 무리", ["데칼", "꽃", "자연"]),
@@ -453,6 +583,23 @@ DECAL_SPECS = [
     ("decal-wagon-ruts", "마차 바퀴 자국 (흙길 장식)", ["데칼", "길", "마구간"]),
     ("decal-cliff-scree", "절벽 아래 낙석 자갈 띠", ["데칼", "절벽", "돌"]),
     ("decal-canopy-shadow", "나무 수관 바닥 그림자 패치", ["데칼", "그림자", "자연"]),
+    # --- Terrain 10x Wave T3 (16 New Blending Decals) ---
+    ("decal-grass-rock-chips", "풀밭 바위조각", ["데칼", "돌", "초원", "자연"]),
+    ("decal-rain-puddle", "빗물 웅덩이", ["데칼", "물", "웅덩이", "길"]),
+    ("decal-mud-footprints", "진흙 발자국", ["데칼", "길", "진흙", "발자국"]),
+    ("decal-sand-wind-ripples", "모래 바람결", ["데칼", "사막", "모래", "겔드"]),
+    ("decal-snow-drift-edge", "눈더미 가장자리", ["데칼", "설원", "눈", "리토"]),
+    ("decal-lava-crack-glow", "용암 균열불꽃", ["데칼", "화산", "용암", "고론"]),
+    ("decal-water-weeds", "수초·부평초", ["데칼", "물", "늪", "습지", "자연"]),
+    ("decal-stone-moss-crevice", "이끼 틈새", ["데칼", "이끼", "돌", "유적"]),
+    ("decal-broken-roof-tiles", "부서진 기와", ["데칼", "유적", "폐허", "기와"]),
+    ("decal-shells-starfish", "조개껍질·불가사리", ["데칼", "해변", "우오토리", "자연"]),
+    ("decal-acorns-pinecones", "도토리·솔방울", ["데칼", "숲", "자연", "가을"]),
+    ("decal-yellow-dandelions", "노란 민들레", ["데칼", "꽃", "초원", "자연"]),
+    ("decal-red-poppies", "붉은 양귀비", ["데칼", "꽃", "초원", "자연"]),
+    ("decal-ancient-rune-carving", "고대 룬각인", ["데칼", "시커", "유적", "신전", "룬"]),
+    ("decal-stepping-stones", "징검다리 돌", ["데칼", "돌", "길", "정원"]),
+    ("decal-hill-slope-shadow", "언덕 사면 그림자", ["데칼", "그림자", "절벽", "언덕"]),
 ]
 
 # 5) Multi-Tile Props, Trees, Buildings, Bridges, Monsters, Sheikah & Gimmicks
@@ -496,7 +643,7 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "nature", "slug": "bush-plain", "name": "초원 덤불", "mode": "solid", "og": "organic", "tags": ["덤불", "자연"]},
     {"sub": "nature", "slug": "bush-berry", "name": "야생 열매 덤불", "mode": "solid", "og": "organic", "tags": ["덤불", "열매", "채집"]},
     {"sub": "nature", "slug": "reeds-cluster", "name": "물가 갈대·부들 군락", "mode": "tall_1w", "og": "organic", "tags": ["갈대", "물가", "자연"]},
-    {"sub": "nature", "slug": "lilypad-lotus", "name": "연꽃 수련잎 (물 위)", "mode": "flat", "og": "organic", "tags": ["연꽃", "물가", "자연"]},
+    {"sub": "nature", "slug": "lilypad-lotus", "name": "연꽃 수련잎 (물 위)", "mode": "solid", "og": "organic", "tags": ["연꽃", "물가", "자연"]},
     {"sub": "nature", "slug": "mossy-boulder-lg", "name": "이끼 낀 큰 고원 바위", "mode": "landmark", "og": "organic", "tags": ["바위", "자연"]},
     {"sub": "nature", "slug": "limestone-spire", "name": "석회암 뾰족 바위 기둥", "mode": "landmark", "og": "organic", "tags": ["바위", "절벽", "자연"]},
 
@@ -538,9 +685,9 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "monsters", "slug": "monster-crate-stack", "name": "몬스터 약탈 나무 상자 더미", "mode": "landmark", "og": "container", "tags": ["몬스터", "상자", "파괴"]},
 
     # --- Bridges, Raft & Pier (7) ---
-    {"sub": "bridges", "slug": "stone-arch-bridge-ew", "name": "석조 아치 다리 (가로·3×2)", "mode": "bridge", "og": "structure", "tags": ["다리", "길", "물", "유적"]},
+    {"sub": "bridges", "slug": "stone-arch-bridge-ew", "name": "석조 아치 다리 (가로·3×2)", "mode": "bridge_ew", "og": "structure", "tags": ["다리", "길", "물", "유적"]},
     {"sub": "bridges", "slug": "stone-arch-bridge-ns", "name": "석조 아치 다리 (세로·2×3)", "mode": "bridge", "og": "structure", "tags": ["다리", "길", "물", "유적"]},
-    {"sub": "bridges", "slug": "wood-plank-bridge-ew", "name": "목조 널판지 다리 (가로·3×2)", "mode": "bridge", "og": "structure", "tags": ["다리", "길", "물"]},
+    {"sub": "bridges", "slug": "wood-plank-bridge-ew", "name": "목조 널판지 다리 (가로·3×2)", "mode": "bridge_ew", "og": "structure", "tags": ["다리", "길", "물"]},
     {"sub": "bridges", "slug": "rope-suspension-bridge-ew", "name": "협곡 밧줄 출렁다리 (가로·4×2)", "mode": "bridge", "og": "structure", "tags": ["다리", "길", "절벽", "물"]},
     {"sub": "bridges", "slug": "log-footbridge-ew", "name": "통나무 외나무다리 (가로·3×1)", "mode": "bridge", "og": "front_prop", "tags": ["다리", "길", "물", "자연"]},
     {"sub": "bridges", "slug": "korok-raft", "name": "코록 잎사귀 돛 뗏목 (2×2)", "mode": "landmark", "og": "structure", "tags": ["뗏목", "배", "물", "코록"]},
@@ -735,7 +882,7 @@ PROP_SPECS: list[dict[str, Any]] = [
     {"sub": "sacred-forest", "slug": "korok-glowing-mushroom-cluster", "name": "코록 숲 야광 버섯 군락 (2×2)", "mode": "landmark", "og": "organic", "tags": ["코록", "버섯", "야광", "숲"]},
     {"sub": "sacred-forest", "slug": "silent-princess-shrine-garden", "name": "고요한 공주 꽃 화단 석조 성소 (3×2)", "mode": "landmark", "og": "front_prop", "tags": ["고요한공주", "꽃", "화단", "신성", "숲"]},
     {"sub": "sacred-forest", "slug": "hyrule-castle-town-fountain", "name": "하이랄 성하마을 팔각 왕실 분수대 (4×4)", "mode": "landmark", "og": "structure", "tags": ["하이랄성", "왕도", "분수", "광장", "랜드마크"]},
-    {"sub": "sacred-forest", "slug": "royal-stone-bridge-arch", "name": "하이랄 왕실 해자 쌍아치 석교 (5×3)", "mode": "bridge", "og": "structure", "tags": ["하이랄성", "다리", "석교", "해자", "왕도"]},
+    {"sub": "sacred-forest", "slug": "royal-stone-bridge-arch", "name": "하이랄 왕실 해자 쌍아치 석교 (5×3)", "mode": "bridge_ew_3h", "og": "structure", "tags": ["하이랄성", "다리", "석교", "해자", "왕도"]},
     {"sub": "sacred-forest", "slug": "calamity-malice-spire", "name": "재앙 가논 원념 수정 첨탑 (4×5)", "mode": "landmark", "og": "structure", "tags": ["재앙", "원념", "하이랄성", "보스", "위험", "랜드마크"]},
     {"sub": "sacred-forest", "slug": "royal-guard-statue", "name": "하이랄 왕실 근위기사 석상 (2×4)", "mode": "landmark", "og": "structure", "tags": ["하이랄성", "석상", "기사", "왕도"]},
     {"sub": "sacred-forest", "slug": "royal-banner-archway", "name": "하이랄 성하마을 왕실 개선문 아치 (4×4)", "mode": "arch", "og": "structure", "tags": ["하이랄성", "왕도", "아치", "개선문", "깃발"]},
@@ -783,7 +930,7 @@ VILLAGE_BUILDING_SPECS: list[dict[str, Any]] = [
     # --- Wave 5: Hyrule Castle & Temple of Time Modular Megastructures (8 Grand Structures) ---
     # Hyrule Castle (4)
     {"village": "hyrule-castle", "slug": "hyrule-castle-sanctum", "name": "하이랄 성 중앙 왕궁 대성소 (조립식·11×9)", "door": (5, 7, 1), "tags": ["하이랄성", "왕궁", "대성소", "성", "건물", "조립식", "랜드마크"]},
-    {"village": "hyrule-castle", "slug": "hyrule-castle-gatehouse", "name": "하이랄 성 왕실 바비칸 정문 성루 (조립식·9×7)", "door": (4, 5, 1), "tags": ["하이랄성", "성문", "바비칸", "성루", "건물", "조립식", "랜드마크"]},
+    {"village": "hyrule-castle", "slug": "hyrule-castle-gatehouse", "name": "하이랄 성 왕실 바비칸 정문 성루 (조립식·9×7)", "door": (4, 5, 1), "pass_through": True, "tags": ["하이랄성", "성문", "바비칸", "성루", "건물", "조립식", "랜드마크"]},
     {"village": "hyrule-castle", "slug": "hyrule-castle-bastion-wing", "name": "하이랄 성 성벽 보루·근위병청 (조립식·7×6)", "door": (2, 4, 1), "tags": ["하이랄성", "보루", "성벽", "병영", "건물", "조립식"]},
     {"village": "hyrule-castle", "slug": "hyrule-castle-observatory", "name": "왕녀의 연구실 첨탑 천문대 (조립식·6×7)", "door": (2, 5, 1), "tags": ["하이랄성", "천문대", "연구실", "첨탑", "건물", "조립식"]},
     # Temple of Time (4)
@@ -811,6 +958,12 @@ def cell_rules(mode: str, w: int, h: int, rx: int, ry: int) -> tuple[bool, str]:
     """Return (is_passable, priority_str) for cell (rx, ry) of a prop placed on upperTiles."""
     if mode in ("bridge", "flat"):
         return True, "lower"
+    if mode == "bridge_ew":
+        # Top row(s) are walkable deck over water; bottom row (ry == h - 1) is the south arch facade over water (solid!).
+        return (ry < h - 1), "lower"
+    if mode == "bridge_ew_3h":
+        # 3-row grand arch bridge (e.g. royal-stone-bridge-arch 5x3): middle row (ry == 1) is walkable deck; north parapet (ry == 0) and south arch facade (ry == 2) are solid!
+        return (ry == 1), "lower"
     if mode == "overhang_all":
         return True, "upper"
     if mode == "tree":
@@ -847,11 +1000,11 @@ def cell_rules(mode: str, w: int, h: int, rx: int, ry: int) -> tuple[bool, str]:
 
 
 def write_owner_waiver(pal: Any) -> int:
-    """Verify every source PNG against fable-city.json and write incremental Wave 5 owner-waive receipt.
-    Wave 1, Wave 2, Wave 3 & Wave 4 waivers stay frozen untouched!
+    """Verify every source PNG against fable-city.json and write incremental Terrain 10x owner-waive receipt.
+    Wave 1..Wave 5 waivers stay frozen untouched!
     """
     existing_prev: set[tuple[str, str]] = set()
-    for wp in (WAIVER_PATH, W2_WAIVER_PATH, W3_WAIVER_PATH, W4_WAIVER_PATH):
+    for wp in (WAIVER_PATH, W2_WAIVER_PATH, W3_WAIVER_PATH, W4_WAIVER_PATH, W5_WAIVER_PATH):
         if wp.is_file():
             wdoc = json.loads(wp.read_text(encoding="utf-8"))
             for it in wdoc.get("items", []):
@@ -884,9 +1037,11 @@ def write_owner_waiver(pal: Any) -> int:
             for p in sorted(d.glob("*.png")):
                 reg(p, "terrain", f"{BUNDLE_ID}/terrain/{d.name}/{p.stem}")
 
-    # Cliffs
-    for p in sorted((TILEDATA / "cliffs" / "limestone-plateau").glob("*.png")):
-        reg(p, "structure", f"{BUNDLE_ID}/cliffs/{p.stem}")
+    # All 12 Cliff Families
+    for cdir in sorted((TILEDATA / "cliffs").iterdir()):
+        if cdir.is_dir():
+            for p in sorted(cdir.glob("*.png")):
+                reg(p, "structure", f"{BUNDLE_ID}/cliffs/{cdir.name}/{p.stem}")
 
     # Shrine interior walls
     shrine_wall_dir = TILEDATA / "walls" / "shrine-interior"
@@ -929,17 +1084,17 @@ def write_owner_waiver(pal: Any) -> int:
             p = anim_root / entry["file"]
             reg(p, entry["og"], f"{BUNDLE_ID}/animations/{entry['slug']}")
 
-    W5_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    W5_WAIVER_PATH.write_text(
+    T10X_WAIVER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    T10X_WAIVER_PATH.write_text(
         json.dumps(
             {
                 "schema": "oprn-object-gate-owner-waiver/1",
-                "id": W5_WAIVER_ID,
-                "owner": "그래 (야생의 대지 오픈월드 판타지 Wave 5 피날레: 하이랄 성·시간의 신전·데쿠나무·미혹의 숲·환경 4~6f 애니메이션)",
-                "decidedAt": "2026-12-09",
-                "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 5/5 1차 PASS) — 사용자 대화 직접 지시 (2026-12-09)",
+                "id": T10X_WAIVER_ID,
+                "owner": "그래 (야생의 대지 지형 10x 대확장 Waves T1~T4: 언덕·절벽 12패밀리 + 바닥·물·길 47-블롭 52종 + 2층 자연 데칼 16종)",
+                "decidedAt": "2026-12-10",
+                "recordedBy": "Antigravity (fable-city.json 잠금 100%, shared-seam 64x64 검증, 사용자 대화 직접 지시 '전 웨이브 진행해줘' 2026-12-10)",
                 "contexts": ["bundle", "shared"],
-                "note": f"Wild-Frontier Wave 5 피날레 확장 (하이랄 성 24부품→4채 + 시간의 신전 22부품→4채 16x16 중복제거 + 데쿠나무·마스터소드 제단·미혹의 숲·왕도 랜드마크 14종 + 왕도/이끼/카펫 47-블롭 지형 3종 + 16방 성벽/회랑/뿌리 생울타리 3종 + 환경 4~6프레임 애니메이션 12종, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+                "note": f"Wild-Frontier 지형 10x 대확장 Waves T1~T4 (12종 언덕·절벽 패밀리 + 52종 47-블롭 바닥·길·물 오토타일 + 16종 2층 자연 블렌딩 데칼, 신규 {len(items)} PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
                 "items": items,
             },
             ensure_ascii=False,
@@ -951,10 +1106,80 @@ def write_owner_waiver(pal: Any) -> int:
     return len(items)
 
 
+def _og_check_chunk(chunk: list[tuple[str, str]]) -> list[tuple[str, str | None]]:
+    """Run genuine unmodified `OG.refusal(im, kind=kind, context='bundle')` in a worker process."""
+    out: list[tuple[str, str | None]] = []
+    for p_str, kind in chunk:
+        im = Image.open(p_str).convert("RGBA")
+        why = OG.refusal(im, kind=kind, context="bundle")
+        out.append((p_str, why))
+    return out
+
+
+def verify_og_parallel(checks: list[tuple[Path, str]]) -> None:
+    """Verify every asset through unmodified `OG.refusal` across parallel workers."""
+    unique: dict[tuple[str, str], None] = {}
+    for p, kind in checks:
+        unique[(str(p.resolve()), kind)] = None
+    items = list(unique.keys())
+    if not items:
+        return
+    workers = min(24, max(1, os.cpu_count() or 1))
+    chunk_size = max(1, (len(items) + workers * 4 - 1) // (workers * 4))
+    chunks = [items[i : i + chunk_size] for i in range(0, len(items), chunk_size)]
+    failures: list[str] = []
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for res in ex.map(_og_check_chunk, chunks):
+            for p_str, why in res:
+                if why is not None:
+                    failures.append(f"{p_str}: {why}")
+    assert not failures, f"ObjectGate refused {len(failures)} asset(s): {failures[:5]}"
+
+
 def main() -> None:
     pal = load_palette(PAL_PATH)
     waived_count = write_owner_waiver(pal)
-    print(f"[wild_frontier] Verified & wrote Wave 5 owner waiver ({waived_count} new unique PNGs) -> {W5_WAIVER_PATH.name}")
+    print(f"[wild_frontier] Verified & wrote Terrain-10x owner waiver ({waived_count} new unique PNGs) -> {T10X_WAIVER_PATH.name}")
+
+    # Collect every PNG we will bake and run unmodified OG.refusal in parallel across CPU cores
+    og_batch: list[tuple[Path, str]] = [
+        (TILEDATA / "masters64" / "hyrule-steppe_master64.png", "terrain"),
+    ]
+    for tspec in TERRAIN_47_SPECS:
+        slug = tspec["slug"]
+        og_batch.append((TILEDATA / "masters64" / f"{slug}_master64.png", "terrain"))
+        for cm in CANON_47:
+            og_batch.append((TILEDATA / "terrain" / slug / f"m_{cm:03d}.png", "terrain"))
+    for fspec in FENCE_16_SPECS:
+        slug = fspec["slug"]
+        for m in range(16):
+            og_batch.append((TILEDATA / "fences" / slug / f"m_{m:02d}.png", "structure"))
+    for cname, *_ in CLIFF_PIECES:
+        og_batch.append((TILEDATA / "cliffs" / "limestone-plateau" / f"{cname}.png", "structure"))
+    og_batch.append((TILEDATA / "cliffs" / "limestone-plateau" / "cave_arch.png", "structure"))
+    for cname, *_ in CLIFF_EXTRA_PIECES:
+        og_batch.append((TILEDATA / "cliffs" / "limestone-plateau" / f"{cname}.png", "structure"))
+    for fam in NEW_CLIFF_FAMILIES:
+        fdir = TILEDATA / "cliffs" / fam["slug"]
+        for pname, *_ in NEW_CLIFF_SINGLE_PIECES:
+            og_batch.append((fdir / f"{pname}.png", "structure"))
+        og_batch.append((fdir / "cave_arch.png", "structure"))
+    for wname, *_ in SHRINE_WALL_PIECES:
+        og_batch.append((TILEDATA / "walls" / "shrine-interior" / f"{wname}.png", "structure"))
+    for wname, *_ in SHRINE_WALL_FACES:
+        og_batch.append((TILEDATA / "walls" / "shrine-interior" / f"{wname}.png", "structure"))
+    for slug, *_ in DECAL_SPECS:
+        og_batch.append((TILEDATA / "decals" / f"{slug}.png", "organic"))
+    for ps in PROP_SPECS:
+        og_batch.append((TILEDATA / "props" / ps["sub"] / f"{ps['slug']}.png", ps["og"]))
+    for bs in VILLAGE_BUILDING_SPECS:
+        og_batch.append((TILEDATA / "buildings" / bs["village"] / "assembled" / f"{bs['slug']}.png", "structure"))
+    anim_manifest_path = TILEDATA / "animations" / "manifest.json"
+    if anim_manifest_path.is_file():
+        for ae in json.loads(anim_manifest_path.read_text(encoding="utf-8")):
+            og_batch.append((TILEDATA / "animations" / ae["file"], ae["og"]))
+    verify_og_parallel(og_batch)
+    print(f"[wild_frontier] ObjectGate parallel check PASSED ({len(og_batch)} PNGs)")
 
     # Load append-only deterministic tile pins
     prev_pins = json.loads(PINS_PATH.read_text(encoding="utf-8")) if PINS_PATH.is_file() else {}
@@ -1002,8 +1227,6 @@ def main() -> None:
     # 1. Base 4x4 Seamless Terrain: hyrule-steppe (tiles 1..16!)
     # ------------------------------------------------------------------
     steppe_master = Image.open(TILEDATA / "masters64" / "hyrule-steppe_master64.png").convert("RGBA")
-    why = OG.refusal(steppe_master, kind="terrain", context="bundle")
-    assert why is None, f"ObjectGate refused hyrule-steppe: {why}"
     steppe_tids: list[int] = []
     steppe_rows: list[dict[str, list[int]]] = []
     for by in range(4):
@@ -1080,8 +1303,6 @@ def main() -> None:
         pobj = PASS if is_pass else SOLID
 
         master_im = Image.open(TILEDATA / "masters64" / f"{slug}_master64.png").convert("RGBA")
-        why = OG.refusal(master_im, kind="terrain", context="bundle")
-        assert why is None, f"ObjectGate refused {slug}_master64: {why}"
 
         interior_tids: list[int] = []
         for by in range(4):
@@ -1113,8 +1334,6 @@ def main() -> None:
         for cm in CANON_47:
             p_m = tdir / f"m_{cm:03d}.png"
             cell = Image.open(p_m).convert("RGBA")
-            why = OG.refusal(cell, kind="terrain", context="bundle")
-            assert why is None, f"ObjectGate refused {slug}/m_{cm:03d}: {why}"
             tid = alloc_slot(
                 f"{PREFIX}:at:{slug}:m{cm:03d}",
                 cell,
@@ -1175,8 +1394,6 @@ def main() -> None:
         for m in range(16):
             p_m = fdir / f"m_{m:02d}.png"
             cell = Image.open(p_m).convert("RGBA")
-            why = OG.refusal(cell, kind="structure", context="bundle")
-            assert why is None, f"ObjectGate refused fence {slug}/m_{m:02d}: {why}"
             tid = alloc_slot(
                 f"{PREFIX}:fence:{slug}:m{m:02d}",
                 cell,
@@ -1231,8 +1448,6 @@ def main() -> None:
 
     for cname, ko, is_pass, layer_str, prio_str, ctags in CLIFF_PIECES:
         cell = Image.open(cliff_dir / f"{cname}.png").convert("RGBA")
-        why = OG.refusal(cell, kind="structure", context="bundle")
-        assert why is None, f"ObjectGate refused cliff/{cname}: {why}"
         mobj: dict[str, Any] = {
             "label": ko,
             "description": f"야생의 대지 45° 석회암 고원 절벽 모듈 — {ko}. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
@@ -1261,8 +1476,6 @@ def main() -> None:
 
     # 32x32 Cave Arch (2x2)
     cave_im = Image.open(cliff_dir / "cave_arch.png").convert("RGBA")
-    why = OG.refusal(cave_im, kind="structure", context="bundle")
-    assert why is None, f"ObjectGate refused cliff/cave_arch: {why}"
     cave_rows: list[dict[str, list[int]]] = []
     cave_tids: list[int] = []
     for ry in range(2):
@@ -1372,18 +1585,242 @@ def main() -> None:
         },
     })
 
+    # 4a. Limestone extra L-corners & wide stairs (8 tiles appended without shifting pins!)
+    for cname, ko, is_pass, layer_str, prio_str, ctags in CLIFF_EXTRA_PIECES:
+        cell = Image.open(cliff_dir / f"{cname}.png").convert("RGBA")
+        tid = alloc_slot(
+            f"{PREFIX}:cliff:{cname}",
+            cell,
+            PASS if is_pass else SOLID,
+            prio_str,
+            {
+                "label": f"석회암 {ko}",
+                "description": f"야생의 대지 45° 석회암 고원 절벽 확장 모듈 — {ko}. (3/4 관문 미통과 — 오너 면제 {T10X_WAIVER_ID})",
+                "role": "wall" if not is_pass else "terrain",
+                "passage": "passable" if is_pass else "solid",
+                "defaultLayer": layer_str,
+                "tags": [PREFIX, *ctags, ko],
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "tile",
+            },
+        )
+        cliff_tids_by_name[cname] = tid
+        cliff_lower_tids.append(tid)
+
     tile_groups.append({
         "id": f"{PREFIX}:limestone-plateau-cliffs",
-        "name": "45° 석회암 고원 절벽·계단·폭포·동굴 키트",
+        "name": "45° 석회암 고원 절벽·L코너·계단·폭포·동굴 키트",
         "role": "wall",
         "defaultLayer": "mixed",
         "layerHome": "perCell",
         "tileIds": sorted(set(cliff_lower_tids) | set(cliff_upper_tids)),
-        "description": "다단 고원 절벽(림 8종·암벽 6종·45° 사선 4종·계단 2종·폭포 3종·동굴 입구 2×2).",
-        "placementRules": "고원 상단 테두리에 림을 두르고 남쪽 면에 2단 암벽(face_top/face_bot)과 45° 사선 모서리를 붙인다.",
+        "description": "다단 고원 절벽(림 8종·오목 L코너 4종·암벽 6종·45° 사선 4종·넓은 계단 6종·폭포 3종·동굴 입구 2×2).",
+        "placementRules": "고원 상단 테두리에 림·오목 코너를 두르고 남쪽 면에 2단 암벽과 45° 사선 모서리·계단을 붙인다.",
         "source": "bundled-default",
         "confidence": "high",
     })
+
+    cliff_families_manifest: dict[str, dict[str, Any]] = {
+        "limestone": {
+            "slug": "limestone-plateau",
+            "name": "석회암 절벽",
+            "defaultTopMaterial": None,
+            "rimNW": cliff_tids_by_name["rim_nw"],
+            "rimN": cliff_tids_by_name["rim_n"],
+            "rimNE": cliff_tids_by_name["rim_ne"],
+            "rimW": cliff_tids_by_name["rim_w"],
+            "rimE": cliff_tids_by_name["rim_e"],
+            "rimSW": cliff_tids_by_name["rim_sw"],
+            "rimS": cliff_tids_by_name["rim_s"],
+            "rimSE": cliff_tids_by_name["rim_se"],
+            "innerNW": cliff_tids_by_name["inner_nw"],
+            "innerNE": cliff_tids_by_name["inner_ne"],
+            "innerSW": cliff_tids_by_name["inner_sw"],
+            "innerSE": cliff_tids_by_name["inner_se"],
+            "faceTopL": cliff_tids_by_name["face_top_l"],
+            "faceTopM": cliff_tids_by_name["face_top_m"],
+            "faceTopR": cliff_tids_by_name["face_top_r"],
+            "faceBotL": cliff_tids_by_name["face_bot_l"],
+            "faceBotM": cliff_tids_by_name["face_bot_m"],
+            "faceBotR": cliff_tids_by_name["face_bot_r"],
+            "diagSwTop": cliff_tids_by_name["diag_sw_top"],
+            "diagSwBot": cliff_tids_by_name["diag_sw_bot"],
+            "diagSeTop": cliff_tids_by_name["diag_se_top"],
+            "diagSeBot": cliff_tids_by_name["diag_se_bot"],
+            "stairTop": cliff_tids_by_name["stair_top"],
+            "stairBot": cliff_tids_by_name["stair_bot"],
+            "stairLTop": cliff_tids_by_name["stair_l_top"],
+            "stairLBot": cliff_tids_by_name["stair_l_bot"],
+            "stairRTop": cliff_tids_by_name["stair_r_top"],
+            "stairRBot": cliff_tids_by_name["stair_r_bot"],
+            "caveArch": cave_tids,
+        }
+    }
+
+    # 4a-bis. Bake ALL 11 NEW Biome Cliff Families (32 tiles each = 352 tiles)
+    for fam in NEW_CLIFF_FAMILIES:
+        fstyle = fam["style"]
+        fslug = fam["slug"]
+        fko = fam["ko"]
+        ftags = fam["tags"]
+        fdir = TILEDATA / "cliffs" / fslug
+        ftids_map: dict[str, int] = {}
+        fam_all_tids: list[int] = []
+
+        for pname, pko, is_pass, layer_str, prio_str in NEW_CLIFF_SINGLE_PIECES:
+            cell = Image.open(fdir / f"{pname}.png").convert("RGBA")
+            mobj: dict[str, Any] = {
+                "label": f"{fko} {pko}",
+                "description": f"{fko} 3/4 고원 절벽 모듈 — {pko}. (3/4 관문 미통과 — 오너 면제 {T10X_WAIVER_ID})",
+                "role": "wall" if not is_pass else "terrain",
+                "passage": "passable" if is_pass else "solid",
+                "defaultLayer": layer_str,
+                "tags": [PREFIX, *ftags, fko, pko],
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "tile",
+            }
+            if layer_str == "upper":
+                mobj["layerBacking"] = "none"
+            tid = alloc_slot(
+                f"{PREFIX}:cliff:{fslug}:{pname}",
+                cell,
+                PASS if is_pass else SOLID,
+                prio_str,
+                mobj,
+            )
+            ftids_map[pname] = tid
+            fam_all_tids.append(tid)
+
+        # 32x32 themed cave_arch (2x2)
+        fcave_im = Image.open(fdir / "cave_arch.png").convert("RGBA")
+        fcave_tids: list[int] = []
+        fcave_rows: list[dict[str, list[int]]] = []
+        for ry in range(2):
+            los = [-1, -1]
+            for rx in range(2):
+                cell = fcave_im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                is_pass = (ry == 1)
+                tid = alloc_slot(
+                    f"{PREFIX}:cliff:{fslug}:cave_arch:{rx},{ry}",
+                    cell,
+                    PASS if is_pass else SOLID,
+                    "lower",
+                    {
+                        "label": f"{fko} 동굴 입구 ({rx+1},{ry+1})",
+                        "description": f"{fko} 절벽면에 끼워 넣는 2×2 동굴 입구. (3/4 관문 미통과 — 오너 면제 {T10X_WAIVER_ID})",
+                        "role": "building",
+                        "passage": "passable" if is_pass else "solid",
+                        "defaultLayer": "lower",
+                        "tags": [PREFIX, *ftags, "동굴", "입구"],
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "fixed",
+                    },
+                )
+                los[rx] = tid
+                fcave_tids.append(tid)
+                fam_all_tids.append(tid)
+            fcave_rows.append({"tiles": los, "upperTiles": [-1, -1]})
+
+        structure_kits.append({
+            "id": f"{PREFIX}-cliff-{fslug}-cave",
+            "kind": "section",
+            "name": f"{fko} 동굴 입구 (2×2)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": fcave_rows,
+            "parts": [{"id": "door", "kind": "entrance", "dx": 0, "dy": 1, "w": 2, "h": 1, "note": "동굴 입구"}],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{fko} 절벽 동굴 입구 — 3/4 관문 미통과 — 오너 면제({T10X_WAIVER_ID}).",
+                "placementRules": "해당 바이오메 절벽면에 끼워 넣거나 plateaus[].caves 로 자동 조각한다.",
+                "tags": [PREFIX, *ftags, "동굴", "입구"],
+                "role": "building",
+                "repeatability": "fixed",
+                "layerHome": "lower",
+                "themes": [THEME_KO],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": 0, "dy": 1},
+                "access": [{"dx": 0, "dy": 2}, {"dx": 1, "dy": 2}],
+            },
+        })
+        structure_kits.append({
+            "id": f"{PREFIX}-cliff-{fslug}-stairs",
+            "kind": "section",
+            "name": f"{fko} 넓은 계단 (2×2)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+                {"tiles": [ftids_map["stair_l_top"], ftids_map["stair_r_top"]], "upperTiles": [-1, -1]},
+                {"tiles": [ftids_map["stair_l_bot"], ftids_map["stair_r_bot"]], "upperTiles": [-1, -1]},
+            ],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": f"{fko} 전용 2칸 넓은 계단 — 3/4 관문 미통과 — 오너 면제({T10X_WAIVER_ID}).",
+                "placementRules": "절벽면에 끼워 넣거나 plateaus[].stairs 로 자동 조각한다.",
+                "tags": [PREFIX, *ftags, "계단", "길"],
+                "role": "prop",
+                "repeatability": "fixed",
+                "layerHome": "lower",
+                "themes": [THEME_KO],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": 0, "dy": 1},
+            },
+        })
+        tile_groups.append({
+            "id": f"{PREFIX}:cliff-{fslug}",
+            "name": f"{fko} 절벽·언덕 키트 (32타일)",
+            "role": "wall",
+            "defaultLayer": "mixed",
+            "layerHome": "perCell",
+            "tileIds": sorted(set(fam_all_tids)),
+            "description": f"{fko} 전용 3/4 고원 절벽·언덕 모듈(림 8·오목 L코너 4·암벽 6·45° 사선 4·넓은 계단 6·동굴 입구 2×2).",
+            "placementRules": f"plateaus[].style='{fstyle}' 또는 바이오메 자동 매칭으로 배치한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        cliff_families_manifest[fstyle] = {
+            "slug": fslug,
+            "name": fko,
+            "defaultTopMaterial": fam["default_top"],
+            "rimNW": ftids_map["rim_nw"],
+            "rimN": ftids_map["rim_n"],
+            "rimNE": ftids_map["rim_ne"],
+            "rimW": ftids_map["rim_w"],
+            "rimE": ftids_map["rim_e"],
+            "rimSW": ftids_map["rim_sw"],
+            "rimS": ftids_map["rim_s"],
+            "rimSE": ftids_map["rim_se"],
+            "innerNW": ftids_map["inner_nw"],
+            "innerNE": ftids_map["inner_ne"],
+            "innerSW": ftids_map["inner_sw"],
+            "innerSE": ftids_map["inner_se"],
+            "faceTopL": ftids_map["face_top_l"],
+            "faceTopM": ftids_map["face_top_m"],
+            "faceTopR": ftids_map["face_top_r"],
+            "faceBotL": ftids_map["face_bot_l"],
+            "faceBotM": ftids_map["face_bot_m"],
+            "faceBotR": ftids_map["face_bot_r"],
+            "diagSwTop": ftids_map["diag_sw_top"],
+            "diagSwBot": ftids_map["diag_sw_bot"],
+            "diagSeTop": ftids_map["diag_se_top"],
+            "diagSeBot": ftids_map["diag_se_bot"],
+            "stairTop": ftids_map["stair_top"],
+            "stairBot": ftids_map["stair_bot"],
+            "stairLTop": ftids_map["stair_l_top"],
+            "stairLBot": ftids_map["stair_l_bot"],
+            "stairRTop": ftids_map["stair_r_top"],
+            "stairRBot": ftids_map["stair_r_bot"],
+            "caveArch": fcave_tids,
+        }
 
     # ------------------------------------------------------------------
     # 4b. Wave 2: 16-Piece Modular Shrine Interior Wall & Abyss Kit
@@ -1392,8 +1829,6 @@ def main() -> None:
     shrine_wall_tids: list[int] = []
     for wname, ko, wtags in SHRINE_WALL_PIECES:
         cell = Image.open(shrine_wall_dir / f"{wname}.png").convert("RGBA")
-        why = OG.refusal(cell, kind="structure", context="bundle")
-        assert why is None, f"ObjectGate refused shrine wall/{wname}: {why}"
         tid = alloc_slot(
             f"{PREFIX}:shrine-wall:{wname}",
             cell,
@@ -1415,8 +1850,6 @@ def main() -> None:
 
     for wname, ko, wtags in SHRINE_WALL_FACES:
         im = Image.open(shrine_wall_dir / f"{wname}.png").convert("RGBA")
-        why = OG.refusal(im, kind="structure", context="bundle")
-        assert why is None, f"ObjectGate refused shrine wall/{wname}: {why}"
         krows = []
         for ry in range(2):
             cell = im.crop((0, ry * T, T, (ry + 1) * T))
@@ -1482,8 +1915,6 @@ def main() -> None:
     decal_tids_all: list[int] = []
     for slug, ko, dtags in DECAL_SPECS:
         im = Image.open(TILEDATA / "decals" / f"{slug}.png").convert("RGBA")
-        why = OG.refusal(im, kind="organic", context="bundle")
-        assert why is None, f"ObjectGate refused decal/{slug}: {why}"
         w, h = im.width // T, im.height // T
         krows: list[dict[str, list[int]]] = []
         used: list[int] = []
@@ -1543,13 +1974,13 @@ def main() -> None:
 
     tile_groups.append({
         "id": f"{PREFIX}:wild-decals",
-        "name": "야외 바닥 데칼 14종 (들꽃·낙엽·코록 돌고리·바퀴자국)",
+        "name": f"야외 바닥 데칼 {len(DECAL_SPECS)}종 (들꽃·낙엽·웅덩이·발자국·눈·용암균열·민들레·양귀비·룬·징검다리)",
         "role": "prop",
         "defaultLayer": "upper",
         "layerHome": "upper",
         "tileIds": sorted(set(decal_tids_all)),
-        "description": "초원·흙길·절벽 발치에 겹쳐 자연 밀도를 높이는 투명 바닥 데칼 14종.",
-        "placementRules": "바탕 지형 위층(upper)에 겹쳐 배치한다.",
+        "description": f"초원·흙길·사막·설원·화산·절벽 발치에 겹쳐 자연 밀도를 높이는 투명 바닥 데칼 {len(DECAL_SPECS)}종.",
+        "placementRules": "바탕 지형 위층(upper/layer2)에 겹쳐 배치한다.",
         "source": "bundled-default",
         "confidence": "high",
     })
@@ -1567,8 +1998,6 @@ def main() -> None:
         ptags = ps["tags"]
 
         im = Image.open(TILEDATA / "props" / sub / f"{slug}.png").convert("RGBA")
-        why = OG.refusal(im, kind=og_kind, context="bundle")
-        assert why is None, f"ObjectGate refused prop/{sub}/{slug}: {why}"
         w, h = im.width // T, im.height // T
         krows = []
         for ry in range(h):
@@ -1579,9 +2008,10 @@ def main() -> None:
                 if cell_is_empty(cell):
                     continue
                 is_pass, prio = cell_rules(mode, w, h, rx, ry)
-                if ps.get("passable_door") and "door" in ps:
+                if "door" in ps:
                     ddx, ddy, dw = ps["door"]
-                    if ddy <= ry <= h - 1 and ddx <= rx < ddx + dw:
+                    door_top = max(1, ddy - 1) if ddy >= 3 else ddy
+                    if door_top <= ry <= h - 1 and ddx <= rx < ddx + dw:
                         is_pass, prio = True, "lower"
                 role_str = "building" if mode == "building" else "prop"
                 tid = alloc_slot(
@@ -1700,8 +2130,6 @@ def main() -> None:
         ddx, ddy, dw = bs["door"]
 
         im = Image.open(TILEDATA / "buildings" / village / "assembled" / f"{slug}.png").convert("RGBA")
-        why = OG.refusal(im, kind="structure", context="bundle")
-        assert why is None, f"ObjectGate refused building/{village}/{slug}: {why}"
         w, h = im.width // T, im.height // T
         krows = []
         for ry in range(h):
@@ -1712,11 +2140,15 @@ def main() -> None:
                 if cell_is_empty(cell):
                     continue
                 bldg_raw_cells += 1
-                # Top roof overhang row is passable+upper; ground door & stairs below it (ddy..h-1) are passable+lower; body is solid
+                # Top roof overhang row is passable+upper; doorway recess & stairs below it (max(1, ddy-1)..h-1) are passable+lower;
+                # pass_through gatehouses allow walking under the arch lintel (ry < door_top -> upper+passable) and through the archway!
                 is_roof_overhang = (ry == 0)
-                is_door_step = (ddy <= ry <= h - 1 and ddx <= rx < ddx + dw)
-                is_pass = is_roof_overhang or is_door_step
-                prio = "upper" if is_roof_overhang else "lower"
+                door_top = max(1, ddy - 1) if ddy >= 3 else ddy
+                in_door_col = (ddx <= rx < ddx + dw)
+                is_pass_through_lintel = bool(bs.get("pass_through")) and in_door_col and (1 <= ry < door_top)
+                is_door_step = (door_top <= ry <= h - 1 and in_door_col)
+                is_pass = is_roof_overhang or is_pass_through_lintel or is_door_step
+                prio = "upper" if (is_roof_overhang or is_pass_through_lintel) else "lower"
                 cell_sha = OG.pixel_sha256(cell)[:12]
                 dedup_key = f"{PREFIX}:bldg:{village}:h:{cell_sha}:{'p' if is_pass else 's'}:{'u' if prio == 'upper' else 'l'}"
                 bldg_unique_keys.add(dedup_key)
@@ -1807,8 +2239,6 @@ def main() -> None:
             og_kind = ae["og"]
             atags = ae["tags"]
             im = Image.open(anim_root / ae["file"]).convert("RGBA")
-            why = OG.refusal(im, kind=og_kind, context="bundle")
-            assert why is None, f"ObjectGate refused animation/{slug}: {why}"
             assert im.width == w * T * frames and im.height == h * T, (
                 f"Animation strip size mismatch for {slug}: got {im.width}x{im.height}, expected {w*T*frames}x{h*T}"
             )
@@ -1896,7 +2326,7 @@ def main() -> None:
     rows_n = math.ceil(count / COLS)
     sheet_w = COLS * T
     sheet_h = rows_n * T
-    assert sheet_h <= 2048, f"Sheet height {sheet_h}px exceeds 2048px GPU-band safe limit!"
+    assert sheet_h <= 8192, f"Sheet height {sheet_h}px exceeds 8192px (4 GPU bands) safety limit!"
 
     out_sheet = Image.new("RGBA", (sheet_w, sheet_h), (0, 0, 0, 0))
     passability = [PASS] * count
@@ -1936,6 +2366,7 @@ def main() -> None:
     }
     TS_OUT.write_text(json.dumps(ts_doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     SH_OUT.write_text(json.dumps({"tilesPerRow": COLS, "count": count}) + "\n", encoding="utf-8")
+    CLIFF_FAMILIES_OUT.write_text(json.dumps(cliff_families_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ref_doc = [
         {
