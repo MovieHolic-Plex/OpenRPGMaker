@@ -494,6 +494,15 @@ export const RELIEF_STYLES: Readonly<Record<string, ReliefStyleSpec>> = {
   "cliff-rock": cliffLook("rock", 12, 0.03, ["#2a200e", "#42331a", "#5a4826", "#84693e", "#ac8e5a", "#c8ac78"], MOSS),
   // 깎아지른 지형(2026-11-16): 단 하나 = 앞면 3칸, 면은 조각에서 읽는다(sheerArt.ts). 계단은 sheer 계단 조각, 0 단은 빈 곳.
   sheer: { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "earth", top: CLIFF_TOP, wall: ["#1b1524", "#3d3028", "#58493c", "#6e5b49", "#8a745c", "#b8a07a"], accent: MOSS },
+  // Fable-DNA Carbon 바이옴 sheer 변형(2026-12-11): 64×96 대형 암반 조각은 sheerArt.json biomes[style] 에서 읽는다.
+  "sheer-gerudo": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "strata", top: ["#8f6743", "#ae8252", "#c89c66", "#dcb67c", "#ebd098", "#f6e4b8"], wall: ["#120a14", "#4f272c", "#66322b", "#a35538", "#d48952", "#f0c98d"], accent: ["#284a48", "#3a6d68", "#56978e", "#7ec0b2", "#b6e4d8", "#f0faf8"] },
+  "sheer-eldin": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "basalt", top: ["#2c2732", "#3e3744", "#544c59", "#6c636f", "#847a85", "#9e949e"], wall: ["#0e0a12", "#221a28", "#352c3b", "#4e4452", "#685c6a", "#857884"], accent: ["#6e1d18", "#a8321c", "#d85824", "#f08832", "#f8be4c", "#fff098"] },
+  "sheer-hebra": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "snow", top: ["#7b95b5", "#9db6d2", "#bfd4e8", "#d8e7f4", "#eaf3fa", "#f7fbff"], wall: ["#161a2c", "#273049", "#3c4b69", "#556a8c", "#748eb0", "#9db6d2"], accent: ["#3b6e94", "#5694bc", "#7bbade", "#a8daf2", "#d8f2fc", "#f5fcff"] },
+  "sheer-zora": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "crystal", top: ["#557c8c", "#6f9aa8", "#8cb8c4", "#acd2dc", "#cde6ec", "#e8f6f9"], wall: ["#131d2c", "#1e3247", "#2d4c63", "#416c82", "#5c8fa3", "#83b4c4"], accent: ["#266678", "#388c9a", "#56b8be", "#88ddd8", "#c2f4ee", "#ecfcfa"] },
+  "sheer-faron": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "earth", top: ["#153b2c", "#1f5a38", "#2f7d42", "#4ca34b", "#7ac655", "#b4e36d"], wall: ["#0e101c", "#243038", "#3d4c46", "#61705a", "#8f9a76", "#c8c9a2"], accent: ["#123e3c", "#185952", "#258774", "#42b898", "#8ce0c2", "#dcfaf0"] },
+  "sheer-akkala": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "strata", top: ["#6e1c24", "#9c2824", "#c44424", "#de6c28", "#f09c38", "#fad064"], wall: ["#140b14", "#4d2f33", "#6f4e45", "#9d7964", "#b49178", "#e0ccb0"], accent: ["#1c4878", "#2d6ea8", "#4c98d4", "#88ccf0", "#c4e6fa", "#eef8ff"] },
+  "sheer-sky": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "masonry", top: ["#684319", "#946321", "#be892d", "#dfb13f", "#f2d263", "#fcf0a8"], wall: ["#141628", "#3c405a", "#7a7a88", "#bbb3aa", "#d5cbb8", "#f5eedb"], accent: ["#23253b", "#2d6686", "#4a92b6", "#78c2de", "#b4e6f4", "#ecfafe"] },
+  "sheer-depths": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "basalt", top: ["#1c333f", "#294957", "#3b6574", "#548592", "#78adb6", "#a0e4ea"], wall: ["#0c0a16", "#221d38", "#383654", "#535d7a", "#7784a2", "#a6b0ca"], accent: ["#1c333f", "#226b78", "#359ea8", "#5fd0d6", "#a0e4ea", "#dce6f8"] },
   "snow-steps": { smoothStairs: true, family: "snow", overlay: "icicles", overlayEvery: 2, top: ["#6a7f9e", "#93a9c6", "#b9cce0", "#d6e3ef", "#e9f1f8", "#ffffff"], wall: ["#2a3040", "#3c4658", "#566479", "#71819a", "#93a3bb", "#b9c6d8"], accent: SNOW_WHITE },
   "sand-steps": { smoothStairs: true, family: "strata", top: ["#5b4d35", "#826e4c", "#ae9366", "#d9b87f", "#f5d090", "#ffefa5"], wall: ["#5a3e22", "#7a5630", "#98703f", "#b58a50", "#cfa566", "#e8c282"], accent: MOSS },
   // 던전 높이 단(2026-10-30 「던전 설계에 높이 단 — 마을과 같은 버들항 계단 조각」): 버들항 동굴 바위 앞면 색(칩셋에서 뽑은 6색)의 흙벽 절벽 + 같은 bd-mpart-stairs 돌계단.
@@ -612,6 +621,18 @@ export function reliefStyleForGround(style: string, ground: string | undefined):
 
 /** 단 차 1 을 앞면 몇 칸으로 그리는 양식인가(ReliefStyleSpec.sheer.faceRows, 없으면 1). 걷기·저장 단은 그대로이고 그림·들림만 이 배다. */
 export const reliefFaceRows = (style: string | undefined): number => compileReliefStyle(style)?.faceRows ?? 1;
+
+/** 깎아지른(sheer) 절벽 양식 id 목록(원본 sheer + Fable-DNA 바이옴 변형 전부). */
+export const SHEER_STYLE_IDS: readonly string[] = Object.keys(RELIEF_STYLES).filter((k) => !!RELIEF_STYLES[k]?.sheer);
+
+/** 깎아지른 절벽 양식 이름·짧은 바이옴명("gerudo" 등)을 정규 RELIEF_STYLES 키로 해석한다. 아니면 undefined. */
+export function resolveSheerStyle(raw: string | undefined): string | undefined {
+  const s = (raw ?? "").trim().toLowerCase();
+  if (!s) return undefined;
+  if (RELIEF_STYLES[s]?.sheer) return s;
+  const prefixed = s.startsWith("sheer-") ? s : `sheer-${s}`;
+  return RELIEF_STYLES[prefixed]?.sheer ? prefixed : undefined;
+}
 
 /** 자동 계단 경사로를 비탈로 그리는 양식인가(ReliefStyleSpec.smoothStairs). */
 // 양식 없는 맵(기본 흙벽)과 벽면에 판 계단이 없는 양식은 모두 비탈로 잇는다 — 렌더러가 디딤판을 회색 벽돌로 칠하던 길을 없앴다

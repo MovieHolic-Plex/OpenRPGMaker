@@ -89,8 +89,25 @@ export function paintSheer(s: SheerSurface, art: SheerArt): void {
   for (let i = 0; i < N; i++) if (isVoid(i) || s.underDeck[i] && lev[i] === 0) { voidPx[i] = 1; rgba[i * 4 + 3] = 0; }
   // 2) 앞면: 열마다 판을 읽는다. 가장자리 화소 줄은 4px 계단으로 묶어(바위 덩이가 열마다 찢기지 않게) 판 세로 원점을 정한다.
   const top = (i: number) => ((i / PW) | 0) - dep[i]!;
-  // 엽 끝 조각: 열마다 윗면(풀)이 끝나고 바위가 시작하는 줄
-  const lobeEdge = (p: ReliefArtPatch | undefined) => p ? Array.from({ length: p.w }, (_, x) => { for (let y = 0; y < p.h; y++) { const v = at(p, x, y); if (v >= 0 && !(((v >> 8) & 255) > (v >> 16) + 12 && ((v >> 8) & 255) > (v & 255))) return y; } return p.h; }) : [];
+  // 엽 끝 조각: 열마다 윗면(풀)이 끝나고 바위가 시작하는 줄.
+  // 새 바이옴 조각은 윗면 반원 영역이 이미 투명(alpha=0)이므로 첫 불투명 화소가 곧 림 시작줄이다(초록 캐노피 립을 건너뛰지 않음).
+  const hasTransparentCap = (p: ReliefArtPatch): boolean => {
+    const x0 = Math.floor(p.w * 0.3), x1 = Math.ceil(p.w * 0.7);
+    for (let y = 0; y < Math.min(3, p.h); y++) for (let x = x0; x < x1; x++) if (at(p, x, y) >= 0) return false;
+    return true;
+  };
+  const lobeEdge = (p: ReliefArtPatch | undefined) => {
+    if (!p) return [];
+    const transparentCap = hasTransparentCap(p);
+    return Array.from({ length: p.w }, (_, x) => {
+      for (let y = 0; y < p.h; y++) {
+        const v = at(p, x, y);
+        if (v < 0) continue;
+        if (transparentCap || !(((v >> 8) & 255) > (v >> 16) + 12 && ((v >> 8) & 255) > (v & 255))) return y;
+      }
+      return p.h;
+    });
+  };
   const lobe48 = art.lobe, lobe96 = art.lobe96, e48 = lobeEdge(lobe48), e96 = lobeEdge(lobe96);
   const faceAt = (j: number, c: number) => kind[j] === 1 && lev[j] === c && !ssl[j] && !s.underDeck[j] && !s.deckUnder[j];
   const dark = (v: number) => v >= 0 && 0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255) < 46;

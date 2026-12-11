@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/face-48-a.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/face-48-a",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/face-48-b.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/face-48-b",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/face-96-a.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/face-96-a",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/face-96-b.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/face-96-b",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/face-96-c.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/face-96-c",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/side.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/side",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/rim.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/rim",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/drop.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/drop",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/ladder.png",
+      "kind": "other",
+      "label": "sheer-gerudo/ladder",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/vine.png",
+      "kind": "organic",
+      "label": "sheer-gerudo/vine",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/stairs-1.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/stairs-1",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/stairs-2.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/stairs-2",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/cave-lower.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/cave-lower",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/cave-upper.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/cave-upper",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/bridge.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/bridge",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/falls.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/falls",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/lobe.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/lobe",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/lobe-96.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/lobe-96",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-gerudo/sheer/corner.png",
+      "kind": "terrain",
+      "label": "sheer-gerudo/corner",
+      "chipset": "beodeul_city"
+    }
+  ]
+}

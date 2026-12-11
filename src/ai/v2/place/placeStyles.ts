@@ -16,7 +16,7 @@ export interface PlaceStyle {
 /** 모델이 고르는 화풍 — 앞이 기본(fantasy). */
 export const PLACE_STYLES = [
   { id: "fantasy", about: "default medieval fantasy (beodeul_city): village, dungeon, cave, interior (or villageCanvas)" },
-  { id: "wild_frontier", about: "open-world BoTW-style fantasy highlands, ancient shrines, 4-biome caves & Kakariko/Hateno/Lurelin villages (wild_frontier): author outdoor/shrine/cave maps directly in spec.villageCanvas" },
+  { id: "wild_frontier", about: "open-world BoTW-style fantasy kingdom across all 5 waves — highlands, Sheikah shrines, 4-biome caves, Kakariko/Hateno/Lurelin villages, Zora/Goron/Gerudo/Rito domains, Hyrule Castle, Temple of Time, Korok Forest/Great Deku Tree & 12 live animations (wild_frontier): author directly in spec.villageCanvas" },
   { id: "joseon", about: "Joseon-dynasty Korea (joseon_baram): author village/street in spec.villageCanvas" },
   { id: "kr-modern", about: "present-day Korea (modern_city): author street in spec.villageCanvas or built-in preset; interior" },
   { id: "jp-modern", about: "present-day Japan (jp_city): author street/village in spec.villageCanvas or preset; house" },
