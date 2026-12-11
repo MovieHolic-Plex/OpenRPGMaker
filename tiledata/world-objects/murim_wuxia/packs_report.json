@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "murim_wuxia",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 2197,
+  "packs": [
+    {
+      "category": "mu01_sect_hall_dojo_courtyard",
+      "packId": "world-obj-murim-wuxia-mu01",
+      "nameKo": "문파 대전·연무장·장경각·산문·표국",
+      "sprites": 100,
+      "tiles": 695,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/dist-pack"
+    },
+    {
+      "category": "mu02_inn_teahouse_market",
+      "packId": "world-obj-murim-wuxia-mu02",
+      "nameKo": "객잔·찻집·대장간·약방·저잣거리·비무대",
+      "sprites": 100,
+      "tiles": 718,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/dist-pack"
+    },
+    {
+      "category": "mu03_cliff_pavilion_alchemy_tomb",
+      "packId": "world-obj-murim-wuxia-mu03",
+      "nameKo": "절벽 정자·연단실·검총·고찰·빙궁·사막",
+      "sprites": 100,
+      "tiles": 784,
+      "sheetSize": [
+        384,
+        528
+      ],
+      "distDir": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/dist-pack"
+    }
+  ]
+}
