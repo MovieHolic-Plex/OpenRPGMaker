@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 106,
-  "totalSprites": 4993,
+  "totalBatches": 107,
+  "totalSprites": 5041,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -80843,6 +80843,783 @@
             "assetId": "tex_fantasy-ogv2-gemination-r047",
             "sheetBlob": "55facbd00ce0565d1ec12b28b8c29a3314cce9f82df203b0390801ba9a0c69b2",
             "kitId": "fa-wedge-wicker-cushion-stack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r048",
+      "spec": "tiledata/fantasy-ogv2-gemination/r048/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+      "count": 48,
+      "items": [
+        {
+          "id": "fa-dwarven-ale-stein-planter",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-ale-stein-planter.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "ff3d17b3663d6852d8dc20da6e74b47c797919c55c40f78ef469cadf44ee50ab",
+          "fileSha256": "3f942c8c9aabd42693331691f85e6ae8775c797668e81735fba3134ca34ed683",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b01-r0.py",
+          "promptBrief": "맥주잔 보리화분 — Three heavy heads of golden barley rise from an oversized blue stoneware tankard, its square handle jutting out beside a broad pewter foot.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-ale-stein-planter"
+          }
+        },
+        {
+          "id": "fa-dwarven-badger-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-badger-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0341a0d918ecd502d69ee3f5057dab72cf74253e03d44c55c487a94622888895",
+          "fileSha256": "4ec86d7af1349ed03d8991d676f9d8df5355383de1ac91449725ee700e082063",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b02-r0.py",
+          "promptBrief": "돌덩이 미는 오소리상 — A bronze badger statue leans both forepaws against a pale granite ball, making a low stepped outline across a single rectangular plinth.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-badger-statue"
+          }
+        },
+        {
+          "id": "fa-dwarven-bellows-mattress",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-bellows-mattress.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "afa0a83b4eacd711633f86b6d307a865e4a11633a233a2ef01703647ae5fcc00",
+          "fileSha256": "9530a500f1bbd3ea2aabc08bdd202d3f8af78c6f05c7089d585ca68573b18714",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b00-r0.py",
+          "promptBrief": "풀무주름 발치방석 — A low wedge-shaped floor cushion has a broad oxblood leather top and three deep bellows folds along its tapering front edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-bellows-mattress"
+          }
+        },
+        {
+          "id": "fa-dwarven-bread-drawer-table",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-bread-drawer-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "7f3b0f4299164dedc9ef4665cc0ffb8da2326b58a0c1e0a53f346a80c4687d2e",
+          "fileSha256": "2b5a7d38614b92d7eded5d38c413a68c9a94d9e426c10574ddf9cf6c98478f7b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b02-r0.py",
+          "promptBrief": "빵서랍 식탁 — A thick octagonal oak tabletop stands on a squat iron pedestal, with a broad drawer pulled forward to reveal two domed rye loaves.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-bread-drawer-table"
+          }
+        },
+        {
+          "id": "fa-dwarven-cog-pastry-tin",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-cog-pastry-tin.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b6208651b4daff2935a43021946e0a5a55bd0ed35f17a264aee48bcd9aaf5ce6",
+          "fileSha256": "e36970e941bc699bdd82a147446a7050dcf1dc66549ca1461a8933dc2c173cfe",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b00-r0.py",
+          "promptBrief": "톱니 과자통 — A broad gear-shaped biscuit tin rests flat with its copper lid slid sideways, exposing dark square biscuits and three blunt teeth along the front. Reviewer rejected the previous drawing: unreadable. Draw an open round tin seen from above at an angle, filled with golden cookies shaped like gear wheels with notched edges, its lid leaning against it.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-cog-pastry-tin"
+          }
+        },
+        {
+          "id": "fa-dwarven-copper-lunch-carrier",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-copper-lunch-carrier.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "08500d42e2f1846613652516bd28e9608cf599dedd10caba1a257f26eac1835d",
+          "fileSha256": "dbaecb1cb78d727381d88716b9a1632b67db7c8b2efa7ec406ac58d312bc2b6a",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b00-r0.py",
+          "promptBrief": "겹솥 점심 운반틀 — Three wide copper stew pans nest in a low iron carrier, their stepped rims and broad square lifting handle visible above two heavy feet.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-copper-lunch-carrier"
+          }
+        },
+        {
+          "id": "fa-dwarven-geared-bread-slicer",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-geared-bread-slicer.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "9cb2ce5ba31dee9fcd610744bfac2ae2dc7093b8dcef800506246e104e1e6469",
+          "fileSha256": "a7bb103a468a76069cc78d2f75de4b0f4453da81762fed330d724c847a7a8781",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b03-r0.py",
+          "promptBrief": "손바퀴 빵절단대 — A dark rye loaf sits in the open channel of a low oak slicing bench, with a broad copper handwheel at one end and thick slices leaning out the other.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-geared-bread-slicer"
+          }
+        },
+        {
+          "id": "fa-dwarven-granite-trundle",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-granite-trundle.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e9f1b12d523c3b1d44bdc3d0723139fc167ad09765cd7b3a22bdb8fe048f80ca",
+          "fileSha256": "d45bdcb13781930c88a03fcdf5706f0a0eedda3bc4483a19cbde746239d906d8",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b00-r0.py",
+          "promptBrief": "수레바퀴 돌침대 — A low granite bunk holds a rolled rust-red quilt between squared end boards, with two large iron wheels recessed into its near side. Reviewer rejected the previous drawing: the two wheels in the grey frame read as eyes on a face. Draw a low stone bed seen from the side at an angle with a red blanket and pillow on top, small iron wheels at its feet, no round shapes on its front panel.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-granite-trundle"
+          }
+        },
+        {
+          "id": "fa-dwarven-hammerhead-coal-scuttle",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-hammerhead-coal-scuttle.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "938511872cad27d71d94e4676250352105ad8f517d62f37423fc11272431b5fd",
+          "fileSha256": "dd909eb2f595fe41edda0053098f1c1a0157fc555bf8f89d70004228a2e7d880",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b01-r0.py",
+          "promptBrief": "망치머리 석탄통 — A black coal scuttle has a long hammerhead-shaped body, a flared square pouring mouth and a copper loop handle spanning the open top. Reviewer rejected the previous drawing: reads as a camera. Draw an open iron coal bucket with a wide sloped pouring lip, heaped with black coal lumps, its handle shaped like a hammer head, seen from the side.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-hammerhead-coal-scuttle"
+          }
+        },
+        {
+          "id": "fa-dwarven-hexagonal-bass-drum",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-hexagonal-bass-drum.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8cfbbbcf9f6bd17a60c2b6c855f0195c1f2f288c102f3486c05a3bb5299b2d74",
+          "fileSha256": "ab1392111fdd3bd598e0ad855312bc3bf3caf82f07901f4e0df7a8355d38dfc8",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b03-r0.py",
+          "promptBrief": "육각 광부 큰북 — A squat six-sided copper bass drum rests on two iron feet, its cream hide facing forward beneath the broad flat top facet.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-hexagonal-bass-drum"
+          }
+        },
+        {
+          "id": "fa-dwarven-keystone-rocker",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-keystone-rocker.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5c0271cf942271af5da29d9a4ac63cb893e876a76d1f1caa9fc4aebc82e1aae4",
+          "fileSha256": "28015088359fe3b85f0079bc2b84d6eee7e0ed2d8161856636a870942d547d04",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b00-r0.py",
+          "promptBrief": "쐐기돌 흔들의자 — A wedge-shaped granite back leans above a square oxblood leather seat, with two thick crescent iron runners curling forward beneath it.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-keystone-rocker"
+          }
+        },
+        {
+          "id": "fa-dwarven-rivet-mirror",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-dwarven-rivet-mirror.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "bdadd59987d2ea1f4bed7f2dbbbc519fedd8f199c4a099e084091655f4032b40",
+          "fileSha256": "31175721bf28d61666c576b499be20326d988e3d0c5bb8bb4ab16322b0adfe77",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b02-r0.py",
+          "promptBrief": "리벳테 탁상거울대 — A tilted square mirror sits between two chunky copper pivots on a low granite washstand, with clipped corners and four prominent iron rivets.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-dwarven-rivet-mirror"
+          }
+        },
+        {
+          "id": "fa-elven-birch-quilt-basket",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-birch-quilt-basket.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b786740d024b0d4f7e9e19d9f3f3c4387fcfa7b9e11b218ffbe3a8b0416b7274",
+          "fileSha256": "b656e4b41f1ef1893696b3e74cb36fd03047779d77f45ee2ed25802df0f0d62b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b07-r0.py",
+          "promptBrief": "자작껍질 이불광주리 — A wide birch-bark basket cradles a rolled green quilt between two pointed ends, with a large spiral of pale lining visible at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-birch-quilt-basket"
+          }
+        },
+        {
+          "id": "fa-elven-canoe-tea-tray",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-canoe-tea-tray.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "59a7e6eb9e162d8d0b33b19569fa24736c36e6736adbc5b14a4e602c596aa575",
+          "fileSha256": "e439b82c0c8bdfe90af8c59d0f822c6b8e7f7b38ae2bc6a192e1e9641ac0bea6",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b04-r0.py",
+          "promptBrief": "잎배 다과탁 — A long green leaf curls upward at both ends of a low tea table, with a pale oval serving surface and two dark root feet showing underneath.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-canoe-tea-tray"
+          }
+        },
+        {
+          "id": "fa-elven-catkin-bolster",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-catkin-bolster.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "a45f997bb680fb2f00379699aba63e57f4c62a7546af1213541f919637016fb4",
+          "fileSha256": "34e1f5decc8231d1a3efab2bc4d9f1fa4437031875fcf300f69d7331881ede27",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b05-r0.py",
+          "promptBrief": "버들강아지 긴베개 — A long silver-grey velvet bolster lies on its side with three plump catkin lobes and a tapered brown stem cap at one end.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-catkin-bolster"
+          }
+        },
+        {
+          "id": "fa-elven-crescent-clothes-brush-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-crescent-clothes-brush-stand.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "68c979d7b91dea69cf4a83707a3864e547a98547e5571cd936fa3ebb0d88c4c8",
+          "fileSha256": "f095bbd4ac603f5df0d5a4bba771a522b042d9fe2da5711b25fdb9118d93c383",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b03-r0.py",
+          "promptBrief": "반달 무용신 건조대 — Two broad rose-colored dance slippers sit toe-up on the raised tips of a silver crescent, with the crescent fixed to a low oval maple base. Reviewer rejected the previous drawing: the pink shoes read as faces. Draw a small wooden stand shaped like a crescent moon with two pegs, a pair of pink ballet shoes hanging from them by their ribbons, seen from the side.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-crescent-clothes-brush-stand"
+          }
+        },
+        {
+          "id": "fa-elven-iris-floor-vase",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-iris-floor-vase.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "efb5b15d3325efcbb136e08a5b8f348b895af3e727f5849d529d2f2d45a68bc1",
+          "fileSha256": "aab1bb458c99f5d99c9c3d7a46656862035467fb8a7af55433f0f1e8d55b7958",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b06-r0.py",
+          "promptBrief": "붓꽃잎 바닥꽃병 — Three tall blue-glazed iris petals open around the mouth of a cream floor vase, with one broad petal folding down its near side.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-iris-floor-vase"
+          }
+        },
+        {
+          "id": "fa-elven-lily-cup-stool",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-lily-cup-stool.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f4e908303fd0903c363d493d973820e9a64414467ffd58a83852265fefd2dc7e",
+          "fileSha256": "a84d5542110b5a5db7e88c27488340147f99c23dfc7181e2d8ae11ef67f79a29",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b02-r0.py",
+          "promptBrief": "백합잔 다리걸상 — An ivory stool has a broad flat petal seat and three green legs that flare outward like the sepals beneath a lily. Reviewer rejected the previous drawing: reads as a creature with legs. Draw a stool whose seat is a big white lily flower cup facing up, on a single thick green stem with a round leaf base; no spreading legs.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-lily-cup-stool"
+          }
+        },
+        {
+          "id": "fa-elven-linden-fan-bed",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-linden-fan-bed.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e70e1f6cdb1709cece026ecd7b36dd90fa2bfcc1223fc7a15c7838217f061456",
+          "fileSha256": "9d3cd7712cd9e482d063a22f7db336ad0998cc3d64f0e3eeb8a4ffc6c658d204",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b06-r0.py",
+          "promptBrief": "피나무잎 부채침대 — A fan of three overlapping heart-shaped linden leaves forms the headboard of a low birch bed, with a moss-green quilt tapering toward the foot.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-linden-fan-bed"
+          }
+        },
+        {
+          "id": "fa-elven-poppy-salt-cellar",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-poppy-salt-cellar.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b4c03edfb2d016058e0634ef369655df18679c9c5302432a3d94ff53d5937bcb",
+          "fileSha256": "860f47f345ba368db040c16a23f4b67e61189c1766c6ea46b03effb59ff808ee",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b05-r0.py",
+          "promptBrief": "양귀비씨방 소금독 — A melon-sized green ceramic poppy capsule stands on a flared foot, its scalloped crown lid tipped back to expose a broad opening full of white salt.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-poppy-salt-cellar"
+          }
+        },
+        {
+          "id": "fa-elven-silver-otter-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-silver-otter-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5e55fccc3fe9a1db0989fc74033ae623049d825f07dde9d5274a9ef036e20aef",
+          "fileSha256": "d320797f846e86bb38cdd80c4c9e9a567a4d8124c55eeb65625e611b0445d467",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b06-r0.py",
+          "promptBrief": "조약돌 든 수달 은상 — A seated silver otter statue holds one smooth stone against its chest, its broad tail curling down the front of a low green marble plinth.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-silver-otter-statue"
+          }
+        },
+        {
+          "id": "fa-elven-sycamore-corner-shelf",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-sycamore-corner-shelf.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "e96d7bf8e298ab1648872a3458f7d4efad29005a48f13ee6fc4c254989d71472",
+          "fileSha256": "0eeba3b02db8c9f0abaee960b0f6046328776ca30e48c99e3ee5a22d4a5f1781",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b02-r0.py",
+          "promptBrief": "날개씨 모서리선반 — Two pale wooden seed wings spread from a squat central cabinet, each carrying a triangular shelf with a rounded seed bulge at its outer tip. Reviewer rejected the previous drawing: reads as a winged figure. Draw a narrow wooden corner shelf with three triangular shelves holding small pots and books, its top edge carved with a row of sycamore seed wings lying flat.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-sycamore-corner-shelf"
+          }
+        },
+        {
+          "id": "fa-elven-tulip-sewing-seat",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-tulip-sewing-seat.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d4e2e6f78431d0f50bcfebd8eee790d6b24fb0ec29313abc738ac3709a499296",
+          "fileSha256": "172b0cfff2508ec076c2ce29c44ab77ac82d388d28a955bdeaea4e9f078bdb6f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b04-r0.py",
+          "promptBrief": "튤립 재봉의자 — Three upright plum-colored petals form the back of a low sewing chair, with a cream seat and a shallow thread drawer pulled out beneath it.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-tulip-sewing-seat"
+          }
+        },
+        {
+          "id": "fa-elven-violet-spinning-wheel",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-elven-violet-spinning-wheel.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "daafc1e28e9e820d8450a3e6ef4ffbf8cf9ca84fc56b35de8232c6cb6678abd0",
+          "fileSha256": "b897f012636a7b474d147a9593f0cbe0edb6a6f96fbe8ecaeb943c38c62a104e",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b05-r0.py",
+          "promptBrief": "제비꽃잎 물레 — Five broad violet petals form the spokes of a pale birch spinning wheel, with open gaps above a wide wooden treadle at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-elven-violet-spinning-wheel"
+          }
+        },
+        {
+          "id": "fa-garden-boxwood-teapot",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-boxwood-teapot.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0a4999188ae9f666e6d38f209ff0488cf168f1cdd512c087a9ce538d582989d8",
+          "fileSha256": "b29142e02a086bdc28de9e7b0d0a363112fb8d849272cbecc0d72dea61a384a9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b11-r0.py",
+          "promptBrief": "찻주전자 정원수 — A dark green shrub grows from a short exposed trunk, clipped into a plump teapot with a rising spout and a wide opening through the handle.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-boxwood-teapot"
+          }
+        },
+        {
+          "id": "fa-garden-forked-carrot",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-forked-carrot.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "2fe530d683f7748619cf39554c2caf50ac09e5829a82399f5f51f178d961a9d3",
+          "fileSha256": "5e2324e5bb24919926381c785b45697be38eae9b135f86a2b2ab3cde5c05e3c1",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b08-r0.py",
+          "promptBrief": "두 갈래 왕당근 — A freshly lifted orange carrot lies diagonally on the soil, its thick root splitting into two blunt points below a short fan of green tops.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-forked-carrot"
+          }
+        },
+        {
+          "id": "fa-garden-lettuce-stump",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-lettuce-stump.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "6495c3c58c2a9bf66b2fdc0fbf92a61aab61e3066553457a0e538d6ff6f5a141",
+          "fileSha256": "f3e31dc1577ad9f8226b977890e94eb9b6fd88c3f089ab311b077bca6fc47889",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b10-r0.py",
+          "promptBrief": "다시 자란 상추 밑동 — A squat cut lettuce stump sits rooted in the soil, with a pale flat shoulder and a tight lime-green tuft rising from its center.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-lettuce-stump"
+          }
+        },
+        {
+          "id": "fa-garden-parsnip-bundle",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-parsnip-bundle.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "c12eb0c11d248c6680f834d34f1b19f56b4df92200348155ac4e19da9fff2081",
+          "fileSha256": "15cbb5ab009ed13060c14d3181055bfe01d1ca826bf1ffb5e0a9a48354ca0754",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b04-r0.py",
+          "promptBrief": "파스닙 수확단 — Three broad-shouldered ivory parsnips lie side by side, their tapered roots fanning toward the viewer from a single tied bunch of dark greens. Reviewer rejected the previous drawing: reads as an insect. Draw at 32x32 four cream parsnips tied together at their leafy tops with twine, lying side by side, their long tapered roots pointing the same way.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-parsnip-bundle"
+          }
+        },
+        {
+          "id": "fa-garden-potted-cyclamen",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-potted-cyclamen.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f568268988ed296611decc43374d2bcc4f9f422657e93f782f678b00bbd40d72",
+          "fileSha256": "cd229e2674e47762bc830f5d71d9b616f43f867975a4b25f9cedeb84796efa66",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b09-r0.py",
+          "promptBrief": "분홍 시클라멘 화분 — Three pink cyclamen blooms sweep their petals straight upward above a skirt of heart-shaped leaves that overhangs a low cream pot.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-potted-cyclamen"
+          }
+        },
+        {
+          "id": "fa-garden-potted-fuchsia",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-potted-fuchsia.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "371351c04be9ffe2551c7312e06ce86b0ef2e1ca7969ae98911a0b0e4c85838a",
+          "fileSha256": "c268dec0bb8177e52b423fc309df0802379d5ff245cdf18dd3b15be9659f8786",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b11-r0.py",
+          "promptBrief": "자홍빛 푸크시아 화분 — Two branches bend over opposite sides of a squat ochre pot, each ending in a large purple bell beneath four swept-back red petals.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-potted-fuchsia"
+          }
+        },
+        {
+          "id": "fa-garden-red-cabbage-planter",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-red-cabbage-planter.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f08f3018ea4a129bce0568e3cd0cb399dacf3107753f23a1e73375d338e643ef",
+          "fileSha256": "0db0d0548a2a04595990b547b80a1727ba85d05874b9364eb4991f973aeb17f9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b08-r0.py",
+          "promptBrief": "적양배추 화분 — Curled purple ceramic cabbage leaves form a low open planter, with a single upright yellow crocus rising above the notched front rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-red-cabbage-planter"
+          }
+        },
+        {
+          "id": "fa-garden-rhubarb-crate-seat",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-rhubarb-crate-seat.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "fafd15b2c7c6304c76fb418cfd6fc5a89571d262b3f4e2c551e91552577a9b27",
+          "fileSha256": "a1e91f9a4fc41df2c8857f57603ee3b79681487f7d3d1f6974d955def5978d1f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b09-r0.py",
+          "promptBrief": "대황 수확상자 의자 — An open slatted harvest crate has a plank seat across one half and a fan of thick crimson rhubarb stalks leaning out of the other.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-rhubarb-crate-seat"
+          }
+        },
+        {
+          "id": "fa-garden-ribbon-topiary",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-ribbon-topiary.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c395cca605d0f646a2ac8deaf884a90ad3d50ca57e854f7962db9a74944d6fd0",
+          "fileSha256": "45edb69a0e2f1c18b22b16d2fdcb0c3832196d848feef1944dc0894e5efb69fc",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b04-r0.py",
+          "promptBrief": "리본 모양 회양목 — A short bare trunk supports two broad boxwood loops with clear openings and two clipped green tails pointing down on either side. Reviewer rejected the previous drawing: the holes in the bow read as eyes. Draw a boxwood shrub clipped into a solid bow shape with two rounded loops and two trailing tails, no holes through it, in a terracotta pot.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-ribbon-topiary"
+          }
+        },
+        {
+          "id": "fa-garden-rosehip-standard",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-rosehip-standard.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "fb05ad153ff708c6032ddcea179bc6fa4cc558333cfd66e1c24d943070adb7a2",
+          "fileSha256": "c493a7052cdf71d7efa4ea9db98899e8e65e2ed8711f8230a3243f71f7a079dc",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b10-r0.py",
+          "promptBrief": "열매 맺힌 외대장미 — A short single rose trunk carries a flattened crown with three plump scarlet hips hanging visibly below its dark leaf clusters.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-rosehip-standard"
+          }
+        },
+        {
+          "id": "fa-garden-split-squash",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-split-squash.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "8afb67e612c7d246f28ac7a014f35f31a69637131bfe2540e0b1719d1ff8207a",
+          "fileSha256": "1895eb9818fe3e7747182d516d2ce8317de7052ef5751bfb0a164901b70e7bfb",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b10-r0.py",
+          "promptBrief": "반쪽 땅콩호박 — A butternut squash half lies cut-side up, its long solid orange neck widening into a round seed hollow at the near end.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-split-squash"
+          }
+        },
+        {
+          "id": "fa-garden-watercress-pan",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-garden-watercress-pan.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "4e157d82a390868127bca7a970b5f68f70eff193d9b5a3091cd6ab6fa9052597",
+          "fileSha256": "af4f2bfa2020f60b4ee5db3b8cca61609b0b0cd4a0f32ce28533a46dda4d0ad7",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b11-r0.py",
+          "promptBrief": "물냉이 재배통 — A shallow oval zinc pan holds rooted watercress, with round green leaf clusters crowding one end and a clear wedge of water behind the rolled rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-garden-watercress-pan"
+          }
+        },
+        {
+          "id": "fa-harbor-breadfruit-sling",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-breadfruit-sling.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "eed065bd02a762b5a2ec1ddad0643eebf3f47f3b2d629ef90e3b9d0444840d2f",
+          "fileSha256": "f5be3b1cb5b51cf3155c0615a2ae8d8ec3c9ad2c6ce9570a38c0d6c992860f81",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b14-r0.py",
+          "promptBrief": "빵나무열매 운반망 — Three large knobbly green breadfruits bulge from a shallow tan cargo sling, with its thick lifting loops laid outward on the quay.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-breadfruit-sling"
+          }
+        },
+        {
+          "id": "fa-harbor-cabin-washstand",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-cabin-washstand.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "a5b6235bdf5bb57d7bd9575088996e1299f5685dca4fde368b60b2052ed0748a",
+          "fileSha256": "067c05f243bbacc1937501e54f42282cff42f206e237c1cf0729906c598223b8",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b05-r0.py",
+          "promptBrief": "뱃전 접이 세숫대 — A round white enamel basin folds forward from a narrow blue teak cabinet, with two chunky brass arms visible beneath its rolled front lip. Reviewer rejected the previous drawing: reads as a bearded robot. Draw a narrow wooden washstand with a white basin set into its top, a jug standing in the basin, a towel rail on the side and a cupboard door below.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-cabin-washstand"
+          }
+        },
+        {
+          "id": "fa-harbor-cargo-pitcher",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-cargo-pitcher.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a19aab4b2d1fb996751b361c773c2b0e9285a6847cc535aae09ec4d9edc5592e",
+          "fileSha256": "8b196b562cbed56f221e6fec09ef7b7e1ffc6e193cb7226d8440cb7babe6d858",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b15-r0.py",
+          "promptBrief": "새끼줄 감싼 큰물병 — A broad blue stoneware pitcher stands in a flat-bottomed rope cradle, its open pouring lip jutting left and its thick white handle curving right.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-cargo-pitcher"
+          }
+        },
+        {
+          "id": "fa-harbor-coffee-cooler",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-coffee-cooler.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c2abdb9077d7d9e2d183c60eef643722c80bce36ae5f0662881eaff4daef00d4",
+          "fileSha256": "e565c12a2d4c0aac5af07a1ed3af3852a79fdf370a389b6f1129f4c6d7651a95",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b13-r0.py",
+          "promptBrief": "뱃사람 커피 냉각통 — A copper coffee pot sits in an open blue ice tub, its hooked spout and high loop handle rising on opposite sides of the chipped white rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-coffee-cooler"
+          }
+        },
+        {
+          "id": "fa-harbor-diver-seat",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-diver-seat.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "53d942e2001756f5fe059d45e5afd962d125d3219be87a63647edcb789ef18ee",
+          "fileSha256": "908c49e9e4665495fc5f5e6e18574477a565214e992f48fe8a8bf0e2f771843b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b14-r0.py",
+          "promptBrief": "잠수추 발판의자 — A square mustard-yellow diving stool stands on two splayed lead weights, with a wide semicircular carrying notch cut through the front apron.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-diver-seat"
+          }
+        },
+        {
+          "id": "fa-harbor-dory-rocker",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-dory-rocker.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "5657899e35a753513563e407780710590d5d26ba979fbfcd363e11036220ce2c",
+          "fileSha256": "94e7f1480655ee22efb0cc5df5920feb35a0ff772f9b792f4517be0f586cd0fd",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b14-r0.py",
+          "promptBrief": "쪽배 흔들요람 — A blue clinker-built cradle has a pointed bow, a white pillow inside its raised rim and two broad curved rockers visible beneath the hull.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-dory-rocker"
+          }
+        },
+        {
+          "id": "fa-harbor-octopus-jar-sled",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-octopus-jar-sled.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "dcde385d5102f585f3c82ee0da211d7df9c47917054fea5b0cd0f183f7f52143",
+          "fileSha256": "b7ba8d851f979626223b6cd18db21e6ce1a7ea512deb285878f69669bbd7f86c",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b12-r1.py",
+          "promptBrief": "문어단지 운반썰매 — Two squat red clay fishing pots sit mouth-up in separate sockets on a short oak sled whose runners curl above the sand at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-octopus-jar-sled"
+          }
+        },
+        {
+          "id": "fa-harbor-sailors-collar",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-sailors-collar.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "d81ae4217acf28a48423357b5e36fe8bf128cc4881906d1294147831ed0429a8",
+          "fileSha256": "099bb0f1ea8d0e848881793aa984cdb5b496dbc331bc0269b79c35a994ea3a4d",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b13-r0.py",
+          "promptBrief": "접어 놓은 뱃깃 셔츠 — A folded ivory sailor shirt lies on the planks with a broad square navy collar spread across its top and both short sleeves projecting sideways.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-sailors-collar"
+          }
+        },
+        {
+          "id": "fa-harbor-skate-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-skate-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c45b3156c090b95158cd34f6e4b4e7e30950cfdee009a7677ddd445da8788d42",
+          "fileSha256": "f436d3dcca2cf2e8b6d11e740a0243f8e3ff090698b5c6aa8140691376635947",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b15-r0.py",
+          "promptBrief": "청동 가오리상 — A verdigris bronze ray spreads two broad diamond-shaped wings across a low sandstone plinth, with its curved tail fixed along the front rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-skate-statue"
+          }
+        },
+        {
+          "id": "fa-harbor-stowed-bosuns-chair",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-stowed-bosuns-chair.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "5086e488e4e5414b837564f0b90c0507db2c76a46afcbf9d8130bcc3b62d0d97",
+          "fileSha256": "16b402192dcdb37d0168a3bb02ed5d9cad2613fcd4a57e2a3c5bbee705fac57c",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b15-r0.py",
+          "promptBrief": "내려놓은 돛수리 그네의자 — A short tarred plank seat lies flat on the quay with two thick rope loops folded outward and a broad rust-red canvas tool pocket over its front edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-stowed-bosuns-chair"
+          }
+        },
+        {
+          "id": "fa-harbor-thimble-rack",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-thimble-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "acbc5ea5f7c10a816efb7852aa1d2e0c98eebfc1cb056de2565bdb194744017e",
+          "fileSha256": "125adc43a305f6de0c2351a37c25dc0075dc1a14270f083d0a8ea374e0a49e1d",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p1b12-r1.py",
+          "promptBrief": "뱃줄 고리쇠 받침 — Three heavy iron rope thimbles stand point-up in a tarred oak rack, their broad teardrop openings showing daylight above the low front rail.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-thimble-rack"
+          }
+        },
+        {
+          "id": "fa-harbor-whelk-chair",
+          "png": "tiledata/fantasy-ogv2-gemination/r048/pieces/fa-harbor-whelk-chair.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "915197f29d566b06716266deaf1a3844b6ee6be0f6dc9061b78a4a9ba261fba7",
+          "fileSha256": "034a35478cc05978170e25e0a17d82cb5949c8e85f05af401091805b157eb4cb",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r048/p11b05-r0.py",
+          "promptBrief": "고둥껍질 항구의자 — A carved chalk-white whelk shell rests sideways on two oak feet, its rising spiral behind a teal seat tucked into the broad shell opening. Reviewer rejected the previous drawing: reads as a ghost or robot with a visor. Draw a chair carved from a big spiral whelk shell lying on its side, its open mouth forming the seat with a blue cushion inside, the spiral clearly visible on top.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r048",
+            "assetId": "tex_fantasy-ogv2-gemination-r048",
+            "sheetBlob": "57fb8a3eb481a6029e41c8da97bdbd47531cb796b6fe23133c5f9f3ef0b29fed",
+            "kitId": "fa-harbor-whelk-chair"
           }
         }
       ]
