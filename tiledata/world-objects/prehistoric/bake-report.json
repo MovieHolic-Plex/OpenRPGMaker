@@ -1,0 +1,34 @@
+{
+  "world": "prehistoric",
+  "dry": false,
+  "categories": [
+    "ph01_tribal_village_craft",
+    "ph02_jurassic_flora_jungle",
+    "ph03_volcanic_fossil_tar",
+    "ph04_megalith_ice_age_camp"
+  ],
+  "gate": {
+    "bundle_open": 340,
+    "owner_waiver": {
+      "batch": "owner-world-obj-prehistoric-ph01-ph04-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 340
+    }
+  },
+  "kits_before": 270,
+  "kits_after": 610,
+  "kits_added": 340,
+  "tileGroups_added": 4,
+  "tiles_before": 3014,
+  "tiles_after": 5458,
+  "cells_baked": 2444,
+  "sheet_size_before": [
+    768,
+    1008
+  ],
+  "sheet_size_after": [
+    768,
+    1824
+  ],
+  "prior_tiles_changed": 0
+}

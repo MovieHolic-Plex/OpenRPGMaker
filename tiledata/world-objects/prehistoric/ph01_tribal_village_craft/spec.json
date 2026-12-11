@@ -1,0 +1,3801 @@
+{
+  "packId": "world-obj-prehistoric-ph01",
+  "title": "선사 시대 PH01 — 원시 부족 마을·가죽 공방·석기·화덕·토템 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 선사 시대 RPG objects (원시 부족 마을·가죽 공방·석기·화덕·토템, 100 sprites)",
+  "description": "선사 시대 PH01 (원시 부족 마을·가죽 공방·석기·화덕·토템), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "prehistoric",
+    "선사 시대",
+    "ph01",
+    "3/4",
+    "object-gen-v2",
+    "원시",
+    "부족",
+    "마을",
+    "가죽",
+    "공방",
+    "석기",
+    "화덕"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "ph-w01-hut-thr",
+      "name": "매머드 엄니 족장 좌석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "매머드 엄니 족장 좌석 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Carved driftwood and curved ivory mammoth-tusk chieftain seat draped with spotted fur pelt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "매머드 엄니 족장 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-bed",
+      "name": "검치호 모피 원시 침상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검치호 모피 원시 침상 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low log-framed primitive bed layered with woven reeds and warm tawny fur hides.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "검치호 모피 원시 침상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-tbl",
+      "name": "거대 화강암 부족 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 화강암 부족 탁자 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Flat chiseled granite slab resting on twin notched cedar stumps with clay bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "거대 화강암 부족 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-stl",
+      "name": "가죽 묶음 뼈대 걸상",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "가죽 묶음 뼈대 걸상 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Compact bone-and-branch stool topped with stitched rawhide cushion.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "가죽 묶음 뼈대 걸상"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w01-hut-mat",
+      "name": "갈대 엮은 원형 자리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갈대 엮은 원형 자리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Flat woven cattail-reed floor mat with red ochre spiral weave.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "갈대 엮은 원형 자리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w01-hut-rug",
+      "name": "매머드 털가죽 바닥 깔개",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "매머드 털가죽 바닥 깔개 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Shaggy dark-brown mammoth pelt spread flat across earthen hut floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "매머드 털가죽 바닥 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w01-hut-bsk",
+      "name": "뚜껑 달린 갈대 저장 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "뚜껑 달린 갈대 저장 바구니 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Plump coiled-reed storage basket bound with vine cords and stone lid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "뚜껑 달린 갈대 저장 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-rck",
+      "name": "모피 외투 걸이 나무대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "모피 외투 걸이 나무대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Forked antler-and-cedar rack holding folded animal hides and shell necklaces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "모피 외투 걸이 나무대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-crg",
+      "name": "아기 요람 가죽 해먹틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아기 요람 가죽 해먹틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — A-frame birch branches suspending a soft fur-lined rawhide cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "아기 요람 가죽 해먹틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hut-shr",
+      "name": "움집 수호 작은 뼈 장식선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "움집 수호 작은 뼈 장식선반 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low stone-and-antler alcove shelf holding ochre pebbles, fangs, and beeswax lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "움집 수호 작은 뼈 장식선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-bnk",
+      "name": "흑요석 타제석기 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흑요석 타제석기 작업대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Sturdy flat boulder anvil surrounded by glossy dark obsidian flakes and antler billets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "흑요석 타제석기 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-grn",
+      "name": "석부 연마 사암 숫돌대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "석부 연마 사암 숫돌대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Grooved sandstone grinding block set in packed earth with water gourd and stone axe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "석부 연마 사암 숫돌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-crt",
+      "name": "부싯돌 원석 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부싯돌 원석 바구니 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Woven willow crate overflowing with nodular grey chert and black obsidian cores.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "부싯돌 원석 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-drl",
+      "name": "활비비 원시 구멍뚫기틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "활비비 원시 구멍뚫기틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Wooden bow-drill jig anchored over slate slabs for boring stone axe sockets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "활비비 원시 구멍뚫기틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-bnd",
+      "name": "돌도끼 자루 결속 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돌도끼 자루 결속 거치대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Notched log bench holding unfinished stone adzes, wet sinew strips, and resin pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "돌도끼 자루 결속 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-ant",
+      "name": "사슴뿔 골각기 가공대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사슴뿔 골각기 가공대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low chopping stump littered with split stag antlers, bone needles, and scraping flints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사슴뿔 골각기 가공대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-kil",
+      "name": "빗살무늬 토기 노천 가마",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빗살무늬 토기 노천 가마 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Domed red-clay pit kiln venting faint embers with stacked terracotta pots beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "빗살무늬 토기 노천 가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-pot",
+      "name": "건조 중인 빗살무늬 토기열",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "건조 중인 빗살무늬 토기열 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Row of four wet ochre pointed-bottom clay vessels drying on a bark plank.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "건조 중인 빗살무늬 토기열"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-tar",
+      "name": "송진 접착제 끓이는 돌솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "송진 접착제 끓이는 돌솥 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Small stone hearth heating a blackened bowl of amber pine pitch with stirring sticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "송진 접착제 끓이는 돌솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-knp-shf",
+      "name": "완성 석기 진열 뼈 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "완성 석기 진열 뼈 선반 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Two-tier lashed branch rack displaying obsidian blades, handaxes, and bone harpoons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "완성 석기 진열 뼈 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-pit",
+      "name": "강돌 둘레 부족 공동 화덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강돌 둘레 부족 공동 화덕 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Circular river-cobble firepit glowing with warm orange embers and crossed charred logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "강돌 둘레 부족 공동 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-smk",
+      "name": "삼각대 고기 훈제 건조틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 고기 훈제 건조틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Tall tripod of bound poles suspending salted meat strips over smoldering green-twig smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "삼각대 고기 훈제 건조틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-pot",
+      "name": "달군 돌 끓임 가죽 솥틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "달군 돌 끓임 가죽 솥틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Suspended rawhide boiling pouch on tripod stakes surrounded by glowing hearth stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "달군 돌 끓임 가죽 솥틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-trn",
+      "name": "돌절구 도토리 곡물 빻기대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "돌절구 도토리 곡물 빻기대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Deep hollowed basalt mortar with heavy cylindrical stone pestle and scattered acorns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "돌절구 도토리 곡물 빻기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-dry",
+      "name": "말린 생선·육포 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말린 생선·육포 건조대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Horizontal birch rack hung with split sun-dried river fish and smoked jerky.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "말린 생선·육포 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-cel",
+      "name": "땅속 식량 저장 구덩이 덮개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "땅속 식량 저장 구덩이 덮개 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Stone-rimmed root cellar pit covered by a bark-and-turf hatch weighted with cobbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "땅속 식량 저장 구덩이 덮개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-grn",
+      "name": "야생 곡물 맷돌 갈판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야생 곡물 맷돌 갈판 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Curved saddle quern stone with upper rubbing muller and mounded pale grain meal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "야생 곡물 맷돌 갈판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-jar",
+      "name": "식수용 대형 토기 항아리군",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식수용 대형 토기 항아리군 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Cluster of three broad-bellied terracotta water jars with woven grass stoppers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "식수용 대형 토기 항아리군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-log",
+      "name": "장작 패는 도끼 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장작 패는 도끼 그루터기 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Thick scarred oak stump with a bound stone axe embedded beside split kindling.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "장작 패는 도끼 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-cok-ash",
+      "name": "화덕 재·구운 조개껍질 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화덕 재·구운 조개껍질 무더기 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low shell-midden pile of grey ash, charred twigs, and bleached clam shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "화덕 재·구운 조개껍질 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-frm",
+      "name": "대형 매머드 가죽 인장틀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 매머드 가죽 인장틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Heavy lashed cedar frame stretching a wide tawny hide taut with rawhide thongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "대형 매머드 가죽 인장틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-vat",
+      "name": "참나무 껍질 무두질 구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "참나무 껍질 무두질 구유 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Hollowed log soaking trough filled with dark tannin liquor and submerged hides.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "참나무 껍질 무두질 구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-bmk",
+      "name": "가죽 털 깎는 경사 통나무대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 털 깎는 경사 통나무대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Slanted debarked fleshing beam with draped deer hide and bone scraper leaning nearby.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "가죽 털 깎는 경사 통나무대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-lom",
+      "name": "원시 수직 칡섬유 베틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원시 수직 칡섬유 베틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Upright log warp-weighted loom hung with stone weights and coarse ochre textile.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원시 수직 칡섬유 베틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-dye",
+      "name": "적토·열매 천연 염색 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "적토·열매 천연 염색 웅덩이 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Twin clay-lined dye basins holding crimson ochre and emerald fern pigment.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "적토·열매 천연 염색 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-rol",
+      "name": "말아둔 가죽 두루마리 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "말아둔 가죽 두루마리 더미 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Neat stack of rolled tanned furs and bound leather bundles on a wooden pallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "말아둔 가죽 두루마리 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-rop",
+      "name": "덩굴 밧줄 꼬는 나무틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 밧줄 꼬는 나무틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low wooden twisting stakes strung with braided vine cordage and hemp coils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "덩굴 밧줄 꼬는 나무틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-bsk",
+      "name": "미완성 갈대 바구니 작업자리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "미완성 갈대 바구니 작업자리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Bundle of damp green reeds beside a half-woven basket and bone awl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "미완성 갈대 바구니 작업자리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-fur",
+      "name": "사냥 모피 망토 건조 걸이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사냥 모피 망토 건조 걸이 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — T-shaped pole stand airing out heavy wolf-fur and spotted cat pelts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사냥 모피 망토 건조 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tan-tallow",
+      "name": "동물 기름 촛농 정제 솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동물 기름 촛농 정제 솥 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Stone bowl simmering pale tallow over embers with bundled rush torches beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "동물 기름 촛농 정제 솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-big",
+      "name": "거대 삼단 부족 수호 토템",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 삼단 부족 수호 토템 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Tall carved cedar totem pole stacked with bear, eagle, and sun spirit faces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "거대 삼단 부족 수호 토템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-drm",
+      "name": "거대 매머드 가죽 부족 북",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 매머드 가죽 부족 북 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Wide hollowed-trunk war drum stretched with painted rawhide and twin bone beaters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "거대 매머드 가죽 부족 북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-brz",
+      "name": "성화 지키는 돌 화로대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성화 지키는 돌 화로대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Pillar of stacked basalt boulders cradling a bright ceremonial wood fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "성화 지키는 돌 화로대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-arc",
+      "name": "뿔·깃털 장식 의식 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "뿔·깃털 장식 의식 아치 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Twin curved mammoth ribs lashed overhead with red feathers and hanging bone charms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "뿔·깃털 장식 의식 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-stn",
+      "name": "나선 문양 광장 수호 선돌",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "나선 문양 광장 수호 선돌 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Standing granite obelisk painted with spiral red-ochre and white-chalk clan glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "나선 문양 광장 수호 선돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-bnr",
+      "name": "검치호 가죽 부족 깃발대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "검치호 가죽 부족 깃발대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Tall lashed pole flying a fringed tiger-stripe hide banner crowned with a skull.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "검치호 가죽 부족 깃발대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-chm",
+      "name": "바람에 울리는 뼈 풍경대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람에 울리는 뼈 풍경대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Forked branch stand hung with hollow bird-bone chimes and painted river shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "바람에 울리는 뼈 풍경대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-cir",
+      "name": "제사장 원형 돌좌석 반원단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "제사장 원형 돌좌석 반원단 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Curved bench of smooth flat boulders arranged around a small ochre offering bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "제사장 원형 돌좌석 반원단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-msk",
+      "name": "부족 의식 가면 전시대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부족 의식 가면 전시대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Wooden crossbar displaying three painted bark and horn shaman masks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "부족 의식 가면 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-tot-tph",
+      "name": "사냥 성공 대형 뿔 기념비",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사냥 성공 대형 뿔 기념비 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Stone cairn topped with sweeping megaloceros antlers bound in red leather strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사냥 성공 대형 뿔 기념비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-spr",
+      "name": "흑요석 장창 8자루 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흑요석 장창 8자루 거치대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Heavy lashed-wood rack holding diagonal rows of flint-tipped hunting spears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "흑요석 장창 8자루 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-clb",
+      "name": "뼈 곤봉·돌도끼 무기고틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뼈 곤봉·돌도끼 무기고틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Sturdy log weapon stand loaded with jawbone clubs, stone axes, and rawhide bucklers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "뼈 곤봉·돌도끼 무기고틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-bow",
+      "name": "원시 사냥활·화살통 걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원시 사냥활·화살통 걸이 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Upright notched post holding curved yew bows and fur-trimmed feather arrow quivers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원시 사냥활·화살통 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-trp",
+      "name": "통나무 낙하 맹수 함정틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 낙하 맹수 함정틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Rigged deadfall log trap propped by notched trigger sticks and braided vine rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "통나무 낙하 맹수 함정틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-net",
+      "name": "사냥용 대형 덩굴 포획망",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사냥용 대형 덩굴 포획망 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Weighted vine-mesh hunting net draped across low drying stakes with stone sinkers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사냥용 대형 덩굴 포획망"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-bol",
+      "name": "돌팔매·볼라 투척구 묶음대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "돌팔매·볼라 투척구 묶음대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low wooden crate displaying braided stone-weighted bolas and leather slings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "돌팔매·볼라 투척구 묶음대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-but",
+      "name": "사냥감 해체 대형 나무도마",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사냥감 해체 대형 나무도마 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Broad slab-trunk butchering table with flint cleavers and tied bone bundle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사냥감 해체 대형 나무도마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-crg",
+      "name": "사냥감 운반 대나무 들것",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사냥감 운반 대나무 들것 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Pair of long carrying poles laced with rawhide straps resting across stump supports.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "사냥감 운반 대나무 들것"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-lur",
+      "name": "새소리 유인 깃털 미끼대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "새소리 유인 깃털 미끼대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Carved wooden waterfowl decoy and bundled bone whistles on a mossy rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "새소리 유인 깃털 미끼대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-hnt-dog",
+      "name": "원시 사냥개 모피 보금자리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 사냥개 모피 보금자리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Small bark-roofed lean-to shelter padded with straw and chewed mammoth knucklebone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원시 사냥개 모피 보금자리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-alt",
+      "name": "주술사 영혼 제단 돌상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주술사 영혼 제단 돌상 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Wide dark basalt altar lined with painted skulls, smoldering sage, and crystal shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "주술사 영혼 제단 돌상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-pig",
+      "name": "동굴 벽화 안료 분쇄판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 벽화 안료 분쇄판 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Hollowed stone palettes holding ground red ochre, yellow limonite, and white chalk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "동굴 벽화 안료 분쇄판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-hrb",
+      "name": "주술사 약초 건조 천장틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "주술사 약초 건조 천장틀 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Pole frame hung with inverted bundles of wild herbs, dried mushrooms, and roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "주술사 약초 건조 천장틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-bwl",
+      "name": "점술용 불에 구운 뼈판 자리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점술용 불에 구운 뼈판 자리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Woven grass circle holding cracked scapulae oracle bones and charcoal tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "점술용 불에 구운 뼈판 자리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-inc",
+      "name": "태고 향초 피우는 뿔 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태고 향초 피우는 뿔 화로 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Carved stone basin framed by curved horns releasing pale aromatic smoke wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "태고 향초 피우는 뿔 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-stf",
+      "name": "깃털·수정 주술 지팡이대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "깃털·수정 주술 지팡이대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Twisted driftwood rack cradling ritual shaman staffs adorned with feathers and quartz.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "깃털·수정 주술 지팡이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-pot",
+      "name": "영약 달이는 삼발 토기솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영약 달이는 삼발 토기솥 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Glowing emerald herbal brew simmering inside a tripod clay pot over blue-hot embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "영약 달이는 삼발 토기솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-wll",
+      "name": "적토 손바닥 벽화 석판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "적토 손바닥 벽화 석판 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Upright limestone slab painted with ancient ochre handprints and running bison.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "적토 손바닥 벽화 석판"
+      ],
+      "block": []
+    },
+    {
+      "id": "ph-w01-shm-tnt",
+      "name": "주술사 뼈·가죽 약재 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주술사 뼈·가죽 약재 선반 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Two-tier branch shelf stocked with clay vials, amber resin lumps, and feather fans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "주술사 뼈·가죽 약재 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-shm-crs",
+      "name": "성스러운 발광 수정 받침석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성스러운 발광 수정 받침석 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Mossy stone pedestal cradling a glowing teal-white natural quartz crystal cluster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "성스러운 발광 수정 받침석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-trp",
+      "name": "원뿔형 대나무 통발 어망",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원뿔형 대나무 통발 어망 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Woven conical bamboo fish trap lashed with vine rings resting on damp pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원뿔형 대나무 통발 어망"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-rck",
+      "name": "어망 건조 A자 나무 걸이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어망 건조 A자 나무 걸이 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Slanted cedar poles draped with wide knotted fiber fishing nets and gourd floats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "어망 건조 A자 나무 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-hrp",
+      "name": "골각 작살·노 거치 말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "골각 작살·노 거치 말뚝 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Crossed riverside stakes holding barbed bone harpoons and carved wooden canoe paddles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "골각 작살·노 거치 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-bsk",
+      "name": "잡은 고기 담은 버들 어망통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "잡은 고기 담은 버들 어망통 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Damp woven willow creel brimming with silver-blue prehistoric river fish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "잡은 고기 담은 버들 어망통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-dkk",
+      "name": "통나무 묶음 원시 나루터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 묶음 원시 나루터 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Short primitive jetty of lashed cedar logs lashed to driven river pilings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "통나무 묶음 원시 나루터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-kan",
+      "name": "속 파낸 제작 중 통나무배",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "속 파낸 제작 중 통나무배 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Half-hollowed giant cedar trunk charred inside with stone adzes resting on rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "속 파낸 제작 중 통나무배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-weir",
+      "name": "강가 돌·말뚝 어살 울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강가 돌·말뚝 어살 울타리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Curved wickerwork and cobble fish-weir barrier designed for shallow stream crossings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "강가 돌·말뚝 어살 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-shl",
+      "name": "조개·거북등껍질 채집 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조개·거북등껍질 채집 바구니 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Shallow reed trays stacked with freshwater mussels, spiral shells, and turtle carapaces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "조개·거북등껍질 채집 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-pol",
+      "name": "횃불 야간 어로용 장대 묶음",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "횃불 야간 어로용 장대 묶음 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Cluster of pitch-soaked resin fishing torches leaned against a riverside mooring post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "횃불 야간 어로용 장대 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-fsh-anc",
+      "name": "구멍 뚫린 돌 닻과 덩굴줄",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구멍 뚫린 돌 닻과 덩굴줄 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Heavy bored river boulder tied to a neat coil of thick braided vine anchor rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "구멍 뚫린 돌 닻과 덩굴줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-spk",
+      "name": "뾰족 말뚝 맹수 방어 가시벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뾰족 말뚝 맹수 방어 가시벽 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Angled row of fire-hardened sharpened stakes lashed to a heavy horizontal cross-log.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "뾰족 말뚝 맹수 방어 가시벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-bcn",
+      "name": "부족 경보 높은 돌 봉화대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부족 경보 높은 돌 봉화대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Stacked basalt beacon tower topped with resinous branches and leaping orange flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "부족 경보 높은 돌 봉화대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-twn",
+      "name": "통나무 사다리 초소 플랫폼",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "통나무 사다리 초소 플랫폼 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Elevated lashed-timber lookout platform with rung ladder and rawhide wind screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "통나무 사다리 초소 플랫폼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-hrn",
+      "name": "거대 매머드 뿔 경보 나팔대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 매머드 뿔 경보 나팔대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Notched wooden cradle supporting a massive hollowed ivory signal horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "거대 매머드 뿔 경보 나팔대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-skl",
+      "name": "영역 경고 해골 경계 말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "영역 경고 해골 경계 말뚝 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Tall weathered stake adorned with twin horned skulls and crimson dyed leather strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "영역 경고 해골 경계 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-bar",
+      "name": "통나무·바위 임시 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무·바위 임시 바리케이드 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Improvised defensive barrier of stacked boulders, lashed logs, and thorny brush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "통나무·바위 임시 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-brz",
+      "name": "성문 양옆 화염 송진 횃불대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 양옆 화염 송진 횃불대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Tall stone-weighted pine stake crowned with a blazing pitch-soaked torch basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "성문 양옆 화염 송진 횃불대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-pit",
+      "name": "위장 덤불 덮인 방어 함정",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "위장 덤불 덮인 방어 함정 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Shallow pit disguised with crossed twigs and fern fronds over sharpened wooden spikes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "위장 덤불 덮인 방어 함정"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w01-def-wal",
+      "name": "세로 통나무 원시 목책 조각",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "세로 통나무 원시 목책 조각 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Vertical section of lashed bark-on palisade logs bound by thick braided vine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "세로 통나무 원시 목책 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-def-sgn",
+      "name": "부족 영토 표시 뼈 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부족 영토 표시 뼈 이정표 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Directional wooden trail post tied with pointing jawbones and painted clan strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "부족 영토 표시 뼈 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-stl",
+      "name": "가죽 천막 부족 교역 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가죽 천막 부족 교역 노점 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Lean-to tanned-hide market canopy shading a log counter of flint blades and pottery.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "가죽 천막 부족 교역 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-amb",
+      "name": "호박·조개 목걸이 진열판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호박·조개 목걸이 진열판 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Bark tray laid with glowing amber beads, pierced bear claws, and polished shell disks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "호박·조개 목걸이 진열판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-slt",
+      "name": "암염 덩어리 교역 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "암염 덩어리 교역 바구니 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Heavy rawhide pannier overflowing with pale crystalline rock-salt chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "암염 덩어리 교역 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-pel",
+      "name": "교환용 모피 묶음 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교환용 모피 묶음 진열대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Low log table stacked high with folded wolf, bear, and spotted feline pelts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "교환용 모피 묶음 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-och",
+      "name": "귀한 적토·흑요석 교역 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "귀한 적토·흑요석 교역 상자 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Bark-bound barter crate holding bright ochre lumps alongside shiny black obsidian cores.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "귀한 적토·흑요석 교역 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-scl",
+      "name": "원시 나무 막대 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 나무 막대 저울대 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Suspended wooden balance beam with two woven reed pans for weighing amber and salt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원시 나무 막대 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-tnt",
+      "name": "원뿔형 작은 가죽 교역 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원뿔형 작은 가죽 교역 천막 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Compact conical hide teepee painted with ochre zigzags and propped doorway flap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "원뿔형 작은 가죽 교역 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-jug",
+      "name": "과실주 발효 밀봉 토기군",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과실주 발효 밀봉 토기군 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Group of clay fermentation jars sealed with beeswax and woven leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "과실주 발효 밀봉 토기군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-cag",
+      "name": "포획 소형 짐승 나무 우리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "포획 소형 짐승 나무 우리 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Lashed bamboo-and-sapling cage with stone latch holding straw bedding inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "포획 소형 짐승 나무 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w01-trd-mat",
+      "name": "노천 물물교환 모피 깔개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노천 물물교환 모피 깔개 (선사 시대 · 원시 부족 마을·가죽 공방·석기·화덕·토템) — Flat hide barter mat laid with arrowheads, shells, and dried fruit bundles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph01_tribal_village_craft",
+        "원시",
+        "부족",
+        "마을",
+        "가죽",
+        "공방",
+        "석기",
+        "화덕",
+        "토템",
+        "노천 물물교환 모피 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
