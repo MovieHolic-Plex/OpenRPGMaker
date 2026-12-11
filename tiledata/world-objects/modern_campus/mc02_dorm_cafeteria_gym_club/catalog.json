@@ -1,0 +1,874 @@
+{
+  "code": "MC02",
+  "slug": "mc02_dorm_cafeteria_gym_club",
+  "nameKo": "현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "mc02_b01": {
+      "title": "학생 기숙사 2층 침대·공부책상·옷장·미니냉장고 (10)",
+      "items": [
+        {
+          "id": "mc-w02-drm-bnk",
+          "nameKo": "사다리 부착 원목 기숙사 2층 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sturdy birch-wood dorm bunk bed with side climbing ladder, navy plaid quilt on top, and mustard bedding below."
+        },
+        {
+          "id": "mc-w02-drm-dsk",
+          "nameKo": "책꽂이 일체형 기숙사 스터디 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact dorm study desk with upper hutch shelf, glowing warm lamp, open laptop, and coffee mug."
+        },
+        {
+          "id": "mc-w02-drm-wdr",
+          "nameKo": "전신거울 부착 기숙사 2문 옷장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Light-oak double-door student dormitory wardrobe with full-length mirror panel and bottom drawers."
+        },
+        {
+          "id": "mc-w02-drm-frg",
+          "nameKo": "스티커 붙은 기숙사 미니 냉장고",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact white dorm mini-fridge decorated with colorful club stickers and topped with a kettle."
+        },
+        {
+          "id": "mc-w02-drm-lau",
+          "nameKo": "빨래 가득 담긴 메쉬 세탁 바구니",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woven dorm laundry hamper overflowing with folded sweatshirts and towels."
+        },
+        {
+          "id": "mc-w02-drm-sof",
+          "nameKo": "쿠션 올려진 2인용 기숙사 패브릭 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cozy mustard-and-navy two-seater fabric dorm lounge sofa with two throw pillows."
+        },
+        {
+          "id": "mc-w02-drm-bks",
+          "nameKo": "만화책·피규어 가득한 3단 원목 책장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Three-tier birch student bookcase crammed with textbooks, manga volumes, and small collectibles."
+        },
+        {
+          "id": "mc-w02-drm-fan",
+          "nameKo": "목재 받침 스탠드형 선풍기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic white pedestal electric room fan with wire cage and speed buttons."
+        },
+        {
+          "id": "mc-w02-drm-box",
+          "nameKo": "이사·택배 상자 쌓인 기숙사 짐더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stack of taped brown cardboard moving boxes and a wheeled blue suitcase."
+        },
+        {
+          "id": "mc-w02-drm-rug",
+          "nameKo": "줄무늬 파스텔 기숙사 바닥 원형 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat soft-striped cream and sky-blue woven bedroom floor rug for student dorm.",
+          "decal": true
+        }
+      ]
+    },
+    "mc02_b02": {
+      "title": "기숙사 공용 세탁실·탕비실·우편함·라운지 (10)",
+      "items": [
+        {
+          "id": "mc-w02-lnd-wsh",
+          "nameKo": "투명 원형도어 코인 드럼세탁기 2대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of stainless-and-white commercial coin-op front-loading dorm washing machines with soap suds visible."
+        },
+        {
+          "id": "mc-w02-lnd-dry",
+          "nameKo": "상하 적층형 기숙사 의류 건조기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Stacked commercial dual tumble dryer unit with round glass doors and digital timer LEDs."
+        },
+        {
+          "id": "mc-w02-lnd-tbl",
+          "nameKo": "빨래 개는 넓은 세탁실 접이식 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Laminate laundry-room folding table topped with neatly folded towels and detergent jugs."
+        },
+        {
+          "id": "mc-w02-lnd-irn",
+          "nameKo": "스팀다리미 올려진 접이식 다리미판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fold-out striped cloth ironing board holding an upright teal steam iron."
+        },
+        {
+          "id": "mc-w02-lnd-kch",
+          "nameKo": "전자레인지·싱크 갖춘 기숙사 공용 간이주방",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact dorm kitchenette counter featuring microwave oven, electric toaster, sink, and dish rack."
+        },
+        {
+          "id": "mc-w02-lnd-tv",
+          "nameKo": "로비 벽걸이 대형 평면 스마트 TV",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek wall-mounted 65-inch flatscreen lounge television showing a bright sports broadcast.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-lnd-gme",
+          "nameKo": "공용 라운지 소형 푸스볼 테이블축구대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic wooden dorm-lounge foosball table soccer game with chrome rods and miniature players."
+        },
+        {
+          "id": "mc-w02-lnd-ml",
+          "nameKo": "기숙사 로비 대형 철제 호실 우편함",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Brushed-steel bank of numbered dormitory student mail slots with parcel locker doors below."
+        },
+        {
+          "id": "mc-w02-lnd-drk",
+          "nameKo": "세제·섬유유연제 코인 자판기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact wall-side laundry detergent box dispenser vending machine with coin mechanism."
+        },
+        {
+          "id": "mc-w02-lnd-rac",
+          "nameKo": "빨래 널린 접이식 스테인리스 건조대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Collapsible chrome wing drying rack draped with freshly washed shirts and socks."
+        }
+      ]
+    },
+    "mc02_b03": {
+      "title": "학생식당 배식대·식권기·단체 테이블·퇴식구 (10)",
+      "items": [
+        {
+          "id": "mc-w02-caf-srv",
+          "nameKo": "유리 가림막 스테인리스 학식 배식 카운터",
+          "w": 5,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Long brushed-steel campus cafeteria serving line with sneeze guard, steam trays of curry, rice, and soup."
+        },
+        {
+          "id": "mc-w02-caf-tbl",
+          "nameKo": "일체형 6인용 학생식당 장테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long laminated cafeteria dining table with attached benches and stainless meal trays."
+        },
+        {
+          "id": "mc-w02-caf-ksk",
+          "nameKo": "학식 메뉴 선택 터치 식권 키오스크",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall self-service campus meal-ticket kiosk with illuminated menu screen and receipt slot."
+        },
+        {
+          "id": "mc-w02-caf-trp",
+          "nameKo": "식판·수저·냅킨 적재 셀프 배식 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling stainless tray and cutlery dispenser rack stacked with clean cafeteria trays and spoon bins."
+        },
+        {
+          "id": "mc-w02-caf-ret",
+          "nameKo": "컨베이어 벨트 학식 잔반·식판 퇴식구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stainless cafeteria dish-return window counter with rubber tray belt and food waste chute."
+        },
+        {
+          "id": "mc-w02-caf-wtr",
+          "nameKo": "종이컵·얼음 나오는 대형 식당 정수대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide stainless steel cafeteria self-serve water station with cup dispenser and drip grate."
+        },
+        {
+          "id": "mc-w02-caf-mnu",
+          "nameKo": "오늘의 학식 메뉴판 조명 보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Backlit wall-mounted cafeteria menu board displaying daily lunch sets and prices.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-caf-sld",
+          "nameKo": "냉장 샐러드·반찬 셀프 코너 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Chilled glass-hooded cafeteria salad and side-dish bar stocked with fresh greens, kimchi, and fruit bowls."
+        },
+        {
+          "id": "mc-w02-caf-chr",
+          "nameKo": "적층 가능한 파스텔 학생식당 의자 더미",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of four colorful molded plastic and steel cafeteria chairs."
+        },
+        {
+          "id": "mc-w02-caf-cnd",
+          "nameKo": "케첩·소금·물티슈 공용 양념 선반대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small wooden cafeteria condiment caddy station holding sauce bottles, napkins, and chopsticks."
+        }
+      ]
+    },
+    "mc02_b04": {
+      "title": "캠퍼스 카페·매점 에스프레소바·빵진열대·편의선반 (10)",
+      "items": [
+        {
+          "id": "mc-w02-str-bar",
+          "nameKo": "에스프레소 머신 갖춘 캠퍼스 카페 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm-wood campus coffee bar counter with chrome dual-group espresso machine, pastry dome, and POS terminal."
+        },
+        {
+          "id": "mc-w02-str-ref",
+          "nameKo": "샌드위치·음료 가득한 개방형 냉장 쇼케이스",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Brightly lit open-front refrigerated display cooler packed with triangle kimbap, sandwiches, and milk cartons."
+        },
+        {
+          "id": "mc-w02-str-shf",
+          "nameKo": "과자·컵라면 진열된 교내 매점 곤돌라 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Double-sided campus convenience store retail gondola shelf stocked with colorful snack bags and cup noodles."
+        },
+        {
+          "id": "mc-w02-str-frz",
+          "nameKo": "유리 슬라이딩 아이스크림 냉동고",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Horizontal glass-lid chest freezer packed with colorful ice cream bars and cones."
+        },
+        {
+          "id": "mc-w02-str-bkr",
+          "nameKo": "크루아상·머핀 진열 유리 베이커리 케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Countertop glass bakery pastry display cabinet stocked with golden croissants, bagels, and muffins."
+        },
+        {
+          "id": "mc-w02-str-ram",
+          "nameKo": "즉석 라면조리기·온수기 스낵바",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Campus snack-bar counter fitted with dual induction instant-ramen cookers and hot water tap."
+        },
+        {
+          "id": "mc-w02-str-tbl",
+          "nameKo": "원형 대리석 상판 카페 2인 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bistro-style round white cafe table with two iced-coffee cups and slender chairs."
+        },
+        {
+          "id": "mc-w02-str-stl",
+          "nameKo": "창가 바테이블용 높은 원목 바스툴",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall wooden-seat cafe counter barstool with dark steel footrest ring."
+        },
+        {
+          "id": "mc-w02-str-chk",
+          "nameKo": "손글씨 신메뉴 적힌 카페 A자 칠판 입간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sidewalk wooden chalkboard A-frame cafe sign advertising iced latte and pastries."
+        },
+        {
+          "id": "mc-w02-str-pos",
+          "nameKo": "무인 셀프계산 바코드 체크아웃 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact campus store self-checkout terminal with glowing touchscreen, scanner glass, and bag rack."
+        }
+      ]
+    },
+    "mc02_b05": {
+      "title": "실내 체육관 농구골대·점수판·매트·볼카트 (10)",
+      "items": [
+        {
+          "id": "mc-w02-gym-hop",
+          "nameKo": "투명 백보드 이동식 실내 농구 골대",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Wheeled indoor gymnasium basketball hoop stanchion with padded navy post, clear acrylic backboard, and orange rim."
+        },
+        {
+          "id": "mc-w02-gym-scb",
+          "nameKo": "벽부착 LED 디지털 체육관 대형 점수판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark-framed electronic gymnasium scoreboard glowing red home/guest scores and game clock.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-gym-crt",
+          "nameKo": "농구공·배구공 가득 담긴 철망 볼카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling steel wire sports ball cage cart filled with orange basketballs and white volleyballs."
+        },
+        {
+          "id": "mc-w02-gym-vlt",
+          "nameKo": "스웨이드 상판 6단 체조 뜀틀·구름판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Layered birch-wood gymnastics vaulting box with tan suede top cushion and springboard."
+        },
+        {
+          "id": "mc-w02-gym-mat",
+          "nameKo": "접이식 청색 체육관 안전 쿠션 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick folded royal-blue vinyl gymnastics landing safety mat on hardwood floor."
+        },
+        {
+          "id": "mc-w02-gym-net",
+          "nameKo": "지주·네트 설치된 실내 배구 코트 기둥",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pair of steel floor-socket volleyball poles stretching a taut white-banded court net across."
+        },
+        {
+          "id": "mc-w02-gym-blc",
+          "nameKo": "3단 접이식 체육관 원목 관람석 스탠드",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Three-tier retractable wooden gymnasium spectator bleachers with red safety side rails."
+        },
+        {
+          "id": "mc-w02-gym-hrd",
+          "nameKo": "높이조절 육상 훈련용 허들 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lightweight white-and-crimson striped track training hurdle on steel L-feet."
+        },
+        {
+          "id": "mc-w02-gym-bnc",
+          "nameKo": "선수 대기용 체육관 사이드 벤치·물통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low wooden team bench lined with folded towels and a large orange Gatorade water cooler."
+        },
+        {
+          "id": "mc-w02-gym-mrk",
+          "nameKo": "체육관 센터코트 페인트 원형 로고 바닥",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat painted gymnasium center-court circle emblem in crimson and gold on varnished hardwood.",
+          "decal": true
+        }
+      ]
+    },
+    "mc02_b06": {
+      "title": "피트니스·웨이트실 러닝머신·벤치프레스·덤벨랙 (10)",
+      "items": [
+        {
+          "id": "mc-w02-fit-trd",
+          "nameKo": "디지털 계기판 전동 러닝머신",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern dark-slate commercial treadmill with running belt, handrails, and lit incline display."
+        },
+        {
+          "id": "mc-w02-fit-bnc",
+          "nameKo": "바벨 거치대 포함 웨이트 벤치프레스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Black padded weight-lifting bench with steel upright rack holding a loaded barbell with red plates."
+        },
+        {
+          "id": "mc-w02-fit-dmb",
+          "nameKo": "크기별 육각 덤벨 2단 스틸 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier heavy steel gym rack neatly lined with graduated pairs of charcoal hex dumbbells."
+        },
+        {
+          "id": "mc-w02-fit-bik",
+          "nameKo": "실내 유산소 스피닝 고정 자전거",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek indoor stationary spin exercise bike with weighted silver flywheel and red accents."
+        },
+        {
+          "id": "mc-w02-fit-sqt",
+          "nameKo": "안전바 장착 풀케이지 스쿼트 파워랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy dark-steel gym power rack cage with pull-up bar, safety pins, and side weight-plate pegs."
+        },
+        {
+          "id": "mc-w02-fit-bag",
+          "nameKo": "스탠드 거치형 붉은 가죽 복싱 샌드백",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy crimson-leather punching bag suspended from a sturdy black steel freestanding frame."
+        },
+        {
+          "id": "mc-w02-fit-yog",
+          "nameKo": "요가매트·짐볼·폼롤러 수납 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gym fitness accessory rack holding rolled teal yoga mats, an inflatable blue balance ball, and kettlebells."
+        },
+        {
+          "id": "mc-w02-fit-row",
+          "nameKo": "실내 조정 로잉머신 운동기구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long low-profile indoor rowing ergometer machine with spoked flywheel housing and sliding seat."
+        },
+        {
+          "id": "mc-w02-fit-mir",
+          "nameKo": "웨이트실 벽면 대형 전신 거울 패널",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall frameless beveled gymnasium wall mirror reflecting crisp light highlights.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-fit-mat",
+          "nameKo": "충격 흡수 고무 퍼즐 헬스장 바닥매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat interlocking speckled charcoal rubber shock-absorbing weight-room floor mat.",
+          "decal": true
+        }
+      ]
+    },
+    "mc02_b07": {
+      "title": "동아리방·만화·보드게임·e스포츠 소품 (10)",
+      "items": [
+        {
+          "id": "mc-w02-clb-tbl",
+          "nameKo": "보드게임·미니어처 펼쳐진 동아리 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clubroom low wooden table spread with a colorful hex board game, dice cups, and card decks."
+        },
+        {
+          "id": "mc-w02-clb-arc",
+          "nameKo": "2인용 레트로 동아리 오락실 아케이드 기체",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Vintage two-player upright arcade cabinet with glowing CRT screen, joysticks, and illuminated marquee."
+        },
+        {
+          "id": "mc-w02-clb-esp",
+          "nameKo": "게이밍 체어·RGB 본체 e스포츠 부스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Campus esports club gaming station with curved monitor, glowing cyan PC tower, and racing-style chair."
+        },
+        {
+          "id": "mc-w02-clb-bns",
+          "nameKo": "푹신한 오렌지 대형 빈백 소파 쿠션",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plump oversized burnt-orange fabric beanbag lounge chair slumped casually on the clubroom floor."
+        },
+        {
+          "id": "mc-w02-clb-com",
+          "nameKo": "만화책·피규어 가득한 동아리 유리 진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Glass display shelf packed with colorful manga box sets, mecha model kits, and club trophies."
+        },
+        {
+          "id": "mc-w02-clb-tea",
+          "nameKo": "다도 동아리용 찻주전자·다기 좌식 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low polished-wood tea club table set with ceramic teapot, four matcha bowls, and bamboo whisk."
+        },
+        {
+          "id": "mc-w02-clb-tel",
+          "nameKo": "천문 동아리 굴절 천체망원경 삼각대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Long white astronomical refractor telescope mounted on an equatorial wooden tripod."
+        },
+        {
+          "id": "mc-w02-clb-drk",
+          "nameKo": "사진 동아리 필름 인화·건조 암실 집게줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Darkroom developing tray counter with safelight glow and black-and-white photo prints clipped overhead."
+        },
+        {
+          "id": "mc-w02-clb-sew",
+          "nameKo": "패션·코스튬 동아리 미싱·마네킹 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sewing club table with electric sewing machine, spools of bright thread, and fabric-draped dress form."
+        },
+        {
+          "id": "mc-w02-clb-wht",
+          "nameKo": "동아리 활동표·낙서 가득한 소형 화이트보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted clubroom schedule whiteboard covered in colorful sketches and sticky notes.",
+          "hang": true
+        }
+      ]
+    },
+    "mc02_b08": {
+      "title": "강당·소극장 무대 조명·커튼·음향부스·객석 (10)",
+      "items": [
+        {
+          "id": "mc-w02-aud-cur",
+          "nameKo": "황금 술 장식 진홍 벨벳 무대 막 커튼",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy pleated crimson velvet auditorium stage drape wing with gold tassel tieback.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-aud-row",
+          "nameKo": "접이식 진홍 벨벳 강당 객석 4연좌",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of four plush crimson theater auditorium seats with oak armrests and aisle lights."
+        },
+        {
+          "id": "mc-w02-aud-trs",
+          "nameKo": "스포트라이트 4구 매달린 무대 알루미늄 트러스",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Overhead aluminum stage lighting truss bar rigged with four warm-and-cyan LED spotlights.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-aud-lct",
+          "nameKo": "교장·연설자용 교표 부착 강당 연단",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Formal mahogany auditorium lectern embossed with a gold campus crest and twin microphones."
+        },
+        {
+          "id": "mc-w02-aud-spk",
+          "nameKo": "스탠드 거치 대형 공연용 라인어레이 스피커",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall matte-black dual-woofer auditorium PA concert loudspeaker cabinet on steel stand."
+        },
+        {
+          "id": "mc-w02-aud-ctl",
+          "nameKo": "조명·음향 통합 강당 무대 컨트롤 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Auditorium tech-booth lighting and sound control desk covered in glowing multicolor cue buttons."
+        },
+        {
+          "id": "mc-w02-aud-mon",
+          "nameKo": "무대 앞 경사형 플로어 웨지 모니터 스피커",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Angled matte-black floor wedge stage monitor speaker with perforated metal grille."
+        },
+        {
+          "id": "mc-w02-aud-flw",
+          "nameKo": "삼각대 거치 강당 대형 팔로우 스포트라이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Long-barrel theatrical follow-spot stage cannon lamp mounted on heavy swivel tripod."
+        },
+        {
+          "id": "mc-w02-aud-prp",
+          "nameKo": "무대 뒤 소품 보관용 대형 플라이트 케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reinforced black-and-aluminum wheeled backstage road flight case with chrome latches."
+        },
+        {
+          "id": "mc-w02-aud-flr",
+          "nameKo": "강당 통로 LED 유도등 레드카펫 러너",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat deep-crimson auditorium aisle carpet runner bordered with subtle glowing gold trim.",
+          "decal": true
+        }
+      ]
+    },
+    "mc02_b09": {
+      "title": "학교 옥상 철망 펜스·물탱크·실외기·옥상 벤치 (10)",
+      "items": [
+        {
+          "id": "mc-w02-rof-fnc",
+          "nameKo": "다이아몬드 철망 옥상 안전 펜스 구간",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Galvanized steel chain-link school rooftop safety fence section with top handrail bar."
+        },
+        {
+          "id": "mc-w02-rof-tnk",
+          "nameKo": "철제 가대 위 대형 원통 옥상 물탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Elevated pale-blue cylindrical rooftop water storage tank on bolted steel legs with side ladder."
+        },
+        {
+          "id": "mc-w02-rof-ac",
+          "nameKo": "팬 그릴 보이는 대형 옥상 에어컨 실외기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Boxy cream-gray commercial HVAC rooftop condenser unit with twin dark spinning fan grilles."
+        },
+        {
+          "id": "mc-w02-rof-vnt",
+          "nameKo": "아연도금 옥상 주방 배기 덕트 후드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bent galvanized sheet-metal rooftop ventilation exhaust duct with louvered cowl."
+        },
+        {
+          "id": "mc-w02-rof-sol",
+          "nameKo": "경사 프레임 설치 캠퍼스 태양광 패널 어레이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled dark-blue gridded photovoltaic solar panel module mounted on aluminum rooftop struts."
+        },
+        {
+          "id": "mc-w02-rof-bnc",
+          "nameKo": "도시락 까먹기 좋은 옥상 목재 평상 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered slatted wood rooftop hangout bench with a lunchbox and drink carton left on top."
+        },
+        {
+          "id": "mc-w02-rof-grd",
+          "nameKo": "옥상 원예부 목재 텃밭 플랜터 박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised cedar rooftop garden planter box growing lush tomato vines and herbs."
+        },
+        {
+          "id": "mc-w02-rof-ant",
+          "nameKo": "방송국·통신용 옥상 철탑 안테나 마스트",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall lattice steel rooftop radio and weather telemetry antenna mast with red warning beacon."
+        },
+        {
+          "id": "mc-w02-rof-dor",
+          "nameKo": "옥상 계단실 비상출입구 철제 문틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Industrial gray steel rooftop stairwell access door with push-bar and green EXIT sign."
+        },
+        {
+          "id": "mc-w02-rof-drn",
+          "nameKo": "옥상 방수 바닥 우수 배수구 그레이팅",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat square cast-iron rooftop stormwater drain grate inset on concrete.",
+          "decal": true
+        }
+      ]
+    },
+    "mc02_b10": {
+      "title": "수영장·라커룸·샤워부스 소품 (10)",
+      "items": [
+        {
+          "id": "mc-w02-pol-blk",
+          "nameKo": "번호 새겨진 수영장 다이빙 스타트대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled white-and-blue fiberglass competitive swimming starting block with non-slip top and number 4."
+        },
+        {
+          "id": "mc-w02-pol-chr",
+          "nameKo": "우산 달린 높은 수영장 안전요원 의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Elevated white steel lifeguard tower chair holding a red rescue buoy tube."
+        },
+        {
+          "id": "mc-w02-pol-rel",
+          "nameKo": "바퀴형 수영장 레인 로프 보관 릴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling stainless pool reel wound tightly with red, white, and blue floating lane dividers."
+        },
+        {
+          "id": "mc-w02-pol-kck",
+          "nameKo": "킥판·풀부이 적재 수영 훈련 장비 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "PVC tubular pool-deck equipment rack stocked with bright yellow and cyan foam kickboards."
+        },
+        {
+          "id": "mc-w02-pol-clk",
+          "nameKo": "4색 바늘 벽걸이 수영장 페이스 시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large square wall-mounted swimming pace clock with four colored sweep hands.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-pol-lkr",
+          "nameKo": "벤치 일체형 탈의실 원목·철제 라커",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Locker-room bank of ventilated navy steel lockers fronted by a varnished oak changing bench."
+        },
+        {
+          "id": "mc-w02-pol-shw",
+          "nameKo": "크롬 해바라기 샤워기 탈의실 샤워 파티션",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tiled locker-room shower stall divider with chrome rainfall showerhead and mixing valve."
+        },
+        {
+          "id": "mc-w02-pol-dry",
+          "nameKo": "벽부착 수영복 탈수기·헤어드라이어대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact stainless swimsuit spin-dryer drum next to a small wall mirror vanity shelf."
+        },
+        {
+          "id": "mc-w02-pol-rng",
+          "nameKo": "벽걸이 적백 구명환·구명줄 세트",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright orange-and-white foam life-preserver ring buoy coiled with rescue rope on wall hook.",
+          "hang": true
+        },
+        {
+          "id": "mc-w02-pol-mat",
+          "nameKo": "미끄럼 방지 격자형 청색 수영장 바닥매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat perforated sky-blue non-slip drainage mat strip for wet pool deck.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

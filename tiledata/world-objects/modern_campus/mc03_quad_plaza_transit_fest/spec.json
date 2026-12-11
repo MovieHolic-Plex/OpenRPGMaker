@@ -1,0 +1,2746 @@
+{
+  "packId": "world-obj-modern-campus-mc03",
+  "title": "현대 캠퍼스 MC03 — 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스 (80종)",
+  "summary": "Carbon Medium 1-pass 3/4 현대 캠퍼스 RPG objects (현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스, 80 sprites)",
+  "description": "현대 캠퍼스 MC03 (현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스), 80 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "modern_campus",
+    "현대 캠퍼스",
+    "mc03",
+    "3/4",
+    "object-gen-v2",
+    "현대",
+    "캠퍼스",
+    "중앙광장",
+    "수목",
+    "정문",
+    "셔틀버스",
+    "운동장"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mc-w03-plz-fnt",
+      "name": "청동 2단 원형 캠퍼스 중앙 분수대",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청동 2단 원형 캠퍼스 중앙 분수대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Grand carved limestone circular campus plaza fountain with two tiers and sparkling cyan water arcs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "청동 2단 원형 캠퍼스 중앙 분수대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-plz-st",
+      "name": "화강암 좌대 위 학교 설립자 청동 동상",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "화강암 좌대 위 학교 설립자 청동 동상 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Patina-bronze statue of a robed scholar holding a book atop a stepped granite pedestal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "화강암 좌대 위 학교 설립자 청동 동상"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-plz-map",
+      "name": "지붕 달린 대형 캠퍼스 안내 지도 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 대형 캠퍼스 안내 지도 보드 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Covered dark-steel campus directory kiosk displaying a color-coded building map and legend.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "지붕 달린 대형 캠퍼스 안내 지도 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-plz-bnc",
+      "name": "곡선 목재 슬랫 광장 쉼터 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "곡선 목재 슬랫 광장 쉼터 벤치 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Architectural curved warm-wood and dark-iron campus plaza seating bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "곡선 목재 슬랫 광장 쉼터 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-plz-lmp",
+      "name": "쌍등 클래식 주철 캠퍼스 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍등 클래식 주철 캠퍼스 가로등 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall dark-iron campus lamppost branching into twin glowing warm-glass globe lanterns.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "쌍등 클래식 주철 캠퍼스 가로등"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-plz-sun",
+      "name": "석재 받침 위 청동 천구 해시계 조형물",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "석재 받침 위 청동 천구 해시계 조형물 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Decorative bronze armillary sphere sundial monument set on a carved stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "석재 받침 위 청동 천구 해시계 조형물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-plz-flg",
+      "name": "교기 휘날리는 대형 캠퍼스 광장 국기게양대",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "교기 휘날리는 대형 캠퍼스 광장 국기게양대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall white tapered outdoor flagpole with fluttering navy university crest banner on stone base.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "교기 휘날리는 대형 캠퍼스 광장 국기게양대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-plz-pgl",
+      "name": "등나무 덩굴 감긴 캠퍼스 목재 퍼걸러",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "등나무 덩굴 감긴 캠퍼스 목재 퍼걸러 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Timber campus courtyard pergola trellis draped with cascading lavender wisteria blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "등나무 덩굴 감긴 캠퍼스 목재 퍼걸러"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-plz-bin",
+      "name": "목재 루버 외장 야외 광장 분리수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 루버 외장 야외 광장 분리수거함 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Outdoor campus waste and recycling station clad in vertical cedar wood slats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "목재 루버 외장 야외 광장 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-plz-med",
+      "name": "화강암 바닥 상감 대형 학교 문장 엠블럼",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "화강암 바닥 상감 대형 학교 문장 엠블럼 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat circular granite plaza inlay medallion featuring an engraved gold-and-navy campus seal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "화강암 바닥 상감 대형 학교 문장 엠블럼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-skr",
+      "name": "만개한 분홍 벚꽃 캠퍼스 대형 벚나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "만개한 분홍 벚꽃 캠퍼스 대형 벚나무 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Lush blooming cherry blossom tree with irregular multi-lobed pink petal clusters and gnarled bark trunk.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "만개한 분홍 벚꽃 캠퍼스 대형 벚나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-gnk",
+      "name": "황금빛 단풍 물든 캠퍼스 대형 은행나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금빛 단풍 물든 캠퍼스 대형 은행나무 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall golden-yellow autumn ginkgo tree with layered scalloped foliage clusters and sturdy ridged trunk.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "황금빛 단풍 물든 캠퍼스 대형 은행나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-zel",
+      "name": "풍성한 녹음 캠퍼스 중앙 느티나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "풍성한 녹음 캠퍼스 중앙 느티나무 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Broad green summer zelkova shade tree with rich multi-tiered irregular leafy canopy and flared roots.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "풍성한 녹음 캠퍼스 중앙 느티나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-pin",
+      "name": "정원 전지된 캠퍼스 소나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "정원 전지된 캠퍼스 소나무 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Sculpted campus pine tree with organic tiered dark-needle cloud pads and reddish-brown bark.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "정원 전지된 캠퍼스 소나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-hdg",
+      "name": "붉은 벽돌 화단 위 정갈한 회양목 생울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 벽돌 화단 위 정갈한 회양목 생울타리 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Trimmed irregular leafy boxwood hedge growing inside a low red-brick campus planter bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "붉은 벽돌 화단 위 정갈한 회양목 생울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-flr-flw",
+      "name": "튤립·수국 만발한 원형 캠퍼스 꽃화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "튤립·수국 만발한 원형 캠퍼스 꽃화단 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Circular stone-curbed campus flowerbed bursting with clustered red tulips, yellow marigolds, and hydrangeas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "튤립·수국 만발한 원형 캠퍼스 꽃화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-flr-shb",
+      "name": "진달래 꽃 핀 캠퍼스 관목 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진달래 꽃 핀 캠퍼스 관목 덤불 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Organic multi-lobed flowering azalea shrub bush dotted with bright magenta blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "진달래 꽃 핀 캠퍼스 관목 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-flr-pot",
+      "name": "테라코타 대형 화분 입구 관상용 올리브나무",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "테라코타 대형 화분 입구 관상용 올리브나무 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Potted ornamental campus doorway tree with jagged leafy crown in a ribbed terracotta urn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "테라코타 대형 화분 입구 관상용 올리브나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-flr-ptl",
+      "name": "바람에 흩날린 분홍 벚꽃잎 바닥 산포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 흩날린 분홍 벚꽃잎 바닥 산포 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat scattered drifts of delicate pink cherry blossom petals fallen on campus pavement.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "바람에 흩날린 분홍 벚꽃잎 바닥 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-flr-lvf",
+      "name": "가을 은행잎 수북이 쌓인 보도블록 낙엽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 은행잎 수북이 쌓인 보도블록 낙엽 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat irregular scatter of golden-yellow fallen ginkgo leaves carpeting the ground.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "가을 은행잎 수북이 쌓인 보도블록 낙엽"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-gat-pil",
+      "name": "화강암·적벽돌 캠퍼스 정문 웅장한 문주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "화강암·적벽돌 캠퍼스 정문 웅장한 문주 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Monumental red-brick and granite university main gate pillar topped with a bronze lantern cap.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "화강암·적벽돌 캠퍼스 정문 웅장한 문주"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-gat-bth",
+      "name": "유리창·지붕 갖춘 정문 캠퍼스 경비초소",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유리창·지붕 갖춘 정문 캠퍼스 경비초소 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Compact campus security guardhouse booth with sliding glass window, desk monitor, and overhanging roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "유리창·지붕 갖춘 정문 캠퍼스 경비초소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-bar",
+      "name": "황흑 줄무늬 자동 차량 차단기 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황흑 줄무늬 자동 차량 차단기 바 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Automated campus parking entry gate motor box with yellow-and-black striped barrier arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "황흑 줄무늬 자동 차량 차단기 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-stn",
+      "name": "교명 새겨진 대형 화강암 기념 교명석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교명 새겨진 대형 화강암 기념 교명석 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Rough-hewn monumental granite campus entrance boulder inlaid with a gold-lettered name plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "교명 새겨진 대형 화강암 기념 교명석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-blrd",
+      "name": "야간 점등 스테인리스 보행자 안전 볼라드 3열",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "야간 점등 스테인리스 보행자 안전 볼라드 3열 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Row of three brushed stainless steel pedestrian safety bollards with warm top LED rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "야간 점등 스테인리스 보행자 안전 볼라드 3열"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-sgn",
+      "name": "주차·건물 방향 표시 다단 캠퍼스 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주차·건물 방향 표시 다단 캠퍼스 이정표 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Modern dark-steel campus directional wayfinding totem post with multi-colored arrow blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "주차·건물 방향 표시 다단 캠퍼스 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-cal",
+      "name": "청색 경광등 부착 캠퍼스 비상벨 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "청색 경광등 부착 캠퍼스 비상벨 기둥 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall emergency campus help-phone pillar topped with a glowing cyan beacon light and call button.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "청색 경광등 부착 캠퍼스 비상벨 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-fnc",
+      "name": "적벽돌 기단·주철 창살 캠퍼스 담장 구간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "적벽돌 기단·주철 창살 캠퍼스 담장 구간 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Red-brick base wall topped with ornate dark wrought-iron spear-tip campus perimeter fence.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "적벽돌 기단·주철 창살 캠퍼스 담장 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-mir",
+      "name": "교차로 안전 대형 주황 테두리 반사경",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "교차로 안전 대형 주황 테두리 반사경 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Convex circular road-safety traffic mirror framed in bright orange on a galvanized pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "교차로 안전 대형 주황 테두리 반사경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-gat-xwk",
+      "name": "정문 앞 흰색 횡단보도 노면 표시",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정문 앞 흰색 횡단보도 노면 표시 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat crisp white-painted pedestrian crosswalk zebra stripes for campus roadway.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "정문 앞 흰색 횡단보도 노면 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-trn-bus",
+      "name": "학교 로고 도색 중형 캠퍼스 셔틀버스",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 로고 도색 중형 캠퍼스 셔틀버스 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Clean white-and-navy mid-size university shuttle bus with panoramic windows, glowing route LED, and side crest.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "학교 로고 도색 중형 캠퍼스 셔틀버스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-trn-stp",
+      "name": "유리 지붕·노선도 갖춘 셔틀버스 정류장 쉘터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 지붕·노선도 갖춘 셔틀버스 정류장 쉘터 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Modern glass-and-steel campus shuttle bus shelter with bench, backlit route map, and arrival display.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "유리 지붕·노선도 갖춘 셔틀버스 정류장 쉘터"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-trn-bik",
+      "name": "지붕형 철제 캠퍼스 자전거 보관대·자전거 3대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지붕형 철제 캠퍼스 자전거 보관대·자전거 3대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Covered steel bicycle rack shelter parked with three colorful commuter bikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "지붕형 철제 캠퍼스 자전거 보관대·자전거 3대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-sct",
+      "name": "공유 전동킥보드 충전 도킹 스테이션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공유 전동킥보드 충전 도킹 스테이션 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Solar-accented campus dock lined with three neatly parked teal-and-black electric scooters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "공유 전동킥보드 충전 도킹 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-car",
+      "name": "캠퍼스 보안 순찰용 소형 전기 순찰카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 보안 순찰용 소형 전기 순찰카트 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Compact white campus utility and security electric golf cart with roof amber beacon and rear cargo bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "캠퍼스 보안 순찰용 소형 전기 순찰카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-chg",
+      "name": "친환경 전기차 완속 충전기 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "친환경 전기차 완속 충전기 스탠드 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Sleek white-and-green electric vehicle charging pedestal with coiled cable and glowing screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "친환경 전기차 완속 충전기 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-mtr",
+      "name": "배달·통학용 파스텔 스쿠터 오토바이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배달·통학용 파스텔 스쿠터 오토바이 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Compact retro pastel-blue campus commuter motor scooter with windshield and rear helmet box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "배달·통학용 파스텔 스쿠터 오토바이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-pms",
+      "name": "자전거 타이어 셀프 공기주입·정비 스테이션",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "자전거 타이어 셀프 공기주입·정비 스테이션 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Bright yellow outdoor public bicycle repair stand with hanging air pump and tethered tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "자전거 타이어 셀프 공기주입·정비 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-sgn",
+      "name": "파란 버스 아이콘 캠퍼스 셔틀 정류장 표지판",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "파란 버스 아이콘 캠퍼스 셔틀 정류장 표지판 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall steel campus bus-stop signpost topped with a blue shuttle icon disc and timetable panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "파란 버스 아이콘 캠퍼스 셔틀 정류장 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-trn-prk",
+      "name": "바닥 페인트 자전거 전용 주차 구역 표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 페인트 자전거 전용 주차 구역 표시 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat painted blue-and-white bicycle parking zone ground stencil markings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "바닥 페인트 자전거 전용 주차 구역 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fld-gol",
+      "name": "그물 팽팽한 야외 운동장 대형 축구 골대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "그물 팽팽한 야외 운동장 대형 축구 골대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — White aluminum regulation outdoor soccer goal frame strung with crisp white diamond netting.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "그물 팽팽한 야외 운동장 대형 축구 골대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fld-dug",
+      "name": "지붕형 선수 대기 야외 운동장 벤치 쉘터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지붕형 선수 대기 야외 운동장 벤치 쉘터 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Covered transparent-polycarbonate team dugout shelter with blue plastic stadium seats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "지붕형 선수 대기 야외 운동장 벤치 쉘터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-bar",
+      "name": "3단 높이 운동장 야외 철봉 운동기구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "3단 높이 운동장 야외 철봉 운동기구 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Three-height painted galvanized steel outdoor pull-up horizontal bar set anchored in sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "3단 높이 운동장 야외 철봉 운동기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-lgt",
+      "name": "운동장 야간 조명용 대형 투광등 타워",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "운동장 야간 조명용 대형 투광등 타워 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall tapered steel sports-field floodlight pole topped with a gleaming six-lamp LED bank.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "운동장 야간 조명용 대형 투광등 타워"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fld-lin",
+      "name": "운동장 백선 긋는 바퀴형 석회 라인마커",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 백선 긋는 바퀴형 석회 라인마커 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Classic wheeled metal chalk field line-marking hopper filled with white lime powder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "운동장 백선 긋는 바퀴형 석회 라인마커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-con",
+      "name": "훈련용 주황·노랑 스포츠 라바콘 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "훈련용 주황·노랑 스포츠 라바콘 세트 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Cluster of bright orange athletic training traffic cones and agility rings on grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "훈련용 주황·노랑 스포츠 라바콘 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-ten",
+      "name": "녹색 방풍막·심판 의자 야외 테니스 네트 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹색 방풍막·심판 의자 야외 테니스 네트 기둥 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Elevated white outdoor tennis umpire chair beside a taut court net post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "녹색 방풍막·심판 의자 야외 테니스 네트 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-spr",
+      "name": "잔디 운동장 회전식 자동 스프링클러",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "잔디 운동장 회전식 자동 스프링클러 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Pop-up brass and steel turf sprinkler head spraying fine sparkling cyan water arcs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "잔디 운동장 회전식 자동 스프링클러"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-rck",
+      "name": "야구방망이·글러브 정리된 야외 장비 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야구방망이·글러브 정리된 야외 장비 거치대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tubular steel outdoor baseball dugout rack holding aluminum bats, helmets, and catcher mitt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "야구방망이·글러브 정리된 야외 장비 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fld-mrk",
+      "name": "우레탄 육상트랙 흰색 레인 번호 바닥표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우레탄 육상트랙 흰색 레인 번호 바닥표시 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat painted white running-track lane numbers 1-2-3 and start line on terracotta track surface.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "우레탄 육상트랙 흰색 레인 번호 바닥표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fst-tnt",
+      "name": "알록달록 삼각기 걸린 동아리 축제 캐노피 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "알록달록 삼각기 걸린 동아리 축제 캐노피 부스 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — White pop-up festival canopy tent strung with colorful pennants, folding counter, and club banner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "알록달록 삼각기 걸린 동아리 축제 캐노피 부스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fst-trk",
+      "name": "어닝 펼친 대학축제 타코·버거 푸드트럭",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "어닝 펼친 대학축제 타코·버거 푸드트럭 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Festive red-and-cream campus festival food truck with raised serving awning, menu board, and warm string lights.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "어닝 펼친 대학축제 타코·버거 푸드트럭"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fst-stg",
+      "name": "트러스·스피커 갖춘 축제 야외 밴드 소무대",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "트러스·스피커 갖춘 축제 야외 밴드 소무대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Raised wooden outdoor campus festival stage decked with front speakers, mic stand, and colorful backdrop banner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "트러스·스피커 갖춘 축제 야외 밴드 소무대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fst-gld",
+      "name": "전구·색종이 깃발 달린 축제 장식 기둥 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전구·색종이 깃발 달린 축제 장식 기둥 아치 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Festive campus walkway arch of twin wooden poles strung with glowing warm bulbs and pastel bunting flags.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "전구·색종이 깃발 달린 축제 장식 기둥 아치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fst-ctn",
+      "name": "분홍 솜사탕·팝콘 축제 간식 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "분홍 솜사탕·팝콘 축제 간식 수레 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Wheeled vintage-style festival snack cart housing a glass popcorn popper and fluffy pink cotton candy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "분홍 솜사탕·팝콘 축제 간식 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fst-gam",
+      "name": "경품 인형 진열된 축제 고리던지기 게임대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경품 인형 진열된 축제 고리던지기 게임대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Striped wooden campus festival booth lined with plush prizes, pegs, and colorful toss rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "경품 인형 진열된 축제 고리던지기 게임대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fst-bal",
+      "name": "형형색색 헬륨 풍선 묶음 축제 장식 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "형형색색 헬륨 풍선 묶음 축제 장식 기둥 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Cheerful vertical cluster of glossy red, yellow, cyan, and pink helium festival balloons on weighted base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "형형색색 헬륨 풍선 묶음 축제 장식 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fst-tbl",
+      "name": "빨간 체크 식탁보 덮인 축제 야외 피크닉 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 체크 식탁보 덮인 축제 야외 피크닉 테이블 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Wooden festival picnic table draped with red-and-white gingham cloth holding skewer plates and drinks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "빨간 체크 식탁보 덮인 축제 야외 피크닉 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fst-pht",
+      "name": "인생네컷 스타일 캠퍼스 축제 즉석 포토부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "인생네컷 스타일 캠퍼스 축제 즉석 포토부스 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Pastel-pink festival photo-sticker booth with curtain entry, heart neon sign, and sample photo strip board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "인생네컷 스타일 캠퍼스 축제 즉석 포토부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fst-cnf",
+      "name": "바닥에 흩뿌려진 형형색색 축제 색종이 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 흩뿌려진 형형색색 축제 색종이 조각 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat joyful scatter of multicolored festival paper confetti and streamers on campus pavement.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "바닥에 흩뿌려진 형형색색 축제 색종이 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-ter-umb",
+      "name": "크림색 대형 파라솔 덮인 야외 테라스 테이블",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "크림색 대형 파라솔 덮인 야외 테라스 테이블 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Round wooden outdoor campus terrace table shaded by a wide cream canvas patio umbrella with coffee cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "크림색 대형 파라솔 덮인 야외 테라스 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-dek",
+      "name": "계단식 야외 스터디 원목 계단 좌석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "계단식 야외 스터디 원목 계단 좌석 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Two-tier stepped cedar-wood outdoor campus amphitheater seating deck with built-in cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "계단식 야외 스터디 원목 계단 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-brg",
+      "name": "생태 연못 위 아치형 목재 보행 작은 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "생태 연못 위 아치형 목재 보행 작은 다리 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Gentle arched timber garden footbridge with slatted railings spanning a campus koi pond.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "생태 연못 위 아치형 목재 보행 작은 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-ltx",
+      "name": "연못 수면 위 분홍 연꽃·수련 잎 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연못 수면 위 분홍 연꽃·수련 잎 군락 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Cluster of notched green lily pads floating beside blooming pink campus pond lotus flowers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "연못 수면 위 분홍 연꽃·수련 잎 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-ter-dck",
+      "name": "연못가 청동 오리 조형물·먹이 안내판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연못가 청동 오리 조형물·먹이 안내판 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Cute pair of sculpted bronze campus ducks perched beside a small wooden ecology info sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "연못가 청동 오리 조형물·먹이 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-lnt",
+      "name": "잔디길 따라 세운 낮은 정원 볼라드 조명",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "잔디길 따라 세운 낮은 정원 볼라드 조명 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Low dark-bronze architectural campus garden path bollard light emitting a warm golden glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "잔디길 따라 세운 낮은 정원 볼라드 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-swg",
+      "name": "지붕 달린 캠퍼스 정원 2인용 원목 그네벤치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 캠퍼스 정원 2인용 원목 그네벤치 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Canopy-roofed cedar wooden garden porch swing bench suspended by steel chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "지붕 달린 캠퍼스 정원 2인용 원목 그네벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-hmk",
+      "name": "원목 프레임 야외 잔디 휴식용 패브릭 해먹",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 프레임 야외 잔디 휴식용 패브릭 해먹 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Curved laminated-wood freestanding hammock stand strung with a striped canvas sling.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "원목 프레임 야외 잔디 휴식용 패브릭 해먹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-fnt",
+      "name": "식수·반려동물 겸용 야외 석재 음수대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "식수·반려동물 겸용 야외 석재 음수대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Carved gray-stone outdoor park drinking fountain with brass spout and low basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "식수·반려동물 겸용 야외 석재 음수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-ter-stp",
+      "name": "잔디밭 위 불규칙 화강암 디딤돌 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잔디밭 위 불규칙 화강암 디딤돌 3개 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat trio of natural irregular gray granite garden stepping stones laid across lawn.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "잔디밭 위 불규칙 화강암 디딤돌 3개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w03-fac-wth",
+      "name": "백엽상·풍향계 갖춘 캠퍼스 기상 관측대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "백엽상·풍향계 갖춘 캠퍼스 기상 관측대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Classic white louvered wooden Stevenson screen weather station topped with spinning cup anemometer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "백엽상·풍향계 갖춘 캠퍼스 기상 관측대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-grh",
+      "name": "유리 지붕 소형 생물학과 식물 온실 포팅대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 지붕 소형 생물학과 식물 온실 포팅대 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Greenhouse cedar potting bench crowded with clay seedling pots, watering can, and labeled botanical trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "유리 지붕 소형 생물학과 식물 온실 포팅대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-dlv",
+      "name": "택배 상자 가득 실은 캠퍼스 무인 배송 로봇",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "택배 상자 가득 실은 캠퍼스 무인 배송 로봇 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Cute six-wheeled white-and-cyan autonomous campus delivery robot with flag mast and glowing sensor visor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "택배 상자 가득 실은 캠퍼스 무인 배송 로봇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-box",
+      "name": "캠퍼스 무인 택배 보관함 로커 뱅크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "캠퍼스 무인 택배 보관함 로커 뱅크 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Outdoor weatherproof amber-and-slate automated parcel pickup locker bank with touch keypad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "캠퍼스 무인 택배 보관함 로커 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-mow",
+      "name": "잔디 깎는 자주식 녹색 캠퍼스 잔디깎이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "잔디 깎는 자주식 녹색 캠퍼스 잔디깎이 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Compact ride-on green campus groundskeeping lawn mower with yellow seat and rear grass bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "잔디 깎는 자주식 녹색 캠퍼스 잔디깎이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-gen",
+      "name": "방음 하우징 캠퍼스 비상 발전기 유닛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방음 하우징 캠퍼스 비상 발전기 유닛 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Heavy steel olive-gray standby backup power generator cabinet with louver vents and exhaust stack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "방음 하우징 캠퍼스 비상 발전기 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-bar",
+      "name": "공사 구간 출입통제 노란 안전 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공사 구간 출입통제 노란 안전 바리케이드 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Interlocking yellow plastic campus maintenance safety barrier fence with striped warning sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "공사 구간 출입통제 노란 안전 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-lad",
+      "name": "시설관리용 접이식 알루미늄 A형 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시설관리용 접이식 알루미늄 A형 사다리 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Tall brushed aluminum A-frame maintenance stepladder with tool tray and yellow caution label.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "시설관리용 접이식 알루미늄 A형 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-hse",
+      "name": "바퀴형 조경용 호스 릴 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바퀴형 조경용 호스 릴 카트 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Rolling steel garden hose reel cart wound with coiled green watering hose and brass spray nozzle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "바퀴형 조경용 호스 릴 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w03-fac-mnh",
+      "name": "학교 문양 주철 원형 캠퍼스 맨홀 뚜껑",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "학교 문양 주철 원형 캠퍼스 맨홀 뚜껑 (현대 캠퍼스 · 현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스) — Flat round weathered cast-iron campus utility manhole cover embossed with geometric ring pattern.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc03_quad_plaza_transit_fest",
+        "현대",
+        "캠퍼스",
+        "중앙광장",
+        "수목",
+        "정문",
+        "셔틀버스",
+        "운동장",
+        "축제",
+        "부스",
+        "학교 문양 주철 원형 캠퍼스 맨홀 뚜껑"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

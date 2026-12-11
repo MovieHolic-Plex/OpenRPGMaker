@@ -1,0 +1,1685 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-modern-campus-mc01-mc03-2026-12-11 (280 Carbon Medium 1-pass modern_campus sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-pod.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-pod"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-brd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-brd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-chr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-chr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-prj.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-prj"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-scr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-scr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-cab.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-cab"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-clk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-clk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-spk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-spk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b01/pieces/mc-w01-lec-bin.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lec-bin"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-hud.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-hud"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-mic.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-mic"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-cab.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-cab"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-skl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-skl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-frg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-frg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-stl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-stl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-shw.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-shw"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-crt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-crt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b02/pieces/mc-w01-sci-prd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-sci-prd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-srv.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-srv"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-3dp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-3dp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-rob.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-rob"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-osc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-osc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-prt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-prt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-chr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-chr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-whb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-whb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-drn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-drn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b03/pieces/mc-w01-cmp-mat.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-cmp-mat"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-esl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-esl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-bst.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-bst"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-whl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-whl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-kln.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-kln"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-rck.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-rck"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-snk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-snk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-cab.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-cab"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-mnq.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-mnq"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b04/pieces/mc-w01-art-clr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-art-clr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-pno.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-pno"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-drm.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-drm"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-amp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-amp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-syn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-syn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-gtr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-gtr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-std.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-std"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-mic.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-mic"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-clo.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-clo"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-mix.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-mix"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b05/pieces/mc-w01-mus-pan.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-mus-pan"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-shf.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-shf"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-crq.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-crq"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-chk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-chk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-ksk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-crt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-crt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-drp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-drp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-mag.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-mag"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-gt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-gt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b06/pieces/mc-w01-lib-cph.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-lib-cph"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-cam.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-cam"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-lgt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-grn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-grn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-edt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-edt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-sgn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-rck.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-rck"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-chr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-chr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-clb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-clb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b07/pieces/mc-w01-med-mon.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-med-mon"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-bed.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-bed"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-cab.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-cab"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-scl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-scl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-eye.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-eye"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-str.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-str"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-aed.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-aed"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-scr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-scr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-snd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-snd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b08/pieces/mc-w01-inf-crt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-inf-crt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-trp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-trp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-shr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-shr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-cork.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-cork"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-wtr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-cof.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-cof"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-saf.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-saf"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-mail.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-mail"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b09/pieces/mc-w01-off-flg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-off-flg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-lkr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-lkr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-sho.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-sho"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-fnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-ext.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-ext"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-umb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-umb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-plt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-plt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-bnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-sgn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-vnd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/mc01_b10/pieces/mc-w01-hal-mat.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc01_academic_labs_studios/mc-w01-hal-mat"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-bnk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-dsk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-wdr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-frg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-frg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-lau.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-lau"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-sof.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-sof"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-bks.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-bks"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-fan.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-fan"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-box.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-box"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b01/pieces/mc-w02-drm-rug.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-drm-rug"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-wsh.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-wsh"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-dry.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-dry"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-irn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-irn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-kch.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-kch"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-tv.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-tv"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-gme.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-gme"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-ml.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-ml"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-drk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-drk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b02/pieces/mc-w02-lnd-rac.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-lnd-rac"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-srv.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-srv"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-ksk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-trp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-trp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-ret.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-ret"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-wtr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-mnu.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-mnu"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-sld.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-sld"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-chr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-chr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b03/pieces/mc-w02-caf-cnd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-caf-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-bar.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-bar"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-ref.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-ref"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-shf.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-shf"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-frz.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-frz"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-bkr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-bkr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-ram.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-ram"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-stl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-stl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-chk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-chk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b04/pieces/mc-w02-str-pos.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-str-pos"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-hop.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-hop"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-scb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-scb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-crt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-crt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-vlt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-vlt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-mat.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-mat"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-net.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-net"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-blc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-blc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-hrd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-hrd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-bnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b05/pieces/mc-w02-gym-mrk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-gym-mrk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-trd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-trd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-bnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-dmb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-dmb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-bik.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-bik"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-sqt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-sqt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-bag.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-bag"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-yog.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-yog"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-row.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-row"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-mir.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-mir"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b06/pieces/mc-w02-fit-mat.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-fit-mat"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-arc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-arc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-esp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-esp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-bns.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-bns"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-com.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-com"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-tea.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-tea"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-tel.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-tel"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-drk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-drk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-sew.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-sew"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b07/pieces/mc-w02-clb-wht.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-clb-wht"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-cur.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-cur"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-row.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-row"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-trs.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-trs"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-lct.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-lct"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-spk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-spk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-ctl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-ctl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-mon.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-mon"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-flw.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-flw"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-prp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-prp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b08/pieces/mc-w02-aud-flr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-aud-flr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-fnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-fnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-tnk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-ac.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-ac"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-vnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-vnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-sol.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-sol"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-bnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-grd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-grd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-ant.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-ant"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-dor.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-dor"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b09/pieces/mc-w02-rof-drn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-rof-drn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-blk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-blk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-chr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-chr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-rel.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-rel"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-kck.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-kck"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-clk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-clk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-lkr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-lkr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-shw.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-shw"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-dry.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-dry"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-rng.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-rng"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/mc02_b10/pieces/mc-w02-pol-mat.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc02_dorm_cafeteria_gym_club/mc-w02-pol-mat"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-fnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-st.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-st"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-map.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-map"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-bnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-lmp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-sun.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-sun"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-flg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-flg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-pgl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-pgl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-bin.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-bin"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b01/pieces/mc-w03-plz-med.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-plz-med"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-skr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-skr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-gnk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-gnk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-zel.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-zel"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-pin.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-pin"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-hdg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-hdg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-flw.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-flw"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-shb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-shb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-pot.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-pot"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-ptl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-ptl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b02/pieces/mc-w03-flr-lvf.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-flr-lvf"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-pil.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-pil"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-bth.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-bth"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-bar.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-bar"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-stn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-stn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-blrd.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-blrd"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-sgn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-cal.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-cal"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-fnc.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-fnc"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-mir.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-mir"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b03/pieces/mc-w03-gat-xwk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-gat-xwk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-bus.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-bus"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-stp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-stp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-bik.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-bik"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-sct.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-sct"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-car.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-car"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-chg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-chg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-mtr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-mtr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-pms.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-pms"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-sgn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b04/pieces/mc-w03-trn-prk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-trn-prk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-gol.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-gol"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-dug.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-dug"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-bar.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-bar"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-lgt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-lin.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-lin"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-con.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-con"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-ten.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-ten"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-spr.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-spr"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-rck.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-rck"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b05/pieces/mc-w03-fld-mrk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fld-mrk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-tnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-trk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-trk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-stg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-stg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-gld.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-gld"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-ctn.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-ctn"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-gam.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-gam"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-bal.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-bal"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-tbl.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-pht.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-pht"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b06/pieces/mc-w03-fst-cnf.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fst-cnf"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-umb.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-umb"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-dek.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-dek"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-brg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-brg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-ltx.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-ltx"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-dck.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-dck"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-lnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-swg.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-swg"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-hmk.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-hmk"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-fnt.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b07/pieces/mc-w03-ter-stp.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-ter-stp"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-wth.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-wth"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-grh.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-grh"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-dlv.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-dlv"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-box.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-box"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-mow.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-mow"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-gen.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-gen"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-bar.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-bar"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-lad.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-lad"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-hse.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-hse"
+    },
+    {
+      "png": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/mc03_b08/pieces/mc-w03-fac-mnh.png",
+      "kind": "other",
+      "chipset": "modern_campus",
+      "label": "modern_campus/world_objects/mc03_quad_plaza_transit_fest/mc-w03-fac-mnh"
+    }
+  ]
+}

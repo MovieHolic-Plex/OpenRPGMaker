@@ -1,0 +1,874 @@
+{
+  "code": "MC01",
+  "slug": "mc01_academic_labs_studios",
+  "nameKo": "현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "mc01_b01": {
+      "title": "대형 계단 강의실 교탁·칠판·학생 책상·프로젝터 (10)",
+      "items": [
+        {
+          "id": "mc-w01-lec-pod",
+          "nameKo": "마이크·모니터 내장 대강의실 강단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern oak and brushed-steel university lecture podium with gooseneck microphone, recessed monitor, and side laptop shelf."
+        },
+        {
+          "id": "mc-w01-lec-brd",
+          "nameKo": "슬라이딩 대형 녹색 칠판 보드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide classroom green chalkboard in aluminum frame with chalk tray, colored chalk sticks, and sliding rail.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-lec-dsk",
+          "nameKo": "2인용 계단식 강의실 장책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-seat tiered university lecture desk with light birch top, steel frame, and folded notebooks."
+        },
+        {
+          "id": "mc-w01-lec-chr",
+          "nameKo": "팔걸이 필기대 부착 강의실 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Campus lecture chair with cushioned navy seat and flip-up wooden tablet writing arm."
+        },
+        {
+          "id": "mc-w01-lec-prj",
+          "nameKo": "이동식 프로젝터·노트북 AV 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling steel audiovisual cart holding a digital projector, laptop, coiled HDMI cable, and power strip."
+        },
+        {
+          "id": "mc-w01-lec-scr",
+          "nameKo": "삼각대 대형 롤스크린 영사막",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Freestanding portable projection screen on tripod stand displaying a crisp academic bar chart."
+        },
+        {
+          "id": "mc-w01-lec-cab",
+          "nameKo": "교재·유인물 정리용 철제 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall light-gray steel classroom cabinet with open upper shelf holding stacked syllabi and binders."
+        },
+        {
+          "id": "mc-w01-lec-clk",
+          "nameKo": "대형 원형 교실 아날로그 벽시계",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Classic round white-faced campus wall clock with dark rim and crisp black hands.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-lec-spk",
+          "nameKo": "벽부착 강의실 PA 스피커",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Angled black wall-mounted classroom PA loudspeaker on steel bracket.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-lec-bin",
+          "nameKo": "종이·플라스틱 2구 분리수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dual-compartment indoor campus recycling bin labeled with blue paper and green plastic lids."
+        }
+      ]
+    },
+    "mc01_b02": {
+      "title": "화학·생물 실험실 실험대·현미경·시약장·흄후드 (10)",
+      "items": [
+        {
+          "id": "mc-w01-sci-tbl",
+          "nameKo": "내산성 흑석 상판 과학 실험대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark-slate chemical lab workbench with brass gas valves, stainless sink basin, and test-tube rack."
+        },
+        {
+          "id": "mc-w01-sci-hud",
+          "nameKo": "유리 새시 배기 흄후드 챔버",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Laboratory fume hood cabinet with clear sliding sash window, glowing interior light, and boiling flasks."
+        },
+        {
+          "id": "mc-w01-sci-mic",
+          "nameKo": "쌍안 광학 현미경·슬라이드 세트",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Detailed white-and-steel binocular laboratory microscope beside a tray of glass specimen slides."
+        },
+        {
+          "id": "mc-w01-sci-cab",
+          "nameKo": "잠금 유리문 시약병 보관장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Glass-front steel chemical storage cabinet lined with amber, cobalt, and emerald reagent bottles."
+        },
+        {
+          "id": "mc-w01-sci-skl",
+          "nameKo": "스탠드 부착 인체 해부 골격 모형",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Articulated classroom human skeleton anatomical model hanging from a wheeled chrome stand."
+        },
+        {
+          "id": "mc-w01-sci-frg",
+          "nameKo": "배양 샘플 저온 연구용 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "White upright laboratory specimen refrigerator with digital temperature readout and biohazard sticker."
+        },
+        {
+          "id": "mc-w01-sci-stl",
+          "nameKo": "높이조절 회전 과학실 원형 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Round chrome-legged laboratory stool with dark slate padded swivel seat."
+        },
+        {
+          "id": "mc-w01-sci-shw",
+          "nameKo": "비상 세안·샤워 안전 스테이션",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow emergency lab eye-wash bowl and overhead pull-handle safety shower pipe."
+        },
+        {
+          "id": "mc-w01-sci-crt",
+          "nameKo": "유리 플라스크·비커 운반 실험카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier stainless lab utility cart carrying Erlenmeyer flasks, graduated cylinders, and safety goggles."
+        },
+        {
+          "id": "mc-w01-sci-prd",
+          "nameKo": "벽걸이 컬러 원소 주기율표 차트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large laminated periodic table of elements wall chart with color-coded element blocks.",
+          "hang": true
+        }
+      ]
+    },
+    "mc01_b03": {
+      "title": "컴퓨터·로봇공학실 워크스테이션·3D프린터·서버랙 (10)",
+      "items": [
+        {
+          "id": "mc-w01-cmp-dsk",
+          "nameKo": "듀얼 모니터 코딩 워크스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern computer-lab desk with dual dark-bezel monitors showing code, mechanical keyboard, and tower PC."
+        },
+        {
+          "id": "mc-w01-cmp-srv",
+          "nameKo": "LED 점멸 캠퍼스 실습 서버랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall perforated dark-slate 19-inch server cabinet rack with glowing green and cyan status LEDs."
+        },
+        {
+          "id": "mc-w01-cmp-3dp",
+          "nameKo": "아크릴 하우징 대형 3D 프린터",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Enclosed desktop 3D printer on bench with orange filament spool and glowing print bed."
+        },
+        {
+          "id": "mc-w01-cmp-rob",
+          "nameKo": "다관절 교육용 로봇암 테스트벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Engineering workbench mounted with a yellow-and-steel articulated robotic arm and calibration grid."
+        },
+        {
+          "id": "mc-w01-cmp-osc",
+          "nameKo": "오실로스코프·납땜 전자회로 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Electronics bench fitted with oscilloscope glowing green wave, soldering iron station, and breadboards."
+        },
+        {
+          "id": "mc-w01-cmp-prt",
+          "nameKo": "대형 다기능 캠퍼스 레이저 복합기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Office-grade campus multifunction laser printer and copier with stacked white A4 paper trays."
+        },
+        {
+          "id": "mc-w01-cmp-chr",
+          "nameKo": "메쉬 등받이 바퀴형 공학실 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ergonomic black-mesh rolling task chair with five-star caster base."
+        },
+        {
+          "id": "mc-w01-cmp-whb",
+          "nameKo": "플로우차트 그려진 이동식 화이트보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Freestanding rolling white dry-erase board covered in colorful algorithm boxes and marker tray."
+        },
+        {
+          "id": "mc-w01-cmp-drn",
+          "nameKo": "쿼드콥터 드론 정비·충전 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel workshop rack holding a four-rotor campus research drone, spare propellers, and LiPo charger."
+        },
+        {
+          "id": "mc-w01-cmp-mat",
+          "nameKo": "정전기 방지 파란 고무 바닥매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat blue anti-static ESD rubber floor mat with yellow hazard edge trim for computer lab.",
+          "decal": true
+        }
+      ]
+    },
+    "mc01_b04": {
+      "title": "미술·조소·도예실 이젤·석고상·물레·가마 (10)",
+      "items": [
+        {
+          "id": "mc-w01-art-esl",
+          "nameKo": "풍경 캔버스 거치 목재 A형 이젤",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall studio wooden A-frame easel holding a half-painted landscape canvas and hanging palette."
+        },
+        {
+          "id": "mc-w01-art-bst",
+          "nameKo": "좌대 위 고전 아그리파 석고 흉상",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White plaster classical Greco-Roman bust resting on a square wooden studio plinth."
+        },
+        {
+          "id": "mc-w01-art-tbl",
+          "nameKo": "물감 얼룩 대형 미술 제도 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide paint-splattered drafting table scattered with sketchpads, brush jars, and gouache tubes."
+        },
+        {
+          "id": "mc-w01-art-whl",
+          "nameKo": "점토 그릇 빚는 전동 도예 물레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Electric pottery wheel basin with wet terracotta clay vase spinning on wheelhead and splash pan."
+        },
+        {
+          "id": "mc-w01-art-kln",
+          "nameKo": "내화벽돌 뚜껑 소형 도예 전기가마",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Top-loading cylindrical ceramic studio electric kiln wrapped in stainless steel bands with controller box."
+        },
+        {
+          "id": "mc-w01-art-rck",
+          "nameKo": "수채화 건조용 다단 철망 건조대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Multi-tier steel wire art drying rack filled with colorful student watercolor sheets."
+        },
+        {
+          "id": "mc-w01-art-snk",
+          "nameKo": "물감 씻는 대형 미술실 깊은 개수대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep ceramic utility sink counter stained with colorful paint splatters, tall gooseneck faucet, and sponges."
+        },
+        {
+          "id": "mc-w01-art-cab",
+          "nameKo": "대형 도화지 수평 지류 보관 서랍장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide flat-file wooden map and drawing chest with shallow brass-pull drawers."
+        },
+        {
+          "id": "mc-w01-art-mnq",
+          "nameKo": "목재 관절 인체 데생 마네킹 선반",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small studio side pedestal holding a jointed wooden artist mannequin and terracotta fruit still-life."
+        },
+        {
+          "id": "mc-w01-art-clr",
+          "nameKo": "화사한 색채 물감 튄 캔버스 드롭클로스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat paint-splattered canvas studio floor drop cloth with vibrant red, yellow, and cyan drips.",
+          "decal": true
+        }
+      ]
+    },
+    "mc01_b05": {
+      "title": "음악·밴드 합주실 그랜드피아노·드럼·앰프·악보대 (10)",
+      "items": [
+        {
+          "id": "mc-w01-mus-pno",
+          "nameKo": "뚜껑 열린 유광 흑단 그랜드피아노",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Glossy charcoal-ebony baby grand piano with propped lid, brass pedals, and ivory keys."
+        },
+        {
+          "id": "mc-w01-mus-drm",
+          "nameKo": "풀세트 5기통 밴드 드럼 키트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Five-piece rock drum kit with crimson bass drum, snare, toms, and gleaming brass cymbals."
+        },
+        {
+          "id": "mc-w01-mus-amp",
+          "nameKo": "트윈 스피커 기타 진공관 스택앰프",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked black guitar tube amplifier head and twin-speaker cabinet with gold control panel."
+        },
+        {
+          "id": "mc-w01-mus-syn",
+          "nameKo": "X자 스탠드 88건반 신디사이저",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Electronic 88-key music synthesizer keyboard mounted on black steel X-stand with sheet music."
+        },
+        {
+          "id": "mc-w01-mus-gtr",
+          "nameKo": "일렉·통기타 3대 목재 스탠드 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Multi-guitar wooden floor rack holding a sunburst acoustic, red electric, and blue bass guitar."
+        },
+        {
+          "id": "mc-w01-mus-std",
+          "nameKo": "오케스트라 악보 올려진 철제 보면대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Black steel tripod music stand holding open orchestral sheet music pages."
+        },
+        {
+          "id": "mc-w01-mus-mic",
+          "nameKo": "팝필터 장착 보컬 스튜디오 마이크",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall boom microphone stand with condenser studio mic and round mesh pop filter."
+        },
+        {
+          "id": "mc-w01-mus-clo",
+          "nameKo": "목재 거치대 위 클래식 첼로·활",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished amber wooden cello resting upright in a padded floor stand with bow."
+        },
+        {
+          "id": "mc-w01-mus-mix",
+          "nameKo": "페이더·노브 가득한 합주실 믹싱 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Audio mixing desk console packed with slider faders, glowing level meters, and coiled headphones."
+        },
+        {
+          "id": "mc-w01-mus-pan",
+          "nameKo": "벽부착 피라미드 흡음 어쿠스틱 패널",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted acoustic sound-dampening foam panel grid in charcoal and burgundy squares.",
+          "hang": true
+        }
+      ]
+    },
+    "mc01_b06": {
+      "title": "중앙 도서관 서가·열람책상·대출데스크·검색키오스크 (10)",
+      "items": [
+        {
+          "id": "mc-w01-lib-shf",
+          "nameKo": "원목 양면 5단 도서관 대형 서가",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall double-sided oak university library bookshelf packed with color-coded hardcover volumes and shelf labels."
+        },
+        {
+          "id": "mc-w01-lib-dsk",
+          "nameKo": "초록 뱅커스 램프 4인 열람 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long solid-oak library reading table with twin emerald-shade banker lamps and stacked textbooks."
+        },
+        {
+          "id": "mc-w01-lib-crq",
+          "nameKo": "칸막이·조명 내장 1인 집중 열람실",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Private wooden library study carrel booth with high side dividers, desk lamp, and open laptop."
+        },
+        {
+          "id": "mc-w01-lib-chk",
+          "nameKo": "바코드 스캐너 도서 대출·반납 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved oak library circulation counter with computer terminal, barcode scanner, and returned book stacks."
+        },
+        {
+          "id": "mc-w01-lib-ksk",
+          "nameKo": "터치스크린 도서 검색 키오스크",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing library OPAC catalog search kiosk with glowing angled screen and slim steel pedestal."
+        },
+        {
+          "id": "mc-w01-lib-crt",
+          "nameKo": "반납 도서 가득 실은 북트럭 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slanted two-tier steel library book truck loaded with colorful hardcover books for reshelving."
+        },
+        {
+          "id": "mc-w01-lib-drp",
+          "nameKo": "도서관 입구 무인 도서 반납함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy navy-steel self-service book return drop box with hooded slot and book icon sign."
+        },
+        {
+          "id": "mc-w01-lib-mag",
+          "nameKo": "경사형 정기간행물·학술지 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sloped oak periodical display rack showing colorful magazine and academic journal covers."
+        },
+        {
+          "id": "mc-w01-lib-gt",
+          "nameKo": "도난방지 도서관 출입구 보안 게이트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of sleek acrylic-and-steel RFID library security sensor gates flanking an entry aisle."
+        },
+        {
+          "id": "mc-w01-lib-cph",
+          "nameKo": "고급 도서관 열람실 직조 러그 매트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat muted navy-and-cream woven library reading room floor runner rug with geometric border.",
+          "decal": true
+        }
+      ]
+    },
+    "mc01_b07": {
+      "title": "교내 방송국·동아리 미디어실 카메라·편집데스크 (10)",
+      "items": [
+        {
+          "id": "mc-w01-med-dsk",
+          "nameKo": "방송국 라디오 DJ 온에어 콘솔 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Campus radio broadcast desk with twin articulated mic arms, soundboard sliders, and glowing ON-AIR light."
+        },
+        {
+          "id": "mc-w01-med-cam",
+          "nameKo": "삼각대 거치 스튜디오 방송용 카메라",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy studio broadcast video camera with teleprompter hood mounted on sturdy dolly tripod."
+        },
+        {
+          "id": "mc-w01-med-lgt",
+          "nameKo": "소프트박스 스튜디오 삼각대 조명",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall photography studio softbox continuous LED light mounted on telescoping stand."
+        },
+        {
+          "id": "mc-w01-med-grn",
+          "nameKo": "스탠드 거치 크로마키 초록 배경막",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Wide bright-green studio chroma-key backdrop cloth stretched taut across an aluminum crossbar frame."
+        },
+        {
+          "id": "mc-w01-med-edt",
+          "nameKo": "트리플 모니터 영상 편집 워크스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Video editing desk with three monitors showing color timelines, studio speakers, and jog-wheel controller."
+        },
+        {
+          "id": "mc-w01-med-sgn",
+          "nameKo": "붉게 점등된 방송실 ON AIR 네온사인",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Glowing crimson illuminated ON AIR broadcast warning sign box mounted above studio door.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-med-rck",
+          "nameKo": "비디오 테이프·렌즈 장비 보관 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Lockable glass-door media equipment cabinet storing camera lenses, boom poles, and hard cases."
+        },
+        {
+          "id": "mc-w01-med-chr",
+          "nameKo": "접이식 캔버스 감독용 디렉터 체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic wooden folding film director chair with taut dark-canvas back and seat."
+        },
+        {
+          "id": "mc-w01-med-clb",
+          "nameKo": "슬레이트·헤드폰 놓인 미디어 사이드테이블",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Small rolling media prop table topped with a black-and-white film clapperboard and studio headphones."
+        },
+        {
+          "id": "mc-w01-med-mon",
+          "nameKo": "벽부착 4분할 방송국 멀티뷰 모니터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted broadcast control-room monitor displaying four live campus camera feeds.",
+          "hang": true
+        }
+      ]
+    },
+    "mc01_b08": {
+      "title": "교내 보건실·양호실 침대·커튼·약품장·체중계 (10)",
+      "items": [
+        {
+          "id": "mc-w01-inf-bed",
+          "nameKo": "흰 시트·파란 담요 보건실 안정 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Clean metal-frame school infirmary cot with crisp white sheets, plump pillow, and folded sky-blue blanket."
+        },
+        {
+          "id": "mc-w01-inf-cab",
+          "nameKo": "적십자 마크 유리문 보건실 의약품장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "White enamel medical supply cabinet with red cross emblem on glass doors showing bandage boxes and bottles."
+        },
+        {
+          "id": "mc-w01-inf-scl",
+          "nameKo": "신장계 일체형 보건실 체중계",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic white medical standing scale with vertical aluminum height measuring rod."
+        },
+        {
+          "id": "mc-w01-inf-eye",
+          "nameKo": "벽부착 조명식 시력검사표 라이트박스",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated wall-mounted eye-exam Snellen vision chart lightbox.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-inf-dsk",
+          "nameKo": "청진기·차트 놓인 보건교사 상담 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white nurse office desk with stethoscope, health log binder, thermometer jar, and monitor."
+        },
+        {
+          "id": "mc-w01-inf-str",
+          "nameKo": "접이식 바퀴형 응급 들것 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Foldable aluminum emergency medical gurney stretcher with navy vinyl mattress and safety rails."
+        },
+        {
+          "id": "mc-w01-inf-aed",
+          "nameKo": "벽부착 응급 자동심장충격기 AED 함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-visibility wall-mounted green-and-white AED defibrillator emergency cabinet with heart icon.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-inf-scr",
+          "nameKo": "3단 접이식 민트색 보건실 프라이버시 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Three-panel folding aluminum medical privacy screen with pale mint-green washable fabric."
+        },
+        {
+          "id": "mc-w01-inf-snd",
+          "nameKo": "바퀴형 링거 수액 거치대 폴",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stainless steel rolling IV drip stand with clear saline bag hanging from top hook."
+        },
+        {
+          "id": "mc-w01-inf-crt",
+          "nameKo": "소독약·붕대 적재 이동식 드레싱 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling stainless steel medical dressing cart holding antiseptic bottles, gauze rolls, and steel kidney tray."
+        }
+      ]
+    },
+    "mc01_b09": {
+      "title": "교무실·학생회실 회의테이블·복사기·사물함·트로피장 (10)",
+      "items": [
+        {
+          "id": "mc-w01-off-tbl",
+          "nameKo": "학생회 임원 대형 타원 회의 테이블",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Large polished-oak student council conference table with notebooks, water pitchers, and gavel."
+        },
+        {
+          "id": "mc-w01-off-dsk",
+          "nameKo": "서류함·모니터 갖춘 교무실 교사 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Standard gray-and-birch faculty office desk stacked with graded exam papers, inbox tray, and PC."
+        },
+        {
+          "id": "mc-w01-off-trp",
+          "nameKo": "금빛 우승컵 전시 유리 트로피 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Illuminated oak-and-glass hallway trophy display case packed with gold cups, plaques, and pennants."
+        },
+        {
+          "id": "mc-w01-off-shr",
+          "nameKo": "문서 파쇄기·철제 서류 캐비닛 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Office paper shredder standing next to a four-drawer steel vertical filing cabinet."
+        },
+        {
+          "id": "mc-w01-off-cork",
+          "nameKo": "동아리 포스터 가득한 코르크 게시판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide framed cork campus bulletin board densely pinned with colorful club flyers and event notices.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-off-wtr",
+          "nameKo": "냉온수 겸용 교무실 생수 정수기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White upright office hot-and-cold water dispenser topped with an inverted clear blue water jug."
+        },
+        {
+          "id": "mc-w01-off-cof",
+          "nameKo": "교직원 휴게용 에스프레소 커피머신대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small breakroom wooden counter topped with a stainless coffee brewer, mug rack, and sugar caddy."
+        },
+        {
+          "id": "mc-w01-off-saf",
+          "nameKo": "중요 서류 보관용 다이얼 철제 금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark-gray steel administrative office floor safe with chrome combination dial and handle."
+        },
+        {
+          "id": "mc-w01-off-mail",
+          "nameKo": "학과별 우편함·교수 메일슬롯 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Grid of wooden faculty mailbox cubbies stuffed with envelopes, notices, and colored folders."
+        },
+        {
+          "id": "mc-w01-off-flg",
+          "nameKo": "교기·국기 나란히 세운 원목 깃대 세트",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pair of indoor ceremonial wooden flagpoles with brass finials draping navy campus crest banner and pennant."
+        }
+      ]
+    },
+    "mc01_b10": {
+      "title": "복도 로커·신발장·음수대·화분·게시 스탠드 (10)",
+      "items": [
+        {
+          "id": "mc-w01-hal-lkr",
+          "nameKo": "6칸 파스텔 블루 학생 복도 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bank of six tall sky-blue steel school hallway lockers with louvered vents and padlocks."
+        },
+        {
+          "id": "mc-w01-hal-sho",
+          "nameKo": "현관 목재 다칸 실내화 신발장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low birch-wood school entryway shoe cubby cabinet neatly holding rows of white indoor slippers."
+        },
+        {
+          "id": "mc-w01-hal-fnt",
+          "nameKo": "스테인리스 벽부착 복도 냉수 음수대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brushed stainless steel hallway drinking fountain with twin bubbler spouts and backsplash."
+        },
+        {
+          "id": "mc-w01-hal-ext",
+          "nameKo": "붉은 소화기·유리창 옥내소화전 함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Recessed crimson steel fire hydrant and extinguisher cabinet mounted on school corridor wall.",
+          "hang": true
+        },
+        {
+          "id": "mc-w01-hal-umb",
+          "nameKo": "우산 꽂힌 현관 철제 우산꽂이 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Grid-frame hallway umbrella stand filled with colorful folded and long umbrellas."
+        },
+        {
+          "id": "mc-w01-hal-plt",
+          "nameKo": "도자기 화분 대형 고무나무 관엽식물",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall indoor rubber-leaf ficus potted plant in a glazed cream ceramic planter for hallways."
+        },
+        {
+          "id": "mc-w01-hal-bnc",
+          "nameKo": "원목·철제 프레임 복도 대기 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean modern oak-slat hallway waiting bench on dark steel legs."
+        },
+        {
+          "id": "mc-w01-hal-sgn",
+          "nameKo": "A자형 학사일정·축제 안내 입간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden A-frame corridor easel sign displaying a colorful campus festival poster."
+        },
+        {
+          "id": "mc-w01-hal-vnd",
+          "nameKo": "음료·캔커피 캠퍼스 복도 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Illuminated modern campus beverage vending machine stocked with colorful drink cans and coin slot."
+        },
+        {
+          "id": "mc-w01-hal-mat",
+          "nameKo": "학교 문장 직조 현관 대형 발판매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat ribbed charcoal entrance doormat woven with a crisp gold campus crest border.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
