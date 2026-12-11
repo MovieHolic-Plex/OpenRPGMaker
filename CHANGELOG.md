@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.590.0 — 2026-12-11
+
+### 주요 변경
+
+- **murim-wuxia** — add 300 3/4 objects MU01-MU03 via object-gen-v2 (183 -> 483) (#5881) (`86cbc2f`)
+
+### 기능
+
+- **murim-wuxia** — add 300 3/4 objects MU01-MU03 via object-gen-v2 (183 -> 483) (#5881) (`86cbc2f`)
+
 ## 0.589.0 — 2026-12-11
 
 ### 주요 변경
