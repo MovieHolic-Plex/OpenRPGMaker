@@ -6,6 +6,23 @@
 
 <!-- releases -->
 
+## 0.592.0 — 2026-12-11
+
+### 주요 변경
+
+- **assets,tileset** — retire 1,650 pre-fable objects & bake 1,060 Carbon Medium gold-v2 remakes (#5870) (`1fea99d`)
+- **occult-zombie** — add 300 3/4 objects OZ01-OZ03 via object-gen-v2 (175 -> 475) (#5882) (`24b6f63`)
+- **ci** — cap bake:demos workers by cgroup v2 limits and serialize demo_bake after build in ci-fast (#5885) (`d0d5bba`)
+
+### 기능
+
+- **assets,tileset** — retire 1,650 pre-fable objects & bake 1,060 Carbon Medium gold-v2 remakes (#5870) (`1fea99d`)
+- **occult-zombie** — add 300 3/4 objects OZ01-OZ03 via object-gen-v2 (175 -> 475) (#5882) (`24b6f63`)
+
+### 수정
+
+- **ci** — cap bake:demos workers by cgroup v2 limits and serialize demo_bake after build in ci-fast (#5885) (`d0d5bba`)
+
 ## 0.591.0 — 2026-12-11
 
 ### 주요 변경
