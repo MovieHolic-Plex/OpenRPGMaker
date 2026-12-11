@@ -1,0 +1,34 @@
+{
+  "world": "sky_island",
+  "dry": false,
+  "categories": [
+    "si01_airship_dock_skyport",
+    "si02_celeste_sanctuary_ruins",
+    "si03_aether_flora_cloud_wild",
+    "si04_sky_citadel_alchemy"
+  ],
+  "gate": {
+    "bundle_open": 330,
+    "owner_waiver": {
+      "batch": "owner-world-obj-sky-island-si01-si04-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 330
+    }
+  },
+  "kits_before": 284,
+  "kits_after": 614,
+  "kits_added": 330,
+  "tileGroups_added": 4,
+  "tiles_before": 3607,
+  "tiles_after": 6229,
+  "cells_baked": 2622,
+  "sheet_size_before": [
+    768,
+    1216
+  ],
+  "sheet_size_after": [
+    768,
+    2080
+  ],
+  "prior_tiles_changed": 0
+}

@@ -1,0 +1,4776 @@
+{
+  "packId": "world-obj-sky-island-si02",
+  "title": "하늘섬 SI02 — 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 하늘섬 RPG objects (백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적, 100 sprites)",
+  "description": "하늘섬 SI02 (백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sky_island",
+    "하늘섬",
+    "si02",
+    "3/4",
+    "object-gen-v2",
+    "백대리석",
+    "천공",
+    "신전",
+    "태양석",
+    "천문대",
+    "날개",
+    "석상"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "si-w02-tmp-col",
+      "name": "황금 주두 백대리석 신전 기둥",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "황금 주두 백대리석 신전 기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall fluted white-marble Corinthian temple pillar inlaid with gilded wing motifs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 주두 백대리석 신전 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-arc",
+      "name": "태양 문양 백대리석 신전 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "태양 문양 백대리석 신전 관문 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Monumental white-marble temple portal archway crowned with a radiant golden sunburst keystone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "태양 문양 백대리석 신전 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-str",
+      "name": "황금 테두리 백대리석 신전 계단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 테두리 백대리석 신전 계단 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Broad white-marble sanctuary steps accented with gold inlay strips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 테두리 백대리석 신전 계단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-tmp-rln",
+      "name": "날개 부조 대리석 신전 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "날개 부조 대리석 신전 난간 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Ornate white-marble sanctuary parapet carved with relief feathers and azure crystal finials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "날개 부조 대리석 신전 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-dor",
+      "name": "청금 상감 천공 신전 이중문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청금 상감 천공 신전 이중문 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Towering cream-marble and gold-inlaid temple double doors glowing softly along the seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "청금 상감 천공 신전 이중문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-brz",
+      "name": "신전 입구 황금 성화 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신전 입구 황금 성화 화로 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tripod gilded-brass sanctuary brazier atop marble pedestal burning pure golden-white flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "신전 입구 황금 성화 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-pil",
+      "name": "에테르 띠 감긴 신전 짧은 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 띠 감긴 신전 짧은 기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Medium fluted white-marble plinth column encircled by a glowing cyan aether band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "에테르 띠 감긴 신전 짧은 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-wll",
+      "name": "태양·달 부조 신전 대리석 벽판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양·달 부조 신전 대리석 벽판 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Carved white-marble wall bas-relief depicting twin winged sun and crescent moon.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "태양·달 부조 신전 대리석 벽판"
+      ],
+      "block": []
+    },
+    {
+      "id": "si-w02-tmp-ped",
+      "name": "황금 테두리 대리석 성물 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 테두리 대리석 성물 받침대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Octagonal white-marble sanctuary display pedestal cushioned with azure velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 테두리 대리석 성물 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-tmp-can",
+      "name": "사각 기둥 천공 신전 소형 정자",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사각 기둥 천공 신전 소형 정자 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Open four-column white-marble temple pavilion topped with azure-and-gold domed roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "사각 기둥 천공 신전 소형 정자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-ang",
+      "name": "양날개 펼친 천공 천사 대리석상",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "양날개 펼친 천공 천사 대리석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Majestic white-marble winged seraph statue raising a glowing cyan crystal star above plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "양날개 펼친 천공 천사 대리석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-grf",
+      "name": "웅크린 황금날개 그리핀 석상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "웅크린 황금날개 그리핀 석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Noble white-marble griffin guardian statue with gilded wingtips and proud beak.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "웅크린 황금날개 그리핀 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-peg",
+      "name": "도약하는 천공 페가수스 석상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "도약하는 천공 페가수스 석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Sculpted rearing winged horse statue in luminous white marble atop cloud-carved plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "도약하는 천공 페가수스 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-knt",
+      "name": "창 든 천공 수호기사 대리석상",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "창 든 천공 수호기사 대리석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall armored celestial knight marble statue holding a gilded winged spear and shield.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "창 든 천공 수호기사 대리석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-owl",
+      "name": "지혜의 천공 올빼미 대리석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지혜의 천공 올빼미 대리석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Serene perched marble owl statue wearing a subtle golden star-crown on fluted column.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "지혜의 천공 올빼미 대리석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-phx",
+      "name": "태양 불사조 황금·대리석 석상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태양 불사조 황금·대리석 석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Rising phoenix sculpture crafted from white marble and gleaming golden feather crests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "태양 불사조 황금·대리석 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-hrp",
+      "name": "하프 연주하는 천공 무녀 석상",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "하프 연주하는 천공 무녀 석상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Graceful draped white-marble muse statue cradling a gilded celestial lyre.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "하프 연주하는 천공 무녀 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-wng",
+      "name": "쌍둥이 날개 조각 성소 기념비",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쌍둥이 날개 조각 성소 기념비 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Paired curving white-marble angel wings framing a glowing floating teal orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "쌍둥이 날개 조각 성소 기념비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-drg",
+      "name": "구름 감긴 백룡 대리석 기둥상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "구름 감긴 백룡 대리석 기둥상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slender sky-dragon coiled elegantly around a fluted white-marble obelisk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "구름 감긴 백룡 대리석 기둥상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-stt-bst",
+      "name": "고대 천공 현자 대리석 흉상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고대 천공 현자 대리석 흉상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Laurel-crowned sage bust in crisp white marble atop a gold-trimmed column.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "고대 천공 현자 대리석 흉상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-tel",
+      "name": "황동·대리석 대형 천공 망원경",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황동·대리석 대형 천공 망원경 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Grand brass astronomical refractor mounted on a geared white-marble observatory pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황동·대리석 대형 천공 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-orr",
+      "name": "공중 회전 황금 천체 모형기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공중 회전 황금 천체 모형기 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Ornate gilded brass planetary orrery orbiting glowing cyan and gold spheres.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "공중 회전 황금 천체 모형기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-ast",
+      "name": "거대 부유 태양석 아스트롤라베",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 부유 태양석 아스트롤라베 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Interlocking golden astronomical rings hovering around a luminous sunstone core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "거대 부유 태양석 아스트롤라베"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-sun",
+      "name": "백대리석·황금 대형 해시계",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "백대리석·황금 대형 해시계 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Wide circular white-marble plaza sundial inlaid with gold Roman rays and pierced brass gnomon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "백대리석·황금 대형 해시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-chr",
+      "name": "성좌 기록 천문 관측 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성좌 기록 천문 관측 책상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Curved mahogany observatory desk cluttered with star charts, brass sextant, and lens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "성좌 기록 천문 관측 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-dom",
+      "name": "소형 천문대 황동 관측 돔",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "소형 천문대 황동 관측 돔 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slotted azure-and-brass miniature celestial observatory dome perched on marble base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "소형 천문대 황동 관측 돔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-prs",
+      "name": "별빛 분광 수정 프리즘 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 분광 수정 프리즘 탁자 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Marble optical bench aligning a faceted crystal prism refracting cyan and gold beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "별빛 분광 수정 프리즘 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-glb",
+      "name": "천구 별자리 황동 거대 구체의",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천구 별자리 황동 거대 구체의 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Engraved deep-navy celestial star globe ringed by graduated brass meridian circles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천구 별자리 황동 거대 구체의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-clk",
+      "name": "천문 위상 표시 대형 천공 시계",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "천문 위상 표시 대형 천공 시계 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall ornate astronomical clock pillar showing golden sun and silver moon phases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천문 위상 표시 대형 천공 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-ast-lns",
+      "name": "예비 연마 수정 렌즈 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "예비 연마 수정 렌즈 거치대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Padded wooden observatory stand holding gleaming circular cyan-tinted optical glass lenses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "예비 연마 수정 렌즈 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-spr",
+      "name": "공중 부유 거대 에테르 첨탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "공중 부유 거대 에테르 첨탑 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Monumental double-pointed luminous cyan crystal obelisk levitating above a carved marble base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "공중 부유 거대 에테르 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-alt",
+      "name": "부유 고리 회전 에테르 제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 고리 회전 에테르 제단 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — White-marble sanctuary altar crowned by slowly hovering golden rings and a bright teal gem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "부유 고리 회전 에테르 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-rel",
+      "name": "광선 굴절 에테르 중계 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "광선 굴절 에테르 중계 기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slender marble-and-gold pylon cradling a floating diamond prism beaming pale light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "광선 굴절 에테르 중계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-clt",
+      "name": "하늘빛 발광 에테르 수정 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘빛 발광 에테르 수정 군락 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Radiant cluster of sky-cyan and white prismatic crystals erupting from mossy white stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "하늘빛 발광 에테르 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-gtw",
+      "name": "고대 천공 순간이동 고리 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 천공 순간이동 고리 관문 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Circular white-marble and gold portal ring filled with a swirling translucent sky-blue veil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "고대 천공 순간이동 고리 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-orb",
+      "name": "부유 에테르 구체 석조 받침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 에테르 구체 석조 받침대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Four-clawed gilded marble pedestal suspending a bright swirling azure energy sphere.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "부유 에테르 구체 석조 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-anc",
+      "name": "부유섬 고정 거대 에테르 닻석",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "부유섬 고정 거대 에테르 닻석 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Massive rune-banded marble anchor monolith pulsing with teal levitation veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "부유섬 고정 거대 에테르 닻석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-bwl",
+      "name": "에테르 이슬 모으는 수정 성배",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 이슬 모으는 수정 성배 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Fluted white-marble chalice overflowing with luminous sparkling sky-blue mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "에테르 이슬 모으는 수정 성배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-stf",
+      "name": "태양석 지팡이 봉안 대리석대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "태양석 지팡이 봉안 대리석대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Ornate sanctuary stand holding a radiant gilded staff topped with a cyan crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "태양석 지팡이 봉안 대리석대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-aet-chm",
+      "name": "공중 부유 작은 룬 돌고리 3종",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공중 부유 작은 룬 돌고리 3종 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Three small carved white-marble rune stones hovering in staggered vertical harmony.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "공중 부유 작은 룬 돌고리 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-shf",
+      "name": "백대리석 아치 천공 대형 서가",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "백대리석 아치 천공 대형 서가 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall arched white-and-cedar sanctuary bookcase packed with azure, cream, and gold-spined tomes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "백대리석 아치 천공 대형 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-lct",
+      "name": "날개 조각 황금 성전 독서대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 조각 황금 성전 독서대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Gilded wing-shaped lectern supporting an open illuminated celestial codex.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "날개 조각 황금 성전 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-flt",
+      "name": "공중 부유 빛나는 고대 마도서",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공중 부유 빛나는 고대 마도서 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Small marble pedestal with an open golden-paged tome floating above glowing teal sparkles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "공중 부유 빛나는 고대 마도서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-scr",
+      "name": "천공 두루마리 원통 보관 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천공 두루마리 원통 보관 선반 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Honeycomb cedar-and-brass scroll rack stuffed with ribbon-tied azure parchment tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천공 두루마리 원통 보관 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-tbl",
+      "name": "도서관 열람용 백대리석 장탁",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 열람용 백대리석 장탁 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Elegant marble-topped library table set with stacked codices, quill stand, and brass lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "도서관 열람용 백대리석 장탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-lad",
+      "name": "서가 이동용 황동 바퀴 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "서가 이동용 황동 바퀴 사다리 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slim polished cedar library rolling ladder fitted with gleaming brass rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "서가 이동용 황동 바퀴 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-tab",
+      "name": "고대 천공어 석판 전시 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 천공어 석판 전시 거치대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slanted velvet-lined display easel holding a fractured gold-inlaid limestone tablet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "고대 천공어 석판 전시 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-dsk",
+      "name": "필사 사제 전용 경사 필사 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "필사 사제 전용 경사 필사 책상 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Sloped cedar scriptorium desk with ink pots, gold leaf jar, and half-painted scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "필사 사제 전용 경사 필사 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-chs",
+      "name": "금박 고서 보관 대리석 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금박 고서 보관 대리석 궤짝 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — White-and-gold reliquary chest filled with rare azure-bound manuscripts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "금박 고서 보관 대리석 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-lib-cnd",
+      "name": "도서관 다단 황금 촛대 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "도서관 다단 황금 촛대 기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall slender brass candelabrum bearing seven warm ivory taper candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "도서관 다단 황금 촛대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-gnt",
+      "name": "삼단 백대리석 천공 대분수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "삼단 백대리석 천공 대분수 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Grand three-tier white-marble plaza fountain cascading sparkling cyan water and sunlit foam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "삼단 백대리석 천공 대분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-wng",
+      "name": "날개 조각 벽면 사자수 분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 조각 벽면 사자수 분수 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Carved marble wall fountain pouring bright turquoise water into a scalloped shell basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "날개 조각 벽면 사자수 분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-bth",
+      "name": "하늘 정원 대리석 연꽃 수반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘 정원 대리석 연꽃 수반 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Wide shallow circular marble reflection basin dotted with floating pale pink lotuses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "하늘 정원 대리석 연꽃 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-prs",
+      "name": "무지개 빛 비치는 프리즘 수조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무지개 빛 비치는 프리즘 수조 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Octagonal glass-and-marble pool cradling a glowing crystal prism shimmering in pastel hues.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "무지개 빛 비치는 프리즘 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-aqd",
+      "name": "백대리석 공중 수로 아치 조각",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "백대리석 공중 수로 아치 조각 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Graceful arched white-marble miniature aqueduct channel carrying bright blue spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "백대리석 공중 수로 아치 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-wel",
+      "name": "황금 돔 지붕 백대리석 성수 우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 돔 지붕 백대리석 성수 우물 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Circular carved marble sanctuary well topped with gilded filigree dome and crystal bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 돔 지붕 백대리석 성수 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-can",
+      "name": "대리석 직선 정원 수로 타일",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 직선 정원 수로 타일 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Clean white-marble bordered garden water channel shimmering with ripples.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "대리석 직선 정원 수로 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-fnt-urn",
+      "name": "물 쏟아지는 기울어진 대리석 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물 쏟아지는 기울어진 대리석 항아리 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Decorative sculpted white-marble amphora pouring a steady sparkling cyan stream.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "물 쏟아지는 기울어진 대리석 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-brg",
+      "name": "작은 백대리석 정원 아치 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "작은 백대리석 정원 아치 다리 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Low curved ornamental white-marble garden footbridge with brass finials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "작은 백대리석 정원 아치 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-fnt-bdr",
+      "name": "천공새 백대리석 새목욕 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천공새 백대리석 새목욕 수반 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Fluted pedestal marble birdbath brimming with clear azure water and fallen petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천공새 백대리석 새목욕 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-col",
+      "name": "이끼 낀 부러진 대리석 신전 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 부러진 대리석 신전 기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Fractured fluted white-marble ruin column draped with emerald moss and trailing ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "이끼 낀 부러진 대리석 신전 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-fln",
+      "name": "쓰러진 대리석 기둥 토막들",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 대리석 기둥 토막들 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Toppled segmented white-marble pillar drums half-blanketed in clover and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "쓰러진 대리석 기둥 토막들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-arc",
+      "name": "반쯤 무너진 고대 천공 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "반쯤 무너진 고대 천공 아치 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Weathered asymmetrical ruined white-marble arch overgrown with flowering vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "반쯤 무너진 고대 천공 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-stl",
+      "name": "이끼 덮인 고대 천공 비문석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 덮인 고대 천공 비문석 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Cracked weathered limestone stele faintly glowing with cyan sky-runes through moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "이끼 덮인 고대 천공 비문석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-hd1",
+      "name": "쓰러진 천사 석상 대리석 머리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 천사 석상 대리석 머리 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Serene fallen white-marble angel statue head resting peacefully amid flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "쓰러진 천사 석상 대리석 머리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-wal",
+      "name": "덩굴 감긴 무너진 신전 담장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 무너진 신전 담장 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Crumbling section of white-marble ruin wall threaded with creeping green vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "덩굴 감긴 무너진 신전 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-alt",
+      "name": "갈라진 고대 부유 제단 폐허",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갈라진 고대 부유 제단 폐허 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Cracked mossy temple altar with a dim fractured cyan crystal resting in its bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "갈라진 고대 부유 제단 폐허"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-wng",
+      "name": "부러져 떨어진 거대 대리석 날개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부러져 떨어진 거대 대리석 날개 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Shattered sculpted white-marble feathered wing lying dramatically on grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "부러져 떨어진 거대 대리석 날개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-rub",
+      "name": "고대 대리석 조각·부조 잔해더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 대리석 조각·부조 잔해더미 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Picturesque heap of tumbled carved white-marble blocks, gold shards, and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "고대 대리석 조각·부조 잔해더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-rui-gtw",
+      "name": "부유 돌조각 흩어진 폐허 포털",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "부유 돌조각 흩어진 폐허 포털 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Broken ancient portal arch with detached white stone blocks hovering gently mid-air.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "부유 돌조각 흩어진 폐허 포털"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-kng",
+      "name": "황금 날개 백대리석 천공 옥좌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 날개 백대리석 천공 옥좌 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Grand white-marble and gold-leaf celestial throne upholstered in deep sky-blue velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 날개 백대리석 천공 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-pod",
+      "name": "천공 의회 반원형 발언 연단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "천공 의회 반원형 발언 연단 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Curved white-marble senate podium embossed with golden sunburst emblem and scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천공 의회 반원형 발언 연단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-bnc",
+      "name": "의회 홀 청금 벨벳 곡선 좌석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "의회 홀 청금 벨벳 곡선 좌석 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tiered white-marble assembly bench cushioned in plush azure-and-gold velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "의회 홀 청금 벨벳 곡선 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-bnr",
+      "name": "벽걸이 청금 태양 날개 태피스트리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "벽걸이 청금 태양 날개 태피스트리 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Long vertical royal-blue silk wall banner embroidered with golden wings and stars.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "벽걸이 청금 태양 날개 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "si-w02-thr-inc",
+      "name": "황금 사슬 매단 대형 의식 향로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 사슬 매단 대형 의식 향로 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall gilded brass tripod censer wafting serene pale-cyan aromatic incense curls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 사슬 매단 대형 의식 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-tbl",
+      "name": "의회 원형 백대리석 회의 탁자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "의회 원형 백대리석 회의 탁자 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Broad circular white-marble council table inlaid with a central golden compass emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "의회 원형 백대리석 회의 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-chr",
+      "name": "천공 의회 귀족 팔걸이 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천공 의회 귀족 팔걸이 의자 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Carved ivory-and-gold ceremonial chair padded with powder-blue silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천공 의회 귀족 팔걸이 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-crp",
+      "name": "황금 술 달린 청색 의전 카펫",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 술 달린 청색 의전 카펫 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat royal-azure ceremonial runner carpet trimmed with gold fretwork borders.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 술 달린 청색 의전 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-thr-chs",
+      "name": "천공 성물 보관 황금 성궤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "천공 성물 보관 황금 성궤 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Ornate winged gilded reliquary ark resting on carved marble lion feet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "천공 성물 보관 황금 성궤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-thr-lmp",
+      "name": "백대리석 홀 수정 샹들리에 스탠드",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "백대리석 홀 수정 샹들리에 스탠드 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Floor-standing brass-and-crystal hall lamp tree glowing with warm golden orbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "백대리석 홀 수정 샹들리에 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-bel",
+      "name": "백대리석 아치 천공 바람 종탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "백대리석 아치 천공 바람 종탑 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Slender arched white-marble belfry suspending a gleaming golden celestial bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "백대리석 아치 천공 바람 종탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-hrp",
+      "name": "바람에 울리는 대형 에올리언 하프",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "바람에 울리는 대형 에올리언 하프 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Tall curving golden-and-marble wind harp strung with shimmering luminous cyan strings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "바람에 울리는 대형 에올리언 하프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-org",
+      "name": "수정 파이프 천공 에테르 오르간",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "수정 파이프 천공 에테르 오르간 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Grand sanctuary pipe organ with gleaming brass and translucent cyan crystal pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "수정 파이프 천공 에테르 오르간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-chm",
+      "name": "수정 프리즘 매단 정원 풍경 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "수정 프리즘 매단 정원 풍경 아치 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Graceful gilded arch hanging graduated crystal tubes that chime in cloud breezes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "수정 프리즘 매단 정원 풍경 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-gng",
+      "name": "태양 문양 황금 공명 징 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양 문양 황금 공명 징 거치대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Carved marble frame suspending a broad radiant golden ceremonial sky-gong.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "태양 문양 황금 공명 징 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-tun",
+      "name": "거대 공명 음차 백대리석 비석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 공명 음차 백대리석 비석 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Forked gilded-brass giant tuning monument humming with pale-cyan aura ripples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "거대 공명 음차 백대리석 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-pds",
+      "name": "악보 놓인 황금 지휘자 보면대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "악보 놓인 황금 지휘자 보면대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Ornate brass music stand holding an open celestial choir parchment.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "악보 놓인 황금 지휘자 보면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-fl1",
+      "name": "바람 통하는 구멍 뚫린 음향 돌기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람 통하는 구멍 뚫린 음향 돌기둥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Fluted acoustic marble pillar pierced with musical wind-ports that whistle softly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "바람 통하는 구멍 뚫린 음향 돌기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-cry",
+      "name": "음계별 5단 공명 수정 실로폰대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "음계별 5단 공명 수정 실로폰대 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Low marble stand holding five graduated luminous cyan resonance crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "음계별 5단 공명 수정 실로폰대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-mus-bnc",
+      "name": "성가대 백대리석 합창단 계단석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "성가대 백대리석 합창단 계단석 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Two-tier curved white-marble choir riser bench trimmed with azure cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "성가대 백대리석 합창단 계단석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w02-dec-sun",
+      "name": "황금 태양 원형 대리석 모자이크",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 태양 원형 대리석 모자이크 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat circular white-marble plaza medallion inlaid with radiant gold-and-azure sunburst.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금 태양 원형 대리석 모자이크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-rng",
+      "name": "발광 하늘빛 에테르 마법진",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "발광 하늘빛 에테르 마법진 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat glowing cyan geometric celestial magic circle with winged cardinal sigils.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "발광 하늘빛 에테르 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-str",
+      "name": "별자리 선 이어진 남색 바닥판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "별자리 선 이어진 남색 바닥판 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat deep-navy marble floor inlay tracing golden constellation lines and bright stars.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "별자리 선 이어진 남색 바닥판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-wng",
+      "name": "대리석 바닥 천공 날개 문장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 바닥 천공 날개 문장 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat carved gold-and-white spread-wing crest inlaid into temple flagstones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "대리석 바닥 천공 날개 문장"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-crk",
+      "name": "이끼 자란 고대 대리석 균열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 자란 고대 대리석 균열 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Weathered cracks across pale marble pavers sprouting bright emerald moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "이끼 자란 고대 대리석 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-cmp",
+      "name": "바닥 매립 황금 나침반 방위표",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바닥 매립 황금 나침반 방위표 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Flat eight-point gilded brass compass rose inlaid into white plaza stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "바닥 매립 황금 나침반 방위표"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-shd",
+      "name": "빛나는 에테르 수정 가루 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빛나는 에테르 수정 가루 자국 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Delicate sparkling cyan crystal dust and tiny shards scattered across stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "빛나는 에테르 수정 가루 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-pth",
+      "name": "구름 위 백대리석 징검판 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 위 백대리석 징검판 열 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Row of smooth floating white-marble stepping slabs bordered in gold.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "구름 위 백대리석 징검판 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-lvs",
+      "name": "황금잎·꽃잎 흩날린 대리석 바닥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금잎·꽃잎 흩날린 대리석 바닥 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Soft scatter of pale pink blossoms and golden leaves over sunlit marble.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "황금잎·꽃잎 흩날린 대리석 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w02-dec-sig",
+      "name": "단일 빛나는 천공 룬 각인판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "단일 빛나는 천공 룬 각인판 (하늘섬 · 백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적) — Single radiant cyan celestial glyph etched cleanly into square white tile.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si02_celeste_sanctuary_ruins",
+        "백대리석",
+        "천공",
+        "신전",
+        "태양석",
+        "천문대",
+        "날개",
+        "석상",
+        "부유",
+        "수정",
+        "유적",
+        "단일 빛나는 천공 룬 각인판"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

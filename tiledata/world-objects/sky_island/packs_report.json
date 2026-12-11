@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "sky_island",
+  "totalPacks": 4,
+  "totalSprites": 330,
+  "totalTiles": 2622,
+  "packs": [
+    {
+      "category": "si01_airship_dock_skyport",
+      "packId": "world-obj-sky-island-si01",
+      "nameKo": "비공정 부두·하늘항구·정비창·풍력 설비·항공 교역",
+      "sprites": 100,
+      "tiles": 710,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/dist-pack"
+    },
+    {
+      "category": "si02_celeste_sanctuary_ruins",
+      "packId": "world-obj-sky-island-si02",
+      "nameKo": "백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적",
+      "sprites": 100,
+      "tiles": 868,
+      "sheetSize": [
+        384,
+        592
+      ],
+      "distDir": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/dist-pack"
+    },
+    {
+      "category": "si03_aether_flora_cloud_wild",
+      "packId": "world-obj-sky-island-si03",
+      "nameKo": "부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태",
+      "sprites": 100,
+      "tiles": 840,
+      "sheetSize": [
+        384,
+        560
+      ],
+      "distDir": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/dist-pack"
+    },
+    {
+      "category": "si04_sky_citadel_alchemy",
+      "packId": "world-obj-sky-island-si04",
+      "nameKo": "천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단",
+      "sprites": 30,
+      "tiles": 204,
+      "sheetSize": [
+        384,
+        144
+      ],
+      "distDir": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/dist-pack"
+    }
+  ]
+}
