@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.609.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — top off remaining 8 worlds +370 objects (18/18 worlds >= 500) (#5911) (`c4ab3dd`)
+
+### 기능
+
+- **world-objects** — top off remaining 8 worlds +370 objects (18/18 worlds >= 500) (#5911) (`c4ab3dd`)
+
 ## 0.608.0 — 2026-12-11
 
 ### 주요 변경
