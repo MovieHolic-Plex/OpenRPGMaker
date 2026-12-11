@@ -1,0 +1,34 @@
+{
+  "world": "sengoku_edo",
+  "dry": false,
+  "categories": [
+    "se01_castle_dojo_warfare",
+    "se02_jokamachi_inn_market",
+    "se03_shrine_temple_garden",
+    "se04_ninja_port_festival"
+  ],
+  "gate": {
+    "bundle_open": 340,
+    "owner_waiver": {
+      "batch": "owner-world-obj-sengoku-edo-se01-se04-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 340
+    }
+  },
+  "kits_before": 263,
+  "kits_after": 603,
+  "kits_added": 340,
+  "tileGroups_added": 4,
+  "tiles_before": 3616,
+  "tiles_after": 6150,
+  "cells_baked": 2534,
+  "sheet_size_before": [
+    768,
+    1216
+  ],
+  "sheet_size_after": [
+    768,
+    2064
+  ],
+  "prior_tiles_changed": 0
+}

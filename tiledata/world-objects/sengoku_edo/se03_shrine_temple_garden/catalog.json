@@ -1,0 +1,869 @@
+{
+  "code": "SE03",
+  "slug": "se03_shrine_temple_garden",
+  "nameKo": "전국·에도 신사·고찰·정원·산촌",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se03_b01": {
+      "title": "신사 도리이·배전·새전함·오미쿠지·에마 (10)",
+      "items": [
+        {
+          "id": "se-w03-shr-tori",
+          "nameKo": "신사 주홍빛 대형 목재 도리이(신사 문)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic vermilion-lacquered Japanese shrine torii gate with dark curved top kasagi beam."
+        },
+        {
+          "id": "se-w03-shr-box",
+          "nameKo": "격자 뚜껑 목재 새전함(사이센바코)·방울줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy slatted cedar shrine offering box fronted by a braided red-white bell rope."
+        },
+        {
+          "id": "se-w03-shr-chz",
+          "nameKo": "대나무 국자 놓인 지붕 달린 데미즈야(약수터)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tile-roofed timber shrine purification pavilion over a mossy granite water trough and ladles."
+        },
+        {
+          "id": "se-w03-shr-ema",
+          "nameKo": "소원 적은 나무 패(에마) 빼곡히 걸린 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cedar shrine prayer-plaque rack hung with dozens of painted pentagonal wooden ema."
+        },
+        {
+          "id": "se-w03-shr-miku",
+          "nameKo": "흰 종이 점괘(오미쿠지) 묶인 매듭 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden shrine frame strung with rows of tightly knotted white paper fortune strips."
+        },
+        {
+          "id": "se-w03-shr-fox",
+          "nameKo": "붉은 턱받이 두른 이나리 여우 석상(키츠네)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved pale-granite Inari guardian fox statue wearing a bright red cloth bib on a plinth."
+        },
+        {
+          "id": "se-w03-shr-lion",
+          "nameKo": "신사 입구 화강암 고마이누(해태/사자) 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered carved granite komainu shrine guardian lion perched on a mossy stone base."
+        },
+        {
+          "id": "se-w03-shr-cnt",
+          "nameKo": "부적(오마모리)·주인장 수여소(사무쇼) 창구",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy timber shrine office counter displaying brocade omamori charms and fortune boxes."
+        },
+        {
+          "id": "se-w03-shr-lnt",
+          "nameKo": "신사 참배로 화강암 대형 이시도로 석등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall mossy carved granite shrine lantern glowing warmly with inner oil-lamp flame."
+        },
+        {
+          "id": "se-w03-shr-path",
+          "nameKo": "신사 참배로 자갈·중앙 화강암 판석길(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable raked shrine gravel path centered with clean pale granite paving stones.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b02": {
+      "title": "고찰 불당·석탑·범종·지장보살·향로 (10)",
+      "items": [
+        {
+          "id": "se-w03-tmp-bud",
+          "nameKo": "연화좌 위 황금 불상·광배 장엄 제단",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Serene gilded wooden temple statue seated atop a carved lotus pedestal with golden halo."
+        },
+        {
+          "id": "se-w03-tmp-inc",
+          "nameKo": "경내 연기 피어오르는 대형 청동 조코로 향로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Monumental patinated bronze temple courtyard incense cauldron brimming with glowing sticks."
+        },
+        {
+          "id": "se-w03-tmp-bell",
+          "nameKo": "종각 지붕 아래 청동 대형 범종(본쇼)·당목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Heavy engraved green-bronze temple bell suspended under tiled eaves with swinging log."
+        },
+        {
+          "id": "se-w03-tmp-pag",
+          "nameKo": "이끼 낀 화강암 5층 석탑(고주노토 조형)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered five-tiered carved grey granite temple stone pagoda with mossy eaves."
+        },
+        {
+          "id": "se-w03-tmp-jizo",
+          "nameKo": "붉은 모자·턱받이 쓴 길가 육지장 석상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of three gentle mossy stone Jizo statues dressed in bright vermilion cloth bibs."
+        },
+        {
+          "id": "se-w03-tmp-drum",
+          "nameKo": "불당 목어(모쿠교)·경전·황동 싱잉볼 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lacquered temple chanting table holding a carved wooden fish drum, sutras, and brass bowl."
+        },
+        {
+          "id": "se-w03-tmp-scr",
+          "nameKo": "불경·족자 보관 흑칠 4단 경장 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark lacquered temple scripture cabinet filled with yellow-wrapped rolled sutras."
+        },
+        {
+          "id": "se-w03-tmp-gink",
+          "nameKo": "고찰 마당 천년 황금빛 은행나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Ancient temple ginkgo tree crowned with luminous layered multi-lobed golden leaf clusters."
+        },
+        {
+          "id": "se-w03-tmp-grav",
+          "nameKo": "고찰 묘역 이끼 낀 화강암 묘비·소토바 목패",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional tiered granite Japanese family gravestone backed by tall wooden sotoba slats."
+        },
+        {
+          "id": "se-w03-tmp-flr",
+          "nameKo": "고찰 회랑 붉은 옻칠 마루·연꽃 문양(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark polished temple veranda floorboards accented with a subtle gold crest.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b03": {
+      "title": "가레산스이 선 정원·연못·시시오도시·석교 (10)",
+      "items": [
+        {
+          "id": "se-w03-zen-rock",
+          "nameKo": "선 정원 이끼 낀 삼존석 정원 바위 군락",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Harmonious Zen garden triad of weathered dark-grey boulders cradled in velvet green moss."
+        },
+        {
+          "id": "se-w03-zen-shis",
+          "nameKo": "딱 소리 나는 대나무 시시오도시(물방아)·수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tilting green bamboo shishi-odoshi water rocker tipping over a mossy carved stone basin."
+        },
+        {
+          "id": "se-w03-zen-brdg",
+          "nameKo": "연못 위 주홍빛 아치형 다이코바시(북다리)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steeply arched vermilion-railed Japanese garden drum-bridge spanning clear pond water."
+        },
+        {
+          "id": "se-w03-zen-stbr",
+          "nameKo": "연못 위 납작 화강암 한 장 석교(이시바시)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist single-slab curved grey granite Zen garden footbridge."
+        },
+        {
+          "id": "se-w03-zen-koi",
+          "nameKo": "비단잉어·수련 떠 있는 원형 석조 연못 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide carved mossy stone garden pond basin dotted with orange-white koi and water lilies."
+        },
+        {
+          "id": "se-w03-zen-bons",
+          "nameKo": "정원 조각 석대 위 명품 분재 흑송",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved granite garden pedestal displaying a sculpted potted Japanese black-pine bonsai."
+        },
+        {
+          "id": "se-w03-zen-gate",
+          "nameKo": "정원 입구 대나무·초가 지붕 시오리도 정원문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rustic woven-bamboo garden entrance gate under a small mossy thatched roof."
+        },
+        {
+          "id": "se-w03-zen-rake",
+          "nameKo": "선 정원 모래 고르는 나무 갈퀴·빗자루 거치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden Zen garden sand rake and bamboo broom leaning neatly against a garden post."
+        },
+        {
+          "id": "se-w03-zen-lnt",
+          "nameKo": "연못가 이끼 낀 카스가 석등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender hexagonal carved stone Kasuga garden lantern glowing softly at dusk."
+        },
+        {
+          "id": "se-w03-zen-sand",
+          "nameKo": "물결 문양 고르게 긁은 백사 가레산스이(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable raked pale-white Zen gravel patterned with crisp rippling wave lines.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b04": {
+      "title": "일본 사계절 수목·벚나무·단풍·대나무·삼나무 (10)",
+      "items": [
+        {
+          "id": "se-w03-tre-saku",
+          "nameKo": "만개한 연분홍 왕벚나무(클러스터 수관)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Majestic blooming Japanese cherry tree with layered multi-lobed pink blossom clouds and dark bark."
+        },
+        {
+          "id": "se-w03-tre-mapl",
+          "nameKo": "불타는 붉은 일본 단풍나무(모미지·클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Graceful autumn Japanese maple crowned with vibrant multi-lobed crimson and scarlet leaf clusters."
+        },
+        {
+          "id": "se-w03-tre-pine",
+          "nameKo": "굽은 일본 적송·흑송 명품 소나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Sculptural crooked Japanese pine with tiered horizontal multi-lobed needle pads and reddish bark."
+        },
+        {
+          "id": "se-w03-tre-bamb",
+          "nameKo": "청록색 모소 대나무숲 군락(다발 잎)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Dense cluster of jointed emerald bamboo culms topped with airy multi-lobed leaf sprays."
+        },
+        {
+          "id": "se-w03-tre-cedr",
+          "nameKo": "신사 경내 시메나와 감긴 신목 삼나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Towering ancient sacred Japanese cedar tree wrapped in braided shimenawa straw rope and layered boughs."
+        },
+        {
+          "id": "se-w03-tre-wist",
+          "nameKo": "보랏빛 등나무 꽃(후지) 늘어뜨린 나무 파고라",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Timber garden trellis draped with cascading clusters of luminous lavender wisteria blooms."
+        },
+        {
+          "id": "se-w03-tre-came",
+          "nameKo": "붉은 동백꽃 핀 상록 동백나무 관목 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glossy dark-green camellia shrub dotted with bright crimson winter blossoms."
+        },
+        {
+          "id": "se-w03-tre-hydr",
+          "nameKo": "비 온 뒤 파랑·보라 수국(아지사이) 꽃덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush garden bush bursting with spherical clustered sky-blue and violet hydrangea blooms."
+        },
+        {
+          "id": "se-w03-tre-moss",
+          "nameKo": "이끼 낀 고목 그루터기·고사리·야생 버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered mossy forest stump surrounded by delicate ferns and tiny forest toadstools."
+        },
+        {
+          "id": "se-w03-tre-petl",
+          "nameKo": "바닥에 흩날린 분홍 벚꽃잎·단풍잎(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable pale stone-and-earth patch scattered with drifting pink sakura petals.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b05": {
+      "title": "산촌 농가·계단식 논·물레방아·허수아비 (10)",
+      "items": [
+        {
+          "id": "se-w03-vil-mill",
+          "nameKo": "시냇가 돌아가는 목재 물레방아·방앗간 축",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered timber waterwheel dripping clear creek water beside a rustic wooden mill frame."
+        },
+        {
+          "id": "se-w03-vil-scar",
+          "nameKo": "삿갓 쓰고 화살 쥔 전통 논 허수아비(카카시)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic Japanese rice-paddy straw scarecrow wearing a conical sedge hat and indigo vest."
+        },
+        {
+          "id": "se-w03-vil-rack",
+          "nameKo": "수확한 황금 벼 말리는 하자가케(벼 건조대)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long bamboo A-frame drying rack hung thick with drooping golden harvested rice sheaves."
+        },
+        {
+          "id": "se-w03-vil-shrd",
+          "nameKo": "발판식 옛 탈곡기·키·곡물 짚 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional wooden foot-treadle rice thresher beside winnowing baskets of golden grain."
+        },
+        {
+          "id": "se-w03-vil-hay",
+          "nameKo": "원뿔 모양으로 높이 쌓은 짚단(와라즈미)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall conical bundled golden rice-straw stack tied neatly around a central timber pole."
+        },
+        {
+          "id": "se-w03-vil-fenc",
+          "nameKo": "시골 농가 대나무·통나무 엮은 울타리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic hand-lashed countryside bamboo and sapling farm boundary fence."
+        },
+        {
+          "id": "se-w03-vil-tea",
+          "nameKo": "계단식 녹차밭 둥근 차나무 이랑 군락",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush manicured curved rows of vibrant emerald Japanese green-tea bushes."
+        },
+        {
+          "id": "se-w03-vil-pers",
+          "nameKo": "처마 밑 주황빛 곶감(호시가키) 건조 틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden farmhouse frame hung with neat glowing rows of drying orange persimmons."
+        },
+        {
+          "id": "se-w03-vil-tool",
+          "nameKo": "괭이·낫·삿갓·도롱이 걸린 농기구 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber farm shed rack holding iron hoes, sickles, bamboo rain-hat, and straw cloak."
+        },
+        {
+          "id": "se-w03-vil-path",
+          "nameKo": "논두렁 좁은 흙길·나무 널빤지 다리(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable narrow grassy paddy embankment footpath bridged by two weathered planks.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b06": {
+      "title": "요괴의 숲·음양사 결계·주술 제단·고목 사당 (10)",
+      "items": [
+        {
+          "id": "se-w03-yok-alt",
+          "nameKo": "음양사 오망성(세이메이키쿄)·부적 결계 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark cedar onmyoji ritual altar laid with white paper shikigami, five-pointed star, and bells."
+        },
+        {
+          "id": "se-w03-yok-tori",
+          "nameKo": "이끼·안개 낀 낡은 주홍 도리이(금지 구역)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered moss-draped crimson forest torii gate strung with tattered rope and sealing charms."
+        },
+        {
+          "id": "se-w03-yok-tree",
+          "nameKo": "푸른 도깨비불 감도는 기괴한 고목(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Twisted ancient spirit tree with gnarled roots, layered dark foliage, and eerie blue wisps."
+        },
+        {
+          "id": "se-w03-yok-lnt",
+          "nameKo": "푸른 혼불 타오르는 이끼 낀 석등롱 한 쌍",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy forest stone lantern glowing with eerie pale-cyan spirit fire instead of amber flame."
+        },
+        {
+          "id": "se-w03-yok-seal",
+          "nameKo": "시메나와·부적 봉인된 거대 요괴 바위(셋쇼세키)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked dark volcanic boulder bound tightly in thick braided straw rope and glowing talismans."
+        },
+        {
+          "id": "se-w03-yok-stat",
+          "nameKo": "이끼 뒤덮인 정체불명 여우·텐구 고대 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered forest stone spirit statue half-covered in ivy with gleaming amber eyes."
+        },
+        {
+          "id": "se-w03-yok-swd",
+          "nameKo": "바위에 꽂힌 봉인의 고대 주술 카타나",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy forest boulder pierced vertically by an ancient katana tied with white paper charms."
+        },
+        {
+          "id": "se-w03-yok-mir",
+          "nameKo": "요괴 비추는 청동 신경(거울)·목재 받침",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sacred polished circular bronze shrine mirror mounted on a carved dark cypress stand."
+        },
+        {
+          "id": "se-w03-yok-braz",
+          "nameKo": "에메랄드 영기 피어오르는 주술 청동 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ornate dark bronze brazier emitting swirling luminous pale-teal spiritual mist."
+        },
+        {
+          "id": "se-w03-yok-sig",
+          "nameKo": "바닥에 그려진 빛나는 음양사 오망성 진(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable dark flagstone etched with a crisp glowing pale-blue onmyoji five-star ward.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b07": {
+      "title": "광산·채석장·목탄 가마·벌목장 (10)",
+      "items": [
+        {
+          "id": "se-w03-min-kiln",
+          "nameKo": "연기 피어오르는 돔형 전통 숯가마(스미가마)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mud-and-stone domed Japanese charcoal kiln glowing dimly at its arched firing mouth."
+        },
+        {
+          "id": "se-w03-min-cart",
+          "nameKo": "은광석·금광석 실은 목재 광산 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy timber ore barrow overflowing with dark rock veined with gleaming silver and gold."
+        },
+        {
+          "id": "se-w03-min-prop",
+          "nameKo": "갱도 입구 통나무 버팀목·기름 등불",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy dark-pine mine-shaft timber entrance frame hung with a warm oil lantern."
+        },
+        {
+          "id": "se-w03-min-logs",
+          "nameKo": "벌목장 묶어 쌓은 거대 삼나무 통나무 더미",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pyramidal stack of freshly felled reddish-bark cedar logs lashed with thick hemp rope."
+        },
+        {
+          "id": "se-w03-min-saw",
+          "nameKo": "대형 톱(오가)·도끼·쐐기 벌목 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic timber saw-horse supporting a half-cut cedar plank beside a broad Japanese saw."
+        },
+        {
+          "id": "se-w03-min-pan",
+          "nameKo": "사금 채취용 나무 물통·사금 접시(유리이타)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Creek-side wooden sluice trough beside curved gold-panning trays and river gravel."
+        },
+        {
+          "id": "se-w03-min-quar",
+          "nameKo": "석공이 쪼개던 대형 화강암 석재·정·망치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chiseled grey granite castle-wall stone block marked with iron splitting wedges."
+        },
+        {
+          "id": "se-w03-min-crn",
+          "nameKo": "무거운 돌 들어 올리는 목재 도르래 기중기",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall braced Edo timber tripod hoist fitted with hemp block-and-tackle pulley."
+        },
+        {
+          "id": "se-w03-min-sack",
+          "nameKo": "포장된 숯 가마니(스미다와라) 4개 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tightly woven cylindrical straw charcoal bales tied neatly with black twine."
+        },
+        {
+          "id": "se-w03-min-chip",
+          "nameKo": "벌목장 흩어진 대팻밥·석재 부스러기(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable earthy quarry workpad strewn with pale wood chips and chiselled granite dust.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b08": {
+      "title": "설국 겨울 에도·눈 덮인 정원·가마쿠라·코타츠 (10)",
+      "items": [
+        {
+          "id": "se-w03-win-kota",
+          "nameKo": "겨울 다다미방 빨간 이불 덮인 코타츠·귤",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy wooden kotatsu heated table draped with crimson quilt and topped with a basket of mikan."
+        },
+        {
+          "id": "se-w03-win-kama",
+          "nameKo": "촛불 켜진 눈 집 가마쿠라(눈 이글루) 쉼터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved domed Japanese snow-hut kamakura glowing warm golden orange from a candle inside."
+        },
+        {
+          "id": "se-w03-win-yuki",
+          "nameKo": "소나무 눈 무게 지탱하는 유키즈리(눈밧줄)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Snow-dusted Japanese pine sheltered by a conical umbrella of taut golden yukizuri ropes."
+        },
+        {
+          "id": "se-w03-win-fenc",
+          "nameKo": "눈 소복이 쌓인 대나무 정원 담장",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Split-bamboo garden fence capped with crisp sculpted pillows of fresh white winter snow."
+        },
+        {
+          "id": "se-w03-win-lnt",
+          "nameKo": "눈 모자 쓴 화강암 유키미 석등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide-capped stone garden lantern topped with a soft blanket of snow and warm amber light."
+        },
+        {
+          "id": "se-w03-win-sled",
+          "nameKo": "설국 짐 운반 나무 썰매(소리)·짚짐",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved-runner wooden winter snow sled piled with wrapped firewood and woven straw bundles."
+        },
+        {
+          "id": "se-w03-win-man",
+          "nameKo": "대나무 빗자루 든 귀여운 일본 눈토끼·눈사람",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-tiered Japanese yukidaruma snowman wearing a red cloth scarf and bamboo broom."
+        },
+        {
+          "id": "se-w03-win-braz",
+          "nameKo": "겨울 현관 숯불 피우는 도자기 히바치·주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glazed blue-and-white ceramic hibachi warming an iron kettle beside glowing red charcoal."
+        },
+        {
+          "id": "se-w03-win-boot",
+          "nameKo": "눈길용 짚장화(와라구쓰)·설피 걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic entry rack holding braided straw snow-boots and bentwood snowshoes."
+        },
+        {
+          "id": "se-w03-win-path",
+          "nameKo": "눈 쌓인 정원 발자국·디딤돌(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable crisp white winter snow path revealing dark stepping stones and geta tracks.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b09": {
+      "title": "다원·서예 공방·기모노 염색장·종이 공방 (10)",
+      "items": [
+        {
+          "id": "se-w03-crf-dye",
+          "nameKo": "쪽빛(아이조메) 염색 대형 옹기 염색통 2구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep sunken indigo-dyeing vats brimming with rich dark-blue dye beside bamboo dip poles."
+        },
+        {
+          "id": "se-w03-crf-hang",
+          "nameKo": "염색한 남색·주홍 기모노 천 높은 건조 틀",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall timber dye-yard rack draped with long flowing bolts of freshly dyed indigo and red silk."
+        },
+        {
+          "id": "se-w03-crf-loom",
+          "nameKo": "비단 직조 전통 목재 베틀(하타오리기)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Intricate wooden Edo silk-weaving handloom strung with crimson and gold warp threads."
+        },
+        {
+          "id": "se-w03-crf-papr",
+          "nameKo": "화지(와시) 종이 뜨는 나무 수조·건조판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Paper-maker's cedar pulp vat beside tilted timber boards drying fresh sheets of white washi."
+        },
+        {
+          "id": "se-w03-crf-kiln",
+          "nameKo": "도자기 굽는 오름가마(노보리가마) 입구·그릇",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brick-and-clay Edo pottery kiln mouth stacked with raw unfired bowls and glazing buckets."
+        },
+        {
+          "id": "se-w03-crf-whll",
+          "nameKo": "도공 물레·진흙 덩어리·미완성 도자기 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden potter's kick-wheel station with wet clay vase, water bowl, and finished cups."
+        },
+        {
+          "id": "se-w03-crf-carp",
+          "nameKo": "목수 대패·끌·먹통 놓인 사찰 목공 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long carpenter's planing bench covered in curled cedar shavings, chisels, and ink line."
+        },
+        {
+          "id": "se-w03-crf-umbr",
+          "nameKo": "기름종이 우산(와가사) 대나무 살 조립대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Craftsman stand displaying half-finished oiled-paper umbrellas with fine bamboo ribs."
+        },
+        {
+          "id": "se-w03-crf-ink",
+          "nameKo": "서예·목판화 조각 칼·판목 작업 서안",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woodblock engraver's low desk with carved cherry-wood printing block, baren pad, and inks."
+        },
+        {
+          "id": "se-w03-crf-mat",
+          "nameKo": "공방 바닥 염료 자국·대나무 깔개(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable weathered workshop timber planks dusted with indigo dye drops and shavings.",
+          "decal": true
+        }
+      ]
+    },
+    "se03_b10": {
+      "title": "에도 야외 화원·다실 정자·산길 쉼터 (10)",
+      "items": [
+        {
+          "id": "se-w03-pav-tea",
+          "nameKo": "초가 지붕 정원 다실 정자(아즈마야) 기둥·좌석",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rustic thatched-roof garden tea arbor with curved cedar bench overlooking garden paths."
+        },
+        {
+          "id": "se-w03-pav-well",
+          "nameKo": "이끼 낀 정원 대나무 뚜껑 쓰쿠바이(손씻는 물)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low mossy carved-stone garden tsukubai water basin with resting bamboo ladle."
+        },
+        {
+          "id": "se-w03-pav-gate",
+          "nameKo": "붉은 칠 정원 대문·기와 지붕(카부키몬)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic timber garden gateway with heavy crossbeam and dark grey curved clay roof tiles."
+        },
+        {
+          "id": "se-w03-pav-stne",
+          "nameKo": "정원 다실 입구 묶은 검은 돌(세키모리이시)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Smooth river stone cross-tied with black fern twine marking a private garden path."
+        },
+        {
+          "id": "se-w03-pav-iris",
+          "nameKo": "연못가 보라·흰색 꽃창포(하나쇼부) 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush lakeside cluster of tall green sword-leaves topped with purple and white iris blooms."
+        },
+        {
+          "id": "se-w03-pav-sign",
+          "nameKo": "산길 찻집 안내 나무 팻말·등롱 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered wayside timber post pointing toward the mountain pass teahouse with paper lamp."
+        },
+        {
+          "id": "se-w03-pav-seat",
+          "nameKo": "고개 쉼터 통나무 긴 의자·차 쟁반",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sturdy split-log mountain rest bench holding a clay teapot and two straw hats."
+        },
+        {
+          "id": "se-w03-pav-bask",
+          "nameKo": "산나물·송이버섯 가득 담긴 대나무 등짐 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woven bamboo mountain-forager's back basket heaped with fresh matsutake mushrooms and greens."
+        },
+        {
+          "id": "se-w03-pav-fall",
+          "nameKo": "바위 절벽 작은 정원 인공 폭포·이끼 수조",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Layered mossy grey garden boulders spilling a crisp white cascade into a clear pool."
+        },
+        {
+          "id": "se-w03-pav-step",
+          "nameKo": "이끼 정원 곡선 화강암 디딤돌(토비이시)(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable organic mossy garden patch set with curved pale granite stepping stones.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

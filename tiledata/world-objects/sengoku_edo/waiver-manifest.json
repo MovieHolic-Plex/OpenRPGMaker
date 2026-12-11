@@ -1,0 +1,2045 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-sengoku-edo-se01-se04-2026-12-11 (340 Carbon Medium 1-pass sengoku_edo sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-thrn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-thrn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-byob.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-byob"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-armr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-armr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-swd.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-swd"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-fusu.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-fusu"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-braz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-braz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-lamp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-chab.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-chab"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-toko.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-toko"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b01/pieces/se-w01-cas-tatm.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-cas-tatm"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-kendo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-kendo"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-maki.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-maki"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-targ.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-targ"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-bow.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-bow"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-shrn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-shrn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-drum.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-drum"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-tame.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-tame"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-gun.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-gun"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b02/pieces/se-w01-doj-flr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-doj-flr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-maku.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-maku"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-nobo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-nobo"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-shld.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-shld"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-uma.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-uma"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-map.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-map"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-braz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-braz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-drum.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-drum"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-spear.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-spear"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-box"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b03/pieces/se-w01-war-mud.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-war-mud"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-furn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-furn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-anvl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-anvl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-trou.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-trou"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-pol.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-pol"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-tama.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-tama"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-lace.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-lace"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-tsub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-tsub"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-shrn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-shrn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b04/pieces/se-w01-fge-ash.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fge-ash"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-iror.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-iror"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-set.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-set"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-shelf.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-desk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-tans.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-tans"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-koto.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-koto"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-go.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-go"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-futn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-futn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-kim.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-kim"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b05/pieces/se-w01-tea-mat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-tea-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-gate.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-gate"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-wall.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-wall"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-bell.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-bell"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-bar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-rock.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-rock"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-tub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-tub"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b06/pieces/se-w01-fort-cob.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-fort-cob"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-pool.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-pool"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-tub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-tub"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-spout.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-spout"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-wash.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-wash"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-fenc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-fenc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-bask.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-bask"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-norn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-norn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-tbl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b07/pieces/se-w01-ons-deck.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-ons-deck"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-kama.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-kama"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-sink.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-sink"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-cupb.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-cupb"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-rice.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-rice"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-miso.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-miso"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-mort.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-mort"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-fish.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-fish"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-well.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-well"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-wood.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-wood"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b08/pieces/se-w01-kit-flr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-kit-flr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-kago.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-kago"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-kag2.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-kag2"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-cart.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-cart"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-hors.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-hors"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-trou.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-trou"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-mile.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-mile"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-post.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-post"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-shoe.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-shoe"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-box"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b09/pieces/se-w01-trn-road.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-trn-road"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-desk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-cell.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-cell"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-safe.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-safe"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-arch.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-arch"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-jitt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-jitt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-drum.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-drum"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-shld.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-shld"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/se01_b10/pieces/se-w01-gov-grav.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se01_castle_dojo_warfare/se-w01-gov-grav"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-soba.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-soba"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-sush.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-sush"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-oden.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-oden"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-dang.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-dang"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-temp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-temp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-bnch.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-umbr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-umbr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b01/pieces/se-w02-fud-pave.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-fud-pave"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-cnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-keg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-keg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-gril.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-gril"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-tbl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-menu.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-menu"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-sugi.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-sugi"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-vat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-vat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-jar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-jar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-scrn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-scrn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b02/pieces/se-w02-izk-mat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-izk-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-silk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-silk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-ukiy.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-ukiy"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-pot.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-pot"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-fan.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-fan"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-book.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-book"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-mask.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-mask"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-lacq.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-lacq"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-abac.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-abac"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-doll.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-doll"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b03/pieces/se-w02-shp-norn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-shp-norn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-fish.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-fish"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-tub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-tub"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-veg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-veg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-tea.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-dry.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-dry"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-salt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-salt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-flow.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-flow"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-bask.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-bask"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-cart.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-cart"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b04/pieces/se-w02-mkt-wet.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-mkt-wet"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-desk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-shoe.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-shoe"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-tbl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-bed.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-bed"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-van.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-van"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-shoj.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-shoj"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-lamp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b05/pieces/se-w02-inn-mat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-inn-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-curt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-curt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-sham.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-sham"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-box"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-drum.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-drum"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-prop.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-prop"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-scrn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-scrn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-braz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-braz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b06/pieces/se-w02-kab-walk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-kab-walk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-cab.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-cab"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-cnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-grnd.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-grnd"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-dry.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-dry"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-cage.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-cage"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-safe.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-safe"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-jar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-jar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-pot.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-pot"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b07/pieces/se-w02-med-mat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-med-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-boat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-boat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-barg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-barg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-brdg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-brdg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-pier.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-pier"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-will.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-will"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-crgo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-crgo"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-net.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-net"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-wall.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-wall"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b08/pieces/se-w02-riv-reed.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-riv-reed"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-well.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-well"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-wash.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-wash"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-fire.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-fire"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-plan.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-plan"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-gate.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-gate"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-bnch.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-cat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-cat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-lamp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-fenc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-fenc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b09/pieces/se-w02-aly-drn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-aly-drn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-desk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-mural.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-mural"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-bath.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-bath"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-lock.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-lock"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-bar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-bons.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-bons"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-well.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-well"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-bird.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-bird"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-bell.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-bell"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/se02_b10/pieces/se-w02-snt-tile.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se02_jokamachi_inn_market/se-w02-snt-tile"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-tori.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-tori"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-box"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-chz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-chz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-ema.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-ema"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-miku.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-miku"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-fox.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-fox"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-lion.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-lion"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-cnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b01/pieces/se-w03-shr-path.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-shr-path"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-bud.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-bud"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-inc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-inc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-bell.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-bell"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-pag.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-pag"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-jizo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-jizo"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-drum.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-drum"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-scr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-gink.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-gink"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-grav.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-grav"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b02/pieces/se-w03-tmp-flr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tmp-flr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-rock.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-rock"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-shis.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-shis"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-brdg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-brdg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-stbr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-stbr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-koi.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-koi"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-bons.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-bons"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-gate.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-gate"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-rake.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-rake"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b03/pieces/se-w03-zen-sand.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-zen-sand"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-saku.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-saku"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-mapl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-mapl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-pine.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-pine"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-bamb.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-bamb"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-cedr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-cedr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-wist.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-wist"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-came.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-came"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-hydr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-hydr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-moss.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-moss"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b04/pieces/se-w03-tre-petl.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-tre-petl"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-mill.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-mill"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-scar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-scar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-shrd.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-shrd"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-hay.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-hay"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-fenc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-fenc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-tea.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-pers.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-pers"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-tool.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-tool"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b05/pieces/se-w03-vil-path.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-vil-path"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-alt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-alt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-tori.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-tori"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-tree.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-tree"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-seal.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-seal"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-stat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-stat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-swd.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-swd"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-mir.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-mir"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-braz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-braz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b06/pieces/se-w03-yok-sig.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-yok-sig"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-kiln.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-kiln"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-cart.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-cart"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-prop.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-prop"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-logs.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-logs"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-saw.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-saw"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-pan.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-pan"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-quar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-quar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-crn.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-crn"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-sack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-sack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b07/pieces/se-w03-min-chip.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-min-chip"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-kota.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-kota"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-kama.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-kama"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-yuki.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-yuki"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-fenc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-fenc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-sled.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-sled"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-man.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-man"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-braz.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-braz"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-boot.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-boot"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b08/pieces/se-w03-win-path.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-win-path"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-dye.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-dye"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-hang.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-hang"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-loom.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-loom"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-papr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-papr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-kiln.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-kiln"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-whll.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-whll"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-carp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-carp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-umbr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-umbr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-ink.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-ink"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b09/pieces/se-w03-crf-mat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-crf-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-tea.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-well.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-well"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-gate.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-gate"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-stne.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-stne"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-iris.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-iris"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-seat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-seat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-bask.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-bask"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-fall.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-fall"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/se03_b10/pieces/se-w03-pav-step.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se03_shrine_temple_garden/se-w03-pav-step"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-door.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-door"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-rack"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-gear.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-gear"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-herb.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-herb"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-map.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-map"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-targ.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-targ"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-hook.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-hook"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-lamp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-suit.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-suit"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b01/pieces/se-w04-nin-trap.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-nin-trap"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-ship.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-ship"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-can.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-can"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-crgo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-crgo"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-desk"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-case.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-case"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-anc.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-anc"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-bar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-sign.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-sign"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b02/pieces/se-w04-prt-deck.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-prt-deck"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-miko.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-miko"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-fish.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-fish"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-tako.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-tako"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-yag.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-yag"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-ring.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-ring"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-ice.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-ice"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-fire.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-fire"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-flag.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-flag"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b03/pieces/se-w04-fst-conf.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-fst-conf"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-koi.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-koi"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-kado.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-kado"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-tana.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-tana"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-moon.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-moon"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-bell.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-bell"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-umbr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-umbr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-scr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-chst.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-chst"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-lamp.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/se04_b04/pieces/se-w04-man-tile.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se04_ninja_port_festival/se-w04-man-tile"
+    }
+  ]
+}
