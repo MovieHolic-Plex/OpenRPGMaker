@@ -1,0 +1,2105 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-snow-north-sn01-sn04-2026-12-11 (350 Carbon Medium 1-pass snow_north sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-thr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-thr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-tbl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-bnc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-chr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-chr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-tap.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-tap"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-hrn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-pil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-pil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b01/pieces/sn-w01-hll-rug.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hll-rug"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-fpl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-cld.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-cld"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-bed.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-bed"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-chs.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-chs"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-wdr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-log.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-log"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-crb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-crb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-shf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-shf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-lmp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b02/pieces/sn-w01-hom-mat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-hom-mat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-hrt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-hrt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-anv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-anv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-qnc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-qnc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-wep.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-wep"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-grn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-grn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-ing.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-ing"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-arm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-arm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-col.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-col"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b03/pieces/sn-w01-frg-tlr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frg-tlr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-frm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-frm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-lom.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-lom"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-spn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-spn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-dye.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-dye"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-rck.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-rck"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-bot.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-bot"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-pil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-pil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-bsk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-bsk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-vat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-vat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b04/pieces/sn-w01-fur-man.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-fur-man"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-bar.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-keg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-keg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-tbl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-hrp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-shf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-shf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-sgn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-stl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-stl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-crg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-crg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b05/pieces/sn-w01-tav-trp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-tav-trp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-ice.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-ice"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-slm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-slm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-stl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-stl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-fur.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-fur"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-brw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-brw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-brl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-brl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-crt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-crt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-scl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-scl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-wgn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b06/pieces/sn-w01-mkt-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-mkt-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-saw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-saw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-sld.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-sld"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-stk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-stk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-shv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-shv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-crv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-crv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-bkt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-tar.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-tar"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-log.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-log"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-chp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-chp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b07/pieces/sn-w01-crp-box.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-crp-box"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-fen.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-fen"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-gat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-gat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-hay.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-hay"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-fed.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-fed"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-wat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-wat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-mil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-mil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-hrn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-slt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-slt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b08/pieces/sn-w01-rnc-dog.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-rnc-dog"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-bcn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-cat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-cat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-bal.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-bal"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-spk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-spk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-bnr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-qvr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-qvr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-hrn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-box.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-box"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b09/pieces/sn-w01-frt-chd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-frt-chd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-lmp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-snm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-snm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-bnc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-brd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-brd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-chr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-chr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-bel.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-bel"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-fnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-box.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-box"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-lan.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-lan"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/sn01_b10/pieces/sn-w01-vil-wre.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn01_nordic_meadhall_village/sn-w01-vil-wre"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-spr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-spr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-fir.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-fir"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-pin.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-pin"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-tws.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-tws"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-sap.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-sap"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-ced.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-ced"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-lrc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-lrc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-ded.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-ded"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-clm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-clm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b01/pieces/sn-w02-tre-bsh.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-tre-bsh"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-slv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-slv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-row.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-row"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-twg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-twg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-wil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-wil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-hly.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-hly"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-ald.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-ald"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-shb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-shb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-brr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-brr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-asp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-asp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b02/pieces/sn-w02-brc-hed.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-brc-hed"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-gnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-gnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-clt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-clt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-crg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-crg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-stp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-stp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-log.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-log"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-pil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-pil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-slb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-slb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-spi.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-spi"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-scr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-scr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b03/pieces/sn-w02-rck-mos.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-rck-mos"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-big.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-big"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-tub.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-tub"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-spt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-spt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-scr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-scr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-bkt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-sau.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-sau"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-bnc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-lan.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-lan"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-plg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-plg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b04/pieces/sn-w02-spa-stg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-spa-stg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-hol.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-hol"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-shk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-shk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-rod.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-rod"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-aug.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-aug"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-bkt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-sld.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-sld"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-cut.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-cut"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-net.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-net"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b05/pieces/sn-w02-ice-tnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-ice-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-bol.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-bol"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-anc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-anc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-oar.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-oar"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-skf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-skf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-crn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-crn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-net.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-net"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-lgt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-whl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-whl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-crt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-crt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b06/pieces/sn-w02-dck-plk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dck-plk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-flo.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-flo"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-brg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-brg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-fll.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-fll"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-arc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-arc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-brg2.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-brg2"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-crv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-crv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-wal.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-wal"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-stp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-stp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-spg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-spg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b07/pieces/sn-w02-glc-pdl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-glc-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-den.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-den"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-owl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-owl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-ant.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-ant"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-fox.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-fox"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-bvr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-bvr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-brr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-brr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-skl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-skl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-trp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-trp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-fdr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-fdr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b08/pieces/sn-w02-wld-clw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-wld-clw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-brg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-brg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-shl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-shl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-sgn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-av1.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-av1"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-rop.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-rop"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-stp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-stp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-crn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-crn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-bnc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-mil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-mil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b09/pieces/sn-w02-trl-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-trl-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-fpt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-fpt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-paw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-paw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-sld.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-sld"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-drf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-drf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-crk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-ndl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-ndl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-frs.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-frs"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-mel.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-mel"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-ang.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-ang"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/sn02_b10/pieces/sn-w02-dec-bld.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn02_frost_taiga_fjord_wild/sn-w02-dec-bld"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-mon.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-mon"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-arc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-arc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-tri.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-tri"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-brk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-brk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-way.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-way"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-tbl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-bnd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-bnd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-ser.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-ser"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b01/pieces/sn-w03-run-wll.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-run-wll"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-spr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-spr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-clt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-clt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-pil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-pil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-arc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-arc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-orb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-orb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-flw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-flw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-wal.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-wal"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-chd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-chd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-mir.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-mir"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b02/pieces/sn-w03-cry-ltn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cry-ltn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-gnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-gnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-val.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-val"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-wlf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-wlf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-thr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-thr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-kng.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-kng"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-rav.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-rav"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-br1.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-br1"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-hd1.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-hd1"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-drg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-drg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b03/pieces/sn-w03-stt-ped.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-stt-ped"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-alt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-alt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-arm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-arm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-rng.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-rng"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-cmp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-cmp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-sun.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-sun"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-bwl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-obe.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-obe"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-chk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-chk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-cnd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b04/pieces/sn-w03-ast-fnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-ast-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-stm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-stm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-pil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-pil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-rln.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-rln"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-str.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-str"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-dor.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-dor"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-fnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-pol.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-pol"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-msh.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-msh"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b05/pieces/sn-w03-cav-chn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-cav-chn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-swd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-swd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-chs.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-chs"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-rib.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-rib"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-skl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-skl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-knt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-knt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-crn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-crn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-urn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-urn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-gem.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-gem"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b06/pieces/sn-w03-frz-glt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-frz-glt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-alt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-alt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-stf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-stf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-drm.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-drm"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-pot.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-pot"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-tot.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-tot"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-run.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-run"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-hrb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-hrb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-inc.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-inc"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-shf.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-shf"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b07/pieces/sn-w03-sei-cir.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-sei-cir"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-shp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-shp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-mnd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-mnd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-stn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-stn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-brz.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-brz"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-sar.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-sar"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-crn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-crn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-gat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-gat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-urn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-urn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b08/pieces/sn-w03-grv-ltn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-grv-ltn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-mth.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-mth"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-cry.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-cry"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-crt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-crt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-ent.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-ent"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-pck.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-pck"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-trk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-trk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-win.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-win"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-keg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-keg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-sm1.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-sm1"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b09/pieces/sn-w03-min-lmp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-min-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-rng.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-rng"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-flw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-flw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-shd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-shd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-run.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-run"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-crk.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-aur.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-aur"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-slb.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-slb"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-cnd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-sig.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-sig"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/sn03_b10/pieces/sn-w03-dec-icp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn03_glacier_aurora_runes/sn-w03-dec-icp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-igl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-igl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-yrt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-yrt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-tnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-bag.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-bag"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-st1.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-st1"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-fir.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-fir"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-cot.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-cot"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-lnt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-dry.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-dry"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b01/pieces/sn-w04-cmp-mat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-cmp-mat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-dog.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-dog"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-rnd.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-rnd"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-crg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-crg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-ski.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-ski"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-shw.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-shw"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-axe.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-axe"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-kay.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-kay"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-hrn.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-tob.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-tob"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b02/pieces/sn-w04-veh-rpr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-veh-rpr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-wth.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-wth"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-tel.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-tel"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-map.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-map"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-srv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-srv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-rad.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-rad"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-cor.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-cor"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-log.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-log"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-smp.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-smp"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-bal.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-bal"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b03/pieces/sn-w04-sci-flg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sci-flg"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-crt.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-crt"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-oil.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-oil"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-stv.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-stv"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-flr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-flr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-cch.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-cch"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-pck.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-pck"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-wat.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-wat"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-fod.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-fod"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-btr.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-btr"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b04/pieces/sn-w04-sup-sck.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-sup-sck"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-lht.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-lht"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-bot.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-bot"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-cap.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-cap"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-whl.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-whl"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-fun.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-fun"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-buo.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-buo"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-sig.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-sig"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-bel.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-bel"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-win.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-win"
+    },
+    {
+      "png": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/sn04_b05/pieces/sn-w04-shp-lfg.png",
+      "kind": "other",
+      "chipset": "snow_north",
+      "label": "snow_north/world_objects/sn04_polar_expedition_camp/sn-w04-shp-lfg"
+    }
+  ]
+}
